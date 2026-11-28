@@ -124,6 +124,7 @@ export const ECHO_MEASURES: Record<string, Analyte> = {
   },
   sac: { id: "sac", label: "Sac gestationnel", unit: "mm", targets: [] },
   lcc: { id: "lcc", label: "LCC", unit: "mm", targets: ["o_lcc"] },
+  terme_echo: { id: "terme_echo", label: "Terme échographique (SA + j)", text: true, placeholder: "12+3", targets: [] },
   activite_cardiaque: { id: "activite_cardiaque", label: "Activité cardiaque", options: PRESENT_ABSENT, targets: [] },
   bip: { id: "bip", label: "BIP", unit: "mm", targets: ["o_bip"] },
   pc: { id: "pc", label: "PC", unit: "mm", targets: ["o_pc"] },
@@ -218,7 +219,7 @@ export const ECHO_PANELS: BioPanel[] = [
     id: "echo_datation",
     label: "Écho de datation précoce",
     kind: "echo",
-    analytes: ["localisation", "nb_embryons", "sac", "lcc", "activite_cardiaque"],
+    analytes: ["localisation", "nb_embryons", "sac", "lcc", "terme_echo", "activite_cardiaque"],
   },
   {
     id: "echo_croissance",

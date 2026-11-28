@@ -13,23 +13,23 @@ import { FmfConverterPanel } from "@/components/dossier/fmf-converter";
 import {
   O_CONCEPT,
   O_DV_FLUX,
-  O_PRES,
   O_SUIVI,
   O_TYPE,
   OBST_MOTIFS,
-  calcTermeFromDdr,
 } from "@/lib/dossier/anamnese-config";
 import {
   AnaCard,
   AnaSubTabs,
   PillGroup,
-  SectionDivider,
   useAnaPatch,
 } from "@/components/dossier/anamnese-shared";
 import { ObstCalendrierPanel } from "@/components/dossier/obst-calendrier-panel";
 import { ObstPartogramPanel } from "@/components/dossier/obst-partogram-panel";
 import { T2MorphoTab } from "@/components/dossier/t2-morpho-tab";
 import { ExamsCard } from "@/components/dossier/exams-card";
+import { ObstTermeCard } from "@/components/dossier/obst-terme-card";
+import { ObstConsultationCard } from "@/components/dossier/obst-consultation-card";
+import { appliquerTerme } from "@/lib/workflow/terme-dossier";
 
 const OBST_TABS = [
   { id: "motif", label: "💬 Motif" },
@@ -39,7 +39,7 @@ const OBST_TABS = [
   { id: "t1", label: "🔬 T1 / FMF" },
   { id: "morpho", label: "🫀 Morpho T2" },
   { id: "echo_t3", label: "📡 Écho T3" },
-  { id: "surv", label: "📊 Surveillance" },
+  { id: "surv", label: "📊 Consultation" },
 ];
 
 export function ObstAnamnese({
@@ -53,15 +53,6 @@ export function ObstAnamnese({
 }) {
   const [sub, setSub] = useState("motif");
   const patch = useAnaPatch(onField);
-
-  const onDdr = (ddr: string) => {
-    const calc = calcTermeFromDdr(ddr);
-    if (calc) {
-      onField({ o_ddr: ddr, o_terme: calc.terme, o_dpa: calc.dpa });
-    } else {
-      patch("o_ddr", ddr);
-    }
-  };
 
   return (
     <div className="ana-spec-block">
@@ -93,17 +84,15 @@ export function ObstAnamnese({
         <ObstCalendrierPanel
           draft={draft}
           onDdrChange={(ddr) => {
-            const calc = calcTermeFromDdr(ddr);
-            if (calc) {
-              onField({ o_ddr: ddr, o_terme: calc.terme, o_dpa: calc.dpa });
-            } else {
-              onField({ o_ddr: ddr });
-            }
+            // La DDR passe par le terme tracé (historisé), source unique du terme.
+            if (ddr) patchDraft(appliquerTerme(draft, { ddr }, "médecin"));
           }}
         />
       )}
 
       {sub === "partogramme" && <ObstPartogramPanel draft={draft} />}
+
+      {sub === "grossesse" && <ObstTermeCard draft={draft} patchDraft={patchDraft} />}
 
       {sub === "grossesse" && (
         <AnaCard title="🤰 Grossesse actuelle" ar="الحمل الحالي">
@@ -119,23 +108,6 @@ export function ObstAnamnese({
             </Field>
             <Field label="IMC pré-grossesse">
               <TextInput type="number" value={draft.imc} onChange={(v) => patch("imc", v)} />
-            </Field>
-            <Field label="DDR">
-              <TextInput type="date" value={draft.o_ddr} onChange={onDdr} />
-            </Field>
-            <Field label="DPA calculé">
-              <TextInput
-                type="date"
-                value={draft.o_dpa}
-                onChange={(v) => patch("o_dpa", v)}
-              />
-            </Field>
-            <Field label="Terme actuel">
-              <TextInput
-                value={draft.o_terme}
-                placeholder="— SA"
-                onChange={(v) => patch("o_terme", v)}
-              />
             </Field>
             <Field label="Type de grossesse">
               <SelectInput
@@ -238,120 +210,7 @@ export function ObstAnamnese({
         />
       )}
 
-      {sub === "surv" && (
-        <AnaCard title="📊 Constantes du jour" ar="قياسات اليوم">
-          <div className="dossier-form-grid triple">
-            <Field label="TA (mmHg)">
-              <TextInput value={draft.o_ta} placeholder="120/80" onChange={(v) => patch("o_ta", v)} />
-            </Field>
-            <Field label="Poids (kg)">
-              <TextInput type="number" value={draft.o_poids} onChange={(v) => patch("o_poids", v)} />
-            </Field>
-            <Field label="Prise de poids totale (kg)">
-              <TextInput type="number" value={draft.o_pdstot} onChange={(v) => patch("o_pdstot", v)} />
-            </Field>
-            <Field label="HU (cm)">
-              <TextInput type="number" value={draft.o_hu} onChange={(v) => patch("o_hu", v)} />
-            </Field>
-            <Field label="Présentation">
-              <SelectInput value={draft.o_pres} onChange={(v) => patch("o_pres", v)} options={O_PRES} />
-            </Field>
-            <Field label="BCF">
-              <PillGroup
-                name="o-bcf"
-                value={draft.o_bcf || "pos"}
-                options={[
-                  { value: "pos", label: "✅ Pos." },
-                  { value: "abs", label: "❌ Abs." },
-                ]}
-                onChange={(v) => patch("o_bcf", v)}
-              />
-            </Field>
-            <Field label="MAF">
-              <PillGroup
-                name="o-maf"
-                value={draft.o_maf || "bien"}
-                options={[
-                  { value: "bien", label: "Bien perçus" },
-                  { value: "dim", label: "Diminués" },
-                  { value: "abs", label: "Absents" },
-                ]}
-                onChange={(v) => patch("o_maf", v)}
-              />
-            </Field>
-            <Field label="Contractions">
-              <PillGroup
-                name="o-cu"
-                value={draft.o_cu ?? ""}
-                options={[
-                  { value: "non", label: "Non" },
-                  { value: "bh", label: "Braxton-Hicks" },
-                  { value: "reg", label: "Régulières" },
-                ]}
-                onChange={(v) => patch("o_cu", v)}
-              />
-            </Field>
-            <Field label="Œdèmes">
-              <PillGroup
-                name="o-oed"
-                value={draft.o_oed ?? ""}
-                options={[
-                  { value: "non", label: "Non" },
-                  { value: "oui", label: "Oui" },
-                  { value: "godet", label: "Godet" },
-                ]}
-                onChange={(v) => patch("o_oed", v)}
-              />
-            </Field>
-          </div>
-          <SectionDivider>Signes d&apos;alarme pré-éclampsie</SectionDivider>
-          <div className="dossier-form-grid triple">
-            <Field label="Bandelette — protéines">
-              <SelectInput
-                value={draft.o_bandelette}
-                onChange={(v) => patch("o_bandelette", v)}
-                options={[
-                  { value: "", label: "— Non testée —" },
-                  { value: "neg", label: "Négative" },
-                  { value: "trace", label: "Traces" },
-                  { value: "1+", label: "1+" },
-                  { value: "2+", label: "2+" },
-                  { value: "3+", label: "3+" },
-                  { value: "4+", label: "4+" },
-                ]}
-              />
-            </Field>
-            <Field label="Céphalées / Troubles visuels">
-              <PillGroup
-                name="o-cephalees"
-                value={draft.o_cephalees ?? ""}
-                options={[
-                  { value: "non", label: "Non" },
-                  { value: "oui", label: "Oui" },
-                ]}
-                onChange={(v) => patch("o_cephalees", v)}
-              />
-            </Field>
-            <Field label="Douleur épigastrique">
-              <PillGroup
-                name="o-epigastre"
-                value={draft.o_epigastre ?? ""}
-                options={[
-                  { value: "non", label: "Non" },
-                  { value: "oui", label: "Oui" },
-                ]}
-                onChange={(v) => patch("o_epigastre", v)}
-              />
-            </Field>
-            <Field label="Douleur thoracique ou dyspnée (miniPIERS)">
-              <PillGroup name="o-thorax-dyspnee" value={draft.o_thorax_dyspnee ?? ""} options={[{ value: "non", label: "Non" }, { value: "oui", label: "Oui" }]} onChange={(v) => patch("o_thorax_dyspnee", v)} />
-            </Field>
-            <Field label="Saignement vaginal avec douleur abdominale (miniPIERS)">
-              <PillGroup name="o-saignement-douleur" value={draft.o_saignement_douleur ?? ""} options={[{ value: "non", label: "Non" }, { value: "oui", label: "Oui" }]} onChange={(v) => patch("o_saignement_douleur", v)} />
-            </Field>
-          </div>
-        </AnaCard>
-      )}
+      {sub === "surv" && <ObstConsultationCard draft={draft} onField={onField} patchDraft={patchDraft} />}
     </div>
   );
 }

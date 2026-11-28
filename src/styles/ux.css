@@ -176,3 +176,24 @@
 .exam-thumbs li { display: grid; gap: 4px; justify-items: center; }
 .exam-thumbs img { width: 96px; height: 72px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); }
 .exam-thumb-remove { font-size: 12px; color: var(--muted); text-decoration: underline; }
+
+/* Terme de la grossesse et consultation prénatale */
+.terme-resume { margin-bottom: 14px; padding: 10px 14px; border-radius: var(--radius-s); background: var(--cream); font-size: 15px; color: var(--ink); }
+.terme-datation, .terme-bases { margin-top: 14px; }
+.terme-datation h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+.terme-datation li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 4px 0; font-size: 14px; }
+.terme-tag { font-size: 12px; font-weight: 700; color: #15703a; }
+.terme-bases table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.terme-bases th, .terme-bases td { padding: 8px; border-bottom: 1px solid var(--border); text-align: left; }
+.terme-bases th { font-size: 12px; color: var(--muted); font-weight: 600; }
+.terme-ecart { margin-top: 8px; font-weight: 600; color: #9a3412; }
+[data-theme="dark"] .terme-ecart { color: #fdba74; }
+.terme-choix { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; margin-top: 10px; }
+.consult-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; font-size: 15px; }
+.champ-etat { display: flex; gap: 6px; align-items: center; }
+.champ-etat > :first-child { flex: 1; min-width: 0; }
+.etat-toggle { flex: none; min-height: 36px; padding: 0 10px; border: 1px solid var(--border-teal); border-radius: 999px; font-size: 12px; color: var(--ink-mid); background: var(--surface); }
+.etat-toggle.on { background: #4b5563; border-color: #4b5563; color: #fff; font-weight: 600; }
+.saisie-alerte { margin-top: 6px; font-size: 13px; font-weight: 600; color: #b91c1c; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+[data-theme="dark"] .saisie-alerte { color: #fca5a5; }
+.consult-note { margin-top: 10px; font-size: 13px; }

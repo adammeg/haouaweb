@@ -17,6 +17,7 @@ import type { Donnees, Episode, EpisodeEvenement, PatientWorkflow, TypeEpisode, 
 const IGNORES = new Set<string>([
   "id", "lastSaved", "updatedAt", "createdAt", "socleLog", "socleConfirmedAt", "socleMigrated", "examens",
   "hawaeIaHistory", "hawaeAssistResultJson", "hawaeAssistAt", "ordonnanceLines", "ordonnanceNote", "ordonnanceValidite",
+  "o_terme_obst", "etatsChamps",
 ]);
 
 const vide = (v: unknown) => v === undefined || v === null || (typeof v === "string" && !v.trim()) || (Array.isArray(v) && !v.length);
@@ -60,6 +61,11 @@ function donneesEpisode(d: PatientSnapshot, type: TypeEpisode, le: string): Donn
     if (def.episode !== type) continue;
     const v = lireChampHistorique(def, d);
     if (v !== undefined) out[def.id] = valeur(v, le, def.unite);
+    else {
+      // « Non fait » / « non applicable » : valeur explicite, distincte de l'absence de valeur.
+      const etat = d.etatsChamps?.[def.id];
+      if (etat && etat !== "renseigne") out[def.id] = { v: null, etat, origine: "saisie", le, par: "dossier" };
+    }
   }
   const socle = new Set<string>(SOCLE_KEYS);
   for (const [k, v] of Object.entries(d)) {
@@ -83,6 +89,8 @@ export type Derivation = {
   evenements: Omit<EpisodeEvenement, "version">[];
   /** Empreinte du dossier source : la double écriture ne réécrit que ce qui a changé. */
   empreinte: string;
+  /** « dossier » : terme tracé saisi par le médecin (fait foi) ; « reprise » : terme déduit de l'ancienne DDR. */
+  termeSource: "dossier" | "reprise" | null;
 };
 
 export function deriver(doctorId: string, d: PatientSnapshot, historique: ConsultationEntry[] = []): Derivation {
@@ -99,7 +107,13 @@ export function deriver(doctorId: string, d: PatientSnapshot, historique: Consul
     donnees: donneesEpisode(d, type, le),
     ...(type === "gynecologie" && d.motif ? { motif: d.motif } : {}),
   };
-  if (type === "obstetrique" && !vide(d.o_ddr)) {
+  let termeSource: Derivation["termeSource"] = null;
+  if (type === "obstetrique" && d.o_terme_obst) {
+    // Terme tracé saisi dans le dossier : il fait foi.
+    episode.terme = d.o_terme_obst;
+    termeSource = "dossier";
+  } else if (type === "obstetrique" && !vide(d.o_ddr)) {
+    termeSource = "reprise";
     // Reprise : terme sur la DDR saisie ; certitude inconnue tant que le médecin ne l'a pas précisée.
     episode.terme = creerTerme(
       { ddr: String(d.o_ddr), ddrCertitude: "inconnue", conception: /fiv|icsi|iac|iad/i.test(d.o_concept ?? "") ? "pma" : "spontanee", retenu: "ddr" },
@@ -124,7 +138,7 @@ export function deriver(doctorId: string, d: PatientSnapshot, historique: Consul
   }
   const patient = { doctorId, patientId: d.id, sexe: "F" as const, socle: donneesSocle(d, le), createdAt: d.createdAt ?? le, updatedAt: le };
   const empreinte = createHash("sha256").update(JSON.stringify([d, historique])).digest("hex").slice(0, 32);
-  return { patient, episode, evenements, empreinte };
+  return { patient, episode, evenements, empreinte, termeSource };
 }
 
 /** Différences de valeurs entre deux versions (la date et l'auteur de reprise ne sont pas des changements). */

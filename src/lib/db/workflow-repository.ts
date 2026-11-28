@@ -67,9 +67,11 @@ export async function synchroniserWorkflow(
       if (options.simulation) continue;
 
       // Le terme garde son historique : une reprise ne réécrit pas un terme déjà modifié par le médecin.
-      const terme = ancienEpisode?.terme && ancienEpisode.terme.historique?.some((h: { par: string }) => h.par !== "reprise")
-        ? ancienEpisode.terme
-        : r.episode.terme;
+      const terme = r.termeSource === "dossier"
+        ? r.episode.terme
+        : ancienEpisode?.terme && ancienEpisode.terme.historique?.some((h: { par: string }) => h.par !== "reprise")
+          ? ancienEpisode.terme
+          : r.episode.terme;
       await db.collection("patients").updateOne(
         { _id: pid as never },
         { $set: { ...r.patient, empreinte: r.empreinte }, $inc: { version: 1 } },

@@ -1,3 +1,4 @@
+import type { EtatValeur, TermeObstetrical } from "@/lib/workflow/types";
 /** Aligné sur la logique HawaeMD (spécialités + dossier clinique). */
 
 export type Specialty = "gyn" | "obst" | "inf";
@@ -381,6 +382,10 @@ export interface PatientSnapshot {
   g_leuco_signes?: string;
   g_grossesse_possible?: string;
   g_symptomes_cycle?: string;
+  /** Terme obstétrical tracé (refonte du workflow) : source de vérité du terme de la grossesse. */
+  o_terme_obst?: TermeObstetrical;
+  /** États explicites des champs du registre (« non fait », « non applicable »), par identifiant de champ. */
+  etatsChamps?: Record<string, EtatValeur>;
   /** Longueur cranio-caudale (mm), écho de datation. */
   o_lcc?: string;
 }

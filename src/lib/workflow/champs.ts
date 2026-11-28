@@ -47,13 +47,33 @@ export const CHAMPS_OBSTETRIQUE: DefinitionChamp[] = [
   },
   { id: "poids_kg", libelle: "Poids", type: "nombre", unite: "kg", plage: { min: 30, max: 250 }, episode: "obstetrique", champsHistoriques: ["ec_poids", "o_poids"], assist: "weight_kg", repriseDerniereValeur: true, critere: { recommandePour: ["consultation_prenatale"] } },
   { id: "hauteur_uterine_cm", libelle: "Hauteur utérine", type: "nombre", unite: "cm", plage: { min: 5, max: 50 }, episode: "obstetrique", champsHistoriques: ["ec_hu", "o_hu"], critere: { recommandePour: ["consultation_prenatale"] } },
-  { id: "bcf_bpm", libelle: "BCF", type: "nombre", unite: "bpm", plage: { min: 60, max: 220 }, episode: "obstetrique", champsHistoriques: ["ec_bcf", "o_bcf"], critere: { recommandePour: ["consultation_prenatale"] } },
-  { id: "maf", libelle: "Mouvements actifs fœtaux", type: "choix", options: OUI_NON, episode: "obstetrique", champsHistoriques: ["o_maf"] },
-  { id: "proteinurie_bandelette", libelle: "Bandelette urinaire : protéines", type: "texte", episode: "obstetrique", champsHistoriques: ["o_bandelette"], assist: "dipstick_protein", rag: { domaine: "OBST", pathologies: ["OB-20"] } },
-  { id: "oedemes", libelle: "Œdèmes", type: "choix", episode: "obstetrique", champsHistoriques: ["o_oed"] },
+  {
+    id: "bcf", libelle: "BCF", type: "choix", episode: "obstetrique", champsHistoriques: ["o_bcf"],
+    options: [{ value: "pos", label: "Perçus" }, { value: "abs", label: "Absents" }], critere: { recommandePour: ["consultation_prenatale"] },
+  },
+  { id: "bcf_bpm", libelle: "Fréquence cardiaque fœtale", type: "nombre", unite: "bpm", plage: { min: 60, max: 220 }, episode: "obstetrique", champsHistoriques: ["ec_bcf"] },
+  {
+    id: "maf", libelle: "Mouvements actifs fœtaux", type: "choix", episode: "obstetrique", champsHistoriques: ["o_maf"],
+    options: [{ value: "bien", label: "Bien perçus" }, { value: "dim", label: "Diminués" }, { value: "abs", label: "Absents" }],
+    critere: { recommandePour: ["consultation_prenatale"] },
+  },
+  {
+    id: "proteinurie_bandelette", libelle: "Bandelette urinaire : protéines", type: "choix", episode: "obstetrique", champsHistoriques: ["o_bandelette"],
+    options: ["neg", "trace", "1+", "2+", "3+", "4+"].map((v) => ({ value: v, label: v === "neg" ? "Négative" : v === "trace" ? "Traces" : v })),
+    assist: "dipstick_protein", critere: { recommandePour: ["consultation_prenatale"] }, rag: { domaine: "OBST", pathologies: ["OB-20"] },
+  },
+  {
+    id: "oedemes", libelle: "Œdèmes", type: "choix", episode: "obstetrique", champsHistoriques: ["o_oed"],
+    options: [{ value: "non", label: "Non" }, { value: "oui", label: "Oui" }, { value: "godet", label: "Godet" }],
+  },
   { id: "cephalees_troubles_visuels", libelle: "Céphalées / troubles visuels", type: "choix", options: OUI_NON, episode: "obstetrique", champsHistoriques: ["o_cephalees"], assist: "headache_visual", rag: { domaine: "OBST", scores: ["miniPIERS"] } },
   { id: "douleur_epigastrique", libelle: "Douleur épigastrique", type: "choix", options: OUI_NON, episode: "obstetrique", champsHistoriques: ["o_epigastre"], assist: "epigastric_pain", rag: { domaine: "OBST", scores: ["miniPIERS"] } },
-  { id: "contractions", libelle: "Contractions", type: "choix", episode: "obstetrique", champsHistoriques: ["o_cu"] },
+  {
+    id: "contractions", libelle: "Contractions", type: "choix", episode: "obstetrique", champsHistoriques: ["o_cu"],
+    options: [{ value: "non", label: "Non" }, { value: "bh", label: "Braxton-Hicks" }, { value: "reg", label: "Régulières" }],
+  },
+  { id: "douleur_thoracique_dyspnee", libelle: "Douleur thoracique ou dyspnée", type: "choix", options: OUI_NON, episode: "obstetrique", champsHistoriques: ["o_thorax_dyspnee"], assist: "chest_pain_dyspnoea", rag: { domaine: "OBST", scores: ["miniPIERS"] } },
+  { id: "saignement_douleur", libelle: "Saignement vaginal avec douleur abdominale", type: "choix", options: OUI_NON, episode: "obstetrique", champsHistoriques: ["o_saignement_douleur"], assist: "vaginal_bleeding_abdominal_pain", rag: { domaine: "OBST", scores: ["miniPIERS"] } },
   { id: "presentation", libelle: "Présentation", type: "choix", episode: "obstetrique", champsHistoriques: ["ec_presentation", "o_pres"] },
 ];
 

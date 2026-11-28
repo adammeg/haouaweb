@@ -20,6 +20,7 @@ import {
   planSocleMigration,
 } from "@/lib/dossier/socle";
 import { projectLatest } from "@/lib/dossier/examens";
+import { synchroniserTermeDossier } from "@/lib/workflow/terme-dossier";
 
 const AVATAR_COLORS = [
   "#0d6e6e",
@@ -106,6 +107,12 @@ export function withSocleMigrated(p: PatientSnapshot): PatientSnapshot {
   }
   if (!conflicts.length) next.socleMigrated = "1";
   return next;
+}
+
+/** Le terme et les champs historiques qui en dépendent sont recalculés pour le jour de l'ouverture du dossier. */
+function withTermeAJour(p: PatientSnapshot): PatientSnapshot {
+  const patch = synchroniserTermeDossier(p);
+  return Object.keys(patch).length ? { ...p, ...patch } : p;
 }
 
 function emptyDraft(id: string): PatientSnapshot {
@@ -213,7 +220,7 @@ export const useHawaeStore = create<HawaeState>()(
         if (!p) return;
         set({
           currentPatientId: id,
-          draft: withSocleMigrated(p),
+          draft: withTermeAJour(withSocleMigrated(p)),
         });
       },
 
