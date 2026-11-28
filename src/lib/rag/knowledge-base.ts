@@ -15,6 +15,7 @@ import { P23_OBST_B_KB } from "./knowledge-base-p23-obst-b";
 import { P23_OBST_C_KB } from "./knowledge-base-p23-obst-c";
 import { P23_ONCO_PMA_KB } from "./knowledge-base-p23-onco-pma";
 import type { SourceScope } from "./referentiel-annexes";
+import type { ClinicalDocument, ClinicalUnit } from "./clinical/responder";
 
 export type RagDomain = "OBST" | "GYN" | "PMA";
 
@@ -31,8 +32,13 @@ export type RagReference = {
 
 export type RagChunk = {
   id: string;
-  /** "orientation" : fiche générée depuis le référentiel, sans contenu clinique. Absent = fiche de synthèse. */
-  kind?: "synthese" | "orientation";
+  /**
+   * "orientation" : fiche générée depuis le référentiel, sans contenu clinique. Absent = fiche de synthèse (non validée).
+   * "recommandation_publiee" / "extrait_verifie" : base clinique vérifiée (hawaemd_rag), texte cité tel que publié.
+   */
+  kind?: "synthese" | "orientation" | "recommandation_publiee" | "extrait_verifie";
+  /** Présent pour la base clinique vérifiée : unité d'origine et document source. */
+  verified?: { unit: ClinicalUnit; document?: ClinicalDocument };
   /** Contrôle de version de la source : date ISO et initiales du relecteur, renseignés à la relecture. */
   verifiedAt?: string;
   verifiedBy?: string;

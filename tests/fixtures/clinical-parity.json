@@ -1,0 +1,3457 @@
+{
+ "version": {
+  "generatedAt": "2026-11-28T01:13:43Z",
+  "ragCommit": "a60d821",
+  "inputs": {
+   "recommendations.jsonl": "49d40cdcb0a74142f846b947db834bbad144a692c336ddfe97949812e70aedb4",
+   "clinical_chunks.jsonl": "8a733dde863a37924596eb4673440b04d961464b6eb93879313d08e9e12309fb",
+   "source_documents.jsonl": "636ffe343885da0fa19751cb4d7c9983f54b393ce9c90dcdc8ae9db1037cb976",
+   "clinical_review.json": "e976d45a21763c2a450f7f8a1b036e9cd2cbdd7dc8cb6282350290b4a1713a68"
+  },
+  "lexicon": "57f69a5506fd3cd18206db85fd70252c7270720c14dbadb244efa0b765ff451d",
+  "counts": {
+   "units": 8739,
+   "recommendations": 7701,
+   "information": 1038,
+   "documents": 144
+  }
+ },
+ "answers": [
+  {
+   "q": "Quelle dose d'aspirine pour prévenir la prééclampsie ?",
+   "status": "ok",
+   "items": [
+    "TURNER-2024-R4.35",
+    "WHO-PE-ECLAMPSIA-2011-R02",
+    "WHO-PE-ECLAMPSIA-2011-R03",
+    "ESC-CVD-PREG-2025-RT13-03",
+    "ACOG-OCC11-2022-R02",
+    "CNGOF-RCIU-2013-S122"
+   ],
+   "expected": [
+    "ESC-CVD-PREG-2025-RT13-03"
+   ],
+   "doc": "ESC-CVD-PREG-2025"
+  },
+  {
+   "q": "Faut-il de l'aspirine pendant la stimulation ovarienne en FIV ?",
+   "status": "ok",
+   "items": [
+    "ESHRE-OS-2025-R052"
+   ],
+   "expected": [
+    "ESHRE-OS-2025-R052"
+   ],
+   "doc": "ESHRE-OS-2025"
+  },
+  {
+   "q": "Quels marqueurs pour prédire la réponse à la stimulation ovarienne ?",
+   "status": "ok",
+   "items": [
+    "ESHRE-OS-2025-R001",
+    "ESHRE-OS-2025-R002"
+   ],
+   "expected": [
+    "ESHRE-OS-2025-R001",
+    "ESHRE-OS-2025-R002"
+   ],
+   "doc": "ESHRE-OS-2025"
+  },
+  {
+   "q": "Combien d'embryons transférer en FIV selon l'âge ?",
+   "status": "ok",
+   "items": [
+    "NICE-NG257-2026-1.49.7",
+    "NICE-NG257-2026-1.49.6",
+    "NICE-NG257-2026-F2",
+    "NICE-NG257-2026-1.18.2",
+    "ISUOG-TWIN-2025-S01-04",
+    "NICE-NG257-2026-1.49.2",
+    "NICE-NG257-2026-1.49.11",
+    "NICE-NG257-2026-1.49.8"
+   ],
+   "expected": [
+    "NICE-NG257-2026-1.49.6",
+    "NICE-NG257-2026-1.49.9"
+   ],
+   "doc": "NICE-NG257-2026"
+  },
+  {
+   "q": "Que faire si le spermogramme est anormal ?",
+   "status": "ok",
+   "items": [
+    "NICE-NG257-2026-1.17.3",
+    "NICE-NG257-2026-1.17.5",
+    "NICE-NG257-2026-1.50.2",
+    "ESHRE-LAB-2026-T20-01",
+    "NICE-NG235-2026-1.11.4"
+   ],
+   "expected": [
+    "NICE-NG257-2026-1.17.3",
+    "NICE-NG257-2026-1.17.1"
+   ],
+   "doc": "NICE-NG257-2026"
+  },
+  {
+   "q": "Exploration tubaire chez une femme infertile : hystérosalpingographie ?",
+   "status": "ok",
+   "items": [
+    "NICE-NG257-2026-1.18.14",
+    "NICE-NG257-2026-1.18.13",
+    "ESHRE-RPL-2022-R35"
+   ],
+   "expected": [
+    "WHO-INF-2025-14",
+    "NICE-NG257-2026-1.18.13",
+    "NICE-NG257-2026-1.18.14"
+   ],
+   "doc": "WHO-INF-2025"
+  },
+  {
+   "q": "Létrozole ou clomifène dans le SOPK ?",
+   "status": "ok",
+   "items": [
+    "PCOS-INTL-2023-5.4.5.1",
+    "PCOS-INTL-2023-5.4.5.2",
+    "WHO-INF-2025-22",
+    "WHO-INF-2025-26",
+    "WHO-INF-2025-25",
+    "PCOS-INTL-2023-5-PP5",
+    "WHO-INF-2025-23"
+   ],
+   "expected": [
+    "WHO-INF-2025-22",
+    "WHO-INF-2025-23"
+   ],
+   "doc": "WHO-INF-2025"
+  },
+  {
+   "q": "Règles d'identification des gamètes au laboratoire de FIV",
+   "status": "ok",
+   "items": [
+    "ESHRE-LAB-2026-T24-04",
+    "ESHRE-LAB-2026-T11-07",
+    "ESHRE-LAB-2026-T11-01",
+    "ESHRE-LAB-2026-T11-08",
+    "ESHRE-LAB-2026-T11-06",
+    "ESHRE-LAB-2026-T11-02",
+    "ESHRE-LAB-2026-T11-04",
+    "ESHRE-LAB-2026-T11-03"
+   ],
+   "expected": [
+    "ESHRE-LAB-2026-T11-05",
+    "ESHRE-LAB-2026-T11-07"
+   ],
+   "doc": "ESHRE-LAB-2026"
+  },
+  {
+   "q": "Azoospermie le jour de la ponction ovocytaire",
+   "status": "ok",
+   "items": [
+    "ESHRE-LAB-2026-T21-10"
+   ],
+   "expected": [
+    "ESHRE-LAB-2026-T21-10"
+   ],
+   "doc": "ESHRE-LAB-2026"
+  },
+  {
+   "q": "Objectif d'HbA1c en préconceptionnel chez une diabétique",
+   "status": "ok",
+   "items": [
+    "CNGOF-SFD-DIAB-PREEXIST-2025-T2"
+   ],
+   "expected": [
+    "CNGOF-SFD-DIAB-PREEXIST-2025-P1.1",
+    "CNGOF-SFD-DIAB-PREEXIST-2025-T2"
+   ],
+   "doc": "CNGOF-SFD-DIAB-PREEXIST-2025"
+  },
+  {
+   "q": "Aspirine chez la femme enceinte diabétique de type 1",
+   "status": "ok",
+   "items": [
+    "CNGOF-SFD-DIAB-PREEXIST-2025-P2.5"
+   ],
+   "expected": [
+    "CNGOF-SFD-DIAB-PREEXIST-2025-P2.5"
+   ],
+   "doc": "CNGOF-SFD-DIAB-PREEXIST-2025"
+  },
+  {
+   "q": "Quand déterminer la chorionicité d'une grossesse gémellaire ?",
+   "status": "ok",
+   "items": [
+    "ISUOG-TWIN-2025-S02-03",
+    "ISUOG-TWIN-2025-S02-01",
+    "ISUOG-TWIN-2025-S02-04"
+   ],
+   "expected": [
+    "ISUOG-TWIN-2025-S02-01"
+   ],
+   "doc": "ISUOG-TWIN-2025"
+  },
+  {
+   "q": "Fréquence des échographies pour dépister le syndrome transfuseur-transfusé chez les jumeaux monochoriaux",
+   "status": "ok",
+   "items": [
+    "ISUOG-TWIN-2025-S19-01",
+    "ISUOG-TWIN-2025-S04-02"
+   ],
+   "expected": [
+    "ISUOG-TWIN-2025-S04-02"
+   ],
+   "doc": "ISUOG-TWIN-2025"
+  },
+  {
+   "q": "Apport en iode recommandé pendant la grossesse et l'allaitement",
+   "status": "ok",
+   "items": [
+    "ATA-THYROID-PREG-2026-RT03-01",
+    "ATA-THYROID-PREG-2026-RT03-02"
+   ],
+   "expected": [
+    "ATA-THYROID-PREG-2026-RT03-01"
+   ],
+   "doc": "ATA-THYROID-PREG-2026"
+  },
+  {
+   "q": "Basedow sous méthimazole avec projet de grossesse",
+   "status": "ok",
+   "items": [
+    "ATA-THYROID-PREG-2026-RT14-03"
+   ],
+   "expected": [
+    "ATA-THYROID-PREG-2026-RT14-03"
+   ],
+   "doc": "ATA-THYROID-PREG-2026"
+  },
+  {
+   "q": "Seuil de TSH au premier trimestre sans intervalle de référence du laboratoire",
+   "status": "ok",
+   "items": [
+    "ATA-THYROID-PREG-2026-RT01-03",
+    "ATA-THYROID-PREG-2026-RT01-02"
+   ],
+   "expected": [
+    "ATA-THYROID-PREG-2026-RT01-03"
+   ],
+   "doc": "ATA-THYROID-PREG-2026"
+  },
+  {
+   "q": "Les anticoagulants oraux directs sont-ils autorisés pendant la grossesse ?",
+   "status": "ok",
+   "items": [
+    "ESC-CVD-PREG-2025-RT04-01"
+   ],
+   "expected": [
+    "ESC-CVD-PREG-2025-RT04-01"
+   ],
+   "doc": "ESC-CVD-PREG-2025"
+  },
+  {
+   "q": "Thromboprophylaxie en cas de déficit en antithrombine pendant la grossesse",
+   "status": "ok",
+   "items": [
+    "ESC-CVD-PREG-2025-T13"
+   ],
+   "expected": [
+    "ESC-CVD-PREG-2025-T13"
+   ],
+   "doc": "ESC-CVD-PREG-2025"
+  },
+  {
+   "q": "Dose préventive d'énoxaparine pendant la grossesse",
+   "status": "ok",
+   "items": [
+    "ESC-CVD-PREG-2025-T11",
+    "ESHRE-RPL-2022-R45",
+    "ESC-CVD-PREG-2025-RT11-01",
+    "ESC-CVD-PREG-2025-RT07-02"
+   ],
+   "expected": [
+    "ESC-CVD-PREG-2025-T11"
+   ],
+   "doc": "ESC-CVD-PREG-2025"
+  },
+  {
+   "q": "Classification mWHO 2.0 du risque maternel des cardiopathies",
+   "status": "ok",
+   "items": [
+    "ESC-CVD-PREG-2025-T6-3",
+    "ESC-CVD-PREG-2025-T6-4"
+   ],
+   "expected": [
+    "ESC-CVD-PREG-2025-T6-1",
+    "ESC-CVD-PREG-2025-T6-2",
+    "ESC-CVD-PREG-2025-T6-3",
+    "ESC-CVD-PREG-2025-T6-4",
+    "ESC-CVD-PREG-2025-RT01-01"
+   ],
+   "doc": "ESC-CVD-PREG-2025"
+  },
+  {
+   "q": "Facteurs de risque de prééclampsie",
+   "status": "ok",
+   "items": [
+    "ESC-CVD-PREG-2025-T15",
+    "WHO-PE-ECLAMPSIA-2011-R02",
+    "WHO-PE-ECLAMPSIA-2011-R17",
+    "WHO-PE-ECLAMPSIA-2011-R01",
+    "CNGOF-RCIU-2013-S019",
+    "NICE-NG235-2026-T7",
+    "NICE-NG235-2026-1.10.29",
+    "ESC-CVD-PREG-2025-RT13-03"
+   ],
+   "expected": [
+    "ESC-CVD-PREG-2025-T15",
+    "ESC-CVD-PREG-2025-RT13-03"
+   ],
+   "doc": "ESC-CVD-PREG-2025"
+  },
+  {
+   "q": "Ganglion sentinelle dans le cancer de l'endomètre",
+   "status": "ok",
+   "items": [
+    "ESGO-ESTRO-ESP-EC-2025-R029",
+    "CNGOF-COL-2025-PICO042-1",
+    "ESGO-ESTRO-ESP-EC-2025-R030",
+    "ESGO-ESTRO-ESP-EC-2025-R066",
+    "ESGO-ESTRO-ESP-EC-2025-R064",
+    "ESGO-ESTRO-ESP-EC-2025-R031",
+    "ESGO-ESTRO-ESP-EC-2025-R034",
+    "ESGO-ESTRO-ESP-EC-2025-R069"
+   ],
+   "expected": [
+    "ESGO-ESTRO-ESP-EC-2025-R029",
+    "ESGO-ESTRO-ESP-EC-2025-R030"
+   ],
+   "doc": "ESGO-ESTRO-ESP-EC-2025"
+  },
+  {
+   "q": "Dépistage du syndrome de Lynch dans le cancer de l'endomètre",
+   "status": "ok",
+   "items": [
+    "MANCHESTER-LYNCH-2019-B1-01",
+    "MANCHESTER-LYNCH-2019-B1-02",
+    "MANCHESTER-LYNCH-2019-B1-03",
+    "ESGO-ESTRO-ESP-EC-2025-R005",
+    "ESGO-ESTRO-ESP-EC-2025-R004",
+    "MANCHESTER-LYNCH-2019-B2-06",
+    "MANCHESTER-LYNCH-2019-B2-13",
+    "MANCHESTER-LYNCH-2019-B2-15"
+   ],
+   "expected": [
+    "ESGO-ESTRO-ESP-EC-2025-R004",
+    "ESGO-ESTRO-ESP-EC-2025-R005"
+   ],
+   "doc": "ESGO-ESTRO-ESP-EC-2025"
+  },
+  {
+   "q": "Groupe de risque d'un cancer de l'endomètre stade IB MMRd",
+   "status": "ok",
+   "items": [
+    "ESGO-ESTRO-ESP-EC-2025-RG-FIG3"
+   ],
+   "expected": [
+    "ESGO-ESTRO-ESP-EC-2025-RG-FIG3",
+    "ESGO-ESTRO-ESP-EC-2025-RG-DEF",
+    "ESGO-ESTRO-ESP-EC-2025-R044"
+   ],
+   "doc": "ESGO-ESTRO-ESP-EC-2025"
+  },
+  {
+   "q": "Conisation diagnostique dans le cancer du col stade IA2",
+   "status": "ok",
+   "items": [
+    "CNGOF-COL-2025-PICO011-1",
+    "CNGOF-COL-2025-PICO012-1",
+    "CNGOF-COL-2025-PICO013-1",
+    "CNGOF-COL-2025-PICO085-2",
+    "CNGOF-COL-2025-PICO017-1",
+    "CNGOF-COL-2025-PICO018-1",
+    "CNGOF-COL-2025-PICO016-1",
+    "CNGOF-COL-2025-PICO015-1"
+   ],
+   "expected": [
+    "CNGOF-COL-2025-PICO011-1"
+   ],
+   "doc": "CNGOF-COL-2025"
+  },
+  {
+   "q": "Œstrogènes vaginaux pour les symptômes génito-urinaires de la ménopause",
+   "status": "ok",
+   "items": [
+    "DIV-IMS2025-NG23-11",
+    "NICE-NG23-2026-1.5.13",
+    "IMS-MENOPAUSE-2025-S5-11",
+    "NICE-NG23-2026-1.5.9",
+    "IMS-MENOPAUSE-2025-S5-28",
+    "NICE-NG23-2026-1.5.7",
+    "NICE-NG23-2026-1.5.10",
+    "NICE-NG23-2026-1.5.6"
+   ],
+   "expected": [
+    "NICE-NG23-2026-1.5.5",
+    "IMS-MENOPAUSE-2025-S5-10",
+    "IMS-MENOPAUSE-2025-S5-46",
+    "NICE-NG23-2026-1.5.6",
+    "NICE-NG23-2026-1.5.7",
+    "IMS-MENOPAUSE-2025-S5-11"
+   ],
+   "doc": "NICE-NG23-2026"
+  },
+  {
+   "q": "Dosage de la FSH pour confirmer la ménopause",
+   "status": "ok",
+   "items": [
+    "DIV-IMS2025-NG23-02",
+    "DIV-IMS2025-NG23-01",
+    "NICE-NG23-2026-1.3.6",
+    "IMS-MENOPAUSE-2025-S2-06",
+    "ESHRE-POI-2024-T7.2"
+   ],
+   "expected": [
+    "NICE-NG23-2026-1.3.6",
+    "NICE-NG23-2026-1.3.5"
+   ],
+   "doc": "NICE-NG23-2026"
+  },
+  {
+   "q": "Risque de cancer du sein sous THM combiné",
+   "status": "ok",
+   "items": [
+    "NICE-NG23-2026-T1-R02",
+    "NICE-NG23-2026-T1-R03",
+    "IMS-MENOPAUSE-2025-S12-09",
+    "IMS-MENOPAUSE-2025-S12-07",
+    "IMS-MENOPAUSE-2025-S12-05"
+   ],
+   "expected": [
+    "NICE-NG23-2026-T1-R02",
+    "IMS-MENOPAUSE-2025-S12-07",
+    "IMS-MENOPAUSE-2025-S12-11"
+   ],
+   "doc": "NICE-NG23-2026"
+  },
+  {
+   "q": "Hormones bioidentiques magistrales à la ménopause",
+   "status": "ok",
+   "items": [
+    "IMS-MENOPAUSE-2025-S25-01",
+    "IMS-MENOPAUSE-2025-S25-02",
+    "IMS-MENOPAUSE-2025-S25-03",
+    "IMS-MENOPAUSE-2025-S25-04",
+    "IMS-MENOPAUSE-2025-S25-05",
+    "IMS-MENOPAUSE-2025-S25-06"
+   ],
+   "expected": [
+    "IMS-MENOPAUSE-2025-S25-01"
+   ],
+   "doc": "IMS-MENOPAUSE-2025"
+  },
+  {
+   "q": "Testostérone pour la baisse du désir sexuel après la ménopause",
+   "status": "ok",
+   "items": [
+    "DIV-IMS2025-NG23-06"
+   ],
+   "expected": [
+    "IMS-MENOPAUSE-2025-S5-41",
+    "IMS-MENOPAUSE-2025-S20-03",
+    "NICE-NG23-2026-1.5.25",
+    "DIV-IMS2025-NG23-06"
+   ],
+   "doc": "IMS-MENOPAUSE-2025"
+  },
+  {
+   "q": "Fezolinetant pour les bouffées de chaleur",
+   "status": "ok",
+   "items": [
+    "DIV-IMS2025-NG23-08",
+    "IMS-MENOPAUSE-2025-S4b-04",
+    "NICE-NG23-2026-1.5.3"
+   ],
+   "expected": [
+    "IMS-MENOPAUSE-2025-S4b-04",
+    "NICE-NG23-2026-1.5.3",
+    "DIV-IMS2025-NG23-08"
+   ],
+   "doc": "IMS-MENOPAUSE-2025"
+  },
+  {
+   "q": "Comment obtenir le plan 7 de la méthode 20 + 2 plans en échographie ?",
+   "status": "ok",
+   "items": [
+    "ISUOG-20PLUS2-2025-K-Plane7",
+    "ISUOG-20PLUS2-2025-K-Plane8",
+    "ISUOG-20PLUS2-2025-Plane7",
+    "ISUOG-20PLUS2-2025-Plane8",
+    "ISUOG-20PLUS2-2025-Plane6",
+    "ISUOG-20PLUS2-2025-Plane5",
+    "ISUOG-20PLUS2-2025-Plane4",
+    "ISUOG-20PLUS2-2025-Plane9"
+   ],
+   "expected": [
+    "ISUOG-20PLUS2-2025-Plane7"
+   ],
+   "doc": "ISUOG-20PLUS2-2025"
+  },
+  {
+   "q": "Méthotrexate pour une grossesse extra-utérine : quelles conditions ?",
+   "status": "ok",
+   "items": [
+    "NICE-NG126-2026-1.15.3",
+    "NICE-NG126-2026-1.15.4",
+    "NICE-NG126-2026-1.15.1",
+    "NICE-NG126-2026-1.17.3",
+    "NICE-NG126-2026-1.15.2"
+   ],
+   "expected": [
+    "NICE-NG126-2026-1.15.1",
+    "NICE-NG126-2026-1.15.2"
+   ],
+   "doc": "NICE-NG126-2026"
+  },
+  {
+   "q": "Traitement médical d'une fausse couche : mifépristone et misoprostol",
+   "status": "ok",
+   "items": [
+    "NICE-NG126-2026-1.11.1",
+    "WHO-ABORTION-CARE-2022-R31",
+    "WHO-ABORTION-CARE-2022-R32",
+    "WHO-ABORTION-CARE-2022-R29"
+   ],
+   "expected": [
+    "NICE-NG126-2026-1.11.1"
+   ],
+   "doc": "NICE-NG126-2026"
+  },
+  {
+   "q": "Prophylaxie anti-D après une fausse couche",
+   "status": "ok",
+   "items": [
+    "NICE-NG126-2026-1.18.3",
+    "NICE-NG126-2026-1.18.2",
+    "NICE-NG126-2026-1.18.1",
+    "NICE-NG126-2026-1.18.5",
+    "NICE-NG126-2026-1.18.4"
+   ],
+   "expected": [
+    "NICE-NG126-2026-1.18.1",
+    "NICE-NG126-2026-1.18.2"
+   ],
+   "doc": "NICE-NG126-2026"
+  },
+  {
+   "q": "Antibiotique en cas de rupture prématurée des membranes avant terme",
+   "status": "ok",
+   "items": [
+    "NICE-NG25-2022-1.3.2",
+    "NICE-NG25-2022-1.3.3",
+    "NICE-NG25-2022-1.3.1",
+    "NICE-NG25-2022-1.4.4",
+    "NICE-NG25-2022-1.4.3",
+    "NICE-NG25-2022-1.4.2",
+    "NICE-NG25-2022-1.4.1"
+   ],
+   "expected": [
+    "NICE-NG25-2022-1.4.1"
+   ],
+   "doc": "NICE-NG25-2022"
+  },
+  {
+   "q": "Progestérone vaginale ou cerclage pour prévenir l'accouchement prématuré",
+   "status": "ok",
+   "items": [
+    "NICE-NG25-2022-1.2.5",
+    "NICE-NG25-2022-1.2.3",
+    "NICE-NG25-2022-1.2.2",
+    "NICE-NG25-2022-1.2.1",
+    "NICE-NG25-2022-1.2.4"
+   ],
+   "expected": [
+    "NICE-NG25-2022-1.2.1",
+    "NICE-NG25-2022-1.2.2"
+   ],
+   "doc": "NICE-NG25-2022"
+  },
+  {
+   "q": "Sulfate de magnésium pour la neuroprotection foetale",
+   "status": "ok",
+   "items": [
+    "NICE-NG25-2022-1.10.3",
+    "NICE-NG25-2022-1.10.2",
+    "NICE-NG25-2022-1.10.1",
+    "NICE-NG25-2022-1.1.2"
+   ],
+   "expected": [
+    "NICE-NG25-2022-1.10.1",
+    "NICE-NG25-2022-1.10.2",
+    "NICE-NG25-2022-1.10.3"
+   ],
+   "doc": "NICE-NG25-2022"
+  },
+  {
+   "q": "Utérotonique en cas d'hémorragie du post-partum par atonie utérine",
+   "status": "ok",
+   "items": [
+    "NICE-NG235-2026-T12",
+    "NICE-NG235-2026-1.10.33",
+    "WHO-PPH-BUNDLE-2023-R2",
+    "NICE-NG235-2026-1.10.29"
+   ],
+   "expected": [
+    "NICE-NG235-2026-T12"
+   ],
+   "doc": "NICE-NG235-2026"
+  },
+  {
+   "q": "Choix de l'utérotonique pour la délivrance dirigée",
+   "status": "ok",
+   "items": [
+    "NICE-NG235-2026-1.10.9",
+    "NICE-NG235-2026-1.10.14",
+    "NICE-NG235-2026-T12"
+   ],
+   "expected": [
+    "NICE-NG235-2026-1.10.9",
+    "NICE-NG235-2026-T12"
+   ],
+   "doc": "NICE-NG235-2026"
+  },
+  {
+   "q": "Déclenchement du travail à partir de 41 semaines",
+   "status": "ok",
+   "items": [
+    "WHO-IOL-2022-R1",
+    "NICE-NG207-2021-1.2.1",
+    "NICE-NG207-2021-1.2.4",
+    "NICE-NG207-2021-1.2.2",
+    "NICE-NG207-2021-1.2.6",
+    "NICE-NG207-2021-1.2.8",
+    "NICE-NG207-2021-1.2.9",
+    "NICE-NG207-2021-1.2.3"
+   ],
+   "expected": [
+    "NICE-NG207-2021-1.2.3",
+    "NICE-NG207-2021-1.2.4"
+   ],
+   "doc": "NICE-NG207-2021"
+  },
+  {
+   "q": "Quand passer à un enregistrement continu du rythme cardiaque foetal pendant le travail ?",
+   "status": "ok",
+   "items": [
+    "NICE-NG229-2026-1.2.20",
+    "NICE-NG229-2026-1.2.16",
+    "NICE-NG229-2026-1.2.19",
+    "NICE-NG229-2026-1.2.15",
+    "NICE-NG229-2026-1.2.21",
+    "NICE-NG229-2026-1.2.17",
+    "NICE-NG229-2026-1.2.18",
+    "NICE-NG229-2026-1.2.22"
+   ],
+   "expected": [
+    "NICE-NG229-2026-1.2.14",
+    "NICE-NG229-2026-1.2.19"
+   ],
+   "doc": "NICE-NG229-2026"
+  },
+  {
+   "q": "Antibioprophylaxie pour une césarienne",
+   "status": "ok",
+   "items": [
+    "NICE-NG192-2025-1.4.45",
+    "NICE-NG192-2025-1.4.43",
+    "NICE-NG192-2025-1.4.44",
+    "NICE-NG192-2025-1.4.46",
+    "NICE-NG25-2022-1.4.3",
+    "NICE-NG25-2022-1.4.1",
+    "NICE-NG192-2025-1.4.14",
+    "WHO-INTRAPARTUM-2018-53"
+   ],
+   "expected": [
+    "NICE-NG192-2025-1.4.43",
+    "NICE-NG192-2025-1.4.44"
+   ],
+   "doc": "NICE-NG192-2025"
+  },
+  {
+   "q": "Rééducation du plancher pelvien pour l'incontinence urinaire d'effort",
+   "status": "ok",
+   "items": [
+    "NICE-NG123-2019-1.4.4",
+    "NICE-NG123-2019-1.4.7",
+    "NICE-NG123-2019-1.4.6",
+    "NICE-NG123-2019-1.4.9",
+    "NICE-NG123-2019-1.4.5",
+    "NICE-NG123-2019-1.4.10",
+    "NICE-NG123-2019-1.4.8",
+    "NICE-NG123-2019-1.3.4"
+   ],
+   "expected": [
+    "NICE-NG123-2019-1.4.4",
+    "NICE-NG123-2019-1.3.4"
+   ],
+   "doc": "NICE-NG123-2019"
+  },
+  {
+   "q": "Échographie endovaginale en cas de suspicion d'endométriose",
+   "status": "ok",
+   "items": [
+    "ESGO-SARC-2024-R028",
+    "NICE-NG73-2024-1.5.3",
+    "NICE-NG73-2024-1.5.2",
+    "NICE-NG73-2024-1.5.9",
+    "NICE-NG73-2024-1.5.10",
+    "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S002",
+    "ESHRE-ENDO-2022-T24.2",
+    "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S001"
+   ],
+   "expected": [
+    "NICE-NG73-2024-1.5.2"
+   ],
+   "doc": "NICE-NG73-2024"
+  },
+  {
+   "q": "Valproate chez une femme enceinte avec un trouble psychiatrique",
+   "status": "ok",
+   "items": [
+    "NICE-CG192-2020-1.4.27",
+    "NICE-CG192-2020-1.4.30",
+    "NICE-CG192-2020-1.4.29",
+    "NICE-CG192-2020-1.4.28",
+    "NICE-CG192-2020-1.4.31",
+    "NICE-CG192-2020-1.4.32",
+    "NICE-CG192-2020-1.4.34",
+    "NICE-CG192-2020-1.4.36"
+   ],
+   "expected": [
+    "NICE-CG192-2020-1.4.27",
+    "NICE-CG192-2020-1.2.3"
+   ],
+   "doc": "NICE-CG192-2020"
+  },
+  {
+   "q": "Examen clinique avant pose d'un DIU au lévonorgestrel pour ménorragies",
+   "status": "ok",
+   "items": [
+    "NICE-NG88-2026-1.2.5"
+   ],
+   "expected": [
+    "NICE-NG88-2026-1.2.5",
+    "NICE-NG88-2026-1.5.1",
+    "NICE-NG88-2026-1.5.2"
+   ],
+   "doc": "NICE-NG88-2026"
+  },
+  {
+   "q": "Procidence du cordon : délai pour la césarienne de catégorie 1 ?",
+   "status": "ok",
+   "items": [
+    "RCOG-GTG50-2014-R023"
+   ],
+   "expected": [
+    "RCOG-GTG50-2014-R023",
+    "RCOG-GTG50-2014-R022"
+   ],
+   "doc": "RCOG-GTG50-2014"
+  },
+  {
+   "q": "Quelle position pour la patiente en cas de procidence du cordon pendant le transfert ?",
+   "status": "ok",
+   "items": [
+    "RCOG-GTG50-2014-R032",
+    "RCOG-GTG50-2014-R033"
+   ],
+   "expected": [
+    "RCOG-GTG50-2014-R032",
+    "RCOG-GTG50-2014-R033",
+    "RCOG-GTG50-2014-R019"
+   ],
+   "doc": "RCOG-GTG50-2014"
+  },
+  {
+   "q": "Varicelle pendant la grossesse : quand prescrire l'aciclovir ?",
+   "status": "ok",
+   "items": [
+    "RCOG-GTG13-2024-R011",
+    "RCOG-GTG13-2024-R008",
+    "RCOG-GTG13-2024-R019",
+    "RCOG-GTG13-2024-R018",
+    "RCOG-GTG13-2024-R020",
+    "ACOG-PB-151-2015-R02"
+   ],
+   "expected": [
+    "RCOG-GTG13-2024-R018"
+   ],
+   "doc": "RCOG-GTG13-2024"
+  },
+  {
+   "q": "Femme enceinte non immunisée exposée à la varicelle : immunoglobulines VZIG ?",
+   "status": "ok",
+   "items": [
+    "RCOG-GTG13-2024-R010",
+    "ACOG-PB-151-2015-R03",
+    "RCOG-GTG13-2024-R011",
+    "RCOG-GTG13-2024-R013"
+   ],
+   "expected": [
+    "RCOG-GTG13-2024-R009",
+    "RCOG-GTG13-2024-R010"
+   ],
+   "doc": "RCOG-GTG13-2024"
+  },
+  {
+   "q": "Antibiotiques et laxatifs après réparation d'une déchirure du sphincter anal (OASIS) ?",
+   "status": "ok",
+   "items": [
+    "RCOG-GTG29-2015-R028"
+   ],
+   "expected": [
+    "RCOG-GTG29-2015-R025",
+    "RCOG-GTG29-2015-R026",
+    "RCOG-GTG29-2015-R028"
+   ],
+   "doc": "RCOG-GTG29-2015"
+  },
+  {
+   "q": "Mutilations sexuelles féminines : désinfibulation et accouchement",
+   "status": "ok",
+   "items": [
+    "RCOG-GTG53-2015-R034",
+    "RCOG-GTG53-2015-R041",
+    "RCOG-GTG53-2015-R038",
+    "WHO-FGM-2016-R-1",
+    "WHO-FGM-2016-R-3",
+    "WHO-FGM-2016-R-2",
+    "RCOG-GTG53-2015-R024",
+    "RCOG-GTG53-2015-R025"
+   ],
+   "expected": [
+    "RCOG-GTG53-2015-R004",
+    "RCOG-GTG53-2015-R010",
+    "RCOG-GTG53-2015-R011",
+    "RCOG-GTG53-2015-R021",
+    "RCOG-GTG53-2015-R023",
+    "RCOG-GTG53-2015-R024",
+    "RCOG-GTG53-2015-R025",
+    "RCOG-GTG53-2015-R032",
+    "RCOG-GTG53-2015-R034",
+    "RCOG-GTG53-2015-R036",
+    "RCOG-GTG53-2015-R037",
+    "RCOG-GTG53-2015-R038",
+    "RCOG-GTG53-2015-R041"
+   ],
+   "doc": "RCOG-GTG53-2015"
+  },
+  {
+   "q": "Hyperplasie de l'endomètre sans atypie : traitement de première intention ?",
+   "status": "ok",
+   "items": [
+    "RCOG-GTG67-2016-R022",
+    "RCOG-GTG67-2016-R037",
+    "RCOG-GTG67-2016-R012",
+    "RCOG-GTG67-2016-R015",
+    "RCOG-GTG67-2016-R013",
+    "RCOG-GTG67-2016-R014"
+   ],
+   "expected": [
+    "RCOG-GTG67-2016-R037"
+   ],
+   "doc": "RCOG-GTG67-2016"
+  },
+  {
+   "q": "Hyperplasie atypique de l'endomètre : hystérectomie ?",
+   "status": "ok",
+   "items": [
+    "RCOG-GTG67-2016-R022",
+    "RCOG-GTG67-2016-R023",
+    "RCOG-GTG67-2016-R040",
+    "RCOG-GTG67-2016-R039",
+    "RCOG-GTG67-2016-R024",
+    "RCOG-GTG67-2016-R026",
+    "RCOG-GTG67-2016-R031",
+    "RCOG-GTG67-2016-R028"
+   ],
+   "expected": [
+    "RCOG-GTG67-2016-R028"
+   ],
+   "doc": "RCOG-GTG67-2016"
+  },
+  {
+   "q": "Kyste ovarien chez la femme ménopausée : seuil du score RMI ?",
+   "status": "ok",
+   "items": [
+    "RCOG-GTG34-2025-R025"
+   ],
+   "expected": [
+    "RCOG-GTG34-2025-R025",
+    "RCOG-GTG34-2025-R024"
+   ],
+   "doc": "RCOG-GTG34-2025"
+  },
+  {
+   "q": "Kyste ovarien simple de 3 cm chez une femme ménopausée asymptomatique : surveillance ?",
+   "status": "ok",
+   "items": [
+    "RCOG-GTG34-2025-R028"
+   ],
+   "expected": [
+    "RCOG-GTG34-2025-R028"
+   ],
+   "doc": "RCOG-GTG34-2025"
+  },
+  {
+   "q": "Douleur pelvienne chronique cyclique : traitement hormonal d'épreuve ?",
+   "status": "ok",
+   "items": [
+    "RCOG-GTG41-2012-R024"
+   ],
+   "expected": [
+    "RCOG-GTG41-2012-R024"
+   ],
+   "doc": "RCOG-GTG41-2012"
+  },
+  {
+   "q": "Hémorragie antepartum chez une femme rhésus négatif : anti-D ?",
+   "status": "ok",
+   "items": [
+    "RCOG-GTG63-2011-R013",
+    "RCOG-GTG63-2011-R044",
+    "RCOG-GTG63-2011-R045",
+    "RCOG-GTG63-2011-R043"
+   ],
+   "expected": [
+    "RCOG-GTG63-2011-R043",
+    "RCOG-GTG63-2011-R044",
+    "RCOG-GTG63-2011-R045"
+   ],
+   "doc": "RCOG-GTG63-2011"
+  },
+  {
+   "q": "Dystocie des épaules : quelle première manœuvre réaliser ?",
+   "status": "ok",
+   "items": [
+    "CNGOF-DYSTOCIE-EPAULES-2015-S049",
+    "CNGOF-DYSTOCIE-EPAULES-2015-S044",
+    "CNGOF-DYSTOCIE-EPAULES-2015-S052",
+    "CNGOF-DYSTOCIE-EPAULES-2015-S029"
+   ],
+   "expected": [
+    "CNGOF-DYSTOCIE-EPAULES-2015-S044"
+   ],
+   "doc": "CNGOF-DYSTOCIE-EPAULES-2015"
+  },
+  {
+   "q": "Faut-il faire une pelvimétrie avant une tentative de voie basse en cas de siège ?",
+   "status": "ok",
+   "items": [
+    "CNGOF-SIEGE-2020-S048",
+    "CNGOF-SIEGE-2020-S047",
+    "CNGOF-SIEGE-2020-S049",
+    "CNGOF-SIEGE-2020-S045"
+   ],
+   "expected": [
+    "CNGOF-SIEGE-2020-S045"
+   ],
+   "doc": "CNGOF-SIEGE-2020"
+  },
+  {
+   "q": "L'épisiotomie systématique est-elle recommandée lors d'un accouchement normal ?",
+   "status": "ok",
+   "items": [
+    "NICE-NG235-2026-1.9.18",
+    "NICE-NG235-2026-1.9.16",
+    "WHO-INTRAPARTUM-2018-39",
+    "WHO-INTRAPARTUM-2018-54"
+   ],
+   "expected": [
+    "CNGOF-PREVENTION-PERINEALE-2018-S052",
+    "WHO-INTRAPARTUM-2018-39",
+    "NICE-NG235-2026-1.9.16"
+   ],
+   "doc": "CNGOF-PREVENTION-PERINEALE-2018"
+  },
+  {
+   "q": "Antibiothérapie de première intention d'une infection génitale haute non compliquée en externe ?",
+   "status": "ok",
+   "items": [
+    "CNGOF-SPILF-IGH-2018-S023",
+    "CNGOF-SPILF-IGH-2018-T1",
+    "CNGOF-SPILF-IGH-2018-S024",
+    "CNGOF-SPILF-IGH-2018-T2"
+   ],
+   "expected": [
+    "CNGOF-SPILF-IGH-2018-S023",
+    "CNGOF-SPILF-IGH-2018-T1"
+   ],
+   "doc": "CNGOF-SPILF-IGH-2018"
+  },
+  {
+   "q": "Faut-il une antibioprophylaxie lors de la pose d'un DIU ?",
+   "status": "ok",
+   "items": [
+    "CNGOF-SPILF-IGH-2018-S055",
+    "SFAR-ABP-2024-T6-p70",
+    "CNGOF-CONTRACEPTION-2018-S078",
+    "SFAR-ABP-2024-T6-p66-1",
+    "CNGOF-SPILF-IGH-2018-S053",
+    "CNGOF-SPILF-IGH-2018-S056"
+   ],
+   "expected": [
+    "CNGOF-CONTRACEPTION-2018-S078"
+   ],
+   "doc": "CNGOF-CONTRACEPTION-2018"
+  },
+  {
+   "q": "Peut-on poser un DIU chez une adolescente ?",
+   "status": "ok",
+   "items": [
+    "ANSM-VALPROATE-2025-P18",
+    "ANSM-VALPROATE-2025-P14",
+    "CNGOF-CONTRACEPTION-2018-S065",
+    "PCOS-INTL-2023-4.6.3"
+   ],
+   "expected": [
+    "CNGOF-CONTRACEPTION-2018-S065"
+   ],
+   "doc": "CNGOF-CONTRACEPTION-2018"
+  },
+  {
+   "q": "Quand mesurer la densité minérale osseuse (DXA) à la ménopause ?",
+   "status": "ok",
+   "items": [
+    "CNGOF-GEMVI-MENOPAUSE-2021-S017",
+    "CNGOF-GEMVI-MENOPAUSE-2021-S180"
+   ],
+   "expected": [
+    "CNGOF-GEMVI-MENOPAUSE-2021-S017"
+   ],
+   "doc": "CNGOF-GEMVI-MENOPAUSE-2021"
+  },
+  {
+   "q": "Mort fœtale in utero : faut-il prescrire de la mifépristone avant le déclenchement ?",
+   "status": "ok",
+   "items": [
+    "CNGOF-MORT-FOETALE-2024-R5.1.3.2",
+    "CNGOF-MORT-FOETALE-2024-P5.1.6"
+   ],
+   "expected": [
+    "CNGOF-MORT-FOETALE-2024-R5.1.3.2",
+    "CNGOF-MORT-FOETALE-2024-P5.1.6"
+   ],
+   "doc": "CNGOF-MORT-FOETALE-2024"
+  },
+  {
+   "q": "Mort fœtale : faut-il proposer un examen fœtopathologique ?",
+   "status": "ok",
+   "items": [
+    "CNGOF-MORT-FOETALE-2024-R4.2.5.2",
+    "CNGOF-MORT-FOETALE-2024-P4.2.5.1",
+    "CNGOF-MORT-FOETALE-2024-P6.2.2",
+    "CNGOF-MORT-FOETALE-2024-P6.2.1",
+    "CNGOF-MORT-FOETALE-2024-P8.1.2"
+   ],
+   "expected": [
+    "CNGOF-MORT-FOETALE-2024-R4.2.5.2",
+    "CNGOF-MORT-FOETALE-2024-P4.2.5.1"
+   ],
+   "doc": "CNGOF-MORT-FOETALE-2024"
+  },
+  {
+   "q": "Faut-il utiliser un lubrifiant pour la pose du spéculum ?",
+   "status": "ok",
+   "items": [
+    "CNGOF-EXAMEN-PELVIEN-2023-R3"
+   ],
+   "expected": [
+    "CNGOF-EXAMEN-PELVIEN-2023-R3"
+   ],
+   "doc": "CNGOF-EXAMEN-PELVIEN-2023"
+  },
+  {
+   "q": "Place de l'IRM pelvienne dans le diagnostic de l'endométriose ?",
+   "status": "ok",
+   "items": [
+    "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S003",
+    "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S004"
+   ],
+   "expected": [
+    "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S003",
+    "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S004"
+   ],
+   "doc": "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025"
+  },
+  {
+   "q": "RCIU : à quel moment prendre l'aspirine en prévention ?",
+   "status": "ok",
+   "items": [
+    "CNGOF-RCIU-2013-S122",
+    "CNGOF-RCIU-2013-S123",
+    "CNGOF-RCIU-2013-S124"
+   ],
+   "expected": [
+    "CNGOF-RCIU-2013-S123",
+    "CNGOF-RCIU-2013-S122"
+   ],
+   "doc": "CNGOF-RCIU-2013"
+  },
+  {
+   "q": "Cytologie ASC-US avant 30 ans : quelle conduite à tenir ?",
+   "status": "ok",
+   "items": [
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A01-01",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A01-02",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A11-02",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A11-01",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A11-03",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A02-03",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A02-01",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A02-02"
+   ],
+   "expected": [
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A01-01",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A01-02",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A01"
+   ],
+   "doc": "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025"
+  },
+  {
+   "q": "Frottis LSIL après 30 ans avec test HPV positif : que faire ?",
+   "status": "ok",
+   "items": [
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A04-01",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A04-02",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A04-03",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A04",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A03-03",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A03",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A11-03",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A14-03"
+   ],
+   "expected": [
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A04-01",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A04-02",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A04-03",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A04"
+   ],
+   "doc": "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025"
+  },
+  {
+   "q": "Cytologie HSIL pendant la grossesse : conduite à tenir ?",
+   "status": "ok",
+   "items": [
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A13-03",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A13-04",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A13-02",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A13-01",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A10-01",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A10-03",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A10",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A10-02"
+   ],
+   "expected": [
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A13-01",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A13-02",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A13-03",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A13-04",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A13"
+   ],
+   "doc": "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025"
+  },
+  {
+   "q": "Adénocarcinome in situ du col avec marges saines : hystérectomie ?",
+   "status": "ok",
+   "items": [
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A17-01",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A17",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A17-03",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A17-04",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A17-02",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A17-05"
+   ],
+   "expected": [
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A17-01",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A17-02",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A17"
+   ],
+   "doc": "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025"
+  },
+  {
+   "q": "Syphilis précoce chez la femme enceinte : quel traitement ?",
+   "status": "ok",
+   "items": [
+    "CDC-STI-2021-K098",
+    "CDC-STI-2021-K045",
+    "CDC-STI-2021-RG016",
+    "WHO-SYPHILIS-2016-R7",
+    "WHO-SYPHILIS-2016-R3",
+    "WHO-SYPHILIS-2016-R8",
+    "WHO-SYPHILIS-2016-R8b",
+    "WHO-SYPHILIS-2016-R4"
+   ],
+   "expected": [
+    "WHO-SYPHILIS-2016-R3",
+    "WHO-SYPHILIS-2016-R4",
+    "WHO-SYPHILIS-2016-R4b"
+   ],
+   "doc": "WHO-SYPHILIS-2016"
+  },
+  {
+   "q": "Syphilis tardive pendant la grossesse : benzathine pénicilline combien d'injections ?",
+   "status": "ok",
+   "items": [
+    "CDC-STI-2021-K114",
+    "CDC-STI-2021-RG019",
+    "WHO-STI-SYMPTOMATIC-2021-T7",
+    "WHO-SYPHILIS-2016-R8",
+    "WHO-SYPHILIS-2016-R7",
+    "WHO-SYPHILIS-2016-R4",
+    "WHO-SYPHILIS-2016-R3",
+    "WHO-SYPHILIS-2016-R6"
+   ],
+   "expected": [
+    "WHO-SYPHILIS-2016-R7",
+    "WHO-SYPHILIS-2016-R8"
+   ],
+   "doc": "WHO-SYPHILIS-2016"
+  },
+  {
+   "q": "Hépatite B pendant la grossesse : quand donner le ténofovir ?",
+   "status": "ok",
+   "items": [
+    "WHO-HBV-PMTCT-2020-R3",
+    "WHO-HBV-PMTCT-2020-R4",
+    "WHO-HIV-CONSOLIDATED-2021-S024"
+   ],
+   "expected": [
+    "WHO-HBV-PMTCT-2020-R3",
+    "WHO-HBV-PMTCT-2020-R4"
+   ],
+   "doc": "WHO-HBV-PMTCT-2020"
+  },
+  {
+   "q": "Score pronostique des néoplasies trophoblastiques gestationnelles : quels facteurs ?",
+   "status": "ok",
+   "items": [
+    "FIGO-CANCER-REPORT-GTD-2025-K12",
+    "FIGO-GTN-STAGING-2026-T5"
+   ],
+   "expected": [
+    "FIGO-GTN-STAGING-2026-T5",
+    "FIGO-CANCER-REPORT-GTD-2025-T2"
+   ],
+   "doc": "FIGO-GTN-STAGING-2026"
+  },
+  {
+   "q": "Quels sont les stades du cancer de la vulve ?",
+   "status": "ok",
+   "items": [
+    "FIGO-CANCER-REPORT-VULVA-2025-K12",
+    "FIGO-CANCER-REPORT-VULVA-2025-K20"
+   ],
+   "expected": [
+    "FIGO-CANCER-REPORT-VULVA-2025-T2",
+    "FIGO-CANCER-REPORT-VULVA-2025-K12"
+   ],
+   "doc": "FIGO-CANCER-REPORT-VULVA-2025"
+  },
+  {
+   "q": "Quel seuil d'hémoglobine définit l'anémie au deuxième trimestre de grossesse ?",
+   "status": "ok",
+   "items": [
+    "WHO-HB-CUTOFFS-2024-NS1.b",
+    "WHO-HB-CUTOFFS-2024-NS1.a",
+    "WHO-HB-CUTOFFS-2024-T2",
+    "WHO-HB-CUTOFFS-2024-T3"
+   ],
+   "expected": [
+    "WHO-HB-CUTOFFS-2024-T2",
+    "WHO-HB-CUTOFFS-2024-T3",
+    "WHO-HB-CUTOFFS-2024-NS1.a"
+   ],
+   "doc": "WHO-HB-CUTOFFS-2024"
+  },
+  {
+   "q": "Anémie sévère pendant la grossesse : à partir de quel taux d'hémoglobine ?",
+   "status": "ok",
+   "items": [
+    "WHO-HB-CUTOFFS-2024-NS1.b",
+    "WHO-IRON-FOLIC-PREG-2012-T1",
+    "WHO-HB-CUTOFFS-2024-T6"
+   ],
+   "expected": [
+    "WHO-HB-CUTOFFS-2024-T3",
+    "WHO-HB-CUTOFFS-2024-NS1.b"
+   ],
+   "doc": "WHO-HB-CUTOFFS-2024"
+  },
+  {
+   "q": "Faut-il corriger l'hémoglobine selon l'altitude ?",
+   "status": "ok",
+   "items": [
+    "WHO-HB-CUTOFFS-2024-T4",
+    "WHO-HB-CUTOFFS-2024-NS2.a.1"
+   ],
+   "expected": [
+    "WHO-HB-CUTOFFS-2024-NS2.a.1",
+    "WHO-HB-CUTOFFS-2024-T4"
+   ],
+   "doc": "WHO-HB-CUTOFFS-2024"
+  },
+  {
+   "q": "Traitement de première intention d'une cervicite à gonocoque et chlamydia pendant la grossesse ?",
+   "status": "ok",
+   "items": [
+    "WHO-STI-SYMPTOMATIC-2021-T5",
+    "WHO-STI-SYMPTOMATIC-2021-T3"
+   ],
+   "expected": [
+    "WHO-STI-SYMPTOMATIC-2021-T5"
+   ],
+   "doc": "WHO-STI-SYMPTOMATIC-2021"
+  },
+  {
+   "q": "Pertes vaginales : faut-il un traitement syndromique ?",
+   "status": "ok",
+   "items": [
+    "WHO-STI-SYMPTOMATIC-2021-S2-06",
+    "WHO-STI-SYMPTOMATIC-2021-S1-03",
+    "WHO-STI-SYMPTOMATIC-2021-S1-01",
+    "WHO-STI-SYMPTOMATIC-2021-S5-20",
+    "CDC-STI-2021-K185"
+   ],
+   "expected": [
+    "WHO-STI-SYMPTOMATIC-2021-S2-06",
+    "WHO-STI-SYMPTOMATIC-2021-S2-07",
+    "WHO-STI-SYMPTOMATIC-2021-S2-08",
+    "WHO-STI-SYMPTOMATIC-2021-S2-09",
+    "WHO-STI-SYMPTOMATIC-2021-S2-10"
+   ],
+   "doc": "WHO-STI-SYMPTOMATIC-2021"
+  },
+  {
+   "q": "Douleurs pelviennes chez une femme sexuellement active : quel traitement antibiotique d'une infection génitale haute ?",
+   "status": "ok",
+   "items": [
+    "CDC-STI-2021-K246",
+    "RCOG-GTG41-2012-R018",
+    "WHO-STI-SYMPTOMATIC-2021-S3-11",
+    "CDC-STI-2021-K233",
+    "WHO-STI-SYMPTOMATIC-2021-S3-13",
+    "WHO-STI-SYMPTOMATIC-2021-S4-16",
+    "CNGOF-SPILF-IGH-2018-S003"
+   ],
+   "expected": [
+    "WHO-STI-SYMPTOMATIC-2021-T6",
+    "WHO-STI-SYMPTOMATIC-2021-S3-11",
+    "WHO-STI-SYMPTOMATIC-2021-S3-12",
+    "WHO-STI-SYMPTOMATIC-2021-S3-13",
+    "WHO-STI-SYMPTOMATIC-2021-S3-14"
+   ],
+   "doc": "WHO-STI-SYMPTOMATIC-2021"
+  },
+  {
+   "q": "IVG médicamenteuse avant 12 semaines : quelle dose de mifépristone et de misoprostol ?",
+   "status": "ok",
+   "items": [
+    "WHO-ABORTION-CARE-2022-R27",
+    "WHO-ABORTION-CARE-2022-R29",
+    "WHO-ABORTION-CARE-2022-R17",
+    "WHO-ABORTION-CARE-2022-R18",
+    "WHO-ABORTION-CARE-2022-R28",
+    "WHO-ABORTION-CARE-2022-R50",
+    "WHO-ABORTION-CARE-2022-R31",
+    "WHO-ABORTION-CARE-2022-R32"
+   ],
+   "expected": [
+    "WHO-ABORTION-CARE-2022-R27"
+   ],
+   "doc": "WHO-ABORTION-CARE-2022"
+  },
+  {
+   "q": "IVG médicamenteuse après 12 semaines : schéma de misoprostol ?",
+   "status": "ok",
+   "items": [
+    "WHO-ABORTION-CARE-2022-R50",
+    "WHO-ABORTION-CARE-2022-R28",
+    "WHO-ABORTION-CARE-2022-R27",
+    "WHO-ABORTION-CARE-2022-R29",
+    "WHO-ABORTION-CARE-2022-R17",
+    "WHO-ABORTION-CARE-2022-R18",
+    "WHO-ABORTION-CARE-2022-R31",
+    "WHO-ABORTION-CARE-2022-R32"
+   ],
+   "expected": [
+    "WHO-ABORTION-CARE-2022-R29"
+   ],
+   "doc": "WHO-ABORTION-CARE-2022"
+  },
+  {
+   "q": "Faut-il une antibioprophylaxie pour une IVG chirurgicale ?",
+   "status": "ok",
+   "items": [
+    "WHO-ABORTION-CARE-2022-R9"
+   ],
+   "expected": [
+    "WHO-ABORTION-CARE-2022-R9"
+   ],
+   "doc": "WHO-ABORTION-CARE-2022"
+  },
+  {
+   "q": "Échographie obligatoire avant une IVG ?",
+   "status": "ok",
+   "items": [
+    "WHO-ABORTION-CARE-2022-R10"
+   ],
+   "expected": [
+    "WHO-ABORTION-CARE-2022-R10"
+   ],
+   "doc": "WHO-ABORTION-CARE-2022"
+  },
+  {
+   "q": "Antalgie de l'IVG par aspiration : bloc paracervical ?",
+   "status": "ok",
+   "items": [
+    "WHO-ABORTION-CARE-2022-R11-14"
+   ],
+   "expected": [
+    "WHO-ABORTION-CARE-2022-R11-14"
+   ],
+   "doc": "WHO-ABORTION-CARE-2022"
+  },
+  {
+   "q": "Fausse couche incomplète : misoprostol à quelle dose ?",
+   "status": "ok",
+   "items": [
+    "NICE-NG126-2026-1.11.3",
+    "WHO-ABORTION-CARE-2022-R31",
+    "WHO-ABORTION-CARE-2022-R35-36",
+    "WHO-ABORTION-CARE-2022-R37"
+   ],
+   "expected": [
+    "WHO-ABORTION-CARE-2022-R35-36"
+   ],
+   "doc": "WHO-ABORTION-CARE-2022"
+  },
+  {
+   "q": "Faut-il utiliser l'AMH pour diagnostiquer une insuffisance ovarienne prématurée ?",
+   "status": "ok",
+   "items": [
+    "NICE-NG23-2026-1.7.4",
+    "ESHRE-POI-2024-T7.1",
+    "ESHRE-POI-2024-T8.9"
+   ],
+   "expected": [
+    "ESHRE-POI-2024-T7.1"
+   ],
+   "doc": "ESHRE-POI-2024"
+  },
+  {
+   "q": "Traitement hormonal dans l'insuffisance ovarienne prématurée jusqu'à quel âge ?",
+   "status": "ok",
+   "items": [
+    "IMS-MENOPAUSE-2025-S22-12",
+    "DIV-IMS2025-NG23-13",
+    "NICE-NG23-2026-1.7.7",
+    "ESHRE-POI-2024-T33.1",
+    "ESHRE-POI-2024-T12.2",
+    "ESHRE-POI-2024-T34.1"
+   ],
+   "expected": [
+    "ESHRE-POI-2024-T12.2",
+    "ESHRE-POI-2024-T34.1"
+   ],
+   "doc": "ESHRE-POI-2024"
+  },
+  {
+   "q": "Lévothyroxine chez une femme euthyroïdienne avec anticorps antithyroïdiens et fausses couches à répétition ?",
+   "status": "ok",
+   "items": [
+    "ESHRE-RPL-2022-R51",
+    "ESHRE-RPL-2022-HRO-T2",
+    "ATA-THYROID-PREG-2026-RT07-01",
+    "ATA-THYROID-PREG-2026-RT11-01"
+   ],
+   "expected": [
+    "ESHRE-RPL-2022-R51"
+   ],
+   "doc": "ESHRE-RPL-2022"
+  },
+  {
+   "q": "Progestérone vaginale en cas de fausses couches à répétition ?",
+   "status": "ok",
+   "items": [
+    "ESHRE-RPL-2022-R73",
+    "ESHRE-RPL-2022-R52"
+   ],
+   "expected": [
+    "ESHRE-RPL-2022-R73"
+   ],
+   "doc": "ESHRE-RPL-2022"
+  },
+  {
+   "q": "Tests de réceptivité endométriale en cas d'échecs d'implantation répétés ?",
+   "status": "ok",
+   "items": [
+    "ESHRE-ADDONS-2023-T7.1",
+    "ESHRE-RIF-2023-T5.1",
+    "NICE-NG257-2026-1.41.1"
+   ],
+   "expected": [
+    "ESHRE-RIF-2023-T5.1",
+    "ESHRE-ADDONS-2023-T7.1"
+   ],
+   "doc": "ESHRE-RIF-2023"
+  },
+  {
+   "q": "Cœlioscopie diagnostique dans l'infertilité inexpliquée ?",
+   "status": "ok",
+   "items": [
+    "ESHRE-UI-2023-T6.1",
+    "ESHRE-UI-2023-T4.1"
+   ],
+   "expected": [
+    "ESHRE-UI-2023-T6.1"
+   ],
+   "doc": "ESHRE-UI-2023"
+  },
+  {
+   "q": "Césarienne chez une femme VIH avec charge virale détectable ?",
+   "status": "ok",
+   "items": [
+    "ESHRE-VIRAL-2021-T12.1"
+   ],
+   "expected": [
+    "ESHRE-VIRAL-2021-T12.1"
+   ],
+   "doc": "ESHRE-VIRAL-2021"
+  },
+  {
+   "q": "Cryoconservation de tissu ovarien avant un traitement gonadotoxique ?",
+   "status": "ok",
+   "items": [
+    "ESHRE-FP-2020-T12.1",
+    "ESHRE-FP-2020-T12.4",
+    "NICE-NG257-2026-1.53.7",
+    "ESHRE-LAB-2026-T28-02",
+    "ESHRE-FP-2020-T12.8",
+    "ESHRE-FP-2020-T12.7",
+    "ESHRE-FP-2020-T12.3",
+    "ESHRE-FP-2020-T12.6"
+   ],
+   "expected": [
+    "ESHRE-FP-2020-T12.1"
+   ],
+   "doc": "ESHRE-FP-2020"
+  },
+  {
+   "q": "Biomarqueurs sanguins pour diagnostiquer l'endométriose ?",
+   "status": "ok",
+   "items": [
+    "ESHRE-ENDO-2022-T3.1",
+    "ESHRE-ENDO-2022-T24.3"
+   ],
+   "expected": [
+    "ESHRE-ENDO-2022-T3.1",
+    "ESHRE-ENDO-2022-T24.3"
+   ],
+   "doc": "ESHRE-ENDO-2022"
+  },
+  {
+   "q": "Dépistage des anticorps antiphospholipides après deux fausses couches ?",
+   "status": "ok",
+   "items": [
+    "ESHRE-RPL-2022-R15"
+   ],
+   "expected": [
+    "ESHRE-RPL-2022-R15"
+   ],
+   "doc": "ESHRE-RPL-2022"
+  },
+  {
+   "q": "Héparine ou aspirine en cas de fausses couches à répétition inexpliquées ?",
+   "status": "ok",
+   "items": [
+    "ESHRE-RPL-2022-R45",
+    "ESHRE-RPL-2022-R71"
+   ],
+   "expected": [
+    "ESHRE-RPL-2022-R71"
+   ],
+   "doc": "ESHRE-RPL-2022"
+  },
+  {
+   "q": "Caryotype des parents en cas de fausses couches à répétition ?",
+   "status": "ok",
+   "items": [
+    "ESHRE-RPL-2022-R13",
+    "ESHRE-RPL-2022-R42",
+    "ESHRE-RPL-2022-R43"
+   ],
+   "expected": [
+    "ESHRE-RPL-2022-R13"
+   ],
+   "doc": "ESHRE-RPL-2022"
+  },
+  {
+   "q": "Utilisation post-mortem des gamètes d'un donneur : que faut-il lui expliquer ?",
+   "status": "ok",
+   "items": [
+    "ESHRE-DONATION-2022-BOX8.1",
+    "ESHRE-DONATION-2022-BOX8.3",
+    "ESHRE-DONATION-2022-BOX8.2",
+    "ESHRE-DONATION-2022-BOX16.3"
+   ],
+   "expected": [
+    "ESHRE-DONATION-2022-BOX8.1",
+    "ESHRE-DONATION-2022-BOX8.2",
+    "ESHRE-DONATION-2022-BOX8.3",
+    "ESHRE-DONATION-2022-BOX16.3"
+   ],
+   "doc": "ESHRE-DONATION-2022"
+  },
+  {
+   "q": "Peut-on jeter les embryons mosaïques de bas niveau après PGT ?",
+   "status": "ok",
+   "items": [
+    "ESHRE-PGT-MOSAIC-2022-R24",
+    "ESHRE-PGT-MOSAIC-2022-T3c"
+   ],
+   "expected": [
+    "ESHRE-PGT-MOSAIC-2022-R24"
+   ],
+   "doc": "ESHRE-PGT-MOSAIC-2022"
+  },
+  {
+   "q": "Pourquoi les patients arrêtent-ils le traitement de FIV ?",
+   "status": "ok",
+   "items": [
+    "ESHRE-PSY-2015-R067",
+    "NICE-NG257-2026-1.39.8"
+   ],
+   "expected": [
+    "ESHRE-PSY-2015-R066",
+    "ESHRE-PSY-2015-R067",
+    "ESHRE-PSY-2015-R068"
+   ],
+   "doc": "ESHRE-PSY-2015"
+  },
+  {
+   "q": "Grossesse sur cicatrice de césarienne : terminologie échographique",
+   "status": "ok",
+   "items": [
+    "ESHRE-EP-TERM-2020-S19",
+    "ESHRE-EP-TERM-2020-S16"
+   ],
+   "expected": [
+    "ESHRE-EP-TERM-2020-S16"
+   ],
+   "doc": "ESHRE-EP-TERM-2020"
+  },
+  {
+   "q": "Classe U2 : utérus cloisonné, quel seuil d'indentation fundique ?",
+   "status": "ok",
+   "items": [
+    "ESHRE-ESGE-CLASS-2013-S16"
+   ],
+   "expected": [
+    "ESHRE-ESGE-CLASS-2013-S16",
+    "ESHRE-ESGE-CLASS-2013-S17"
+   ],
+   "doc": "ESHRE-ESGE-CLASS-2013"
+  },
+  {
+   "q": "Épisiotomie systématique lors d'un accouchement par voie basse ?",
+   "status": "ok",
+   "items": [
+    "NICE-NG235-2026-1.9.18",
+    "NICE-NG235-2026-1.9.16",
+    "WHO-INTRAPARTUM-2018-39"
+   ],
+   "expected": [
+    "WHO-INTRAPARTUM-2018-39"
+   ],
+   "doc": "WHO-INTRAPARTUM-2018"
+  },
+  {
+   "q": "Laxatifs en prévention de la constipation du post-partum ?",
+   "status": "ok",
+   "items": [
+    "WHO-POSTNATAL-2022-13"
+   ],
+   "expected": [
+    "WHO-POSTNATAL-2022-13"
+   ],
+   "doc": "WHO-POSTNATAL-2022"
+  },
+  {
+   "q": "Méthode kangourou pour les prématurés et les nouveau-nés de faible poids",
+   "status": "ok",
+   "items": [
+    "WHO-PRETERM-LBW-2022-A.1a",
+    "WHO-PRETERM-LBW-2022-A.1b",
+    "WHO-PRETERM-LBW-2022-A.2",
+    "WHO-PRETERM-LBW-2022-A.3",
+    "WHO-PRETERM-LBW-2022-A.4",
+    "WHO-PRETERM-LBW-2022-A.6",
+    "WHO-PRETERM-LBW-2022-A.8"
+   ],
+   "expected": [
+    "WHO-PRETERM-LBW-2022-A.1a",
+    "WHO-PRETERM-LBW-2022-A.1b"
+   ],
+   "doc": "WHO-PRETERM-LBW-2022"
+  },
+  {
+   "q": "Carbétocine pour prévenir l'hémorragie du post-partum ?",
+   "status": "ok",
+   "items": [
+    "WHO-UTEROTONICS-2018-1",
+    "WHO-UTEROTONICS-2018-1.2",
+    "WHO-UTEROTONICS-2018-3",
+    "NICE-NG235-2026-1.10.13"
+   ],
+   "expected": [
+    "WHO-UTEROTONICS-2018-1.2"
+   ],
+   "doc": "WHO-UTEROTONICS-2018"
+  },
+  {
+   "q": "Sulfate de magnésium pour prévenir l'éclampsie en cas de prééclampsie sévère",
+   "status": "ok",
+   "items": [
+    "WHO-NEAR-MISS-2011-BOX4",
+    "WHO-PE-ECLAMPSIA-2011-R09",
+    "WHO-PE-ECLAMPSIA-2011-R06",
+    "WHO-PE-ECLAMPSIA-2011-R08",
+    "WHO-PE-ECLAMPSIA-2011-R07"
+   ],
+   "expected": [
+    "WHO-PE-ECLAMPSIA-2011-R06"
+   ],
+   "doc": "WHO-PE-ECLAMPSIA-2011"
+  },
+  {
+   "q": "Contraception d'urgence après une agression sexuelle : lévonorgestrel ?",
+   "status": "ok",
+   "items": [
+    "WHO-IPV-SV-2013-R13"
+   ],
+   "expected": [
+    "WHO-IPV-SV-2013-R12",
+    "WHO-IPV-SV-2013-R13"
+   ],
+   "doc": "WHO-IPV-SV-2013"
+  },
+  {
+   "q": "Désinfibulation pour l'accouchement en cas de mutilation sexuelle de type III",
+   "status": "ok",
+   "items": [
+    "CNGOF-PREVENTION-PERINEALE-2018-S004",
+    "RCOG-GTG53-2015-R034",
+    "WHO-FGM-2016-R-1",
+    "WHO-FGM-2016-R-2",
+    "WHO-FGM-2016-R-3",
+    "WHO-FGM-2016-BP-5"
+   ],
+   "expected": [
+    "WHO-FGM-2016-R-1",
+    "WHO-FGM-2016-R-2"
+   ],
+   "doc": "WHO-FGM-2016"
+  },
+  {
+   "q": "Déclenchement du travail à 41 semaines d'aménorrhée ?",
+   "status": "ok",
+   "items": [
+    "WHO-IOL-2022-R1",
+    "NICE-NG207-2021-1.2.1",
+    "NICE-NG207-2021-1.2.4",
+    "NICE-NG207-2021-1.2.2",
+    "NICE-NG207-2021-1.2.6",
+    "NICE-NG207-2021-1.2.8",
+    "NICE-NG207-2021-1.2.9",
+    "NICE-NG207-2021-1.2.3"
+   ],
+   "expected": [
+    "WHO-IOL-2022-R1"
+   ],
+   "doc": "WHO-IOL-2022"
+  },
+  {
+   "q": "Accompagnant de son choix pendant le travail et l'accouchement",
+   "status": "ok",
+   "items": [
+    "WHO-INTRAPARTUM-2018-3",
+    "NICE-NG235-2026-1.4.13",
+    "NICE-NG235-2026-1.4.4",
+    "NICE-NG235-2026-1.3.5",
+    "NICE-NG235-2026-1.4.11",
+    "NICE-NG235-2026-1.6.6",
+    "NICE-NG229-2026-1.2.12"
+   ],
+   "expected": [
+    "WHO-INTRAPARTUM-2018-3"
+   ],
+   "doc": "WHO-INTRAPARTUM-2018"
+  },
+  {
+   "q": "Seuils de glycémie pour diagnostiquer un diabète gestationnel selon l'OMS",
+   "status": "ok",
+   "items": [
+    "WHO-GDM-DIAG-2013-R3",
+    "WHO-GDM-DIAG-2013-R2",
+    "PCOS-INTL-2023-1.9.10",
+    "PCOS-INTL-2023-1.9.11",
+    "PCOS-INTL-2023-1.9.2",
+    "PCOS-INTL-2023-1.9.9",
+    "PCOS-INTL-2023-1.9.12",
+    "PCOS-INTL-2023-1.9.3"
+   ],
+   "expected": [
+    "WHO-GDM-DIAG-2013-R3"
+   ],
+   "doc": "WHO-GDM-DIAG-2013"
+  },
+  {
+   "q": "Quand parle-t-on de sepsis maternel ?",
+   "status": "ok",
+   "items": [
+    "WHO-MATERNAL-SEPSIS-2017-DEF",
+    "WHO-MATERNAL-SEPSIS-2017-C01",
+    "WHO-NEAR-MISS-2011-BOX4"
+   ],
+   "expected": [
+    "WHO-MATERNAL-SEPSIS-2017-DEF"
+   ],
+   "doc": "WHO-MATERNAL-SEPSIS-2017"
+  },
+  {
+   "q": "Vaccination HPV : schéma à une dose ?",
+   "status": "ok",
+   "items": [
+    "WHO-HPV-VACCINE-PP-2022-P09",
+    "WHO-HPV-VACCINE-PP-2022-RESEARCH",
+    "WHO-HPV-VACCINE-PP-2022-P10",
+    "WHO-HPV-VACCINE-PP-2022-P11",
+    "WHO-HPV-VACCINE-PP-2022-P13",
+    "WHO-HPV-VACCINE-PP-2022-P08",
+    "WHO-HPV-VACCINE-PP-2022-P17",
+    "WHO-HPV-VACCINE-PP-2022-P12"
+   ],
+   "expected": [
+    "WHO-HPV-VACCINE-PP-2022-P09",
+    "WHO-HPV-VACCINE-PP-2022-P10"
+   ],
+   "doc": "WHO-HPV-VACCINE-PP-2022"
+  },
+  {
+   "q": "Vaccin HPV pendant la grossesse",
+   "status": "ok",
+   "items": [
+    "WHO-HPV-VACCINE-PP-2022-P18",
+    "WHO-HPV-VACCINE-PP-2022-P13",
+    "WHO-HPV-VACCINE-PP-2022-P17",
+    "WHO-HPV-VACCINE-PP-2022-P12"
+   ],
+   "expected": [
+    "WHO-HPV-VACCINE-PP-2022-P18"
+   ],
+   "doc": "WHO-HPV-VACCINE-PP-2022"
+  },
+  {
+   "q": "Vaccination HPV des personnes immunodéprimées ou vivant avec le VIH",
+   "status": "ok",
+   "items": [
+    "WHO-HPV-VACCINE-PP-2022-P11",
+    "WHO-HPV-VACCINE-PP-2022-RESEARCH",
+    "WHO-HPV-VACCINE-PP-2022-P18",
+    "WHO-HPV-VACCINE-PP-2022-P14"
+   ],
+   "expected": [
+    "WHO-HPV-VACCINE-PP-2022-P11",
+    "WHO-HPV-VACCINE-PP-2022-P14"
+   ],
+   "doc": "WHO-HPV-VACCINE-PP-2022"
+  },
+  {
+   "q": "Durée du sondage vésical après réparation d'une fistule obstétricale simple",
+   "status": "ok",
+   "items": [
+    "WHO-FISTULA-CATHETER-2018-REMARKS",
+    "WHO-FISTULA-CATHETER-2018-R1",
+    "WHO-OBSTETRIC-FISTULA-2006-S04"
+   ],
+   "expected": [
+    "WHO-FISTULA-CATHETER-2018-R1",
+    "WHO-FISTULA-CATHETER-2018-REMARKS"
+   ],
+   "doc": "WHO-FISTULA-CATHETER-2018"
+  },
+  {
+   "q": "Near-miss maternel : critères de dysfonction cardiovasculaire",
+   "status": "ok",
+   "items": [
+    "WHO-NEAR-MISS-2011-BOX1",
+    "WHO-NEAR-MISS-2011-BOX3"
+   ],
+   "expected": [
+    "WHO-NEAR-MISS-2011-BOX1"
+   ],
+   "doc": "WHO-NEAR-MISS-2011"
+  },
+  {
+   "q": "Avant l'expulsion : préparer les soins au nouveau-né (liste de contrôle)",
+   "status": "ok",
+   "items": [
+    "WHO-SAFE-CHILDBIRTH-CHECKLIST-2015-PP2"
+   ],
+   "expected": [
+    "WHO-SAFE-CHILDBIRTH-CHECKLIST-2015-PP2"
+   ],
+   "doc": "WHO-SAFE-CHILDBIRTH-CHECKLIST-2015"
+  },
+  {
+   "q": "Classification des fistules obstétricales : critères de pronostic de la réparation",
+   "status": "ok",
+   "items": [
+    "WHO-OBSTETRIC-FISTULA-2006-T1"
+   ],
+   "expected": [
+    "WHO-OBSTETRIC-FISTULA-2006-T1"
+   ],
+   "doc": "WHO-OBSTETRIC-FISTULA-2006"
+  },
+  {
+   "q": "Prise en charge immédiate après un travail prolongé ou dystocique pour prévenir une fistule",
+   "status": "ok",
+   "items": [
+    "WHO-OBSTETRIC-FISTULA-2006-S03"
+   ],
+   "expected": [
+    "WHO-OBSTETRIC-FISTULA-2006-S03"
+   ],
+   "doc": "WHO-OBSTETRIC-FISTULA-2006"
+  },
+  {
+   "q": "À quel âge commencer le dépistage du cancer du col ?",
+   "status": "ok",
+   "items": [
+    "WHO-CERVIX-2021-5",
+    "WHO-CERVIX-2021-25"
+   ],
+   "expected": [
+    "WHO-CERVIX-2021-5"
+   ],
+   "doc": "WHO-CERVIX-2021"
+  },
+  {
+   "q": "Dépistage du col chez les femmes vivant avec le VIH : intervalle entre deux tests HPV",
+   "status": "ok",
+   "items": [
+    "WHO-CERVIX-2021-28",
+    "WHO-CERVIX-2021-31",
+    "WHO-CERVIX-2021-29",
+    "WHO-CERVIX-2021-32",
+    "WHO-CERVIX-2021-33",
+    "WHO-CERVIX-2021-9",
+    "WHO-CERVIX-2021-12",
+    "WHO-CERVIX-2021-30"
+   ],
+   "expected": [
+    "WHO-CERVIX-2021-28"
+   ],
+   "doc": "WHO-CERVIX-2021"
+  },
+  {
+   "q": "Autoprélèvement pour le test HPV",
+   "status": "ok",
+   "items": [
+    "WHO-CERVIX-2021-4",
+    "WHO-CERVIX-2021-24",
+    "CDC-STI-2021-K138",
+    "CDC-STI-2021-K139"
+   ],
+   "expected": [
+    "WHO-CERVIX-2021-4",
+    "WHO-CERVIX-2021-24"
+   ],
+   "doc": "WHO-CERVIX-2021"
+  },
+  {
+   "q": "Arrêt du dépistage du col après 50 ans : à quelles conditions ?",
+   "status": "ok",
+   "items": [
+    "WHO-CERVIX-2021-6",
+    "WHO-CERVIX-2021-26"
+   ],
+   "expected": [
+    "WHO-CERVIX-2021-6",
+    "WHO-CERVIX-2021-26"
+   ],
+   "doc": "WHO-CERVIX-2021"
+  },
+  {
+   "q": "Adénocarcinome in situ du col : conisation ou LLETZ ?",
+   "status": "ok",
+   "items": [
+    "WHO-CERVIX-2021-42"
+   ],
+   "expected": [
+    "WHO-CERVIX-2021-42"
+   ],
+   "doc": "WHO-CERVIX-2021"
+  },
+  {
+   "q": "Test HPV positif puis triage négatif : quand refaire le test ?",
+   "status": "ok",
+   "items": [
+    "WHO-CERVIX-2021-11",
+    "WHO-CERVIX-2021-31"
+   ],
+   "expected": [
+    "WHO-CERVIX-2021-11",
+    "WHO-CERVIX-2021-31"
+   ],
+   "doc": "WHO-CERVIX-2021"
+  },
+  {
+   "q": "Femme enceinte avec une lésion du col à traiter : différer le traitement ?",
+   "status": "ok",
+   "items": [
+    "WHO-CERVIX-2021-41",
+    "CDC-STI-2021-K008",
+    "NICE-NG257-2026-1.21.1"
+   ],
+   "expected": [
+    "WHO-CERVIX-2021-41"
+   ],
+   "doc": "WHO-CERVIX-2021"
+  },
+  {
+   "q": "Génotypage HPV étendu quand la capacité de suivi est élevée",
+   "status": "ok",
+   "items": [
+    "WHO-CERVIX-HPV-GENOTYPING-2026-3.2.1"
+   ],
+   "expected": [
+    "WHO-CERVIX-HPV-GENOTYPING-2026-3.2.1"
+   ],
+   "doc": "WHO-CERVIX-HPV-GENOTYPING-2026"
+  },
+  {
+   "q": "Femme enceinte vivant avec le VIH : quand débuter le traitement antirétroviral ?",
+   "status": "ok",
+   "items": [
+    "WHO-HIV-CONSOLIDATED-2021-G014",
+    "WHO-HIV-CONSOLIDATED-2021-S010",
+    "WHO-HIV-CONSOLIDATED-2021-S014",
+    "WHO-HIV-CONSOLIDATED-2021-G017",
+    "WHO-HIV-CONSOLIDATED-2021-S030",
+    "WHO-HIV-CONSOLIDATED-2021-G011",
+    "WHO-HIV-CONSOLIDATED-2021-G013",
+    "CDC-STI-2021-K065"
+   ],
+   "expected": [
+    "WHO-HIV-CONSOLIDATED-2021-S014",
+    "WHO-HIV-CONSOLIDATED-2021-S010"
+   ],
+   "doc": "WHO-HIV-CONSOLIDATED-2021"
+  },
+  {
+   "q": "Allaitement chez une mère vivant avec le VIH : quelle durée ?",
+   "status": "ok",
+   "items": [
+    "WHO-HIV-CONSOLIDATED-2021-S029"
+   ],
+   "expected": [
+    "WHO-HIV-CONSOLIDATED-2021-S027",
+    "WHO-HIV-CONSOLIDATED-2021-S029"
+   ],
+   "doc": "WHO-HIV-CONSOLIDATED-2021"
+  },
+  {
+   "q": "Prophylaxie du nouveau-né exposé au VIH à haut risque",
+   "status": "ok",
+   "items": [
+    "WHO-HIV-CONSOLIDATED-2021-S012",
+    "WHO-HIV-CONSOLIDATED-2021-S017"
+   ],
+   "expected": [
+    "WHO-HIV-CONSOLIDATED-2021-S011",
+    "WHO-HIV-CONSOLIDATED-2021-S012"
+   ],
+   "doc": "WHO-HIV-CONSOLIDATED-2021"
+  },
+  {
+   "q": "Paludisme simple au premier trimestre de grossesse : quel traitement ?",
+   "status": "ok",
+   "items": [
+    "WHO-MALARIA-2026-B040",
+    "WHO-MALARIA-2026-B055"
+   ],
+   "expected": [
+    "WHO-MALARIA-2026-B040"
+   ],
+   "doc": "WHO-MALARIA-2026"
+  },
+  {
+   "q": "Traitement préventif intermittent du paludisme pendant la grossesse",
+   "status": "ok",
+   "items": [
+    "WHO-MALARIA-2026-B021",
+    "WHO-MALARIA-2026-B022",
+    "WHO-ANC-2016-C.6",
+    "WHO-ANC-2016-E.5.2"
+   ],
+   "expected": [
+    "WHO-MALARIA-2026-B021"
+   ],
+   "doc": "WHO-MALARIA-2026"
+  },
+  {
+   "q": "Paludisme grave chez la femme enceinte : artésunate ?",
+   "status": "ok",
+   "items": [
+    "WHO-MALARIA-2026-B055"
+   ],
+   "expected": [
+    "WHO-MALARIA-2026-B055"
+   ],
+   "doc": "WHO-MALARIA-2026"
+  },
+  {
+   "q": "Primaquine pendant la grossesse ou l'allaitement",
+   "status": "ok",
+   "items": [
+    "WHO-MALARIA-2026-B054",
+    "WHO-MALARIA-2026-B051",
+    "WHO-MALARIA-2026-B039"
+   ],
+   "expected": [
+    "WHO-MALARIA-2026-B054",
+    "WHO-MALARIA-2026-B051"
+   ],
+   "doc": "WHO-MALARIA-2026"
+  },
+  {
+   "q": "Tuberculose multirésistante pendant la grossesse : quel schéma ?",
+   "status": "ok",
+   "items": [
+    "WHO-TB-TREATMENT-2026-PREG5",
+    "WHO-TB-TREATMENT-2026-PREG4",
+    "WHO-ANC-2016-B.1.8",
+    "WHO-TB-TREATMENT-2026-B7.1",
+    "WHO-TB-TREATMENT-2026-C4.1",
+    "WHO-TB-TREATMENT-2026-B6.1",
+    "WHO-TB-TREATMENT-2026-C2.2",
+    "WHO-TB-TREATMENT-2026-C2.1"
+   ],
+   "expected": [
+    "WHO-TB-TREATMENT-2026-PREG1",
+    "WHO-TB-TREATMENT-2026-PREG2",
+    "WHO-TB-TREATMENT-2026-PREG3",
+    "WHO-TB-TREATMENT-2026-PREG4",
+    "WHO-TB-TREATMENT-2026-PREG5"
+   ],
+   "doc": "WHO-TB-TREATMENT-2026"
+  },
+  {
+   "q": "Traitement préventif de la tuberculose chez la femme enceinte vivant avec le VIH",
+   "status": "ok",
+   "items": [
+    "WHO-TB-TPT-2024-R1",
+    "WHO-TB-TPT-2024-PREGNANCY",
+    "WHO-HIV-CONSOLIDATED-2021-S018",
+    "WHO-HIV-CONSOLIDATED-2021-S019",
+    "WHO-HIV-CONSOLIDATED-2021-G015"
+   ],
+   "expected": [
+    "WHO-TB-TPT-2024-R1",
+    "WHO-HIV-CONSOLIDATED-2021-S018"
+   ],
+   "doc": "WHO-TB-TPT-2024"
+  },
+  {
+   "q": "Prétomanide et grossesse",
+   "status": "ok",
+   "items": [
+    "WHO-TB-TREATMENT-2026-PREG1"
+   ],
+   "expected": [
+    "WHO-TB-TREATMENT-2026-PREG1",
+    "WHO-TB-TREATMENT-2026-PREG-REMARK"
+   ],
+   "doc": "WHO-TB-TREATMENT-2026"
+  },
+  {
+   "q": "Traitement antirétroviral de première ligne : dolutégravir ?",
+   "status": "ok",
+   "items": [
+    "WHO-HIV-CONSOLIDATED-2021-G018"
+   ],
+   "expected": [
+    "WHO-HIV-CONSOLIDATED-2021-G018"
+   ],
+   "doc": "WHO-HIV-CONSOLIDATED-2021"
+  },
+  {
+   "q": "Tuberculose pulmonaire sensible : schéma de 6 mois",
+   "status": "ok",
+   "items": [
+    "WHO-TB-TREATMENT-2026-A2.1",
+    "WHO-TB-TREATMENT-2026-A1.3",
+    "WHO-TB-TREATMENT-2026-A1.1",
+    "WHO-TB-TREATMENT-2026-A1.2",
+    "WHO-TB-TREATMENT-2026-A1.5",
+    "WHO-TB-TREATMENT-2026-C4.1"
+   ],
+   "expected": [
+    "WHO-TB-TREATMENT-2026-A1.1"
+   ],
+   "doc": "WHO-TB-TREATMENT-2026"
+  },
+  {
+   "q": "Schéma de 4 mois rifapentine-moxifloxacine chez la femme enceinte",
+   "status": "ok",
+   "items": [
+    "WHO-TB-TREATMENT-2026-PREG0"
+   ],
+   "expected": [
+    "WHO-TB-TREATMENT-2026-PREG0"
+   ],
+   "doc": "WHO-TB-TREATMENT-2026"
+  },
+  {
+   "q": "Traitement préventif de la tuberculose par rifapentine pendant la grossesse",
+   "status": "ok",
+   "items": [
+    "WHO-TB-TPT-2024-PREGNANCY",
+    "WHO-TB-TPT-2024-R20",
+    "WHO-TB-TPT-2024-R19"
+   ],
+   "expected": [
+    "WHO-TB-TPT-2024-PREGNANCY",
+    "WHO-TB-TPT-2024-R19",
+    "WHO-TB-TPT-2024-R20"
+   ],
+   "doc": "WHO-TB-TPT-2024"
+  },
+  {
+   "q": "Charge virale VIH : quand la contrôler sous traitement ?",
+   "status": "ok",
+   "items": [
+    "WHO-HIV-CONSOLIDATED-2021-G030",
+    "WHO-HIV-CONSOLIDATED-2021-G026",
+    "WHO-HIV-CONSOLIDATED-2021-G029",
+    "WHO-HIV-CONSOLIDATED-2021-G027",
+    "WHO-HIV-CONSOLIDATED-2021-G025",
+    "WHO-HIV-CONSOLIDATED-2021-G028",
+    "WHO-HIV-CONSOLIDATED-2021-S010",
+    "WHO-HIV-CONSOLIDATED-2021-S016"
+   ],
+   "expected": [
+    "WHO-HIV-CONSOLIDATED-2021-G027"
+   ],
+   "doc": "WHO-HIV-CONSOLIDATED-2021"
+  },
+  {
+   "q": "Lupus et grossesse : hydroxychloroquine pendant la grossesse ?",
+   "status": "ok",
+   "items": [
+    "EULAR-WH-2017-8.1",
+    "EULAR-WH-2017-9.1",
+    "EULAR-WH-2017-T1-NOTE",
+    "EULAR-WH-2017-1.1.1"
+   ],
+   "expected": [
+    "EULAR-WH-2017-9.1",
+    "EULAR-WH-2017-8.1"
+   ],
+   "doc": "EULAR-WH-2017"
+  },
+  {
+   "q": "Femme lupique stable : contraception hormonale combinée possible ?",
+   "status": "ok",
+   "items": [
+    "EULAR-WH-2017-2.2"
+   ],
+   "expected": [
+    "EULAR-WH-2017-2.2"
+   ],
+   "doc": "EULAR-WH-2017"
+  },
+  {
+   "q": "Appendicite aiguë chez la femme enceinte : appendicectomie ou antibiotiques ?",
+   "status": "ok",
+   "items": [
+    "SAGES-LAP-PREG-2024-R1"
+   ],
+   "expected": [
+    "SAGES-LAP-PREG-2024-R1"
+   ],
+   "doc": "SAGES-LAP-PREG-2024"
+  },
+  {
+   "q": "Cholécystite aiguë chez la femme enceinte : cholécystectomie cœlioscopique ?",
+   "status": "ok",
+   "items": [
+    "SAGES-LAP-PREG-2024-R5"
+   ],
+   "expected": [
+    "SAGES-LAP-PREG-2024-R5",
+    "SAGES-LAP-PREG-2024-R4"
+   ],
+   "doc": "SAGES-LAP-PREG-2024"
+  },
+  {
+   "q": "Syndrome de Turner : traitement par hormone de croissance",
+   "status": "ok",
+   "items": [
+    "TURNER-2024-R2.1",
+    "TURNER-2024-R2.2",
+    "TURNER-2024-R2.4",
+    "TURNER-2024-R2.5",
+    "TURNER-2024-R3.3"
+   ],
+   "expected": [
+    "TURNER-2024-R2.1",
+    "TURNER-2024-R2.2",
+    "TURNER-2024-R2.3"
+   ],
+   "doc": "TURNER-2024"
+  },
+  {
+   "q": "Syndrome de Turner : surveillance de l'aorte",
+   "status": "ok",
+   "items": [
+    "TURNER-2024-R4.13",
+    "TURNER-2024-R4.17",
+    "TURNER-2024-R4.41",
+    "TURNER-2024-R4.42"
+   ],
+   "expected": [
+    "TURNER-2024-R4.13",
+    "TURNER-2024-R4.41",
+    "TURNER-2024-R4.42",
+    "TURNER-2024-R4.17"
+   ],
+   "doc": "TURNER-2024"
+  },
+  {
+   "q": "Personne transgenre : contraception",
+   "status": "ok",
+   "items": [
+    "WPATH-SOC8-2022-16.6"
+   ],
+   "expected": [
+    "WPATH-SOC8-2022-16.6"
+   ],
+   "doc": "WPATH-SOC8-2022"
+  },
+  {
+   "q": "Adénomyose : critères échographiques MUSA",
+   "status": "ok",
+   "items": [
+    "MUSA-2022-T2",
+    "MUSA-2022-T3-3"
+   ],
+   "expected": [
+    "MUSA-2022-T2",
+    "MUSA-2022-T3-1",
+    "MUSA-2022-T3-2",
+    "MUSA-2022-T3-3"
+   ],
+   "doc": "MUSA-2022"
+  },
+  {
+   "q": "Dépistage du CMV pendant la grossesse : faut-il le faire systématiquement ?",
+   "status": "ok",
+   "items": [
+    "HAS-CMV-2025-R09",
+    "ACOG-PB-151-2015-R06",
+    "ACOG-PB-151-2015-R10",
+    "ACOG-PB-151-2015-R09",
+    "ACOG-PB-151-2015-R07",
+    "NICE-NG201-2021-1.3.8",
+    "HAS-CMV-2025-R14",
+    "HAS-CMV-2025-R01"
+   ],
+   "expected": [
+    "HAS-CMV-2025-R01"
+   ],
+   "doc": "HAS-CMV-2025"
+  },
+  {
+   "q": "Dépistage du CMV : à quel trimestre ?",
+   "status": "ok",
+   "items": [
+    "HAS-CMV-2025-R09"
+   ],
+   "expected": [
+    "HAS-CMV-2025-R09"
+   ],
+   "doc": "HAS-CMV-2025"
+  },
+  {
+   "q": "Valaciclovir pendant la grossesse : précautions rénales",
+   "status": "ok",
+   "items": [
+    "HAS-CMV-2025-R15"
+   ],
+   "expected": [
+    "HAS-CMV-2025-R15"
+   ],
+   "doc": "HAS-CMV-2025"
+  },
+  {
+   "q": "Échographie de 11-14 semaines : évaluation de l'anatomie fœtale",
+   "status": "ok",
+   "items": [
+    "EULAR-WH-2017-BOX1",
+    "ISUOG-1114-2023-R8",
+    "ISUOG-1114-2023-R7",
+    "ISUOG-1114-2023-R5"
+   ],
+   "expected": [
+    "ISUOG-1114-2023-R7",
+    "ISUOG-1114-2023-R8"
+   ],
+   "doc": "ISUOG-1114-2023"
+  },
+  {
+   "q": "Grossesse multiple : quand déterminer la chorionicité ?",
+   "status": "ok",
+   "items": [
+    "ISUOG-1114-2023-R4",
+    "ISUOG-TWIN-2025-S02-03",
+    "ISUOG-TWIN-2025-S02-01",
+    "ISUOG-TWIN-2025-S02-04"
+   ],
+   "expected": [
+    "ISUOG-1114-2023-R4",
+    "ISUOG-TWIN-2025-S02-01",
+    "ISUOG-TWIN-2025-S02-03"
+   ],
+   "doc": "ISUOG-1114-2023"
+  },
+  {
+   "q": "Léiomyosarcome utérin : chimiothérapie adjuvante ?",
+   "status": "ok",
+   "items": [
+    "ESGO-SARC-2024-R063",
+    "ESGO-SARC-2024-R058",
+    "ESGO-SARC-2024-R064",
+    "ESGO-SARC-2024-R060",
+    "ESGO-SARC-2024-R059",
+    "ESGO-SARC-2024-R065",
+    "ESGO-SARC-2024-R066",
+    "ESGO-SARC-2024-R056"
+   ],
+   "expected": [
+    "ESGO-SARC-2024-R055",
+    "ESGO-SARC-2024-R056"
+   ],
+   "doc": "ESGO-SARC-2024"
+  },
+  {
+   "q": "Sarcome du stroma endométrial de bas grade : tamoxifène ?",
+   "status": "ok",
+   "items": [
+    "ESGO-SARC-2024-R091",
+    "ESGO-SARC-2024-R086"
+   ],
+   "expected": [
+    "ESGO-SARC-2024-R086",
+    "ESGO-SARC-2024-R091"
+   ],
+   "doc": "ESGO-SARC-2024"
+  },
+  {
+   "q": "Morcellement d'un myome suspect de sarcome",
+   "status": "ok",
+   "items": [
+    "ESGO-SARC-2024-R051",
+    "ESGO-SARC-2024-R036",
+    "ESGO-SARC-2024-R084",
+    "ESGO-SARC-2024-R074",
+    "ESGO-SARC-2024-R100",
+    "ESGO-SARC-2024-R097"
+   ],
+   "expected": [
+    "ESGO-SARC-2024-R036"
+   ],
+   "doc": "ESGO-SARC-2024"
+  },
+  {
+   "q": "Maladie de von Willebrand : acide tranexamique en post-partum ?",
+   "status": "ok",
+   "items": [
+    "ASH-VWD-2021-R8"
+   ],
+   "expected": [
+    "ASH-VWD-2021-R8"
+   ],
+   "doc": "ASH-VWD-2021"
+  },
+  {
+   "q": "Von Willebrand : quel taux de VWF viser pour une anesthésie péridurale pendant le travail ?",
+   "status": "ok",
+   "items": [
+    "ASH-VWD-2021-R7"
+   ],
+   "expected": [
+    "ASH-VWD-2021-R7"
+   ],
+   "doc": "ASH-VWD-2021"
+  },
+  {
+   "q": "Von Willebrand et ménorragies : traitement hormonal ou acide tranexamique ?",
+   "status": "ok",
+   "items": [
+    "ASH-VWD-2021-R6a",
+    "ASH-VWD-2021-R6b",
+    "ASH-VWD-2021-R5b"
+   ],
+   "expected": [
+    "ASH-VWD-2021-R6a",
+    "ASH-VWD-2021-R6b"
+   ],
+   "doc": "ASH-VWD-2021"
+  },
+  {
+   "q": "Von Willebrand : faut-il un test à la desmopressine avant de traiter ?",
+   "status": "ok",
+   "items": [
+    "ASH-VWD-2021-R2a",
+    "ASH-VWD-2021-R6b",
+    "ASH-VWD-2021-R6a",
+    "ASH-VWD-2021-R2b",
+    "ASH-VWD-2021-R5a"
+   ],
+   "expected": [
+    "ASH-VWD-2021-R2a",
+    "ASH-VWD-2021-R2b"
+   ],
+   "doc": "ASH-VWD-2021"
+  },
+  {
+   "q": "Doppler de l'artère cérébrale moyenne : où placer la fenêtre Doppler ?",
+   "status": "ok",
+   "items": [
+    "ISUOG-DOPPLER-2021-R12",
+    "ISUOG-DOPPLER-2021-R11",
+    "ISUOG-T3-2024-R18"
+   ],
+   "expected": [
+    "ISUOG-DOPPLER-2021-R11",
+    "ISUOG-DOPPLER-2021-R12"
+   ],
+   "doc": "ISUOG-DOPPLER-2021"
+  },
+  {
+   "q": "Doppler ombilical : à quel endroit du cordon mesurer ?",
+   "status": "ok",
+   "items": [
+    "ISUOG-DOPPLER-2021-R08"
+   ],
+   "expected": [
+    "ISUOG-DOPPLER-2021-R08"
+   ],
+   "doc": "ISUOG-DOPPLER-2021"
+  },
+  {
+   "q": "Échographie du troisième trimestre : placenta praevia avec utérus cicatriciel",
+   "status": "ok",
+   "items": [
+    "ISUOG-T3-2024-R06",
+    "ISUOG-T3-2024-R07",
+    "ISUOG-T3-2024-R04",
+    "ISUOG-T3-2024-R08"
+   ],
+   "expected": [
+    "ISUOG-T3-2024-R04",
+    "ISUOG-T3-2024-R06",
+    "ISUOG-T3-2024-R07"
+   ],
+   "doc": "ISUOG-T3-2024"
+  },
+  {
+   "q": "Vasa praevia : examen ciblé par voie vaginale ?",
+   "status": "ok",
+   "items": [
+    "ISUOG-T3-2024-R10"
+   ],
+   "expected": [
+    "ISUOG-T3-2024-R10",
+    "ISUOG-T3-2024-R11"
+   ],
+   "doc": "ISUOG-T3-2024"
+  },
+  {
+   "q": "Oligoamnios isolé : plus grande citerne ou index amniotique ?",
+   "status": "ok",
+   "items": [
+    "ISUOG-T3-2024-R16"
+   ],
+   "expected": [
+    "ISUOG-T3-2024-R16"
+   ],
+   "doc": "ISUOG-T3-2024"
+  },
+  {
+   "q": "Échographie cardiaque de dépistage : à quel terme la réaliser ?",
+   "status": "ok",
+   "items": [
+    "ISUOG-TWIN-2025-S08-02",
+    "ISUOG-T3-2024-R13",
+    "ISUOG-T3-2024-R15",
+    "ISUOG-TWIN-2025-S08-01",
+    "ISUOG-CARDIAC-2023-R01"
+   ],
+   "expected": [
+    "ISUOG-CARDIAC-2023-R01"
+   ],
+   "doc": "ISUOG-CARDIAC-2023"
+  },
+  {
+   "q": "Largeur atriale : comment la mesurer ?",
+   "status": "ok",
+   "items": [
+    "ISUOG-CNS1-2020-R08",
+    "ISUOG-CNS1-2020-R07"
+   ],
+   "expected": [
+    "ISUOG-CNS1-2020-R08"
+   ],
+   "doc": "ISUOG-CNS1-2020"
+  },
+  {
+   "q": "IRM cérébrale fœtale : quand la demander ?",
+   "status": "ok",
+   "items": [
+    "ISUOG-CNS2-2021-R09",
+    "ISUOG-CNS1-2020-R11",
+    "ISUOG-MRI-2023-T4"
+   ],
+   "expected": [
+    "ISUOG-CNS1-2020-R11",
+    "ISUOG-CNS2-2021-R09"
+   ],
+   "doc": "ISUOG-CNS1-2020"
+  },
+  {
+   "q": "Neurosonographie fœtale ciblée : voie vaginale ?",
+   "status": "ok",
+   "items": [
+    "ISUOG-CNS2-2021-R01",
+    "ISUOG-CNS2-2021-R02"
+   ],
+   "expected": [
+    "ISUOG-CNS2-2021-R01"
+   ],
+   "doc": "ISUOG-CNS2-2021"
+  },
+  {
+   "q": "Herpès génital récurrent : traitement suppressif en fin de grossesse ?",
+   "status": "ok",
+   "items": [
+    "CDC-STI-2021-K034",
+    "CDC-STI-2021-K035",
+    "ACOG-PB-220-2020-R02"
+   ],
+   "expected": [
+    "CDC-STI-2021-RG006",
+    "CDC-STI-2021-K035"
+   ],
+   "doc": "CDC-STI-2021"
+  },
+  {
+   "q": "Primo-infection herpétique génitale : quel traitement antiviral ?",
+   "status": "ok",
+   "items": [
+    "CDC-STI-2021-K017",
+    "CDC-STI-2021-K016"
+   ],
+   "expected": [
+    "CDC-STI-2021-RG001",
+    "CDC-STI-2021-K016"
+   ],
+   "doc": "CDC-STI-2021"
+  },
+  {
+   "q": "Chlamydia pendant la grossesse : quel antibiotique ?",
+   "status": "ok",
+   "items": [
+    "CDC-STI-2021-K146",
+    "NICE-NG257-2026-1.22.3",
+    "WHO-STI-SYMPTOMATIC-2021-T3"
+   ],
+   "expected": [
+    "CDC-STI-2021-RG024",
+    "CDC-STI-2021-RG025",
+    "CDC-STI-2021-K146"
+   ],
+   "doc": "CDC-STI-2021"
+  },
+  {
+   "q": "Gonococcie non compliquée du col : traitement recommandé ?",
+   "status": "ok",
+   "items": [
+    "CDC-STI-2021-RG026",
+    "CDC-STI-2021-K155",
+    "CDC-STI-2021-K156"
+   ],
+   "expected": [
+    "CDC-STI-2021-RG026"
+   ],
+   "doc": "CDC-STI-2021"
+  },
+  {
+   "q": "Infection génitale haute : antibiothérapie par voie intramusculaire ou orale ?",
+   "status": "ok",
+   "items": [
+    "CNGOF-SPILF-IGH-2018-S023",
+    "CNGOF-SPILF-IGH-2018-T1"
+   ],
+   "expected": [
+    "CDC-STI-2021-RG044",
+    "CNGOF-SPILF-IGH-2018-S023"
+   ],
+   "doc": "CDC-STI-2021"
+  },
+  {
+   "q": "Vaginose bactérienne : traitement recommandé ?",
+   "status": "ok",
+   "items": [
+    "CDC-STI-2021-K193",
+    "CDC-STI-2021-RG035",
+    "CDC-STI-2021-K192",
+    "WHO-STI-SYMPTOMATIC-2021-S2-08",
+    "CDC-STI-2021-RG036"
+   ],
+   "expected": [
+    "CDC-STI-2021-RG035"
+   ],
+   "doc": "CDC-STI-2021"
+  },
+  {
+   "q": "Trichomonase chez la femme : quel traitement ?",
+   "status": "ok",
+   "items": [
+    "CDC-STI-2021-K215",
+    "CDC-STI-2021-K132",
+    "CDC-STI-2021-RG040",
+    "CDC-STI-2021-RG037",
+    "CDC-STI-2021-RG039",
+    "CDC-STI-2021-RG038"
+   ],
+   "expected": [
+    "CDC-STI-2021-RG037"
+   ],
+   "doc": "CDC-STI-2021"
+  },
+  {
+   "q": "Syndrome de Lynch : à partir de quel âge proposer l'hystérectomie avec annexectomie prophylactique ?",
+   "status": "ok",
+   "items": [
+    "ESGO-ESTRO-ESP-EC-2025-R009"
+   ],
+   "expected": [
+    "MANCHESTER-LYNCH-2019-B4-20",
+    "ESGO-ESTRO-ESP-EC-2025-R009"
+   ],
+   "doc": "MANCHESTER-LYNCH-2019"
+  },
+  {
+   "q": "Cancer de l'endomètre : dépistage systématique du syndrome de Lynch ?",
+   "status": "ok",
+   "items": [
+    "MANCHESTER-LYNCH-2019-B1-01",
+    "MANCHESTER-LYNCH-2019-B3-19"
+   ],
+   "expected": [
+    "MANCHESTER-LYNCH-2019-B1-01"
+   ],
+   "doc": "MANCHESTER-LYNCH-2019"
+  },
+  {
+   "q": "Ostéoporose postménopausique : apport quotidien de calcium et de vitamine D ?",
+   "status": "ok",
+   "items": [
+    "ESCEO-OP-2019-R14"
+   ],
+   "expected": [
+    "ESCEO-OP-2019-R12",
+    "ESCEO-OP-2019-R13",
+    "ESCEO-OP-2019-R14"
+   ],
+   "doc": "ESCEO-OP-2019"
+  },
+  {
+   "q": "Arrêt du dénosumab : quel relais ?",
+   "status": "ok",
+   "items": [
+    "ESCEO-OP-2019-R19",
+    "CNGOF-GEMVI-MENOPAUSE-2021-S179"
+   ],
+   "expected": [
+    "ESCEO-OP-2019-R19"
+   ],
+   "doc": "ESCEO-OP-2019"
+  },
+  {
+   "q": "Dépistage élargi des porteurs : quand le proposer, avant la grossesse ?",
+   "status": "ok",
+   "items": [
+    "ESHG-ECS-2016-R04",
+    "ACOG-CO-690-2017-R01"
+   ],
+   "expected": [
+    "ESHG-ECS-2016-R04"
+   ],
+   "doc": "ESHG-ECS-2016"
+  },
+  {
+   "q": "Femme enceinte fumeuse : peut-on prescrire des substituts nicotiniques ?",
+   "status": "ok",
+   "items": [
+    "HAS-TABAC-2014-R079",
+    "HAS-TABAC-2014-R076",
+    "HAS-TABAC-2014-R075",
+    "HAS-TABAC-2014-R078"
+   ],
+   "expected": [
+    "HAS-TABAC-2014-R075",
+    "HAS-TABAC-2014-R079"
+   ],
+   "doc": "HAS-TABAC-2014"
+  },
+  {
+   "q": "Varénicline ou bupropion pendant la grossesse ?",
+   "status": "ok",
+   "items": [
+    "HAS-TABAC-2014-R077",
+    "HAS-TABAC-2014-R037",
+    "HAS-TABAC-2014-R083",
+    "HAS-TABAC-2014-R112",
+    "HAS-TABAC-2014-R120"
+   ],
+   "expected": [
+    "HAS-TABAC-2014-R077"
+   ],
+   "doc": "HAS-TABAC-2014"
+  },
+  {
+   "q": "Tabac et allaitement : les substituts nicotiniques sont-ils possibles ?",
+   "status": "ok",
+   "items": [
+    "HAS-TABAC-2014-R082",
+    "HAS-TABAC-2014-R031",
+    "HAS-TABAC-2014-R066"
+   ],
+   "expected": [
+    "HAS-TABAC-2014-R082",
+    "HAS-TABAC-2014-R084"
+   ],
+   "doc": "HAS-TABAC-2014"
+  },
+  {
+   "q": "Combien de semaines avant une chirurgie faut-il arrêter de fumer ?",
+   "status": "ok",
+   "items": [
+    "HAS-TABAC-2014-R105"
+   ],
+   "expected": [
+    "HAS-TABAC-2014-R105"
+   ],
+   "doc": "HAS-TABAC-2014"
+  },
+  {
+   "q": "Cigarette électronique pour arrêter de fumer ?",
+   "status": "ok",
+   "items": [
+    "HAS-TABAC-2014-R066"
+   ],
+   "expected": [
+    "HAS-TABAC-2014-R066"
+   ],
+   "doc": "HAS-TABAC-2014"
+  },
+  {
+   "q": "Antibioprophylaxie chirurgicale : à quel moment l'injecter avant l'incision ?",
+   "status": "ok",
+   "items": [
+    "SFAR-ABP-2024-R1.1",
+    "SFAR-ABP-2024-R1.2",
+    "SFAR-ABP-2024-T6-p69",
+    "SFAR-ABP-2024-T6-p71-2"
+   ],
+   "expected": [
+    "SFAR-ABP-2024-R1.1"
+   ],
+   "doc": "SFAR-ABP-2024"
+  },
+  {
+   "q": "Antibioprophylaxie : faut-il la prolonger après la fin de la chirurgie ?",
+   "status": "ok",
+   "items": [
+    "SFAR-ABP-2024-R1.4"
+   ],
+   "expected": [
+    "SFAR-ABP-2024-R1.4"
+   ],
+   "doc": "SFAR-ABP-2024"
+  },
+  {
+   "q": "Patiente obèse : faut-il augmenter la dose de céphalosporine en antibioprophylaxie ?",
+   "status": "ok",
+   "items": [
+    "SFAR-ABP-2024-R1.5.1"
+   ],
+   "expected": [
+    "SFAR-ABP-2024-R1.5.1"
+   ],
+   "doc": "SFAR-ABP-2024"
+  },
+  {
+   "q": "Antibioprophylaxie pour une hystérectomie : quelle molécule et quelle dose ?",
+   "status": "ok",
+   "items": [
+    "SFAR-ABP-2024-T6-p66-1",
+    "SFAR-ABP-2024-T6-p71-1"
+   ],
+   "expected": [
+    "SFAR-ABP-2024-T6-p66-1",
+    "SFAR-ABP-2024-T6-p67",
+    "SFAR-ABP-2024-T6-p68",
+    "SFAR-ABP-2024-T6-p71-1"
+   ],
+   "doc": "SFAR-ABP-2024"
+  },
+  {
+   "q": "Interruption médicale de grossesse pour anomalie fœtale après 22 semaines : faut-il proposer un fœticide ?",
+   "status": "ok",
+   "items": [
+    "RCOG-TOPFA-2010-R08",
+    "RCOG-TOPFA-2010-R09"
+   ],
+   "expected": [
+    "RCOG-TOPFA-2010-R08"
+   ],
+   "doc": "RCOG-TOPFA-2010"
+  },
+  {
+   "q": "Interruption médicale de grossesse : risque de naissance vivante avant 22 semaines ?",
+   "status": "ok",
+   "items": [
+    "RCOG-TOPFA-2010-R08",
+    "RCOG-TOPFA-2010-R07",
+    "RCOG-TOPFA-2010-R09"
+   ],
+   "expected": [
+    "RCOG-TOPFA-2010-R07"
+   ],
+   "doc": "RCOG-TOPFA-2010"
+  },
+  {
+   "q": "Cystite gravidique : quel antibiotique en première intention ?",
+   "status": "ok",
+   "items": [
+    "NICE-NG201-2021-1.4.14",
+    "SPILF-IU-2018-R046",
+    "SPILF-IU-2018-MC10",
+    "SPILF-IU-2018-R044",
+    "SPILF-IU-2018-R045"
+   ],
+   "expected": [
+    "SPILF-IU-2018-R044",
+    "SPILF-IU-2018-R045"
+   ],
+   "doc": "SPILF-IU-2018"
+  },
+  {
+   "q": "Colonisation urinaire gravidique : faut-il la traiter ?",
+   "status": "ok",
+   "items": [
+    "SPILF-IU-2018-R043",
+    "SPILF-IU-2018-R040",
+    "SPILF-IU-2018-R042",
+    "SPILF-IU-2018-R039",
+    "SPILF-IU-2018-R041",
+    "SPILF-IU-2018-MC09",
+    "SPILF-IU-2018-R048",
+    "SPILF-IU-2018-R046"
+   ],
+   "expected": [
+    "SPILF-IU-2018-R040",
+    "SPILF-IU-2018-R041"
+   ],
+   "doc": "SPILF-IU-2018"
+  },
+  {
+   "q": "Colonisation urinaire gravidique : dépistage par bandelette ou par ECBU ?",
+   "status": "ok",
+   "items": [
+    "SPILF-IU-2018-R039",
+    "SPILF-IU-2018-MC09",
+    "SPILF-IU-2018-MC02",
+    "SPILF-IU-2018-R048"
+   ],
+   "expected": [
+    "SPILF-IU-2018-R039"
+   ],
+   "doc": "SPILF-IU-2018"
+  },
+  {
+   "q": "Pyélonéphrite gravidique sans gravité : quel traitement probabiliste ?",
+   "status": "ok",
+   "items": [
+    "SPILF-IU-2018-MC08",
+    "SPILF-IU-2018-R049"
+   ],
+   "expected": [
+    "SPILF-IU-2018-R049"
+   ],
+   "doc": "SPILF-IU-2018"
+  },
+  {
+   "q": "Cystite simple de la femme : traitement de première intention ?",
+   "status": "ok",
+   "items": [
+    "SPILF-IU-2018-R001",
+    "SPILF-IU-2018-MC10",
+    "SPILF-IU-2018-MC05",
+    "SPILF-IU-2018-R002"
+   ],
+   "expected": [
+    "SPILF-IU-2018-R001",
+    "EAU-UTI-2026-R010"
+   ],
+   "doc": "SPILF-IU-2018"
+  },
+  {
+   "q": "Cystites récidivantes : prophylaxie antibiotique continue ou post-coïtale ?",
+   "status": "ok",
+   "items": [
+    "EAU-UTI-2026-R023"
+   ],
+   "expected": [
+    "EAU-UTI-2026-R023"
+   ],
+   "doc": "EAU-UTI-2026"
+  },
+  {
+   "q": "Cystites récidivantes après la ménopause : œstrogènes vaginaux ?",
+   "status": "ok",
+   "items": [
+    "EAU-UTI-2026-R015"
+   ],
+   "expected": [
+    "EAU-UTI-2026-R015"
+   ],
+   "doc": "EAU-UTI-2026"
+  },
+  {
+   "q": "Canneberge pour prévenir les cystites récidivantes ?",
+   "status": "ok",
+   "items": [
+    "EAU-UTI-2026-R019",
+    "SPILF-IU-2018-R013"
+   ],
+   "expected": [
+    "EAU-UTI-2026-R019"
+   ],
+   "doc": "EAU-UTI-2026"
+  },
+  {
+   "q": "Lichen scléreux génital chez la femme : quel traitement ?",
+   "status": "ok",
+   "items": [
+    "LS-GUIDELINE-2026-R006",
+    "LS-GUIDELINE-2026-R009",
+    "LS-GUIDELINE-2026-R015",
+    "LS-GUIDELINE-2026-R057",
+    "LS-GUIDELINE-2026-R051",
+    "LS-GUIDELINE-2026-R030",
+    "LS-GUIDELINE-2026-R031",
+    "LS-GUIDELINE-2026-R029"
+   ],
+   "expected": [
+    "LS-GUIDELINE-2026-R009"
+   ],
+   "doc": "LS-GUIDELINE-2026"
+  },
+  {
+   "q": "Lichen scléreux : faut-il utiliser une pommade plutôt qu’une crème ?",
+   "status": "ok",
+   "items": [
+    "LS-GUIDELINE-2026-R001",
+    "LS-GUIDELINE-2026-R014"
+   ],
+   "expected": [
+    "LS-GUIDELINE-2026-R001",
+    "LS-GUIDELINE-2026-R014"
+   ],
+   "doc": "LS-GUIDELINE-2026"
+  },
+  {
+   "q": "Lichen scléreux génital : testostérone ou progestérone locale ?",
+   "status": "ok",
+   "items": [
+    "LS-GUIDELINE-2026-R029",
+    "LS-GUIDELINE-2026-R030"
+   ],
+   "expected": [
+    "LS-GUIDELINE-2026-R029",
+    "LS-GUIDELINE-2026-R030"
+   ],
+   "doc": "LS-GUIDELINE-2026"
+  },
+  {
+   "q": "Lichen scléreux : quel rythme de suivi ?",
+   "status": "ok",
+   "items": [
+    "LS-GUIDELINE-2026-R078",
+    "LS-GUIDELINE-2026-R075",
+    "LS-GUIDELINE-2026-R077",
+    "LS-GUIDELINE-2026-R074",
+    "LS-GUIDELINE-2026-R076",
+    "LS-GUIDELINE-2026-R068"
+   ],
+   "expected": [
+    "LS-GUIDELINE-2026-R074"
+   ],
+   "doc": "LS-GUIDELINE-2026"
+  },
+  {
+   "q": "Hystéroscopie opératoire : à partir de quel déficit liquidien parle-t-on de surcharge ?",
+   "status": "ok",
+   "items": [
+    "BSGE-ESGE-HYSTERO-2016-R20",
+    "BSGE-ESGE-HYSTERO-2016-R17",
+    "BSGE-ESGE-HYSTERO-2016-R18",
+    "BSGE-ESGE-HYSTERO-2016-R19",
+    "BSGE-ESGE-HYSTERO-2016-R03",
+    "BSGE-ESGE-HYSTERO-2016-R04",
+    "BSGE-ESGE-HYSTERO-2016-R22",
+    "BSGE-ESGE-HYSTERO-2016-R02"
+   ],
+   "expected": [
+    "BSGE-ESGE-HYSTERO-2016-R01",
+    "BSGE-ESGE-HYSTERO-2016-R02"
+   ],
+   "doc": "BSGE-ESGE-HYSTERO-2016"
+  },
+  {
+   "q": "Après une chirurgie bariatrique, combien de temps maintenir la contraception avant une grossesse ?",
+   "status": "ok",
+   "items": [
+    "HAS-OBESITE-FEMME-2025-R075",
+    "HAS-OBESITE-FEMME-2025-R001"
+   ],
+   "expected": [
+    "HAS-OBESITE-FEMME-2025-R075"
+   ],
+   "doc": "HAS-OBESITE-FEMME-2025"
+  },
+  {
+   "q": "Grossesse après chirurgie bariatrique : quel suivi ?",
+   "status": "ok",
+   "items": [
+    "HAS-OBESITE-FEMME-2025-R079",
+    "HAS-OBESITE-FEMME-2025-R082",
+    "HAS-OBESITE-FEMME-2025-R081",
+    "HAS-OBESITE-FEMME-2025-R080",
+    "HAS-OBESITE-FEMME-2025-R074",
+    "HAS-OBESITE-FEMME-2025-I22",
+    "HAS-OBESITE-FEMME-2025-I23",
+    "HAS-OBESITE-FEMME-2025-R077"
+   ],
+   "expected": [
+    "HAS-OBESITE-FEMME-2025-R077",
+    "HAS-OBESITE-FEMME-2025-R078",
+    "HAS-OBESITE-FEMME-2025-R080",
+    "HAS-OBESITE-FEMME-2025-R050"
+   ],
+   "doc": "HAS-OBESITE-FEMME-2025"
+  },
+  {
+   "q": "Obésité et désir de grossesse : faut-il perdre du poids avant la grossesse ou avant une PMA ?",
+   "status": "ok",
+   "items": [
+    "HAS-OBESITE-FEMME-2025-R044",
+    "ESHRE-RPL-2022-R65",
+    "HAS-OBESITE-FEMME-2025-R041",
+    "ESHRE-PSY-2015-R056",
+    "PCOS-INTL-2023-5.1.4",
+    "PCOS-INTL-2023-5.1.2",
+    "ESHRE-RPL-2022-R72",
+    "HAS-OBESITE-FEMME-2025-R048"
+   ],
+   "expected": [
+    "HAS-OBESITE-FEMME-2025-R043",
+    "HAS-OBESITE-FEMME-2025-R044"
+   ],
+   "doc": "HAS-OBESITE-FEMME-2025"
+  },
+  {
+   "q": "Stérilisation à visée contraceptive : quel délai de réflexion ?",
+   "status": "ok",
+   "items": [
+    "HAS-STERILISATION-2013-R008"
+   ],
+   "expected": [
+    "HAS-STERILISATION-2013-R008"
+   ],
+   "doc": "HAS-STERILISATION-2013"
+  },
+  {
+   "q": "Vasectomie : à partir de quand est-elle efficace ?",
+   "status": "ok",
+   "items": [
+    "HAS-STERILISATION-2013-R018"
+   ],
+   "expected": [
+    "HAS-STERILISATION-2013-R018"
+   ],
+   "doc": "HAS-STERILISATION-2013"
+  },
+  {
+   "q": "Valproate chez une femme susceptible de procréer : quelles conditions de prescription ?",
+   "status": "ok",
+   "items": [
+    "ANSM-VALPROATE-2025-P04",
+    "ANSM-VALPROATE-2025-P03"
+   ],
+   "expected": [
+    "ANSM-VALPROATE-2025-P04",
+    "ANSM-VALPROATE-2025-P05"
+   ],
+   "doc": "ANSM-VALPROATE-2025"
+  },
+  {
+   "q": "Valproate pendant la grossesse : quel risque de malformations et de troubles neurodéveloppementaux ?",
+   "status": "ok",
+   "items": [
+    "ANSM-VALPROATE-2025-P03",
+    "ANSM-VALPROATE-2025-P18"
+   ],
+   "expected": [
+    "ANSM-VALPROATE-2025-P03",
+    "ANSM-VALPROATE-2025-P20",
+    "ANSM-VALPROATE-2025-P21",
+    "ANSM-VALPROATE-2025-P22"
+   ],
+   "doc": "ANSM-VALPROATE-2025"
+  },
+  {
+   "q": "Douleur pelvienne aiguë avec bêta-hCG positive : quel examen d’imagerie en première intention ?",
+   "status": "ok",
+   "items": [
+    "ACR-AC-PELVIC-PAIN-V1-02",
+    "ACR-AC-PELVIC-PAIN-V3-27",
+    "ACR-AC-PELVIC-PAIN-V1-03",
+    "ACR-AC-PELVIC-PAIN-V3-29",
+    "ACR-AC-PELVIC-PAIN-V3-31",
+    "ACR-AC-PELVIC-PAIN-V1-08",
+    "ACR-AC-PELVIC-PAIN-V1-01",
+    "ACR-AC-PELVIC-PAIN-V1-10"
+   ],
+   "expected": [
+    "ACR-AC-PELVIC-PAIN-V1-01",
+    "ACR-AC-PELVIC-PAIN-V1-02",
+    "ACR-AC-PELVIC-PAIN-V1-03"
+   ],
+   "doc": "ACR-AC-PELVIC-PAIN"
+  },
+  {
+   "q": "Mastodynie diffuse cyclique : faut-il une imagerie mammaire ?",
+   "status": "ok",
+   "items": [
+    "ACR-AC-BREAST-PAIN-V1-03",
+    "ACR-AC-BREAST-PAIN-V1-01",
+    "ACR-AC-BREAST-PAIN-V1-02",
+    "ACR-AC-BREAST-PAIN-V1-05",
+    "ACR-AC-BREAST-PAIN-V1-04",
+    "ACR-AC-BREAST-PAIN-V1-06"
+   ],
+   "expected": [
+    "ACR-AC-BREAST-PAIN-V1-01",
+    "ACR-AC-BREAST-PAIN-V1-02",
+    "ACR-AC-BREAST-PAIN-V1-03",
+    "ACR-AC-BREAST-PAIN-T1"
+   ],
+   "doc": "ACR-AC-BREAST-PAIN"
+  },
+  {
+   "q": "Traitement de première intention des nausées et vomissements de la grossesse ?",
+   "status": "ok",
+   "items": [
+    "ACOG-PB-189-2018-R08",
+    "ACOG-PB-189-2018-R01"
+   ],
+   "expected": [
+    "ACOG-PB-189-2018-R01"
+   ],
+   "doc": "ACOG-PB-189-2018"
+  },
+  {
+   "q": "Thiamine avant dextrose dans l'hyperémèse gravidique ?",
+   "status": "ok",
+   "items": [
+    "ACOG-PB-189-2018-R07"
+   ],
+   "expected": [
+    "ACOG-PB-189-2018-R07"
+   ],
+   "doc": "ACOG-PB-189-2018"
+  },
+  {
+   "q": "Gingembre pour les nausées de la grossesse ?",
+   "status": "ok",
+   "items": [
+    "NICE-NG201-2021-1.4.3",
+    "ACOG-PB-189-2018-R04",
+    "WHO-ANC-2016-D.1"
+   ],
+   "expected": [
+    "ACOG-PB-189-2018-R04"
+   ],
+   "doc": "ACOG-PB-189-2018"
+  },
+  {
+   "q": "Spiramycine en cas de toxoplasmose maternelle aiguë ?",
+   "status": "ok",
+   "items": [
+    "ACOG-PB-151-2015-R04",
+    "ACOG-PB-151-2015-R05"
+   ],
+   "expected": [
+    "ACOG-PB-151-2015-R04"
+   ],
+   "doc": "ACOG-PB-151-2015"
+  },
+  {
+   "q": "Pyriméthamine sulfadiazine pour la toxoplasmose fœtale ?",
+   "status": "ok",
+   "items": [
+    "ACOG-PB-151-2015-R05"
+   ],
+   "expected": [
+    "ACOG-PB-151-2015-R05"
+   ],
+   "doc": "ACOG-PB-151-2015"
+  },
+  {
+   "q": "Femme enceinte non immunisée exposée à la varicelle : immunoglobulines ?",
+   "status": "ok",
+   "items": [
+    "RCOG-GTG13-2024-R010",
+    "ACOG-PB-151-2015-R03",
+    "RCOG-GTG13-2024-R011",
+    "RCOG-GTG13-2024-R013"
+   ],
+   "expected": [
+    "ACOG-PB-151-2015-R03"
+   ],
+   "doc": "ACOG-PB-151-2015"
+  },
+  {
+   "q": "Surveillance fœtale après infection à parvovirus B19 ?",
+   "status": "ok",
+   "items": [
+    "RCOG-GTG13-2024-R009",
+    "RCOG-GTG13-2024-R029",
+    "ACOG-PB-151-2015-R01",
+    "RCOG-GTG13-2024-R030",
+    "ACOG-PB-151-2015-R05",
+    "RCOG-GTG13-2024-R031",
+    "RCOG-GTG13-2024-R034",
+    "RCOG-GTG13-2024-R033"
+   ],
+   "expected": [
+    "ACOG-PB-151-2015-R01"
+   ],
+   "doc": "ACOG-PB-151-2015"
+  },
+  {
+   "q": "Faut-il dépister le CMV pendant la grossesse ?",
+   "status": "ok",
+   "items": [
+    "HAS-CMV-2025-R09",
+    "ACOG-PB-151-2015-R06",
+    "ACOG-PB-151-2015-R10",
+    "ACOG-PB-151-2015-R09",
+    "ACOG-PB-151-2015-R07",
+    "NICE-NG201-2021-1.3.8",
+    "HAS-CMV-2025-R14",
+    "HAS-CMV-2025-R04"
+   ],
+   "expected": [
+    "ACOG-PB-151-2015-R06"
+   ],
+   "doc": "ACOG-PB-151-2015"
+  },
+  {
+   "q": "Césarienne en cas de lésions d'herpès génital actives pendant le travail ?",
+   "status": "ok",
+   "items": [
+    "ACOG-PB-220-2020-R06",
+    "ACOG-PB-220-2020-R04",
+    "CDC-STI-2021-K036",
+    "CDC-STI-2021-K033",
+    "ACOG-PB-220-2020-R07"
+   ],
+   "expected": [
+    "ACOG-PB-220-2020-R04"
+   ],
+   "doc": "ACOG-PB-220-2020"
+  },
+  {
+   "q": "Doses d'aciclovir et valaciclovir pour l'herpès pendant la grossesse ?",
+   "status": "ok",
+   "items": [
+    "ACOG-PB-220-2020-T1",
+    "WHO-STI-SYMPTOMATIC-2021-T7",
+    "CDC-STI-2021-RG006",
+    "CDC-STI-2021-RG003",
+    "CDC-STI-2021-RG002",
+    "CDC-STI-2021-RG004",
+    "CDC-STI-2021-RG005",
+    "CDC-STI-2021-RG001"
+   ],
+   "expected": [
+    "ACOG-PB-220-2020-T1"
+   ],
+   "doc": "ACOG-PB-220-2020"
+  },
+  {
+   "q": "Césarienne programmée pour macrosomie suspectée : quel poids fœtal estimé ?",
+   "status": "ok",
+   "items": [
+    "ACOG-PB-216-2020-R07",
+    "ACOG-PB-216-2020-R01",
+    "ACOG-PB-216-2020-R09"
+   ],
+   "expected": [
+    "ACOG-PB-216-2020-R07"
+   ],
+   "doc": "ACOG-PB-216-2020"
+  },
+  {
+   "q": "Déclenchement avant 39 semaines pour macrosomie suspectée ?",
+   "status": "ok",
+   "items": [
+    "ACOG-PB-216-2020-R06"
+   ],
+   "expected": [
+    "ACOG-PB-216-2020-R06"
+   ],
+   "doc": "ACOG-PB-216-2020"
+  }
+ ]
+}

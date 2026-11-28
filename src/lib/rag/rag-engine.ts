@@ -2,6 +2,9 @@
 import { REFERENTIEL, REFERENTIEL_VERSION, getPathology, type RefPathology, type RefPriority } from "./referentiel";
 import { SOURCE_PRINCIPLES } from "./referentiel-annexes";
 import { KNOWLEDGE_VERSION } from "@/lib/ia/versions";
+import { getClinicalResponder } from "./clinical/store";
+import type { ClinicalDocument, ClinicalUnit } from "./clinical/responder";
+import type { PathologyId } from "./referentiel";
 
 /** Superseded or withdrawn sources are never offered to generation. */
 const ACTIVE_KB: RagChunk[] = SEED_KB.filter((chunk) => chunk.status === "en_vigueur" || chunk.status === "en_revision");
@@ -66,8 +69,83 @@ export function retrieveRagChunks(query: string, topK = 4): RagChunk[] {
 }
 export function getRagChunkCount(): number { return ACTIVE_KB.length; }
 
-/** Retrieve the question independently so patient narratives cannot displace it. */
+const DOMAIN_BY_PREFIX: Record<string, RagChunk["domain"]> = { OB: "OBST", EC: "OBST", GY: "GYN", ON: "GYN", PM: "PMA" };
+/** Plafond de texte vérifié transmis au modèle : les recommandations ne sont jamais tronquées, on en transmet moins. */
+const VERIFIED_MAX_CHARS = 9000;
+const VERIFIED_MAX_ITEMS = 6;
+
+function verifiedChunk(unit: ClinicalUnit, document: ClinicalDocument | undefined): RagChunk {
+  const year = parseInt(String(document?.date ?? "").slice(0, 4), 10);
+  return {
+    id: unit.id,
+    kind: unit.kind === "rec" ? "recommandation_publiee" : "extrait_verifie",
+    verified: { unit, document },
+    pathologyIds: unit.pathologyId ? [unit.pathologyId as PathologyId] : [],
+    source: unit.society,
+    domain: DOMAIN_BY_PREFIX[(unit.pathologyId ?? "").slice(0, 2)] ?? "GYN",
+    topic: unit.pathology,
+    title: [document?.title ?? unit.docId, unit.number ? `recommandation ${unit.number}` : unit.chunkType, unit.page ? `p. ${unit.page}` : ""]
+      .filter(Boolean)
+      .join(" · "),
+    year: Number.isFinite(year) ? year : 0,
+    evidence:
+      [unit.grade ? `Force : ${unit.grade}` : "", unit.level ? `Niveau de preuve : ${unit.level}` : ""].filter(Boolean).join(" ; ") ||
+      "Non précisé par la source",
+    keywords: [],
+    text: unit.text,
+    references: [],
+    status: "en_vigueur",
+    sourceUrl: document?.url ?? undefined,
+    reviewStatus: "source_checked",
+  };
+}
+
+/**
+ * Base clinique vérifiée (recommandations publiées, hawaemd_rag). La question est cherchée seule, puis le contexte de la
+ * patiente ; la porte de confiance du moteur s'applique à chacune. Aucun résultat : tableau vide.
+ */
+export function retrieveVerifiedEvidence(query: string): RagHit[] {
+  const responder = getClinicalResponder();
+  if (!responder || !query.trim()) return [];
+  return responder
+    .answer(query)
+    .items.map((unit, rank) => ({ chunk: verifiedChunk(unit, responder.bundle.documents[unit.docId]), score: 1 - rank * 0.05, matchedTerms: [] }));
+}
+
+/** Concatène des listes de preuves sans doublon, dans la limite du nombre d'extraits et du budget de texte. */
+function mergeEvidence(lists: RagHit[][]): RagHit[] {
+  const out: RagHit[] = [];
+  let chars = 0;
+  for (const hit of lists.flat()) {
+    if (out.length >= VERIFIED_MAX_ITEMS) break;
+    if (out.some((h) => h.chunk.id === hit.chunk.id)) continue;
+    if (out.length && chars + hit.chunk.text.length > VERIFIED_MAX_CHARS) continue;
+    chars += hit.chunk.text.length;
+    out.push(hit);
+  }
+  return out;
+}
+
+/**
+ * Preuves transmises à Hawae, dans cet ordre :
+ * 1. ce qui répond à la question : base clinique vérifiée ; à défaut seulement, fiches de synthèse (rédigées de mémoire,
+ *    non relues, signalées comme non validées). Une question sans sujet clinique propre (« Et le diagnostic ? ») est
+ *    cherchée avec le contexte qui la précède ;
+ * 2. puis les recommandations vérifiées liées au contexte de la patiente, sans jamais passer devant la question.
+ */
 export function retrieveRagEvidence(question: string, patientQuery = "", topK = 4): RagHit[] {
+  const responder = getClinicalResponder();
+  const specific = !responder || responder.isSpecific(question);
+  const primaryQuery = specific ? question : [patientQuery, question].filter((s) => s.trim()).join(" ");
+  let primary = retrieveVerifiedEvidence(primaryQuery);
+  if (!primary.length) primary = retrieveSummaryEvidence(question, specific ? "" : patientQuery, topK);
+  let context = specific && patientQuery.trim() ? retrieveVerifiedEvidence(patientQuery) : [];
+  if (specific && patientQuery.trim() && !context.length) context = retrieveSummaryEvidence("", patientQuery, topK);
+  return mergeEvidence([primary, context]);
+}
+
+/** Fiches de synthèse : la question est cherchée seule pour que le récit de la patiente ne la masque pas. */
+export function retrieveSummaryEvidence(question: string, patientQuery = "", topK = 4): RagHit[] {
   const candidates = [...ragSearch(question, topK), ...ragSearch(patientQuery, topK * 2)];
   const seen = new Set<string>();
   const selected: RagHit[] = [];
@@ -80,14 +158,55 @@ export function retrieveRagEvidence(question: string, patientQuery = "", topK = 
   return selected;
 }
 
+function formatVerified(chunk: RagChunk) {
+  const { unit, document } = chunk.verified!;
+  return {
+    chunkId: chunk.id,
+    kind: chunk.kind,
+    validation: "Texte cité tel que publié, vérifié sur le document source ; base validée par le relecteur clinique du projet.",
+    pathology: unit.pathologyId ? `${unit.pathologyId} · ${unit.pathology}` : unit.pathology,
+    source: unit.society,
+    document: document?.title ?? unit.docId,
+    documentVersion: document?.version ?? null,
+    publicationDate: document?.date ?? null,
+    sourceUrl: document?.url ?? null,
+    page: unit.page ?? null,
+    recommendationNumber: unit.number ?? null,
+    clinicalQuestion: unit.question || null,
+    strengthOfRecommendation: unit.kind === "rec" ? (unit.grade ?? "non précisée par la source") : null,
+    levelOfEvidence: unit.kind === "rec" ? (unit.level ?? "non précisé par la source") : null,
+    extractionStatus: unit.status ?? null,
+    structureValidatedByClinician: unit.reviewed ? true : null,
+    publisherVersion: unit.publisherVersion ? true : null,
+    divergences: unit.divergences ?? null,
+    language: unit.language ?? null,
+    text: unit.text,
+  };
+}
+
 /** Evidence data only. Grounding policy belongs in the system prompt. */
 export function formatRagEvidence(hits: RagHit[]): string {
+  const verified = hits.some((h) => h.chunk.verified);
+  const unvalidated = hits.some((h) => !h.chunk.verified);
+  const responder = verified ? getClinicalResponder() : null;
   return JSON.stringify({
     knowledgeVersion: KNOWLEDGE_VERSION,
     referentielVersion: REFERENTIEL_VERSION,
     sourcePrinciples: SOURCE_PRINCIPLES,
-    status: hits.length ? "excerpts_available" : "no_relevant_evidence",
-    excerpts: hits.map(({ chunk }) => ({
+    status: !hits.length
+      ? "no_relevant_evidence"
+      : verified && unvalidated
+        ? "verified_and_unvalidated"
+        : verified
+          ? "verified_recommendations"
+          : "unvalidated_summaries_only",
+    clinicalKb: responder
+      ? { version: responder.bundle.version.ragCommit, generatedAt: responder.bundle.version.generatedAt, review: responder.bundle.review }
+      : null,
+    excerpts: hits.map(({ chunk }) => chunk.verified ? formatVerified(chunk) : ({
+      validation: chunk.kind === "orientation"
+        ? "Fiche d'orientation du référentiel (sources à consulter), sans contenu clinique."
+        : "Fiche de synthèse NON VALIDÉE, rédigée de mémoire : à confirmer sur le document source.",
       chunkId: chunk.id,
       kind: chunk.kind ?? "synthese",
       referentielDocuments: referentielDocumentsFor(chunk),
