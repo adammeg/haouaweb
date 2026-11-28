@@ -93,6 +93,11 @@ export function scoreOHSS(p: AssistProfile) {
   );
 }
 
+/**
+ * DÉSACTIVÉ (refonte du workflow, décision du 29/11/2026) : modèle logistique maison aux coefficients non sourcés.
+ * Aucune probabilité de succès n'est affichée ni transmise à Hawae avant validation sur les données du projet
+ * (Hawae Predict). Conservé pour cette validation ; ne pas le rebrancher dans run.ts sans elle.
+ */
 export function scoreIVFPrognosis(p: AssistProfile) {
   if (!p.is_infertility || p.age == null) return null;
   const missing: string[] = (["infertility_cause", "sperm_quality", "previous_ivf_attempts", "bmi"] as const).filter((f) => p[f] == null);

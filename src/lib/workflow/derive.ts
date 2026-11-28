@@ -1,0 +1,141 @@
+/**
+ * Double écriture (transition) : dérive, à partir du dossier plat actuel, la patiente, son épisode courant et ses
+ * événements datés, dans le modèle validé. Fonction pure : aucune écriture, aucun effet de bord. Le dossier actuel
+ * reste la source de lecture tant que la bascule n'est pas validée.
+ *
+ * Champs non encore décrits dans le registre : recopiés tels quels sous la clé « h_<ancien champ> », origine
+ * « reprise », pour qu'aucune donnée ne manque dans les nouvelles collections. Le registre les remplace phase par phase.
+ */
+import { createHash } from "crypto";
+import type { ConsultationEntry, ExamEntry, PatientSnapshot } from "@/types/domain";
+import { SOCLE_KEYS } from "@/lib/dossier/socle";
+import { CHAMPS, type DefinitionChamp } from "./champs";
+import { creerTerme } from "./terme";
+import type { Donnees, Episode, EpisodeEvenement, PatientWorkflow, TypeEpisode, ValeurChamp } from "./types";
+
+/** Champs techniques ou d'affichage qui ne sont pas des données cliniques. */
+const IGNORES = new Set<string>([
+  "id", "lastSaved", "updatedAt", "createdAt", "socleLog", "socleConfirmedAt", "socleMigrated", "examens",
+  "hawaeIaHistory", "hawaeAssistResultJson", "hawaeAssistAt", "ordonnanceLines", "ordonnanceNote", "ordonnanceValidite",
+]);
+
+const vide = (v: unknown) => v === undefined || v === null || (typeof v === "string" && !v.trim()) || (Array.isArray(v) && !v.length);
+
+function valeur(v: unknown, le: string, unite?: string): ValeurChamp {
+  const scalaire = typeof v === "number" || typeof v === "boolean" ? v : typeof v === "string" ? v.trim() : JSON.stringify(v);
+  return { v: scalaire, etat: "renseigne", ...(unite ? { unite } : {}), origine: "reprise", le, par: "reprise" };
+}
+
+/** TA saisie « 120/80 » : composante systolique ou diastolique. */
+function lireChampHistorique(def: DefinitionChamp, d: PatientSnapshot): unknown {
+  for (const k of def.champsHistoriques ?? []) {
+    const raw = d[k];
+    if (vide(raw)) continue;
+    if (def.id === "ta_systolique" || def.id === "ta_diastolique") {
+      const m = String(raw).match(/(\d{2,3})\s*[/-]\s*(\d{2,3})/);
+      if (!m) continue;
+      return Number(def.id === "ta_systolique" ? m[1] : m[2]);
+    }
+    if (def.type === "nombre") {
+      const n = Number(String(raw).replace(",", "."));
+      if (Number.isFinite(n)) return n;
+      continue;
+    }
+    return raw;
+  }
+  return undefined;
+}
+
+export function typeEpisode(d: PatientSnapshot): TypeEpisode {
+  if (d.specialite === "obst" || !vide(d.o_ddr)) return "obstetrique";
+  if (d.specialite === "inf") return "pma";
+  return "gynecologie";
+}
+
+function donneesEpisode(d: PatientSnapshot, type: TypeEpisode, le: string): Donnees {
+  const out: Donnees = {};
+  const couverts = new Set<string>();
+  for (const def of CHAMPS) {
+    for (const k of def.champsHistoriques ?? []) couverts.add(k);
+    if (def.episode !== type) continue;
+    const v = lireChampHistorique(def, d);
+    if (v !== undefined) out[def.id] = valeur(v, le, def.unite);
+  }
+  const socle = new Set<string>(SOCLE_KEYS);
+  for (const [k, v] of Object.entries(d)) {
+    if (IGNORES.has(k) || socle.has(k) || couverts.has(k) || vide(v)) continue;
+    out[`h_${k}`] = valeur(v, le);
+  }
+  return out;
+}
+
+function donneesSocle(d: PatientSnapshot, le: string): Donnees {
+  const out: Donnees = {};
+  for (const k of SOCLE_KEYS) if (!vide(d[k])) out[k] = valeur(d[k], le);
+  return out;
+}
+
+const dateDe = (d: PatientSnapshot) => d.updatedAt ?? d.lastSaved ?? d.createdAt ?? new Date(0).toISOString();
+
+export type Derivation = {
+  patient: Omit<PatientWorkflow, "_id" | "version">;
+  episode: Omit<Episode, "version">;
+  evenements: Omit<EpisodeEvenement, "version">[];
+  /** Empreinte du dossier source : la double écriture ne réécrit que ce qui a changé. */
+  empreinte: string;
+};
+
+export function deriver(doctorId: string, d: PatientSnapshot, historique: ConsultationEntry[] = []): Derivation {
+  const le = dateDe(d);
+  const type = typeEpisode(d);
+  const episodeId = `ep-${d.id}-${type}`;
+  const episode: Omit<Episode, "version"> = {
+    _id: episodeId,
+    doctorId,
+    patientId: d.id,
+    type,
+    etat: "ouvert",
+    ouvertLe: d.createdAt ?? le,
+    donnees: donneesEpisode(d, type, le),
+    ...(type === "gynecologie" && d.motif ? { motif: d.motif } : {}),
+  };
+  if (type === "obstetrique" && !vide(d.o_ddr)) {
+    // Reprise : terme sur la DDR saisie ; certitude inconnue tant que le médecin ne l'a pas précisée.
+    episode.terme = creerTerme(
+      { ddr: String(d.o_ddr), ddrCertitude: "inconnue", conception: /fiv|icsi|iac|iad/i.test(d.o_concept ?? "") ? "pma" : "spontanee", retenu: "ddr" },
+      "reprise",
+      le,
+    );
+  }
+  const evenements: Omit<EpisodeEvenement, "version">[] = [];
+  for (const e of (d.examens ?? []) as ExamEntry[]) {
+    const donnees: Donnees = {};
+    for (const [k, v] of Object.entries(e.values)) if (!vide(v)) donnees[k] = valeur(v, e.date);
+    if (e.conclusion) donnees.commentaire = valeur(e.conclusion, e.date);
+    if (e.panel) donnees.panel = valeur(e.panel, e.date);
+    evenements.push({ _id: `ev-${e.id}`, doctorId, patientId: d.id, episodeId, type: e.kind === "echo" ? "echo" : "bio", date: e.date, donnees, auteur: "reprise", createdAt: e.createdAt ?? e.date });
+  }
+  for (const c of historique) {
+    const t = typeEpisode(c.data);
+    evenements.push({
+      _id: `ev-${c.id}`, doctorId, patientId: d.id, episodeId: `ep-${d.id}-${t}`, type: "consultation", date: c.date,
+      donnees: donneesEpisode(c.data, t, c.date), auteur: "reprise", createdAt: c.date,
+    });
+  }
+  const patient = { doctorId, patientId: d.id, sexe: "F" as const, socle: donneesSocle(d, le), createdAt: d.createdAt ?? le, updatedAt: le };
+  const empreinte = createHash("sha256").update(JSON.stringify([d, historique])).digest("hex").slice(0, 32);
+  return { patient, episode, evenements, empreinte };
+}
+
+/** Différences de valeurs entre deux versions (la date et l'auteur de reprise ne sont pas des changements). */
+export function differences(avant: Donnees | undefined, apres: Donnees): { champ: string; avant: unknown; apres: unknown }[] {
+  const out: { champ: string; avant: unknown; apres: unknown }[] = [];
+  const cles = new Set([...Object.keys(avant ?? {}), ...Object.keys(apres)]);
+  for (const k of cles) {
+    const a = avant?.[k];
+    const b = apres[k];
+    if (a?.v === b?.v && a?.etat === b?.etat) continue;
+    out.push({ champ: k, avant: a ? (a.etat === "renseigne" ? a.v : a.etat) : null, apres: b ? (b.etat === "renseigne" ? b.v : b.etat) : null });
+  }
+  return out.sort((x, y) => x.champ.localeCompare(y.champ));
+}

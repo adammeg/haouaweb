@@ -95,20 +95,7 @@ export function PmaAnalysisPanel({ analysis }: { analysis: IvfAnalysis }) {
             <div className="pma-response-type" style={{ color: rc }}>
               {a.response.responseType}
             </div>
-            {a.response.prognosis != null ? (
-              <>
-                <div className="pma-hawae-label mt-2.5">Pronostic par cycle</div>
-                <div className="pma-prognosis-bar">
-                  <div
-                    className="pma-prognosis-fill"
-                    style={{ width: a.response.prognosis + "%" }}
-                  />
-                </div>
-                <p className="pma-prognosis-label">
-                  ~{a.response.prognosis}% de succès estimé
-                </p>
-              </>
-            ) : null}
+            {/* Pas de pronostic de succès affiché avant validation sur les données du projet (Hawae Predict). */}
             {a.ohss.factors.length > 0 ? (
               <div className="mt-2.5">
                 <div className="pma-hawae-label">Facteurs OHSS</div>

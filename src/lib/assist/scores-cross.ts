@@ -1,3 +1,4 @@
+import { SEUILS, atteint, type IdSeuil } from "@/lib/workflow/seuils";
 import { Norm } from "./norm";
 import { insufficient, scoreOut } from "./helpers";
 import type { AssistProfile } from "./types";
@@ -69,19 +70,28 @@ export function scoreBMI(p: AssistProfile) {
 
 export function scoreGDM(p: AssistProfile) {
   if (!p.is_pregnant) return null;
+  // Seuils lus dans le registre sourcé (OMS 2013, recommandations 2 et 3) : mêmes valeurs qu'avant la refonte.
+  const s = SEUILS;
   const criteria: string[] = [];
+  const used: { id: string; valeur: number; unite: string }[] = [];
+  const retenir = (id: IdSeuil) => used.push({ id, valeur: s[id].valeur, unite: s[id].unite });
+  const overt = atteint("diabete_glycemie_jeun", p.ogtt_fasting);
   if (p.ogtt_fasting != null) {
-    if (p.ogtt_fasting >= 7.0) {
-      criteria.push("Glycémie jeûn ≥ 7.0 = DT2 manifeste");
-    } else if (p.ogtt_fasting >= 5.1) {
-      criteria.push(`Jeûn ${p.ogtt_fasting} ≥ 5.1 mmol/L (IADPSG)`);
+    if (overt) {
+      retenir("diabete_glycemie_jeun");
+      criteria.push(`Glycémie jeûn ≥ ${s.diabete_glycemie_jeun.valeur} = DT2 manifeste`);
+    } else if (atteint("dg_glycemie_jeun", p.ogtt_fasting)) {
+      retenir("dg_glycemie_jeun");
+      criteria.push(`Jeûn ${p.ogtt_fasting} ≥ ${s.dg_glycemie_jeun.valeur} mmol/L (IADPSG)`);
     }
   }
-    if (p.ogtt_1h != null && p.ogtt_1h >= 10.0) {
-      criteria.push(`H1 ${p.ogtt_1h} ≥ 10.0`);
+    if (atteint("dg_hgpo_1h", p.ogtt_1h)) {
+      retenir("dg_hgpo_1h");
+      criteria.push(`H1 ${p.ogtt_1h} ≥ ${s.dg_hgpo_1h.valeur.toFixed(1)}`);
     }
-    if (p.ogtt_2h != null && p.ogtt_2h >= 8.5) {
-      criteria.push(`H2 ${p.ogtt_2h} ≥ 8.5`);
+    if (atteint("dg_hgpo_2h", p.ogtt_2h)) {
+      retenir("dg_hgpo_2h");
+      criteria.push(`H2 ${p.ogtt_2h} ≥ ${s.dg_hgpo_2h.valeur}`);
     }
   let riskScore = 0;
   const riskFactors: string[] = [];
@@ -103,14 +113,16 @@ export function scoreGDM(p: AssistProfile) {
     return scoreOut(
       "GDM_IADPSG",
       DOMAIN.CROSS,
-      (p.ogtt_fasting ?? 0) >= 7 ? "Diabète manifeste à confirmer" : "DG=OUI",
+      overt ? "Diabète manifeste à confirmer" : "DG=OUI",
       RISK.HIGH,
-      `🔴 ${(p.ogtt_fasting ?? 0) >= 7 ? "DIABÈTE MANIFESTE À CONFIRMER" : "DIABÈTE GESTATIONNEL"} — ${criteria.join("; ")}`,
+      `🔴 ${overt ? "DIABÈTE MANIFESTE À CONFIRMER" : "DIABÈTE GESTATIONNEL"} — ${criteria.join("; ")}`,
       "high",
       [
         "Autosurveillance glycémique 4×/jour",
         "Consultation diabétologie+diéticien urgent",
       ],
+      [],
+      { seuils: used },
     );
 
   if (riskScore >= 3 && p.ogtt_fasting == null)

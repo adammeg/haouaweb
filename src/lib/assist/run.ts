@@ -10,7 +10,7 @@ import {
   scoreCL,
 } from "./scores-obst";
 import { scoreROMA, scoreADNEX, scorePOPQ, scorePFDI20 } from "./scores-gyn";
-import { scorePOSEIDON, scoreOHSS, scoreIVFPrognosis } from "./scores-pma";
+import { scorePOSEIDON, scoreOHSS } from "./scores-pma";
 import { scoreBMI, scoreGDM, scoreVTE } from "./scores-cross";
 import type {
   AssistProfile,
@@ -39,7 +39,6 @@ const SCORE_RUNNERS: ScoreFn[] = [
   scorePFDI20,
   scorePOSEIDON,
   scoreOHSS,
-  scoreIVFPrognosis,
   scoreBMI,
   scoreGDM,
   scoreVTE,

@@ -686,12 +686,6 @@ function buildExplanation(
       ohss.strategy +
       ".",
   );
-  if (resp.prognosis !== null)
-    pts.push(
-      "Pronostic estimé ~" +
-        resp.prognosis +
-        "% par cycle (données indicatives, à contextualiser).",
-    );
   return pts.join(" ");
 }
 
