@@ -1,4 +1,4 @@
-# Refonte du workflow, phase 1B : obstétrique (terminée, en attente de validation)
+# Refonte du workflow, phase 1B : obstétrique (validée le 29/11/2026)
 
 Branche `refonte/workflow-episodes`. Phase 1A commitée (`df2a62e`).
 
@@ -678,4 +678,4 @@ accreta, IRM placentaire. Aucune donnée supprimée.
 | PDF à déposer dans `data/clinical_kb/a_deposer/` | HAS 2009 toxoplasmose ; Ciobanu 2019 (CPR) ; Rac 2015, Tovbin 2016, Collins 2016, FIGO 2018 (accreta) ; Guedeney 1998 et Cox 1987 (EPDS) |
 | Validation clinique | des 9 documents ajoutés au RAG pendant la phase |
 
-**Arrêt pour validation de la phase 1B** avant la phase 2 (gynécologie).
+**Phase 1B validée par le médecin le 29/11/2026** (« Oui, pousse et valide »). Les décisions et documents ci-dessus restent attendus ; la phase 2 (gynécologie) peut commencer.
