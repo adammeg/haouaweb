@@ -208,3 +208,11 @@
 [data-theme="dark"] .score-source.ok { background: rgb(16 185 129 / 0.15); color: #6ee7b7; }
 [data-theme="dark"] .score-source.ecart { background: rgb(234 88 12 / 0.15); color: #fdba74; }
 [data-theme="dark"] .score-source.absente { background: rgb(255 255 255 / 0.06); color: #d1d5db; }
+
+/* Premier entretien : question sensible, isolée visuellement */
+.entretien-sensible {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+}

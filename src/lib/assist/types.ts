@@ -139,6 +139,13 @@ export interface AssistProfile {
   vte_comorbidity?: boolean | null;
   hyperemesis?: boolean | null;
   current_ohss?: boolean | null;
+  /** Prééclampsie ou HTA gravidique lors d'une grossesse précédente (o_atcd_pe, o_atcd_hta_gross). */
+  previous_hypertensive_pregnancy?: boolean | null;
+  family_pe?: boolean | null;
+  /** IMC en début de grossesse (champ « IMC pré-grossesse »). */
+  bmi_booking?: number | null;
+  /** Années entre le dernier accouchement et le début de la grossesse en cours. */
+  pregnancy_interval_years?: number | null;
 
   sbp_mmhg: number | null;
   dbp_mmhg: number | null;

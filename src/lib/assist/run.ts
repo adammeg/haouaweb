@@ -8,6 +8,7 @@ import {
   scoreCPR,
   scoreFGR,
   scoreCL,
+  scoreAspirine,
 } from "./scores-obst";
 import { scoreROMA, scoreADNEX, scorePOPQ, scorePFDI20 } from "./scores-gyn";
 import { scorePOSEIDON, scoreOHSS } from "./scores-pma";
@@ -33,6 +34,7 @@ const SCORE_RUNNERS: ScoreFn[] = [
   scoreCPR,
   scoreFGR,
   scoreCL,
+  scoreAspirine,
   scoreROMA,
   scoreADNEX,
   scorePOPQ,

@@ -91,6 +91,30 @@ export const CHAMPS_OBSTETRIQUE: DefinitionChamp[] = [
     id, libelle, type: "choix", episode, champsHistoriques: [champ], assist,
     rag: { domaine: "OBST", pathologies: ["OB-26"], scores: ["VTE_RCOG"] },
   })),
+  ...(
+    [
+      ["atcd_hta_gravidique", "ATCD HTA gravidique", "o_atcd_hta_gross", "socle"],
+      ["atcd_rciu", "ATCD RCIU", "o_atcd_rciu", "socle"],
+      ["atcd_mfiu", "ATCD mort fœtale in utero", "o_atcd_mfiu", "socle"],
+      ["atcd_hpp", "ATCD hémorragie du post-partum", "o_atcd_hpp", "socle"],
+      ["atcd_diabete_gestationnel", "ATCD diabète gestationnel", "o_atcd_dg", "socle"],
+      ["date_dernier_accouchement", "Date du dernier accouchement", "o_date_dernier_acc", "socle"],
+      ["preeclampsie_familiale", "Prééclampsie familiale", "fam_pe", "socle"],
+      ["alcool", "Alcool", "alcool", "socle"],
+      ["grossesse_desiree", "Grossesse désirée", "o_desir", "obstetrique"],
+      ["grossesse_planifiee", "Grossesse planifiée", "o_planifiee", "obstetrique"],
+      ["signes_sympathiques", "Signes sympathiques", "o_signes_sympa", "obstetrique"],
+      ["saignements_debut", "Saignements (début de grossesse)", "o_saignements_debut", "obstetrique"],
+      ["douleurs_debut", "Douleurs (début de grossesse)", "o_douleurs_debut", "obstetrique"],
+      ["symptomes_urinaires", "Symptômes urinaires", "o_sympt_urinaires", "obstetrique"],
+      ["vaccinations_grossesse", "Vaccinations (grossesse)", "o_vaccins", "obstetrique"],
+      ["soutien_social", "Soutien social", "o_soutien_social", "obstetrique"],
+      ["depistage_violences", "Dépistage des violences (confidentiel)", "o_violences", "obstetrique"],
+    ] as const
+  ).map(([id, libelle, champ, episode]): DefinitionChamp => ({
+    id, libelle, type: champ === "o_date_dernier_acc" ? "date" : champ === "o_vaccins" ? "texte" : "choix", episode, champsHistoriques: [champ],
+    rag: { domaine: "OBST" },
+  })),
 ];
 
 export const CHAMPS = [...CHAMPS_OBSTETRIQUE];

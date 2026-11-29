@@ -178,3 +178,91 @@ seule fois (3 points), quelle qu'elle soit.
   (38 ans, IMC 30,1, MTEV unique après chirurgie, varices, hyperemesis) → score 9 (3 + 1 + 1 + 1 + 3), thromboprophylaxie
   dès le T1, énoxaparine 40 mg/j pour 82 kg, source RCOG affichée.
 - Non vérifié : base MongoDB réelle, mode sombre, mobile.
+
+## Incrément 5 (29/11/2026) : premier entretien structuré (§ 6.2)
+
+Schéma validé par le médecin (« Oui, schéma validé »), référentiel ESC 2025 retenu pour l'aspirine.
+
+### Sources trouvées dans le RAG
+
+| Thème | Source | Unité |
+|---|---|---|
+| Contenu de l'entretien de début de grossesse | NICE NG201 (2021) | 1.2.1, 1.3.9, 1.3.10 |
+| Violences conjugales | NICE NG201 1.2.5 ; OMS ANC 2016 B.1.3 | |
+| Alcool et toxiques | OMS ANC 2016 B.1.6 ; NICE NG201 1.3.10 | |
+| Facteurs de risque de prééclampsie | ESC 2025, tableau 15 | `ESC-CVD-PREG-2025-T15` |
+| Règle de l'aspirine | ESC 2025 : 75-150 mg/j de 12 à 36-37 SA si ≥ 1 facteur élevé ou ≥ 2 modérés | `ESC-CVD-PREG-2025-RT13-03` |
+
+### Champs proposés (tous additifs)
+
+**Anamnèse commune** (reprise à chaque grossesse)
+
+| Champ | Section | Valeurs |
+|---|---|---|
+| `o_atcd_hta_gross` | Histoire obstétricale | HTA gravidique antérieure : non / oui (la prééclampsie existe déjà : `o_atcd_pe`) |
+| `o_atcd_rciu`, `o_atcd_mfiu`, `o_atcd_hpp`, `o_atcd_dg` | Histoire obstétricale | non / oui |
+| `o_date_dernier_acc` | Histoire obstétricale | date du dernier accouchement (intervalle > 10 ans ; intervalle depuis la césarienne) |
+| `fam_pe` | Antécédents familiaux | prééclampsie chez la mère ou une sœur : non / oui |
+| `alcool` | Antécédents médicaux et mode de vie | non / occasionnel / régulier |
+
+**Grossesse en cours** (nouvelle carte « Premier entretien », sous-onglet Grossesse)
+
+| Champ | Valeurs |
+|---|---|
+| `o_desir` | désirée / non désirée / ambivalente |
+| `o_planifiee` | oui / non |
+| `o_signes_sympa` | absents / modérés / importants |
+| `o_saignements_debut`, `o_douleurs_debut`, `o_sympt_urinaires` | non / oui |
+| `o_vaccins` | texte (vaccinations faites ou proposées) |
+| `o_soutien_social` | entourée / isolée / précarité |
+| `o_violences` | question non posée / non / oui / refus de répondre |
+
+`o_violences` : jamais affiché dans le bandeau, le résumé imprimable ni le contexte envoyé à l'IA (donnée sensible).
+
+### Facteurs de l'aspirine (calculés, pas saisis)
+
+Configuration sourcée `workflow/facteurs-aspirine.ts` (ESC 2025, tableau 15), alimentée par les champs existants et
+proposés :
+
+- élevés : HTA gravidique ou prééclampsie antérieure, HTA chronique, maladie rénale chronique (non recueillie :
+  champ à ajouter ?), diabète de type 1 ou 2, lupus ou SAPL, AMP pour cette grossesse ;
+- modérés : nulliparité, âge ≥ 40 ans, intervalle > 10 ans, IMC ≥ 35 en début de grossesse, antécédent familial de
+  prééclampsie, grossesse multiple.
+
+Affichage : « Aspirine indiquée selon l'ESC 2025 » avec les facteurs retenus, ou les facteurs manquants.
+
+### Divergences à trancher
+
+1. **Référentiel** : ESC 2025 (tableau et règle dans le RAG). L'ACOG (OCC 11, 2022) compte l'âge ≥ 35 ans comme facteur
+   modéré ; l'OMS 2011 recommande 75 mg chez la femme « à haut risque » sans liste. NICE NG133, auquel renvoie
+   NG201, n'est pas dans le RAG.
+2. **AMP** : facteur élevé pour l'ESC 2025, pas pour d'autres référentiels.
+3. **Maladie rénale chronique** : non recueillie dans le dossier.
+
+### Fait (incrément 5)
+
+| Fichier | Rôle |
+|---|---|
+| `src/types/domain.ts` | 17 champs additifs (voir le tableau du schéma) |
+| `src/lib/dossier/socle.ts` | Anamnèse commune : HTA gravidique, RCIU, MFIU, HPP, diabète gestationnel, date du dernier accouchement, prééclampsie familiale, alcool |
+| `src/components/dossier/anamnese-obst.tsx` | Carte « Premier entretien » (sous-onglet Grossesse) ; question des violences isolée et signalée confidentielle |
+| `src/lib/workflow/facteurs-aspirine.ts` | 12 facteurs de l'ESC 2025 (6 élevés, 6 modérés), seuils et règle, sourcés |
+| `src/lib/assist/scores-obst.ts` | Score `Aspirin_PE_ESC` : indication si ≥ 1 facteur élevé ou ≥ 2 modérés ; « à débuter à 12 SA » avant 12 SA ; non calculé à partir de 37 SA |
+| `src/lib/assist/profile.ts` | Antécédent hypertensif (prééclampsie ou HTA gravidique), IMC de début de grossesse, intervalle depuis le dernier accouchement |
+| `src/lib/ia/clinical-revision.ts`, `src/lib/training/pii-fields.ts` | `o_violences` exclu du contexte et du cache de l'IA et du jeu d'entraînement |
+| `src/lib/ia/build-dossier-context.ts` | Nouveaux antécédents et réponses de l'entretien transmis à Hawae (sauf les violences) |
+| `src/lib/workflow/champs.ts` | 17 champs inscrits au registre (8 au socle, 9 à l'épisode) |
+| `tests/workflow-aspirine.test.mjs` | Facteurs et règle confrontés au RAG, seuils, profil, confidentialité des violences |
+
+### Vérifié (incrément 5)
+
+- 245 tests, contrôle des types, lint (3 avertissements antérieurs), build de production.
+- Navigateur (dossier fictif, session de démonstration locale, contrôle d'accès restauré ensuite) : carte « Premier
+  entretien » ; patiente nullipare, IMC 36, 11 SA + 3 j → « Aspirine indiquée selon l'ESC 2025 », 2 facteurs modérés,
+  « 75-150 mg/j à débuter à 12 SA », source ESC affichée.
+- Non vérifié : base MongoDB réelle, mobile, mode sombre.
+
+### Reste ouvert
+
+- Maladie rénale chronique : facteur élevé non recueilli (le score le signale).
+- AMP : seules FIV / ICSI sont comptées (comme pour la thrombose).

@@ -2,6 +2,7 @@
  * Références des règles et des seuils. Une référence pointe, quand c'est possible, vers l'unité vérifiée du RAG
  * (`ragId`) ; elle est relue dans le RAG à chaque phase qui l'utilise.
  */
+import { ESC_2025_ASPIRINE, ESC_2025_T15 } from "./facteurs-aspirine";
 import { RCOG_37A_PS_ANNEXE, RCOG_37A_PS_DOSES, RCOG_37A_PS_SEUIL_28, RCOG_37A_PS_SEUIL_T1 } from "./cotation-vte";
 
 export type SourceRef = {
@@ -52,6 +53,7 @@ export const PAYNE_MINIPIERS_2014: SourceRef = {
 export const SOURCES_SCORES: Record<string, SourceRef[]> = {
   GDM_IADPSG: [OMS_DG_2013_R3, OMS_DG_2013_R2],
   miniPIERS: [PAYNE_MINIPIERS_2014],
+  Aspirin_PE_ESC: [ESC_2025_ASPIRINE, ESC_2025_T15],
   VTE_RCOG: [RCOG_37A_PS_ANNEXE, RCOG_37A_PS_SEUIL_T1, RCOG_37A_PS_SEUIL_28, RCOG_37A_PS_DOSES],
 };
 
@@ -88,6 +90,10 @@ export const ETAT_SOURCES: Record<string, { statut: StatutSource; note: string }
   BMI_Classification: {
     statut: "ecart",
     note: "OMS TRS 894 (2000), tableau 2.1 : bornes 18,5 / 25 / 30 / 35 / 40 conformes. Écarts : risque de comorbidité « augmenté » dès le surpoids (le score l'affiche faible), « obésité classe III » (le score dit « morbide ») ; les conduites proposées (folates, aspirine, HGPO) ne viennent pas de cette source.",
+  },
+  Aspirin_PE_ESC: {
+    statut: "source_verifiee",
+    note: "Référentiel retenu : ESC 2025 (décision du 29/11/2026). L'ACOG compte l'âge ≥ 35 ans comme facteur modéré ; l'OMS 2011 recommande 75 mg sans liste. AMP comptée pour FIV / ICSI. Maladie rénale chronique non recueillie.",
   },
   ROMA: { statut: "aucune", note: "À vérifier en phase 2 (gynécologie)." },
   ADNEX_Simplified: { statut: "aucune", note: "Version simplifiée locale ; à vérifier en phase 2 (gynécologie)." },

@@ -6,4 +6,6 @@ export const PII_PATIENT_FIELDS = new Set([
   "cin",
   "profession",
   "ddn",
+  // Donnée sensible, jamais exportée : dépistage des violences.
+  "o_violences",
 ]);

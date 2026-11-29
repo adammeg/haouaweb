@@ -200,6 +200,35 @@ export interface PatientSnapshot {
   o_hyperemese?: string;
   /** Syndrome d'hyperstimulation ovarienne actuel (oui / non). */
   o_sho_actuel?: string;
+  /** Premier entretien (§ 6.2). Antécédents obstétricaux complémentaires (anamnèse commune), oui / non. */
+  o_atcd_hta_gross?: string;
+  o_atcd_rciu?: string;
+  o_atcd_mfiu?: string;
+  o_atcd_hpp?: string;
+  o_atcd_dg?: string;
+  /** Date du dernier accouchement (AAAA-MM-JJ). */
+  o_date_dernier_acc?: string;
+  /** Prééclampsie chez la mère ou une sœur (oui / non). */
+  fam_pe?: string;
+  /** Consommation d'alcool : non / occasionnel / regulier. */
+  alcool?: string;
+  /** Grossesse en cours : désirée / non_desiree / ambivalente. */
+  o_desir?: string;
+  o_planifiee?: string;
+  /** Signes sympathiques : absents / moderes / importants. */
+  o_signes_sympa?: string;
+  o_saignements_debut?: string;
+  o_douleurs_debut?: string;
+  o_sympt_urinaires?: string;
+  /** Vaccinations faites ou proposées pendant la grossesse (texte). */
+  o_vaccins?: string;
+  /** Soutien social : entouree / isolee / precarite. */
+  o_soutien_social?: string;
+  /**
+   * Dépistage des violences : non_posee / non / oui / refus. Donnée sensible : jamais dans le bandeau, le résumé, le
+   * contexte envoyé à l'IA ni le jeu d'entraînement.
+   */
+  o_violences?: string;
   o_bandelette?: string;
   o_cephalees?: string;
   o_epigastre?: string;

@@ -143,6 +143,17 @@ export const SOCLE_SECTIONS: SocleSection[] = [
         options: [...NON_OUI, { value: "sevré", label: "Sevré" }],
         quiet: QUIET,
       },
+      {
+        key: "alcool",
+        label: "Alcool",
+        type: "pills",
+        options: [
+          { value: "non", label: "Non" },
+          { value: "occasionnel", label: "Occasionnel" },
+          { value: "regulier", label: "Régulier" },
+        ],
+        quiet: QUIET,
+      },
     ],
   },
   {
@@ -169,6 +180,7 @@ export const SOCLE_SECTIONS: SocleSection[] = [
       { key: "fam_diabete", label: "Diabète", type: "pills", options: NON_OUI, quiet: QUIET },
       { key: "fam_hta", label: "HTA, maladie cardiovasculaire", short: "HTA/cardio", type: "pills", options: NON_OUI, quiet: QUIET },
       { key: "fam_thrombose", label: "Thrombose", type: "pills", options: NON_OUI, quiet: QUIET },
+      { key: "fam_pe", label: "Prééclampsie (mère ou sœur)", short: "Prééclampsie familiale", type: "pills", options: NON_OUI, quiet: QUIET },
       { key: "fam_genetique", label: "Maladie génétique", type: "pills", options: NON_OUI, quiet: QUIET },
       {
         key: "fam_details",
@@ -236,6 +248,12 @@ export const SOCLE_SECTIONS: SocleSection[] = [
       { key: "o_indcs", label: "Indication de la césarienne", short: "Indication", type: "select", options: O_INDCS, quiet: QUIET },
       { key: "o_atcd_pe", label: "Pré-éclampsie", type: "pills", options: NON_OUI, quiet: QUIET },
       { key: "o_atcd_prematurite", label: "Prématurité spontanée", short: "Prématurité", type: "pills", options: NON_OUI, quiet: QUIET },
+      { key: "o_atcd_hta_gross", label: "HTA gravidique", type: "pills", options: NON_OUI, quiet: QUIET },
+      { key: "o_atcd_rciu", label: "RCIU", type: "pills", options: NON_OUI, quiet: QUIET },
+      { key: "o_atcd_mfiu", label: "Mort fœtale in utero", short: "MFIU", type: "pills", options: NON_OUI, quiet: QUIET },
+      { key: "o_atcd_hpp", label: "Hémorragie du post-partum", short: "HPP", type: "pills", options: NON_OUI, quiet: QUIET },
+      { key: "o_atcd_dg", label: "Diabète gestationnel", short: "Diabète gestationnel", type: "pills", options: NON_OUI, quiet: QUIET },
+      { key: "o_date_dernier_acc", label: "Date du dernier accouchement", short: "Dernier accouchement", type: "date" },
       {
         key: "o_atcd_gross",
         label: "Grossesses précédentes : détail",

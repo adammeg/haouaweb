@@ -47,6 +47,25 @@ const NON_OUI = [
   { value: "oui", label: "Oui" },
 ];
 
+type Opt = { value: string; label: string };
+const OUI_NON_E: Opt[] = NON_OUI;
+/** Premier entretien de la grossesse (§ 6.2 ; NICE NG201 1.2.1, OMS ANC 2016). */
+const ENTRETIEN: [keyof PatientSnapshot & string, string, Opt[]][] = [
+  ["o_desir", "Grossesse", [{ value: "desiree", label: "Désirée" }, { value: "non_desiree", label: "Non désirée" }, { value: "ambivalente", label: "Ambivalente" }]],
+  ["o_planifiee", "Planifiée", OUI_NON_E],
+  ["o_signes_sympa", "Signes sympathiques", [{ value: "absents", label: "Absents" }, { value: "moderes", label: "Modérés" }, { value: "importants", label: "Importants" }]],
+  ["o_saignements_debut", "Saignements", OUI_NON_E],
+  ["o_douleurs_debut", "Douleurs", OUI_NON_E],
+  ["o_sympt_urinaires", "Symptômes urinaires", OUI_NON_E],
+  ["o_soutien_social", "Soutien social", [{ value: "entouree", label: "Entourée" }, { value: "isolee", label: "Isolée" }, { value: "precarite", label: "Précarité" }]],
+];
+const VIOLENCES: Opt[] = [
+  { value: "non_posee", label: "Non posée" },
+  { value: "non", label: "Non" },
+  { value: "oui", label: "Oui" },
+  { value: "refus", label: "Refus de répondre" },
+];
+
 /** Facteurs transitoires de MTEV propres à la grossesse en cours (annexe I amendée, RCOG GTG 37a). */
 const VTE_EPISODE: [keyof PatientSnapshot & string, string][] = [
   ["o_hyperemese", "Hyperemesis"],
@@ -144,6 +163,31 @@ export function ObstAnamnese({
                 options={O_SUIVI}
               />
             </Field>
+          </div>
+        </AnaCard>
+      )}
+
+      {sub === "grossesse" && (
+        <AnaCard title="🗣️ Premier entretien" ar="المقابلة الأولى">
+          <p className="ana-hint">
+            Antécédents obstétricaux, alcool et antécédents familiaux : anamnèse commune. Les facteurs de l&apos;aspirine
+            sont calculés par Hawae Assist.
+          </p>
+          <div className="dossier-form-grid triple">
+            {ENTRETIEN.map(([key, label, options]) => (
+              <Field key={key} label={label}>
+                <PillGroup name={key} value={draft[key] as string | undefined} options={options} onChange={(v) => patch(key, v)} />
+              </Field>
+            ))}
+            <Field label="Vaccinations (faites ou proposées)" className="span3">
+              <TextInput value={draft.o_vaccins} placeholder="grippe, coqueluche…" onChange={(v) => patch("o_vaccins", v)} />
+            </Field>
+          </div>
+          <div className="entretien-sensible">
+            <Field label="Violences (question posée seule à seule)">
+              <PillGroup name="o_violences" value={draft.o_violences} options={VIOLENCES} onChange={(v) => patch("o_violences", v)} />
+            </Field>
+            <p className="ana-hint">Donnée confidentielle : jamais affichée dans le bandeau, les résumés ni envoyée à l&apos;IA.</p>
           </div>
         </AnaCard>
       )}
