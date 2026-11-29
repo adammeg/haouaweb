@@ -42,6 +42,20 @@ const OBST_TABS = [
   { id: "surv", label: "📊 Consultation" },
 ];
 
+const NON_OUI = [
+  { value: "non", label: "Non" },
+  { value: "oui", label: "Oui" },
+];
+
+/** Facteurs transitoires de MTEV propres à la grossesse en cours (annexe I amendée, RCOG GTG 37a). */
+const VTE_EPISODE: [keyof PatientSnapshot & string, string][] = [
+  ["o_hyperemese", "Hyperemesis"],
+  ["o_sho_actuel", "Hyperstimulation ovarienne (actuelle)"],
+  ["o_vte_inf", "Infection systémique (antibiotiques IV ou hospitalisation)"],
+  ["o_vte_immob", "Immobilisation, déshydratation"],
+  ["o_vte_chir", "Chirurgie pendant la grossesse (hors réparation du périnée)"],
+];
+
 export function ObstAnamnese({
   draft,
   onField,
@@ -130,6 +144,22 @@ export function ObstAnamnese({
                 options={O_SUIVI}
               />
             </Field>
+          </div>
+        </AnaCard>
+      )}
+
+      {sub === "grossesse" && (
+        <AnaCard title="🩸 Risque thromboembolique (grossesse en cours)" ar="خطر الجلطات">
+          <p className="ana-hint">
+            Facteurs transitoires de l&apos;annexe I du RCOG, utilisés par Hawae Assist. Les antécédents (thrombose, varices,
+            comorbidités) se saisissent dans l&apos;anamnèse commune.
+          </p>
+          <div className="dossier-form-grid triple">
+            {VTE_EPISODE.map(([key, label]) => (
+              <Field key={key} label={label}>
+                <PillGroup name={key} value={draft[key] as string | undefined} options={NON_OUI} onChange={(v) => patch(key, v)} />
+              </Field>
+            ))}
           </div>
         </AnaCard>
       )}

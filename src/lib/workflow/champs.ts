@@ -75,6 +75,22 @@ export const CHAMPS_OBSTETRIQUE: DefinitionChamp[] = [
   { id: "douleur_thoracique_dyspnee", libelle: "Douleur thoracique ou dyspnée", type: "choix", options: OUI_NON, episode: "obstetrique", champsHistoriques: ["o_thorax_dyspnee"], assist: "chest_pain_dyspnoea", rag: { domaine: "OBST", scores: ["miniPIERS"] } },
   { id: "saignement_douleur", libelle: "Saignement vaginal avec douleur abdominale", type: "choix", options: OUI_NON, episode: "obstetrique", champsHistoriques: ["o_saignement_douleur"], assist: "vaginal_bleeding_abdominal_pain", rag: { domaine: "OBST", scores: ["miniPIERS"] } },
   { id: "presentation", libelle: "Présentation", type: "choix", episode: "obstetrique", champsHistoriques: ["ec_presentation", "o_pres"] },
+  ...(
+    [
+      ["mtev_antecedent", "Antécédent de MTEV", "o_atcd_vte", "previous_vte", "socle"],
+      ["mtev_circonstances", "Circonstances de l'antécédent de MTEV", "o_vte_atcd_type", "previous_vte_surgery_only", "socle"],
+      ["varices_importantes", "Varices importantes", "o_vte_varices", "vte_varicose_veins", "socle"],
+      ["comorbidite_thrombotique", "Comorbidité à risque thrombotique", "o_vte_comorbidites", "vte_comorbidity", "socle"],
+      ["hyperemese", "Hyperemesis", "o_hyperemese", "hyperemesis", "obstetrique"],
+      ["sho_actuel", "Hyperstimulation ovarienne actuelle", "o_sho_actuel", "current_ohss", "obstetrique"],
+      ["infection_systemique", "Infection systémique", "o_vte_inf", "vte_current_infection", "obstetrique"],
+      ["immobilisation", "Immobilisation, déshydratation", "o_vte_immob", "vte_immobility", "obstetrique"],
+      ["chirurgie_grossesse", "Chirurgie pendant la grossesse", "o_vte_chir", "vte_surgical", "obstetrique"],
+    ] as const
+  ).map(([id, libelle, champ, assist, episode]): DefinitionChamp => ({
+    id, libelle, type: "choix", episode, champsHistoriques: [champ], assist,
+    rag: { domaine: "OBST", pathologies: ["OB-26"], scores: ["VTE_RCOG"] },
+  })),
 ];
 
 export const CHAMPS = [...CHAMPS_OBSTETRIQUE];

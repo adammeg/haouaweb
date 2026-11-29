@@ -1,6 +1,8 @@
 "use client";
 
 import type { AssistRunResult, RiskLevel, ScoreOutput } from "@/lib/assist";
+import { estAffichable, versSuggestion } from "@/lib/workflow/suggestions";
+import { ETAT_SOURCES } from "@/lib/workflow/sources";
 
 const RISK_STYLES: Record<
   RiskLevel,
@@ -12,6 +14,36 @@ const RISK_STYLES: Record<
   critical: { bg: "#F5F3FF", border: "#C4B5FD", text: "#4C1D95", icon: "⛔" },
   unknown: { bg: "#F9FAFB", border: "#E5E7EB", text: "#6B7280", icon: "⚪" },
 };
+
+/** Source du score : vérifiée dans le RAG, en écart avec sa source, publication hors RAG, ou absente. */
+function SourceLine({ s }: { s: ScoreOutput }) {
+  const sugg = versSuggestion(s);
+  const etat = ETAT_SOURCES[s.score_name];
+  if (estAffichable(sugg)) {
+    return (
+      <p className="score-source ok">
+        Source : {sugg.sources.map((x) => `${x.societe} ${x.annee}, ${x.section}`).join(" ; ")}
+        {sugg.niveau_preuve ? ` · niveau de preuve : ${[...new Set(sugg.niveau_preuve.split(" ; "))].join(" ; ")}` : ""}
+        {etat?.note ? <span className="score-source-note"> {etat.note}</span> : null}
+      </p>
+    );
+  }
+  const url = typeof s.metadata?.source_url === "string" ? s.metadata.source_url : null;
+  return (
+    <p className={`score-source ${etat?.statut === "ecart" ? "ecart" : "absente"}`}>
+      {etat?.statut === "ecart" ? "Écart avec la source : " : "Source non vérifiée dans le RAG : "}
+      {etat?.note ?? "aucune source enregistrée."}
+      {url ? (
+        <>
+          {" "}
+          <a href={url} target="_blank" rel="noopener noreferrer">
+            Publication citée
+          </a>
+        </>
+      ) : null}
+    </p>
+  );
+}
 
 function ScoreCard({ s }: { s: ScoreOutput }) {
   const st = RISK_STYLES[s.risk_level] ?? RISK_STYLES.unknown;
@@ -59,6 +91,7 @@ function ScoreCard({ s }: { s: ScoreOutput }) {
             ))}
           </ul>
         )}
+        <SourceLine s={s} />
         {s.disclaimer ? (
           <p className="mt-2 rounded-lg bg-amber-50 px-2 py-1.5 text-[10px] text-amber-800">
             ⚠️ {s.disclaimer}
@@ -125,6 +158,7 @@ export function AssistPanel({
               <p className="text-sm" style={{ color: ast.text }}>
                 {a.interpretation}
               </p>
+              <SourceLine s={a} />
             </div>
           </div>
         );

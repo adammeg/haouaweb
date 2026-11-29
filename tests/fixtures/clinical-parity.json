@@ -1,19 +1,19 @@
 {
  "version": {
-  "generatedAt": "2026-11-28T01:13:43Z",
-  "ragCommit": "a60d821",
+  "generatedAt": "2026-11-29T14:03:19Z",
+  "ragCommit": "d2f54e4",
   "inputs": {
-   "recommendations.jsonl": "49d40cdcb0a74142f846b947db834bbad144a692c336ddfe97949812e70aedb4",
-   "clinical_chunks.jsonl": "8a733dde863a37924596eb4673440b04d961464b6eb93879313d08e9e12309fb",
-   "source_documents.jsonl": "636ffe343885da0fa19751cb4d7c9983f54b393ce9c90dcdc8ae9db1037cb976",
-   "clinical_review.json": "e976d45a21763c2a450f7f8a1b036e9cd2cbdd7dc8cb6282350290b4a1713a68"
+   "recommendations.jsonl": "e3dd10863871082550913222e840417d7458fc3ad92e57c3576fcd61febdd3a1",
+   "clinical_chunks.jsonl": "9f78158ea0487bd233131ba0d5311805440bf0d3a943e114091dbcb428301b6e",
+   "source_documents.jsonl": "5313e59f296200a86b53c8fb5da1c61f7d19317bff67ac1dabab29809e443e94",
+   "clinical_review.json": "b2c3294a4aa832f1582a6dd44cf8423fb5a5390df03aa5134c3ed440e7e8dbab"
   },
   "lexicon": "57f69a5506fd3cd18206db85fd70252c7270720c14dbadb244efa0b765ff451d",
   "counts": {
-   "units": 8739,
-   "recommendations": 7701,
-   "information": 1038,
-   "documents": 144
+   "units": 8839,
+   "recommendations": 7790,
+   "information": 1049,
+   "documents": 149
   }
  },
  "answers": [
@@ -253,6 +253,8 @@
    "q": "Thromboprophylaxie en cas de déficit en antithrombine pendant la grossesse",
    "status": "ok",
    "items": [
+    "RCOG-GTG37A-2015-R005",
+    "RCOG-GTG37A-2015-R044",
     "ESC-CVD-PREG-2025-T13"
    ],
    "expected": [
@@ -267,7 +269,9 @@
     "ESC-CVD-PREG-2025-T11",
     "ESHRE-RPL-2022-R45",
     "ESC-CVD-PREG-2025-RT11-01",
-    "ESC-CVD-PREG-2025-RT07-02"
+    "RCOG-GTG37A-2015-R037",
+    "RCOG-GTG37A-2015-R036",
+    "RCOG-GTG37A-2015-R031"
    ],
    "expected": [
     "ESC-CVD-PREG-2025-T11"
@@ -294,12 +298,12 @@
    "q": "Facteurs de risque de prééclampsie",
    "status": "ok",
    "items": [
-    "ESC-CVD-PREG-2025-T15",
+    "RCOG-GTG37A-PS-K01",
+    "FIGO-FGR-2021-T1-R3",
     "WHO-PE-ECLAMPSIA-2011-R02",
     "WHO-PE-ECLAMPSIA-2011-R17",
     "WHO-PE-ECLAMPSIA-2011-R01",
     "CNGOF-RCIU-2013-S019",
-    "NICE-NG235-2026-T7",
     "NICE-NG235-2026-1.10.29",
     "ESC-CVD-PREG-2025-RT13-03"
    ],
@@ -667,8 +671,8 @@
     "NICE-NG192-2025-1.4.44",
     "NICE-NG192-2025-1.4.46",
     "NICE-NG25-2022-1.4.3",
-    "NICE-NG25-2022-1.4.1",
     "NICE-NG192-2025-1.4.14",
+    "NICE-NG25-2022-1.4.1",
     "WHO-INTRAPARTUM-2018-53"
    ],
    "expected": [
@@ -1855,7 +1859,8 @@
     "WHO-HPV-VACCINE-PP-2022-P18",
     "WHO-HPV-VACCINE-PP-2022-P13",
     "WHO-HPV-VACCINE-PP-2022-P17",
-    "WHO-HPV-VACCINE-PP-2022-P12"
+    "WHO-HPV-VACCINE-PP-2022-P12",
+    "WHO-HPV-VACCINE-PP-2022-P04"
    ],
    "expected": [
     "WHO-HPV-VACCINE-PP-2022-P18"
@@ -2047,13 +2052,13 @@
    "status": "ok",
    "items": [
     "WHO-HIV-CONSOLIDATED-2021-G014",
+    "CDC-STI-2021-K133",
     "WHO-HIV-CONSOLIDATED-2021-S010",
     "WHO-HIV-CONSOLIDATED-2021-S014",
     "WHO-HIV-CONSOLIDATED-2021-G017",
     "WHO-HIV-CONSOLIDATED-2021-S030",
     "WHO-HIV-CONSOLIDATED-2021-G011",
-    "WHO-HIV-CONSOLIDATED-2021-G013",
-    "CDC-STI-2021-K065"
+    "WHO-HIV-CONSOLIDATED-2021-G013"
    ],
    "expected": [
     "WHO-HIV-CONSOLIDATED-2021-S014",
@@ -2544,7 +2549,8 @@
    "items": [
     "ISUOG-DOPPLER-2021-R12",
     "ISUOG-DOPPLER-2021-R11",
-    "ISUOG-T3-2024-R18"
+    "ISUOG-T3-2024-R18",
+    "FIGO-FGR-2021-T1"
    ],
    "expected": [
     "ISUOG-DOPPLER-2021-R11",
@@ -3292,7 +3298,8 @@
    "status": "ok",
    "items": [
     "ACOG-PB-189-2018-R08",
-    "ACOG-PB-189-2018-R01"
+    "ACOG-PB-189-2018-R01",
+    "NICE-NG235-2026-1.8.27"
    ],
    "expected": [
     "ACOG-PB-189-2018-R01"

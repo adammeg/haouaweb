@@ -1,4 +1,5 @@
 import { SEUILS, atteint, type IdSeuil } from "@/lib/workflow/seuils";
+import { FACTEURS_VTE, IMC_VTE, NOTES_VTE, NOTE_DOSES, SEUILS_VTE, VERSION_COTATION_VTE, doseHbpm, type FacteurVte } from "@/lib/workflow/cotation-vte";
 import { Norm } from "./norm";
 import { insufficient, scoreOut } from "./helpers";
 import type { AssistProfile } from "./types";
@@ -160,107 +161,91 @@ export function scoreGDM(p: AssistProfile) {
   );
 }
 
+/**
+ * Risque thromboembolique veineux pendant la grossesse : annexe I amendée de la RCOG GTG 37a (position statement 2026).
+ * Points, seuils et doses lus dans `@/lib/workflow/cotation-vte` (vérifiés contre le RAG). Les facteurs que le dossier
+ * ne recueille pas encore sont listés : le score affiché est alors un minimum.
+ */
 export function scoreVTE(p: AssistProfile) {
   if (!p.is_pregnant) return null;
-  const required = ["age", "bmi", "parity", "previous_vte", "thrombophilia_high", "thrombophilia_low", "sle", "antiphospholipid", "smoking", "multiple_pregnancy", "vte_current_infection", "vte_immobility", "vte_surgical"] as const;
-  const missing = required.filter((f) => p[f] == null);
-  let score = 0;
-  const factors: string[] = [];
-  if (p.previous_vte) {
-    score += 4;
-    factors.push("ATCD TVP/EP (4pts)");
-  }
-  if (p.thrombophilia_high) {
-    score += 3;
-    factors.push("Thrombophilie haut risque (3pts)");
-  }
-  if (p.sle || p.antiphospholipid) {
-    score += 3;
-    factors.push("SLE/APL (3pts)");
-  }
-  if (p.chronic_kidney_disease) {
-    score += 3;
-    factors.push("Néphropathie (3pts)");
-  }
-  if (p.chronic_hypertension) {
-    score += 1;
-    factors.push("HTA chronique (1pt)");
-  }
-  if (p.thrombophilia_low) {
-    score += 1;
-    factors.push("Thrombophilie basse (1pt)");
-  }
-  const bmi = p.bmi_computed ?? p.bmi;
-  if (bmi && bmi >= 40) {
-    score += 2;
-    factors.push("IMC≥40 (2pts)");
-  } else if (bmi && bmi >= 30) {
-    score += 1;
-    factors.push("IMC 30-40 (1pt)");
-  }
-  if (p.parity && p.parity >= 3) {
-    score += 1;
-    factors.push("Parité ≥3 (1pt)");
-  }
-  if (p.smoking) {
-    score += 1;
-    factors.push("Tabagisme (1pt)");
-  }
-  if (p.multiple_pregnancy) {
-    score += 1;
-    factors.push("Grossesse multiple (1pt)");
-  }
-  if (p.previous_ohss) {
-    score += 4;
-    factors.push("OHSS (4pts)");
-  }
-  if (p.vte_current_infection) {
-    score += 1;
-    factors.push("Infection (1pt)");
-  }
-  if (p.vte_immobility) {
-    score += 1;
-    factors.push("Immobilisation (1pt)");
-  }
-  if (p.vte_surgical) {
-    score += 3;
-    factors.push("Chirurgie (3pts)");
-  }
-  if (p.previous_cs && p.previous_cs >= 1) {
-    score += 1;
-    factors.push("ATCD césarienne (1pt)");
-  }
+  const F = FACTEURS_VTE;
+  const required = ["age", "bmi", "parity", "previous_vte", "thrombophilia_high", "thrombophilia_low", "sle", "antiphospholipid", "smoking", "multiple_pregnancy", "family_vte", "conception_method", "vte_varicose_veins", "vte_comorbidity", "hyperemesis", "current_ohss", "vte_current_infection", "vte_immobility", "vte_surgical"] as const;
+  const missing: string[] = required.filter((f) => p[f] == null || p[f] === "");
+  if (p.previous_vte && p.previous_vte_surgery_only == null) missing.push("previous_vte_surgery_only");
+  const retenus: FacteurVte[] = [];
+  const notes: string[] = [];
+  const add = (f: FacteurVte, cond: unknown) => {
+    if (cond) retenus.push(f);
+  };
 
-  if (score >= 4)
-    return scoreOut(
-      "VTE_RCOG",
-      DOMAIN.CROSS,
-      `Score ${score}`,
-      RISK.HIGH,
-      `🔴 RISQUE VTE ÉLEVÉ — score ${score} → HBPM T1`,
-      "high",
-      ["🔴 HBPM PROPHYLACTIQUE dès T1", "Bas de contention classe 2"],
-      [],
-      { score, factors },
-    );
-  if (score === 3)
-    return scoreOut(
-      "VTE_RCOG",
-      DOMAIN.CROSS,
-      `Score ${score}`,
-      RISK.INTERMEDIATE,
-      `⚠️ Risque VTE intermédiaire → HBPM à 28 SA`,
-      "high",
-      ["HBPM prophylactique dès 28 SA"],
-    );
+  if (p.previous_vte && p.previous_vte_surgery_only) retenus.push(F.atcd_mtev_chirurgie);
+  else add(F.atcd_mtev, p.previous_vte);
+  if (p.previous_vte && p.previous_vte_surgery_only == null)
+    notes.push("Antécédent de MTEV coté 4 : coter 3 s'il s'agit d'un épisode unique provoqué par une chirurgie majeure (circonstances non renseignées).");
+  add(F.thrombophilie_haut_risque, p.thrombophilia_high);
+  // La comorbidité saisie fait foi (elle inclut le lupus actif) ; à défaut, un lupus connu est coté, avec une réserve.
+  if (p.vte_comorbidity != null) add(F.comorbidite, p.vte_comorbidity);
+  else {
+    add(F.comorbidite, p.sle);
+    if (p.sle) notes.push("Lupus coté comme comorbidité : la source vise un lupus actif (comorbidités non renseignées).");
+  }
+  // Anticorps antiphospholipides sans antécédent de MTEV : thrombophilie à bas risque (GTG 37a 2015) ; jamais cotés deux fois.
+  const basRisque = !p.thrombophilia_high && (p.thrombophilia_low || (p.antiphospholipid && !p.previous_vte));
+  add(F.thrombophilie_bas_risque, basRisque);
+  if (p.antiphospholipid && p.previous_vte) notes.push("MTEV et anticorps antiphospholipides : la GTG 37a prévoit une HBPM à dose plus élevée, avis spécialisé.");
+  add(F.atcd_familial, p.family_vte);
+  if (p.family_vte) notes.push("Antécédent familial de thrombose coté 1 : la source vise une MTEV non provoquée ou liée aux estrogènes chez un apparenté du 1er degré.");
+  if (basRisque && p.family_vte) notes.push(NOTES_VTE.thrombophilie_bas_risque_familial);
+  add(F.age, p.age != null && p.age > 35);
+  const bmi = p.bmi_computed ?? p.bmi;
+  if (bmi != null) {
+    if (bmi >= IMC_VTE.classe3) {
+      retenus.push(F.imc_50);
+      notes.push(NOTES_VTE.imc50);
+    } else if (bmi >= IMC_VTE.classe2) retenus.push(F.imc_40_49);
+    else if (bmi >= IMC_VTE.classe1) retenus.push(F.imc_30_39);
+  }
+  add(F.parite, p.parity != null && p.parity >= 3);
+  add(F.tabac, p.smoking);
+  add(F.grossesse_multiple, p.multiple_pregnancy);
+  add(F.amp, typeof p.conception_method === "string" && /fiv|icsi/i.test(p.conception_method));
+  add(F.varices, p.vte_varicose_veins);
+  add(F.chirurgie, p.vte_surgical);
+  add(F.hyperemese, p.hyperemesis);
+  add(F.sho, p.current_ohss);
+  add(F.infection, p.vte_current_infection);
+  add(F.immobilisation, p.vte_immobility);
+  if (retenus.some((f) => f.groupe === "transitoire")) notes.push(NOTES_VTE.transitoire);
+  if (p.hyperemesis || p.vte_immobility) notes.push(NOTES_VTE.hospitalisation);
+
+  const score = retenus.reduce((n, f) => n + f.points, 0);
+  const factors = retenus.map((f) => `${f.libelle} (${f.scoreImprime})`);
+  const nonRecueillis = [F.preeclampsie.libelle];
+  const dose = doseHbpm(p.weight_kg);
+  const doseAction = dose
+    ? `Dose prophylactique (RCOG, tableau 1, poids ${dose.libelle}) : énoxaparine ${dose.enoxaparine}, daltéparine ${dose.dalteparine}, tinzaparine ${dose.tinzaparine}${[dose.enoxaparine, dose.dalteparine, dose.tinzaparine].some((x) => x.includes("*")) ? ` (${NOTE_DOSES})` : ""}`
+    : "Dose d'HBPM selon le poids (RCOG, tableau 1) : poids non renseigné";
+  const meta = {
+    score,
+    factors,
+    facteurs_non_recueillis: nonRecueillis,
+    notes,
+    cotation: VERSION_COTATION_VTE,
+    seuils: [SEUILS_VTE.antenatal_t1.valeur, SEUILS_VTE.antenatal_28.valeur],
+  };
+  const limite = `Score minimal : non recueilli dans le dossier : ${nonRecueillis.join(", ").toLowerCase()}. Le score postnatal (seuil ≥ ${SEUILS_VTE.postnatal.valeur}) n'est pas encore calculé. ${NOTES_VTE.saignement}`;
+
+  if (score >= SEUILS_VTE.antenatal_t1.valeur)
+    return scoreOut("VTE_RCOG", DOMAIN.CROSS, `Score ${score}`, RISK.HIGH,
+      `Risque thromboembolique : score ${score} ≥ ${SEUILS_VTE.antenatal_t1.valeur} → envisager une thromboprophylaxie dès le 1er trimestre`, "high",
+      [SEUILS_VTE.antenatal_t1.libelle, doseAction], [...missing], meta, limite);
+  if (score === SEUILS_VTE.antenatal_28.valeur)
+    return scoreOut("VTE_RCOG", DOMAIN.CROSS, `Score ${score}`, RISK.INTERMEDIATE,
+      `Risque thromboembolique : score ${score} → envisager une thromboprophylaxie à partir de 28 SA`, "high",
+      [SEUILS_VTE.antenatal_28.libelle, doseAction], [...missing], meta, limite);
   if (missing.length) return insufficient("VTE_RCOG", DOMAIN.CROSS, [...missing]);
-  return scoreOut(
-    "VTE_RCOG",
-    DOMAIN.CROSS,
-    `Score ${score}`,
-    RISK.LOW,
-    `✅ Risque VTE faible — score ${score}`,
-    "high",
-    ["Mobilisation précoce", "Hydratation"],
-  );
+  return scoreOut("VTE_RCOG", DOMAIN.CROSS, `Score ${score}`, RISK.LOW,
+    `Risque thromboembolique : score ${score} < ${SEUILS_VTE.antenatal_28.valeur}, pas de seuil antenatal atteint`, "high",
+    ["En cas d'hospitalisation antenatale : envisager une thromboprophylaxie", "Réévaluer le score à chaque nouveau facteur et après l'accouchement"],
+    [], meta, limite);
 }

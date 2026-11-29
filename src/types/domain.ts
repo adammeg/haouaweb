@@ -190,6 +190,16 @@ export interface PatientSnapshot {
   o_vte_immob?: string;
   o_vte_inf?: string;
   o_vte_chir?: string;
+  /** Circonstances de l'antécédent de MTEV : « chirurgie » = épisode unique provoqué par une chirurgie majeure, « autre ». */
+  o_vte_atcd_type?: string;
+  /** Varices importantes (oui / non). */
+  o_vte_varices?: string;
+  /** Comorbidité à risque thrombotique de l'annexe I du RCOG (oui / non). */
+  o_vte_comorbidites?: string;
+  /** Hyperemesis, grossesse en cours (oui / non). */
+  o_hyperemese?: string;
+  /** Syndrome d'hyperstimulation ovarienne actuel (oui / non). */
+  o_sho_actuel?: string;
   o_bandelette?: string;
   o_cephalees?: string;
   o_epigastre?: string;

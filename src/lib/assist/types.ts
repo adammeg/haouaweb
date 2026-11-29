@@ -131,6 +131,14 @@ export interface AssistProfile {
   thrombophilia_high?: boolean | null;
   thrombophilia_low?: boolean | null;
   chronic_kidney_disease?: boolean | null;
+  /** Antécédent familial de thrombose (anamnèse commune, fam_thrombose). */
+  family_vte?: boolean | null;
+  /** MTEV antérieure : épisode unique provoqué par une chirurgie majeure (o_vte_atcd_type). */
+  previous_vte_surgery_only?: boolean | null;
+  vte_varicose_veins?: boolean | null;
+  vte_comorbidity?: boolean | null;
+  hyperemesis?: boolean | null;
+  current_ohss?: boolean | null;
 
   sbp_mmhg: number | null;
   dbp_mmhg: number | null;

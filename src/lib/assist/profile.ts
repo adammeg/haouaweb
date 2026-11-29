@@ -70,6 +70,12 @@ export function profileFromSnapshot(d: PatientSnapshot): AssistProfile {
     previous_vte: radio(d.o_atcd_vte),
     thrombophilia_high: d.o_thrombophilie ? d.o_thrombophilie === "haute" : null,
     thrombophilia_low: d.o_thrombophilie ? d.o_thrombophilie === "basse" : null,
+    family_vte: radio(d.fam_thrombose),
+    previous_vte_surgery_only: d.o_vte_atcd_type ? d.o_vte_atcd_type === "chirurgie" : null,
+    vte_varicose_veins: radio(d.o_vte_varices),
+    vte_comorbidity: radio(d.o_vte_comorbidites),
+    hyperemesis: radio(d.o_hyperemese),
+    current_ohss: radio(d.o_sho_actuel),
 
     sbp_mmhg: bp?.systolic ?? null,
     dbp_mmhg: bp?.diastolic ?? null,

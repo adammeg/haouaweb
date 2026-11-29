@@ -197,3 +197,14 @@
 .saisie-alerte { margin-top: 6px; font-size: 13px; font-weight: 600; color: #b91c1c; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 [data-theme="dark"] .saisie-alerte { color: #fca5a5; }
 .consult-note { margin-top: 10px; font-size: 13px; }
+
+/* Source des scores (Hawae Assist) */
+.score-source { margin-top: 8px; padding: 6px 8px; border-radius: 6px; font-size: 12px; line-height: 1.45; }
+.score-source.ok { background: #ecfdf5; color: #065f46; }
+.score-source.ecart { background: #fff7ed; color: #9a3412; }
+.score-source.absente { background: #f3f4f6; color: #374151; }
+.score-source a { text-decoration: underline; }
+.score-source-note { display: block; margin-top: 2px; color: inherit; opacity: 0.9; }
+[data-theme="dark"] .score-source.ok { background: rgb(16 185 129 / 0.15); color: #6ee7b7; }
+[data-theme="dark"] .score-source.ecart { background: rgb(234 88 12 / 0.15); color: #fdba74; }
+[data-theme="dark"] .score-source.absente { background: rgb(255 255 255 / 0.06); color: #d1d5db; }

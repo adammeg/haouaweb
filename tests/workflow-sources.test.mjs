@@ -39,3 +39,52 @@ test("a suggestion is displayable only with a complete source", () => {
   const unsourced = versSuggestion({ score_name: "Score_Sans_Source", domain: "x", value: 1, risk_level: "low", interpretation: "x", confidence: "low", recommended_actions: [] });
   assert.equal(estAffichable(unsourced), false);
 });
+
+test("every score emitted by Assist has a documented source status", async () => {
+  const { readFileSync, readdirSync } = await import("node:fs");
+  const { ETAT_SOURCES } = await import("../src/lib/workflow/sources.ts");
+  const dir = new URL("../src/lib/assist/", import.meta.url);
+  const names = new Set();
+  for (const f of readdirSync(dir).filter((x) => x.startsWith("scores-"))) {
+    const src = readFileSync(new URL(f, dir), "utf8");
+    for (const m of src.matchAll(/(?:scoreOut|insufficient)\(\s*"([A-Za-z0-9_]+)"/g)) names.add(m[1]);
+  }
+  names.delete("HAWAE_IVF_Prognosis"); // désactivé (jamais exécuté)
+  assert.ok(names.size >= 14, [...names].join(", "));
+  for (const n of names) assert.ok(ETAT_SOURCES[n], `missing source status for ${n}`);
+  for (const [n, e] of Object.entries(ETAT_SOURCES)) {
+    if (e.statut === "source_verifiee") assert.ok(SOURCES_SCORES[n]?.length, `${n} marked verified without a source`);
+  }
+});
+
+test("miniPIERS coefficients and threshold are those of the verified RAG unit", async () => {
+  const { readFileSync } = await import("node:fs");
+  const u = unit("PAYNE-MINIPIERS-2014-MODEL");
+  assert.ok(u, "PAYNE-MINIPIERS-2014-MODEL missing from the RAG");
+  // la publication écrit « 2.98×10−1 » et « 1·34 » : on ramène chaque coefficient publié à sa valeur décimale
+  const text = u.text.replace(/·/g, ".").replace(/−/g, "-");
+  const published = [...text.matchAll(/(-?\(?-?\d+\.\d+)(×10-1)?/g)].map((m) => Number(m[1].replace("(", "")) / (m[2] ? 10 : 1));
+  const code = readFileSync(new URL("../src/lib/assist/scores-obst.ts", import.meta.url), "utf8");
+  const body = code.slice(code.indexOf("export function scoreMiniPIERS"), code.indexOf("export function scoreCPR"));
+  const signed = { "5.77": -5.77, "0.298": -0.298, "1.07": -1.07, "1.34": 1.34, "0.218": -0.218, "0.424": 0.424, "0.512": 0.512, "1.18": 1.18, "0.422": 0.422, "0.847": 0.847 };
+  for (const [lit, v] of Object.entries(signed)) {
+    assert.ok(published.some((x) => Math.abs(x - v) < 1e-9), `${v} absent from the RAG unit`);
+    assert.ok(body.includes(lit), `${lit} absent from the code`);
+  }
+  assert.match(text, /≥\s?25%/);
+  assert.match(body, /risk >= 0\.25/);
+});
+
+test("source gate: miniPIERS and VTE pass with their source, BMI stays flagged as a gap", async () => {
+  const { scoreMiniPIERS } = await import("../src/lib/assist/scores-obst.ts");
+  const { scoreVTE, scoreBMI } = await import("../src/lib/assist/scores-cross.ts");
+  const { ETAT_SOURCES } = await import("../src/lib/workflow/sources.ts");
+  const mp = scoreMiniPIERS({ is_pregnant: true, sbp_mmhg: 160, dbp_mmhg: 105, gestational_age_weeks: 32, parity: 0, dipstick_protein: "3+", headache_visual: true, chest_pain_dyspnoea: false, vaginal_bleeding_abdominal_pain: false });
+  const s = versSuggestion(mp);
+  assert.ok(estAffichable(s));
+  assert.equal(s.sources[0].ragId, "PAYNE-MINIPIERS-2014-MODEL");
+  assert.ok(estAffichable(versSuggestion(scoreVTE({ is_pregnant: true, previous_vte: true }))));
+  assert.equal(ETAT_SOURCES.VTE_RCOG.statut, "source_verifiee");
+  assert.equal(estAffichable(versSuggestion(scoreBMI({ weight_kg: 80, height_cm: 165 }))), false);
+  assert.equal(ETAT_SOURCES.BMI_Classification.statut, "ecart");
+});

@@ -2,6 +2,8 @@
  * Références des règles et des seuils. Une référence pointe, quand c'est possible, vers l'unité vérifiée du RAG
  * (`ragId`) ; elle est relue dans le RAG à chaque phase qui l'utilise.
  */
+import { RCOG_37A_PS_ANNEXE, RCOG_37A_PS_DOSES, RCOG_37A_PS_SEUIL_28, RCOG_37A_PS_SEUIL_T1 } from "./cotation-vte";
+
 export type SourceRef = {
   societe: string;
   document: string;
@@ -32,6 +34,16 @@ export const OMS_DG_2013_R3: SourceRef = {
   niveauPreuve: "very low",
 };
 
+export const PAYNE_MINIPIERS_2014: SourceRef = {
+  societe: "Payne et al., PLOS Medicine (étude de validation)",
+  document: "miniPIERS risk prediction model, PLoS Med 2014;11(1):e1001589",
+  annee: 2014,
+  section: "équation finale du modèle et seuil ≥ 25 %",
+  ragId: "PAYNE-MINIPIERS-2014-MODEL",
+  force: "non applicable (modèle de prédiction, pas une recommandation)",
+  niveauPreuve: "non gradé",
+};
+
 /**
  * Sources de chaque score d'Assist. Un score absent de ce registre n'a pas encore de source vérifiée : ses
  * suggestions ne passent pas la porte « pas de source, pas d'affichage » (appliquée à l'interface en phase 1B,
@@ -39,4 +51,48 @@ export const OMS_DG_2013_R3: SourceRef = {
  */
 export const SOURCES_SCORES: Record<string, SourceRef[]> = {
   GDM_IADPSG: [OMS_DG_2013_R3, OMS_DG_2013_R2],
+  miniPIERS: [PAYNE_MINIPIERS_2014],
+  VTE_RCOG: [RCOG_37A_PS_ANNEXE, RCOG_37A_PS_SEUIL_T1, RCOG_37A_PS_SEUIL_28, RCOG_37A_PS_DOSES],
+};
+
+export type StatutSource = "source_verifiee" | "ecart" | "hors_rag" | "aucune";
+
+/**
+ * État des sources de chaque score d'Assist, établi par recherche dans le RAG le 29/11/2026 (phase 1B). Tant que la
+ * décision n'est pas prise score par score, rien n'est masqué : l'état est affiché sous le score.
+ */
+export const ETAT_SOURCES: Record<string, { statut: StatutSource; note: string }> = {
+  GDM_IADPSG: {
+    statut: "source_verifiee",
+    note: "Seuils OMS 2013. Non sourcés : les facteurs de risque utilisés pour proposer l'HGPO (IMC, âge, césarienne) ; le diabète avéré à 2 h ≥ 11,1 mmol/L (même recommandation) n'est pas distingué.",
+  },
+  Preterm_CL_Risk: {
+    statut: "ecart",
+    note: "NICE NG25 2022 (p. 8) : col ≤ 25 mm entre 16+0 et 24+0 SA. Le score utilise < 25 mm, une fenêtre 16-28 SA, et des seuils 15 et 35 mm ainsi qu'une dose de progestérone absents de cette source.",
+  },
+  miniPIERS: {
+    statut: "source_verifiee",
+    note: "Coefficients et seuil identiques à la publication. Modèle développé dans des pays à ressources limitées, sans calibration locale ; les conduites proposées ne viennent pas de cette source.",
+  },
+  FMF_T21_Combined: { statut: "hors_rag", note: "Aucun calcul local : renvoie au résultat du laboratoire ou au calculateur FMF." },
+  FMF_PE_FirstTrimester: { statut: "hors_rag", note: "Aucun calcul local : renvoie au calculateur FMF officiel." },
+  CPR: { statut: "aucune", note: "Centiles du rapport cérébro-placentaire codés sans source ; l'ISUOG Doppler 2021 du RAG ne décrit que la technique." },
+  FGR_Staging: {
+    statut: "aucune",
+    note: "FIGO 2021 (dans le RAG) ne définit pas de stades I à IV : encadré 1 (définitions du RCIU précoce et tardif) et tableau 1 (surveillance et terme de naissance). La stadification utilisée n'a pas de source dans le RAG.",
+  },
+  VTE_RCOG: {
+    statut: "source_verifiee",
+    note: "Cotation, seuils et doses de l'annexe I amendée (RCOG 2026), vérifiés contre le RAG. Non encore recueillis : prééclampsie de la grossesse en cours ; score postnatal non calculé (module accouchement).",
+  },
+  BMI_Classification: {
+    statut: "ecart",
+    note: "OMS TRS 894 (2000), tableau 2.1 : bornes 18,5 / 25 / 30 / 35 / 40 conformes. Écarts : risque de comorbidité « augmenté » dès le surpoids (le score l'affiche faible), « obésité classe III » (le score dit « morbide ») ; les conduites proposées (folates, aspirine, HGPO) ne viennent pas de cette source.",
+  },
+  ROMA: { statut: "aucune", note: "À vérifier en phase 2 (gynécologie)." },
+  ADNEX_Simplified: { statut: "aucune", note: "Version simplifiée locale ; à vérifier en phase 2 (gynécologie)." },
+  POP_Q: { statut: "aucune", note: "À vérifier en phase 2 (gynécologie)." },
+  PFDI_20_Scorer: { statut: "aucune", note: "À vérifier en phase 2 (gynécologie)." },
+  POSEIDON: { statut: "aucune", note: "À vérifier en phase 3 (PMA)." },
+  OHSS_Risk: { statut: "aucune", note: "Score local ; à vérifier en phase 3 (PMA)." },
 };

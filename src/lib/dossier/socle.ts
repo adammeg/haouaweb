@@ -101,6 +101,26 @@ export const SOCLE_SECTIONS: SocleSection[] = [
       },
       { key: "o_atcd_vte", label: "Thrombose (TVP/EP)", type: "pills", options: NON_OUI, quiet: QUIET },
       {
+        key: "o_vte_atcd_type",
+        label: "Si thrombose : circonstances",
+        short: "Thrombose, circonstances",
+        type: "select",
+        options: [
+          { value: "chirurgie", label: "Épisode unique après chirurgie majeure" },
+          { value: "autre", label: "Autre (non provoquée, hormonale, grossesse, récidive)" },
+        ],
+      },
+      { key: "o_vte_varices", label: "Varices importantes", type: "pills", options: NON_OUI, quiet: QUIET },
+      {
+        key: "o_vte_comorbidites",
+        label: "Comorbidité à risque thrombotique (cancer, insuffisance cardiaque, lupus actif, MICI, polyarthropathie inflammatoire, syndrome néphrotique, DT1 avec néphropathie, drépanocytose, toxicomanie IV)",
+        short: "Comorbidité thrombotique",
+        type: "pills",
+        options: NON_OUI,
+        quiet: QUIET,
+        wide: true,
+      },
+      {
         key: "o_thrombophilie",
         label: "Thrombophilie",
         type: "select",
