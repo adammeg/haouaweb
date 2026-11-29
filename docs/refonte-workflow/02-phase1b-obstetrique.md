@@ -349,3 +349,29 @@ police Symbol vérifié sur le rendu. RAG : 83 tests, évaluation 237/237 ; base
 5. **Toxoplasmose** : synthèse HAS 2009 attendue dans `data/clinical_kb/a_deposer/`.
 6. Le terme affiché par la carte « Consultation prénatale » vient du terme tracé ; un dossier sans terme tracé affiche
    « Terme non renseigné » alors que le bandeau calcule le terme depuis la DDR (comportement antérieur, à harmoniser).
+
+## Incrément 7 (29/11/2026) : échographie du 1er trimestre datée (§ 6.5)
+
+Aucun nouveau champ de dossier : les mesures de l'écho datée alimentent les champs déjà lus par les calculs FMF.
+
+| Fichier | Rôle |
+|---|---|
+| `src/lib/dossier/examens.ts` | Type d'écho « Échographie du 1er trimestre (11-13 SA + 6 j) » : localisation, nombre d'embryons, chorionicité / amnionicité, activité cardiaque et FC, LCC (`o_lcc`), terme écho, clarté nucale (`o_nt`), os nasal (`o_os_nasal`), ductus venosus (`o_dv_flux`), régurgitation tricuspide, crâne, paroi, membres (normal / anormal / **non vu**), IP des artères utérines (`o_uta_ip_g/d`), col (`o_col`), placenta, annexes |
+| `src/components/dossier/anamnese-obst.tsx` | Écho T1 datée en tête du sous-onglet « T1 / FMF », au-dessus du calcul FMF |
+| `src/lib/workflow/calendrier-bio.ts`, carte « Biologie et échographies attendues » | Les 3 échographies de la HAS 2016 : T1 11-13 SA + 6 j (encadré 4), T2 20-25 SA (encadré 8, date du module Morpho T2), T3 30-35 SA (encadré 8) |
+| `tests/examens.test.mjs`, `tests/workflow-calendrier-bio.test.mjs` | Projection des mesures T1 vers les champs FMF ; « non vu » jamais compté normal ; échographies attendues |
+
+Contenu conforme à l'ISUOG 2023 (11-14 SA, points de bonne pratique : chorionicité, viabilité et FC, anatomie, placenta,
+artères utérines), présent dans le RAG. Aucun seuil ajouté (pas d'alerte sur la CN ni la FC).
+
+### Vérifié (incrément 7)
+
+- 251 tests, contrôle des types, lint (3 avertissements antérieurs), build de production.
+- Navigateur (dossier fictif à 12 SA + 3 j, session de démonstration locale, contrôle d'accès restauré ensuite) : formulaire
+  de l'écho T1 complet, terme calculé, enregistrement daté ; la CN saisie (1,9 mm) apparaît dans le champ du calcul FMF.
+- Non vérifié : base MongoDB réelle, mobile, mode sombre.
+
+### Reste de la phase 1B
+
+Module accreta (§ 6.8), accouchement (§ 6.10), post-partum et clôture de l'épisode (§ 6.11), `contexte_clinique` transmis
+à Hawae. Toujours en attente : règle de redatation par la LCC, texte du consentement.

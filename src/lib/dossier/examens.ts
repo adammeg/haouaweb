@@ -1,5 +1,5 @@
 import type { ExamEntry, PatientSnapshot } from "@/types/domain";
-import { O_EDF, O_GRP, O_RUBEO, O_TOXO } from "@/lib/dossier/anamnese-config";
+import { O_DV_FLUX, O_EDF, O_GRP, O_RUBEO, O_TOXO } from "@/lib/dossier/anamnese-config";
 import { appendSocleLog } from "@/lib/dossier/socle";
 import { computeBiometryPercentile, type SalomonKey } from "@/lib/t2-echo/salomon";
 
@@ -105,6 +105,15 @@ const BPP = (normal: string, abnormal: string): Option[] => [
  * Mesures échographiques. Les champs cibles sont ceux que lisent déjà les scores ; une mesure sans
  * cible est conservée dans l'examen et affichée, sans alimenter de calcul.
  */
+/** Normal / anormal / non vu (un organe non vu n'est jamais compté comme normal). */
+function NORMAL_ANORMAL(normal = "Normal", anormal = "Anormal"): Option[] {
+  return [
+    { value: "normal", label: normal },
+    { value: "anormal", label: anormal },
+    { value: "non_vu", label: "Non vu" },
+  ];
+}
+
 export const ECHO_MEASURES: Record<string, Analyte> = {
   localisation: {
     id: "localisation",
@@ -130,6 +139,39 @@ export const ECHO_MEASURES: Record<string, Analyte> = {
   lcc: { id: "lcc", label: "LCC", unit: "mm", targets: ["o_lcc"] },
   terme_echo: { id: "terme_echo", label: "Terme échographique (SA + j)", text: true, placeholder: "12+3", targets: [] },
   activite_cardiaque: { id: "activite_cardiaque", label: "Activité cardiaque", options: PRESENT_ABSENT, targets: [] },
+  // Écho du 1er trimestre, 11 à 13 SA + 6 j (ISUOG 2023 ; HAS 2016 encadré 4). Les mesures du dépistage alimentent les
+  // champs déjà lus par les calculs FMF (o_nt, o_os_nasal, o_dv_flux, o_uta_ip_g/d) : aucun nouveau champ de dossier.
+  chorionicite: {
+    id: "chorionicite",
+    label: "Chorionicité / amnionicité (si grossesse multiple)",
+    options: [
+      { value: "bcba", label: "Bichoriale biamniotique" },
+      { value: "mcba", label: "Monochoriale biamniotique" },
+      { value: "mcma", label: "Monochoriale monoamniotique" },
+      { value: "na", label: "Non applicable (grossesse unique)" },
+    ],
+    targets: [],
+  },
+  fc: { id: "fc", label: "Fréquence cardiaque fœtale", unit: "bpm", targets: [] },
+  cn: { id: "cn", label: "Clarté nucale", unit: "mm", targets: ["o_nt"] },
+  os_nasal: {
+    id: "os_nasal",
+    label: "Os nasal",
+    options: [
+      { value: "present", label: "Présent" },
+      { value: "absent", label: "Absent" },
+      { value: "nd", label: "Non vu" },
+    ],
+    targets: ["o_os_nasal"],
+  },
+  dv: { id: "dv", label: "Ductus venosus", options: O_DV_FLUX.filter((o) => o.value), targets: ["o_dv_flux"] },
+  regurg_tricuspide: { id: "regurg_tricuspide", label: "Régurgitation tricuspide", options: NORMAL_ANORMAL("Absente", "Présente"), targets: [] },
+  crane: { id: "crane", label: "Crâne et cerveau", options: NORMAL_ANORMAL(), targets: [] },
+  paroi: { id: "paroi", label: "Paroi abdominale", options: NORMAL_ANORMAL(), targets: [] },
+  membres: { id: "membres", label: "Membres", options: NORMAL_ANORMAL(), targets: [] },
+  uta_ip_g: { id: "uta_ip_g", label: "IP artère utérine gauche", targets: ["o_uta_ip_g"] },
+  uta_ip_d: { id: "uta_ip_d", label: "IP artère utérine droite", targets: ["o_uta_ip_d"] },
+  annexes: { id: "annexes", label: "Annexes", text: true, targets: [] },
   bip: { id: "bip", label: "BIP", unit: "mm", targets: ["o_bip"] },
   pc: { id: "pc", label: "PC", unit: "mm", targets: ["o_pc"] },
   ca: { id: "ca", label: "CA", unit: "mm", targets: ["o_ca"] },
@@ -236,6 +278,13 @@ export const ECHO_PANELS: BioPanel[] = [
     label: "Doppler et score biophysique",
     kind: "echo",
     analytes: ["ip_ao", "edf", "ip_acm", "bpp_nst", "bpp_resp", "bpp_mvt", "bpp_tonus", "bpp_la"],
+  },
+  {
+    id: "echo_t1",
+    label: "Échographie du 1er trimestre (11-13 SA + 6 j)",
+    kind: "echo",
+    analytes: ["localisation", "nb_embryons", "chorionicite", "activite_cardiaque", "fc", "lcc", "terme_echo", "cn", "os_nasal", "dv",
+      "regurg_tricuspide", "crane", "paroi", "membres", "uta_ip_g", "uta_ip_d", "col", "placenta", "annexes"],
   },
   { id: "echo_col", label: "Cervicométrie", kind: "echo", analytes: ["col"] },
   {

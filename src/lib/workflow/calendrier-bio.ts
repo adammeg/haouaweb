@@ -23,6 +23,10 @@ export type ExamenAttendu = {
   ragId: string;
   source: string;
   remarque?: string;
+  /** Examen daté de ce type (biologie par défaut). */
+  kind?: "bio" | "echo";
+  /** Champ date d'un module à part (Morpho T2) qui vaut réalisation. */
+  dateChamp?: "t2_date";
 };
 
 export const mois = (n: number) => ({ debut: +(2 + 4.33 * (n - 1)).toFixed(1), fin: +(2 + 4.33 * n).toFixed(1) });
@@ -54,6 +58,9 @@ export const EXAMENS_ATTENDUS: ExamenAttendu[] = [
   { id: "anti_d_28", libelle: "Prophylaxie anti-D à 28 SA", analyses: [], debutSa: 28, finSa: 29, condition: "rh_negatif", niveau: "systematique", ragId: "NICE-NG201-2021-1.2.16", source: "NICE NG201 2021", remarque: "Les RPC CNGOF 2005 et 2017 (28 SA) ne sont pas dans le RAG ; non suivie dans les examens datés." },
   { id: "groupe_m8", libelle: "2e détermination du groupe sanguin (si non faite)", analyses: ["groupe"], debutSa: mois(8).debut, finSa: mois(8).fin, condition: "groupe_incomplet", niveau: "obligatoire", ragId: "HAS-SUIVI-GROSSESSE-2016-E8-02", source: `${HAS}, encadré 8` },
   { id: "rai_m8", libelle: "RAI, 8e mois", analyses: ["rai"], debutSa: mois(8).debut, finSa: mois(8).fin, condition: "rh_negatif", niveau: "obligatoire", ragId: "HAS-SUIVI-GROSSESSE-2016-E8-03", source: `${HAS}, encadré 8`, remarque: "Sauf si une injection anti-D a été pratiquée à 28 SA." },
+  { id: "echo_t1", libelle: "Échographie du 1er trimestre", analyses: ["lcc", "cn"], kind: "echo", debutSa: 11, finSa: 14, condition: "toujours", niveau: "systematique", ragId: "HAS-SUIVI-GROSSESSE-2016-E4-2", source: `${HAS}, encadré 4`, remarque: "Entre 11 et 13 SA + 6 jours." },
+  { id: "echo_t2", libelle: "2e échographie", analyses: ["bip", "pc", "ca", "lf"], kind: "echo", dateChamp: "t2_date", debutSa: 20, finSa: 25, condition: "toujours", niveau: "systematique", ragId: "HAS-SUIVI-GROSSESSE-2016-E8-06", source: `${HAS}, encadré 8` },
+  { id: "echo_t3", libelle: "3e échographie", analyses: ["bip", "pc", "ca", "lf", "pfe"], kind: "echo", debutSa: 30, finSa: 35, condition: "toujours", niveau: "systematique", ragId: "HAS-SUIVI-GROSSESSE-2016-E8-07", source: `${HAS}, encadré 8` },
   { id: "sgb", libelle: "Prélèvement vaginal, streptocoque B", analyses: ["sgb"], debutSa: 35, finSa: 38, condition: "toujours", niveau: "systematique", ragId: "HAS-SUIVI-GROSSESSE-2016-E8-08", source: `${HAS}, encadré 8`, remarque: "ANAES 2001 : 34 à 38 SA." },
 ];
 
@@ -102,9 +109,12 @@ export function evaluerBiologie(d: PatientSnapshot, saActuel: number | null, exa
     const c = concerne(e.condition, ctx);
     if (c === false) return { ...e, etat: "non_concerne" as const };
     if (!e.analyses.length) return { ...e, etat: "a_verifier" as const, raison: "Non suivi dans les examens datés" };
-    const faits = examens.filter((x) => x.kind === "bio" && e.analyses.some((a) => (x.values?.[a] ?? "") !== "")
-      && (!d.o_ddr || (() => { const s = saA(d.o_ddr!, x.date); return s == null || (s >= e.debutSa - 1 && s <= e.finSa + 1); })()));
-    if (faits.length) return { ...e, etat: "fait" as const, faitLe: faits.map((x) => x.date).sort().at(-1) };
+    const dansFenetre = (date: string) => !d.o_ddr || (() => { const s = saA(d.o_ddr!, date); return s == null || (s >= e.debutSa - 1 && s <= e.finSa + 1); })();
+    const faits = examens.filter((x) => x.kind === (e.kind ?? "bio") && e.analyses.some((a) => (x.values?.[a] ?? "") !== "") && dansFenetre(x.date))
+      .map((x) => x.date);
+    const dateModule = e.dateChamp ? d[e.dateChamp] : undefined;
+    if (dateModule && /^\d{4}-\d{2}-\d{2}/.test(dateModule) && dansFenetre(dateModule)) faits.push(dateModule);
+    if (faits.length) return { ...e, etat: "fait" as const, faitLe: faits.sort().at(-1) };
     if (c === null) return { ...e, etat: "a_verifier" as const, raison: "Condition non renseignée dans le dossier" };
     if (saActuel == null) return { ...e, etat: "a_venir" as const };
     if (saActuel > e.finSa) return { ...e, etat: e.niveau === "eventuel" ? ("optionnel" as const) : ("en_retard" as const) };

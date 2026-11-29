@@ -62,3 +62,12 @@ test("current cycle: day, lateness and list toggles", async () => {
   assert.equal(toggleInList("Prurit", "Brûlures"), "Prurit, Brûlures");
   assert.equal(toggleInList("Prurit, Brûlures", "Prurit"), "Brûlures");
 });
+
+test("dated first-trimester echo feeds the fields read by the FMF calculators", async () => {
+  const { ECHO_PANELS, MEASURES } = await import("../src/lib/dossier/examens.ts");
+  const t1 = ECHO_PANELS.find((p) => p.id === "echo_t1");
+  for (const a of t1.analytes) assert.ok(MEASURES[a], a);
+  const patch = projectLatest([exam("t1", "2026-08-20", { cn: "1.9", os_nasal: "present", dv: "normal", uta_ip_g: "1.4", uta_ip_d: "1.6", lcc: "62", crane: "non_vu" })]);
+  assert.deepEqual([patch.o_nt, patch.o_os_nasal, patch.o_dv_flux, patch.o_uta_ip_g, patch.o_uta_ip_d, patch.o_lcc], ["1.9", "present", "normal", "1.4", "1.6", "62"]);
+  assert.deepEqual(MEASURES.crane.options.map((o) => o.value), ["normal", "anormal", "non_vu"], "an organ not seen is never counted as normal");
+});

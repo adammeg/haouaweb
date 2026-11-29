@@ -210,6 +210,17 @@ export function ObstAnamnese({
       )}
 
       {sub === "t1" && (
+        <ExamsCard
+          draft={draft}
+          patchDraft={patchDraft}
+          kind="echo"
+          panels={["echo_t1", "echo_datation"]}
+          title="🔬 Échographie du 1er trimestre"
+          sub="Datée, avec son terme : viabilité, chorionicité, LCC, clarté nucale, os nasal, ductus venosus, anatomie précoce (normal, anormal ou non vu), artères utérines, col, annexes. Les mesures du dépistage alimentent le calcul FMF ci-dessous."
+        />
+      )}
+
+      {sub === "t1" && (
         <AnaCard title="🔬 Dépistage T1 — Marqueurs FMF" ar="الفحص الأول">
           <p className="ana-hint">
             Valeurs en MoM — saisir la valeur brute du labo ; conversion automatique

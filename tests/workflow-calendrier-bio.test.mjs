@@ -9,7 +9,7 @@ const flat = (s) => s.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 test("every expected test points to an existing RAG unit that names it", () => {
   const mots = { groupe: "groupe sanguin", rai: ["agglutinines", "rai :"], toxo: "toxoplasmose", rubeole: "rubeole", syphilis: "syphilis", hbs: "hbs", vih: "vih",
-    ecbu: "ecbu", hemogramme: "hemogramme", gaj: "glycemie a jeun", vhc: "hcv", hgpo: "hyperglycemie provoquee", anti: "anti-d", sgb: "streptocoque b" };
+    ecbu: "ecbu", hemogramme: "hemogramme", gaj: "glycemie a jeun", vhc: "hcv", hgpo: "hyperglycemie provoquee", anti: "anti-d", sgb: "streptocoque b", echo: "chographie" };
   for (const e of EXAMENS_ATTENDUS) {
     const u = unit(e.ragId);
     assert.ok(u, `${e.id}: ${e.ragId} missing`);
@@ -64,4 +64,18 @@ test("an exam outside its window does not count, two blood groups complete the c
   const two = [1, 2].map((i) => ({ id: `g${i}`, date: `2026-0${6 + i}-01`, kind: "bio", values: { groupe: "O-" }, origin: "saisie" }));
   assert.equal(contexteBio(dossier({ examens: two })).groupeIncomplet, false);
   assert.equal(etat(evaluerBiologie(dossier({ examens: two }), 34), "groupe_m8"), "non_concerne");
+});
+
+test("expected echoes: dated T1 and T3 echoes, Morpho T2 date", () => {
+  const ex = [
+    { id: "t1", date: "2026-08-20", kind: "echo", panel: "echo_t1", values: { lcc: "62", cn: "1.8" }, origin: "saisie" },
+    { id: "t3", date: "2026-12-30", kind: "echo", panel: "echo_croissance", values: { bip: "82" }, origin: "saisie" },
+  ];
+  const l = evaluerBiologie(dossier({ examens: ex, t2_date: "2026-10-20" }), 33);
+  assert.equal(etat(l, "echo_t1"), "fait");
+  assert.equal(l.find((e) => e.id === "echo_t1").faitLe, "2026-08-20");
+  assert.equal(etat(l, "echo_t2"), "fait", "Morpho T2 module date at 20 SA");
+  assert.equal(etat(l, "echo_t3"), "fait", "growth scan at 30+2 SA");
+  assert.equal(etat(evaluerBiologie(dossier(), 36), "echo_t3"), "en_retard");
+  assert.equal(etat(evaluerBiologie(dossier(), 12), "echo_t1"), "a_faire");
 });
