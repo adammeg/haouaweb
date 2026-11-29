@@ -105,7 +105,7 @@ export const ETAT_SOURCES: Record<string, { statut: StatutSource; note: string }
     statut: "aucune",
     note: "Équation de Moore 2009 absente du RAG. Écart interne : Assist mêle deux techniques de dosage (seuil 11,4 % Roche avant la ménopause, 25,3 % Abbott après) ; le calculateur applique les seuils de la technique choisie.",
   },
-  ADNEX_Simplified: { statut: "aucune", note: "Ce n'est pas le modèle IOTA ADNEX (multinomial, 5 catégories) mais une équation binaire héritée du prototype, sans publication. Les coefficients du vrai modèle sont dans l'annexe de Van Calster 2014, absente du RAG." },
+  ADNEX_IOTA: { statut: "hors_rag", note: "Aucun calcul local : renvoie au calculateur officiel IOTA ADNEX (décision du 29/11/2026 ; l'équation locale du prototype est retirée)." },
   POP_Q: { statut: "aucune", note: "Stades de Bump 1996 absents du RAG (NICE NG123 cite le POP-Q sans le définir). Le stade 0 est approché (il exige tous les points à -3)." },
   PFDI_20_Scorer: { statut: "aucune", note: "Calcul des sous-scores (moyenne × 25, total 0-300) conforme à l'usage, mais Barber 2005 est absent du RAG et le seuil « ≥ 150 = élevé » n'a pas de source." },
   POSEIDON: { statut: "aucune", note: "À vérifier en phase 3 (PMA)." },

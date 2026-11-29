@@ -160,3 +160,22 @@ décisions, puisque les deux versions de ROMA ne donnent pas la même conclusion
    l'annexe de Van Calster 2014 pour coder le vrai modèle.
 3. POP-Q, PFDI-20, rASRM : PDF à fournir (Bump 1996, Barber 2005 / de Tayrac 2007, ASRM 1997) ; d'ici là, affichés
    « sans source ».
+
+### Décision et réalisation : ADNEX (29/11/2026)
+
+Décision du médecin : « Oui, renvoi IOTA ». **Fonction retirée, avec justification** (contrainte 3) : l'équation binaire
+du prototype présentée comme ADNEX n'était pas le modèle IOTA publié et n'avait aucune source.
+
+| Fichier | Changement |
+|---|---|
+| `src/lib/scores/adnex.ts` | Plus de calcul : rappel des données saisies et lien vers le calculateur officiel IOTA (https://www.iotagroup.org/adnexmodel/) |
+| `src/components/scores/adnex-score.tsx` | Titre et description du renvoi IOTA (composant non affiché aujourd'hui) |
+| `src/lib/scores/annexe.ts`, `src/components/scores/annexe-score.tsx` | ADNEX ne pèse plus dans le verdict du calculateur « Masse annexielle » (verdict sur IOTA, ROMA et O-RADS) ; lien IOTA affiché |
+| `src/lib/assist/scores-gyn.ts`, `helpers.ts`, `src/lib/workflow/sources.ts` | Score `ADNEX_IOTA` sans valeur ni pourcentage, comme la FMF ; état « hors RAG » |
+| `tests/workflow-gyn-scores.test.mjs` | Aucune valeur ni pourcentage ADNEX, lien officiel |
+
+Vérifié : 275 tests, types, lint, build ; navigateur (dossier fictif) : calculateur « Masse annexielle » avec le lien IOTA,
+carte « ADNEX IOTA » dans Assist sans pourcentage. Un test de flux (« streamed patient answers… revision ») a échoué une
+fois puis réussi sur deux exécutions complètes : sensible au temps, sans lien avec ADNEX.
+
+Restent en attente : seuils ROMA et PDF de Moore 2009 ; PDF POP-Q, PFDI-20, rASRM.

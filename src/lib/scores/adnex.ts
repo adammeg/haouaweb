@@ -1,9 +1,9 @@
 import type { ScoreResult } from "./types";
 
 /**
- * Estimation simplifiée du risque de malignité d'une masse annexielle.
- * Ce n'est PAS le modèle IOTA ADNEX (multinomial, 9 variables, 5 catégories) : équation binaire
- * héritée du prototype, sans validation publiée. Résultat indicatif uniquement.
+ * ADNEX : aucun calcul local (décision du médecin du 29/11/2026). L'ancienne équation binaire, héritée du prototype, n'était
+ * pas le modèle IOTA ADNEX (multinomial, 9 variables, 5 catégories ; Van Calster, BMJ 2014) et n'avait pas de source :
+ * elle est retirée. Les données saisies sont rappelées et le médecin est renvoyé au calculateur officiel IOTA.
  */
 
 export interface ADNEXInput {
@@ -28,56 +28,28 @@ export const ADNEX_DEFAULT: ADNEXInput = {
   oncologyCenter: false,
 };
 
-const DISCLAIMER =
-  "<br><em>Estimation simplifiée non validée — ce n'est pas le modèle IOTA ADNEX. Confirmer avec le calculateur officiel IOTA ADNEX avant toute décision.</em>";
+export const IOTA_ADNEX_URL = "https://www.iotagroup.org/adnexmodel/";
 
 export function calcADNEX(input: ADNEXInput): ScoreResult | null {
   const { age, ca125, cystMaxMm } = input;
-  if (!age || age <= 0 || !ca125 || !cystMaxMm || ca125 <= 0 || cystMaxMm <= 0) return null;
-
-  const ca125Log = Math.log(Math.max(1, ca125) + 1);
-  const diamLog = Math.log(Math.max(1, cystMaxMm) + 1);
-  const solid = (input.solidPct || 0) / 100;
-  const pap = Math.min(4, input.papillaryProjections || 0);
-  const papCoefficient = pap >= 4 ? 0.6144 : pap >= 1 ? 0.3166 : 0;
-  const shadow = input.acousticShadows ? 1 : 0;
-  const ascite = input.ascites ? 1 : 0;
-  const center = input.oncologyCenter ? 1 : 0;
-
-  const logit =
-    -5.3718 +
-    0.0222 * age +
-    0.4809 * ca125Log +
-    0.545 * diamLog +
-    1.2945 * solid +
-    papCoefficient -
-    0.5628 * shadow +
-    0.8698 * ascite +
-    0.4342 * center;
-
-  const prob = 1 / (1 + Math.exp(-logit));
-  const pct = prob * 100;
-  const pctStr = pct.toFixed(1);
-  const details = [{ label: "Estimation", value: `${pctStr}%` }];
-
-  if (prob >= 0.1) {
-    return {
-      value: `${pctStr}%`,
-      raw: pct,
-      max: 100,
-      level: prob >= 0.3 ? "high" : "medium",
-      label: prob >= 0.3 ? "Risque estimé élevé" : "Risque estimé ≥ 10 %",
-      interpretation: `Risque de malignité estimé à <strong>${pctStr}%</strong> (≥ 10 %, seuil d'orientation habituel). Échographie de référence et/ou IRM, avis d'oncologie gynécologique.${DISCLAIMER}`,
-      details,
-    };
-  }
+  if (!age || age <= 0 || !cystMaxMm || cystMaxMm <= 0) return null;
+  const details = [
+    { label: "Âge", value: `${age} ans` },
+    { label: "CA-125", value: ca125 ? `${ca125} U/mL` : "non saisi (le modèle existe aussi sans CA-125)" },
+    { label: "Plus grand diamètre", value: `${cystMaxMm} mm` },
+    { label: "Composante solide", value: `${input.solidPct || 0} %` },
+    { label: "Projections papillaires", value: String(input.papillaryProjections || 0) },
+    { label: "Cônes d'ombre", value: input.acousticShadows ? "oui" : "non" },
+    { label: "Ascite", value: input.ascites ? "oui" : "non" },
+    { label: "Centre d'oncologie", value: input.oncologyCenter ? "oui" : "non" },
+  ];
   return {
-    value: `${pctStr}%`,
-    raw: pct,
-    max: 100,
-    level: "ok",
-    label: "Risque estimé faible",
-    interpretation: `Risque de malignité estimé à <strong>${pctStr}%</strong> (&lt; 10 %). La conduite repose sur l'aspect échographique (règles simples IOTA, O-RADS).${DISCLAIMER}`,
+    value: "IOTA",
+    raw: 0,
+    max: 0,
+    level: "low",
+    label: "Calculer avec le modèle IOTA officiel",
+    interpretation: `Aucun calcul local : le modèle ADNEX (IOTA, Van Calster, BMJ 2014) estime 5 catégories de risque à partir de 9 variables. Reportez les données ci-dessous dans le <a href="${IOTA_ADNEX_URL}" target="_blank" rel="noopener noreferrer">calculateur officiel IOTA ADNEX</a>.`,
     details,
   };
 }

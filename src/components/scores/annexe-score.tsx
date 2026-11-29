@@ -9,6 +9,7 @@ import {
 } from "@/lib/scores/annexe";
 import { SCORE_LEVEL_BG, SCORE_LEVEL_COLORS } from "@/lib/scores";
 import { ScoreCriterion, ScoreInput } from "./score-shell";
+import { IOTA_ADNEX_URL } from "@/lib/scores/adnex";
 
 const SELECT_CLS =
   "w-full rounded-lg border border-[var(--border)] bg-white px-2.5 py-1.5 text-sm";
@@ -184,7 +185,7 @@ export function AnnexeScore() {
 
           <div className="rounded-xl border border-[var(--border)] p-4">
             <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-[var(--teal)]">
-              ADNEX · ROMA · O-RADS
+              Données échographiques · ROMA · O-RADS
             </h3>
             <div className="grid gap-3 sm:grid-cols-2">
               <ScoreCriterion label="Composante solide (%)">
@@ -292,6 +293,12 @@ export function AnnexeScore() {
             value={result.iota.verdict}
             level={result.iota.level}
           />
+          <p className="text-xs text-[var(--muted)]">
+            ADNEX : aucun calcul local.{" "}
+            <a href={IOTA_ADNEX_URL} target="_blank" rel="noopener noreferrer" className="underline">
+              Calculateur officiel IOTA ADNEX
+            </a>
+          </p>
           {result.adnex ? (
             <SubScore
               title="ADNEX"

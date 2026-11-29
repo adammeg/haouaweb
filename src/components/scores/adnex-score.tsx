@@ -14,9 +14,9 @@ export function ADNEXScore() {
 
   return (
     <ScoreShell
-      title="🧪 Estimation simplifiée (non ADNEX)"
-      tag="Non validé"
-      description="Estimation interne non validée du risque de malignité d'une masse ovarienne. Ce n'est pas le modèle IOTA ADNEX : pour une décision, utiliser le calculateur officiel IOTA ADNEX."
+      title="🧪 ADNEX (calculateur IOTA officiel)"
+      tag="Renvoi IOTA"
+      description="Aucun calcul local : saisissez les données pour les reporter dans le calculateur officiel IOTA ADNEX (modèle validé, 5 catégories de risque)."
       result={result}
       resultIdSuffix="adnex"
     >

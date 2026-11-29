@@ -2,6 +2,7 @@ import { insufficient, scoreOut } from "./helpers";
 import type { AssistProfile, RiskLevel } from "./types";
 import { DOMAIN, RISK } from "./types";
 import { categorieOrads } from "@/lib/workflow/orads";
+import { IOTA_ADNEX_URL } from "@/lib/scores/adnex";
 
 export function scoreROMA(p: AssistProfile) {
   if (!p.ca125 || !p.he4) return null;
@@ -37,67 +38,18 @@ export function scoreROMA(p: AssistProfile) {
   );
 }
 
+/**
+ * ADNEX : aucun calcul local (décision du médecin du 29/11/2026). L'équation binaire du prototype, qui n'était pas le modèle
+ * IOTA, est retirée ; Assist rappelle les données disponibles et renvoie au calculateur officiel, comme pour la FMF.
+ */
 export function scoreADNEX(p: AssistProfile) {
-  if (!p.ca125 || !p.cyst_max_diameter_mm) return null;
-  const missing = (["age", "cyst_solid_pct", "cyst_papillary_projections", "cyst_acoustic_shadows", "cyst_ascites", "oncology_center"] as const).filter((f) => p[f] == null);
-  if (missing.length) return insufficient("ADNEX_Simplified", DOMAIN.GYN, [...missing]);
-  const ca125 = Math.log(Math.max(1, p.ca125) + 1);
-  const diam = Math.log(Math.max(1, p.cyst_max_diameter_mm) + 1);
-  const solid = (p.cyst_solid_pct || 0) / 100;
-  const pap = Math.min(4, p.cyst_papillary_projections || 0);
-  const papCoefficient = pap >= 4 ? 0.6144 : pap >= 1 ? 0.3166 : 0;
-  const shadow = p.cyst_acoustic_shadows ? 1 : 0;
-  const ascite = p.cyst_ascites ? 1 : 0;
-  const center = p.oncology_center ? 1 : 0;
-  const logit =
-    -5.3718 +
-    0.0222 * (p.age || 50) +
-    0.4809 * ca125 +
-    0.545 * diam +
-    1.2945 * solid +
-    papCoefficient -
-    0.5628 * shadow +
-    0.8698 * ascite +
-    0.4342 * center;
-  const prob = 1 / (1 + Math.exp(-logit));
-  const pct = (prob * 100).toFixed(1);
-  const conf =
-    p.cyst_solid_pct != null && p.cyst_papillary_projections != null
-      ? "high"
-      : "moderate";
-
-  if (prob >= 0.3)
-    return scoreOut(
-      "ADNEX_Simplified",
-      DOMAIN.GYN,
-      `${pct}%`,
-      RISK.HIGH,
-      `🔴 ADNEX — Risque malignité ${pct}%`,
-      conf,
-      ["🔴 RCP oncogynécologique URGENT", "IRM pelvienne"],
-      [],
-      { prob_pct: +pct },
-      "Score simplifié IOTA — confirmer sur calculateur officiel.",
-    );
-  if (prob >= 0.1)
-    return scoreOut(
-      "ADNEX_Simplified",
-      DOMAIN.GYN,
-      `${pct}%`,
-      RISK.INTERMEDIATE,
-      `⚠️ ADNEX — Risque intermédiaire ${pct}%`,
-      conf,
-      ["Centre de référence oncogynécologie"],
-    );
-  return scoreOut(
-    "ADNEX_Simplified",
-    DOMAIN.GYN,
-    `${pct}%`,
-    RISK.LOW,
-    `✅ ADNEX — Risque faible ${pct}%`,
-    conf,
-    ["Suivi écho 3 mois"],
-  );
+  if (!p.cyst_max_diameter_mm) return null;
+  const missing = (["age", "ca125", "cyst_solid_pct", "cyst_papillary_projections", "cyst_acoustic_shadows", "cyst_ascites", "oncology_center"] as const).filter((f) => p[f] == null);
+  return scoreOut("ADNEX_IOTA", DOMAIN.GYN, null, RISK.UNKNOWN,
+    "ADNEX non calculé localement : utiliser le calculateur officiel IOTA", "low",
+    ["Reporter les données échographiques et le CA-125 dans le calculateur officiel IOTA ADNEX"], [...missing],
+    { validation_status: "unavailable", source_url: IOTA_ADNEX_URL },
+    "L'ancienne estimation locale n'était pas le modèle ADNEX publié (Van Calster, BMJ 2014) ; aucun pourcentage n'est déduit ici.");
 }
 
 export function scorePOPQ(p: AssistProfile) {

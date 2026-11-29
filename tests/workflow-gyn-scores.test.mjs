@@ -45,10 +45,16 @@ test("parity audit of duplicated calculators (documented, not silently changed)"
   assert.equal(ROMA_THRESHOLDS.abbott.post, 25.3);
   assert.equal(scoreROMA({ ca125: 80, he4: 90, is_postmenopause: true }).metadata.threshold, 25.3, "Assist post-menopause threshold = Abbott, not Roche (29.9)");
   assert.match(ETAT_SOURCES.ROMA.note, /deux techniques/);
-  // ADNEX : les deux implémentations sont la même équation binaire locale, pas le modèle IOTA.
+  // ADNEX : plus aucun calcul local (renvoi au calculateur officiel IOTA), ni dans Assist ni dans le calculateur.
   const p = { age: 50, ca125: 60, cyst_max_diameter_mm: 70, cyst_solid_pct: 30, cyst_papillary_projections: 2, cyst_acoustic_shadows: false, cyst_ascites: false, oncology_center: true };
   const a = scoreADNEX(p);
+  assert.equal(a.score_name, "ADNEX_IOTA");
+  assert.equal(a.value, null);
+  assert.equal(a.risk_level, "unknown");
+  assert.equal(a.metadata.source_url, "https://www.iotagroup.org/adnexmodel/");
   const c = calcADNEX({ age: 50, ca125: 60, cystMaxMm: 70, solidPct: 30, papillaryProjections: 2, acousticShadows: false, ascites: false, oncologyCenter: true });
-  assert.equal(parseFloat(a.value), parseFloat(c.value));
-  assert.match(ETAT_SOURCES.ADNEX_Simplified.note, /pas le modèle IOTA ADNEX/);
+  assert.equal(c.value, "IOTA");
+  assert.ok(!/%<|\d+\.\d%/.test(c.interpretation), "no percentage");
+  assert.equal(ETAT_SOURCES.ADNEX_IOTA.statut, "hors_rag");
+  assert.equal(ETAT_SOURCES.ADNEX_Simplified, undefined);
 });
