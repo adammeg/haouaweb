@@ -35,16 +35,18 @@ test("O-RADS in Assist: latest dated echo, sourced, no conduct", () => {
 });
 
 test("parity audit of duplicated calculators (documented, not silently changed)", () => {
-  // ROMA : même équation, seuils différents (Assist mêle Roche avant la ménopause et Abbott après).
-  for (const post of [true, false]) {
-    const a = scoreROMA({ ca125: 80, he4: 90, is_postmenopause: post });
-    const c = calcROMA({ ca125: 80, he4: 90, postmenopause: post, assay: "roche" });
+  // ROMA : même équation et, désormais, mêmes seuils selon la technique ; sans technique, aucun seuil n'est choisi.
+  for (const assay of ["roche", "abbott", "fujirebio"]) for (const post of [true, false]) {
+    const a = scoreROMA({ ca125: 80, he4: 90, is_postmenopause: post, roma_assay: assay });
+    const c = calcROMA({ ca125: 80, he4: 90, postmenopause: post, assay });
     assert.equal(a.value, c.value, "same probability");
+    assert.equal(a.metadata.threshold, post ? ROMA_THRESHOLDS[assay].post : ROMA_THRESHOLDS[assay].pre, `${assay} ${post}`);
+    assert.equal(a.risk_level === "high", c.level === "high", `same conclusion ${assay} ${post}`);
   }
-  assert.equal(ROMA_THRESHOLDS.roche.pre, 11.4);
-  assert.equal(ROMA_THRESHOLDS.abbott.post, 25.3);
-  assert.equal(scoreROMA({ ca125: 80, he4: 90, is_postmenopause: true }).metadata.threshold, 25.3, "Assist post-menopause threshold = Abbott, not Roche (29.9)");
-  assert.match(ETAT_SOURCES.ROMA.note, /deux techniques/);
+  const noAssay = scoreROMA({ ca125: 80, he4: 90, is_postmenopause: true });
+  assert.equal(noAssay.risk_level, "unknown");
+  assert.ok(noAssay.missing_inputs.includes("roma_assay"));
+  assert.match(ETAT_SOURCES.ROMA.note, /selon la technique/);
   // ADNEX : plus aucun calcul local (renvoi au calculateur officiel IOTA), ni dans Assist ni dans le calculateur.
   const p = { age: 50, ca125: 60, cyst_max_diameter_mm: 70, cyst_solid_pct: 30, cyst_papillary_projections: 2, cyst_acoustic_shadows: false, cyst_ascites: false, oncology_center: true };
   const a = scoreADNEX(p);

@@ -91,6 +91,18 @@ export const ANALYTES: Record<string, Analyte> = {
   bhcg: { id: "bhcg", label: "βhCG", unit: "UI/L", targets: ["bio_bhcg"] },
   ca125: { id: "ca125", label: "CA-125", unit: "UI/mL", targets: ["bio_ca125", "i_ca125"] },
   he4: { id: "he4", label: "HE4", unit: "pmol/L", targets: ["bio_he4", "g_he4", "i_he4_inf"] },
+  /** Technique de dosage HE4 / CA-125 : choisit les seuils du ROMA (décision du médecin du 29/11/2026). Examen daté seulement. */
+  roma_technique: {
+    id: "roma_technique",
+    label: "Technique de dosage (ROMA)",
+    options: [
+      { value: "roche", label: "Roche Elecsys" },
+      { value: "abbott", label: "Abbott Architect" },
+      { value: "fujirebio", label: "Fujirebio EIA" },
+    ],
+    targets: [],
+    examOnly: true,
+  },
 };
 
 const PRESENT_ABSENT: Option[] = [
@@ -313,7 +325,7 @@ export const BIO_PANELS: BioPanel[] = [
   },
   { id: "hormonal", label: "Bilan hormonal (J2-J4)", analytes: ["fsh", "lh", "e2", "amh", "prl", "tsh", "testo", "dheas", "prog"] },
   { id: "thyroide", label: "Bilan thyroïdien", analytes: ["tsh", "t4l"] },
-  { id: "marqueurs", label: "Marqueurs tumoraux", analytes: ["ca125", "he4"] },
+  { id: "marqueurs", label: "Marqueurs tumoraux", analytes: ["ca125", "he4", "roma_technique"] },
   { id: "preop", label: "Bilan préopératoire", analytes: ["hb", "plq", "tp", "tca", "fibri", "groupe", "rai"] },
   { id: "nfs", label: "NFS, fer, inflammation", analytes: ["hb", "vgm", "gb", "plq", "ferritine", "crp"] },
   { id: "grossesse", label: "βhCG", analytes: ["bhcg"] },

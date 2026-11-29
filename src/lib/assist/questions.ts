@@ -44,6 +44,15 @@ const QUESTION_TEMPLATES: Record<
     priority: 1,
     for: ["FMF_T21"],
   },
+  roma_assay: {
+    type: "lab",
+    text: "Technique de dosage HE4 / CA-125 (Roche, Abbott ou Fujirebio) ?",
+    unit: null,
+    format: "choice",
+    priority: 1,
+    for: ["ROMA"],
+    options: ["roche", "abbott", "fujirebio"],
+  },
   ca125: {
     type: "lab",
     text: "CA-125 (U/mL) ?",

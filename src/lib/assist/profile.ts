@@ -85,6 +85,7 @@ export function profileFromSnapshot(d: PatientSnapshot): AssistProfile {
     postnatal_vte_factors: facteursPostnatalsVte(d),
     orads_category: derniereOrads(d)?.code ?? null,
     orads_date: derniereOrads(d)?.date ?? null,
+    roma_assay: derniereTechniqueRoma(d),
 
     sbp_mmhg: bp?.systolic ?? null,
     dbp_mmhg: bp?.diastolic ?? null,
@@ -182,6 +183,12 @@ function yearsBetween(from?: string, to?: string): number | null {
   const b = to ? Date.parse(to) : NaN;
   if (!Number.isFinite(a) || !Number.isFinite(b) || b < a) return null;
   return +((b - a) / (365.25 * 24 * 3600 * 1000)).toFixed(2);
+}
+
+/** Technique de dosage du dernier examen daté qui la renseigne. */
+function derniereTechniqueRoma(d: PatientSnapshot): string | null {
+  const e = [...(d.examens ?? [])].filter((x) => (x.values?.roma_technique ?? "") !== "").sort((a, b) => (a.date < b.date ? 1 : -1))[0];
+  return e ? e.values.roma_technique : null;
 }
 
 function infertilityCause(value?: string): string | null {

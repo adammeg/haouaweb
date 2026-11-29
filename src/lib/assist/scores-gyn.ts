@@ -3,17 +3,23 @@ import type { AssistProfile, RiskLevel } from "./types";
 import { DOMAIN, RISK } from "./types";
 import { categorieOrads } from "@/lib/workflow/orads";
 import { IOTA_ADNEX_URL } from "@/lib/scores/adnex";
+import { ROMA_THRESHOLDS, type RomaAssay } from "@/lib/scores/roma";
 
 export function scoreROMA(p: AssistProfile) {
   if (!p.ca125 || !p.he4) return null;
   if (p.ca125 <= 0 || p.he4 <= 0 || !Number.isFinite(p.ca125) || !Number.isFinite(p.he4)) return insufficient("ROMA", DOMAIN.GYN, ["ca125", "he4"]);
   if (p.is_postmenopause == null) return insufficient("ROMA", DOMAIN.GYN, ["is_postmenopause"]);
+  // Seuils selon la technique de dosage (décision du médecin du 29/11/2026) : même table que le calculateur ;
+  // sans technique renseignée, aucun seuil n'est choisi à la place du médecin.
+  const assay = p.roma_assay && p.roma_assay in ROMA_THRESHOLDS ? (p.roma_assay as RomaAssay) : null;
+  if (!assay) return insufficient("ROMA", DOMAIN.GYN, ["roma_assay"]);
   const post = p.is_postmenopause;
   const pi = post
     ? -8.09 + 1.04 * Math.log(p.he4) + 0.732 * Math.log(p.ca125)
     : -12.0 + 2.38 * Math.log(p.he4) + 0.0626 * Math.log(p.ca125);
   const roma = (Math.exp(pi) / (1 + Math.exp(pi))) * 100;
-  const thr = post ? 25.3 : 11.4;
+  const tech = ROMA_THRESHOLDS[assay];
+  const thr = post ? tech.post : tech.pre;
   const mnm = post ? "post" : "pré";
   if (roma >= thr)
     return scoreOut(
@@ -21,20 +27,22 @@ export function scoreROMA(p: AssistProfile) {
       DOMAIN.GYN,
       `${roma.toFixed(1)}%`,
       RISK.HIGH,
-      `🔴 ROMA ÉLEVÉ ${roma.toFixed(1)}% ≥ seuil ${thr}% (${mnm}-ménopause)`,
+      `🔴 ROMA ÉLEVÉ ${roma.toFixed(1)}% ≥ seuil ${thr}% (${mnm}-ménopause, ${tech.label})`,
       "high",
       ["🔴 RCP oncologique dans les 2 semaines", "IRM pelvienne si non faite"],
       [],
-      { roma: +roma.toFixed(2), threshold: thr },
+      { roma: +roma.toFixed(2), threshold: thr, assay },
     );
   return scoreOut(
     "ROMA",
     DOMAIN.GYN,
     `${roma.toFixed(1)}%`,
     RISK.LOW,
-    `✅ ROMA faible ${roma.toFixed(1)}% < ${thr}% (${mnm}-ménopause)`,
+    `✅ ROMA faible ${roma.toFixed(1)}% < ${thr}% (${mnm}-ménopause, ${tech.label})`,
     "high",
     ["Suivi échographique 3 mois"],
+    [],
+    { roma: +roma.toFixed(2), threshold: thr, assay },
   );
 }
 

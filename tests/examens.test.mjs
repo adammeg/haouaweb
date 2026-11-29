@@ -6,7 +6,7 @@ const exam = (id, date, values, panel = "nfs") => ({ id, date, kind: "bio", pane
 
 test("every panel analyte exists and writes to at least one dossier field (unless declared exam-only)", () => {
   for (const p of BIO_PANELS) for (const a of p.analytes) assert.ok(ANALYTES[a] && (ANALYTES[a].targets.length || ANALYTES[a].examOnly), `${p.id}:${a}`);
-  assert.deepEqual(Object.values(ANALYTES).filter((a) => a.examOnly).map((a) => a.id), ["vhc"]);
+  assert.deepEqual(Object.values(ANALYTES).filter((a) => a.examOnly).map((a) => a.id).sort(), ["roma_technique", "vhc"]);
 });
 
 test("the most recent dated value wins, for every duplicate field", () => {

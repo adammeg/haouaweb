@@ -151,6 +151,8 @@ export interface AssistProfile {
   /** Dernière catégorie O-RADS US saisie (écho datée) et sa date. */
   orads_category?: string | null;
   orads_date?: string | null;
+  /** Technique de dosage HE4 / CA-125 du dernier examen daté qui la précise (seuils du ROMA). */
+  roma_assay?: string | null;
 
   sbp_mmhg: number | null;
   dbp_mmhg: number | null;

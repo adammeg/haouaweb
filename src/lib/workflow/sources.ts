@@ -103,7 +103,7 @@ export const ETAT_SOURCES: Record<string, { statut: StatutSource; note: string }
   },
   ROMA: {
     statut: "aucune",
-    note: "Équation de Moore 2009 absente du RAG. Écart interne : Assist mêle deux techniques de dosage (seuil 11,4 % Roche avant la ménopause, 25,3 % Abbott après) ; le calculateur applique les seuils de la technique choisie.",
+    note: "Équation de Moore 2009 et seuils par technique absents du RAG. Seuils appliqués selon la technique de dosage renseignée avec les marqueurs (décision du 29/11/2026), identiques au calculateur ; sans technique, le score la demande.",
   },
   ADNEX_IOTA: { statut: "hors_rag", note: "Aucun calcul local : renvoie au calculateur officiel IOTA ADNEX (décision du 29/11/2026 ; l'équation locale du prototype est retirée)." },
   POP_Q: { statut: "aucune", note: "Stades de Bump 1996 absents du RAG (NICE NG123 cite le POP-Q sans le définir). Le stade 0 est approché (il exige tous les points à -3)." },

@@ -178,4 +178,23 @@ Vérifié : 275 tests, types, lint, build ; navigateur (dossier fictif) : calcul
 carte « ADNEX IOTA » dans Assist sans pourcentage. Un test de flux (« streamed patient answers… revision ») a échoué une
 fois puis réussi sur deux exécutions complètes : sensible au temps, sans lien avec ADNEX.
 
-Restent en attente : seuils ROMA et PDF de Moore 2009 ; PDF POP-Q, PFDI-20, rASRM.
+
+
+### Décision et réalisation : ROMA (29/11/2026)
+
+Décision du médecin : seuils « selon la technique ».
+
+- `src/lib/dossier/examens.ts` : « Technique de dosage (ROMA) » (Roche Elecsys, Abbott Architect, Fujirebio EIA) dans le
+  bilan « Marqueurs tumoraux », gardée dans l'examen daté (pas de champ de dossier).
+- `src/lib/assist/scores-gyn.ts`, `profile.ts`, `questions.ts` : ROMA d'Assist applique les seuils de la technique du
+  dernier examen qui la renseigne, **la même table que le calculateur** (`ROMA_THRESHOLDS`) ; sans technique, le score est
+  « incomplet » et Assist demande la technique (aucun seuil choisi à la place du médecin).
+- Écart corrigé : Assist appliquait 25,3 % (Abbott) après la ménopause quelle que soit la technique.
+- Test : pour les 3 techniques, avant et après la ménopause, Assist et le calculateur donnent la même probabilité, le même
+  seuil et la même conclusion.
+- Vérifié : 275 tests, types, lint, build ; navigateur (dossier fictif ménopausée, Roche) : « ROMA ÉLEVÉ 45,0 % ≥ seuil
+  29,9 % (post-ménopause, Roche Elecsys) » ; la technique apparaît dans l'examen daté. Un test de l'assistant vocal
+  (`voice-island`) a échoué une fois en suite complète puis réussi 3 fois seul et en suite complète : sensible à la charge.
+- Toujours sans source dans le RAG : équation de Moore 2009 et seuils par technique (PDF à fournir).
+
+Restent en attente : PDF POP-Q, PFDI-20, rASRM, Moore 2009.
