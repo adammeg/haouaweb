@@ -1,0 +1,78 @@
+# Refonte du workflow, phase 2 : gynécologie (proposition)
+
+Branche `refonte/workflow-episodes`, après la phase 1B validée le 29/11/2026. Aucun code tant que cette proposition
+n'est pas validée (contraintes 4 et 8).
+
+## 1. Ce que demande le cahier des charges (§ 7)
+
+Épisode = **motif**, choisi en un tap ; questions communes (cycles, PBAC, dysménorrhée, dyspareunie, saignements
+post-coïtaux ou post-ménopausiques, ménopause et THS, contraception, IST, frottis/HPV, antécédents familiaux de cancer) ;
+parcours par motif (saignements PALM-COEIN, masse annexielle IOTA/ADNEX/O-RADS/ROMA, endométriose, prolapsus et
+incontinence POP-Q/PFDI-20, sein BI-RADS, col, contraception, ménopause, infections, oncologie) ; **boucles ouvertes** :
+écran « À traiter » trié par urgence.
+
+## 2. Existant (audit, § 7)
+
+| Sujet | État |
+|---|---|
+| Motif | liste de motifs, un seul épisode « gynécologie » par patiente (`ep-<id>-gynecologie`), pas de parcours par motif |
+| Cycle actuel, écho pelvienne datée (endomètre, myomes, ovaires, masse, O-RADS), clichés | fait (refonte du dossier, étape 2) |
+| Scores dans Assist : `ROMA`, `ADNEX_Simplified`, `POP_Q`, `PFDI_20_Scorer` | **sans source** (« aucune ») ; ROMA et ADNEX existent aussi en calculateurs séparés (`components/scores`) : doublons (décision 3 : `lib/assist` seul moteur) |
+| rASRM, stadification FIGO des cancers, score mammaire, scores ménopause | calculateurs, sources non confrontées |
+| PBAC, PALM-COEIN, myomes FIGO, adénomyose, biopsie d'endomètre, AFP/hCG/LDH, #Enzian, test de toux, résidu post-mictionnel, BI-RADS, génotype HPV et prochaine échéance, critères d'éligibilité de la contraception, contre-indications au THS, RCP, suivi, boucles ouvertes | absents |
+
+## 3. Confrontation au RAG (29/11/2026)
+
+| Sujet | Dans le RAG | Manque |
+|---|---|---|
+| Dépistage du col, conduite selon le résultat | **oui** : CNGOF 2025 (arbres, 26 unités), OMS 2021, OMS génotypage 2026 | — |
+| Biopsie d'endomètre, hystéroscopie | oui : RCOG GTG 67, NICE NG88, ESGO 2025 | — |
+| Ménopause, contre-indications au THS | oui : IMS 2025, CNGOF-GEMVi 2021, NICE NG23 | — |
+| POP-Q (usage) | oui : NICE NG123 (prolapsus, incontinence, résidu post-mictionnel) | la définition des points et stades (Bump 1996, ICS/IUGA) |
+| Masse annexielle (orientation) | oui : RCOG GTG 62 et 34, IOTA cité | **ADNEX** (modèle), **ROMA** (seuils), **O-RADS US** (catégories) |
+| Endométriose | oui : ESHRE 2022, HAS-CNGOF imagerie 2025 | **#Enzian 2021** |
+| Saignements | — | **PALM-COEIN et myomes FIGO** (Munro 2018), **PBAC** (Higham 1990) |
+| Prolapsus, incontinence | NICE NG123 | **PFDI-20** (Barber 2005, version française de Tayrac 2007) |
+| Sein | — | **BI-RADS** (ACR) |
+| Contraception | CNGOF 2018 | **critères d'éligibilité OMS (MEC 2015)** |
+| Infections | CDC 2021, CNGOF-SPILF 2018 | — |
+
+## 4. Sources à ajouter au RAG (téléchargements à autoriser un par un)
+
+| Document | Accès probable | Pour |
+|---|---|---|
+| OMS, Medical eligibility criteria for contraceptive use, 5e éd. 2015 (et mises à jour) | libre (OMS) | contraception |
+| Munro et al., FIGO PALM-COEIN et systèmes FIGO 2018 (IJGO) | à vérifier | saignements, myomes FIGO |
+| Van Calster et al., modèle ADNEX (BMJ 2014) | libre | masse annexielle |
+| Andreotti et al., O-RADS US (Radiology 2020) et ACR O-RADS US v2022 | à vérifier | masse annexielle |
+| Keckstein et al., #Enzian 2021 (AOGS) | libre | endométriose |
+| Moore et al., ROMA (2009) ; Barber 2005 et de Tayrac 2007 (PFDI-20) ; Bump 1996 (POP-Q) ; Higham 1990 (PBAC) ; ACR BI-RADS | payant probable | PDF à fournir par le médecin |
+
+## 5. Découpage proposé (un incrément = un rapport, comme en phase 1B)
+
+1. **Épisode par motif** : un épisode gynécologique par motif (`ep-<id>-gyn-<motif>`), ouvert à la consultation et clos
+   à la résolution ; questions communes dans l'anamnèse commune (ajouts additifs) ; PBAC si source.
+2. **Moteur unique** : ROMA, ADNEX, POP-Q, PFDI-20 et rASRM sur `lib/assist` après test de parité avec les calculateurs ;
+   sources affichées (pas de source, pas d'affichage).
+3. **Col** : génotype HPV, colposcopie, biopsie, conduite et **prochaine échéance** selon les arbres CNGOF 2025.
+4. **Saignements** (PALM-COEIN, myomes FIGO, biopsie d'endomètre selon RCOG/NICE) et **masse annexielle** (IOTA,
+   ADNEX, O-RADS, marqueurs, AFP/hCG/LDH, décision).
+5. **Contraception** (critères OMS) et **ménopause** (contre-indications au THS, IMS 2025).
+6. **Endométriose** (#Enzian), **prolapsus et incontinence** (test de toux, résidu), **sein** (BI-RADS), **infections**
+   (contrôle, partenaire), **oncologie** (RCP, suivi).
+7. **Boucles ouvertes** : écran « À traiter » (examen prescrit sans résultat, contrôle prévu non fait, frottis en
+   retard, patiente perdue de vue), trié par urgence.
+
+## 6. Décisions attendues
+
+1. Valider le découpage et l'ordre.
+2. Épisode par motif (`ep-<id>-gyn-<motif>`) au lieu d'un épisode gynécologique unique : évolution du modèle, additive
+   (les épisodes existants restent lisibles).
+3. Sources à télécharger (section 4), et PDF payants à fournir.
+
+## 7. Décisions du médecin (29/11/2026)
+
+1. Découpage validé, **dans cet ordre** (incrément 1 : épisode par motif).
+2. **Un épisode gynécologique par motif** (`ep-<id>-gyn-<motif>`).
+3. Sources à chercher : OMS MEC (contraception), FIGO PALM-COEIN 2018, ADNEX et O-RADS, #Enzian 2021 ; chaque
+   téléchargement sera demandé avec son nom, sa source et sa taille.
