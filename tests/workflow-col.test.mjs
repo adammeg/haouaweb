@@ -59,3 +59,21 @@ test("due date = initial exam date + [Mxx], scheduled per exam, late when passed
   assert.equal(prochaineEcheanceCol({ id: "x", examens: [] }), null);
   assert.equal(lireSuivi({ col_suivi: "texte libre|12" }), null, "only a CNGOF branch can be scheduled");
 });
+
+test("routine due date after a normal result follows HAS 2019 (RAG)", async () => {
+  const { echeanceRoutineCol, HAS_COL_2019 } = await import("../src/lib/workflow/col.ts");
+  const t = (id) => unit(id).text;
+  assert.match(t(HAS_COL_2019.deuxCytologies.ragId), /deux examens cytologiques à un an d’intervalle, puis 3 ans après/);
+  assert.match(t(HAS_COL_2019.hpvApresCytologie.ragId), /3 ans après le dernier examen cytologique dont le résultat était normal/);
+  assert.match(t(HAS_COL_2019.hpvCinqAns.ragId), /de 5 ans, dès lors que le résultat du test est négatif/);
+  assert.match(t(HAS_COL_2019.triageUnAn.ragId), /un test HPV est réalisé un an plus tard/);
+  const ex = (id, date, values) => ({ id, date, kind: "bio", panel: "depistage_col", values, origin: "saisie" });
+  const d = (list) => ({ id: "c", examens: list });
+  assert.equal(echeanceRoutineCol(d([ex("a", "2026-01-10", { col_cyto: "negative" })]), 26).date, "2027-01-10", "first normal cytology at 25-29: 1 year");
+  assert.equal(echeanceRoutineCol(d([ex("a", "2025-01-10", { col_cyto: "negative" }), ex("b", "2026-01-12", { col_cyto: "negative" })]), 27).date, "2029-01-12", "second normal: 3 years");
+  assert.equal(echeanceRoutineCol(d([ex("a", "2026-01-10", { col_cyto: "negative" })]), 33).date, "2029-01-10", "≥ 30: HPV test 3 years after normal cytology");
+  assert.equal(echeanceRoutineCol(d([ex("a", "2026-01-10", { col_hpv: "negatif" })]), 40).date, "2031-01-10", "HPV negative: 5 years");
+  assert.equal(echeanceRoutineCol(d([ex("a", "2026-01-10", { col_hpv: "hpv16", col_cyto: "negative" })]), 40).date, "2027-01-10", "HPV+ cytology negative: 1 year");
+  assert.equal(echeanceRoutineCol(d([ex("a", "2026-01-10", { col_hpv: "positif", col_cyto: "ascus" })]), 40), null, "abnormal: CNGOF tree");
+  assert.equal(echeanceRoutineCol(d([ex("a", "2026-01-10", { col_hpv: "negatif" })]), 70), null, "outside 25-65");
+});

@@ -6,7 +6,7 @@ import { AnaCard } from "@/components/dossier/anamnese-shared";
 import { ExamsCard } from "@/components/dossier/exams-card";
 import { patientAgeYears } from "@/lib/patient-utils";
 import { saveExam } from "@/lib/dossier/examens";
-import { ajouterMois, arbrePour, lireSuivi, prochaineEcheanceCol } from "@/lib/workflow/col";
+import { ajouterMois, arbrePour, echeanceRoutineCol, lireSuivi, prochaineEcheanceCol } from "@/lib/workflow/col";
 
 /** Dépistage du col : examens datés, arbre CNGOF 2025 correspondant, étape programmée et prochaine échéance. */
 export function GynColCard({
@@ -23,7 +23,12 @@ export function GynColCard({
   const age = patientAgeYears(draft.ddn);
   const arbre = dernier ? arbrePour(dernier.values, age) : null;
   const suivi = dernier ? lireSuivi(dernier.values) : null;
-  const echeance = prochaineEcheanceCol(draft);
+  // Le dernier examen fait foi : une étape CNGOF programmée sur cet examen, sinon l'intervalle de routine HAS 2019,
+  // sinon une étape programmée sur un examen antérieur.
+  const routine = echeanceRoutineCol(draft, age);
+  const programmee = prochaineEcheanceCol(draft);
+  const echeanceArbre = suivi ? programmee : routine ? null : programmee;
+  const echeance = echeanceArbre ?? routine;
 
   const programmer = (ragId: string, mois: number) => {
     if (!dernier) return;
@@ -40,18 +45,17 @@ export function GynColCard({
         title="🔬 Dépistage du col"
         sub="Chaque examen garde sa date : cytologie (initiale ou réflexe), test HPV et génotype, colposcopie, histologie."
       />
-      <AnaCard title="🧭 Conduite selon le CNGOF 2025" ar="الخطوة التالية">
+      <AnaCard title="🧭 Conduite et prochaine échéance (CNGOF 2025, HAS 2019)" ar="الخطوة التالية">
         {echeance ? (
           <p className={`score-source ${echeance.enRetard ? "ecart" : "ok"}`}>
             Prochaine échéance : <strong>{echeance.date}</strong> — {echeance.etape.replace(/\s*\[M\d+\]/, "")}
-            {echeance.enRetard ? " (dépassée)" : ""}. Source : CNGOF 2025, cytologie anormale.
+            {echeance.enRetard ? " (dépassée)" : ""}. Source : {echeanceArbre ? "CNGOF 2025, cytologie anormale" : "HAS 2019, dépistage du col par test HPV"}.
           </p>
         ) : null}
         {!dernier ? <p className="ana-hint">Ajoutez un examen « Dépistage du col » pour afficher l&apos;arbre correspondant.</p> : null}
-        {dernier && !arbre ? (
+        {dernier && !arbre && !echeance ? (
           <p className="ana-hint">
-            Aucun arbre CNGOF 2025 pour ce résultat (cytologie négative ou non précisée). L&apos;intervalle du dépistage de routine
-            n&apos;est pas encore sourcé dans le référentiel (HAS 2019 absente) : aucune échéance n&apos;est proposée.
+            Aucun arbre CNGOF 2025 ni intervalle HAS 2019 pour ce résultat (résultat non précisé ou âge hors de 25 à 65 ans).
           </p>
         ) : null}
         {dernier && arbre ? (

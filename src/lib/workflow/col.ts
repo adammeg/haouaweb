@@ -65,3 +65,41 @@ export function prochaineEcheanceCol(d: PatientSnapshot, aujourdhui = new Date()
   const date = ajouterMois(ex.date, s.mois);
   return { date, etape: etape.texte, ragId: s.ragId, examen: ex.date, enRetard: date < aujourdhui };
 }
+
+/** Repères HAS 2019 (synthèse, juillet 2019) pour le dépistage de routine, vérifiés contre le RAG. */
+export const HAS_COL_2019 = {
+  deuxCytologies: { ragId: "HAS-HPV-DEPISTAGE-2019-R1", texte: "Entre 25 et 30 ans : deux cytologies à un an d'intervalle, puis 3 ans après si les deux premières sont normales" },
+  hpvApresCytologie: { ragId: "HAS-HPV-DEPISTAGE-2019-R3", texte: "À partir de 30 ans : test HPV 3 ans après la dernière cytologie normale" },
+  hpvCinqAns: { ragId: "HAS-HPV-DEPISTAGE-2019-R4", texte: "Test HPV négatif : nouveau test HPV à 5 ans" },
+  triageUnAn: { ragId: "HAS-HPV-DEPISTAGE-2019-R8", texte: "Test HPV positif, cytologie réflexe négative : test HPV à 1 an" },
+} as const;
+
+const hpvPositif = (v: Record<string, string>) => !!v.col_hpv && v.col_hpv !== "negatif";
+
+/**
+ * Échéance de routine selon la HAS 2019, quand aucune étape d'arbre CNGOF n'est programmée : dernier examen du col,
+ * femmes de 25 à 65 ans. `null` si le dernier résultat relève d'un arbre CNGOF ou si l'âge sort du champ.
+ */
+export function echeanceRoutineCol(d: PatientSnapshot, age: number | null, aujourdhui = new Date().toISOString().slice(0, 10)): EcheanceCol | null {
+  if (age == null || age < 25 || age > 65) return null;
+  const ex = [...(d.examens ?? [])].filter((e) => e.panel === "depistage_col").sort((a, b) => (a.date < b.date ? 1 : -1));
+  const dernier = ex[0];
+  if (!dernier) return null;
+  const v = dernier.values;
+  const cytoAnormale = !!v.col_cyto && v.col_cyto !== "negative";
+  if (cytoAnormale || v.col_histo) return null; // relève des arbres CNGOF 2025
+  const make = (mois: number, r: { ragId: string; texte: string }): EcheanceCol => {
+    const date = ajouterMois(dernier.date, mois);
+    return { date, etape: r.texte, ragId: r.ragId, examen: dernier.date, enRetard: date < aujourdhui };
+  };
+  if (hpvPositif(v)) return v.col_cyto === "negative" ? make(12, HAS_COL_2019.triageUnAn) : null;
+  if (v.col_hpv === "negatif") return make(60, HAS_COL_2019.hpvCinqAns);
+  if (v.col_cyto === "negative") {
+    if (age >= 30) return make(36, HAS_COL_2019.hpvApresCytologie);
+    // 25-29 ans : la deuxième cytologie normale consécutive ouvre l'intervalle de 3 ans, sinon contrôle à 1 an.
+    const precedent = ex[1];
+    const deuxiemeNormale = !!precedent && precedent.values.col_cyto === "negative";
+    return make(deuxiemeNormale ? 36 : 12, HAS_COL_2019.deuxCytologies);
+  }
+  return null;
+}

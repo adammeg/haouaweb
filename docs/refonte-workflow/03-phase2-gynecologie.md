@@ -220,6 +220,17 @@ normal. Les champs historiques `g_fcv` / `g_fcv_res` de l'anamnèse commune sont
   ensuite) : arbre 1 affiché, « Programmer : Test HPV à 5 ans (2031-11-10) », prochaine échéance avec sa source.
 - Non vérifié : base MongoDB réelle, mobile, mode sombre.
 
-### Décision attendue
 
-Ajouter au RAG la HAS 2019 (dépistage du col, intervalles de routine) pour proposer l'échéance après un résultat normal.
+### HAS 2019 : échéance après un résultat normal (29/11/2026)
+
+Téléchargements autorisés : synthèse (147 Ko) et rapport (3,5 Mo) de la recommandation HAS de juillet 2019. RAG : 10 énoncés
+VERIFIED (`HAS-HPV-DEPISTAGE-2019`, fiche ON-01), commit RAG `cb5db98`, 155 documents, 83 tests, évaluation 237/237.
+
+- `src/lib/workflow/col.ts` : `echeanceRoutineCol` (femmes de 25 à 65 ans) : 25-29 ans, cytologie normale → 1 an, puis 3 ans
+  après la deuxième normale consécutive ; dès 30 ans, cytologie normale → test HPV à 3 ans ; test HPV négatif → 5 ans ;
+  test HPV positif et cytologie réflexe négative → test HPV à 1 an ; résultat anormal → arbres CNGOF.
+- Carte du col : le dernier examen fait foi (étape CNGOF programmée sur cet examen, sinon intervalle HAS) ; la source de
+  l'échéance est affichée (CNGOF 2025 ou HAS 2019).
+- Tests : énoncés HAS confrontés au RAG, 7 situations d'échéance. 279 tests, types, lint, build. Navigateur (dossier fictif,
+  42 ans, test HPV négatif) : « Prochaine échéance : 2031-11-10 — Test HPV négatif : nouveau test HPV à 5 ans. Source : HAS
+  2019 ». Un test sans rapport a échoué une fois sous charge puis réussi sur deux exécutions complètes.

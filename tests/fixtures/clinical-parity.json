@@ -1,19 +1,19 @@
 {
  "version": {
-  "generatedAt": "2026-11-29T19:31:15Z",
-  "ragCommit": "1062011",
+  "generatedAt": "2026-11-29T20:13:21Z",
+  "ragCommit": "cb5db98",
   "inputs": {
-   "recommendations.jsonl": "4ee07416ee778ad5a52eb7a8b2dba4b16e7504013b9ef430cc02911d11f74991",
+   "recommendations.jsonl": "6c58562650244ce80b7b756fc4d8aa10e73e0a9a5b0db89a56f0326ae5627d77",
    "clinical_chunks.jsonl": "9842328c532ac0642d393fbfcea8430abdbff45bde8171a03043789d76c4395e",
-   "source_documents.jsonl": "a4f0869a579b60fb0c935fcbb124c45963f3726073955ab1866638f97e0fef0f",
-   "clinical_review.json": "584d5d3fabcff925f6aced1a3a1b74a6e048b3d7fa05f3c83ff620bccfe76dba"
+   "source_documents.jsonl": "44e2789d2798947b5d06373098e287c41e3cc8c86d5624a39413ba38809794b7",
+   "clinical_review.json": "b56b640ee1df1c2b44f2c62609cba7184703b3e1864666cd085ce09a64935af3"
   },
   "lexicon": "57f69a5506fd3cd18206db85fd70252c7270720c14dbadb244efa0b765ff451d",
   "counts": {
-   "units": 8874,
-   "recommendations": 7820,
+   "units": 8884,
+   "recommendations": 7830,
    "information": 1054,
-   "documents": 154
+   "documents": 155
   }
  },
  "answers": [
