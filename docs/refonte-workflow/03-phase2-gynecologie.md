@@ -264,3 +264,38 @@ correspondance avec une catégorie O-RADS n'est inventée.
   « ≤ 7 jours » à 32 ans ; repères NICE avec leur force ; bouton « + Hystéroscopie » et formulaire ; rappel LDH, AFP, hCG
   sous l'écho (AFP du 2026-10-08, LDH et hCG : aucun). Erreurs 503 de la console dues à la base volontairement absente.
 - Non vérifié : base MongoDB réelle, mobile, mode sombre.
+
+## Incrément 5 (29/11/2026) : contraception (OMS MEC 2025) et ménopause (IMS 2025)
+
+RAG : OMS MEC 2025 (6e édition) extrait, commit RAG `b0f78e0`, 157 documents, 83 tests, évaluation 237/237.
+- Catégories 1 à 4 (Box 3.1), usage pratique (section 3.2), notes a et b : 7 énoncés VERIFIED.
+- Tableau récapitulatif (section 5.12) : 129 lignes transcrites (`scripts/clinical_kb/mec_2025_summary.py`). Chaque cellule
+  est relue dans son rectangle par deux moteurs indépendants (pdfplumber/pdfminer et PDFium) et doit être identique à la
+  transcription ; contrôle d'exhaustivité (aucune valeur du tableau hors d'une ligne transcrite) ; témoin négatif rejeté.
+  129/129 lignes confirmées. Non transcrits : antirétroviraux et PrEP, tables détaillées par méthode, méthodes hors tableau.
+- Particularités conservées telles que publiées : case DMPA/NET-EN vide sur la ligne « Grossesse » ; « 3† » (COC,
+  anticonvulsivants inducteurs) sans note dans le tableau récapitulatif (la table COC précise : efficacité réduite).
+
+| Fichier | Rôle |
+|---|---|
+| `scripts/gen-mec.mjs` → `src/lib/workflow/mec-tableau.ts` | Tableau MEC généré depuis le bundle du RAG (à relancer après chaque réexport) |
+| `src/lib/workflow/contraception.ts` | 7 méthodes ; catégorie liée à l'âge calculée depuis la cellule publiée ; catégorie la plus restrictive par méthode (initiation ou poursuite) avec la ou les situations déterminantes ; sous-lignes du post-partum héritant de leur ligne parente ; suggestions d'après le dossier : IMC ≥ 30, tabac selon l'âge, pression artérielle mesurée (bornes 140-159/90-99 et ≥ 160/≥ 100 de la MEC elle-même) |
+| `src/lib/workflow/menopause.ts` | 12 repères IMS 2025 (indication, fenêtre avant 60 ans ou dans les 10 ans, schéma selon l'utérus, choix du progestatif, risque thromboembolique et voie transdermique, risque cardiovasculaire, os, fézolinétant et élinzanétant, cancer du sein) avec leur force publiée ; contexte du dossier (âge, hystérectomie mentionnée, IMC affiché sans classement, statut ménopausique) |
+| `src/components/dossier/gyn-contraception-card.tsx`, `gyn-menopause-card.tsx`, `anamnese-gyn.tsx`, `src/styles/ux.css` | Sous-onglets « 💊 Contraception » (tableau des méthodes, bascule initiation/poursuite, légende des catégories, suggestions décochables, recherche et liste des 129 situations par groupe) et « 🌸 Ménopause » |
+| `tests/workflow-contraception.test.mjs`, `tests/workflow-menopause.test.mjs` | Table générée identique au RAG cellule par cellule ; définitions ; tranches d'âge ; initiation et poursuite ; suggestions ; repères IMS et forces confrontés au RAG |
+
+**Choix à valider** : les situations cochées restent à l'écran (aucune donnée du dossier n'est créée) ; les enregistrer
+serait une évolution de données (proposée, non faite). L'IMS ne chiffre pas l'obésité : l'IMC est seulement affiché dans
+le repère thromboembolique. L'ancienneté de la ménopause n'a pas de champ : le critère « dans les 10 ans » reste à vérifier
+par le médecin au-delà de 60 ans.
+
+### Vérifié (incrément 5)
+
+- 292 tests, types, lint, build de production (3 avertissements antérieurs, fichiers non modifiés).
+- Navigateur (dossier fictif, 38 ans, tabac, IMC 31, PA 150/92, hystérectomie ; session de démonstration locale, contrôle
+  d'accès restauré ensuite) : suggestions pré-cochées ; COC 3, CIC 3, DMPA 2, autres 1 ; avec migraine avec aura : COC et
+  CIC 4, progestatifs 2 à l'initiation et 3 en poursuite, DIU au cuivre 1, DIU au LNG 2 ; onglet Ménopause : « 38 ans :
+  critère d'âge rempli », « Hystérectomie mentionnée », « IMC du dossier : 31 ».
+- Constat en passant : en développement, le service worker (`public/sw.js`, cache d'abord pour `/_next/static/`) sert
+  l'ancien JavaScript tant qu'il n'est pas désinscrit ; en production les noms de fichiers sont hachés, donc sans effet.
+- Non vérifié : base MongoDB réelle, mobile, mode sombre.

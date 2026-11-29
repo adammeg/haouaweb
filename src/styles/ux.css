@@ -249,3 +249,26 @@
 .gyn-clore input { flex: 1 1 180px; min-width: 0; }
 .col-etapes { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0; }
 .col-etapes .pb-btn[aria-pressed="true"] { background: var(--teal, #0a5c5c); border-color: var(--teal, #0a5c5c); color: #fff; }
+
+/* Recevabilité contraceptive (OMS MEC 2025) */
+.mec-mode { display: flex; gap: 8px; margin-bottom: 10px; }
+.mec-mode .pb-btn[aria-pressed="true"] { background: var(--teal-pale); border-color: var(--teal, #0f766e); }
+.mec-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.mec-table th, .mec-table td { padding: 6px 8px; border-bottom: 1px solid var(--border, #e5e7eb); text-align: left; vertical-align: top; }
+.mec-table thead th { font-size: 12px; color: var(--muted); font-weight: 600; }
+.mec-cat { display: inline-block; min-width: 2.2em; padding: 2px 8px; border-radius: 999px; font-weight: 700; text-align: center; }
+.mec-cat.c1 { background: #dcfce7; color: #14532d; }
+.mec-cat.c2 { background: #ecfccb; color: #365314; }
+.mec-cat.c3 { background: #ffedd5; color: #9a3412; }
+.mec-cat.c4 { background: #fee2e2; color: #991b1b; }
+.mec-cat.na, .mec-cat.vide { background: #f3f4f6; color: #374151; }
+[data-theme="dark"] .mec-cat.c1 { background: #14532d; color: #dcfce7; }
+[data-theme="dark"] .mec-cat.c2 { background: #365314; color: #ecfccb; }
+[data-theme="dark"] .mec-cat.c3 { background: #7c2d12; color: #ffedd5; }
+[data-theme="dark"] .mec-cat.c4 { background: #7f1d1d; color: #fee2e2; }
+[data-theme="dark"] .mec-cat.na, [data-theme="dark"] .mec-cat.vide { background: #374151; color: #f3f4f6; }
+.mec-filtre { width: 100%; min-height: 40px; margin: 10px 0; padding: 0 10px; border: 1px solid var(--border, #d1d5db); border-radius: 8px; font-size: 14px; background: var(--surface, #fff); color: var(--ink); }
+.mec-groupes details { border-bottom: 1px solid var(--border, #e5e7eb); padding: 4px 0; }
+.mec-groupes summary { cursor: pointer; font-weight: 600; font-size: 14px; padding: 6px 0; }
+.mec-ligne { display: flex; gap: 8px; align-items: flex-start; padding: 4px 0 4px 12px; font-size: 13px; }
+@media (max-width: 600px) { .mec-table th[scope="row"] { min-width: 120px; } }

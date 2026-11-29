@@ -15,6 +15,8 @@ import { GynCycleCard } from "@/components/dossier/gyn-cycle";
 import { GynMotifEpisodes } from "@/components/dossier/gyn-motif-episodes";
 import { GynColCard } from "@/components/dossier/gyn-col-card";
 import { GynMarqueursRappel, GynSuaCard } from "@/components/dossier/gyn-sua-card";
+import { GynContraceptionCard } from "@/components/dossier/gyn-contraception-card";
+import { GynMenopauseCard } from "@/components/dossier/gyn-menopause-card";
 
 // Antécédents, cycle habituel, contraception, frottis, mode de vie : dans l'anamnèse commune.
 // Poids, taille et IMC : dans l'examen clinique. Masse ovarienne : dans l'échographie pelvienne.
@@ -24,6 +26,8 @@ const GYN_TABS = [
   { id: "echo", label: "🔊 Échographie" },
   { id: "col", label: "🔬 Col" },
   { id: "sua", label: "🩸 Saignements" },
+  { id: "contraception", label: "💊 Contraception" },
+  { id: "menopause", label: "🌸 Ménopause" },
 ];
 
 export function GynAnamnese({
@@ -101,6 +105,8 @@ export function GynAnamnese({
       )}
       {sub === "col" && <GynColCard draft={draft} patchDraft={patchDraft} />}
       {sub === "sua" && <GynSuaCard draft={draft} patchDraft={patchDraft} />}
+      {sub === "contraception" && <GynContraceptionCard draft={draft} />}
+      {sub === "menopause" && <GynMenopauseCard draft={draft} />}
     </div>
   );
 }

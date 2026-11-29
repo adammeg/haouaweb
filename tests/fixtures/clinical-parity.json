@@ -1,19 +1,19 @@
 {
  "version": {
-  "generatedAt": "2026-11-29T20:37:55Z",
-  "ragCommit": "1112ea9",
+  "generatedAt": "2026-11-29T21:09:55Z",
+  "ragCommit": "b0f78e0",
   "inputs": {
-   "recommendations.jsonl": "a8bd8803cd49e5e1129539ea7a5594c52a132a1bcccd1b2094176c7d65009ff2",
-   "clinical_chunks.jsonl": "bb81fd7ab776fb50c8ce37309a0de3349e3b11e83bddf63b6e0e9d62162573a6",
-   "source_documents.jsonl": "9e1d263da2725d54a58f5d3e166b5943e8cfe4526fbb0d02522b8d90f79f500f",
-   "clinical_review.json": "69d9001390a6a1195434c9d78af93fec94e07e9aef5d8cc59a7ffb17a7ea360b"
+   "recommendations.jsonl": "ad0eb7f4bb94ca69f257f4cd68d78dce64a0bc4a365327621ae2d94f89ca7d5c",
+   "clinical_chunks.jsonl": "76d53ed24999b8aefbd68eb32b53ce368368614452dc620d77ca485bf15f9c67",
+   "source_documents.jsonl": "8dc10b856424ca107b87276a20f6786252ed9e7abb5a6a757f0d6088a35e8582",
+   "clinical_review.json": "aa3eeed931fbd8d4d3f6ee7433e156f10cf4827becfd32e4269518e6683f78c2"
   },
   "lexicon": "57f69a5506fd3cd18206db85fd70252c7270720c14dbadb244efa0b765ff451d",
   "counts": {
-   "units": 8894,
-   "recommendations": 7839,
-   "information": 1055,
-   "documents": 156
+   "units": 9031,
+   "recommendations": 7975,
+   "information": 1056,
+   "documents": 157
   }
  },
  "answers": [
@@ -299,7 +299,7 @@
    "status": "ok",
    "items": [
     "RCOG-GTG37A-PS-K01",
-    "FIGO-FGR-2021-T1-R3",
+    "ESC-CVD-PREG-2025-T15",
     "WHO-PE-ECLAMPSIA-2011-R02",
     "WHO-PE-ECLAMPSIA-2011-R17",
     "WHO-PE-ECLAMPSIA-2011-R01",
@@ -3192,8 +3192,8 @@
    "items": [
     "HAS-OBESITE-FEMME-2025-R044",
     "ESHRE-RPL-2022-R65",
-    "HAS-OBESITE-FEMME-2025-R041",
     "ESHRE-PSY-2015-R056",
+    "HAS-OBESITE-FEMME-2025-R041",
     "PCOS-INTL-2023-5.1.4",
     "PCOS-INTL-2023-5.1.2",
     "ESHRE-RPL-2022-R72",
@@ -3263,8 +3263,8 @@
     "ACR-AC-PELVIC-PAIN-V3-27",
     "ACR-AC-PELVIC-PAIN-V1-03",
     "ACR-AC-PELVIC-PAIN-V3-29",
-    "ACR-AC-PELVIC-PAIN-V3-31",
     "ACR-AC-PELVIC-PAIN-V1-08",
+    "ACR-AC-PELVIC-PAIN-V3-31",
     "ACR-AC-PELVIC-PAIN-V1-01",
     "ACR-AC-PELVIC-PAIN-V1-10"
    ],
@@ -3299,7 +3299,8 @@
    "status": "ok",
    "items": [
     "ACOG-PB-189-2018-R08",
-    "ACOG-PB-189-2018-R01"
+    "ACOG-PB-189-2018-R01",
+    "NICE-NG235-2026-1.8.27"
    ],
    "expected": [
     "ACOG-PB-189-2018-R01"
