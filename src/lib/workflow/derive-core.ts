@@ -14,6 +14,7 @@ import type { ConsultationEntry, ExamEntry, PatientSnapshot } from "@/types/doma
 import { SOCLE_KEYS } from "@/lib/dossier/socle";
 import { CHAMPS, type DefinitionChamp } from "./champs";
 import { creerTerme } from "./terme";
+import { motifCourant } from "./gyn-episodes";
 import type { Donnees, Episode, EpisodeEvenement, PatientWorkflow, TypeEpisode, ValeurChamp } from "./types";
 
 /** Champs techniques ou d'affichage qui ne sont pas des données cliniques. */
@@ -23,6 +24,8 @@ const IGNORES = new Set<string>([
   "o_terme_obst", "etatsChamps",
   // Objets structurés écrits comme événements ou issue de l'épisode (voir plus bas), pas comme champs h_.
   "o_accouchement", "o_postpartum", "o_episode_cloture",
+  // Gynécologie : motif structuré et épisodes par motif (identifiant et état de l'épisode).
+  "g_motif_code", "g_episodes",
 ]);
 
 /** Objet plat → données d'événement (une valeur par clé non vide ; tableaux et objets en JSON). */
@@ -57,6 +60,12 @@ function lireChampHistorique(def: DefinitionChamp, d: PatientSnapshot): unknown 
     return raw;
   }
   return undefined;
+}
+
+/** Identifiant de l'épisode : un par motif en gynécologie (`ep-<id>-gyn-<motif>`), sinon un par type. */
+export function idEpisode(d: PatientSnapshot, type: TypeEpisode = typeEpisode(d)): string {
+  const code = type === "gynecologie" ? motifCourant(d) : undefined;
+  return code ? `ep-${d.id}-gyn-${code}` : `ep-${d.id}-${type}`;
 }
 
 export function typeEpisode(d: PatientSnapshot): TypeEpisode {
@@ -108,7 +117,7 @@ export type Derivation = {
 export function deriverSansEmpreinte(doctorId: string, d: PatientSnapshot, historique: ConsultationEntry[] = []): Omit<Derivation, "empreinte"> {
   const le = dateDe(d);
   const type = typeEpisode(d);
-  const episodeId = `ep-${d.id}-${type}`;
+  const episodeId = idEpisode(d, type);
   const episode: Omit<Episode, "version"> = {
     _id: episodeId,
     doctorId,
@@ -117,8 +126,22 @@ export function deriverSansEmpreinte(doctorId: string, d: PatientSnapshot, histo
     etat: "ouvert",
     ouvertLe: d.createdAt ?? le,
     donnees: donneesEpisode(d, type, le),
-    ...(type === "gynecologie" && d.motif ? { motif: d.motif } : {}),
+    ...(type === "gynecologie" && (motifCourant(d) || d.motif) ? { motif: motifCourant(d) ?? d.motif } : {}),
   };
+  if (type === "gynecologie") {
+    // Épisode du motif : clos quand le médecin a clos ce motif et qu'aucun épisode n'est rouvert pour lui.
+    const code = motifCourant(d);
+    const eps = (d.g_episodes ?? []).filter((e) => e.motif === code);
+    const courant = eps.find((e) => !e.closLe) ?? eps.at(-1);
+    if (courant) {
+      episode.ouvertLe = courant.ouvertLe;
+      if (courant.closLe) {
+        episode.etat = "clos";
+        episode.closLe = courant.closLe;
+        if (courant.resolution) episode.issue = { code: "resolu", date: courant.closLe, details: { resolution: valeur(courant.resolution, courant.closLe) } };
+      }
+    }
+  }
   let termeSource: Derivation["termeSource"] = null;
   if (type === "obstetrique" && d.o_terme_obst) {
     // Terme tracé saisi dans le dossier : il fait foi.
@@ -144,7 +167,7 @@ export function deriverSansEmpreinte(doctorId: string, d: PatientSnapshot, histo
   for (const c of historique) {
     const t = typeEpisode(c.data);
     evenements.push({
-      _id: `ev-${c.id}`, doctorId, patientId: d.id, episodeId: `ep-${d.id}-${t}`, type: "consultation", date: c.date,
+      _id: `ev-${c.id}`, doctorId, patientId: d.id, episodeId: idEpisode(c.data, t), type: "consultation", date: c.date,
       donnees: donneesEpisode(c.data, t, c.date), auteur: "reprise", createdAt: c.date,
     });
   }

@@ -87,4 +87,33 @@ incontinence POP-Q/PFDI-20, sein BI-RADS, col, contraception, ménopause, infect
 | Keckstein 2021, #Enzian (accès ouvert) | dépôt BORIS (Berne) : renvoie une page web | lien PDF direct à trouver |
 | Andreotti 2020, O-RADS US | copie hébergée par Dartmouth (9,0 Mo) ; licence de la copie inconnue | à confirmer, ou PDF à fournir |
 
-Aucun téléchargement fait. Incrément 1 (épisode par motif) non commencé.
+
+
+### Téléchargements faits (29/11/2026, autorisés, licences déclarées détenues)
+
+`hawaemd_rag/data/clinical_kb/sources/_gyn_batch/` (provenance et SHA-256 dans `README.txt`, `sha256.txt`) :
+OMS MEC 6e édition 2025 (3,6 Mo), Munro 2018 FIGO PALM-COEIN (1,4 Mo), Van Calster 2014 ADNEX (2,0 Mo ; coefficients du
+modèle dans l'annexe supplémentaire, absente), Andreotti 2020 O-RADS US (9,0 Mo). Une copie « ADNEX 2014 » d'Oxford
+était un autre article (Barreñada, BMJ Open 2025) : supprimée. #Enzian : reporté. **Extraction dans le RAG : à faire
+dans l'incrément qui utilise chaque document** (MEC → 5 ; PALM-COEIN, O-RADS, ADNEX → 2 et 4).
+
+## Incrément 1 (29/11/2026) : un épisode par motif
+
+| Fichier | Rôle |
+|---|---|
+| `src/types/domain.ts` | Champs additifs `g_motif_code` (motif structuré de la consultation) et `g_episodes` (épisodes par motif : ouverture, clôture, résolution) |
+| `src/lib/workflow/gyn-episodes.ts` | Les 12 motifs du § 7.1 ; reprise : chaque motif de l'ancienne liste est rattaché à un code ; ouvrir (une seule fois par motif), clore |
+| `src/lib/workflow/derive-core.ts` | Double écriture : `ep-<id>-gyn-<motif>` (sinon `ep-<id>-gynecologie` comme avant) ; épisode clos avec sa résolution, rouvert si un nouvel épisode du même motif est ouvert ; consultations historiques rattachées à leur motif |
+| `src/components/dossier/gyn-motif-episodes.tsx`, `anamnese-gyn.tsx` | Motif en un tap (12 boutons), motif déduit de l'ancien texte signalé, liste des épisodes avec « Clore l'épisode » ; « Infertilité » propose de passer en Infertilité / AMP |
+| `src/lib/patient-utils.ts` | Nouvelle consultation : le motif structuré est remis à zéro, les épisodes sont conservés |
+| `tests/workflow-gyn-episodes.test.mjs` | Motifs, reprise de l'ancienne liste, ouverture unique, clôture, identifiants d'épisode, double écriture |
+
+Le motif libre (`motif`) n'est jamais écrasé : il n'est rempli que s'il est vide.
+
+### Vérifié (incrément 1)
+
+- 272 tests, contrôle des types, lint (3 avertissements antérieurs), build de production.
+- Navigateur (dossier fictif, session de démonstration locale, contrôle d'accès restauré ensuite) : 12 motifs ; motif
+  déduit de « Métrorragies / Ménorragies » signalé ; épisode ouvert en un tap puis clos avec sa résolution.
+- Non vérifié : base MongoDB réelle (un nouvel identifiant d'épisode crée un nouvel épisode ; l'ancien
+  `ep-<id>-gynecologie` reste lisible), mobile, mode sombre.

@@ -237,6 +237,10 @@ export interface PatientSnapshot {
   o_postpartum?: ContactPostnatal[];
   /** Clôture de l'épisode de grossesse : issue structurée ; aucune donnée n'est effacée. */
   o_episode_cloture?: ClotureGrossesse;
+  /** Gynécologie (phase 2) : motif structuré de la consultation (code, voir lib/workflow/gyn-episodes.ts). */
+  g_motif_code?: string;
+  /** Épisodes gynécologiques, un par motif, ouverts puis clos à la résolution. */
+  g_episodes?: EpisodeGynMotif[];
   o_bandelette?: string;
   o_cephalees?: string;
   o_epigastre?: string;
@@ -475,6 +479,9 @@ export type ContactPostnatal = {
   reeducationPerineale?: string;
   notes?: string;
 };
+
+/** Épisode gynécologique d'un motif. */
+export type EpisodeGynMotif = { motif: string; ouvertLe: string; closLe?: string; resolution?: string };
 
 /** Clôture de l'épisode de grossesse. */
 export type ClotureGrossesse = { date: string; issue: string; resume?: string; le: string };

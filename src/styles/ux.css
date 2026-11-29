@@ -241,3 +241,9 @@
 .acc-chips .pb-btn[aria-pressed="true"] { background: var(--teal, #0a5c5c); border-color: var(--teal, #0a5c5c); color: #fff; }
 .acc-validation { margin-top: 14px; }
 .pp-form { margin-top: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; }
+
+/* Gynécologie : motif en un tap, épisodes par motif */
+.gyn-motif-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.gyn-motif-chips .pb-btn[aria-pressed="true"] { background: var(--teal, #0a5c5c); border-color: var(--teal, #0a5c5c); color: #fff; }
+.gyn-clore { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.gyn-clore input { flex: 1 1 180px; min-width: 0; }

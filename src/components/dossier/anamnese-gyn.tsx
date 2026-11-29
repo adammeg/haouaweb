@@ -12,6 +12,7 @@ import { DEBUT_OPTIONS, GYN_MOTIFS } from "@/lib/dossier/anamnese-config";
 import { AnaCard, AnaSubTabs, useAnaPatch } from "@/components/dossier/anamnese-shared";
 import { ExamsCard } from "@/components/dossier/exams-card";
 import { GynCycleCard } from "@/components/dossier/gyn-cycle";
+import { GynMotifEpisodes } from "@/components/dossier/gyn-motif-episodes";
 
 // Antécédents, cycle habituel, contraception, frottis, mode de vie : dans l'anamnèse commune.
 // Poids, taille et IMC : dans l'examen clinique. Masse ovarienne : dans l'échographie pelvienne.
@@ -39,6 +40,7 @@ export function GynAnamnese({
 
       {sub === "motif" && (
         <AnaCard title="💬 Motif gynécologique" ar="سبب الاستشارة">
+          <GynMotifEpisodes draft={draft} patchDraft={patchDraft} />
           <div className="dossier-form-grid full">
             <Field label="Motif principal *">
               <SelectInput
