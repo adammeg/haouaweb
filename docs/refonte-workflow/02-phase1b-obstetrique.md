@@ -1,4 +1,4 @@
-# Refonte du workflow, phase 1B : obstétrique (en cours)
+# Refonte du workflow, phase 1B : obstétrique (terminée, en attente de validation)
 
 Branche `refonte/workflow-episodes`. Phase 1A commitée (`df2a62e`).
 
@@ -589,3 +589,93 @@ Aucun en accès ouvert : questions et seuil hors du RAG tant que le PDF n'est pa
 
 `contexte_clinique` transmis à Hawae (accouchement, post-partum et issue absents du contexte envoyé à l'IA). Puis rapport
 de fin de phase 1B.
+
+## Incrément 11 (29/11/2026) : `contexte_clinique` transmis à Hawae
+
+- `src/lib/workflow/derive-core.ts` : partie pure de la dérivation (sans dépendance Node), réutilisable côté navigateur ;
+  `derive.ts` garde l'empreinte sha256 côté serveur (comportement inchangé, 60 tests du workflow identiques).
+- `src/lib/workflow/contexte.ts` : version `contexte-clinique-v2` : accouchement, contacts postnatals et issue de
+  l'épisode ; `contexteDepuisDossier(d)` ; le dépistage des violences et l'identité directe ne sont jamais transmis.
+- `src/lib/ia/build-dossier-context.ts` : bloc JSON « Contexte clinique structuré » ajouté au contexte envoyé à Hawae,
+  avec son propre budget (8 000 caractères) ; une erreur de dérivation ne bloque jamais le reste. Le texte existant est
+  conservé (rien de retiré).
+- Test : contexte structuré complet, sans identité ni violences, présent dans le texte envoyé.
+- 268 tests, contrôle des types, lint (3 avertissements antérieurs), build de production. Non vérifié dans le navigateur
+  (aperçu du contexte dans le panneau Hawae).
+
+---
+
+# Rapport de fin de phase 1B
+
+## Commits (branche `refonte/workflow-episodes`)
+
+| Commit | Contenu |
+|---|---|
+| `7e5e81c` | Incrément 1 : terme tracé, consultation prénatale « normal en un tap » |
+| `51e0fb5` | Incréments 2 à 4 : sources des scores affichées, thrombose alignée sur le RCOG (annexe I amendée), facteurs MTEV recueillis |
+| `23bdae0` | Incrément 5 : premier entretien structuré, aspirine (ESC 2025), confidentialité des violences |
+| `c619ecd` | Incrément 6 : biologie attendue selon le terme (HAS 2016, CNGOF-SFD 2010) |
+| `16cf59b` | Incrément 7 : écho du 1er trimestre datée |
+| `52479cc` | Incrément 8 : module placenta accreta |
+| `4624139` | Incrément 9 : accouchement, choix du référentiel du partogramme, score de thrombose postnatal |
+| `a78bdd7` | Incrément 10 : post-partum et clôture de l'épisode |
+| (ce commit) | Incrément 11 : `contexte_clinique` transmis à Hawae, rapport de fin de phase |
+
+RAG (`hawaemd_rag`, branche `feat/kb-sources-scores-obstetrique`, **sans dépôt distant**) : `d2f54e4` (sources des
+scores : RCOG 37a et position statement, FIGO RCIU, miniPIERS, OMS IMC), `ed094b2` et `37bceee` (biologie : HAS 2016,
+ANAES 2001, CNGOF-SFD 2010, CNGOF 2024). Base : 153 documents ; 83 tests, évaluation clinique 237/237.
+
+## Tests et vérifications
+
+- haouaweb : 268 tests (`node --import ./scripts/register-ts.mjs --test tests/*.test.mjs`), `npx tsc --noEmit -p .`,
+  `npx eslint src`, `npm run build` ; 3 avertissements de lint antérieurs, dans des fichiers non modifiés.
+- Chaque seuil, cotation ou conduite introduit est confronté au texte de son unité du RAG par un test (thrombose,
+  aspirine, miniPIERS, biologie, échographies, accreta, partogramme OMS 2018, périnée, Apgar, post-partum).
+- Navigateur : chaque incrément d'interface vérifié sur un dossier fictif, en session de démonstration locale
+  (secret et jeton jetables, contrôle d'accès restauré et configuration supprimée après chaque vérification).
+- **Non vérifié** : base MongoDB réelle (double écriture testée sur base simulée et sur la dérivation), mobile et mode
+  sombre pour les nouvelles cartes, dessin du partogramme en mode OMS 2018, aperçu du contexte structuré dans le panneau.
+
+## Commandes
+
+```powershell
+node --import ./scripts/register-ts.mjs --test tests/*.test.mjs
+npx tsc --noEmit -p .
+npm run build
+python -P -E scripts/export_web_bundle.py <haouaweb>   # dans hawaemd_rag, après tout ajout au RAG
+```
+
+Ne jamais lancer `npm run build` pendant que le serveur de développement tourne (le dossier `.next` est partagé).
+
+## Données ajoutées (toutes additives, validées)
+
+Champs : `o_terme_obst`, `etatsChamps`, `o_lcc`, facteurs MTEV (`o_vte_*`, `o_hyperemese`, `o_sho_actuel`), premier
+entretien (17 champs dont `o_violences`), `o_cicatrice_uterine`, `o_accouchement`, `o_postpartum`, `o_episode_cloture` ;
+session de partogramme : `referentiel`. Analyses et types d'écho : VHC (examen daté seulement), écho T1, écho ciblée
+accreta, IRM placentaire. Aucune donnée supprimée.
+
+## Risques
+
+1. La double écriture n'a pas tourné sur la base réelle ; la reprise (`scripts/workflow-reprise.mjs`) reste à lancer
+   d'abord en simulation.
+2. Le contexte envoyé à Hawae grossit (bloc structuré jusqu'à 8 000 caractères) : à surveiller sur le coût et la latence.
+3. Les écarts signalés et non tranchés restent affichés comme tels (voir ci-dessous) : le médecin peut voir un score
+   marqué « écart » ou « non sourcé ».
+4. Le RAG n'a pas de dépôt distant : ses commits n'existent que sur ce poste (OneDrive).
+
+## Décisions et documents attendus
+
+| Sujet | Attendu |
+|---|---|
+| Règle de redatation par la LCC | règle du médecin |
+| Consentement Hawae Predict | texte |
+| Diabète gestationnel | aligner les facteurs du score sur le CNGOF-SFD 2010 ou non |
+| IMC, col court, stades RCIU | aligner, exception écrite ou masquer |
+| Anti-D à 28 SA | RPC CNGOF 2005 / 2017 à ajouter au RAG ou NICE NG201 suffit |
+| Strepto B | 35-38 SA (HAS 2016, retenu) ou 34-38 SA (ANAES 2001) |
+| Maladie rénale chronique (aspirine) | champ à ajouter ou non |
+| AMP | IAC / IAD et clomifène comptés ou non (thrombose, aspirine) |
+| PDF à déposer dans `data/clinical_kb/a_deposer/` | HAS 2009 toxoplasmose ; Ciobanu 2019 (CPR) ; Rac 2015, Tovbin 2016, Collins 2016, FIGO 2018 (accreta) ; Guedeney 1998 et Cox 1987 (EPDS) |
+| Validation clinique | des 9 documents ajoutés au RAG pendant la phase |
+
+**Arrêt pour validation de la phase 1B** avant la phase 2 (gynécologie).

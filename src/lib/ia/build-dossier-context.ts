@@ -8,6 +8,7 @@ import { profileFromSnapshot } from "@/lib/assist/profile";
 import { runAssist } from "@/lib/assist/run";
 import { ageYears as parsedAge } from "@/lib/clinical/parse";
 import { clinicalProjection } from "./clinical-revision";
+import { contexteDepuisDossier, VERSION_CONTEXTE } from "@/lib/workflow/contexte";
 import { socleValue } from "@/lib/dossier/socle";
 export { stableClinicalDataKey } from "./clinical-revision";
 import { stableClinicalDataKey } from "./clinical-revision";
@@ -223,9 +224,19 @@ export function buildDossierContextForIa(d: PatientSnapshot | null): string {
     if (line.length + 1 > remaining) { raw.push("[autres données complémentaires omises]"); break; }
     raw.push(line); remaining -= line.length + 1;
   }
+  // Contexte clinique structuré par épisode (phase 1B) : terme tracé, mesures avec leur état explicite, manquants,
+  // accouchement, post-partum, issue. Budget propre ; une erreur de dérivation ne bloque jamais le reste du contexte.
+  let structure = "";
+  try {
+    const ctx = JSON.stringify(contexteDepuisDossier(d));
+    structure = `--- Contexte clinique structuré (${VERSION_CONTEXTE}) ---
+${ctx.length > 8000 ? ctx.slice(0, 8000) + " [contexte tronqué]" : ctx}`;
+  } catch {
+    structure = "";
+  }
   // Reserve independent budgets: a long narrative cannot remove scores/allergies/medications.
   const safety = `Allergies: ${(d.allergies ?? "inconnues").slice(0, 1000)}\nTraitements: ${(d.traitements ?? "inconnus").slice(0, 1500)}`;
-  let text = [safety, normalized, assistBlock, ordo.length > 3000 ? ordo.slice(0, 3000) + " [ordonnance tronquée]" : ordo, clinical.length > 7000 ? clinical.slice(0, 7000) + " [export descriptif tronqué]" : clinical, `--- Autres données saisies ---\n${raw.join("\n")}`].filter(Boolean).join("\n\n");
+  let text = [safety, structure, normalized, assistBlock, ordo.length > 3000 ? ordo.slice(0, 3000) + " [ordonnance tronquée]" : ordo, clinical.length > 7000 ? clinical.slice(0, 7000) + " [export descriptif tronqué]" : clinical, `--- Autres données saisies ---\n${raw.join("\n")}`].filter(Boolean).join("\n\n");
   // Remove known identity strings even if they were pasted into narrative fields.
   for (const identifier of [d.nom, d.prenom, d.cin, d.tel, d.ddn]) {
     if (identifier && identifier.trim().length >= 3) text = text.replace(new RegExp(identifier.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), "[identité retirée]");

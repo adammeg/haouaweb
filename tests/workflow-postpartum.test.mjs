@@ -47,3 +47,23 @@ test("double write: delivery and contacts become events, closure closes the epis
   assert.ok(!Object.keys(r.episode.donnees).some((k) => /h_o_(accouchement|postpartum|episode_cloture)/.test(k)), "not duplicated as raw fields");
   assert.equal(deriver("doc", accouche).episode.etat, "ouvert");
 });
+
+test("Hawae receives the structured clinical context: delivery, postpartum, issue; never identity nor violence screening", async () => {
+  const { buildDossierContextForIa } = await import("../src/lib/ia/build-dossier-context.ts");
+  const { contexteDepuisDossier, VERSION_CONTEXTE } = await import("../src/lib/workflow/contexte.ts");
+  const d = { ...accouche, nom: "Testnom", prenom: "Testprenom", ddn: "1990-05-05", o_violences: "oui", o_soutien_social: "isolee",
+    o_accouchement: { ...accouche.o_accouchement, perinee: "d2", nouveauNes: [{ poids: "3300", apgar5: "10" }] },
+    o_postpartum: [{ id: "pp1", date: "2026-12-03", epds: "8", allaitement: "exclusif" }],
+    o_episode_cloture: { date: "2027-01-15", issue: "naissance_vivante", le: "2027-01-15T10:00:00Z" } };
+  const c = contexteDepuisDossier(d);
+  assert.equal(c.version, "contexte-clinique-v2");
+  assert.equal(c.episode.etat, "clos");
+  assert.equal(c.issue.code, "naissance_vivante");
+  assert.equal(c.accouchement.perinee, "d2");
+  assert.equal(c.post_partum[0].epds, "8");
+  assert.ok(!("depistage_violences" in c.mesures) && !JSON.stringify(c).includes("o_violences"));
+  assert.ok(!("nom" in c.patiente.socle) && !("ddn" in c.patiente.socle));
+  const txt = buildDossierContextForIa(d);
+  assert.ok(txt.includes(`Contexte clinique structuré (${VERSION_CONTEXTE})`));
+  assert.ok(!/violence/i.test(txt) && !txt.includes("Testnom") && !txt.includes("Testprenom"));
+});

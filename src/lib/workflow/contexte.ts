@@ -5,9 +5,15 @@
  */
 import { CHAMPS, type DefinitionChamp } from "./champs";
 import { termeA } from "./terme";
-import type { Donnees, Episode } from "./types";
+import type { Donnees, Episode, EpisodeEvenement } from "./types";
+import type { PatientSnapshot } from "@/types/domain";
+import { deriverSansEmpreinte } from "./derive-core";
 
-export const VERSION_CONTEXTE = "contexte-clinique-v1";
+/** v2 (phase 1B) : accouchement, post-partum et issue de l'épisode ; données sensibles exclues. */
+export const VERSION_CONTEXTE = "contexte-clinique-v2";
+
+/** Jamais transmis au moteur, au RAG ni à Hawae (dépistage des violences). */
+export const EXCLUS_TRANSMISSION = new Set(["depistage_violences", "o_violences", "h_o_violences"]);
 
 export type Manquant = { champ: string; libelle: string; pour: string[] };
 
@@ -27,7 +33,15 @@ export type ContexteClinique = {
   };
   mesures: Record<string, { v: unknown; etat: string; unite?: string; date: string }>;
   manquants: { bloquants: Manquant[]; recommandes: Manquant[] };
+  /** Accouchement saisi (données de l'événement « accouchement »). */
+  accouchement?: Record<string, unknown>;
+  /** Contacts postnatals, du plus ancien au plus récent. */
+  post_partum?: Record<string, unknown>[];
+  /** Issue de l'épisode clos. */
+  issue?: { code: string; date: string; resume?: unknown };
 };
+
+const plat = (d: Donnees) => Object.fromEntries(Object.entries(d).filter(([k]) => !EXCLUS_TRANSMISSION.has(k)).map(([k, v]) => [k, v.etat === "renseigne" ? v.v : v.etat]));
 
 function age(ddn: unknown, at: string): number | null {
   if (typeof ddn !== "string" || !ddn) return null;
@@ -67,15 +81,20 @@ export function construireContexte(input: {
   date: string;
   /** Usages visés : scores à calculer, clôture… (déterminent bloquant / recommandé). */
   usages: string[];
+  /** Événements de l'épisode (accouchement, post-partum) à résumer dans le contexte. */
+  evenements?: Pick<EpisodeEvenement, "type" | "date" | "donnees">[];
 }): ContexteClinique {
   const { episode, socle, date } = input;
   const terme = episode.terme ? termeA(episode.terme.dateOrigineSA, date) : null;
   const mesures: ContexteClinique["mesures"] = {};
-  for (const [k, v] of Object.entries(episode.donnees)) mesures[k] = { v: v.v, etat: v.etat, unite: v.unite, date: v.le };
+  for (const [k, v] of Object.entries(episode.donnees)) {
+    if (EXCLUS_TRANSMISSION.has(k)) continue;
+    mesures[k] = { v: v.v, etat: v.etat, unite: v.unite, date: v.le };
+  }
   const socleUtile: Record<string, unknown> = {};
   for (const [k, v] of Object.entries(socle)) {
-    // Identité directe exclue du contexte transmis au moteur et au RAG.
-    if (["nom", "prenom", "tel", "cin", "ddn", "profession"].includes(k)) continue;
+    // Identité directe et données sensibles exclues du contexte transmis au moteur, au RAG et à Hawae.
+    if (["nom", "prenom", "tel", "cin", "ddn", "profession"].includes(k) || EXCLUS_TRANSMISSION.has(k)) continue;
     socleUtile[k] = v.etat === "renseigne" ? v.v : v.etat;
   }
   return {
@@ -91,5 +110,23 @@ export function construireContexte(input: {
     },
     mesures,
     manquants: champsManquants(episode, input.usages),
+    ...(input.evenements ? evenementsCles(input.evenements) : {}),
+    ...(episode.issue ? { issue: { code: episode.issue.code, date: episode.issue.date, ...(episode.issue.details.resume ? { resume: episode.issue.details.resume.v } : {}) } } : {}),
   };
+}
+
+function evenementsCles(ev: Pick<EpisodeEvenement, "type" | "date" | "donnees">[]) {
+  const acc = ev.find((e) => e.type === "accouchement");
+  const pp = ev.filter((e) => e.type === "post_partum").sort((a, b) => (a.date < b.date ? -1 : 1));
+  return {
+    ...(acc ? { accouchement: plat(acc.donnees) } : {}),
+    ...(pp.length ? { post_partum: pp.map((e) => ({ date: e.date, ...plat(e.donnees) })) } : {}),
+  };
+}
+
+/** Contexte clinique directement depuis le dossier (dérivation pure, utilisable côté navigateur et serveur). */
+export function contexteDepuisDossier(d: PatientSnapshot, usages: string[] = ["consultation_prenatale", "miniPIERS", "VTE_RCOG"]): ContexteClinique {
+  const r = deriverSansEmpreinte("contexte", d);
+  const date = (d.updatedAt ?? d.lastSaved ?? new Date().toISOString()).slice(0, 10);
+  return construireContexte({ episode: { ...r.episode, version: 0 } as Episode, socle: r.patient.socle, date, usages, evenements: r.evenements });
 }
