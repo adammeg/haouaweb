@@ -198,3 +198,28 @@ Décision du médecin : seuils « selon la technique ».
 - Toujours sans source dans le RAG : équation de Moore 2009 et seuils par technique (PDF à fournir).
 
 Restent en attente : PDF POP-Q, PFDI-20, rASRM, Moore 2009.
+
+## Incrément 3 (29/11/2026) : dépistage du col, conduite et prochaine échéance (CNGOF 2025)
+
+| Fichier | Rôle |
+|---|---|
+| `scripts/gen-col-arbres.mjs` → `src/lib/workflow/col-arbres.ts` | Les 17 arbres du CNGOF 2025 (cytologie anormale), 66 branches, générés depuis le bundle du RAG (à relancer après chaque réexport) |
+| `src/lib/dossier/examens.ts` | Bilan daté « Dépistage du col » : examen (cytologie, test HPV, cotest), cytologie initiale ou réflexe, HPV et génotype (16, 18, autres), résultat cytologique (Bethesda), colposcopie (jonction vue ou non), histologie, grossesse ; valeurs gardées dans l'examen (aucun champ de dossier) |
+| `src/lib/workflow/col.ts` | Choix de l'arbre (résultat, âge < ou ≥ 30 ans, initiale ou réflexe, grossesse, histologie) ; échéance = date de l'examen + repère [Mxx] de l'étape choisie |
+| `src/components/dossier/gyn-col-card.tsx`, `anamnese-gyn.tsx` | Sous-onglet « 🔬 Col » : examens datés, arbre correspondant (toutes les branches avec leur source), bouton « Programmer » par étape datée, prochaine échéance (dépassée signalée) |
+| `tests/workflow-col.test.mjs` | Arbres générés identiques au RAG ; choix de l'arbre pour les 17 situations ; calcul et retard de l'échéance |
+
+**Limite** : l'intervalle du dépistage de routine (résultat normal : cytologie tous les 3 ans de 25 à 29 ans, test HPV tous
+les 5 ans de 30 à 65 ans) n'est pas dans le RAG (HAS 2019 absente) : aucune échéance n'est proposée après un résultat
+normal. Les champs historiques `g_fcv` / `g_fcv_res` de l'anamnèse commune sont inchangés.
+
+### Vérifié (incrément 3)
+
+- 278 tests, types, lint (3 avertissements antérieurs), build de production.
+- Navigateur (dossier fictif, 28 ans, ASC-US initiale ; session de démonstration locale, contrôle d'accès restauré
+  ensuite) : arbre 1 affiché, « Programmer : Test HPV à 5 ans (2031-11-10) », prochaine échéance avec sa source.
+- Non vérifié : base MongoDB réelle, mobile, mode sombre.
+
+### Décision attendue
+
+Ajouter au RAG la HAS 2019 (dépistage du col, intervalles de routine) pour proposer l'échéance après un résultat normal.

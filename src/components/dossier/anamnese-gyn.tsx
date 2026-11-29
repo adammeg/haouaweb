@@ -13,6 +13,7 @@ import { AnaCard, AnaSubTabs, useAnaPatch } from "@/components/dossier/anamnese-
 import { ExamsCard } from "@/components/dossier/exams-card";
 import { GynCycleCard } from "@/components/dossier/gyn-cycle";
 import { GynMotifEpisodes } from "@/components/dossier/gyn-motif-episodes";
+import { GynColCard } from "@/components/dossier/gyn-col-card";
 
 // Antécédents, cycle habituel, contraception, frottis, mode de vie : dans l'anamnèse commune.
 // Poids, taille et IMC : dans l'examen clinique. Masse ovarienne : dans l'échographie pelvienne.
@@ -20,6 +21,7 @@ const GYN_TABS = [
   { id: "motif", label: "💬 Motif" },
   { id: "cycles", label: "🔵 Cycle actuel" },
   { id: "echo", label: "🔊 Échographie" },
+  { id: "col", label: "🔬 Col" },
 ];
 
 export function GynAnamnese({
@@ -94,6 +96,7 @@ export function GynAnamnese({
           sub="Rédigez le compte rendu, ajoutez les mesures utiles et joignez vos clichés. Chaque échographie garde sa date."
         />
       )}
+      {sub === "col" && <GynColCard draft={draft} patchDraft={patchDraft} />}
     </div>
   );
 }

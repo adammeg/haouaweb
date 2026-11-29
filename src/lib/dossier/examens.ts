@@ -91,6 +91,16 @@ export const ANALYTES: Record<string, Analyte> = {
   bhcg: { id: "bhcg", label: "βhCG", unit: "UI/L", targets: ["bio_bhcg"] },
   ca125: { id: "ca125", label: "CA-125", unit: "UI/mL", targets: ["bio_ca125", "i_ca125"] },
   he4: { id: "he4", label: "HE4", unit: "pmol/L", targets: ["bio_he4", "g_he4", "i_he4_inf"] },
+  // Dépistage du col (phase 2, incrément 3 ; arbres CNGOF 2025). Valeurs gardées dans l'examen daté.
+  col_test: { id: "col_test", label: "Examen", options: [{ value: "cytologie", label: "Cytologie" }, { value: "hpv", label: "Test HPV" }, { value: "cotest", label: "Cytologie + test HPV" }], targets: [], examOnly: true },
+  col_contexte: { id: "col_contexte", label: "Cytologie", options: [{ value: "initiale", label: "Initiale" }, { value: "reflexe", label: "Réflexe sur test HPV positif" }], targets: [], examOnly: true },
+  col_hpv: { id: "col_hpv", label: "Test HPV", options: [{ value: "negatif", label: "Négatif" }, { value: "hpv16", label: "Positif HPV 16" }, { value: "hpv18", label: "Positif HPV 18" }, { value: "autres", label: "Positif, autres HPV à haut risque" }, { value: "positif", label: "Positif (génotype non précisé)" }], targets: [], examOnly: true },
+  col_cyto: { id: "col_cyto", label: "Résultat cytologique", options: [{ value: "negative", label: "Négative" }, { value: "ascus", label: "ASC-US" }, { value: "lsil", label: "LSIL" }, { value: "asch", label: "ASC-H" }, { value: "agc", label: "AGC" }, { value: "hsil", label: "HSIL" }, { value: "inadequate", label: "Non interprétable" }], targets: [], examOnly: true },
+  col_colpo: { id: "col_colpo", label: "Colposcopie", options: [{ value: "normale_jonction_vue", label: "Normale, jonction vue" }, { value: "jonction_non_vue", label: "Jonction non vue" }, { value: "anormale", label: "Anormale" }], targets: [], examOnly: true },
+  col_histo: { id: "col_histo", label: "Histologie", options: [{ value: "lsil_ou_normal", label: "Normale ou lésion de bas grade" }, { value: "hsil", label: "Lésion de haut grade (HSIL)" }, { value: "ais", label: "Adénocarcinome in situ" }, { value: "invasif", label: "Invasif" }], targets: [], examOnly: true },
+  col_grossesse: { id: "col_grossesse", label: "Grossesse en cours", options: [{ value: "non", label: "Non" }, { value: "oui", label: "Oui" }], targets: [], examOnly: true },
+  /** Étape programmée « <branche CNGOF>|<mois> », choisie dans la carte du col. */
+  col_suivi: { id: "col_suivi", label: "Étape programmée", text: true, targets: [], examOnly: true },
   /** Technique de dosage HE4 / CA-125 : choisit les seuils du ROMA (décision du médecin du 29/11/2026). Examen daté seulement. */
   roma_technique: {
     id: "roma_technique",
@@ -326,6 +336,7 @@ export const BIO_PANELS: BioPanel[] = [
   { id: "hormonal", label: "Bilan hormonal (J2-J4)", analytes: ["fsh", "lh", "e2", "amh", "prl", "tsh", "testo", "dheas", "prog"] },
   { id: "thyroide", label: "Bilan thyroïdien", analytes: ["tsh", "t4l"] },
   { id: "marqueurs", label: "Marqueurs tumoraux", analytes: ["ca125", "he4", "roma_technique"] },
+  { id: "depistage_col", label: "Dépistage du col (cytologie, HPV, colposcopie, histologie)", analytes: ["col_test", "col_contexte", "col_hpv", "col_cyto", "col_colpo", "col_histo", "col_grossesse"] },
   { id: "preop", label: "Bilan préopératoire", analytes: ["hb", "plq", "tp", "tca", "fibri", "groupe", "rai"] },
   { id: "nfs", label: "NFS, fer, inflammation", analytes: ["hb", "vgm", "gb", "plq", "ferritine", "crp"] },
   { id: "grossesse", label: "βhCG", analytes: ["bhcg"] },

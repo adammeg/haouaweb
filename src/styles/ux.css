@@ -247,3 +247,5 @@
 .gyn-motif-chips .pb-btn[aria-pressed="true"] { background: var(--teal, #0a5c5c); border-color: var(--teal, #0a5c5c); color: #fff; }
 .gyn-clore { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
 .gyn-clore input { flex: 1 1 180px; min-width: 0; }
+.col-etapes { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0; }
+.col-etapes .pb-btn[aria-pressed="true"] { background: var(--teal, #0a5c5c); border-color: var(--teal, #0a5c5c); color: #fff; }
