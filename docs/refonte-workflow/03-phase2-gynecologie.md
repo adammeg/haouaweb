@@ -76,3 +76,15 @@ incontinence POP-Q/PFDI-20, sein BI-RADS, col, contraception, ménopause, infect
 2. **Un épisode gynécologique par motif** (`ep-<id>-gyn-<motif>`).
 3. Sources à chercher : OMS MEC (contraception), FIGO PALM-COEIN 2018, ADNEX et O-RADS, #Enzian 2021 ; chaque
    téléchargement sera demandé avec son nom, sa source et sa taille.
+
+## 8. Recherche des sources (en cours, 29/11/2026)
+
+| Document | Lien trouvé | État |
+|---|---|---|
+| OMS MEC contraception | 6e édition 2025 publiée (remplace la 5e de 2015) ; lien PDF à trouver sur iris.who.int | à chercher |
+| Munro 2018, FIGO PALM-COEIN | dépôt de l'Université d'Édimbourg (pure.ed.ac.uk), PDF servi | taille et licence à confirmer |
+| Van Calster 2014, ADNEX (BMJ, CC BY-NC) | dépôt unicatt.it : accès refusé (403) | autre copie à chercher |
+| Keckstein 2021, #Enzian (accès ouvert) | dépôt BORIS (Berne) : renvoie une page web | lien PDF direct à trouver |
+| Andreotti 2020, O-RADS US | copie hébergée par Dartmouth (9,0 Mo) ; licence de la copie inconnue | à confirmer, ou PDF à fournir |
+
+Aucun téléchargement fait. Incrément 1 (épisode par motif) non commencé.
