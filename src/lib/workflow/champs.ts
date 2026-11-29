@@ -110,6 +110,7 @@ export const CHAMPS_OBSTETRIQUE: DefinitionChamp[] = [
       ["vaccinations_grossesse", "Vaccinations (grossesse)", "o_vaccins", "obstetrique"],
       ["soutien_social", "Soutien social", "o_soutien_social", "obstetrique"],
       ["depistage_violences", "Dépistage des violences (confidentiel)", "o_violences", "obstetrique"],
+      ["cicatrice_uterine", "Cicatrice utérine", "o_cicatrice_uterine", "socle"],
     ] as const
   ).map(([id, libelle, champ, episode]): DefinitionChamp => ({
     id, libelle, type: champ === "o_date_dernier_acc" ? "date" : champ === "o_vaccins" ? "texte" : "choix", episode, champsHistoriques: [champ],

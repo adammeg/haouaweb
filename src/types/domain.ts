@@ -229,6 +229,8 @@ export interface PatientSnapshot {
    * contexte envoyé à l'IA ni le jeu d'entraînement.
    */
   o_violences?: string;
+  /** Cicatrice utérine (module accreta) : aucune / cesarienne / myomectomie / autre. */
+  o_cicatrice_uterine?: string;
   o_bandelette?: string;
   o_cephalees?: string;
   o_epigastre?: string;

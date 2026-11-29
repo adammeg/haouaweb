@@ -375,3 +375,72 @@ artères utérines), présent dans le RAG. Aucun seuil ajouté (pas d'alerte sur
 
 Module accreta (§ 6.8), accouchement (§ 6.10), post-partum et clôture de l'épisode (§ 6.11), `contexte_clinique` transmis
 à Hawae. Toujours en attente : règle de redatation par la LCC, texte du consentement.
+
+## Incrément 8 (29/11/2026) : module placenta accreta (§ 6.8)
+
+### Existant
+
+Aucun module : « praevia » existe dans la Morpho T2 (`t2_placenta_loc`) et l'accreta n'est cité que dans le texte du
+score HPP. Nombre de césariennes : `o_ncs` (anamnèse commune).
+
+### Sources dans le RAG
+
+| Règle | Source |
+|---|---|
+| Praevia ou placenta bas inséré + cicatrice utérine (césarienne ou autre chirurgie) → écho de gris + Doppler couleur vers 28 SA, au plus tard 29 SA (par un senior expert) | NICE NG192 1.2.7 |
+| Suspicion d'accreta → centre expert PAS | NICE NG192 1.2.8 ; ISUOG T3 2024 R07 (praevia + cicatrice = PAS potentiel quel que soit l'écho) |
+| IRM à envisager (placenta postérieur, examen non concluant, forme sévère) | NICE NG192 1.2.9 ; ISUOG R08, R09 |
+| Discussion par un senior, césarienne programmée en équipe multidisciplinaire | NICE NG192 1.2.10 à 1.2.12 |
+
+**Absent du RAG** : un score accreta validé et la définition standardisée des signes échographiques (FIGO 2018 et
+consensus EW-AIP, Collins 2016). Le document FIGO 2018 est marqué inaccessible (accès payant).
+
+### Proposition
+
+1. **Déclenchement** (calculé) : placenta praevia ou bas inséré (Morpho T2 ou écho T3) **et** cicatrice utérine.
+2. **Un champ additif** dans l'anamnèse commune : `o_cicatrice_uterine` (aucune / césarienne / myomectomie / autre
+   chirurgie utérine), car `o_ncs` ne couvre pas les myomectomies.
+3. **Deux types d'écho datée**, valeurs gardées dans l'examen (aucun champ de dossier) :
+   - « Écho ciblée accreta » : localisation placentaire, recouvrement de l'orifice, et pour chaque signe présent /
+     absent / non évalué : lacunes, perte du liseré clair, amincissement myométrial, interruption de la paroi vésicale,
+     hypervascularisation utéro-vésicale, bombement placentaire, vaisseaux pontants ; conclusion (non suspecté /
+     douteux / suspecté) ;
+   - « IRM placentaire » : conclusion et profondeur d'invasion (texte).
+4. **Carte « Placenta accreta »** (sous-onglet Écho T3), visible seulement si le déclenchement est rempli : conduites
+   sourcées NICE / ISUOG (écho ciblée 28-29 SA, centre expert si suspicion, IRM à envisager, discussion senior),
+   état de l'écho ciblée (faite / à faire / en retard).
+5. **Pas de « score Hawae »** tant qu'aucun score validé n'est dans le RAG (« pas de source, pas d'affichage »).
+
+### Décisions attendues
+
+- Valider le champ `o_cicatrice_uterine` et les deux types d'écho.
+- Score accreta : chercher un score publié (par exemple le PAS score de Tovbin 2016 ou le Placenta Accreta Index de
+  Rac 2015) et la définition EW-AIP pour l'ajouter au RAG, ou s'en passer.
+
+### Décision et réalisation (incrément 8)
+
+Schéma validé ; score : « Chercher un score publié ».
+
+| Fichier | Rôle |
+|---|---|
+| `src/types/domain.ts`, `src/lib/dossier/socle.ts` | Champ additif `o_cicatrice_uterine` (anamnèse commune, histoire obstétricale) |
+| `src/lib/dossier/examens.ts` | Écho ciblée accreta (placenta, face, 7 signes présent / absent / non évalué, conclusion) et IRM placentaire (conclusion, invasion) : valeurs gardées dans l'examen daté |
+| `src/lib/workflow/accreta.ts` | Déclenchement (placenta praevia ou bas inséré **et** cicatrice), fenêtre de l'écho ciblée, conduites sourcées |
+| `src/components/dossier/obst-accreta-card.tsx` | Carte « Placenta accreta » en tête du sous-onglet Écho T3, visible seulement si déclenché |
+| `tests/workflow-accreta.test.mjs` | Conduites confrontées au RAG, fenêtre, déclenchement, état de l'écho ciblée |
+
+**Correction faite grâce au test** : la fenêtre de l'écho ciblée est **28-29 SA** (NICE NG192 2025 : « around 28 weeks,
+but no later than 29 weeks »), et non 28-32 SA comme écrit d'abord dans la proposition.
+
+**Scores publiés** (PubMed) : Placenta Accreta Index (Rac 2015, doi:10.1016/j.ajog.2014.10.022), score de Tovbin 2016
+(doi:10.1002/uog.15813), descripteurs EW-AIP (Collins 2016, doi:10.1002/uog.14952), FIGO 2018 (doi:10.1002/ijgo.12408).
+**Aucun en accès ouvert** : les pondérations ne sont que dans le texte intégral. PDF à déposer par le médecin dans
+`data/clinical_kb/a_deposer/` pour les ajouter au RAG ; pas de score affiché d'ici là.
+
+### Vérifié (incrément 8)
+
+- 255 tests, contrôle des types, lint (3 avertissements antérieurs), build de production.
+- Navigateur (dossier fictif praevia + 1 césarienne à 28 SA, session de démonstration locale, contrôle d'accès restauré
+  ensuite) : carte déclenchée, écho ciblée « à faire maintenant », conduites sourcées ; après une écho ciblée concluant
+  « suspecté » : écho « faite », renvoi en centre expert (NICE 1.2.8) affiché.
+- Non vérifié : base MongoDB réelle, mobile, mode sombre.

@@ -246,6 +246,18 @@ export const SOCLE_SECTIONS: SocleSection[] = [
       { key: "o_abort", label: "Fausses couches / IVG (A)", short: "A", type: "number" },
       { key: "o_ncs", label: "Nombre de césariennes", short: "Césariennes", type: "number", quiet: ["0", ""] },
       { key: "o_indcs", label: "Indication de la césarienne", short: "Indication", type: "select", options: O_INDCS, quiet: QUIET },
+      {
+        key: "o_cicatrice_uterine",
+        label: "Cicatrice utérine",
+        type: "select",
+        options: [
+          { value: "aucune", label: "Aucune" },
+          { value: "cesarienne", label: "Césarienne" },
+          { value: "myomectomie", label: "Myomectomie" },
+          { value: "autre", label: "Autre chirurgie utérine" },
+        ],
+        quiet: QUIET,
+      },
       { key: "o_atcd_pe", label: "Pré-éclampsie", type: "pills", options: NON_OUI, quiet: QUIET },
       { key: "o_atcd_prematurite", label: "Prématurité spontanée", short: "Prématurité", type: "pills", options: NON_OUI, quiet: QUIET },
       { key: "o_atcd_hta_gross", label: "HTA gravidique", type: "pills", options: NON_OUI, quiet: QUIET },

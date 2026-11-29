@@ -30,6 +30,7 @@ import { ExamsCard } from "@/components/dossier/exams-card";
 import { ObstTermeCard } from "@/components/dossier/obst-terme-card";
 import { ObstConsultationCard } from "@/components/dossier/obst-consultation-card";
 import { ObstBiologieCard } from "@/components/dossier/obst-biologie-card";
+import { ObstAccretaCard } from "@/components/dossier/obst-accreta-card";
 import { appliquerTerme } from "@/lib/workflow/terme-dossier";
 
 const OBST_TABS = [
@@ -285,12 +286,13 @@ export function ObstAnamnese({
 
       {sub === "morpho" && <T2MorphoTab draft={draft} onField={onField} />}
 
+      {sub === "echo_t3" && <ObstAccretaCard draft={draft} />}
       {sub === "echo_t3" && (
         <ExamsCard
           draft={draft}
           patchDraft={patchDraft}
           kind="echo"
-          panels={["echo_croissance", "echo_doppler_bpp", "echo_col"]}
+          panels={["echo_croissance", "echo_doppler_bpp", "echo_col", "echo_pas", "irm_pas"]}
           title="📡 Échographie du 3e trimestre"
           sub="Croissance avec percentiles (Salomon), Doppler, score biophysique et col. Chaque échographie garde sa date et son terme ; joignez vos clichés."
         />

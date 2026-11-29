@@ -105,6 +105,15 @@ const BPP = (normal: string, abnormal: string): Option[] => [
  * Mesures échographiques. Les champs cibles sont ceux que lisent déjà les scores ; une mesure sans
  * cible est conservée dans l'examen et affichée, sans alimenter de calcul.
  */
+/** Signe échographique : présent / absent / non évalué. */
+function SIGNE(): Option[] {
+  return [
+    { value: "present", label: "Présent" },
+    { value: "absent", label: "Absent" },
+    { value: "non_evalue", label: "Non évalué" },
+  ];
+}
+
 /** Normal / anormal / non vu (un organe non vu n'est jamais compté comme normal). */
 function NORMAL_ANORMAL(normal = "Normal", anormal = "Anormal"): Option[] {
   return [
@@ -172,6 +181,56 @@ export const ECHO_MEASURES: Record<string, Analyte> = {
   uta_ip_g: { id: "uta_ip_g", label: "IP artère utérine gauche", targets: ["o_uta_ip_g"] },
   uta_ip_d: { id: "uta_ip_d", label: "IP artère utérine droite", targets: ["o_uta_ip_d"] },
   annexes: { id: "annexes", label: "Annexes", text: true, targets: [] },
+  // Écho ciblée accreta (NICE NG192 1.2.7 : écho de gris + Doppler couleur vers 28 SA). Signes : présent / absent / non évalué.
+  placenta_pas: {
+    id: "placenta_pas",
+    label: "Placenta",
+    options: [
+      { value: "praevia_recouvrant", label: "Praevia recouvrant" },
+      { value: "praevia_marginal", label: "Praevia marginal" },
+      { value: "bas_insere", label: "Bas inséré" },
+      { value: "normal", label: "Normalement inséré" },
+    ],
+    targets: [],
+  },
+  placenta_face: {
+    id: "placenta_face",
+    label: "Face",
+    options: [
+      { value: "anterieure", label: "Antérieure" },
+      { value: "posterieure", label: "Postérieure" },
+      { value: "laterale", label: "Latérale" },
+    ],
+    targets: [],
+  },
+  pas_lacunes: { id: "pas_lacunes", label: "Lacunes placentaires", options: SIGNE(), targets: [] },
+  pas_lisere: { id: "pas_lisere", label: "Perte du liseré clair", options: SIGNE(), targets: [] },
+  pas_myometre: { id: "pas_myometre", label: "Amincissement myométrial", options: SIGNE(), targets: [] },
+  pas_vessie: { id: "pas_vessie", label: "Interruption de la paroi vésicale", options: SIGNE(), targets: [] },
+  pas_hypervasc: { id: "pas_hypervasc", label: "Hypervascularisation utéro-vésicale", options: SIGNE(), targets: [] },
+  pas_bombement: { id: "pas_bombement", label: "Bombement placentaire", options: SIGNE(), targets: [] },
+  pas_pontants: { id: "pas_pontants", label: "Vaisseaux pontants", options: SIGNE(), targets: [] },
+  pas_conclusion: {
+    id: "pas_conclusion",
+    label: "Conclusion",
+    options: [
+      { value: "non_suspecte", label: "Accreta non suspecté" },
+      { value: "douteux", label: "Douteux" },
+      { value: "suspecte", label: "Accreta suspecté" },
+    ],
+    targets: [],
+  },
+  irm_conclusion: {
+    id: "irm_conclusion",
+    label: "Conclusion de l'IRM",
+    options: [
+      { value: "non_suspecte", label: "Pas d'argument pour un accreta" },
+      { value: "douteux", label: "Douteux" },
+      { value: "suspecte", label: "Accreta suspecté" },
+    ],
+    targets: [],
+  },
+  irm_invasion: { id: "irm_invasion", label: "Profondeur d'invasion, paramètres, vessie", text: true, targets: [] },
   bip: { id: "bip", label: "BIP", unit: "mm", targets: ["o_bip"] },
   pc: { id: "pc", label: "PC", unit: "mm", targets: ["o_pc"] },
   ca: { id: "ca", label: "CA", unit: "mm", targets: ["o_ca"] },
@@ -287,6 +346,13 @@ export const ECHO_PANELS: BioPanel[] = [
       "regurg_tricuspide", "crane", "paroi", "membres", "uta_ip_g", "uta_ip_d", "col", "placenta", "annexes"],
   },
   { id: "echo_col", label: "Cervicométrie", kind: "echo", analytes: ["col"] },
+  {
+    id: "echo_pas",
+    label: "Écho ciblée accreta (gris + Doppler couleur)",
+    kind: "echo",
+    analytes: ["placenta_pas", "placenta_face", "pas_lacunes", "pas_lisere", "pas_myometre", "pas_vessie", "pas_hypervasc", "pas_bombement", "pas_pontants", "pas_conclusion"],
+  },
+  { id: "irm_pas", label: "IRM placentaire", kind: "echo", analytes: ["irm_conclusion", "irm_invasion"] },
   {
     id: "echo_pelvienne",
     label: "Écho pelvienne",
