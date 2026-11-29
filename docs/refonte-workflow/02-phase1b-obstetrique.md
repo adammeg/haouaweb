@@ -517,3 +517,75 @@ Schéma validé ; partogramme : « laisse le médecin choisir entre l'OMS ou l'a
 
 Post-partum et clôture de l'épisode (§ 6.11), `contexte_clinique` transmis à Hawae (l'accouchement n'est pas encore dans
 le contexte envoyé à l'IA).
+
+## Incrément 10 (29/11/2026) : post-partum et clôture de l'épisode (§ 6.11)
+
+### Existant
+
+Rien de structuré : motif « Consultation post-partum » seulement. Le modèle d'épisode (phase 1A) prévoit déjà
+`etat: "clos"`, `closLe` et `issue` ; la double écriture ne les renseigne pas encore.
+
+### Sources dans le RAG
+
+| Thème | Source |
+|---|---|
+| Surveillance des 24 premières heures (saignement, tonus utérin, HU, température, pouls) | OMS postnatal 2022, R1 ; NICE NG235 1.12.1 |
+| Au moins 4 contacts postnatals | OMS postnatal 2022, R44 |
+| Contenu de chaque contact (santé générale, bien-être psychique, infection, douleur, saignement, vécu de la naissance) | NICE NG194 1.2.1 à 1.2.5 |
+| Dépistage de la dépression et de l'anxiété du post-partum par un instrument validé | OMS postnatal 2022, R18 ; NICE CG192 (cite l'EPDS) |
+| Allaitement exclusif jusqu'à 6 mois, soutien à chaque contact | OMS postnatal 2022, R42 ; NICE NG194 1.5.10 |
+| Contraception du post-partum | OMS postnatal 2022 (R50b, organisation) ; CNGOF-SFD 2025 (diabète) |
+
+**Absents du RAG** : le texte et le seuil de l'EPDS (Cox 1987, version française de Guedeney 1998), une source française
+sur la consultation de 6 à 8 semaines.
+
+### Schéma proposé (additif)
+
+1. `o_postpartum` : liste de **contacts postnatals datés** (jour du contact calculé depuis la naissance), chacun avec :
+   TA, pouls, température ; saignement (normal / abondant / malodorant) ; involution utérine (normale / anormale) ;
+   douleur (EVA) ; périnée ou cicatrice (normal / anormal) ; allaitement (maternel exclusif / mixte / artificiel) et
+   difficultés ; humeur : **score EPDS total (0-30) saisi**, sans interprétation tant que le seuil n'est pas sourcé ;
+   contraception choisie ; vaccins faits ; examens à reprogrammer (texte) ; rééducation périnéale prescrite (oui / non).
+2. Carte « Post-partum » (sous-onglet de l'obstétrique, visible après l'accouchement validé) : contacts, compte des
+   contacts par rapport aux 4 de l'OMS, rappels sourcés (dépistage de la dépression, allaitement, score de thrombose
+   postnatal déjà calculé).
+3. **Clôture de l'épisode** : bouton « Clôturer la grossesse » (après l'accouchement validé, ou pour une issue autre :
+   fausse couche, IVG, IMG, GEU, mort fœtale) → `o_episode_cloture` { date, issue, résumé } ; la double écriture passe
+   l'épisode à `clos` avec son `issue`. **Aucune donnée n'est effacée** ; la consultation suivante se fait en gynécologie
+   (le médecin choisit la spécialité, comme aujourd'hui).
+
+### Décisions attendues
+
+1. Valider `o_postpartum`, la carte et la clôture.
+2. EPDS : saisir le total seulement (sans seuil), ou chercher la version française validée et son seuil pour les
+   ajouter au RAG (PDF à fournir si l'accès est payant).
+
+### Décision et réalisation (incrément 10)
+
+Schéma validé ; EPDS : « Chercher la version validée ».
+
+| Fichier | Rôle |
+|---|---|
+| `src/types/domain.ts` | Champs additifs `o_postpartum` (contacts datés) et `o_episode_cloture` (date, issue, résumé) |
+| `src/lib/workflow/postpartum.ts` | Repères sourcés (OMS postnatal 2022 R18, R42, R44 ; NICE NG194), jour postnatal, EPDS borné 0-30, règles de clôture |
+| `src/components/dossier/obst-postpartum-card.tsx` | Sous-onglet « 🤱 Post-partum » : contacts (TA, saignement, involution, douleur, périnée, allaitement, EPDS, contraception, vaccins, examens à reprogrammer, rééducation), compte des contacts / 4 ; carte « Clôture de la grossesse » |
+| `src/lib/workflow/derive.ts` | Double écriture : l'accouchement et chaque contact deviennent des événements d'épisode (`accouchement`, `post_partum`) ; la clôture passe l'épisode à `clos` avec son `issue` |
+| `tests/workflow-postpartum.test.mjs` | Repères confrontés au RAG, jour postnatal, EPDS, clôture (naissance seulement après accouchement validé, jamais deux fois, aucun champ retiré), double écriture |
+
+**EPDS** (PubMed) : version française validée de Guedeney et Fermanian 1998 (doi:10.1016/S0924-9338(98)80023-0), seuil
+de 10,5 selon le résumé (sensibilité 0,80, spécificité 0,92) ; article original de Cox 1987 (doi:10.1192/bjp.150.6.782).
+Aucun en accès ouvert : questions et seuil hors du RAG tant que le PDF n'est pas fourni. Le score total est saisi
+**sans interprétation**.
+
+### Vérifié (incrément 10)
+
+- 267 tests, contrôle des types, lint (3 avertissements antérieurs), build de production.
+- Navigateur (dossier fictif accouché, session de démonstration locale, contrôle d'accès restauré ensuite) : contact à J3
+  enregistré (EPDS 35 refusé, 7 accepté), « 1 contact postnatal sur les 4 recommandés » ; clôture « Naissance vivante » :
+  contact conservé, plus d'ajout possible.
+- Non vérifié : base MongoDB réelle (écriture de l'épisode clos testée sur la dérivation), mobile, mode sombre.
+
+### Reste de la phase 1B
+
+`contexte_clinique` transmis à Hawae (accouchement, post-partum et issue absents du contexte envoyé à l'IA). Puis rapport
+de fin de phase 1B.

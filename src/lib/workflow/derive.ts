@@ -18,7 +18,16 @@ const IGNORES = new Set<string>([
   "id", "lastSaved", "updatedAt", "createdAt", "socleLog", "socleConfirmedAt", "socleMigrated", "examens",
   "hawaeIaHistory", "hawaeAssistResultJson", "hawaeAssistAt", "ordonnanceLines", "ordonnanceNote", "ordonnanceValidite",
   "o_terme_obst", "etatsChamps",
+  // Objets structurés écrits comme événements ou issue de l'épisode (voir plus bas), pas comme champs h_.
+  "o_accouchement", "o_postpartum", "o_episode_cloture",
 ]);
+
+/** Objet plat → données d'événement (une valeur par clé non vide ; tableaux et objets en JSON). */
+function donneesObjet(o: Record<string, unknown>, le: string): Donnees {
+  const out: Donnees = {};
+  for (const [k, v] of Object.entries(o)) if (!vide(v)) out[k] = valeur(typeof v === "object" ? JSON.stringify(v) : v, le);
+  return out;
+}
 
 const vide = (v: unknown) => v === undefined || v === null || (typeof v === "string" && !v.trim()) || (Array.isArray(v) && !v.length);
 
@@ -135,6 +144,22 @@ export function deriver(doctorId: string, d: PatientSnapshot, historique: Consul
       _id: `ev-${c.id}`, doctorId, patientId: d.id, episodeId: `ep-${d.id}-${t}`, type: "consultation", date: c.date,
       donnees: donneesEpisode(c.data, t, c.date), auteur: "reprise", createdAt: c.date,
     });
+  }
+  if (type === "obstetrique" && d.o_accouchement?.naissance) {
+    const a = d.o_accouchement;
+    const date = a.naissance!.slice(0, 10);
+    evenements.push({ _id: `ev-${d.id}-accouchement`, doctorId, patientId: d.id, episodeId, type: "accouchement", date,
+      donnees: donneesObjet(a as Record<string, unknown>, date), auteur: "dossier", createdAt: a.valideLe ?? le });
+  }
+  if (type === "obstetrique") for (const c of d.o_postpartum ?? []) {
+    evenements.push({ _id: `ev-${c.id}`, doctorId, patientId: d.id, episodeId, type: "post_partum", date: c.date,
+      donnees: donneesObjet(c as Record<string, unknown>, c.date), auteur: "dossier", createdAt: c.date });
+  }
+  if (type === "obstetrique" && d.o_episode_cloture) {
+    const c = d.o_episode_cloture;
+    episode.etat = "clos";
+    episode.closLe = c.le;
+    episode.issue = { code: c.issue, date: c.date, details: c.resume ? { resume: valeur(c.resume, c.date) } : {} };
   }
   const patient = { doctorId, patientId: d.id, sexe: "F" as const, socle: donneesSocle(d, le), createdAt: d.createdAt ?? le, updatedAt: le };
   const empreinte = createHash("sha256").update(JSON.stringify([d, historique])).digest("hex").slice(0, 32);

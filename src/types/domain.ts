@@ -233,6 +233,10 @@ export interface PatientSnapshot {
   o_cicatrice_uterine?: string;
   /** Accouchement de la grossesse en cours (§ 6.10), saisi puis validé : voir lib/workflow/accouchement.ts. */
   o_accouchement?: Accouchement;
+  /** Contacts postnatals datés (§ 6.11). */
+  o_postpartum?: ContactPostnatal[];
+  /** Clôture de l'épisode de grossesse : issue structurée ; aucune donnée n'est effacée. */
+  o_episode_cloture?: ClotureGrossesse;
   o_bandelette?: string;
   o_cephalees?: string;
   o_epigastre?: string;
@@ -449,6 +453,31 @@ export type NouveauNe = {
   transfert?: string;
   mortNe?: string;
 };
+
+/** Contact postnatal daté (§ 6.11). */
+export type ContactPostnatal = {
+  id: string;
+  date: string;
+  ta?: string;
+  pouls?: string;
+  temperature?: string;
+  saignement?: string;
+  involution?: string;
+  douleurEva?: string;
+  perinee?: string;
+  allaitement?: string;
+  difficultesAllaitement?: string;
+  /** Score total de l'EPDS (0-30) saisi tel quel, sans interprétation (seuil non sourcé dans le RAG). */
+  epds?: string;
+  contraception?: string;
+  vaccins?: string;
+  examensAReprogrammer?: string;
+  reeducationPerineale?: string;
+  notes?: string;
+};
+
+/** Clôture de l'épisode de grossesse. */
+export type ClotureGrossesse = { date: string; issue: string; resume?: string; le: string };
 
 /** Accouchement de la grossesse en cours. Dates et heures au format AAAA-MM-JJTHH:MM. */
 export type Accouchement = {
