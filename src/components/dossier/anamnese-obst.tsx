@@ -31,6 +31,7 @@ import { ObstTermeCard } from "@/components/dossier/obst-terme-card";
 import { ObstConsultationCard } from "@/components/dossier/obst-consultation-card";
 import { ObstBiologieCard } from "@/components/dossier/obst-biologie-card";
 import { ObstAccretaCard } from "@/components/dossier/obst-accreta-card";
+import { ObstAccouchementCard } from "@/components/dossier/obst-accouchement-card";
 import { appliquerTerme } from "@/lib/workflow/terme-dossier";
 
 const OBST_TABS = [
@@ -38,6 +39,7 @@ const OBST_TABS = [
   { id: "grossesse", label: "🤰 Grossesse" },
   { id: "calendrier", label: "📅 Calendrier" },
   { id: "partogramme", label: "📈 Partogramme" },
+  { id: "accouchement", label: "🍼 Accouchement" },
   { id: "t1", label: "🔬 T1 / FMF" },
   { id: "morpho", label: "🫀 Morpho T2" },
   { id: "echo_t3", label: "📡 Écho T3" },
@@ -298,6 +300,7 @@ export function ObstAnamnese({
         />
       )}
 
+      {sub === "accouchement" && <ObstAccouchementCard draft={draft} patchDraft={patchDraft} />}
       {sub === "surv" && <ObstBiologieCard draft={draft} />}
       {sub === "surv" && <ObstConsultationCard draft={draft} onField={onField} patchDraft={patchDraft} />}
     </div>

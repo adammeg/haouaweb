@@ -8,11 +8,14 @@ export type ClinicalAlert = {
   pulse?: boolean;
 };
 
-export function computeClinicalAlerts(points: PartogramPoint[]): ClinicalAlert[] {
+export function computeClinicalAlerts(
+  points: PartogramPoint[],
+  opts: Parameters<typeof evaluateLabour>[1] = {},
+): ClinicalAlert[] {
   if (!points.length) return [];
 
   const alerts: ClinicalAlert[] = [];
-  const evaluation = evaluateLabour(points);
+  const evaluation = evaluateLabour(points, opts);
 
   if (evaluation.progress === "action") {
     alerts.push({
@@ -20,7 +23,7 @@ export function computeClinicalAlerts(points: PartogramPoint[]): ClinicalAlert[]
       text: "🚨 Ligne d'ACTION franchie — Décision obstétricale requise",
       pulse: true,
     });
-  } else if (evaluation.progress === "alerte") {
+  } else if (evaluation.progress === "alerte" && opts.referentiel !== "oms2018") {
     alerts.push({
       level: "orange",
       text: "⚠️ Ligne d'alerte franchie — Réévaluation et surveillance rapprochée",

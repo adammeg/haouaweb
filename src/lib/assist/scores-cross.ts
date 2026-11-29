@@ -233,7 +233,22 @@ export function scoreVTE(p: AssistProfile) {
     cotation: VERSION_COTATION_VTE,
     seuils: [SEUILS_VTE.antenatal_t1.valeur, SEUILS_VTE.antenatal_28.valeur],
   };
-  const limite = `Score minimal : non recueilli dans le dossier : ${nonRecueillis.join(", ").toLowerCase()}. Le score postnatal (seuil ≥ ${SEUILS_VTE.postnatal.valeur}) n'est pas encore calculé. ${NOTES_VTE.saignement}`;
+  const limite = `Score minimal : non recueilli dans le dossier : ${nonRecueillis.join(", ").toLowerCase()}. Le score postnatal (seuil ≥ ${SEUILS_VTE.postnatal.valeur}) sera calculé après la saisie de l'accouchement. ${NOTES_VTE.saignement}`;
+
+  // Après l'accouchement : score postnatal (facteurs préexistants et transitoires, plus ceux de l'accouchement), seuil ≥ 2.
+  if (p.postnatal_vte_factors) {
+    const post = retenus.filter((f) => f.phase !== "antenatal").concat(p.postnatal_vte_factors.map((id) => F[id]).filter(Boolean));
+    const scorePost = post.reduce((n, f) => n + f.points, 0);
+    const metaPost = { ...meta, score: scorePost, factors: post.map((f) => `${f.libelle} (${f.scoreImprime})`), phase: "postnatal", seuils: [SEUILS_VTE.postnatal.valeur] };
+    const limitePost = `${NOTES_VTE.saignement}`;
+    if (scorePost >= SEUILS_VTE.postnatal.valeur)
+      return scoreOut("VTE_RCOG", DOMAIN.CROSS, `Score postnatal ${scorePost}`, RISK.HIGH,
+        `Risque thromboembolique postnatal : score ${scorePost} ≥ ${SEUILS_VTE.postnatal.valeur} → envisager une thromboprophylaxie d'au moins 10 jours`, "high",
+        [SEUILS_VTE.postnatal.libelle, doseAction], [...missing], metaPost, limitePost);
+    return scoreOut("VTE_RCOG", DOMAIN.CROSS, `Score postnatal ${scorePost}`, RISK.LOW,
+      `Risque thromboembolique postnatal : score ${scorePost} < ${SEUILS_VTE.postnatal.valeur}`, "high",
+      ["En cas de réhospitalisation pendant le post-partum : envisager une thromboprophylaxie"], [...missing], metaPost, limitePost);
+  }
 
   if (score >= SEUILS_VTE.antenatal_t1.valeur)
     return scoreOut("VTE_RCOG", DOMAIN.CROSS, `Score ${score}`, RISK.HIGH,

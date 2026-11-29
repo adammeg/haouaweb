@@ -146,6 +146,8 @@ export interface AssistProfile {
   bmi_booking?: number | null;
   /** Années entre le dernier accouchement et le début de la grossesse en cours. */
   pregnancy_interval_years?: number | null;
+  /** Facteurs postnatals RCOG tirés de l'accouchement saisi (null tant qu'il n'est pas renseigné). */
+  postnatal_vte_factors?: string[] | null;
 
   sbp_mmhg: number | null;
   dbp_mmhg: number | null;

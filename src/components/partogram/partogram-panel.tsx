@@ -12,6 +12,7 @@ import { nanoid } from "nanoid";
 import { useModulesStore, useModulesWorkspace } from "@/stores/modules-store";
 import type { PartogramPoint, PartogramSession } from "@/types/modules";
 import { drawPartogramCanvas } from "@/lib/partogram/canvas";
+import { REFERENTIELS_PARTOGRAMME, type ReferentielPartogramme } from "@/lib/partogram/constants";
 import { pointsToCanvasEntries } from "@/lib/partogram/canvas-types";
 import {
   computeClinicalAlerts,
@@ -90,6 +91,7 @@ export function PartogramPanel({
     };
   });
 
+  const [referentiel, setReferentiel] = useState<ReferentielPartogramme>("classique");
   const [entryTime, setEntryTime] = useState(defaultTime);
   const [eDil, setEDil] = useState("");
   const [eDesc, setEDesc] = useState("");
@@ -121,8 +123,8 @@ export function PartogramPanel({
 
   const canvasEntries = useMemo(() => pointsToCanvasEntries(points), [points]);
   const alerts = useMemo(
-    () => computeClinicalAlerts(points),
-    [points],
+    () => computeClinicalAlerts(points, { referentiel, parite: patient.parite }),
+    [points, referentiel, patient.parite],
   );
   const info = useMemo(() => {
     const strip = computeInfoStrip(canvasEntries);
@@ -146,13 +148,14 @@ export function PartogramPanel({
       termeSa: patient.terme,
       patientAge: patient.age,
       parite: patient.parite,
+      referentiel,
       praticien: patient.praticien,
       dossierId: patient.dossierId,
       points,
       events: [],
       updatedAt: new Date().toISOString(),
     }),
-    [sessionId, patientId, displayName, patient, points],
+    [sessionId, patientId, displayName, patient, points, referentiel],
   );
 
   const linkedSessions = useMemo(
@@ -170,8 +173,9 @@ export function PartogramPanel({
       canvas,
       canvasEntries,
       wrapRef.current?.clientWidth,
+      referentiel,
     );
-  }, [canvasEntries]);
+  }, [canvasEntries, referentiel]);
 
   useEffect(() => {
     redraw();
@@ -281,6 +285,7 @@ export function PartogramPanel({
       dossierId: s.dossierId ?? genDossierId(),
     });
     setPoints(s.points);
+    setReferentiel(s.referentiel ?? "classique");
   }
 
   function resetAll() {
@@ -448,6 +453,14 @@ export function PartogramPanel({
               value={patient.age}
               onChange={(e) => patchPatient("age", e.target.value)}
             />
+          </div>
+          <div className="parto-field">
+            <label>Référentiel</label>
+            <select value={referentiel} onChange={(e) => setReferentiel(e.target.value as ReferentielPartogramme)}>
+              <option value="classique">{REFERENTIELS_PARTOGRAMME.classique.libelle}</option>
+              <option value="oms2018">{REFERENTIELS_PARTOGRAMME.oms2018.libelle}</option>
+            </select>
+            <small className="parto-ref-source">{REFERENTIELS_PARTOGRAMME[referentiel].source}</small>
           </div>
           <div className="parto-field">
             <label>Parité</label>

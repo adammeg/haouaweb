@@ -231,6 +231,8 @@ export interface PatientSnapshot {
   o_violences?: string;
   /** Cicatrice utérine (module accreta) : aucune / cesarienne / myomectomie / autre. */
   o_cicatrice_uterine?: string;
+  /** Accouchement de la grossesse en cours (§ 6.10), saisi puis validé : voir lib/workflow/accouchement.ts. */
+  o_accouchement?: Accouchement;
   o_bandelette?: string;
   o_cephalees?: string;
   o_epigastre?: string;
@@ -432,6 +434,56 @@ export interface PatientSnapshot {
 }
 
 export type SocleLogEntry = { date: string; text: string };
+
+/** Nouveau-né (un par enfant). Valeurs saisies telles quelles (texte), unités dans les libellés. */
+export type NouveauNe = {
+  sexe?: string;
+  poids?: string;
+  taille?: string;
+  pc?: string;
+  apgar1?: string;
+  apgar5?: string;
+  apgar10?: string;
+  ph?: string;
+  lactates?: string;
+  transfert?: string;
+  mortNe?: string;
+};
+
+/** Accouchement de la grossesse en cours. Dates et heures au format AAAA-MM-JJTHH:MM. */
+export type Accouchement = {
+  debutTravail?: string;
+  modeEntree?: string;
+  ruptureMembranes?: string;
+  liquide?: string;
+  saignementEntree?: string;
+  partogrammeId?: string;
+  analgesie?: string;
+  oxytocine?: string;
+  dilatationComplete?: string;
+  debutEfforts?: string;
+  naissance?: string;
+  mode?: string;
+  niveauExtraction?: string;
+  rotation?: string;
+  indication?: string;
+  presentation?: string;
+  nouveauNes?: NouveauNe[];
+  delivranceDirigee?: string;
+  delivranceHeure?: string;
+  delivrance?: string;
+  revisionUterine?: string;
+  perteSanguineMl?: string;
+  perteMesuree?: string;
+  transfusion?: string;
+  perinee?: string;
+  episiotomie?: string;
+  complicationsMaternelles?: string[];
+  complicationsNeonatales?: string[];
+  complicationsTexte?: string;
+  /** Date de validation : l'anamnèse commune a été mise à jour une fois (G/P, césariennes, dernier accouchement). */
+  valideLe?: string;
+};
 
 /** Examen daté : bilan biologique ou échographie. */
 export type ExamEntry = {

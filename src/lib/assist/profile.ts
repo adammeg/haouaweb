@@ -1,6 +1,7 @@
 import type { PatientSnapshot } from "@/types/domain";
 import { patientAgeYears } from "@/lib/patient-utils";
 import type { AssistProfile } from "./types";
+import { facteursPostnatalsVte } from "@/lib/workflow/accouchement";
 import { clinicalNumber as num, clinicalInteger, clinicalBoolean, bloodPressure, gestationalWeeks } from "@/lib/clinical/parse";
 
 /** g/L → mmol/L (glucose). */
@@ -80,6 +81,7 @@ export function profileFromSnapshot(d: PatientSnapshot): AssistProfile {
     family_pe: radio(d.fam_pe),
     bmi_booking: num(d.imc),
     pregnancy_interval_years: yearsBetween(d.o_date_dernier_acc, d.o_ddr),
+    postnatal_vte_factors: facteursPostnatalsVte(d),
 
     sbp_mmhg: bp?.systolic ?? null,
     dbp_mmhg: bp?.diastolic ?? null,

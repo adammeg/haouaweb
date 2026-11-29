@@ -52,6 +52,8 @@ export interface PartogramSession {
   termeSa?: string;
   patientAge?: string;
   parite?: string;
+  /** Référentiel choisi par le médecin pour ce partogramme (défaut : classique). */
+  referentiel?: "classique" | "oms2018";
   praticien?: string;
   dossierId?: string;
   points: PartogramPoint[];

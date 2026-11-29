@@ -444,3 +444,76 @@ but no later than 29 weeks »), et non 28-32 SA comme écrit d'abord dans la pro
   ensuite) : carte déclenchée, écho ciblée « à faire maintenant », conduites sourcées ; après une écho ciblée concluant
   « suspecté » : écho « faite », renvoi en centre expert (NICE 1.2.8) affiché.
 - Non vérifié : base MongoDB réelle, mobile, mode sombre.
+
+## Incrément 9 (29/11/2026) : accouchement (§ 6.10)
+
+### Existant
+
+- Partogramme : module à part (`types/modules.ts`, sessions de points : dilatation, descente, BCF, contractions, LA, TA,
+  pouls, température, diurèse, oxytocine, analgésie) avec règles d'alerte (`lib/partogram/rules.ts`).
+- Issue de l'accouchement : seulement l'événement « Accouchement » de l'anamnèse commune (date, terme, voie, indication
+  de césarienne en texte) ; ni nouveau-né, ni délivrance, ni périnée, ni perte sanguine structurés.
+
+### Confrontation au RAG
+
+| Règle du code | RAG | État |
+|---|---|---|
+| Phase active à 4 cm, ligne d'alerte 1 cm/h, ligne d'action + 4 h (`partogram/constants.ts`) | OMS 2018 (soins intrapartum) R5 : phase active à partir de **5 cm** ; R7 : seuil de 1 cm/h de la ligne d'alerte **non recommandé** (« inaccurate ») ; NICE NG235 1.8.42 : retard si < 2 cm en 4 h (1re naissance) | **Écart** |
+| BCF anormal < 110 ou > 160 bpm | NICE NG229 1.4.4, 1.4.15 | Conforme |
+| Stagnation de la dilatation 2 h (orange) et 4 h (rouge) | NICE NG235 1.8.42 (en 4 h) | Écart partiel (2 h non sourcé) |
+| Apgar | NICE NG235 1.11.1 : à 1 et 5 min (le cahier des charges ajoute 10 min) | Conforme, 10 min hors source |
+| Gaz du sang au cordon | NICE NG192 1.4.42 (césarienne pour suspicion d'atteinte fœtale) | Sourcé |
+| Lésions du sphincter anal | RCOG GTG 29 (2015) | Sourcé (classification à extraire) |
+
+### Schéma proposé (additif)
+
+Un objet `o_accouchement` dans le dossier (double écriture vers un événement d'épisode « accouchement ») :
+
+| Bloc | Champs |
+|---|---|
+| Entrée en travail | date et heure ; mode (spontané / déclenché / césarienne avant travail) ; rupture des membranes (heure, aspect du liquide) ; saignement |
+| Travail | lien vers la session de partogramme ; analgésie (aucune / péridurale / rachianesthésie / générale / autre) ; oxytocine (oui / non) ; heures de dilatation complète, de début des efforts expulsifs |
+| Naissance | date et heure ; mode (voie basse spontanée / ventouse / forceps / spatules / césarienne en travail / césarienne avant travail) ; niveau et rotation pour l'extraction (partie basse / médio-pelvienne, rotation oui / non) ; indication (texte) ; présentation |
+| Nouveau-né (un par enfant) | sexe ; poids, taille, PC ; Apgar 1, 5, 10 min ; pH et lactates artériels au cordon ; transfert (non / néonatologie / réanimation) ; mort-né (oui / non) |
+| Délivrance | dirigée (oxytocine) oui / non ; naturelle / artificielle ; révision utérine ; perte sanguine (mL) mesurée ou estimée ; transfusion |
+| Périnée | intact / déchirure 1er, 2e, 3a, 3b, 3c, 4e degré / épisiotomie (classification RCOG GTG 29, à extraire du RAG) |
+| Complications | maternelles et néonatales (listes fermées + texte) |
+
+**Calculé, rien de saisi deux fois** : durées des phases ; à la validation, l'événement « Accouchement » de l'anamnèse
+commune (G/P, césariennes, `o_date_dernier_acc`) ; facteurs postnatals du score de thrombose (césarienne en travail,
+programmée, extraction médio-pelvienne ou rotation, travail > 24 h, HPP > 1 L ou transfusion, prématurité < 37 SA,
+mort-né), ce qui permet enfin le **score postnatal RCOG** (seuil ≥ 2).
+
+### Décisions attendues
+
+1. Valider l'objet `o_accouchement` et ses blocs.
+2. Partogramme : aligner les lignes sur l'OMS 2018 (phase active 5 cm, pas de ligne d'alerte à 1 cm/h, OMS Labour Care
+   Guide) ou NICE NG235 (< 2 cm en 4 h), ou garder le partogramme actuel marqué « non conforme à l'OMS 2018 ».
+
+### Décision et réalisation (incrément 9)
+
+Schéma validé ; partogramme : « laisse le médecin choisir entre l'OMS ou l'ancien partogramme ».
+
+| Fichier | Rôle |
+|---|---|
+| `src/lib/partogram/constants.ts`, `rules.ts`, `canvas.ts`, `alerts.ts`, `analysis.ts` | Référentiel par partogramme : « classique » (inchangé, marqué non conforme à l'OMS 2018) ou « OMS 2018 » (phase active à 5 cm, pas de lignes d'alerte ni d'action, alerte si la phase active dépasse 12 h pour une première naissance ou 10 h ensuite ; pas de règle de stagnation non sourcée) |
+| `src/components/partogram/partogram-panel.tsx`, `src/types/modules.ts` | Choix du référentiel à l'écran, avec sa source ; enregistré dans la session (`referentiel`, champ additif) |
+| `src/types/domain.ts` | Objet additif `o_accouchement` (et `NouveauNe`) |
+| `src/lib/workflow/accouchement.ts` | Listes de valeurs, durées calculées, terme à la naissance, validation vers l'anamnèse commune (une seule fois), facteurs postnatals RCOG |
+| `src/components/dossier/obst-accouchement-card.tsx` | Sous-onglet « 🍼 Accouchement » : entrée en travail, travail, naissance, nouveau-nés, délivrance, périnée (NICE NG235 1.12.3), complications, validation |
+| `src/lib/assist/scores-cross.ts`, `profile.ts`, `types.ts` | Score de thrombose **postnatal** RCOG (seuil ≥ 2 : thromboprophylaxie d'au moins 10 jours) dès que l'accouchement est saisi ; l'AMP n'est comptée qu'en antenatal |
+| `tests/partogramme-referentiel.test.mjs`, `tests/workflow-accouchement.test.mjs` | Paramètres OMS 2018 confrontés au RAG, même travail jugé par les deux référentiels, durées, validation unique, facteurs et score postnatals |
+
+### Vérifié (incrément 9)
+
+- 263 tests, contrôle des types, lint (3 avertissements antérieurs), build de production.
+- Navigateur (dossier fictif, session de démonstration locale, contrôle d'accès restauré ensuite) : saisie d'un
+  accouchement (travail 9 h 10, 1re étape 8 h 30, terme 39 SA + 0 j calculés), validation → G2P2 dans le bandeau, score
+  postnatal RCOG 2 (césarienne en travail) « thromboprophylaxie d'au moins 10 jours » ; choix OMS 2018 / classique sur le
+  partogramme avec la source affichée.
+- Non vérifié : base MongoDB réelle, mobile, mode sombre ; dessin du partogramme en mode OMS 2018 non inspecté à l'image.
+
+### Reste de la phase 1B
+
+Post-partum et clôture de l'épisode (§ 6.11), `contexte_clinique` transmis à Hawae (l'accouchement n'est pas encore dans
+le contexte envoyé à l'IA).
