@@ -1,6 +1,7 @@
 import type { ExamEntry, PatientSnapshot } from "@/types/domain";
 import { O_DV_FLUX, O_EDF, O_GRP, O_RUBEO, O_TOXO } from "@/lib/dossier/anamnese-config";
 import { appendSocleLog } from "@/lib/dossier/socle";
+import { ORADS_CATEGORIES } from "@/lib/workflow/orads";
 import { computeBiometryPercentile, type SalomonKey } from "@/lib/t2-echo/salomon";
 
 /**
@@ -277,7 +278,8 @@ export const ECHO_MEASURES: Record<string, Analyte> = {
   orads: {
     id: "orads",
     label: "O-RADS",
-    options: ["1", "2", "3", "4", "5"].map((v) => ({ value: v, label: `O-RADS ${v}` })),
+    // Catégories ACR O-RADS US 2020 (lib/workflow/orads.ts, vérifiées contre le RAG) ; « 0 » = évaluation incomplète.
+    options: ORADS_CATEGORIES.map((c) => ({ value: c.code, label: `${c.code} : ${c.libelle}${c.risque ? ` (${c.risque})` : ""}` })),
     targets: [],
   },
   cfa_d: { id: "cfa_d", label: "CFA ovaire droit", targets: [] },

@@ -3,6 +3,7 @@
  * (`ragId`) ; elle est relue dans le RAG à chaque phase qui l'utilise.
  */
 import { ESC_2025_ASPIRINE, ESC_2025_T15 } from "./facteurs-aspirine";
+import { ORADS_SOURCE } from "./orads";
 import { RCOG_37A_PS_ANNEXE, RCOG_37A_PS_DOSES, RCOG_37A_PS_SEUIL_28, RCOG_37A_PS_SEUIL_T1 } from "./cotation-vte";
 
 export type SourceRef = {
@@ -54,6 +55,7 @@ export const SOURCES_SCORES: Record<string, SourceRef[]> = {
   GDM_IADPSG: [OMS_DG_2013_R3, OMS_DG_2013_R2],
   miniPIERS: [PAYNE_MINIPIERS_2014],
   Aspirin_PE_ESC: [ESC_2025_ASPIRINE, ESC_2025_T15],
+  ORADS_US: [ORADS_SOURCE],
   VTE_RCOG: [RCOG_37A_PS_ANNEXE, RCOG_37A_PS_SEUIL_T1, RCOG_37A_PS_SEUIL_28, RCOG_37A_PS_DOSES],
 };
 
@@ -95,10 +97,17 @@ export const ETAT_SOURCES: Record<string, { statut: StatutSource; note: string }
     statut: "source_verifiee",
     note: "Référentiel retenu : ESC 2025 (décision du 29/11/2026). L'ACOG compte l'âge ≥ 35 ans comme facteur modéré ; l'OMS 2011 recommande 75 mg sans liste. AMP comptée pour FIV / ICSI. Maladie rénale chronique non recueillie.",
   },
-  ROMA: { statut: "aucune", note: "À vérifier en phase 2 (gynécologie)." },
-  ADNEX_Simplified: { statut: "aucune", note: "Version simplifiée locale ; à vérifier en phase 2 (gynécologie)." },
-  POP_Q: { statut: "aucune", note: "À vérifier en phase 2 (gynécologie)." },
-  PFDI_20_Scorer: { statut: "aucune", note: "À vérifier en phase 2 (gynécologie)." },
+  ORADS_US: {
+    statut: "source_verifiee",
+    note: "Catégories et risque de malignité de l'ACR O-RADS US 2020. La conduite par catégorie n'est pas encore sourcée.",
+  },
+  ROMA: {
+    statut: "aucune",
+    note: "Équation de Moore 2009 absente du RAG. Écart interne : Assist mêle deux techniques de dosage (seuil 11,4 % Roche avant la ménopause, 25,3 % Abbott après) ; le calculateur applique les seuils de la technique choisie.",
+  },
+  ADNEX_Simplified: { statut: "aucune", note: "Ce n'est pas le modèle IOTA ADNEX (multinomial, 5 catégories) mais une équation binaire héritée du prototype, sans publication. Les coefficients du vrai modèle sont dans l'annexe de Van Calster 2014, absente du RAG." },
+  POP_Q: { statut: "aucune", note: "Stades de Bump 1996 absents du RAG (NICE NG123 cite le POP-Q sans le définir). Le stade 0 est approché (il exige tous les points à -3)." },
+  PFDI_20_Scorer: { statut: "aucune", note: "Calcul des sous-scores (moyenne × 25, total 0-300) conforme à l'usage, mais Barber 2005 est absent du RAG et le seuil « ≥ 150 = élevé » n'a pas de source." },
   POSEIDON: { statut: "aucune", note: "À vérifier en phase 3 (PMA)." },
   OHSS_Risk: { statut: "aucune", note: "Score local ; à vérifier en phase 3 (PMA)." },
 };

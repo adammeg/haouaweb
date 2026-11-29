@@ -1,6 +1,7 @@
 import { insufficient, scoreOut } from "./helpers";
 import type { AssistProfile, RiskLevel } from "./types";
 import { DOMAIN, RISK } from "./types";
+import { categorieOrads } from "@/lib/workflow/orads";
 
 export function scoreROMA(p: AssistProfile) {
   if (!p.ca125 || !p.he4) return null;
@@ -214,4 +215,17 @@ export function scorePFDI20(p: AssistProfile) {
     "high",
     ["Rééducation périnéale 10 séances"],
   );
+}
+
+/**
+ * O-RADS US (ACR 2020) : restitue la catégorie saisie par l'échographiste et son risque de malignité, tels que publiés.
+ * Aucune conduite : la figure 2 (conduite par catégorie) n'est pas encore dans le RAG.
+ */
+export function scoreORADS(p: AssistProfile) {
+  const c = categorieOrads(p.orads_category);
+  if (!c) return null;
+  const risk = c.code === "5" ? RISK.HIGH : c.code === "4" ? RISK.INTERMEDIATE : c.code === "0" ? RISK.UNKNOWN : RISK.LOW;
+  return scoreOut("ORADS_US", DOMAIN.GYN, `O-RADS ${c.code}`, risk,
+    `O-RADS ${c.code} : ${c.libelle}${c.risque ? `, risque de malignité ${c.risque}` : ""}${p.orads_date ? ` (écho du ${p.orads_date})` : ""}`, "high",
+    [], [], { category: c.code }, "Catégorie attribuée par l'échographiste ; la conduite par catégorie n'est pas encore sourcée dans le référentiel.");
 }

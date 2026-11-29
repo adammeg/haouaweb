@@ -117,3 +117,46 @@ Le motif libre (`motif`) n'est jamais écrasé : il n'est rempli que s'il est vi
   déduit de « Métrorragies / Ménorragies » signalé ; épisode ouvert en un tap puis clos avec sa résolution.
 - Non vérifié : base MongoDB réelle (un nouvel identifiant d'épisode crée un nouvel épisode ; l'ancien
   `ep-<id>-gynecologie` reste lisible), mobile, mode sombre.
+
+## Incrément 2 (29/11/2026) : moteur unique et sources des scores gynécologiques
+
+### Fait
+
+| Fichier | Rôle |
+|---|---|
+| `hawaemd_rag/scripts/clinical_kb/build_gyn_batch.py` | O-RADS US 2020 (Andreotti) : catégories et risque de malignité dans le RAG, VERIFIED (« < » et « ≥ » relus sur le rendu de la page 2) ; figure 2 (conduite) non transcrite |
+| `src/lib/workflow/orads.ts` | Catégories O-RADS 0 à 5 sourcées (ACR-ORADS-US-2020-CAT), dernière catégorie d'une écho datée |
+| `src/lib/dossier/examens.ts` | Menu O-RADS de l'écho pelvienne : libellés et risques sourcés, « 0 » (évaluation incomplète) ajouté |
+| `src/lib/assist/scores-gyn.ts`, `run.ts`, `profile.ts` | Score `ORADS_US` : restitue la catégorie de l'échographiste et son risque, **sans conduite** |
+| `src/lib/workflow/sources.ts` | États de source de ROMA, ADNEX, POP-Q et PFDI-20 précisés (écarts ci-dessous) |
+| `tests/workflow-gyn-scores.test.mjs` | O-RADS confronté au RAG ; audit de parité des calculs en double |
+
+### Audit des calculs en double et des sources
+
+| Score | Constat |
+|---|---|
+| ROMA | Même équation (Moore 2009) dans Assist et dans le calculateur. **Seuils différents** : Assist mêle 11,4 % (Roche, avant la ménopause) et 25,3 % (Abbott, après) ; le calculateur applique les seuils de la technique choisie (Roche : 11,4 / 29,9). Moore 2009 absent du RAG. |
+| ADNEX | Les deux implémentations sont **la même équation binaire locale**, qui n'est pas le modèle IOTA ADNEX (multinomial, 9 variables, 5 catégories). Les coefficients du vrai modèle sont dans l'annexe de Van Calster 2014, non téléchargée. |
+| POP-Q | Stades de Bump 1996 absents du RAG (NICE NG123 le cite sans le définir) ; le stade 0 est approché (il exige tous les points à -3 et C ≤ -(LVT - 2)). |
+| PFDI-20 | Sous-scores (moyenne × 25) et total 0-300 conformes à l'usage ; Barber 2005 absent du RAG ; le seuil « ≥ 150 = élevé » n'a pas de source. |
+| rASRM | Tranches 1-5 / 6-15 / 16-40 / > 40 du calculateur conformes à l'usage, mais la grille ASRM 1997 n'est pas dans le RAG. |
+| O-RADS (calculateur masse annexielle) | Attribution de la catégorie par un algorithme local simplifié (les règles de la figure 2 ne sont pas transcrites) ; O-RADS 1 y est présenté « < 1 % » alors que la source ne donne pas de risque pour cette catégorie physiologique. |
+
+Aucun seuil ni calcul modifié : décisions attendues. Le moteur unique (calculateurs branchés sur `lib/assist`) attend ces
+décisions, puisque les deux versions de ROMA ne donnent pas la même conclusion.
+
+### Vérifié (incrément 2)
+
+- RAG : 83 tests, évaluation 237/237, 154 documents. haouaweb : 275 tests, types, lint (3 avertissements antérieurs),
+  build de production.
+- Navigateur (dossier fictif, session de démonstration locale, contrôle d'accès restauré ensuite) : menu O-RADS sourcé,
+  résumé de l'écho « O-RADS 4 : Risque intermédiaire (10 % à < 50 %) », score O-RADS dans Assist avec sa source.
+
+### Décisions attendues
+
+1. ROMA : seuils de quelle technique (Roche, Abbott, Fujirebio, au choix du médecin comme dans le calculateur) ? et PDF
+   de Moore 2009 pour le sourcer.
+2. ADNEX : retirer l'équation locale au profit d'un renvoi au calculateur IOTA officiel (comme pour la FMF), ou fournir
+   l'annexe de Van Calster 2014 pour coder le vrai modèle.
+3. POP-Q, PFDI-20, rASRM : PDF à fournir (Bump 1996, Barber 2005 / de Tayrac 2007, ASRM 1997) ; d'ici là, affichés
+   « sans source ».

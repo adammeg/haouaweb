@@ -1,19 +1,19 @@
 {
  "version": {
-  "generatedAt": "2026-11-29T15:04:29Z",
-  "ragCommit": "37bceee",
+  "generatedAt": "2026-11-29T19:23:18Z",
+  "ragCommit": "37bceee+donnees-non-commitees",
   "inputs": {
-   "recommendations.jsonl": "3713f5ed638e8020678e1c78d1b88c50b261884e61346441b2fef04936cd4d62",
-   "clinical_chunks.jsonl": "52d8b228a6456be77eab559f7d8531fc29140283f6d18e1d7c406fd424e1c2fc",
-   "source_documents.jsonl": "a8d2471485c568726c7da26d054aa0cc7e1ca716f1f4c636cca58b8aaa456174",
-   "clinical_review.json": "3c955c9415b773f5bfcd36e05af50649136f7e982368381201012682a66d77d0"
+   "recommendations.jsonl": "4ee07416ee778ad5a52eb7a8b2dba4b16e7504013b9ef430cc02911d11f74991",
+   "clinical_chunks.jsonl": "9842328c532ac0642d393fbfcea8430abdbff45bde8171a03043789d76c4395e",
+   "source_documents.jsonl": "a4f0869a579b60fb0c935fcbb124c45963f3726073955ab1866638f97e0fef0f",
+   "clinical_review.json": "584d5d3fabcff925f6aced1a3a1b74a6e048b3d7fa05f3c83ff620bccfe76dba"
   },
   "lexicon": "57f69a5506fd3cd18206db85fd70252c7270720c14dbadb244efa0b765ff451d",
   "counts": {
-   "units": 8872,
-   "recommendations": 7819,
-   "information": 1053,
-   "documents": 153
+   "units": 8874,
+   "recommendations": 7820,
+   "information": 1054,
+   "documents": 154
   }
  },
  "answers": [

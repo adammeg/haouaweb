@@ -148,6 +148,9 @@ export interface AssistProfile {
   pregnancy_interval_years?: number | null;
   /** Facteurs postnatals RCOG tirés de l'accouchement saisi (null tant qu'il n'est pas renseigné). */
   postnatal_vte_factors?: string[] | null;
+  /** Dernière catégorie O-RADS US saisie (écho datée) et sa date. */
+  orads_category?: string | null;
+  orads_date?: string | null;
 
   sbp_mmhg: number | null;
   dbp_mmhg: number | null;

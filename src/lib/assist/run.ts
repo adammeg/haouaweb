@@ -10,7 +10,7 @@ import {
   scoreCL,
   scoreAspirine,
 } from "./scores-obst";
-import { scoreROMA, scoreADNEX, scorePOPQ, scorePFDI20 } from "./scores-gyn";
+import { scoreROMA, scoreADNEX, scorePOPQ, scorePFDI20, scoreORADS } from "./scores-gyn";
 import { scorePOSEIDON, scoreOHSS } from "./scores-pma";
 import { scoreBMI, scoreGDM, scoreVTE } from "./scores-cross";
 import type {
@@ -36,6 +36,7 @@ const SCORE_RUNNERS: ScoreFn[] = [
   scoreCL,
   scoreAspirine,
   scoreROMA,
+  scoreORADS,
   scoreADNEX,
   scorePOPQ,
   scorePFDI20,
