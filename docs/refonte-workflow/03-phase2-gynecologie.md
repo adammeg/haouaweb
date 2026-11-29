@@ -234,3 +234,33 @@ VERIFIED (`HAS-HPV-DEPISTAGE-2019`, fiche ON-01), commit RAG `cb5db98`, 155 docu
 - Tests : énoncés HAS confrontés au RAG, 7 situations d'échéance. 279 tests, types, lint, build. Navigateur (dossier fictif,
   42 ans, test HPV négatif) : « Prochaine échéance : 2031-11-10 — Test HPV négatif : nouveau test HPV à 5 ans. Source : HAS
   2019 ». Un test sans rapport a échoué une fois sous charge puis réussi sur deux exécutions complètes.
+
+## Incrément 4 (29/11/2026) : saignements (PALM-COEIN, myomes FIGO) et marqueurs d'une masse annexielle
+
+RAG : Munro 2018 (FIGO, manuscrit accepté) extrait, 9 énoncés VERIFIED (`FIGO-AUB-2018`, fiche GY-01), deux témoins
+négatifs rejetés, commit RAG `1112ea9`, 156 documents, 83 tests, évaluation 237/237. Non transcrits : figure 1 (bornes de
+fréquence du System 1), table 1 (colonnes mélangées par l'extraction : la durée normale « ≤ 8 jours » n'est donc pas
+affichée), figures 5 à 7, table 3.
+
+| Fichier | Rôle |
+|---|---|
+| `src/lib/workflow/saignements.ts` | PALM-COEIN (9 catégories, PALM structurelles) ; types FIGO 0 à 8 des myomes (0 à 3 au contact de l'endomètre : LSM) ; écart normal du cycle selon l'âge (18-25 ans ≤ 9 j, 26-41 ans ≤ 7 j, 42-45 ans ≤ 9 j) ; cycles de 24 à 38 jours habituellement ovulatoires ; orientation PALM déduite des examens datés ; 7 repères NICE NG88 (NFS, coagulation, pas de dosage hormonal, hystéroscopie, biopsie lors de l'hystéroscopie, pas de biopsie à l'aveugle, écho endovaginale) avec leur force publiée ; rappel RCOG GTG 62 R002 (grade C) : LDH, AFP, hCG avant 40 ans si masse ovarienne complexe |
+| `src/lib/dossier/examens.ts` | Écho pelvienne : type FIGO du myome principal et nombre de myomes (jeu minimal FIGO) ; nouvel examen daté « Hystéroscopie et biopsie d'endomètre » (constat, histologie) ; AFP et LDH dans les marqueurs tumoraux (hCG y est ajoutée). Valeurs gardées dans l'examen daté (aucun champ de dossier nouveau) |
+| `src/components/dossier/gyn-sua-card.tsx`, `anamnese-gyn.tsx` | Sous-onglet « 🩸 Saignements » : orientation PALM-COEIN avec l'examen d'origine et la source, régularité selon l'âge, examens d'hystéroscopie, repères NICE (un élément concordant du dossier est mis en gras : saignements intermenstruels, dysménorrhée modérée ou sévère) ; sous l'écho pelvienne, rappel des marqueurs germinaux avec la date du dernier dosage de chacun |
+| `src/components/dossier/exams-card.tsx` | Propriété facultative `addLabel` (« + Hystéroscopie ») ; libellés inchangés ailleurs |
+| `tests/workflow-saignements.test.mjs`, `tests/examens.test.mjs` | Libellés et forces confrontés au RAG ; orientation sur les examens les plus récents ; bornes d'âge ; rappel des marqueurs ; AFP et LDH déclarées « examen seulement » |
+
+**Choix à valider** : l'orientation ne couvre que les causes structurelles visibles aux examens (P, L, M) ; l'adénomyose
+(critères MUSA, figure 3 en image) et les catégories non structurelles (C, O, E, I, N) restent à la conclusion du médecin,
+sans champ dédié. Un champ « catégories PALM-COEIN retenues » dans l'épisode « saignements » serait une évolution de
+données : proposée, non faite. Le caractère « complexe » de la masse (RCOG GTG 62) est laissé au médecin : aucune
+correspondance avec une catégorie O-RADS n'est inventée.
+
+### Vérifié (incrément 4)
+
+- 285 tests, types, lint, build de production.
+- Navigateur (dossier fictif, 32 ans, myome type 2, polype et hyperplasie atypique à l'hystéroscopie, masse de 45 mm ;
+  session de démonstration locale, contrôle d'accès restauré ensuite) : AUB-LSM, AUB-P et AUB-M avec l'examen d'origine ;
+  « ≤ 7 jours » à 32 ans ; repères NICE avec leur force ; bouton « + Hystéroscopie » et formulaire ; rappel LDH, AFP, hCG
+  sous l'écho (AFP du 2026-10-08, LDH et hCG : aucun). Erreurs 503 de la console dues à la base volontairement absente.
+- Non vérifié : base MongoDB réelle, mobile, mode sombre.

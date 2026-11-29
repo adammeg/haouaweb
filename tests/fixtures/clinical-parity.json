@@ -1,19 +1,19 @@
 {
  "version": {
-  "generatedAt": "2026-11-29T20:13:21Z",
-  "ragCommit": "cb5db98",
+  "generatedAt": "2026-11-29T20:37:55Z",
+  "ragCommit": "1112ea9",
   "inputs": {
-   "recommendations.jsonl": "6c58562650244ce80b7b756fc4d8aa10e73e0a9a5b0db89a56f0326ae5627d77",
-   "clinical_chunks.jsonl": "9842328c532ac0642d393fbfcea8430abdbff45bde8171a03043789d76c4395e",
-   "source_documents.jsonl": "44e2789d2798947b5d06373098e287c41e3cc8c86d5624a39413ba38809794b7",
-   "clinical_review.json": "b56b640ee1df1c2b44f2c62609cba7184703b3e1864666cd085ce09a64935af3"
+   "recommendations.jsonl": "a8bd8803cd49e5e1129539ea7a5594c52a132a1bcccd1b2094176c7d65009ff2",
+   "clinical_chunks.jsonl": "bb81fd7ab776fb50c8ce37309a0de3349e3b11e83bddf63b6e0e9d62162573a6",
+   "source_documents.jsonl": "9e1d263da2725d54a58f5d3e166b5943e8cfe4526fbb0d02522b8d90f79f500f",
+   "clinical_review.json": "69d9001390a6a1195434c9d78af93fec94e07e9aef5d8cc59a7ffb17a7ea360b"
   },
   "lexicon": "57f69a5506fd3cd18206db85fd70252c7270720c14dbadb244efa0b765ff451d",
   "counts": {
-   "units": 8884,
-   "recommendations": 7830,
-   "information": 1054,
-   "documents": 155
+   "units": 8894,
+   "recommendations": 7839,
+   "information": 1055,
+   "documents": 156
   }
  },
  "answers": [
@@ -3263,8 +3263,8 @@
     "ACR-AC-PELVIC-PAIN-V3-27",
     "ACR-AC-PELVIC-PAIN-V1-03",
     "ACR-AC-PELVIC-PAIN-V3-29",
-    "ACR-AC-PELVIC-PAIN-V1-08",
     "ACR-AC-PELVIC-PAIN-V3-31",
+    "ACR-AC-PELVIC-PAIN-V1-08",
     "ACR-AC-PELVIC-PAIN-V1-01",
     "ACR-AC-PELVIC-PAIN-V1-10"
    ],

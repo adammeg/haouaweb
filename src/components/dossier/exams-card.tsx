@@ -31,6 +31,8 @@ type Props = {
   panels?: string[];
   title?: string;
   sub?: string;
+  /** Libellé du bouton d'ajout quand le type d'examen n'est ni une biologie ni une échographie (ex. hystéroscopie). */
+  addLabel?: string;
 };
 
 const PANEL_ORDER: Record<string, string[]> = {
@@ -304,7 +306,7 @@ function LegacyValues({ draft, kind }: { draft: PatientSnapshot; kind: Kind }) {
   );
 }
 
-export function ExamsCard({ draft, patchDraft, kind, incoming, onIncomingDone, panels, title, sub }: Props) {
+export function ExamsCard({ draft, patchDraft, kind, incoming, onIncomingDone, panels, title, sub, addLabel }: Props) {
   const [editing, setEditing] = useState<ExamEntry | null>(null);
   const [notes, setNotes] = useState<string[]>([]);
   const [choosing, setChoosing] = useState(false);
@@ -355,7 +357,7 @@ export function ExamsCard({ draft, patchDraft, kind, incoming, onIncomingDone, p
               else setChoosing((v) => !v);
             }}
           >
-            {text.add}
+            {addLabel ?? text.add}
           </button>
         </div>
       </div>
@@ -431,7 +433,7 @@ export function ExamsCard({ draft, patchDraft, kind, incoming, onIncomingDone, p
             ))}
           </ul>
         ) : !editing && !choosing ? (
-          <p className="socle-empty">{text.empty}</p>
+          <p className="socle-empty">{addLabel ? `Aucun examen daté. Ajoutez-en un avec « ${addLabel} ».` : text.empty}</p>
         ) : null}
         {panels ? null : <LegacyValues draft={draft} kind={kind} />}
       </div>

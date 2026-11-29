@@ -2,6 +2,7 @@ import type { ExamEntry, PatientSnapshot } from "@/types/domain";
 import { O_DV_FLUX, O_EDF, O_GRP, O_RUBEO, O_TOXO } from "@/lib/dossier/anamnese-config";
 import { appendSocleLog } from "@/lib/dossier/socle";
 import { ORADS_CATEGORIES } from "@/lib/workflow/orads";
+import { MYOME_TYPES } from "@/lib/workflow/saignements";
 import { computeBiometryPercentile, type SalomonKey } from "@/lib/t2-echo/salomon";
 
 /**
@@ -91,6 +92,9 @@ export const ANALYTES: Record<string, Analyte> = {
   bhcg: { id: "bhcg", label: "βhCG", unit: "UI/L", targets: ["bio_bhcg"] },
   ca125: { id: "ca125", label: "CA-125", unit: "UI/mL", targets: ["bio_ca125", "i_ca125"] },
   he4: { id: "he4", label: "HE4", unit: "pmol/L", targets: ["bio_he4", "g_he4", "i_he4_inf"] },
+  /** Marqueurs germinaux (RCOG GTG 62, R002) : valeurs gardées dans l'examen daté. */
+  afp: { id: "afp", label: "AFP", unit: "ng/mL", targets: [], examOnly: true },
+  ldh: { id: "ldh", label: "LDH", unit: "UI/L", targets: [], examOnly: true },
   // Dépistage du col (phase 2, incrément 3 ; arbres CNGOF 2025). Valeurs gardées dans l'examen daté.
   col_test: { id: "col_test", label: "Examen", options: [{ value: "cytologie", label: "Cytologie" }, { value: "hpv", label: "Test HPV" }, { value: "cotest", label: "Cytologie + test HPV" }], targets: [], examOnly: true },
   col_contexte: { id: "col_contexte", label: "Cytologie", options: [{ value: "initiale", label: "Initiale" }, { value: "reflexe", label: "Réflexe sur test HPV positif" }], targets: [], examOnly: true },
@@ -294,6 +298,55 @@ export const ECHO_MEASURES: Record<string, Analyte> = {
   uterus: { id: "uterus", label: "Utérus (taille, position)", text: true, targets: [] },
   endometre: { id: "endometre", label: "Endomètre", unit: "mm", targets: [] },
   myomes: { id: "myomes", label: "Myomes (taille, type FIGO)", text: true, targets: [] },
+  /** Type FIGO du myome principal (FIGO 2018, figure 4) ; un myome transmural se décrit dans le texte (ex. type 2-5). */
+  myome_type: {
+    id: "myome_type",
+    label: "Myome principal : type FIGO",
+    options: MYOME_TYPES.map((m) => ({ value: m.type, label: `Type ${m.type} : ${m.libelle}` })),
+    targets: [],
+    examOnly: true,
+  },
+  /** Nombre de myomes (jeu minimal de données FIGO 2018 : 1, 2, 3, 4 ou plus de 4). */
+  myomes_nombre: {
+    id: "myomes_nombre",
+    label: "Nombre de myomes",
+    options: [
+      { value: "1", label: "1" },
+      { value: "2", label: "2" },
+      { value: "3", label: "3" },
+      { value: "4", label: "4" },
+      { value: "plus4", label: "Plus de 4" },
+    ],
+    targets: [],
+    examOnly: true,
+  },
+  // Hystéroscopie et biopsie d'endomètre (phase 2, incrément 4) : valeurs gardées dans l'examen daté.
+  hystero_constat: {
+    id: "hystero_constat",
+    label: "Hystéroscopie : constat principal",
+    options: [
+      { value: "normale", label: "Cavité normale" },
+      { value: "polype", label: "Polype" },
+      { value: "myome_sm", label: "Myome sous-muqueux" },
+      { value: "endometre_anormal", label: "Endomètre d'aspect anormal" },
+      { value: "autre", label: "Autre" },
+    ],
+    targets: [],
+    examOnly: true,
+  },
+  biopsie_histo: {
+    id: "biopsie_histo",
+    label: "Biopsie d'endomètre : histologie",
+    options: [
+      { value: "normale", label: "Endomètre normal" },
+      { value: "hyperplasie_sans_atypie", label: "Hyperplasie sans atypie" },
+      { value: "hyperplasie_atypique", label: "Hyperplasie atypique (EIN)" },
+      { value: "cancer", label: "Carcinome de l'endomètre" },
+      { value: "autre", label: "Autre" },
+    ],
+    targets: [],
+    examOnly: true,
+  },
   ovaire_d: { id: "ovaire_d", label: "Ovaire droit", text: true, targets: [] },
   ovaire_g: { id: "ovaire_g", label: "Ovaire gauche", text: true, targets: [] },
   masse: { id: "masse", label: "Masse annexielle, plus grand diamètre", unit: "mm", targets: ["g_kyste_diam", "i_kyste_diam"] },
@@ -335,7 +388,7 @@ export const BIO_PANELS: BioPanel[] = [
   },
   { id: "hormonal", label: "Bilan hormonal (J2-J4)", analytes: ["fsh", "lh", "e2", "amh", "prl", "tsh", "testo", "dheas", "prog"] },
   { id: "thyroide", label: "Bilan thyroïdien", analytes: ["tsh", "t4l"] },
-  { id: "marqueurs", label: "Marqueurs tumoraux", analytes: ["ca125", "he4", "roma_technique"] },
+  { id: "marqueurs", label: "Marqueurs tumoraux", analytes: ["ca125", "he4", "roma_technique", "afp", "ldh", "bhcg"] },
   { id: "depistage_col", label: "Dépistage du col (cytologie, HPV, colposcopie, histologie)", analytes: ["col_test", "col_contexte", "col_hpv", "col_cyto", "col_colpo", "col_histo", "col_grossesse"] },
   { id: "preop", label: "Bilan préopératoire", analytes: ["hb", "plq", "tp", "tca", "fibri", "groupe", "rai"] },
   { id: "nfs", label: "NFS, fer, inflammation", analytes: ["hb", "vgm", "gb", "plq", "ferritine", "crp"] },
@@ -382,8 +435,9 @@ export const ECHO_PANELS: BioPanel[] = [
     id: "echo_pelvienne",
     label: "Écho pelvienne",
     kind: "echo",
-    analytes: ["uterus", "endometre", "myomes", "ovaire_d", "ovaire_g", "masse", "orads"],
+    analytes: ["uterus", "endometre", "myomes", "myome_type", "myomes_nombre", "ovaire_d", "ovaire_g", "masse", "orads"],
   },
+  { id: "hysteroscopie", label: "Hystéroscopie et biopsie d'endomètre", kind: "echo", analytes: ["hystero_constat", "biopsie_histo"] },
   {
     id: "echo_infertilite",
     label: "Écho de bilan d'infertilité",
