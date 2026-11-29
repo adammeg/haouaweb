@@ -1,7 +1,7 @@
 {
  "version": {
-  "generatedAt": "2026-11-29T19:23:18Z",
-  "ragCommit": "37bceee+donnees-non-commitees",
+  "generatedAt": "2026-11-29T19:31:15Z",
+  "ragCommit": "1062011",
   "inputs": {
    "recommendations.jsonl": "4ee07416ee778ad5a52eb7a8b2dba4b16e7504013b9ef430cc02911d11f74991",
    "clinical_chunks.jsonl": "9842328c532ac0642d393fbfcea8430abdbff45bde8171a03043789d76c4395e",

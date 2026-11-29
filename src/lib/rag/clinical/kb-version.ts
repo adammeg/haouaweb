@@ -1,7 +1,7 @@
 // Fichier généré par hawaemd_rag/scripts/export_web_bundle.py : ne pas modifier à la main.
 export const CLINICAL_KB_VERSION = {
-  "ragCommit": "37bceee+donnees-non-commitees",
-  "generatedAt": "2026-11-29T19:23:18Z",
+  "ragCommit": "1062011",
+  "generatedAt": "2026-11-29T19:31:15Z",
   "recommendations": "4ee07416ee77",
   "chunks": "9842328c532a",
   "counts": {
