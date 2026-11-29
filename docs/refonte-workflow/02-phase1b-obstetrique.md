@@ -266,3 +266,86 @@ Affichage : « Aspirine indiquée selon l'ESC 2025 » avec les facteurs retenus,
 
 - Maladie rénale chronique : facteur élevé non recueilli (le score le signale).
 - AMP : seules FIV / ICSI sont comptées (comme pour la thrombose).
+
+## Incrément 6 (29/11/2026) : biologie par trimestre (§ 6.4)
+
+### Existant
+
+- Bilans datés : « prénatal T1 » (groupe, RAI, toxo, rubéole, AgHBs, VIH, syphilis, Hb, plaquettes, glycémie, ECBU),
+  HGPO, « T2-T3 » (Hb, plaquettes, RAI, toxo, strepto B), prééclampsie. **VHC absent** ; ferritine et TSH existent
+  mais hors des bilans de grossesse.
+- Calendrier (`lib/obst/obst-calendar-config.ts`, repris de la v50) : examens et vaccins par terme, **sans aucune
+  source** ; il contient des affirmations à vérifier (« HGPO obligatoire si IMC > 25, ATCD, âge > 35 », « prélèvement
+  SGB obligatoire », « immunoglobulines anti-D 300 µg si Rh− » à 26-28 SA, CMV au 1er trimestre).
+
+### Confrontation au RAG
+
+| Examen | Cahier des charges | RAG |
+|---|---|---|
+| Strepto B | PV à 35-37 SA | NICE NG201 / NG235 : pas de dépistage systématique (conduite si portage connu) ; CDC : pas d'unité de dépistage universel dans le RAG |
+| Toxoplasmose | sérologie T1, puis si non immunisée | ACOG PB 151 (niveau B) : dépistage systématique **non recommandé** ; NICE NG201 : idem (information) |
+| Anti-D | « selon protocole du RAG » | NICE NG201 1.2.16 : prophylaxie à 28 SA (Rh−, non immunisée) ; NICE NG201 1.4.16 : saignement après 13 SA ; OMS ANC 2016 C.3 : prophylaxie systématique **seulement en recherche** |
+| VHC | ± au T1 | CDC 2021 : dépistage à chaque grossesse |
+| NFS, groupe, RAI à 28 SA | T3 | NICE NG201 1.2.16 |
+| ECBU | T1 | OMS ANC 2016 B.1.2 : uroculture pour la bactériurie asymptomatique |
+| TSH | si facteurs de risque | ATA 2026 (44 unités) |
+| HGPO 24-28 SA | oui | OMS 2013 (seuils déjà sourcés) ; facteurs de risque de dépistage non sourcés |
+
+La pratique française (toxoplasmose mensuelle, dépistage universel du strepto B, calendrier réglementaire HAS) n'a
+**aucune source dans le RAG** : HAS « Suivi et orientation des femmes enceintes » (2016) et recommandations CNGOF
+correspondantes absentes.
+
+### Ce qui peut se faire sans trancher
+
+1. Ajouter l'analyse **VHC** au bilan du 1er trimestre, la **ferritine** et la **TSH** aux bilans de grossesse
+   (valeurs stockées dans les examens datés : aucun nouveau champ de dossier).
+2. Carte « Biologie attendue » pilotée par le terme : chaque examen du calendrier → fait (date) / à prévoir / en retard,
+   avec sa source ; un examen sans source s'affiche « convention locale, non sourcée ».
+3. Calendrier : chaque ligne reçoit sa source ou la mention « non sourcée » ; les affirmations contredites par le RAG
+   sont signalées, pas supprimées.
+
+### Décision attendue
+
+Référentiel du calendrier biologique : ajouter les sources françaises au RAG (HAS 2016 et CNGOF, téléchargements à
+autoriser), suivre NICE NG201, ou garder le calendrier actuel en « convention locale » affichée comme telle.
+
+### Décision et réalisation (incrément 6)
+
+Décision du médecin : « Ajouter HAS et CNGOF ». Téléchargements autorisés, licences déclarées détenues.
+
+**RAG** (`hawaemd_rag`, lot `_bio_grossesse_batch`, script `build_bio_grossesse_batch.py`) : HAS 2016 (encadrés 4, 6, 8,
+10 ; 17 énoncés), ANAES 2001 streptocoque B (2), CNGOF-SFD 2010 diabète gestationnel (7), CNGOF 2024 anti-RH1 au
+1er trimestre (3). Tout VERIFIED ; encadré 8 lu sur le rendu de la page (le texte linéaire décale les croix) ; « ≥ » de la
+police Symbol vérifié sur le rendu. RAG : 83 tests, évaluation 237/237 ; base de 153 documents.
+
+**haouaweb**
+
+| Fichier | Rôle |
+|---|---|
+| `src/lib/workflow/calendrier-bio.ts` | 26 examens attendus (fenêtre en SA, condition, niveau obligatoire / à proposer / éventuel, unité du RAG) ; état de chaque examen : fait, à faire, en retard, à vérifier, éventuel non fait, à venir, non concerné |
+| `src/components/dossier/obst-biologie-card.tsx` | Carte « Biologie attendue » (sous-onglet Consultation) |
+| `src/lib/dossier/examens.ts` | Analyse VHC (gardée dans l'examen daté seulement, `examOnly`) ; VHC et TSH au bilan du 1er trimestre ; ferritine, rubéole et groupe au bilan des 2e-3e trimestres |
+| `src/components/dossier/obst-calendrier-panel.tsx` | Mention : calendrier hérité non sourcé, renvoi vers la carte sourcée |
+| `src/lib/workflow/sources.ts` | Diabète gestationnel : écart signalé avec les facteurs du CNGOF-SFD 2010 |
+| `tests/workflow-calendrier-bio.test.mjs` | Chaque examen confronté à son unité du RAG ; fenêtres ; états |
+
+### Vérifié (incrément 6)
+
+- 249 tests, contrôle des types, lint (3 avertissements antérieurs), build de production.
+- Navigateur (dossier fictif O−, toxoplasmose non immune, 26 SA, bilan du 1er trimestre daté ; session de démonstration
+  locale, contrôle d'accès restauré ensuite) : toxoplasmose des 4e et 5e mois en retard, hémogramme et RAI du 6e mois à
+  faire, anti-D à vérifier, bilan du 1er trimestre fait avec sa date.
+- Non vérifié : base MongoDB réelle, mobile, mode sombre.
+
+### Constats à trancher
+
+1. **Diabète gestationnel** : le score `GDM_IADPSG` propose l'HGPO sur IMC ≥ 30 et ATCD de césarienne ; le CNGOF-SFD 2010
+   (grade A) retient âge ≥ 35 ans, IMC ≥ 25, diabète d'un apparenté au 1er degré, ATCD de DG ou d'enfant macrosome. La
+   carte « Biologie attendue » suit le CNGOF ; le score n'est pas modifié.
+2. **Strepto B** : 35-38 SA (HAS 2016, retenu) contre 34-38 SA (ANAES 2001).
+3. **Anti-D à 28 SA** : sourcée par NICE NG201 seulement ; RPC CNGOF 2005 et 2017 à télécharger si besoin.
+4. **Calendrier hérité** (`obst-calendar-config.ts`) : NFS et ECBU systématiques au 1er trimestre (HAS : éventuels),
+   CMV et TSH (absents de HAS 2016), « SGB obligatoire » (HAS : à proposer). Non modifié, signalé.
+5. **Toxoplasmose** : synthèse HAS 2009 attendue dans `data/clinical_kb/a_deposer/`.
+6. Le terme affiché par la carte « Consultation prénatale » vient du terme tracé ; un dossier sans terme tracé affiche
+   « Terme non renseigné » alors que le bandeau calcule le terme depuis la DDR (comportement antérieur, à harmoniser).

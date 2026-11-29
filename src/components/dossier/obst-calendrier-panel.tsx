@@ -155,6 +155,10 @@ export function ObstCalendrierPanel({ draft, onDdrChange }: Props) {
 
   return (
     <AnaCard title="📅 Calendrier obstétrical" ar="التقويم الطبي">
+      <p className="ana-hint">
+        Calendrier indicatif repris de la version précédente, sans source. La biologie sourcée (HAS 2016, CNGOF-SFD 2010)
+        est dans la carte « Biologie attendue » du sous-onglet Consultation.
+      </p>
       {!draft.o_ddr && !ddr && (
         <p className="obst-cal-hint">
           Renseignez la DDR dans l&apos;onglet <strong>Grossesse</strong> ou

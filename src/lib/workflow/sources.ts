@@ -66,7 +66,7 @@ export type StatutSource = "source_verifiee" | "ecart" | "hors_rag" | "aucune";
 export const ETAT_SOURCES: Record<string, { statut: StatutSource; note: string }> = {
   GDM_IADPSG: {
     statut: "source_verifiee",
-    note: "Seuils OMS 2013. Non sourcés : les facteurs de risque utilisés pour proposer l'HGPO (IMC, âge, césarienne) ; le diabète avéré à 2 h ≥ 11,1 mmol/L (même recommandation) n'est pas distingué.",
+    note: "Seuils OMS 2013 (identiques au CNGOF-SFD 2010). Écart sur les facteurs qui font proposer l'HGPO : le score retient IMC ≥ 30 et ATCD de césarienne ; le CNGOF-SFD 2010 (grade A) retient âge ≥ 35 ans, IMC ≥ 25, diabète d'un apparenté au 1er degré, ATCD de DG ou d'enfant macrosome. Diabète avéré à 2 h ≥ 11,1 mmol/L non distingué.",
   },
   Preterm_CL_Risk: {
     statut: "ecart",

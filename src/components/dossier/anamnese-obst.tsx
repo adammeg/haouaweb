@@ -29,6 +29,7 @@ import { T2MorphoTab } from "@/components/dossier/t2-morpho-tab";
 import { ExamsCard } from "@/components/dossier/exams-card";
 import { ObstTermeCard } from "@/components/dossier/obst-terme-card";
 import { ObstConsultationCard } from "@/components/dossier/obst-consultation-card";
+import { ObstBiologieCard } from "@/components/dossier/obst-biologie-card";
 import { appliquerTerme } from "@/lib/workflow/terme-dossier";
 
 const OBST_TABS = [
@@ -284,6 +285,7 @@ export function ObstAnamnese({
         />
       )}
 
+      {sub === "surv" && <ObstBiologieCard draft={draft} />}
       {sub === "surv" && <ObstConsultationCard draft={draft} onField={onField} patchDraft={patchDraft} />}
     </div>
   );

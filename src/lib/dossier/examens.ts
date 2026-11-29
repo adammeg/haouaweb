@@ -21,6 +21,8 @@ export type Analyte = {
   text?: boolean;
   /** Champs du dossier qui reçoivent la valeur la plus récente (tous les doublons, pour qu'aucun ne reste périmé). */
   targets: Key[];
+  /** Valeur gardée seulement dans l'examen daté (aucun champ du dossier, choix explicite). */
+  examOnly?: boolean;
   placeholder?: string;
 };
 
@@ -82,6 +84,8 @@ export const ANALYTES: Record<string, Analyte> = {
   testo: { id: "testo", label: "Testostérone", unit: "ng/mL", targets: ["bio_testo"] },
   dheas: { id: "dheas", label: "DHEAS", unit: "µg/dL", targets: ["bio_dheas"] },
   tsh: { id: "tsh", label: "TSH", unit: "mUI/L", targets: ["bio_tsh"] },
+  /** Sérologie VHC : valeur gardée dans l'examen daté uniquement (aucun champ du dossier). */
+  vhc: { id: "vhc", label: "Sérologie VHC", options: NEG_POS, targets: [], examOnly: true },
   t4l: { id: "t4l", label: "T4 libre", unit: "pmol/L", targets: ["bio_t4l"] },
   bhcg: { id: "bhcg", label: "βhCG", unit: "UI/L", targets: ["bio_bhcg"] },
   ca125: { id: "ca125", label: "CA-125", unit: "UI/mL", targets: ["bio_ca125", "i_ca125"] },
@@ -195,10 +199,10 @@ export const BIO_PANELS: BioPanel[] = [
   {
     id: "prenatal_t1",
     label: "Bilan prénatal du 1er trimestre",
-    analytes: ["groupe", "rai", "toxo", "rubeole", "hbs", "vih", "syphilis", "hb", "plq", "gly", "ecbu"],
+    analytes: ["groupe", "rai", "toxo", "rubeole", "hbs", "vih", "syphilis", "vhc", "hb", "plq", "gly", "tsh", "ecbu"],
   },
   { id: "hgpo", label: "Dépistage du diabète gestationnel (HGPO 75 g)", analytes: ["hgpo0", "hgpo1", "hgpo2"] },
-  { id: "t2_t3", label: "Bilan des 2e et 3e trimestres", analytes: ["hb", "plq", "rai", "toxo", "sgb"] },
+  { id: "t2_t3", label: "Bilan des 2e et 3e trimestres", analytes: ["hb", "plq", "ferritine", "rai", "toxo", "rubeole", "groupe", "sgb"] },
   {
     id: "pre_eclampsie",
     label: "Bilan de pré-éclampsie",
