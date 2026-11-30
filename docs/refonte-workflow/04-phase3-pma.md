@@ -270,7 +270,7 @@ la fragmentation sont enregistrés.
 
 **RAG** (commit `38801cc`, 161 documents, 83 tests, évaluation 237/237) : RCOG Green-top 5 (SHO, 2016), table 3
 (gradation léger, modéré, sévère, critique) et 8 recommandations avec leur grade (lu en fin de ligne) ; 12 énoncés
-VERIFIED, deux témoins négatifs rejetés. **Licence du document RCOG à confirmer** ; validation clinique non encore donnée.
+VERIFIED, deux témoins négatifs rejetés. Licence du document RCOG déclarée détenue le 30/11/2026 (commit RAG `295d266`) ; validation clinique non encore donnée.
 
 Évolutions de données additives, dans le cycle PMA : `transfert` (date, frais ou congelé, embryons, échoguidé,
 endomètre, difficile), `soutienLuteal` (produit, voie, dose, début), `complications` (date, type, signes de SHO). Type
