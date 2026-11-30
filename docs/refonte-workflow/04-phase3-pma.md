@@ -293,3 +293,74 @@ ESHRE sur le transfert d'un seul embryon non présente dans le RAG) ; rien n'est
   E01 avec endomètre 4,5 mm et alerte NICE ; SHO avec nausées, ascite à l'échographie et hématocrite > 0,45 classé
   « sévère » avec les 4 conduites RCOG et leur grade ; aucune erreur de console.
 - Non vérifié : écriture dans MongoDB (absente en démonstration).
+
+## Incrément 7 (30/11/2026) : parcours PMA dans « À traiter »
+
+Aucune évolution de données. Une boucle s'ouvre seulement à partir d'un fait du dossier ; aucun délai n'est supposé
+(délai de la β-hCG toujours sans source).
+
+| Boucle | Ouverte quand | Fermée quand | Urgence |
+|---|---|---|---|
+| Vérification discordante | une double vérification du cycle ouvert est discordante (ESHRE LAB 2026, T12-03, affichée) | une vérification concordante postérieure de la même étape | haute |
+| Transfert sans suivi | transfert enregistré, aucune β-hCG datée après lui ni bilan « grossesse » prescrit depuis l'ouverture | β-hCG reçue ou prescrite (une prescription non revenue a déjà sa propre boucle) | moyenne |
+| Clôture attendue | β-hCG reçue après le transfert, ou tous les embryons ont un devenir sans transfert | cycle clos avec son issue | moyenne |
+| Embryons conservés | aucun cycle ouvert, dernier cycle clos sans grossesse, embryons vitrifiés jamais transférés depuis | nouveau cycle ouvert ou embryons transférés | basse |
+
+Jamais sur le dossier du conjoint.
+
+| Fichier | Rôle |
+|---|---|
+| `src/lib/workflow/pma-boucles.ts` | Calcul des quatre boucles |
+| `src/lib/workflow/a-traiter.ts`, `src/components/a-traiter/a-traiter-client.tsx` | Type « Parcours PMA », filtre, texte d'introduction |
+| `src/lib/workflow/pma-labo.ts`, `pma-labo-card.tsx` | Libellés des étapes de vérification partagés (« fécondation » et non le code interne) |
+| `tests/pma-boucles.test.mjs` | Ouverture et fermeture de chaque boucle, source ESHRE confrontée au RAG, dossier du conjoint exclu, intégration à « À traiter » |
+
+### Vérifié (incrément 7)
+
+- 335 tests, types, lint, build de production (3 avertissements antérieurs).
+- Navigateur (trois dossiers fictifs ; session de démonstration locale, contrôle d'accès restauré) : filtre « Parcours
+  PMA (5) » ; discordance de vitrification en urgence haute avec la référence ESHRE ; transfert du 19/11 sans β-hCG en
+  urgence moyenne ; un embryon conservé après un cycle clos sans transfert en urgence basse.
+- Non vérifié : rien de propre à cet incrément (calcul uniquement côté client).
+
+## Rapport de fin de phase 3 (30/11/2026)
+
+### Livré
+
+| Incrément | Commit | Contenu |
+|---|---|---|
+| 1 | `6a26b58` | Moteur PMA conforme à ESHRE 2025 (dose par catégorie de réponse choisie par le médecin, repères sourcés avec leur force) |
+| 2 | `6b43228` | Un épisode par cycle, dossier du conjoint lié (copie sans suppression), bascule vers la grossesse |
+| 3 | `a32e38d`, `f3664ad` | POSEIDON sourcé (marqueurs discordants : décision du médecin), spermogramme daté comparé à l'OMS 2021, caryotype |
+| 4 | `b951129` | Stimulation structurée : consentements, jours, monitorage par ovaire, courbe, déclenchement, plan |
+| 5 | `ca664d2` | Laboratoire : ponction, fécondation, embryons identifiés, Gardner, devenir, double vérification au journal d'audit |
+| 6 | `23560b0`, `a33e254` | Transfert, soutien lutéal, β-hCG, complications, gradation du SHO (RCOG) |
+| 7 | (ce commit) | Parcours PMA dans « À traiter » |
+
+RAG (`hawaemd_rag`, sans dépôt distant) : `c7ec07e` (POSEIDON, OMS 2021), `ee9d196` (Istanbul 2025), `38801cc` (RCOG GTG 5),
+`295d266` (licence RCOG) ; 161 documents, 83 tests, évaluation 237/237.
+
+### Données (toutes additives)
+
+`sexe`, `couple`, `pma_cycles` (ouverture, clôture et issue, consentements, protocole, jours, monitorages,
+déclenchement, ponction, fécondation, embryons, vérifications, transfert, soutien lutéal, complications) ; champ
+`reponseAttendue` du profil FIV ; types d'événement `stimulation`, `declenchement`, `complication`. Rien n'a été
+supprimé ni renommé ; les champs `i_*` et les profils FIV existants restent lus.
+
+### Retraits de fonctionnalités (justifiés, proposition validée)
+
+Incrément 1 : protocole court agoniste (ESHRE 2025 R021 le déconseille), mini-FIV (aucune source), nombre d'ovocytes
+attendu « AMH × 5,4 » et correction de dose par l'âge ou l'IMC (R002), score SHO à points (remplacé par R121), ligne
+d'adaptation de dose selon l'E2 (R079, R043). Les analyses enregistrées par l'ancien moteur sont recalculées à
+l'affichage, jamais réécrites.
+
+### En attente
+
+- **Validation clinique** des documents RAG POSEIDON-2016, WHO-SEMEN-2021, ISTANBUL-2025, RCOG-GTG5-2016.
+- **Sources** : critères de Bologne (PDF à fournir) ; intervalle déclenchement-ponction ; délai de la β-hCG après
+  transfert ; nombre d'embryons à transférer ; classements du clivage et de la morula (Istanbul, non extraits). Rien
+  n'est affiché à leur place.
+- **Décision** : consentement de la patiente pour Hawae Predict.
+- **Non vérifié** : écritures réelles dans MongoDB (absente en démonstration locale) ; couvertes par les tests de
+  dérivation. Impression réelle du plan d'injections.
+- **Non poussé** : commits `6a26b58` à ce commit sur `refonte/workflow-episodes`.

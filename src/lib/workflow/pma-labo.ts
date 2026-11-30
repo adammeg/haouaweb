@@ -17,6 +17,16 @@ import type {
 } from "@/types/domain";
 import { cycleOuvert } from "./pma-cycle";
 
+/** Étapes critiques soumises à double vérification, avec leur libellé. */
+export const ETAPES_VERIFICATION: { value: VerificationLabo["etape"]; label: string }[] = [
+  { value: "ponction", label: "Ponction" },
+  { value: "preparation_sperme", label: "Préparation du sperme" },
+  { value: "fecondation", label: "Fécondation" },
+  { value: "transfert", label: "Transfert" },
+  { value: "vitrification", label: "Vitrification" },
+  { value: "rechauffement", label: "Réchauffement" },
+];
+
 type R = Partial<PatientSnapshot> | string;
 const dateValide = (d?: string) => !!d && /^\d{4}-\d{2}-\d{2}$/.test(d);
 const entier = (n?: number) => n == null || (Number.isInteger(n) && n >= 0);

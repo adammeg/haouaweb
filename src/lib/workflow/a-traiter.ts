@@ -10,10 +10,11 @@ import { evaluerBiologie } from "./calendrier-bio";
 import { echeanceCol } from "./col";
 import { termeA } from "./terme";
 import { statutPrescription } from "./prescriptions";
+import { bouclesPma } from "./pma-boucles";
 import { BIO_PANELS, ECHO_PANELS } from "@/lib/dossier/examens";
 
 export type Urgence = "haute" | "moyenne" | "basse";
-export type TypeBoucle = "bio_grossesse" | "col" | "prescription" | "examen_sans_resultat" | "rappel";
+export type TypeBoucle = "bio_grossesse" | "col" | "pma" | "prescription" | "examen_sans_resultat" | "rappel";
 
 export type Boucle = {
   id: string;
@@ -36,6 +37,7 @@ export type Boucle = {
 export const LIBELLE_TYPE: Record<TypeBoucle, string> = {
   bio_grossesse: "Biologie de grossesse en retard",
   col: "Dépistage du col en retard",
+  pma: "Parcours PMA",
   prescription: "Examen prescrit sans résultat",
   examen_sans_resultat: "Examen sans résultat",
   rappel: "Rappel en retard",
@@ -108,6 +110,11 @@ export function bouclesPatiente(d: PatientSnapshot, historique: ConsultationEntr
       source: col.source === "cngof" ? "CNGOF 2025, cytologie anormale" : "HAS 2019, dépistage du col",
       ragId: col.echeance.ragId,
     }));
+  }
+
+  // 2 bis. Parcours PMA : discordance de vérification, suivi après transfert, clôture attendue, embryons conservés.
+  for (const b of bouclesPma(d)) {
+    out.push(base({ id: `${d.id}-pma-${b.code}-${b.echeance}`, type: "pma", libelle: b.libelle, echeance: b.echeance, urgence: b.urgence, source: b.source, ...(b.ragId ? { ragId: b.ragId } : {}) }));
   }
 
   // 3. Examen prescrit dont le résultat était attendu avant aujourd'hui.

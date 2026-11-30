@@ -8,6 +8,7 @@ import { cycleOuvert } from "@/lib/workflow/pma-cycle";
 import {
   ajouterObservation,
   ajouterVerification,
+  ETAPES_VERIFICATION as ETAPES,
   creerEmbryons,
   definirDevenir,
   definirPn,
@@ -24,14 +25,6 @@ const frDate = (d: string) => {
   return Number.isNaN(t.getTime()) ? d : t.toLocaleDateString("fr-FR") + (d.length > 10 ? ` à ${d.slice(11, 16)}` : "");
 };
 const DEVENIR: Record<DevenirEmbryon["statut"], string> = { en_culture: "En culture", transfere: "Transféré", vitrifie: "Vitrifié", ecarte: "Écarté" };
-const ETAPES: { value: VerificationLabo["etape"]; label: string }[] = [
-  { value: "ponction", label: "Ponction" },
-  { value: "preparation_sperme", label: "Préparation du sperme" },
-  { value: "fecondation", label: "Fécondation" },
-  { value: "transfert", label: "Transfert" },
-  { value: "vitrification", label: "Vitrification" },
-  { value: "rechauffement", label: "Réchauffement" },
-];
 
 function resume(e: EmbryonPma): string {
   const o = e.observations.at(-1);
