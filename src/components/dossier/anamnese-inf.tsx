@@ -27,6 +27,7 @@ import { PmaClient } from "@/components/pma/pma-client";
 import { PmaCoupleCard } from "@/components/dossier/pma-couple-card";
 import { PmaCycleCard } from "@/components/dossier/pma-cycle-card";
 import { PmaSpermeCard } from "@/components/dossier/pma-sperme-card";
+import { PmaStimulationCard } from "@/components/dossier/pma-stimulation-card";
 
 const INF_TABS = [
   { id: "motif", label: "💬 Motif" },
@@ -243,6 +244,7 @@ export function InfAnamnese({
       )}
 
       {sub === "pma" && <PmaCycleCard draft={draft} />}
+      {sub === "pma" && <PmaStimulationCard draft={draft} />}
       {sub === "pma" && draft.sexe !== "M" && (
         <PmaClient patientId={draft.id} embedded />
       )}

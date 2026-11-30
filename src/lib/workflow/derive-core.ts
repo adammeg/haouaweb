@@ -188,6 +188,26 @@ export function deriverSansEmpreinte(doctorId: string, d: PatientSnapshot, histo
       donnees: donneesEpisode(c.data, t, c.date), auteur: "reprise", createdAt: c.date,
     });
   }
+  // PMA : jours de stimulation, monitorages et déclenchement de chaque cycle, rattachés à l'épisode de ce cycle.
+  for (const c of d.pma_cycles ?? []) {
+    const ep = `ep-${d.id}-pma-${c.id}`;
+    for (const j of c.jours ?? []) {
+      evenements.push({ _id: `ev-${j.id}`, doctorId, patientId: d.id, episodeId: ep, type: "stimulation", date: j.date,
+        donnees: donneesObjet({ gonadotrophine: j.gonadotrophine, dose_ui: j.doseUI, autres: j.autres }, j.date), auteur: "dossier", createdAt: j.date });
+    }
+    for (const m of c.monitorages ?? []) {
+      evenements.push({ _id: `ev-${m.id}`, doctorId, patientId: d.id, episodeId: ep, type: "monitorage", date: m.date,
+        donnees: donneesObjet({ follicules_d_mm: m.folliculesD, follicules_g_mm: m.folliculesG, note: m.note }, m.date), auteur: "dossier", createdAt: m.date });
+    }
+    if (c.declenchement) {
+      const t = c.declenchement;
+      evenements.push({ _id: `ev-${c.id}-declenchement`, doctorId, patientId: d.id, episodeId: ep, type: "declenchement", date: t.heure.slice(0, 10),
+        donnees: donneesObjet({ produit: t.produit, dose: t.dose, heure: t.heure, endometre_mm: t.endometreMm }, t.heure.slice(0, 10)), auteur: "dossier", createdAt: t.heure });
+    }
+    if (type === "pma" && c.consentementsSignesLe && c.id === cyclePmaCourant(d)?.id) {
+      episode.donnees = { ...episode.donnees, pma_consentements_signes_le: valeur(c.consentementsSignesLe, c.consentementsSignesLe) };
+    }
+  }
   if (type === "obstetrique" && d.o_accouchement?.naissance) {
     const a = d.o_accouchement;
     const date = a.naissance!.slice(0, 10);

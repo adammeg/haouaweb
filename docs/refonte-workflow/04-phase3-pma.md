@@ -209,3 +209,28 @@ données masculines du profil viennent des champs du dossier, déjà copiés à 
   comparées, 3 signalées sous le 5e centile (concentration 12, nombre total 30, formes typiques 3) avec la mise en garde ;
   dossier de la femme, spermogramme du conjoint en lecture seule et caryotype ; aucune erreur de console.
 - Non vérifié : profil FIV calculé côté serveur avec le conjoint (MongoDB absente en démonstration) ; couvert par les tests.
+
+## Incrément 4 (30/11/2026) : cycle de stimulation structuré
+
+Évolutions de données additives, dans le cycle PMA (`CyclePma`) : `consentementsSignesLe`, `protocole`, `jours`
+(date, gonadotrophine, dose en UI, autres produits), `monitorages` (diamètres des follicules par ovaire en mm),
+`declenchement` (produit, dose, date et heure exactes, épaisseur de l'endomètre ce jour). Deux types d'événement
+ajoutés à l'union `TypeEvenement` : `stimulation`, `declenchement`.
+
+| Fichier | Rôle |
+|---|---|
+| `src/lib/workflow/pma-stimulation.ts` | Consentements exigés avant le premier jour de stimulation (et pas de jour antérieur à la signature ni à l'ouverture) ; un jour par date ; diamètres « 18, 16, 12 » (virgule entre deux chiffres = décimale) ; nombre de follicules ≥ 10, ≥ 14, ≥ 18 mm par ovaire et au total (simple comptage) ; déclenchement : produit, dose, heure exacte obligatoires, une mesure de l'endomètre (R082) ; plan d'injections |
+| `src/components/dossier/pma-stimulation-card.tsx`, `anamnese-inf.tsx`, `src/styles/ux.css` | Sous-onglet « PMA / FIV », cycle ouvert : consentements, jours, monitorages (tableau par ovaire et courbe folliculaire), déclenchement, plan d'injections imprimable (valeurs échappées) ; rappels ESHRE R079, R043, R082 |
+| `src/lib/workflow/derive-core.ts`, `types.ts` | Double écriture : chaque jour, monitorage et déclenchement devient un événement daté de l'épisode de son cycle ; date de signature des consentements dans les données de l'épisode PMA |
+| `tests/pma-stimulation.test.mjs` | Consentements, tri et remplacement des jours, comptes par ovaire, lecture des diamètres, déclenchement, plan, événements dérivés |
+
+Aucune dose ni taille n'est proposée par l'application : les valeurs sont celles saisies par le médecin ; les repères
+ESHRE restent ceux du moteur PMA (incrément 1).
+
+### Vérifié (incrément 4)
+
+- 323 tests (le test vocal sensible à la charge a échoué une fois puis réussi), types, lint, build de production.
+- Navigateur (dossier fictif ; session de démonstration locale, contrôle d'accès restauré) : jour refusé sans
+  consentements, signature, jour ajouté (FSH 150 UI), trois monitorages (comptes par ovaire, courbe), déclenchement
+  (agoniste 0,2 mg, 30/11/2026 à 21:30), bouton du plan ; aucune erreur de console.
+- Non vérifié : impression réelle du plan (fenêtre d'impression), écriture dans MongoDB.

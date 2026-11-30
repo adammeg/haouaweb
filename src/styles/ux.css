@@ -319,3 +319,18 @@ span.a-traiter-patiente { text-decoration: none; cursor: default; }
 .rx-etat.en_retard { background: #ffedd5; color: #9a3412; }
 [data-theme="dark"] .rx-etat { background: #374151; color: #f3f4f6; }
 [data-theme="dark"] .rx-etat.en_retard { background: #7c2d12; color: #ffedd5; }
+
+/* Courbe folliculaire (PMA) */
+.pma-courbe { margin: 8px 0 0; max-width: 420px; }
+.pma-courbe svg { width: 100%; height: auto; }
+.pma-courbe .axe { stroke: var(--border, #d1d5db); stroke-width: 1; }
+.pma-courbe .lbl { font-size: 9px; fill: var(--muted, #6b7280); }
+.pma-courbe .serie { stroke-width: 2; }
+.pma-courbe .s10 { stroke: #0f766e; color: #0f766e; }
+.pma-courbe .s14 { stroke: #b45309; color: #b45309; }
+.pma-courbe .s18 { stroke: #b91c1c; color: #b91c1c; }
+.pma-courbe figcaption { font-size: 12px; color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap; }
+.pma-courbe .leg::before { content: ""; display: inline-block; width: 14px; height: 3px; margin-right: 4px; vertical-align: middle; background: currentColor; }
+[data-theme="dark"] .pma-courbe .s10 { stroke: #5eead4; color: #5eead4; }
+[data-theme="dark"] .pma-courbe .s14 { stroke: #fbbf24; color: #fbbf24; }
+[data-theme="dark"] .pma-courbe .s18 { stroke: #fca5a5; color: #fca5a5; }

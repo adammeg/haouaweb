@@ -517,6 +517,21 @@ export type IssueCyclePma = {
   resume?: string;
 };
 
+/** Jour de stimulation : produit et dose administrés (saisis par le médecin). */
+export type JourStimulation = { id: string; date: string; gonadotrophine?: string; doseUI?: number; autres?: string };
+
+/** Monitorage échographique : diamètres des follicules par ovaire (mm). */
+export type MonitoragePma = { id: string; date: string; folliculesD: number[]; folliculesG: number[]; note?: string };
+
+/** Déclenchement : produit, dose, heure exacte ; une seule mesure de l'endomètre ce jour-là (ESHRE 2025, R082). */
+export type DeclenchementPma = {
+  produit: "hcg_recombinante" | "hcg_urinaire" | "agoniste" | "agoniste_hcg";
+  dose: string;
+  /** Date et heure exactes (AAAA-MM-JJTHH:MM). */
+  heure: string;
+  endometreMm?: number;
+};
+
 /** Cycle PMA = un épisode `pma`, de l'ouverture à la clôture avec issue. */
 export type CyclePma = {
   id: string;
@@ -524,6 +539,12 @@ export type CyclePma = {
   technique?: "fiv" | "icsi" | "iiu" | "tec" | "preservation";
   closLe?: string;
   issue?: IssueCyclePma;
+  /** Date de signature des consentements ; exigée avant le premier jour de stimulation. */
+  consentementsSignesLe?: string;
+  protocole?: string;
+  jours?: JourStimulation[];
+  monitorages?: MonitoragePma[];
+  declenchement?: DeclenchementPma;
 };
 
 /** Situations OMS MEC 2025 retenues pour la contraception (codes du tableau récapitulatif) et suggestions écartées. */
