@@ -168,3 +168,31 @@ avec l'acteur de la session qui les enregistre.
   Appel direct de l'API : 403 avec une session de secrétaire fictive, 401 sans session.
 - **Non vérifié** : l'affichage d'entrées réelles, faute de MongoDB en démonstration ; la lecture et l'écriture sont
   couvertes par les tests sur une base simulée.
+
+## Incrément 3 (30/11/2026) : chronologie de la patiente
+
+Aucune donnée ajoutée : nouvel onglet **Suivi > Chronologie** qui reprend les événements datés de la double écriture
+(examens, consultations, étapes PMA, accouchement, post-partum) et les décisions du journal (clôtures, annulations,
+consentements), du plus récent au plus ancien, avec un filtre par épisode (grossesse, épisodes gynécologiques, cycles
+PMA) et « hors épisode ».
+
+**Rattachement** : les étapes d'un cycle PMA suivent leur cycle ; une consultation suit l'épisode de sa saisie ; un
+examen daté est rangé selon ses dates. Constat : la double écriture range tous les examens dans l'épisode **en cours**,
+même antérieurs ; la chronologie ne reprend pas ce rangement (un bilan de 2025 n'apparaît pas dans un cycle de 2026).
+La double écriture elle-même n'est pas modifiée.
+
+Les libellés des décisions sont rédigés en français, dates comprises (« Cycle clos le 01/07/2026 », « Motif :
+Saignements anormaux »), aussi dans le journal d'audit.
+
+| Fichier | Rôle |
+|---|---|
+| `src/lib/workflow/chronologie.ts` | Épisodes et leurs dates, événements et décisions, rattachement |
+| `src/components/dossier/chronologie-card.tsx`, `dossier-form-view.tsx`, `src/lib/dossier/dossier-nav.ts` | Onglet « Chronologie » (14 onglets au lieu de 13) |
+| `src/lib/workflow/journal.ts` | Libellés français des champs de décision |
+| `tests/chronologie.test.mjs`, `tests/journal-audit.test.mjs`, `tests/dossier-nav.test.mjs` | Épisodes, tri, rattachement par date, libellés |
+
+### Vérifié (incrément 3)
+
+- 356 tests, types, lint, build de production.
+- Navigateur (dossier fictif, supprimé ensuite ; session de démonstration locale, contrôle d'accès restauré) : filtres
+  « Tout (5) », cycle ICSI (3 : clôture, ponction, échographie), saignements (1), « Hors épisode » (le bilan de 2025).

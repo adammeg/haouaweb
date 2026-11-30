@@ -4,8 +4,8 @@ import { dossierStages, knownAllergies } from "../src/lib/dossier/dossier-nav.ts
 
 test("every dossier section stays reachable exactly once and PMA only for infertility", () => {
   const ids = (spec) => dossierStages(spec).flatMap((s) => s.tabs.map((t) => t.id));
-  assert.equal(new Set(ids("inf")).size, 13);
-  assert.equal(ids("inf").length, 13);
+  assert.equal(new Set(ids("inf")).size, 14);
+  assert.equal(ids("inf").length, 14);
   assert.ok(!ids("gyn").includes("pma"));
 });
 

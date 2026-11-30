@@ -88,3 +88,13 @@ test("decisions are written once with the session actor, then read back for this
   assert.ok(journal.every((e, i) => i === 0 || journal[i - 1].at >= e.at), "most recent first");
   assert.deepEqual(await lireJournal("doc2", "p1", 200, db), [], "another doctor sees nothing");
 });
+
+test("decision fields read in French with French dates", () => {
+  assert.deepEqual(lignesEntree({ changements: [{ champ: "pma.cloture", avant: null, apres: "2026-07-01" }] }), ["Cycle clos le 01/07/2026"]);
+  assert.deepEqual(lignesEntree({ changements: [{ champ: "pma.consentements_signes", avant: null, apres: "2026-06-02" }] }), ["Consentements signés le 02/06/2026"]);
+  assert.deepEqual(lignesEntree({ changements: [{ champ: "grossesse.issue", avant: null, apres: "naissance vivante" }] }), ["Issue de la grossesse : naissance vivante"]);
+});
+
+test("gynecology motif reads as its label", () => {
+  assert.deepEqual(lignesEntree({ changements: [{ champ: "gynecologie.motif", avant: null, apres: "saignements" }] }), ["Motif : Saignements anormaux"]);
+});

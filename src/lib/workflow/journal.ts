@@ -8,6 +8,7 @@
 import type { PatientSnapshot } from "@/types/domain";
 import type { ActionAudit, EntreeAudit } from "./types";
 import { panelById } from "@/lib/dossier/examens";
+import { motifGyn } from "./gyn-episodes";
 
 export type EntreeJournal = EntreeAudit & { _id: string };
 
@@ -120,6 +121,21 @@ const court = (v: unknown): string => {
   return s.length > 80 ? `${s.slice(0, 77)}…` : s;
 };
 
+const CHAMPS_DECISIONS: Record<string, string> = {
+  "grossesse.cloture": "Grossesse close le",
+  "grossesse.issue": "Issue de la grossesse",
+  "gynecologie.motif": "Motif",
+  "gynecologie.cloture": "Épisode clos le",
+  "pma.cloture": "Cycle clos le",
+  "pma.consentements_signes": "Consentements signés le",
+};
+const dateFr = (v: unknown) => {
+  const s = String(v ?? "");
+  if (!/^\d{4}-\d{2}-\d{2}/.test(s)) return court(v);
+  const t = new Date(`${s.slice(0, 10)}T00:00:00`);
+  return Number.isNaN(t.getTime()) ? s : t.toLocaleDateString("fr-FR");
+};
+
 /** Résumé lisible d'une entrée : une ligne par changement. */
 export function lignesEntree(e: Pick<EntreeAudit, "changements">): string[] {
   return e.changements.map(({ champ, avant, apres }) => {
@@ -128,6 +144,9 @@ export function lignesEntree(e: Pick<EntreeAudit, "changements">): string[] {
       const panel = String(avant).split(":")[1] ?? "";
       return `Prescription annulée : ${panelById(panel)?.label ?? panel}`;
     }
+    if (champ === "gynecologie.motif") return `Motif : ${motifGyn(String(apres))?.libelle ?? court(apres)}`;
+    if (champ === "grossesse.issue") return `${CHAMPS_DECISIONS[champ]} : ${court(apres)}`;
+    if (champ in CHAMPS_DECISIONS) return `${CHAMPS_DECISIONS[champ]} ${dateFr(apres)}`;
     return avant == null ? `${champ} : ${court(apres)}` : `${champ} : ${court(avant)} → ${court(apres)}`;
   });
 }

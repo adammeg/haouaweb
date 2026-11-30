@@ -9,6 +9,7 @@ export type DossierTabId =
   | "hawae"
   | "checklist"
   | "historique"
+  | "chronologie"
   | "docs"
   | "certificat"
   | "protocoles"
@@ -52,6 +53,7 @@ export function dossierStages(specialite: string | undefined): DossierStage[] {
       id: "suivi",
       label: "Suivi",
       tabs: [
+        { id: "chronologie", label: "Chronologie" },
         { id: "historique", label: "Historique" },
         { id: "rappels", label: "Rappels" },
       ],
