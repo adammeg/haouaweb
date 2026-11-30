@@ -6,7 +6,7 @@ import { AnaCard } from "@/components/dossier/anamnese-shared";
 import { ExamsCard } from "@/components/dossier/exams-card";
 import { patientAgeYears } from "@/lib/patient-utils";
 import { saveExam } from "@/lib/dossier/examens";
-import { ajouterMois, arbrePour, echeanceRoutineCol, lireSuivi, prochaineEcheanceCol } from "@/lib/workflow/col";
+import { ajouterMois, arbrePour, echeanceCol, lireSuivi } from "@/lib/workflow/col";
 
 /** Dépistage du col : examens datés, arbre CNGOF 2025 correspondant, étape programmée et prochaine échéance. */
 export function GynColCard({
@@ -23,12 +23,10 @@ export function GynColCard({
   const age = patientAgeYears(draft.ddn);
   const arbre = dernier ? arbrePour(dernier.values, age) : null;
   const suivi = dernier ? lireSuivi(dernier.values) : null;
-  // Le dernier examen fait foi : une étape CNGOF programmée sur cet examen, sinon l'intervalle de routine HAS 2019,
-  // sinon une étape programmée sur un examen antérieur.
-  const routine = echeanceRoutineCol(draft, age);
-  const programmee = prochaineEcheanceCol(draft);
-  const echeanceArbre = suivi ? programmee : routine ? null : programmee;
-  const echeance = echeanceArbre ?? routine;
+  // Le dernier examen fait foi (voir echeanceCol).
+  const ec = echeanceCol(draft, age);
+  const echeance = ec?.echeance ?? null;
+  const echeanceArbre = ec?.source === "cngof";
 
   const programmer = (ragId: string, mois: number) => {
     if (!dernier) return;

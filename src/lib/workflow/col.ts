@@ -103,3 +103,21 @@ export function echeanceRoutineCol(d: PatientSnapshot, age: number | null, aujou
   }
   return null;
 }
+
+/**
+ * Échéance qui fait foi pour le col : le dernier examen décide (étape CNGOF programmée sur cet examen, sinon intervalle
+ * de routine HAS 2019, sinon étape programmée sur un examen antérieur). Partagée par la carte du col et l'écran « À traiter ».
+ */
+export function echeanceCol(
+  d: PatientSnapshot,
+  age: number | null,
+  aujourdhui = new Date().toISOString().slice(0, 10),
+): { echeance: EcheanceCol; source: "cngof" | "has" } | null {
+  const dernier = [...(d.examens ?? [])].filter((e) => e.panel === "depistage_col").sort((a, b) => (a.date < b.date ? 1 : -1))[0];
+  const suivi = dernier ? lireSuivi(dernier.values) : null;
+  const routine = echeanceRoutineCol(d, age, aujourdhui);
+  const programmee = prochaineEcheanceCol(d, aujourdhui);
+  const arbre = suivi ? programmee : routine ? null : programmee;
+  if (arbre) return { echeance: arbre, source: "cngof" };
+  return routine ? { echeance: routine, source: "has" } : null;
+}

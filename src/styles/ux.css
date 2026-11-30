@@ -272,3 +272,34 @@
 .mec-groupes summary { cursor: pointer; font-weight: 600; font-size: 14px; padding: 6px 0; }
 .mec-ligne { display: flex; gap: 8px; align-items: flex-start; padding: 4px 0 4px 12px; font-size: 13px; }
 @media (max-width: 600px) { .mec-table th[scope="row"] { min-width: 120px; } }
+
+/* Écran « À traiter » (boucles ouvertes) */
+.a-traiter { max-width: 960px; margin: 0 auto; padding: 16px; display: grid; gap: 14px; }
+.a-traiter-head h1 { margin: 0 0 4px; font-size: 22px; }
+.a-traiter-head p { margin: 0; color: var(--muted); font-size: 14px; max-width: 70ch; }
+.a-traiter-filtres { display: flex; flex-wrap: wrap; gap: 8px; }
+.a-traiter-filtres .pb-btn[aria-pressed="true"] { background: var(--teal-pale); border-color: var(--teal, #0f766e); }
+.a-traiter-vide { padding: 24px; text-align: center; color: var(--muted); border: 1px dashed var(--border, #d1d5db); border-radius: 10px; }
+.a-traiter-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.a-traiter-item { display: grid; grid-template-columns: 84px 1fr; gap: 12px; padding: 12px; border: 1px solid var(--border, #e5e7eb); border-left-width: 4px; border-radius: 10px; background: var(--surface, #fff); font-size: 14px; }
+.a-traiter-item.urg-haute { border-left-color: #dc2626; }
+.a-traiter-item.urg-moyenne { border-left-color: #ea580c; }
+.a-traiter-item.urg-basse { border-left-color: #65a30d; }
+.a-traiter-urg { align-self: start; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; text-align: center; }
+.a-traiter-urg.urg-haute { background: #fee2e2; color: #991b1b; }
+.a-traiter-urg.urg-moyenne { background: #ffedd5; color: #9a3412; }
+.a-traiter-urg.urg-basse { background: #ecfccb; color: #365314; }
+.a-traiter-corps { display: grid; gap: 3px; min-width: 0; }
+.a-traiter-ligne1 { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+.a-traiter-patiente { font-weight: 700; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; font-size: 15px; }
+span.a-traiter-patiente { text-decoration: none; cursor: default; }
+.a-traiter-type { font-size: 12px; color: var(--muted); }
+.a-traiter-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.a-traiter-badge { padding: 2px 8px; border-radius: 6px; font-size: 12px; background: #f3f4f6; color: #374151; }
+.a-traiter-badge.alerte { background: #fef3c7; color: #92400e; }
+[data-theme="dark"] .a-traiter-urg.urg-haute { background: #7f1d1d; color: #fee2e2; }
+[data-theme="dark"] .a-traiter-urg.urg-moyenne { background: #7c2d12; color: #ffedd5; }
+[data-theme="dark"] .a-traiter-urg.urg-basse { background: #365314; color: #ecfccb; }
+[data-theme="dark"] .a-traiter-badge { background: #374151; color: #f3f4f6; }
+[data-theme="dark"] .a-traiter-badge.alerte { background: #78350f; color: #fef3c7; }
+@media (max-width: 600px) { .a-traiter-item { grid-template-columns: 1fr; } }

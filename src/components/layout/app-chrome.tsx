@@ -124,6 +124,7 @@ const PRIMARY_NAV: NavItem[] = [
   { href: "/agenda", label: "Agenda & RDV", icon: IconCalendar },
   { href: "/dossier", label: "Dossier patiente", icon: IconFolder, emoji: "📋" },
   { href: "/rappels", label: "Rappels", icon: IconBell },
+  { href: "/a-traiter", label: "À traiter", icon: IconBell, emoji: "⏰" },
   { href: "/dashboard", label: "Dashboard", icon: IconDashboard, emoji: "📊" },
 ];
 const SECRETARY_HREFS = ["/salle-attente", "/agenda", "/rappels"];
@@ -217,6 +218,7 @@ export function AppChrome({
     if (pathname.startsWith("/dashboard")) return "Dashboard";
     if (pathname.startsWith("/agenda")) return "Agenda & RDV";
     if (pathname.startsWith("/rappels")) return "Rappels";
+    if (pathname.startsWith("/a-traiter")) return "À traiter";
     if (pathname.startsWith("/assist")) return "Hawae";
     if (pathname.startsWith("/scores")) return "Scores cliniques";
     if (pathname.startsWith("/settings")) return "Paramètres";

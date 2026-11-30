@@ -322,3 +322,61 @@ PFDI-20, test à la toux. Les énoncés CDC 2021 du RAG ne portent pas de force 
   absente ; aucune erreur de console hors 503 attendus.
 - Non vérifié : base MongoDB réelle, mobile, mode sombre ; motifs endométriose, infections et cancer vérifiés par les tests
   seulement.
+
+## Incrément 7 (30/11/2026) : écran « À traiter » (boucles ouvertes)
+
+| Fichier | Rôle |
+|---|---|
+| `src/lib/workflow/a-traiter.ts` | Boucles ouvertes à la date du jour, toutes patientes : biologie de grossesse en retard (terme recalculé au jour depuis l'origine retenue, règles HAS 2016 / ANAES 2001 / CNGOF-SFD 2010 déjà en place ; grossesse clôturée ou accouchement validé exclus) ; dépistage du col en retard (même règle que la carte du col, CNGOF 2025 ou HAS 2019) ; examen daté passé sans aucune valeur, conclusion, document ni cliché ; rappel manuel non fait et dépassé. Signal « Aucun contact depuis l'échéance » : ni consultation ni examen daté après la date due (aucun délai arbitraire). RDV à venir au même nom affiché pour information (l'agenda ne relie les RDV que par le nom) |
+| `src/lib/workflow/col.ts` | `echeanceCol` : règle « le dernier examen fait foi » partagée par la carte du col et l'écran |
+| `src/components/a-traiter/a-traiter-client.tsx`, `src/app/(app)/a-traiter/page.tsx` | Écran trié par urgence puis par retard, filtres par type avec effectifs, source et identifiant RAG sur chaque ligne, clic sur la patiente : ouverture du dossier |
+| `app-chrome.tsx`, `command-palette.tsx` | Entrée « À traiter » dans la navigation et la palette (non proposée au rôle secrétaire) |
+| `src/middleware.ts` | `/a-traiter` ajouté au `matcher` : sans cela, la restriction du rôle secrétaire ne s'appliquait pas à cette page (le contrôle de session du layout, lui, s'appliquait) |
+| `tests/workflow-a-traiter.test.mjs` | Biologie en retard et clôture ; col CNGOF et HAS ; examen sans résultat ; absence de contact ; tri, rappels, RDV |
+
+**Choix à valider** :
+- Niveau d'urgence (classement d'organisation, pas un seuil clinique) : examen obligatoire de grossesse en retard et étape
+  CNGOF du col (cytologie anormale) = haute ; examen de grossesse « à proposer » et examen sans résultat = moyenne ;
+  dépistage de routine du col (HAS) = basse ; rappel manuel = son urgence saisie.
+- « Examen prescrit sans résultat » : l'ordonnance ne contient que des médicaments ; l'écran repère donc un examen daté
+  resté vide. Une vraie prescription d'examens serait une évolution de données (proposée, non faite).
+- Une grossesse sans aucune biologie produit une ligne par examen (10 dans le test navigateur) ; un regroupement par
+  patiente est possible si vous le préférez.
+
+### Vérifié (incrément 7)
+
+- 302 tests, types, lint, build de production (3 avertissements antérieurs).
+- Navigateur (dossiers fictifs ; session de démonstration locale, contrôle d'accès restauré ensuite) : 12 boucles (10
+  biologies de grossesse, 1 col HAS en retard de 547 jours, 1 écho sans résultat), tri haute → basse, filtres, mention
+  « Aucun contact depuis l'échéance », clic sur la patiente → dossier ouvert.
+- Non vérifié : rappels manuels dans le navigateur (testés unitairement), base MongoDB réelle, mobile, mode sombre.
+
+## Rapport de fin de phase 2 (30/11/2026)
+
+**Livré** (haouaweb, branche `refonte/workflow-episodes`, commits locaux non poussés depuis `1b633d3`) :
+1. Un épisode gynécologique par motif (12 motifs, ouverture et clôture tracées) — `8337060`.
+2. O-RADS US sourcé ; ADNEX remplacé par le renvoi au calculateur IOTA ; ROMA selon la technique de dosage — `8075d37`,
+   `f3c400e`, `58b02d5`.
+3. Dépistage du col : 17 arbres CNGOF 2025 et échéance de routine HAS 2019 — `8cf8b99`, `b8fea63`.
+4. Saignements : PALM-COEIN, types FIGO des myomes, hystéroscopie et biopsie datées, repères NICE NG88 ; marqueurs
+   germinaux (RCOG GTG 62) — `43edb00`.
+5. Recevabilité contraceptive (OMS MEC 2025, 129 situations × 7 méthodes) et repères ménopause (IMS 2025) — `d847829`.
+6. Repères par motif : endométriose, prolapsus et incontinence, sein, infections, suspicion de cancer ; résidu
+   post-mictionnel daté — `515d4aa`.
+7. Écran « À traiter » — ce commit.
+
+**RAG** (sans dépôt distant) : O-RADS 2020, HAS 2019 col, FIGO 2018, OMS MEC 2025 ajoutés — `1062011`, `cb5db98`,
+`1112ea9`, `b0f78e0` ; 157 documents, 83 tests, évaluation 237/237. Validation clinique des nouveaux documents : non
+encore donnée.
+
+**Aucune donnée supprimée ; évolutions de données additives seulement** : `g_motif_code`, `g_episodes` (incrément 1) ;
+nouvelles analyses gardées dans les examens datés (col, myome, hystéroscopie, AFP, LDH, résidu).
+
+**Écarts et sources manquantes signalés, non tranchés** : POP-Q stade 0 approché, seuil PFDI ≥ 150 et tranches rASRM
+sans source, attribution O-RADS du calculateur « Masse annexielle » locale et « < 1 % » pour O-RADS 1 non sourcé ;
+BI-RADS, #Enzian, Bump 1996, PFDI-20, Moore 2009, ASRM 1997, Higham 1990 (PBAC) absents du RAG.
+
+**Propositions d'évolution de données, en attente de votre accord** : catégories PALM-COEIN retenues par épisode ;
+situations MEC cochées ; prescription d'examens structurée (pour une vraie boucle « prescrit sans résultat »).
+
+**Constat** : en développement, le service worker sert l'ancien JavaScript (sans effet en production, fichiers hachés).
