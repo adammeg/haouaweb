@@ -51,7 +51,19 @@ export const PAYNE_MINIPIERS_2014: SourceRef = {
  * suggestions ne passent pas la porte « pas de source, pas d'affichage » (appliquée à l'interface en phase 1B,
  * score par score, à mesure que les sources sont vérifiées dans le RAG).
  */
+/** ESHRE 2025, stimulation ovarienne : évaluation du risque de forte réponse avant la stimulation (R121, GPP). */
+export const ESHRE_OS_2025_R121: SourceRef = {
+  societe: "ESHRE",
+  document: "Ovarian stimulation for IVF/ICSI (ESHRE guideline 2025)",
+  annee: 2025,
+  section: "R121",
+  ragId: "ESHRE-OS-2025-R121",
+  force: "Good Practice Point",
+  niveauPreuve: "avis d'experts, non gradé",
+};
+
 export const SOURCES_SCORES: Record<string, SourceRef[]> = {
+  OHSS_Risk: [ESHRE_OS_2025_R121],
   GDM_IADPSG: [OMS_DG_2013_R3, OMS_DG_2013_R2],
   miniPIERS: [PAYNE_MINIPIERS_2014],
   Aspirin_PE_ESC: [ESC_2025_ASPIRINE, ESC_2025_T15],
@@ -109,5 +121,5 @@ export const ETAT_SOURCES: Record<string, { statut: StatutSource; note: string }
   POP_Q: { statut: "aucune", note: "Stades de Bump 1996 absents du RAG (NICE NG123 cite le POP-Q sans le définir). Le stade 0 est approché (il exige tous les points à -3)." },
   PFDI_20_Scorer: { statut: "aucune", note: "Calcul des sous-scores (moyenne × 25, total 0-300) conforme à l'usage, mais Barber 2005 est absent du RAG et le seuil « ≥ 150 = élevé » n'a pas de source." },
   POSEIDON: { statut: "aucune", note: "À vérifier en phase 3 (PMA)." },
-  OHSS_Risk: { statut: "aucune", note: "Score local ; à vérifier en phase 3 (PMA)." },
+  OHSS_Risk: { statut: "source_verifiee", note: "Plus de score à points (seuils non sourcés, retirés le 30/11/2026) : repère ESHRE 2025 R121 et conduites en cas de forte réponse attendue (R014, R013, R114, R120, R119)." },
 };

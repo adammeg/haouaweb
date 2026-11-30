@@ -1,5 +1,9 @@
+import type { RepereEshre, ReponseAttendue } from "./eshre-os-2025";
+
 /** Profil PMA collecté (équivalent ivfCollectProfile v50). */
 export interface IvfPatientProfile {
+  /** Catégorie de réponse attendue choisie par le médecin au vu de l'AMH et de la CFA (ESHRE 2025 ; décision du 30/11/2026). */
+  reponseAttendue?: "" | ReponseAttendue;
   age: number | null;
   bmi: number | null;
   dureeInf: number | null;
@@ -71,11 +75,13 @@ export interface OvarianResponseResult {
 }
 
 export interface OhssRiskResult {
-  score: number;
+  /** high : forte réponse attendue ; low : autre catégorie ; unknown : catégorie non choisie. */
   level: string;
   label: string;
   strategy: string;
+  /** Éléments rappelés au médecin, non cotés. */
   factors: string[];
+  sources: RepereEshre[];
 }
 
 export interface IvfProtocolOption {
@@ -83,7 +89,8 @@ export interface IvfProtocolOption {
   icon: string;
   name: string;
   type: string;
-  dose: number;
+  /** Fourchette de dose ESHRE 2025 de la catégorie de réponse attendue, avec sa référence. */
+  dose: string;
   trigger: string;
   strategy: string;
   meds: string[];
@@ -93,6 +100,7 @@ export interface IvfProtocolOption {
   freezeAll: boolean;
   ohssStrategy: string | null;
   recommended?: boolean;
+  sources: RepereEshre[];
 }
 
 export interface IvfCalendarDay {
@@ -115,9 +123,12 @@ export interface IvfAnalysis {
   explanation: string;
   selectedProtocolId?: string;
   createdAt: string;
+  /** Version du moteur (une analyse plus ancienne est recalculée à l'affichage). */
+  version?: string;
 }
 
 export const EMPTY_IVF_PROFILE: IvfPatientProfile = {
+  reponseAttendue: "",
   age: null,
   bmi: null,
   dureeInf: null,

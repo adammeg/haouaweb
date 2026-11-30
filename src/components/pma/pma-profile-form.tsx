@@ -224,15 +224,28 @@ export function PmaProfileForm({
             value={profile.amh}
             onChange={(v) => p("amh", v)}
             step={0.01}
-            hint="Diminuée < 1.2 · Très basse < 0.5"
           />
           <NumField
             label="CFA / AFC"
             value={profile.afc}
             onChange={(v) => p("afc", v != null ? Math.round(v) : null)}
-            hint="Bas < 7 · Très bas < 5"
+          />
+          <SelField
+            label="Réponse attendue (choix du médecin)"
+            value={profile.reponseAttendue ?? ""}
+            onChange={(v) => p("reponseAttendue", v as IvfPatientProfile["reponseAttendue"])}
+            options={[
+              { value: "", label: "À choisir" },
+              { value: "faible", label: "Faible : jusqu'à 300 UI/j (ESHRE 2025, R020)" },
+              { value: "normale", label: "Normale : 150 à 225 UI/j (R016)" },
+              { value: "forte", label: "Forte : 100 à < 150 UI/j, antagoniste (R013, R014)" },
+            ]}
           />
         </div>
+        <p className="pma-field-hint">
+          L&apos;AMH ou la CFA prédisent la réponse (ESHRE 2025, R001) ; l&apos;âge et l&apos;IMC ne la prédisent pas (R002). ESHRE ne
+          chiffre pas de seuil d&apos;AMH ou de CFA pour une forte réponse : la catégorie est choisie par le médecin.
+        </p>
       </div>
     );
   }

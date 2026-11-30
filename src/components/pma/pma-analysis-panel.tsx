@@ -36,22 +36,20 @@ export function PmaAnalysisPanel({ analysis }: { analysis: IvfAnalysis }) {
           <div className="pma-summary-sub">{a.bologna.criteria}/3 critères</div>
         </div>
         <div className="pma-summary-item">
-          <div className="pma-summary-label">Ovocytes attendus</div>
-          <div className="pma-summary-val">
-            {a.response.expectedOocytes != null
-              ? "~" + a.response.expectedOocytes
-              : "?"}
+          <div className="pma-summary-label">Réponse attendue</div>
+          <div className="pma-summary-val" style={{ fontSize: "0.85rem" }}>
+            {a.response.responseType}
           </div>
-          <div className="pma-summary-sub">par ponction</div>
+          <div className="pma-summary-sub">AMH ou CFA (ESHRE 2025, R001)</div>
         </div>
         <div className="pma-summary-item">
-          <div className="pma-summary-label">Risque OHSS</div>
+          <div className="pma-summary-label">Forte réponse / SHO</div>
           <div className="pma-summary-val" style={{ fontSize: "0.85rem" }}>
             <span className={"pma-ohss-badge " + a.ohss.level}>
               {a.ohss.label}
             </span>
           </div>
-          <div className="pma-summary-sub">Score {a.ohss.score}/12</div>
+          <div className="pma-summary-sub">Évaluation avant stimulation (R121)</div>
         </div>
       </div>
 
@@ -96,17 +94,21 @@ export function PmaAnalysisPanel({ analysis }: { analysis: IvfAnalysis }) {
               {a.response.responseType}
             </div>
             {/* Pas de pronostic de succès affiché avant validation sur les données du projet (Hawae Predict). */}
-            {a.ohss.factors.length > 0 ? (
-              <div className="mt-2.5">
-                <div className="pma-hawae-label">Facteurs OHSS</div>
-                <p className="text-[0.7rem] text-[var(--ink-mid)] leading-relaxed">
-                  {a.ohss.factors.join(" · ")}
-                </p>
-                <p className="text-[0.7rem] font-bold text-[var(--teal)] mt-1">
-                  {a.ohss.strategy}
-                </p>
-              </div>
-            ) : null}
+            <div className="mt-2.5">
+              {a.ohss.factors.length > 0 ? (
+                <>
+                  <div className="pma-hawae-label">À prendre en compte (non coté)</div>
+                  <p className="text-[0.7rem] text-[var(--ink-mid)] leading-relaxed">{a.ohss.factors.join(" · ")}</p>
+                </>
+              ) : null}
+              <ul className="mt-1 text-[0.7rem] leading-relaxed">
+                {(a.ohss.sources ?? []).map((s) => (
+                  <li key={s.ragId}>
+                    {s.texte} <span className="text-[var(--ink-mid)]">({s.ragId} : {s.force})</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
 

@@ -53,26 +53,10 @@ export function PmaProtocolGrid({
             <div className="pma-card-title">💉 Posologie personnalisée</div>
           </div>
           <div className="pma-dose-box">
+            <DoseRow label="Dose de départ" value={recProto.dose} />
+            <DoseRow label="En cours de stimulation" value="Pas d'ajustement de dose (ESHRE 2025, R043)" />
             <DoseRow
-              label="Dose de départ"
-              value={
-                recProto.dose > 0
-                  ? recProto.dose + " UI/j"
-                  : "Naturel (voir protocole)"
-              }
-            />
-            <DoseRow
-              label="Adaptation"
-              value={
-                (analysis.poseidon.group ?? 0) >= 3
-                  ? "Step-up prudent (réserve basse)"
-                  : analysis.response.responseType.includes("Hyper")
-                    ? "Step-down si E2 > 2500 pg/mL"
-                    : "Maintien ou step-up à J8"
-              }
-            />
-            <DoseRow
-              label="Risque OHSS"
+              label="Forte réponse / SHO"
               value={
                 <span className={"pma-ohss-badge " + analysis.ohss.level}>
                   {analysis.ohss.label}
@@ -81,12 +65,7 @@ export function PmaProtocolGrid({
             />
             <DoseRow
               label="Trigger prévu"
-              value={
-                analysis.ohss.level === "high" ||
-                analysis.ohss.level === "critical"
-                  ? "Agoniste GnRH + Freeze-all obligatoire"
-                  : "hCG (Ovitrelle 250µg) si OHSS non critique"
-              }
+              value={recProto.trigger}
             />
           </div>
         </div>
@@ -121,8 +100,7 @@ function ProtocolCard({
       <div className="pma-protocol-type">{proto.type}</div>
       <div className="pma-protocol-name">{proto.name}</div>
       <div className="pma-protocol-detail">
-        <strong>Dose :</strong>{" "}
-        {proto.dose > 0 ? proto.dose + " UI/j" : "Naturel"}
+        <strong>Dose :</strong> {proto.dose}
         <br />
         <strong>Trigger :</strong> {proto.trigger}
         <br />
@@ -131,6 +109,11 @@ function ProtocolCard({
       <p className="mt-2 rounded-md bg-[#eff6ff] px-2 py-1.5 text-[0.65rem] font-semibold leading-snug text-[#1e40af]">
         ℹ️ {proto.indication}
       </p>
+      {(proto.sources ?? []).length ? (
+        <p className="mt-1 text-[0.6rem] leading-snug text-[var(--ink-mid)]">
+          Sources : {(proto.sources ?? []).map((s) => `${s.ragId.replace("ESHRE-OS-2025-", "ESHRE 2025 ")} (${s.force.split(" - ")[0]})`).join(" ; ")}
+        </p>
+      ) : null}
       <div className="pma-protocol-tags">
         {proto.meds.map((m) => (
           <span key={m} className="pma-protocol-tag">
@@ -157,7 +140,7 @@ function ChosenProtocol({ proto }: { proto: IvfProtocolOption }) {
         {proto.icon} {proto.name}
       </p>
       <p className="mt-1 text-xs leading-relaxed text-[var(--ink-mid)]">
-        Dose : <strong>{proto.dose > 0 ? proto.dose + " UI/j" : "Naturel"}</strong>
+        Dose : <strong>{proto.dose}</strong>
         {" · "}Trigger : <strong>{proto.trigger}</strong>
         {proto.freezeAll ? " · 🧊 Freeze-all obligatoire" : ""}
       </p>

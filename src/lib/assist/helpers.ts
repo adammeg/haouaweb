@@ -13,7 +13,7 @@ export function scoreOut(
   meta: Record<string, unknown> = {},
   disclaimer = "",
 ): ScoreOutput {
-  const heuristics = ["HAWAE_IVF_Prognosis", "OHSS_Risk", "FGR_Staging"];
+  const heuristics = ["HAWAE_IVF_Prognosis", "FGR_Staging"];
   const heuristic = heuristics.includes(name);
   return {
     score_name: name,

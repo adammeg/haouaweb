@@ -5,7 +5,7 @@ import {
   listIvfCyclesForDoctor,
   upsertIvfRecord,
 } from "@/lib/db/ivf-repository";
-import { analyzeIVF, selectProtocol } from "@/lib/pma/ivf-engine";
+import { analyseAJour, analyzeIVF, selectProtocol } from "@/lib/pma/ivf-engine";
 import { ivfProfileFromPatient } from "@/lib/pma/ivf-profile-mapper";
 import type { IvfAnalysis, IvfPatientProfile } from "@/lib/pma/ivf-types";
 import type { PatientSnapshot } from "@/types/domain";
@@ -33,10 +33,12 @@ export async function loadIvfBundle(doctorId: string, patientId: string) {
     ? ivfProfileFromPatient(patient)
     : null;
 
+  const profile = record?.profile ?? profileFromDossier;
   return {
     patient,
-    profile: record?.profile ?? profileFromDossier,
-    analysis: record?.analysis ?? null,
+    profile,
+    // Une analyse enregistrée par une version antérieure du moteur est recalculée pour l'affichage (rien n'est réécrit).
+    analysis: analyseAJour(record?.analysis ?? null, profile, patientId),
     cycles: record?.cycles ?? [],
     updatedAt: record?.updatedAt.toISOString() ?? null,
   };
@@ -80,7 +82,8 @@ export async function runIvfProtocolSelect(
 ) {
   const record = await getIvfRecord(doctorId, patientId);
   if (!record?.analysis) throw new Error("analysis_required");
-  const analysis = selectProtocol(record.analysis, protocolId, record.profile);
+  const base = analyseAJour(record.analysis, record.profile, patientId) ?? record.analysis;
+  const analysis = selectProtocol(base, protocolId, record.profile);
   const updatedAt = await upsertIvfRecord(doctorId, patientId, { analysis });
   void ingestPatientById(doctorId, patientId).catch((err) =>
     console.error("[training] ivf protocol ingest", err),
