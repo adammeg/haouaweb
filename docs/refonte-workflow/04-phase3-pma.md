@@ -378,7 +378,7 @@ donnée par le médecin et consignée (commit RAG `2b65d68`).
 **Bologne** : le PDF fourni est une revue, pas le consensus original : Younis, Ben-Ami, Ben-Shlomo, J Ovarian Res
 2015;8:76 (CC BY 4.0), qui cite les critères de l'ESHRE (Ferraretti 2011). Commit RAG `bd18878`, 162 documents : 4 énoncés
 VERIFIED (texte sur pdftotext ; symboles ≤, ≥, > vérifiés sur PDFium, car pdftotext les perd), 4 témoins négatifs
-rejetés. Validation clinique de ce document : non encore donnée.
+rejetés. Validation clinique donnée par le médecin le 30/11/2026 (commit RAG `4449190`).
 
 Écarts soumis au médecin et décisions du 30/11/2026 :
 
@@ -401,8 +401,8 @@ rejetés. Validation clinique de ce document : non encore donnée.
 **Changement de comportement à noter** : une patiente qui était « Bologne + » seulement grâce à une chirurgie ovarienne ou
 une endométriose III-IV n'a plus ce critère tant que le médecin n'a pas coché la case.
 
-**Hors source, laissé en place** : le champ calculé `extremePor` (AMH < 0,5 ng/mL) n'est affiché nulle part ; il pourra
-être retiré sur décision.
+**Hors source, conservé** : le champ calculé `extremePor` (AMH < 0,5 ng/mL), affiché nulle part, est laissé en place
+(décision du médecin du 30/11/2026).
 
 ### Vérifié
 
