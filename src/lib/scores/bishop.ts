@@ -26,34 +26,24 @@ export const BISHOP_DEFAULT: BishopInput = {
   haut: 0,
 };
 
+/** Seuil de NICE NG207 (configuration, vérifié contre le RAG par les tests). */
+export const BISHOP_SEUIL_NICE = 6;
+
+/**
+ * Conduite selon NICE NG207 (2021), alignée le 30/11/2026 sur décision du médecin : un seul seuil (≤ 6 / > 6). La grille
+ * de cotation (0 à 13) n'est pas dans le RAG.
+ */
 export function calcBishop(input: BishopInput): ScoreResult {
   const score = input.dil + input.eff + input.cons + input.pos + input.haut;
-  let level: ScoreResult["level"];
-  let label: string;
-  let interpretation: string;
-  if (score >= 9) {
-    level = "low";
-    label = "Col très favorable";
-    interpretation = `<strong>Col très favorable ✅ (${score}/13)</strong><br>Déclenchement du travail très probable de succès. Ocytocine seule suffisante.`;
-  } else if (score >= 7) {
-    level = "low";
-    label = "Col favorable";
-    interpretation = `<strong>Col favorable ✅ (${score}/13)</strong><br>Déclenchement du travail recommandable. Bon taux de succès attendu.`;
-  } else if (score >= 5) {
-    level = "medium";
-    label = "Col moyennement favorable";
-    interpretation = `<strong>Col moyennement favorable ⚠️ (${score}/13)</strong><br>Maturation cervicale préalable conseillée (prostaglandines / ballonnet).`;
-  } else {
-    level = "high";
-    label = "Col défavorable";
-    interpretation = `<strong>Col défavorable ❌ (${score}/13)</strong><br>Maturation cervicale indispensable avant déclenchement. Risque élevé d'échec sans préparation.`;
-  }
+  const defavorable = score <= BISHOP_SEUIL_NICE;
   return {
     value: `${score} / 13`,
     raw: score,
     max: 13,
-    level,
-    label,
-    interpretation,
+    level: defavorable ? "medium" : "low",
+    label: defavorable ? `Score ≤ ${BISHOP_SEUIL_NICE}` : `Score > ${BISHOP_SEUIL_NICE}`,
+    interpretation: defavorable
+      ? `<strong>Score ≤ ${BISHOP_SEUIL_NICE} (${score}/13)</strong><br>Déclenchement par dinoprostone (comprimé vaginal, gel vaginal ou dispositif vaginal à libération contrôlée) ou misoprostol oral à faible dose (25 µg) (NICE NG207, 1.3.7, recommandation forte). Méthode mécanique (ballonnet, dilatateur osmotique) à envisager si les méthodes pharmacologiques ne conviennent pas (risque d'hypercinésie, césarienne antérieure) ou au choix de la patiente (1.3.8, conditionnelle).`
+      : `<strong>Score > ${BISHOP_SEUIL_NICE} (${score}/13)</strong><br>Déclenchement par amniotomie et perfusion intraveineuse d'ocytocine (NICE NG207, 1.3.9, recommandation forte).`,
   };
 }

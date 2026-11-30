@@ -13,7 +13,7 @@ test("every calculator card shows its source status; every status is used", () =
   const utilises = new Set();
   for (const [f, src] of fichiers) {
     const shells = (src.match(/<ScoreShell\b/g) ?? []).length;
-    const ids = [...src.matchAll(/(?:sourceId|<SourceCalculateur id)="([a-z]+)"/g)].map((m) => m[1]);
+    const ids = [...src.matchAll(/(?:sourceId|<SourceCalculateur id)="([a-z_]+)"/g)].map((m) => m[1]);
     ids.forEach((i) => utilises.add(i));
     assert.ok(ids.length >= shells, `${f}: a ScoreShell without sourceId`);
     for (const i of ids) assert.ok(i in SOURCES_CALCULATEURS, `${f}: unknown id ${i}`);
@@ -24,9 +24,9 @@ test("every calculator card shows its source status; every status is used", () =
   assert.deepEqual([...utilises].sort(), Object.keys(SOURCES_CALCULATEURS).sort());
 });
 
-test("no calculator claims a verified source; every cited RAG unit exists", () => {
+test("a verified or partial source cites RAG units that exist", () => {
   for (const [id, e] of Object.entries(SOURCES_CALCULATEURS)) {
-    assert.notEqual(e.statut, "source_verifiee", `${id}: no calculator is fully sourced yet`);
+    if (e.statut === "source_verifiee") assert.ok(e.ragIds?.length, `${id}: verified without RAG units`);
     for (const r of e.ragIds ?? []) assert.ok(unit(r), `${id}: ${r}`);
     if (e.statut === "ecart") assert.ok(e.ragIds?.length, `${id}: a discrepancy must cite the source it differs from`);
   }

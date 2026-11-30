@@ -96,3 +96,25 @@ O-RADS US 2020 ; la carte cite « ACR 2022 ») ; RPM (sulfate de magnésium, exp
   types, lint, build de production.
 - Navigateur (session de démonstration locale, contrôle d'accès restauré) : les 19 onglets de la page « Scores »
   affichent leur état (4 orange, 15 gris), aucune erreur de console.
+
+### Décisions du 30/11/2026 sur les écarts, et réalisation
+
+| Calculateur | Décision | Réalisé |
+|---|---|---|
+| Bishop | Aligner sur NICE NG207 | Deux issues (≤ 6 / > 6) avec le texte et la force NICE (1.3.7 forte, 1.3.8 conditionnelle, 1.3.9 forte) ; grille de cotation inchangée, signalée sans source |
+| GEU | Aligner sur NICE NG126 | Instabilité (1.4.1), grossesse intra-utérine (1.15.1, 1.7.5), localisation indéterminée selon l'évolution de la βhCG à 48 h (1.8.5 à 1.8.9), expectative (1.14.1 à 1.14.3), méthotrexate (1.15.1, 1.15.4), choix méthotrexate ou chirurgie (1.15.3), chirurgie (1.15.2). Deux réglages ajoutés au calculateur (pas au dossier) : douleur (aucune, non significative, significative) et « peut revenir pour le suivi », **non coché par défaut** (sans suivi, NICE propose la chirurgie). Posologie du méthotrexate affichée « non sourcée » |
+| RPM | Garder le CNGOF 2018, avec la mention | Mention complétée ; CNGOF 2018 à ajouter au RAG quand le PDF sera fourni |
+| CTG | Laisser le choix au médecin | Sélecteur « Référentiel » dans la carte : FIGO 2015 (par défaut, comportement inchangé, « non sourcé ») ou NICE NG229 (« source vérifiée ») : 4 caractéristiques blanches, orange ou rouges (1.4.12, 1.4.15, 1.4.18, 1.4.24), synthèse (1.4.32), conduite (1.5.4 à 1.5.7). Les choix reprennent les catégories de NICE mot pour mot. L'onglet s'appelle désormais « CTG » |
+
+| Fichier | Rôle |
+|---|---|
+| `src/lib/scores/bishop.ts`, `geu.ts` | Conduites alignées ; seuils en constantes (`BISHOP_SEUIL_NICE`, `GEU_NICE`) |
+| `src/lib/scores/ctg-nice.ts` | Catégorisation NICE NG229 |
+| `src/components/scores/ctg-score.tsx`, `geu-score.tsx`, `score-tabs.tsx` | Choix du référentiel ; réglages douleur et suivi ; libellé de l'onglet |
+| `src/lib/scores/sources-calculateurs.ts` | États mis à jour (`ctg_figo`, `ctg_nice`) |
+| `tests/calculateurs-nice.test.mjs` | Seuils confrontés au texte du RAG ; bornes (5 000 et 35 mm inclus) ; chaque issue et sa recommandation |
+
+**Vérifié** : 346 tests, types, lint, build de production. Navigateur (session de démonstration locale, contrôle d'accès
+restauré) : CTG par défaut en FIGO 2015, bascule en NICE (bandeau vert), tracé à 140 bpm normal puis pathologique avec
+des décélérations tardives (conduite 1.5.7) ; Bishop « Score ≤ 6 » ; GEU à 800 UI/L, masse de 20 mm : chirurgie sans
+suivi possible, méthotrexate proposé une fois le suivi coché.

@@ -5,6 +5,7 @@ import {
   calcGEU,
   GEU_DEFAULT,
   type GEUInput,
+  type GeuDouleur,
   type GeuHemody,
   type GeuMasse,
   type GeuSiu,
@@ -25,8 +26,8 @@ export function GEUScore() {
   return (
     <ScoreShell sourceId="geu"
       title="⚠️ GEU"
-      tag="ACOG · CNGOF"
-      description="Grossesse extra-utérine — critères MTX vs chirurgie."
+      tag="NICE NG126"
+      description="Grossesse extra-utérine — expectative, méthotrexate ou chirurgie (NICE NG126, 2026)."
       result={result}
     >
       <ScoreCriterion label="βhCG J0 (UI/L)">
@@ -78,6 +79,27 @@ export function GEUScore() {
           <option value="instable">Instable</option>
           <option value="choc">Choc</option>
         </select>
+      </ScoreCriterion>
+      <ScoreCriterion label="Douleur">
+        <select
+          className={SELECT_CLS}
+          value={input.douleur}
+          onChange={(e) => patch("douleur", e.target.value as GeuDouleur)}
+        >
+          <option value="aucune">Aucune</option>
+          <option value="non_significative">Non significative</option>
+          <option value="significative">Significative</option>
+        </select>
+      </ScoreCriterion>
+      <ScoreCriterion label="Suivi">
+        <label className="flex items-center gap-2 text-sm">
+          <input
+            type="checkbox"
+            checked={input.suiviPossible}
+            onChange={(e) => patch("suiviPossible", e.target.checked)}
+          />
+          Peut revenir pour le suivi
+        </label>
       </ScoreCriterion>
       <ScoreCriterion label="Surface corporelle (m²)">
         <ScoreInput value={input.bodySurface} onChange={(v) => patch("bodySurface", v)} min={1} max={3} step={0.01} />

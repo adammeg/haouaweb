@@ -16,7 +16,7 @@ export function SourceCalculateur({ id }: { id: IdCalculateur }) {
     etat.statut === "source_verifiee"
       ? "Source vérifiée dans le RAG : "
       : etat.statut === "ecart"
-        ? "Partiellement sourcé, écarts avec la source : "
+        ? "Partiellement sourcé : "
         : etat.statut === "hors_rag"
           ? "Hors RAG : "
           : "Non sourcé : ";
