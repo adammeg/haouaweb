@@ -2,6 +2,9 @@
 
 Texte validé par le médecin le 30/11/2026 (phase 1A, § 7), version `predict-patiente-2026-11-30`.
 
+**Statut (30/11/2026)** : mise en œuvre non retenue pour l'instant, à la demande du médecin. Rien n'est codé ; en attendant,
+seul le réglage du médecin contrôle l'apprentissage, comme avant.
+
 ## 1. Existant
 
 Trois chemins font entrer des données de dossier dans l'apprentissage, tous soumis aujourd'hui au seul réglage **du
