@@ -17,6 +17,7 @@ import { CommandPalette } from "@/components/layout/command-palette";
 import { NotificationBell } from "@/components/layout/notification-bell";
 import { useModulesWorkspace } from "@/stores/modules-store";
 import { todayIso } from "@/lib/waiting-room/utils";
+import { RaccourcisClavier } from "@/components/layout/raccourcis-clavier";
 
 function IconWaiting(props: SVGProps<SVGSVGElement>) {
   return (
@@ -508,6 +509,11 @@ export function AppChrome({
         onOpenChange={setSearchOpen}
         secretary={doctor.role === "secretary"}
         onNewPatient={openNewPatient}
+      />
+      <RaccourcisClavier
+        secretaire={doctor.role === "secretary"}
+        dossierOuvert={!!draft && pathname.startsWith("/dossier")}
+        onSauvegarder={() => saveDraft()}
       />
       <NewPatientModal
         open={newPatientOpen}

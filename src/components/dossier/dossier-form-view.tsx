@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useHawaeStore } from "@/stores/hawae-store";
+import { EVENEMENT_DOSSIER } from "@/lib/raccourcis";
 import { useModulesStore, useModulesWorkspace } from "@/stores/modules-store";
 import { EMPTY_PATIENTS_MAP } from "@/lib/empty-stable";
 import { addPatientToWaitingQueue } from "@/lib/waiting-room/register-arrival";
@@ -96,6 +97,22 @@ export function DossierFormView({
     const last = lastTabs.current[id];
     onTab(target.tabs.some((t) => t.id === last) ? last! : target.tabs[0]!.id);
   }
+
+  // Raccourcis clavier du dossier (phase 4, incrément 6) : « o » ordonnance, « 1 » à « 4 » étapes.
+  const raccourci = useRef<(c: string) => void>(() => undefined);
+  raccourci.current = (c: string) => {
+    if (c === "ordonnance") onOpenOrdonnance?.();
+    const n = /^etape-(\d)$/.exec(c);
+    if (n) {
+      const cible = stages[Number(n[1]) - 1];
+      if (cible) openStage(cible.id);
+    }
+  };
+  useEffect(() => {
+    const ecoute = (e: Event) => raccourci.current((e as CustomEvent<string>).detail);
+    window.addEventListener(EVENEMENT_DOSSIER, ecoute);
+    return () => window.removeEventListener(EVENEMENT_DOSSIER, ecoute);
+  }, []);
 
   function moveTab(e: React.KeyboardEvent) {
     const n = stage.tabs.length;

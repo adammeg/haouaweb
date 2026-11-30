@@ -256,3 +256,35 @@ validé ses valeurs ; un examen saisi à la main compte comme validé.
 - Navigateur (dossier fictif, supprimé ensuite ; session de démonstration locale, contrôle d'accès restauré) : boucle
   « Résultat importé à valider (1) » dans « À traiter » et dans l'en-tête ; « Valider » → « validées le 30/11/2026 par
   Dr Démo », la boucle disparaît ; valeur modifiée ensuite → de nouveau « À valider ».
+
+## Incrément 6 (30/11/2026) : raccourcis clavier et aide « ? »
+
+Aucune donnée ajoutée. Règles : aucune touche seule n'agit pendant la saisie (champ, liste, zone de texte) ni quand une
+fenêtre est ouverte ; pas de Alt + lettre (réservé au navigateur sous Windows) ; la secrétaire n'a que ses écrans.
+
+| Touches | Action |
+|---|---|
+| `?` | Aide des raccourcis (adaptée au rôle) |
+| `Ctrl+K` | Recherche (existant) |
+| `g` puis `s`, `a`, `r`, `t`, `d`, `c`, `h`, `b` | Salle d'attente, agenda, rappels, À traiter, dossiers, scores, Hawae, tableau de bord (la séquence expire après 1,5 s) |
+| `Ctrl+S` (ou ⌘S) | Enregistrer le dossier ouvert, même pendant la saisie (médecin) |
+| `o` | Ordonnance (dossier ouvert) |
+| `1` à `4` | Étapes du dossier : Consultation, Décision, Documents, Suivi |
+
+| Fichier | Rôle |
+|---|---|
+| `src/lib/raccourcis.ts` | Table des raccourcis, interprétation d'une touche, détection de la saisie, aide par rôle |
+| `src/components/layout/raccourcis-clavier.tsx`, `app-chrome.tsx`, `src/styles/ux.css` | Écoute globale, navigation, enregistrement, fenêtre d'aide |
+| `src/components/dossier/dossier-form-view.tsx` | Ordonnance et étapes par événement |
+| `tests/raccourcis.test.mjs` | Séquence « g », saisie, fenêtre ouverte, Alt, Ctrl+S, rôle secrétaire, aide |
+
+### Vérifié (incrément 6)
+
+- 371 tests, types, lint, build de production.
+- Navigateur, avec de vraies frappes clavier (session de démonstration locale, contrôle d'accès restauré) : `g` `t` →
+  À traiter ; `g` `d` → dossiers ; `4` → étape Suivi ; `o` → ordonnance ; `1` sans effet tant que l'ordonnance est
+  ouverte ; `o` tapé dans le motif écrit la lettre sans ouvrir l'ordonnance ; `Ctrl+S` dans ce champ enregistre le
+  dossier ; aucune erreur de console.
+- **Limite de l'outil de test** : la frappe simulée de « ? » (Maj+/) arrive vide dans le navigateur ; l'aide a été
+  vérifiée avec un événement « ? ». Sur un vrai clavier, le navigateur fournit « ? » quelle que soit la disposition
+  (Maj+, en AZERTY), et c'est ce caractère que lit le code.
