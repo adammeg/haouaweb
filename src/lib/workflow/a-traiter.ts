@@ -11,10 +11,10 @@ import { echeanceCol } from "./col";
 import { termeA } from "./terme";
 import { statutPrescription } from "./prescriptions";
 import { bouclesPma } from "./pma-boucles";
-import { BIO_PANELS, ECHO_PANELS } from "@/lib/dossier/examens";
+import { BIO_PANELS, ECHO_PANELS, resultatAValider } from "@/lib/dossier/examens";
 
 export type Urgence = "haute" | "moyenne" | "basse";
-export type TypeBoucle = "bio_grossesse" | "col" | "pma" | "prescription" | "examen_sans_resultat" | "rappel";
+export type TypeBoucle = "bio_grossesse" | "col" | "pma" | "prescription" | "examen_sans_resultat" | "resultat_a_valider" | "rappel";
 
 export type Boucle = {
   id: string;
@@ -40,6 +40,7 @@ export const LIBELLE_TYPE: Record<TypeBoucle, string> = {
   pma: "Parcours PMA",
   prescription: "Examen prescrit sans résultat",
   examen_sans_resultat: "Examen sans résultat",
+  resultat_a_valider: "Résultat importé à valider",
   rappel: "Rappel en retard",
 };
 
@@ -142,6 +143,19 @@ export function bouclesPatiente(d: PatientSnapshot, historique: ConsultationEntr
       echeance: e.date,
       urgence: "moyenne",
       source: "Examen daté du dossier",
+    }));
+  }
+
+  // 5. Examen importé (PDF, photo, lecture automatique) dont le médecin n'a pas encore validé les valeurs.
+  for (const e of d.examens ?? []) {
+    if (!resultatAValider(e)) continue;
+    out.push(base({
+      id: `${d.id}-valider-${e.id}`,
+      type: "resultat_a_valider",
+      libelle: `${[...BIO_PANELS, ...ECHO_PANELS].find((p) => p.id === e.panel)?.label ?? (e.kind === "echo" ? "Échographie" : "Bilan")} du ${e.date}${e.documentName ? ` (« ${e.documentName} »)` : ""} : valeurs importées à valider`,
+      echeance: (e.createdAt ?? e.date).slice(0, 10),
+      urgence: "moyenne",
+      source: "Examen importé du dossier",
     }));
   }
   return out;

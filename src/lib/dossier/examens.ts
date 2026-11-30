@@ -539,6 +539,16 @@ export function newExamId(): string {
   return `ex_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
 }
 
+/** Examen importé dont les valeurs n'ont pas encore été validées (un examen saisi à la main compte comme validé). */
+export const resultatAValider = (e: ExamEntry) => e.origin === "import" && !e.valideLe;
+
+/** Valide les valeurs d'un examen importé (rien d'autre n'est modifié). */
+export function validerExamen(d: PatientSnapshot, id: string, par: string, at = new Date()): Partial<PatientSnapshot> | null {
+  const e = (d.examens ?? []).find((x) => x.id === id);
+  if (!e || !resultatAValider(e)) return null;
+  return { examens: (d.examens ?? []).map((x) => (x.id === id ? { ...x, valideLe: at.toISOString(), validePar: par } : x)) };
+}
+
 export function saveExam(d: PatientSnapshot, exam: ExamEntry, at = new Date()): Partial<PatientSnapshot> {
   const clean: ExamEntry = {
     ...exam,

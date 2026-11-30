@@ -86,6 +86,18 @@ export function decisionsAudit(doctorId: string, d: PatientSnapshot): EntreeJour
       });
     }
   }
+  for (const e of d.examens ?? []) {
+    if (e.origin !== "import" || !e.valideLe) continue;
+    out.push({
+      _id: `audit-validation-${e.id}-${e.valideLe}`,
+      at: e.valideLe,
+      acteur,
+      action: "decision",
+      entite: patient,
+      patientId: d.id,
+      changements: [{ champ: "examen.valide", avant: `${e.kind}:${e.panel ?? ""}:${e.date}`, apres: e.validePar ?? null }],
+    });
+  }
   for (const p of d.examensPrescrits ?? []) {
     if (!p.annuleLe) continue;
     out.push({
@@ -140,6 +152,10 @@ const dateFr = (v: unknown) => {
 export function lignesEntree(e: Pick<EntreeAudit, "changements">): string[] {
   return e.changements.map(({ champ, avant, apres }) => {
     if (champ === "pma.issue") return `Issue du cycle : ${ISSUES_PMA[String(apres)] ?? court(apres)}`;
+    if (champ === "examen.valide") {
+      const [, panel, date] = String(avant).split(":");
+      return `Valeurs importées validées : ${panelById(panel)?.label ?? "examen"} du ${dateFr(date)}${apres ? ` (${court(apres)})` : ""}`;
+    }
     if (champ === "prescription.annulee") {
       const panel = String(avant).split(":")[1] ?? "";
       return `Prescription annulée : ${panelById(panel)?.label ?? panel}`;

@@ -353,3 +353,7 @@ span.a-traiter-patiente { text-decoration: none; cursor: default; }
 [data-theme="dark"] .pb-next-tag { background: rgb(255 255 255 / 0.08); color: #d1d5db; }
 [data-theme="dark"] .pb-next.haute .pb-next-tag { background: rgb(239 68 68 / 0.18); color: #fca5a5; }
 [data-theme="dark"] .pb-next.moyenne .pb-next-tag { background: rgb(234 88 12 / 0.18); color: #fdba74; }
+
+/* Phase 4, incrément 5 : examen importé à valider. */
+.exam-a-valider { display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; background: #fff7ed; color: #9a3412; }
+[data-theme="dark"] .exam-a-valider { background: rgb(234 88 12 / 0.18); color: #fdba74; }

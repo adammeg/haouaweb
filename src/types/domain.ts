@@ -700,6 +700,9 @@ export type ExamEntry = {
   documentName?: string;
   /** Clichés joints (module Documents). */
   imageIds?: string[];
+  /** Examen importé (origin « import ») : date et auteur de la validation des valeurs par le médecin (phase 4). */
+  valideLe?: string;
+  validePar?: string;
   createdAt?: string;
   updatedAt?: string;
 };

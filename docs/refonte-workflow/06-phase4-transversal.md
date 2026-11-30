@@ -223,3 +223,36 @@ Aucun seuil clinique nouveau (pas de trimestres, faute de bornes vérifiées dan
   « β-hCG » et action « aucune β-hCG reçue ni prescrite » ; épisode « Saignements anormaux » avec la NFS attendue ;
   aucune ligne pour un dossier sans épisode ni boucle. Défaut corrigé pendant la vérification : l'étape suivante
   désignait la première étape non saisie au lieu de celle qui suit la dernière saisie.
+
+## Incrément 5 (30/11/2026) : résultats importés à valider
+
+Évolution de données additive approuvée le 30/11/2026 : `valideLe` et `validePar` sur l'examen daté (`ExamEntry`).
+Un examen importé (lecture d'un PDF ou d'une photo, `origin: "import"`) reste « à valider » tant que le médecin n'a pas
+validé ses valeurs ; un examen saisi à la main compte comme validé.
+
+- Formulaire d'un examen importé : « Valider et enregistrer » (bouton principal) à côté de « Enregistrer ».
+- Liste des examens : pastille « À valider » et bouton « Valider » ; une fois validé, « Valeurs importées validées le …
+  par … » (nom de l'utilisateur courant).
+- Modifier une valeur, la date ou la conclusion d'un examen importé déjà validé retire la validation (message affiché
+  dans le formulaire).
+- « À traiter » : nouveau type « Résultat importé à valider » (urgence moyenne, classement d'organisation), échéance =
+  date d'import ; visible aussi comme prochaine action dans l'en-tête du dossier.
+- Journal d'audit : chaque validation est une décision (« Valeurs importées validées : βhCG du 20/11/2026 (Dr …) ») ;
+  une nouvelle validation après modification crée une nouvelle entrée.
+
+| Fichier | Rôle |
+|---|---|
+| `src/types/domain.ts` | `valideLe`, `validePar` (additifs) |
+| `src/lib/dossier/examens.ts` | `resultatAValider`, `validerExamen` |
+| `src/lib/workflow/a-traiter.ts`, `src/components/a-traiter/a-traiter-client.tsx` | Boucle et texte d'introduction |
+| `src/components/dossier/exams-card.tsx`, `src/styles/ux.css` | Validation dans le formulaire et la liste |
+| `src/lib/workflow/journal.ts` | Validation journalisée |
+| `tests/resultats-a-valider.test.mjs` | État, validation, boucle, journal |
+
+### Vérifié (incrément 5)
+
+- 365 tests (le fichier vocal sensible à la charge a échoué une fois, puis réussi 3 fois seul et en suite complète),
+  types, lint, build de production.
+- Navigateur (dossier fictif, supprimé ensuite ; session de démonstration locale, contrôle d'accès restauré) : boucle
+  « Résultat importé à valider (1) » dans « À traiter » et dans l'en-tête ; « Valider » → « validées le 30/11/2026 par
+  Dr Démo », la boucle disparaît ; valeur modifiée ensuite → de nouveau « À valider ».
