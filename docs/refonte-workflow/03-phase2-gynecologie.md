@@ -382,3 +382,29 @@ situations MEC cochées ; prescription d'examens structurée (pour une vraie bou
 **Constat** : en développement, le service worker sert l'ancien JavaScript (sans effet en production, fichiers hachés).
 
 **Validation** : phase 2 validée par le médecin le 30/11/2026 (« Oui, pousse et valide ») ; branche poussée jusqu'à `93ecb19`.
+
+## Après validation (30/11/2026) : évolutions de données approuvées et validation clinique
+
+**Validation clinique** des 4 documents du lot gynécologie (O-RADS 2020, HAS 2019 col, FIGO 2018, OMS MEC 2025) donnée
+par le médecin le 30/11/2026 et consignée dans `clinical_review.json` (commit RAG `3b11e2c`) ; bundle réexporté.
+
+**Évolutions de données approuvées le 30/11/2026, toutes additives (rien n'est supprimé ni renommé)** :
+
+| Champ | Rôle |
+|---|---|
+| `EpisodeGynMotif.palmCoein?: string[]` | Catégories PALM-COEIN retenues par le médecin sur l'épisode « saignements » ouvert (P, A, LSM, LO, M, C, O, E, I, N) ; cases à cocher dans le sous-onglet Saignements, catégories suggérées par les examens signalées ; recopiées dans les données de l'épisode dérivé (`g_palm_coein`) |
+| `g_mec?: { situations, ecartees, le }` | Situations OMS MEC 2025 retenues et suggestions écartées, conservées d'une consultation à l'autre (avant : à l'écran seulement) |
+| `examensPrescrits?: ExamenPrescrit[]` | Examen prescrit (biologie ou imagerie, bilan, date de prescription, date de résultat attendue facultative, annulation datée sans effacement). Fermé automatiquement par un examen daté du même bilan, avec un résultat, à partir de la date de prescription. Bloc « Prescrire » sur chaque carte d'examens ; type « Examen prescrit sans résultat » dans « À traiter » après la date attendue (aucun délai imposé par l'application) |
+
+Fichiers : `src/types/domain.ts`, `src/lib/workflow/saignements.ts`, `contraception.ts`, `prescriptions.ts`, `a-traiter.ts`,
+`derive-core.ts` (`examensPrescrits` traité comme `examens`), `gyn-sua-card.tsx`, `gyn-contraception-card.tsx`,
+`exam-prescriptions.tsx`, `exams-card.tsx`, `tests/workflow-donnees-phase2.test.mjs`.
+
+### Vérifié
+
+- 305 tests, types, lint, build de production (3 avertissements antérieurs) ; RAG : 83 tests (une erreur passagère au
+  premier passage, non reproduite), évaluation 237/237.
+- Navigateur (dossiers fictifs ; session de démonstration locale, contrôle d'accès restauré ensuite) : catégories P et O
+  cochées et enregistrées sur l'épisode ; situation MEC cochée et suggestion écartée enregistrées (COC passe à 4) ;
+  prescription créée par le formulaire, « En attente » ; prescription dépassée affichée dans « À traiter » (5 j de retard).
+- Non vérifié : base MongoDB réelle, mobile, mode sombre.

@@ -9,6 +9,9 @@ import {
   ecartCycleNormalMax,
   orientationPalm,
   PALM_COEIN,
+  PALM_RETENUES,
+  palmRetenues,
+  retenirPalm,
   RCOG_GTG62_MARQUEURS,
   rappelMarqueursGerminaux,
   reperesBilanSua,
@@ -26,6 +29,13 @@ export function GynSuaCard({
   const ecartMax = ecartCycleNormalMax(age);
   const cycle = Number(draft.g_cycle);
   const orientation = orientationPalm(draft);
+  const retenues = palmRetenues(draft);
+  const suggerees = new Set(orientation.map((o) => o.code));
+  const basculerPalm = (code: string) => {
+    if (!retenues) return;
+    const patch = retenirPalm(draft, retenues.includes(code) ? retenues.filter((c) => c !== code) : [...retenues, code]);
+    if (patch) patchDraft(patch);
+  };
 
   return (
     <>
@@ -57,6 +67,21 @@ export function GynSuaCard({
             Non structurelles : {PALM_COEIN.filter((c) => !c.structurelle).map((c) => `${c.code} ${c.libelle.toLowerCase()}`).join(", ")}.
             Plusieurs catégories peuvent coexister ; la conclusion reste celle du médecin.
           </p>
+        </div>
+        <div className="bio-attendue">
+          <h4>Catégories retenues pour cet épisode</h4>
+          {retenues ? (
+            <div className="palm-retenues">
+              {PALM_RETENUES.map((c) => (
+                <label key={c.code} className="mec-ligne">
+                  <input type="checkbox" checked={retenues.includes(c.code)} onChange={() => basculerPalm(c.code)} /> AUB-{c.code} : {c.libelle}
+                  {suggerees.has(c.code) ? <span className="bio-meta"> (suggérée par les examens)</span> : null}
+                </label>
+              ))}
+            </div>
+          ) : (
+            <p className="ana-hint">Ouvrez l&apos;épisode « Saignements anormaux » dans l&apos;onglet Motif pour y enregistrer les catégories retenues.</p>
+          )}
         </div>
         <p className="score-source absente">
           Régularité : écart normal entre le cycle le plus court et le plus long

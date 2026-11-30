@@ -303,3 +303,19 @@ span.a-traiter-patiente { text-decoration: none; cursor: default; }
 [data-theme="dark"] .a-traiter-badge { background: #374151; color: #f3f4f6; }
 [data-theme="dark"] .a-traiter-badge.alerte { background: #78350f; color: #fef3c7; }
 @media (max-width: 600px) { .a-traiter-item { grid-template-columns: 1fr; } }
+
+/* Examens prescrits */
+.rx-bloc { margin-bottom: 10px; padding: 8px 10px; border: 1px dashed var(--border, #d1d5db); border-radius: 8px; display: grid; gap: 8px; }
+.rx-tete { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.rx-titre { font-size: 13px; font-weight: 600; }
+.rx-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; font-size: 13px; }
+.rx-form label { display: grid; gap: 4px; }
+.rx-form select, .rx-form input { min-height: 40px; padding: 0 8px; border: 1px solid var(--border, #d1d5db); border-radius: 8px; background: var(--surface, #fff); color: var(--ink); }
+.rx-erreur { margin: 0; color: #b91c1c; font-size: 13px; width: 100%; }
+.rx-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.rx-liste li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; }
+.rx-liste li > span:first-child { flex: 1 1 220px; }
+.rx-etat { padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; background: #f3f4f6; color: #374151; }
+.rx-etat.en_retard { background: #ffedd5; color: #9a3412; }
+[data-theme="dark"] .rx-etat { background: #374151; color: #f3f4f6; }
+[data-theme="dark"] .rx-etat.en_retard { background: #7c2d12; color: #ffedd5; }

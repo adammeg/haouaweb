@@ -42,7 +42,8 @@ export function ATraiterClient() {
       <header className="a-traiter-head">
         <h1>À traiter</h1>
         <p>
-          Ce qui aurait dû être fait et ne l&apos;est pas : biologie de grossesse, dépistage du col, examens sans résultat et
+          Ce qui aurait dû être fait et ne l&apos;est pas : biologie de grossesse, dépistage du col, examens prescrits ou restés sans résultat
+          et
           rappels en retard. Trié par urgence, puis par retard.
         </p>
       </header>

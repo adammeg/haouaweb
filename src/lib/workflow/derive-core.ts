@@ -22,6 +22,8 @@ const IGNORES = new Set<string>([
   "id", "lastSaved", "updatedAt", "createdAt", "socleLog", "socleConfirmedAt", "socleMigrated", "examens",
   "hawaeIaHistory", "hawaeAssistResultJson", "hawaeAssistAt", "ordonnanceLines", "ordonnanceNote", "ordonnanceValidite",
   "o_terme_obst", "etatsChamps",
+  // Examens prescrits : documents datés suivis comme les examens (pas une valeur de champ).
+  "examensPrescrits",
   // Objets structurés écrits comme événements ou issue de l'épisode (voir plus bas), pas comme champs h_.
   "o_accouchement", "o_postpartum", "o_episode_cloture",
   // Gynécologie : motif structuré et épisodes par motif (identifiant et état de l'épisode).
@@ -140,6 +142,8 @@ export function deriverSansEmpreinte(doctorId: string, d: PatientSnapshot, histo
         episode.closLe = courant.closLe;
         if (courant.resolution) episode.issue = { code: "resolu", date: courant.closLe, details: { resolution: valeur(courant.resolution, courant.closLe) } };
       }
+      // Catégories PALM-COEIN retenues sur l'épisode du motif : données de l'épisode dérivé.
+      if (courant.palmCoein?.length) episode.donnees = { ...episode.donnees, g_palm_coein: valeur(courant.palmCoein.join(", "), courant.ouvertLe) };
     }
   }
   let termeSource: Derivation["termeSource"] = null;

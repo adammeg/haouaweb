@@ -107,7 +107,7 @@ export function GynAnamnese({
       )}
       {sub === "col" && <GynColCard draft={draft} patchDraft={patchDraft} />}
       {sub === "sua" && <GynSuaCard draft={draft} patchDraft={patchDraft} />}
-      {sub === "contraception" && <GynContraceptionCard draft={draft} />}
+      {sub === "contraception" && <GynContraceptionCard draft={draft} patchDraft={patchDraft} />}
       {sub === "menopause" && <GynMenopauseCard draft={draft} />}
     </div>
   );

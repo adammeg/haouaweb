@@ -130,3 +130,24 @@ export function groupesMec(): { groupe: string; lignes: LigneMec[] }[] {
   }
   return out;
 }
+
+/** Situations actives : suggestions du dossier non écartées + situations retenues (g_mec). */
+export function situationsActives(d: PatientSnapshot, age: number | null): string[] {
+  const g = d.g_mec;
+  const sugg = suggestionsMec(d, age).map((s) => s.code).filter((c) => !(g?.ecartees ?? []).includes(c));
+  return [...new Set([...sugg, ...(g?.situations ?? [])])].filter((c) => !!ligneMec(c));
+}
+
+/** Coche ou décoche une situation ; une suggestion décochée est mémorisée comme écartée. */
+export function basculerSituationMec(d: PatientSnapshot, code: string, age: number | null, at = new Date()): Partial<PatientSnapshot> {
+  if (!ligneMec(code)) return {};
+  const g = d.g_mec ?? { situations: [], ecartees: [], le: "" };
+  const suggeree = suggestionsMec(d, age).some((s) => s.code === code);
+  const actif = situationsActives(d, age).includes(code);
+  let situations = g.situations.filter((c) => c !== code);
+  let ecartees = g.ecartees.filter((c) => c !== code);
+  if (!actif) {
+    if (!suggeree) situations = [...situations, code];
+  } else if (suggeree) ecartees = [...ecartees, code];
+  return { g_mec: { situations, ecartees, le: at.toISOString().slice(0, 10) } };
+}

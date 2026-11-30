@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ExamPrescriptions } from "@/components/dossier/exam-prescriptions";
 import type { ExamEntry, PatientSnapshot } from "@/types/domain";
 import { Field, SelectInput, TextArea, TextInput } from "@/components/dossier/form-primitives";
 import { useModulesStore, useModulesWorkspace } from "@/stores/modules-store";
@@ -362,6 +363,7 @@ export function ExamsCard({ draft, patchDraft, kind, incoming, onIncomingDone, p
         </div>
       </div>
       <div className="dossier-card-body">
+        <ExamPrescriptions draft={draft} patchDraft={patchDraft} kind={kind} panels={choices} />
         {choosing ? (
           <div className="bio-panels" role="group" aria-label="Choisir le type">
             {choices.map((p) => (

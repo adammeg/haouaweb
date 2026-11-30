@@ -4,30 +4,29 @@ import { useMemo, useState } from "react";
 import type { PatientSnapshot } from "@/types/domain";
 import { AnaCard } from "@/components/dossier/anamnese-shared";
 import { patientAgeYears } from "@/lib/patient-utils";
-import { CATEGORIES_MEC, groupesMec, ligneMec, METHODES, suggestionsMec, syntheseMec } from "@/lib/workflow/contraception";
+import { basculerSituationMec, CATEGORIES_MEC, groupesMec, ligneMec, METHODES, situationsActives, suggestionsMec, syntheseMec } from "@/lib/workflow/contraception";
 
 const classe = (r: number) => (r >= 9 ? "na" : r >= 4 ? "c4" : r >= 3 ? "c3" : r >= 2 ? "c2" : r >= 1 ? "c1" : "vide");
 
 /**
- * Recevabilité contraceptive (OMS MEC 2025). Les situations cochées restent à l'écran (aucune donnée du dossier n'est
- * modifiée) ; les suggestions tirées du dossier peuvent être décochées.
+ * Recevabilité contraceptive (OMS MEC 2025). Les situations retenues sont enregistrées dans le dossier (g_mec) ; les
+ * suggestions tirées du dossier peuvent être décochées (mémorisées comme écartées).
  */
-export function GynContraceptionCard({ draft }: { draft: PatientSnapshot }) {
+export function GynContraceptionCard({
+  draft,
+  patchDraft,
+}: {
+  draft: PatientSnapshot;
+  patchDraft: (p: Partial<PatientSnapshot>) => void;
+}) {
   const age = patientAgeYears(draft.ddn);
   const suggestions = useMemo(() => suggestionsMec(draft, age), [draft, age]);
-  const [choisis, setChoisis] = useState<string[]>([]);
-  const [ecartes, setEcartes] = useState<string[]>([]);
   const [mode, setMode] = useState<"I" | "C">("I");
   const [filtre, setFiltre] = useState("");
 
-  const actifs = [...new Set([...suggestions.map((s) => s.code).filter((c) => !ecartes.includes(c)), ...choisis])];
+  const actifs = situationsActives(draft, age);
   const synthese = syntheseMec(actifs, age, mode);
-  const basculer = (code: string) => {
-    if (suggestions.some((s) => s.code === code)) {
-      setEcartes((e) => (e.includes(code) ? e.filter((x) => x !== code) : [...e, code]));
-      setChoisis((c) => c.filter((x) => x !== code));
-    } else setChoisis((c) => (c.includes(code) ? c.filter((x) => x !== code) : [...c, code]));
-  };
+  const basculer = (code: string) => patchDraft(basculerSituationMec(draft, code, age));
   const f = filtre.trim().toLowerCase();
   const groupes = groupesMec()
     .map((g) => ({ ...g, lignes: g.lignes.filter((l) => !f || `${g.groupe} ${l.libelle}`.toLowerCase().includes(f)) }))
@@ -80,7 +79,7 @@ export function GynContraceptionCard({ draft }: { draft: PatientSnapshot }) {
               {suggestions.map((s) => (
                 <li key={s.code}>
                   <label>
-                    <input type="checkbox" checked={!ecartes.includes(s.code)} onChange={() => basculer(s.code)} /> {ligneMec(s.code)?.groupe} :{" "}
+                    <input type="checkbox" checked={actifs.includes(s.code)} onChange={() => basculer(s.code)} /> {ligneMec(s.code)?.groupe} :{" "}
                     {ligneMec(s.code)?.libelle} <span className="bio-meta">({s.motif})</span>
                   </label>
                 </li>

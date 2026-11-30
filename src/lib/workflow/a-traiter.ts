@@ -9,10 +9,11 @@ import type { ConsultationEntry, PatientSnapshot } from "@/types/domain";
 import { evaluerBiologie } from "./calendrier-bio";
 import { echeanceCol } from "./col";
 import { termeA } from "./terme";
+import { statutPrescription } from "./prescriptions";
 import { BIO_PANELS, ECHO_PANELS } from "@/lib/dossier/examens";
 
 export type Urgence = "haute" | "moyenne" | "basse";
-export type TypeBoucle = "bio_grossesse" | "col" | "examen_sans_resultat" | "rappel";
+export type TypeBoucle = "bio_grossesse" | "col" | "prescription" | "examen_sans_resultat" | "rappel";
 
 export type Boucle = {
   id: string;
@@ -35,6 +36,7 @@ export type Boucle = {
 export const LIBELLE_TYPE: Record<TypeBoucle, string> = {
   bio_grossesse: "Biologie de grossesse en retard",
   col: "Dépistage du col en retard",
+  prescription: "Examen prescrit sans résultat",
   examen_sans_resultat: "Examen sans résultat",
   rappel: "Rappel en retard",
 };
@@ -108,7 +110,21 @@ export function bouclesPatiente(d: PatientSnapshot, historique: ConsultationEntr
     }));
   }
 
-  // 3. Examen daté passé, sans aucune valeur, conclusion ni document : résultat attendu.
+  // 3. Examen prescrit dont le résultat était attendu avant aujourd'hui.
+  for (const p of d.examensPrescrits ?? []) {
+    const s = statutPrescription(d, p, aujourdhui);
+    if (s.etat !== "en_retard" || !p.attenduLe) continue;
+    out.push(base({
+      id: `${d.id}-rx-${p.id}`,
+      type: "prescription",
+      libelle: `${[...BIO_PANELS, ...ECHO_PANELS].find((x) => x.id === p.panel)?.label ?? p.panel}, prescrit le ${p.prescritLe} : résultat attendu, non saisi`,
+      echeance: p.attenduLe,
+      urgence: "moyenne",
+      source: "Prescription du dossier",
+    }));
+  }
+
+  // 4. Examen daté passé, sans aucune valeur, conclusion ni document : résultat attendu.
   for (const e of d.examens ?? []) {
     const vide = !Object.values(e.values ?? {}).some((v) => (v ?? "").trim() !== "") && !e.conclusion?.trim() && !e.documentId && !(e.imageIds ?? []).length;
     if (!vide || e.date >= aujourdhui) continue;

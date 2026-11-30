@@ -1,12 +1,12 @@
 {
  "version": {
-  "generatedAt": "2026-11-29T21:09:55Z",
-  "ragCommit": "b0f78e0",
+  "generatedAt": "2026-11-30T01:16:04Z",
+  "ragCommit": "3b11e2c",
   "inputs": {
    "recommendations.jsonl": "ad0eb7f4bb94ca69f257f4cd68d78dce64a0bc4a365327621ae2d94f89ca7d5c",
    "clinical_chunks.jsonl": "76d53ed24999b8aefbd68eb32b53ce368368614452dc620d77ca485bf15f9c67",
    "source_documents.jsonl": "8dc10b856424ca107b87276a20f6786252ed9e7abb5a6a757f0d6088a35e8582",
-   "clinical_review.json": "aa3eeed931fbd8d4d3f6ee7433e156f10cf4827becfd32e4269518e6683f78c2"
+   "clinical_review.json": "638d1a296e53b405bdf42b2ed27aa3fe4b5f71994c41a97e3543c53175f15720"
   },
   "lexicon": "57f69a5506fd3cd18206db85fd70252c7270720c14dbadb244efa0b765ff451d",
   "counts": {

@@ -241,6 +241,10 @@ export interface PatientSnapshot {
   g_motif_code?: string;
   /** Épisodes gynécologiques, un par motif, ouverts puis clos à la résolution. */
   g_episodes?: EpisodeGynMotif[];
+  /** Contraception : situations OMS MEC 2025 retenues. */
+  g_mec?: SituationsMec;
+  /** Examens prescrits, suivis jusqu'au résultat. */
+  examensPrescrits?: ExamenPrescrit[];
   o_bandelette?: string;
   o_cephalees?: string;
   o_epigastre?: string;
@@ -481,7 +485,28 @@ export type ContactPostnatal = {
 };
 
 /** Épisode gynécologique d'un motif. */
-export type EpisodeGynMotif = { motif: string; ouvertLe: string; closLe?: string; resolution?: string };
+export type EpisodeGynMotif = {
+  motif: string;
+  ouvertLe: string;
+  closLe?: string;
+  resolution?: string;
+  /** Catégories PALM-COEIN retenues par le médecin (épisode « saignements » ; FIGO 2018) : P, A, LSM, LO, M, C, O, E, I, N. */
+  palmCoein?: string[];
+};
+
+/** Situations OMS MEC 2025 retenues pour la contraception (codes du tableau récapitulatif) et suggestions écartées. */
+export type SituationsMec = { situations: string[]; ecartees: string[]; le: string };
+
+/** Examen prescrit (biologie ou imagerie) : boucle ouverte tant qu'aucun examen daté du même type ne le complète. */
+export type ExamenPrescrit = {
+  id: string;
+  kind: "bio" | "echo";
+  panel: string;
+  prescritLe: string;
+  /** Date à laquelle le résultat est attendu (choisie par le médecin) ; au-delà, l'examen apparaît dans « À traiter ». */
+  attenduLe?: string;
+  annuleLe?: string;
+};
 
 /** Clôture de l'épisode de grossesse. */
 export type ClotureGrossesse = { date: string; issue: string; resume?: string; le: string };

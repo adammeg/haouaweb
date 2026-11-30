@@ -4,7 +4,8 @@
  * Chaque libellé est vérifié contre le RAG (tests/workflow-saignements.test.mjs). L'orientation PALM-COEIN est déduite
  * des examens datés (écho, hystéroscopie, biopsie) ; elle ne pose pas de diagnostic : le médecin conclut.
  */
-import type { ExamEntry, PatientSnapshot } from "@/types/domain";
+import type { EpisodeGynMotif, ExamEntry, PatientSnapshot } from "@/types/domain";
+import { episodeOuvert } from "./gyn-episodes";
 import type { SourceRef } from "./sources";
 
 export const FIGO_AUB_2018: SourceRef = {
@@ -159,5 +160,32 @@ export function rappelMarqueursGerminaux(d: PatientSnapshot, age: number | null)
       { id: "afp", label: "AFP", date: derniere("afp") },
       { id: "bhcg", label: "hCG", date: derniere("bhcg") },
     ],
+  };
+}
+
+/** Catégories que le médecin peut retenir (PALM-COEIN ; L subdivisé en LSM et LO, FIGO-AUB-2018-STRUCTURE). */
+export const PALM_RETENUES: { code: string; libelle: string }[] = [
+  { code: "P", libelle: "Polype" },
+  { code: "A", libelle: "Adénomyose" },
+  { code: "LSM", libelle: "Léiomyome sous-muqueux" },
+  { code: "LO", libelle: "Léiomyome, autre" },
+  { code: "M", libelle: "Malignité et hyperplasie" },
+  { code: "C", libelle: "Coagulopathie" },
+  { code: "O", libelle: "Dysfonction ovulatoire" },
+  { code: "E", libelle: "Endométriale" },
+  { code: "I", libelle: "Iatrogène" },
+  { code: "N", libelle: "Non classée ailleurs" },
+];
+
+/** Catégories retenues sur l'épisode « saignements » ouvert (null : aucun épisode ouvert). */
+export const palmRetenues = (d: PatientSnapshot): string[] | null => episodeOuvert(d, "saignements")?.palmCoein ?? (episodeOuvert(d, "saignements") ? [] : null);
+
+/** Enregistre les catégories retenues sur l'épisode « saignements » ouvert ; null s'il n'y en a pas. */
+export function retenirPalm(d: PatientSnapshot, codes: string[]): Partial<PatientSnapshot> | null {
+  if (!episodeOuvert(d, "saignements")) return null;
+  const valides = PALM_RETENUES.map((c) => c.code).filter((c) => codes.includes(c));
+  return {
+    g_episodes: (d.g_episodes ?? []).map((e): EpisodeGynMotif =>
+      e.motif === "saignements" && !e.closLe ? { ...e, palmCoein: valides } : e),
   };
 }
