@@ -1,4 +1,5 @@
 import { poseidonClassification } from "@/lib/clinical/poseidon";
+import { bologneClassification } from "@/lib/clinical/bologna";
 /**
  * Moteur PMA. Phase 3, incrément 1 (30/11/2026) : mis en conformité avec ESHRE 2025 (ovarian stimulation), voir
  * docs/refonte-workflow/04-phase3-pma.md. Plus de réponse chiffrée « AMH × 5,4 », plus de correction par l'âge ou l'IMC
@@ -31,40 +32,23 @@ import {
 } from "./eshre-os-2025";
 
 /** Version du moteur inscrite dans chaque analyse : une analyse plus ancienne est recalculée à l'affichage. */
-export const VERSION_MOTEUR_PMA = "eshre-os-2025";
+export const VERSION_MOTEUR_PMA = "eshre-os-2025-bologne";
 
 export function classifyPoseidon(p: IvfPatientProfile): PoseidonResult {
   const result = poseidonClassification({ age: p.age, amhNgml: p.amh, afc: p.afc, previousOocytes: p.prevCycles > 0 ? p.prevOocytes : null, previousPoorResponse: p.previousPoorResponse });
   return { ...result, desc: result.group == null ? "Groupe non etabli : reserve ou reponse observee incomplete" : result.lowReserve ? "Reserve ovarienne diminuee" : "Reponse diminuee inattendue" };
 }
 
+/** Critères de Bologne (ESHRE 2011, cités par Younis 2015 ; seuils et décisions dans `@/lib/clinical/bologna`). */
 export function classifyBologna(p: IvfPatientProfile): BolognaResult {
-  let c = 0;
-  const d: string[] = [];
-  const risk = p.chirOv !== "non" || p.endo === "stade34";
-  if ((p.age != null && p.age >= 40) || risk) {
-    c++;
-    if (p.age != null && p.age >= 40) d.push("Âge ≥ 40 ans");
-    if (p.chirOv !== "non") d.push("Chirurgie ovarienne");
-    if (p.endo === "stade34") d.push("Endométriose III–IV");
-  }
-  if (p.prevCycles > 0 && p.prevOocytes !== null && p.prevOocytes <= 3) {
-    c++;
-    d.push("Réponse pauvre antérieure (≤3 ovocytes)");
-  }
-  const abnOrt =
-    (p.amh !== null && p.amh < 1.1) || (p.afc !== null && p.afc < 7);
-  if (abnOrt) {
-    c++;
-    if (p.amh !== null && p.amh < 1.1) d.push("AMH < 1.1 ng/mL");
-    if (p.afc !== null && p.afc < 7) d.push("AFC < 7");
-  }
-  return {
-    positive: c >= 2,
-    criteria: c,
-    details: d,
-    extremePor: c >= 2 && p.amh !== null && p.amh < 0.5,
-  };
+  const r = bologneClassification({
+    age: p.age,
+    facteurRisque: p.facteurRisquePor,
+    ovocytesAnterieurs: p.prevCycles > 0 ? p.prevOocytes : null,
+    amhNgml: p.amh,
+    cfa: p.afc,
+  });
+  return { ...r, extremePor: r.positive && p.amh !== null && p.amh < 0.5 };
 }
 
 export function classifyOvarianResponse(p: IvfPatientProfile): OvarianResponseResult {

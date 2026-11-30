@@ -1,6 +1,7 @@
 "use client";
 
 import type { IvfAnalysis } from "@/lib/pma/ivf-types";
+import { BOLOGNE } from "@/lib/clinical/bologna";
 
 const RESPONSE_COLORS: Record<string, string> = {
   Poor: "#dc2626",
@@ -86,6 +87,11 @@ export function PmaAnalysisPanel({ analysis }: { analysis: IvfAnalysis }) {
                 {a.bologna.details.join(" · ")}
               </p>
             ) : null}
+            <p className="mt-2 text-[0.65rem] opacity-65 leading-relaxed">
+              Au moins 2 des 3 critères. Seuils de la source en fourchette (CFA &lt; {BOLOGNE.fourchetteCfa.join(" à ")}, AMH &lt;{" "}
+              {BOLOGNE.fourchetteAmh.map((x) => String(x).replace(".", ",")).join(" à ")} ng/mL) : bornes hautes appliquées. Source : critères de
+              Bologne (ESHRE 2011) cités par Younis et al., J Ovarian Res 2015 (source secondaire).
+            </p>
           </div>
 
           <div className="pma-response-card">

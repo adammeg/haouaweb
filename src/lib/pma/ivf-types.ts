@@ -42,6 +42,8 @@ export interface IvfPatientProfile {
   prevCycles: number;
   prevOocytes: number | null;
   previousPoorResponse?: boolean | null;
+  /** Autre facteur de risque de mauvaise réponse (critère 1 de Bologne), coché par le médecin (décision du 30/11/2026). */
+  facteurRisquePor?: boolean;
   prevEmbryons: number | null;
   embryoQual: string;
   implFail: number;

@@ -1,19 +1,19 @@
 {
  "version": {
-  "generatedAt": "2026-11-30T15:21:56Z",
-  "ragCommit": "295d266",
+  "generatedAt": "2026-11-30T17:01:44Z",
+  "ragCommit": "2b65d68+donnees-non-commitees",
   "inputs": {
-   "recommendations.jsonl": "5573b9787556ba9ba120958f60b1fed4412fb7040e931998e0237490cb30cd8c",
-   "clinical_chunks.jsonl": "792204cfcefde7c391ea4221a8c95ff6a42082391dbf1116f7791c3087a2e76a",
-   "source_documents.jsonl": "100f3c8fe9205f82fb3767d072a35804cc429ecf0cb2e543a648c06bb9f3d5b3",
-   "clinical_review.json": "185a946209d0ce037990b3eaeb9dac4fc4b45aa6a5c74c4d7a2cf365e903bdac"
+   "recommendations.jsonl": "82d9c0717d671f16f97843b0e3006f392d6457fa3fa2ca09625c2cfe1be6511b",
+   "clinical_chunks.jsonl": "8a77167c153487b281f131a00bd5e74ab61110097983278a107034725ad4fad1",
+   "source_documents.jsonl": "c1ae9416ac2a39e0a55ab4ec6ebdb856520b8f85c8eb8b825b4a6b5aaccc2107",
+   "clinical_review.json": "b4213f8e99e669e0db45573acf2b32788e8d143e25ae42d30b444775f38eeab4"
   },
   "lexicon": "57f69a5506fd3cd18206db85fd70252c7270720c14dbadb244efa0b765ff451d",
   "counts": {
-   "units": 9072,
-   "recommendations": 8012,
-   "information": 1060,
-   "documents": 161
+   "units": 9077,
+   "recommendations": 8016,
+   "information": 1061,
+   "documents": 162
   }
  },
  "answers": [
@@ -302,9 +302,9 @@
     "WHO-PE-ECLAMPSIA-2011-R02",
     "WHO-PE-ECLAMPSIA-2011-R17",
     "WHO-PE-ECLAMPSIA-2011-R01",
+    "BOLOGNA-YOUNIS-2015-FACTEURS",
     "CNGOF-RCIU-2013-S019",
-    "NICE-NG235-2026-1.10.29",
-    "ESC-CVD-PREG-2025-RT13-03"
+    "NICE-NG235-2026-1.10.29"
    ],
    "expected": [
     "ESC-CVD-PREG-2025-T15",

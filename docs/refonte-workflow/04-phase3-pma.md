@@ -369,3 +369,46 @@ l'affichage, jamais réécrites.
 
 Phase 3 validée par le médecin ; poussée sur `refonte/workflow-episodes`. La validation clinique des 4 documents RAG
 de la phase (POSEIDON-2016, WHO-SEMEN-2021, ISTANBUL-2025, RCOG-GTG5-2016) reste distincte et en attente.
+
+## Après la validation de la phase : validation clinique et critères de Bologne (30/11/2026)
+
+**Validation clinique** des 4 documents RAG du lot PMA (POSEIDON-2016, WHO-SEMEN-2021, ISTANBUL-2025, RCOG-GTG5-2016)
+donnée par le médecin et consignée (commit RAG `2b65d68`).
+
+**Bologne** : le PDF fourni est une revue, pas le consensus original : Younis, Ben-Ami, Ben-Shlomo, J Ovarian Res
+2015;8:76 (CC BY 4.0), qui cite les critères de l'ESHRE (Ferraretti 2011). Commit RAG `bd18878`, 162 documents : 4 énoncés
+VERIFIED (texte sur pdftotext ; symboles ≤, ≥, > vérifiés sur PDFium, car pdftotext les perd), 4 témoins négatifs
+rejetés. Validation clinique de ce document : non encore donnée.
+
+Écarts soumis au médecin et décisions du 30/11/2026 :
+
+| Écart | Décision |
+|---|---|
+| Source secondaire (consensus de 2011 non disponible) | Acceptée, affichée comme telle |
+| Seuils en fourchette dans la source (CFA < 5 à 7, AMH < 0,5 à 1,1 ng/mL) ; le code prenait les bornes hautes | Bornes hautes conservées ; la fourchette est affichée |
+| Âge : « >40 » p. 1 et « ≥40 » p. 4 de la revue | ≥ 40 ans (comportement conservé) |
+| « Autre facteur de risque » non défini par le consensus ; le code déduisait chirurgie ovarienne et endométriose III-IV | Case cochée par le médecin, avec la liste de la revue en rappel ; plus aucune déduction automatique |
+
+Évolution de données additive : `facteurRisquePor?: boolean` dans le profil FIV.
+
+| Fichier | Rôle |
+|---|---|
+| `src/lib/clinical/bologna.ts` | Seuils, fourchettes et identifiants RAG (configuration, hors interface) ; classification 2 critères sur 3 |
+| `src/lib/pma/ivf-engine.ts`, `ivf-types.ts` | `classifyBologna` délègue à la configuration ; version du moteur `eshre-os-2025-bologne` : une analyse enregistrée par l'ancien moteur est recalculée à l'affichage, sans être réécrite |
+| `src/components/pma/pma-profile-form.tsx`, `pma-analysis-panel.tsx` | Case « Facteur de risque de mauvaise réponse » avec la liste en rappel ; source et fourchettes affichées sous le résultat de Bologne |
+| `tests/pma-bologne.test.mjs` | Seuils confrontés au RAG ; bornes (≥ 40, ≤ 3, < strict) ; facteur de risque seulement coché ; recalcul d'une analyse ancienne |
+
+**Changement de comportement à noter** : une patiente qui était « Bologne + » seulement grâce à une chirurgie ovarienne ou
+une endométriose III-IV n'a plus ce critère tant que le médecin n'a pas coché la case.
+
+**Hors source, laissé en place** : le champ calculé `extremePor` (AMH < 0,5 ng/mL) n'est affiché nulle part ; il pourra
+être retiré sur décision.
+
+### Vérifié
+
+- 339 tests, types, lint, build de production (3 avertissements antérieurs ; un premier essai a échoué au téléchargement
+  des polices Google par `next/font`, le second a réussi). RAG : 83 tests (une erreur au premier passage, non reproduite
+  aux deux suivants), évaluation 237/237.
+- Navigateur (dossier fictif ; session de démonstration locale, contrôle d'accès restauré) : case et rappel affichés dans
+  « Antécédents pertinents », cochée puis décochée.
+- Non vérifié : le panneau d'analyse (calculé côté serveur, MongoDB absente en démonstration) ; couvert par les tests.

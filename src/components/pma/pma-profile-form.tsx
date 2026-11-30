@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import type { IvfPatientProfile } from "@/lib/pma/ivf-types";
+import { FACTEURS_RISQUE_POR_REVUE } from "@/lib/clinical/bologna";
 
 type Patch = <K extends keyof IvfPatientProfile>(
   key: K,
@@ -206,6 +207,19 @@ export function PmaProfileForm({
                 { value: "severe", label: "Sévère" },
               ]}
             />
+            <FieldWrap
+              label="Facteur de risque de mauvaise réponse"
+              hint={`Critère 1 de Bologne, coché par vous. Liste proposée par Younis 2015 (avant 40 ans) : ${FACTEURS_RISQUE_POR_REVUE.join(", ")}.`}
+            >
+              <label className="pma-check">
+                <input
+                  type="checkbox"
+                  checked={!!profile.facteurRisquePor}
+                  onChange={(e) => p("facteurRisquePor", e.target.checked)}
+                />{" "}
+                Présent
+              </label>
+            </FieldWrap>
           </div>
         </div>
       </>
