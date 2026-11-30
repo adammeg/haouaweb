@@ -48,3 +48,10 @@ Cahier des charges : § 9 (transversal), § 10 (ergonomie), « performances ». 
 2. Découpage et ordre du § 3.
 3. Incrément 5 (`valideLe`, `validePar`) : approuvé ?
 4. Incrément 9 (GridFS) : dans cette phase ou plus tard ?
+
+## 5. Décisions du 30/11/2026
+
+1. Calculateurs sans source dans le RAG : **gardés, avec la mention « non sourcé »** visible (rien n'est retiré).
+2. Découpage : **les 9 incréments, dans l'ordre**.
+3. Incrément 5 (`valideLe`, `validePar` sur l'examen daté) : **approuvé** ; les examens saisis à la main comptent comme
+   validés.
