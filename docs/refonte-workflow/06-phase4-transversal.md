@@ -118,3 +118,22 @@ O-RADS US 2020 ; la carte cite « ACR 2022 ») ; RPM (sulfate de magnésium, exp
 restauré) : CTG par défaut en FIGO 2015, bascule en NICE (bandeau vert), tracé à 140 bpm normal puis pathologique avec
 des décélérations tardives (conduite 1.5.7) ; Bishop « Score ≤ 6 » ; GEU à 800 UI/L, masse de 20 mm : chirurgie sans
 suivi possible, méthotrexate proposé une fois le suivi coché.
+
+### Fin de l'incrément 1 (30/11/2026) : HPP, O-RADS, RPM
+
+| Calculateur | Constat | Décision | Réalisé |
+|---|---|---|---|
+| HPP | Niveaux CMQCC absents du RAG ; liste du calculateur différente de NICE NG235 (utérus cicatriciel, macrosomie, coagulation en plus ; anémie à Hb < 10 g/dL au lieu de < 85 g/L ; accreta, prééclampsie, IMC > 35, hémorragie antépartum, hydramnios, fibromes et facteurs du travail absents) | Aligner sur NICE | Liste NICE (10 facteurs avant le travail, 9 pendant, ISRS / IRSNa), sans niveaux ; conduite 1.10.29 à 1.10.32. État : source vérifiée |
+| Masse annexielle, O-RADS | Le RAG (ACR 2020) contient les catégories et leur risque, pas l'algorithme d'attribution ; dérivation du calculateur sans source ; O-RADS 1 affiché « < 1 % » au lieu de « physiologique » ; la carte citait « ACR 2022 » | Catégorie choisie par l'échographiste | Sélecteur des catégories 0 à 5 avec l'intitulé et le risque de l'ACR 2020 (comme Assist) ; dérivation retirée de la carte ; étiquette « IOTA · ACR O-RADS 2020 ». IOTA, ROMA et le verdict unifié restent sans source |
+| RPM | Sulfate de magnésium : « avant 32 SA » dans le calculateur ; NICE NG25 l'offre de 24+0 à 29+6 SA et l'envisage de 30+0 à 33+6 SA (1.10.2, 1.10.3). Expectative jusqu'à 37 SA : rien dans NICE NG25 | CNGOF 2018 conservé (décision précédente) | Écart ajouté à la mention |
+
+**Retrait de fonctionnalité (validé par la décision O-RADS)** : la dérivation automatique de la catégorie O-RADS dans la
+carte « masse annexielle » (type de lésion, composante solide, Doppler, ascite) ; la catégorie vient de l'échographiste.
+
+**Vérifié** : 348 tests (les tests vocaux sensibles à la charge ont échoué une fois puis réussi seuls et en suite
+complète), types, lint, build de production. Navigateur (session de démonstration locale, contrôle d'accès restauré) :
+HPP en vert, « aucun facteur » puis prééclampsie avec 1.10.29 et 1.10.32 ; masse annexielle, O-RADS 1 « sans pourcentage
+de risque », O-RADS 4 « 10 % à < 50 % ».
+
+**Incrément 1 terminé.** Bilan des 19 calculateurs : source vérifiée 2 (HPP, CTG en mode NICE), partiellement sourcés 4
+(Bishop, GEU, RPM, masse annexielle), non sourcés 13 (dont CTG en mode FIGO 2015), hors RAG 1 (ADNEX).

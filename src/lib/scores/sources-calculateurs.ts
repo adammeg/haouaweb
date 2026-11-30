@@ -43,9 +43,9 @@ export const SOURCES_CALCULATEURS = {
     ],
   },
   hpp: {
-    statut: "aucune",
-    note: "Niveaux CMQCC absents du RAG. Les facteurs de risque de NICE NG235 (1.10.29 et 1.10.30) sont dans le RAG ; la liste du calculateur n'a pas encore été confrontée.",
-    ragIds: ["NICE-NG235-2026-1.10.29", "NICE-NG235-2026-1.10.30"],
+    statut: "source_verifiee",
+    note: "Facteurs de risque de NICE NG235 (aligné le 30/11/2026 sur décision du médecin ; la grille CMQCC, absente du RAG, est remplacée) : avant le travail (1.10.29), pendant le travail (1.10.30), ISRS ou IRSNa (1.10.31) ; conduite 1.10.29 et 1.10.32. NICE ne définit pas de niveaux de risque : aucun n'est affiché.",
+    ragIds: ["NICE-NG235-2026-1.10.29", "NICE-NG235-2026-1.10.30", "NICE-NG235-2026-1.10.31", "NICE-NG235-2026-1.10.32"],
   },
   geu: {
     statut: "ecart",
@@ -54,8 +54,8 @@ export const SOURCES_CALCULATEURS = {
   },
   rpm: {
     statut: "ecart",
-    note: "CNGOF 2018 absent du RAG. NICE NG25 diffère : érythromycine pendant 10 jours au plus (1.4.1) au lieu de 7 jours ; pas d'amoxicilline-acide clavulanique (concordant, 1.4.3) ; corticoïdes de 24+0 à 33+6 SA (1.9.2). Sulfate de magnésium et expectative jusqu'à 37 SA non confrontés. Décision du médecin du 30/11/2026 : CNGOF 2018 conservé comme référence (à ajouter au RAG quand le PDF sera fourni).",
-    ragIds: ["NICE-NG25-2022-1.4.1", "NICE-NG25-2022-1.4.3", "NICE-NG25-2022-1.9.2"],
+    note: "CNGOF 2018 absent du RAG. NICE NG25 diffère : érythromycine pendant 10 jours au plus (1.4.1) au lieu de 7 jours ; pas d'amoxicilline-acide clavulanique (concordant, 1.4.3) ; corticoïdes de 24+0 à 33+6 SA (1.9.2). Sulfate de magnésium : le calculateur dit « avant 32 SA », NICE l'offre de 24+0 à 29+6 SA et l'envisage de 30+0 à 33+6 SA (1.10.2, 1.10.3). Expectative jusqu'à 37 SA : rien dans NICE NG25. Décision du médecin du 30/11/2026 : CNGOF 2018 conservé comme référence (à ajouter au RAG quand le PDF sera fourni).",
+    ragIds: ["NICE-NG25-2022-1.4.1", "NICE-NG25-2022-1.4.3", "NICE-NG25-2022-1.9.2", "NICE-NG25-2022-1.10.2", "NICE-NG25-2022-1.10.3"],
   },
   hrp: { statut: "aucune", note: "Grades de Sher (1985) absents du RAG." },
   lus: { statut: "aucune", note: "Aucun seuil dans le RAG (CNGOF 2012 et Rozenberg 1996 absents) : repère informatif." },
@@ -70,8 +70,9 @@ export const SOURCES_CALCULATEURS = {
   roma: { statut: "aucune", note: "Équation de Moore 2009 et seuils par technique absents du RAG." },
   adnex: { statut: "hors_rag", note: "Aucun calcul local : renvoie au calculateur officiel IOTA ADNEX." },
   annexe: {
-    statut: "aucune",
-    note: "Règles simples IOTA et ROMA (Moore 2009) absents du RAG ; ADNEX renvoie au calculateur officiel. O-RADS US 2020 est dans le RAG (score O-RADS d'Assist vérifié), mais la carte cite « ACR 2022 » et sa partie O-RADS n'a pas encore été confrontée.",
+    statut: "ecart",
+    note: "O-RADS : catégorie attribuée par l'échographiste, intitulé et risque de l'ACR O-RADS US 2020 (décision du médecin du 30/11/2026 ; la dérivation sans source est retirée). Règles simples IOTA et ROMA (Moore 2009) absents du RAG ; ADNEX renvoie au calculateur officiel. Le verdict unifié (RCP, surveillance à 3 mois) n'a pas de source.",
+    ragIds: ["ACR-ORADS-US-2020-CAT"],
   },
   figo: {
     statut: "aucune",

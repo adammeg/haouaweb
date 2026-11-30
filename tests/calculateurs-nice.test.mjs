@@ -67,3 +67,30 @@ test("CTG NICE NG229: feature colours and overall category as in the RAG", () =>
   assert.equal(calcCtgNice({ ...base, variabilite: "lt5_30_50", contractions: "ge5" }).label, "PATHOLOGIQUE", "two amber");
   assert.equal(calcCtgNice({ ...CTG_NICE_DEFAULT }), null, "no baseline, no result");
 });
+
+test("HPP: NICE NG235 risk factors, no risk levels", async () => {
+  const { calcHPP, FACTEURS_HPP_ANTENATAUX, FACTEURS_HPP_TRAVAIL, HPP_DEFAULT } = await import("../src/lib/scores/hpp.ts");
+  const ante = t("NICE-NG235-2026-1.10.29");
+  for (const k of ["1,000 mL", "placenta accreta spectrum", "pre-eclampsia", "below 85 g/litre", "BMI greater than 35", "parity 4 or more", "placental abruption", "polyhydramnios", "fibroids", "low-lying placenta"]) assert.ok(ante.includes(k), k);
+  const pendant = t("NICE-NG235-2026-1.10.30");
+  for (const k of ["induction or augmentation", "prolonged first or second stage", "sepsis", "oxytocin use", "precipitate labour", "forceps or ventouse", "caesarean birth", "shoulder dystocia", "delay in delivery of the placenta"]) assert.ok(pendant.includes(k), k);
+  assert.equal(FACTEURS_HPP_ANTENATAUX.length, 10);
+  assert.equal(FACTEURS_HPP_TRAVAIL.length, 9);
+  const r = calcHPP({ ...HPP_DEFAULT, facteurs: ["preeclampsie"] });
+  assert.match(r.interpretation, /1\.10\.29[\s\S]*1\.10\.32/);
+  assert.doesNotMatch(r.label + r.interpretation, /élevé|intermédiaire|CMQCC/);
+  assert.match(calcHPP(HPP_DEFAULT).interpretation, /Aucun facteur/);
+  assert.match(calcHPP({ ...HPP_DEFAULT, isrs: true }).interpretation, /1\.10\.31/);
+});
+
+test("Adnexal mass: O-RADS category chosen by the sonographer, ACR 2020 wording", async () => {
+  const { calcAnnexeUnified } = await import("../src/lib/scores/annexe.ts");
+  const iota = { b1: false, b2: false, b3: false, b4: false, b5: false, m1: false, m2: false, m3: false, m4: false, m5: false };
+  const base = { age: 45, menopause: true, ca125: 0, he4: 0, dmax: 0, oncologyCenter: false, iota, adnex: { solidPct: 0, pap: "0", acousticShadows: false, ascites: false } };
+  assert.equal(calcAnnexeUnified({ ...base, orads: { categorie: "" } }).orads, null);
+  const un = calcAnnexeUnified({ ...base, orads: { categorie: "1" } }).orads;
+  assert.equal(un.risk, null, "O-RADS 1 is physiologic, no percentage");
+  assert.match(t("ACR-ORADS-US-2020-CAT"), /O-RADS 1, the physiologic category/);
+  assert.equal(calcAnnexeUnified({ ...base, orads: { categorie: "4" } }).orads.risk, "10 % à < 50 %");
+  assert.equal(calcAnnexeUnified({ ...base, orads: { categorie: "5" } }).verdictLevel, "critical");
+});
