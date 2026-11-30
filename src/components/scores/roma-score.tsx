@@ -14,7 +14,7 @@ export function ROMAScore() {
   }
 
   return (
-    <ScoreShell
+    <ScoreShell sourceId="roma"
       title="🔬 ROMA"
       tag="Risque malignité ovarienne"
       description="Risk of Ovarian Malignancy Algorithm (CA-125 + HE4). Le seuil dépend de la technique de dosage : choisir celle du laboratoire."

@@ -29,7 +29,7 @@ export function RASRMScore() {
   }
 
   return (
-    <ScoreShell
+    <ScoreShell sourceId="rasrm"
       title="🟣 Classification rASRM"
       tag="Endométriose"
       description="Score additif des lésions endométriosiques (Revised American Society for Reproductive Medicine)."

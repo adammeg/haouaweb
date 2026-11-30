@@ -46,7 +46,7 @@ export function BishopScore() {
   }
 
   return (
-    <ScoreShell
+    <ScoreShell sourceId="bishop"
       title="🔵 Score de Bishop"
       tag="Maturité cervicale"
       description="Évalue la maturité du col utérin pour décider d'un déclenchement du travail."

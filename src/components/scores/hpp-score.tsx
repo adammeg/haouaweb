@@ -13,7 +13,7 @@ export function HPPScore() {
   }
 
   return (
-    <ScoreShell
+    <ScoreShell sourceId="hpp"
       title="🩸 Risque HPP"
       tag="Prévention HPP"
       description="Repérage des facteurs de risque d'HPP à l'admission et niveau d'anticipation (faible, intermédiaire, élevé). Ce n'est pas un score chiffré validé."

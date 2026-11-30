@@ -26,7 +26,7 @@ export function ApgarScore() {
   }
 
   return (
-    <ScoreShell
+    <ScoreShell sourceId="apgar"
       title="⭐ Score d'Apgar"
       tag="Adaptation néonatale"
       description="Évaluation à 1 et 5 minutes — fréquence cardiaque, respiration, tonus, réactivité, coloration."

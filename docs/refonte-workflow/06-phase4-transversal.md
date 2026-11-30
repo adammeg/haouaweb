@@ -55,3 +55,44 @@ Cahier des charges : § 9 (transversal), § 10 (ergonomie), « performances ». 
 2. Découpage : **les 9 incréments, dans l'ordre**.
 3. Incrément 5 (`valideLe`, `validePar` sur l'examen daté) : **approuvé** ; les examens saisis à la main comptent comme
    validés.
+
+## Incrément 1 (30/11/2026) : calculateurs de la page « Scores » sous la porte de source
+
+Aucune évolution de données ; aucun calcul ni texte d'interprétation modifié. Chaque carte affiche désormais l'état de sa
+source sous sa description (vert : vérifiée ; orange : partiellement sourcée, avec les écarts ; gris : non sourcée ou hors
+RAG). `ScoreShell` exige l'identifiant du calculateur : une nouvelle carte ne peut pas l'omettre.
+
+| État | Calculateurs |
+|---|---|
+| Source vérifiée | aucun |
+| Partiellement sourcé, écarts décrits | Bishop (NICE NG207), CTG (FIGO 2015 absente ; NICE NG229 diffère), GEU (NICE NG126), RPM (NICE NG25) |
+| Non sourcé | Apgar, Manning, HPP, HRP, LUS, Flamm, MFMU, rASRM, RCIU (table de Hadlock), ROMA, masse annexielle (IOTA, ROMA, O-RADS), FIGO (col, endomètre, ovaire), sein (TNM), ménopause |
+| Hors RAG | ADNEX (renvoi au calculateur IOTA) |
+
+| Fichier | Rôle |
+|---|---|
+| `src/lib/scores/sources-calculateurs.ts` | État de la source de chaque calculateur, note et unités du RAG citées (configuration) |
+| `src/components/scores/score-shell.tsx` | `SourceCalculateur`, affiché par `ScoreShell` (identifiant obligatoire) |
+| 19 cartes de `src/components/scores/` | identifiant passé ; FIGO et masse annexielle (hors `ScoreShell`) affichent l'état directement |
+| `tests/sources-calculateurs.test.mjs` | chaque carte affiche un état ; aucun calculateur ne se dit « vérifié » ; unités citées présentes ; chiffres des notes confrontés au texte du RAG |
+
+### Écarts à trancher (rien n'est corrigé sans décision)
+
+| Calculateur | Écart avec le RAG |
+|---|---|
+| Bishop | NICE NG207 : un seul seuil (≤ 6 : prostaglandines ou misoprostol ; > 6 : amniotomie et ocytocine). Le calculateur a 4 paliers (≥ 9, 7-8, 5-6, ≤ 4) et des textes non sourcés (« ocytocine seule suffisante », « risque élevé d'échec ») |
+| GEU | expectative : NICE βhCG ≤ 1 000 UI/L, masse < 35 mm, pas d'activité cardiaque, patiente stable ; le calculateur exige une décroissance et ne regarde pas la taille. Méthotrexate : NICE propose le méthotrexate sous 1 500 UI/L, le choix méthotrexate ou chirurgie de 1 500 à 5 000. Posologie (50 mg/m²) sans source |
+| RPM | érythromycine 10 jours au plus (NICE) au lieu de 7 jours (CNGOF 2018, absent du RAG) ; amoxicilline et C3G citées sans source |
+| CTG | FIGO 2015 absente du RAG ; NICE NG229 (2026), présent, classe autrement |
+
+### Encore à confronter (sources présentes dans le RAG)
+
+HPP (facteurs de risque de NICE NG235, 1.10.29 et 1.10.30) ; partie O-RADS de la carte « masse annexielle » (ACR
+O-RADS US 2020 ; la carte cite « ACR 2022 ») ; RPM (sulfate de magnésium, expectative jusqu'à 37 SA).
+
+### Vérifié (incrément 1)
+
+- 342 tests (le fichier `voice-island`, sensible à la charge, a échoué une fois puis réussi seul et en suite complète),
+  types, lint, build de production.
+- Navigateur (session de démonstration locale, contrôle d'accès restauré) : les 19 onglets de la page « Scores »
+  affichent leur état (4 orange, 15 gris), aucune erreur de console.

@@ -8,7 +8,7 @@ import {
   type OradsInput,
 } from "@/lib/scores/annexe";
 import { SCORE_LEVEL_BG, SCORE_LEVEL_COLORS } from "@/lib/scores";
-import { ScoreCriterion, ScoreInput } from "./score-shell";
+import { ScoreCriterion, ScoreInput, SourceCalculateur } from "./score-shell";
 import { IOTA_ADNEX_URL } from "@/lib/scores/adnex";
 
 const SELECT_CLS =
@@ -107,6 +107,7 @@ export function AnnexeScore() {
           Van Calster · ACR 2022
         </span>
       </header>
+      <SourceCalculateur id="annexe" />
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
         <div className="space-y-5">

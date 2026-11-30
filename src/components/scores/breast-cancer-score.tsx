@@ -103,7 +103,7 @@ export function BreastCancerScore() {
 
   return (
     <div>
-      <ScoreShell
+      <ScoreShell sourceId="sein"
         title="🎗️ Cancer du sein"
         tag="TNM · Sous-type · Aide thérapeutique"
         description="Classification TNM (AJCC 8) + sous-type moléculaire → stade clinique et orientation thérapeutique."

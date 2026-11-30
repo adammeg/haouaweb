@@ -23,7 +23,7 @@ export function CTGScore() {
   }
 
   return (
-    <ScoreShell
+    <ScoreShell sourceId="ctg"
       title="🫀 CTG — FIGO 2015"
       tag="Monitoring fœtal"
       description="Classification cardiotocographique intrapartum."

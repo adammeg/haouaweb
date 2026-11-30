@@ -23,7 +23,7 @@ export function GEUScore() {
   }
 
   return (
-    <ScoreShell
+    <ScoreShell sourceId="geu"
       title="⚠️ GEU"
       tag="ACOG · CNGOF"
       description="Grossesse extra-utérine — critères MTX vs chirurgie."

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { SourceCalculateur } from "./score-shell";
 import {
   FIGO_COLORS,
   FIGO_DATA,
@@ -26,6 +27,7 @@ export function FigoScore({ type }: { type: FigoType }) {
           Cancer {FIGO_LABELS[type].toLowerCase()}
         </span>
       </header>
+      <SourceCalculateur id="figo" />
 
       <label className="mb-4 flex flex-col gap-1.5 sm:max-w-md">
         <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--ink-mid)]">
