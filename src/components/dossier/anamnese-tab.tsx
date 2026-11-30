@@ -4,9 +4,13 @@ import type { PatientSnapshot, Specialty } from "@/types/domain";
 import type { FieldPatch } from "@/components/dossier/form-primitives";
 import { AnaCard, SpecChooser } from "@/components/dossier/anamnese-shared";
 import { SocleCard } from "@/components/dossier/socle-card";
-import { GynAnamnese } from "@/components/dossier/anamnese-gyn";
-import { ObstAnamnese } from "@/components/dossier/anamnese-obst";
-import { InfAnamnese } from "@/components/dossier/anamnese-inf";
+import dynamic from "next/dynamic";
+
+/** Anamnèse de la spécialité du dossier, chargée à la demande (phase 4, incrément 7). */
+const Chargement = () => <p className="socle-empty">Chargement…</p>;
+const GynAnamnese = dynamic(() => import("@/components/dossier/anamnese-gyn").then((m) => m.GynAnamnese), { loading: Chargement });
+const ObstAnamnese = dynamic(() => import("@/components/dossier/anamnese-obst").then((m) => m.ObstAnamnese), { loading: Chargement });
+const InfAnamnese = dynamic(() => import("@/components/dossier/anamnese-inf").then((m) => m.InfAnamnese), { loading: Chargement });
 import type { DossierTabId } from "@/lib/dossier/dossier-nav";
 
 export function AnamneseTab({

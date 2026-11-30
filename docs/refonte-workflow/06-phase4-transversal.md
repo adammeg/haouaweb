@@ -288,3 +288,31 @@ fenêtre est ouverte ; pas de Alt + lettre (réservé au navigateur sous Windows
 - **Limite de l'outil de test** : la frappe simulée de « ? » (Maj+/) arrive vide dans le navigateur ; l'aide a été
   vérifiée avec un événement « ? ». Sur un vrai clavier, le navigateur fournit « ? » quelle que soit la disposition
   (Maj+, en AZERTY), et c'est ce caractère que lit le code.
+
+## Incrément 7 (30/11/2026) : performances du dossier
+
+Aucune donnée ni fonctionnalité modifiée : les onglets du dossier autres que l'anamnèse, l'anamnèse propre à chaque
+spécialité (gynécologie, obstétrique, PMA : un dossier n'en utilise qu'une), la fenêtre de lecture d'image d'écho et le
+module d'export PDF sont chargés à la demande (`next/dynamic`, `import()`), avec un « Chargement… » bref à la première
+ouverture d'un onglet.
+
+| Mesure (build de production) | Avant | Après |
+|---|---|---|
+| `/dossier`, premier chargement | 367 kB | **172 kB** (−53 %) |
+| `/dossier`, code propre à la page | 125 kB | 22 kB |
+| `/scores`, premier chargement | 130 kB | 136 kB (code autrefois partagé avec le dossier, désormais propre à la page) |
+
+| Fichier | Rôle |
+|---|---|
+| `src/components/dossier/dossier-form-view.tsx` | 16 composants d'onglets et la fenêtre OCR à la demande (la fenêtre n'est montée qu'à l'ouverture) ; PDF par `import()` au clic |
+| `src/components/dossier/anamnese-tab.tsx` | Anamnèse de la spécialité à la demande |
+
+### Vérifié (incrément 7)
+
+- 371 tests, types, lint, build de production (mesures ci-dessus).
+- Navigateur (dossiers fictifs de grossesse, gynécologie et PMA ; session de démonstration locale, contrôle d'accès
+  restauré) : les 13 onglets de chaque dossier et les sous-onglets d'anamnèse se chargent, aucune erreur de console.
+- **Non vérifié dans le navigateur** : l'export PDF (il télécharge un fichier) et la lecture d'image d'écho (accès à la
+  caméra) ; seul leur mode de chargement a changé, leur code est identique.
+- Non mesurés : le temps de chargement réel sur le réseau du cabinet, et la taille du document `workspaces` sur la base
+  réelle (risque de la limite de 16 Mo, voir l'incrément 9).
