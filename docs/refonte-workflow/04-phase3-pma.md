@@ -363,4 +363,9 @@ l'affichage, jamais réécrites.
 - **Décision** : consentement de la patiente pour Hawae Predict.
 - **Non vérifié** : écritures réelles dans MongoDB (absente en démonstration locale) ; couvertes par les tests de
   dérivation. Impression réelle du plan d'injections.
-- **Non poussé** : commits `6a26b58` à ce commit sur `refonte/workflow-episodes`.
+- Poussé sur `refonte/workflow-episodes` après validation.
+
+### Validation (30/11/2026)
+
+Phase 3 validée par le médecin ; poussée sur `refonte/workflow-episodes`. La validation clinique des 4 documents RAG
+de la phase (POSEIDON-2016, WHO-SEMEN-2021, ISTANBUL-2025, RCOG-GTG5-2016) reste distincte et en attente.
