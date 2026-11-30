@@ -6,7 +6,7 @@ const exam = (id, date, values, panel = "nfs") => ({ id, date, kind: "bio", pane
 
 test("every panel analyte exists and writes to at least one dossier field (unless declared exam-only)", () => {
   for (const p of BIO_PANELS) for (const a of p.analytes) assert.ok(ANALYTES[a] && (ANALYTES[a].targets.length || ANALYTES[a].examOnly), `${p.id}:${a}`);
-  assert.ok(Object.values(ANALYTES).filter((a) => a.examOnly).every((a) => a.id === "vhc" || a.id === "roma_technique" || a.id === "afp" || a.id === "ldh" || a.id.startsWith("col_")), "exam-only analytes are declared");
+  assert.ok(Object.values(ANALYTES).filter((a) => a.examOnly).every((a) => a.id === "vhc" || a.id === "roma_technique" || a.id === "afp" || a.id === "ldh" || a.id === "caryotype" || a.id.startsWith("sp_") || a.id.startsWith("col_")), "exam-only analytes are declared");
 });
 
 test("the most recent dated value wins, for every duplicate field", () => {

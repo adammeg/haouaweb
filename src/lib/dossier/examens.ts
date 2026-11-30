@@ -92,6 +92,16 @@ export const ANALYTES: Record<string, Analyte> = {
   bhcg: { id: "bhcg", label: "βhCG", unit: "UI/L", targets: ["bio_bhcg"] },
   ca125: { id: "ca125", label: "CA-125", unit: "UI/mL", targets: ["bio_ca125", "i_ca125"] },
   he4: { id: "he4", label: "HE4", unit: "pmol/L", targets: ["bio_he4", "g_he4", "i_he4_inf"] },
+  // Spermogramme (phase 3, incrément 3) : paramètres de la table 8.3 de l'OMS 2021 ; valeurs gardées dans l'examen daté.
+  sp_volume: { id: "sp_volume", label: "Volume", unit: "mL", targets: [], examOnly: true },
+  sp_concentration: { id: "sp_concentration", label: "Concentration", unit: "M/mL", targets: [], examOnly: true },
+  sp_total: { id: "sp_total", label: "Nombre total", unit: "M/éjaculat", targets: [], examOnly: true },
+  sp_mob_totale: { id: "sp_mob_totale", label: "Mobilité totale (PR + NP)", unit: "%", targets: [], examOnly: true },
+  sp_mob_prog: { id: "sp_mob_prog", label: "Mobilité progressive (PR)", unit: "%", targets: [], examOnly: true },
+  sp_vitalite: { id: "sp_vitalite", label: "Vitalité", unit: "%", targets: [], examOnly: true },
+  sp_formes: { id: "sp_formes", label: "Formes typiques", unit: "%", targets: [], examOnly: true },
+  /** Caryotype (texte du compte rendu), femme ou homme. */
+  caryotype: { id: "caryotype", label: "Caryotype", text: true, targets: [], examOnly: true },
   /** Marqueurs germinaux (RCOG GTG 62, R002) : valeurs gardées dans l'examen daté. */
   afp: { id: "afp", label: "AFP", unit: "ng/mL", targets: [], examOnly: true },
   ldh: { id: "ldh", label: "LDH", unit: "UI/L", targets: [], examOnly: true },
@@ -392,6 +402,8 @@ export const BIO_PANELS: BioPanel[] = [
   { id: "thyroide", label: "Bilan thyroïdien", analytes: ["tsh", "t4l"] },
   { id: "marqueurs", label: "Marqueurs tumoraux", analytes: ["ca125", "he4", "roma_technique", "afp", "ldh", "bhcg"] },
   { id: "depistage_col", label: "Dépistage du col (cytologie, HPV, colposcopie, histologie)", analytes: ["col_test", "col_contexte", "col_hpv", "col_cyto", "col_colpo", "col_histo", "col_grossesse"] },
+  { id: "spermogramme", label: "Spermogramme (OMS 2021)", analytes: ["sp_volume", "sp_concentration", "sp_total", "sp_mob_totale", "sp_mob_prog", "sp_vitalite", "sp_formes"] },
+  { id: "caryotype", label: "Caryotype", analytes: ["caryotype"] },
   { id: "preop", label: "Bilan préopératoire", analytes: ["hb", "plq", "tp", "tca", "fibri", "groupe", "rai"] },
   { id: "nfs", label: "NFS, fer, inflammation", analytes: ["hb", "vgm", "gb", "plq", "ferritine", "crp"] },
   { id: "grossesse", label: "βhCG", analytes: ["bhcg"] },

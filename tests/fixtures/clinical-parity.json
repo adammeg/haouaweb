@@ -1,19 +1,19 @@
 {
  "version": {
-  "generatedAt": "2026-11-30T01:16:04Z",
-  "ragCommit": "3b11e2c",
+  "generatedAt": "2026-11-30T12:32:41Z",
+  "ragCommit": "c7ec07e",
   "inputs": {
-   "recommendations.jsonl": "ad0eb7f4bb94ca69f257f4cd68d78dce64a0bc4a365327621ae2d94f89ca7d5c",
-   "clinical_chunks.jsonl": "76d53ed24999b8aefbd68eb32b53ce368368614452dc620d77ca485bf15f9c67",
-   "source_documents.jsonl": "8dc10b856424ca107b87276a20f6786252ed9e7abb5a6a757f0d6088a35e8582",
-   "clinical_review.json": "638d1a296e53b405bdf42b2ed27aa3fe4b5f71994c41a97e3543c53175f15720"
+   "recommendations.jsonl": "ac84dadbf1111e73de77f7416db05b3244a171ec5d9aa1c1744031ea2ce27a2b",
+   "clinical_chunks.jsonl": "126388e1668ad6eb0ee26580518f648477b5ca5daf66f204b55c09f84cf4bf60",
+   "source_documents.jsonl": "8ab8b1088f46a2bf8e287e15230ee89c2b2bfb99f76c69bc276736e0ebe5daed",
+   "clinical_review.json": "f2d0510ae1e7bb1352b1bb2e1e6159881903a26f48226ca5a7ff6e05457d2c2c"
   },
   "lexicon": "57f69a5506fd3cd18206db85fd70252c7270720c14dbadb244efa0b765ff451d",
   "counts": {
-   "units": 9031,
-   "recommendations": 7975,
-   "information": 1056,
-   "documents": 157
+   "units": 9049,
+   "recommendations": 7991,
+   "information": 1058,
+   "documents": 159
   }
  },
  "answers": [
@@ -83,8 +83,7 @@
     "NICE-NG257-2026-1.17.3",
     "NICE-NG257-2026-1.17.5",
     "NICE-NG257-2026-1.50.2",
-    "ESHRE-LAB-2026-T20-01",
-    "NICE-NG235-2026-1.11.4"
+    "ESHRE-LAB-2026-T20-01"
    ],
    "expected": [
     "NICE-NG257-2026-1.17.3",

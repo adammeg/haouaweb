@@ -26,6 +26,7 @@ import {
 import { PmaClient } from "@/components/pma/pma-client";
 import { PmaCoupleCard } from "@/components/dossier/pma-couple-card";
 import { PmaCycleCard } from "@/components/dossier/pma-cycle-card";
+import { PmaSpermeCard } from "@/components/dossier/pma-sperme-card";
 
 const INF_TABS = [
   { id: "motif", label: "💬 Motif" },
@@ -209,6 +210,7 @@ export function InfAnamnese({
       )}
 
       {sub === "homme" && <PmaCoupleCard draft={draft} />}
+      {sub === "homme" && <PmaSpermeCard draft={draft} />}
       {sub === "homme" && (
         <AnaCard title="👨 Facteur masculin" ar="العامل الذكوري">
           <div className="dossier-form-grid triple">

@@ -29,8 +29,10 @@ export async function loadIvfBundle(doctorId: string, patientId: string) {
     getWorkspaceByDoctorId(doctorId),
   ]);
   const patient = findPatient(workspace, patientId);
+  // Conjoint lié : ses données (âge, spermogramme) alimentent le profil.
+  const conjoint = patient?.couple ? findPatient(workspace, patient.couple.conjointId) : null;
   const profileFromDossier = patient
-    ? ivfProfileFromPatient(patient)
+    ? ivfProfileFromPatient(patient, conjoint)
     : null;
 
   const profile = record?.profile ?? profileFromDossier;

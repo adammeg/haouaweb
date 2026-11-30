@@ -62,7 +62,19 @@ export const ESHRE_OS_2025_R121: SourceRef = {
   niveauPreuve: "avis d'experts, non gradé",
 };
 
+/** POSEIDON 2016 (F1000Research 2016;5:2911) : groupes 1 à 4, figure 1, vérifiée contre le RAG. */
+export const POSEIDON_2016: SourceRef = {
+  societe: "Groupe POSEIDON",
+  document: "The novel POSEIDON stratification of low prognosis patients in ART (Humaidan et al., F1000Research 2016)",
+  annee: 2016,
+  section: "Figure 1",
+  ragId: "POSEIDON-2016-G1",
+  force: "classification de consensus",
+  niveauPreuve: "non gradé",
+};
+
 export const SOURCES_SCORES: Record<string, SourceRef[]> = {
+  POSEIDON: [POSEIDON_2016],
   OHSS_Risk: [ESHRE_OS_2025_R121],
   GDM_IADPSG: [OMS_DG_2013_R3, OMS_DG_2013_R2],
   miniPIERS: [PAYNE_MINIPIERS_2014],
@@ -120,6 +132,6 @@ export const ETAT_SOURCES: Record<string, { statut: StatutSource; note: string }
   ADNEX_IOTA: { statut: "hors_rag", note: "Aucun calcul local : renvoie au calculateur officiel IOTA ADNEX (décision du 29/11/2026 ; l'équation locale du prototype est retirée)." },
   POP_Q: { statut: "aucune", note: "Stades de Bump 1996 absents du RAG (NICE NG123 cite le POP-Q sans le définir). Le stade 0 est approché (il exige tous les points à -3)." },
   PFDI_20_Scorer: { statut: "aucune", note: "Calcul des sous-scores (moyenne × 25, total 0-300) conforme à l'usage, mais Barber 2005 est absent du RAG et le seuil « ≥ 150 = élevé » n'a pas de source." },
-  POSEIDON: { statut: "aucune", note: "À vérifier en phase 3 (PMA)." },
+  POSEIDON: { statut: "source_verifiee", note: "Seuils de la figure 1 (AMH 1,2 ng/mL, CFA 5, 35 ans, < 4 et 4 à 9 ovocytes). Écart signalé, non tranché : la figure ne dit pas comment classer une AMH et une CFA discordantes ; l'application retient une réserve basse si l'une des deux est basse." },
   OHSS_Risk: { statut: "source_verifiee", note: "Plus de score à points (seuils non sourcés, retirés le 30/11/2026) : repère ESHRE 2025 R121 et conduites en cas de forte réponse attendue (R014, R013, R114, R120, R119)." },
 };

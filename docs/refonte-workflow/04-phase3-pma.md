@@ -176,3 +176,36 @@ fragmentation de l'ADN) seront copiées avec le spermogramme structuré de l'inc
 | Consensus d'Istanbul mis à jour (Hum Reprod 2025;40:989) | PDF éditeur, dépôt de l'université du Kent | 4,4 Mo | CC BY-NC 4.0 |
 | RCOG Green-top 5, SHO (2016) | PDF à l'adresse rcog.org.uk (titre à confirmer au téléchargement) | 0,4 Mo | RCOG |
 | Intervalle déclenchement-ponction | aucune recommandation trouvée (études primaires seulement, 32 à 40 h) | — | reste « source en attente » |
+
+## Incrément 3 (30/11/2026) : bilan du couple, POSEIDON et spermogramme OMS 2021
+
+**RAG** (commit `c7ec07e`, 159 documents, 83 tests, évaluation 237/237) : script `build_pma_batch.py`.
+- POSEIDON 2016 : critères (texte) et groupes 1 à 4 avec sous-groupes (figure 1 en image, relue sur le rendu de la page 3 ;
+  seuils corroborés par le texte) ; 5 énoncés VERIFIED.
+- OMS 2021, manuel du sperme : table 8.3 (5e centile et IC 95 % de 7 paramètres) et 4 mises en garde (section 8.1) ;
+  11 énoncés VERIFIED. Trois témoins négatifs rejetés. Validation clinique : non encore donnée.
+
+| Fichier | Rôle |
+|---|---|
+| `src/lib/clinical/poseidon.ts`, `src/lib/workflow/sources.ts` | Seuils du code conformes à la figure 1 (AMH 1,2 ng/mL, CFA 5, 35 ans, < 4 et 4 à 9 ovocytes) ; source enregistrée : le score POSEIDON d'Assist passe désormais la porte d'affichage |
+| `src/lib/workflow/spermogramme.ts`, `src/lib/dossier/examens.ts` | Examen daté « Spermogramme (OMS 2021) » (volume, concentration, nombre total, mobilité totale et progressive, vitalité, formes typiques) et « Caryotype » ; chaque valeur comparée au 5e centile, signalée « sous le 5e centile de référence », sans conclusion diagnostique, avec la mise en garde de l'OMS |
+| `src/components/dossier/pma-sperme-card.tsx`, `anamnese-inf.tsx` | Sous-onglet « Facteur ♂ » : dans le dossier de l'homme, saisie datée et comparaison ; dans celui de la femme, dernier spermogramme du conjoint en lecture seule et caryotype |
+| `src/lib/pma/ivf-profile-mapper.ts`, `ivf-api-service.ts` | Profil FIV : âge et spermogramme du conjoint lu dans son dossier quand le couple est lié (repli sur les champs historiques) |
+| `tests/pma-bilan-couple.test.mjs` | Valeurs OMS confrontées au RAG ; comparaison (égal au 5e centile = non inférieur) ; seuils POSEIDON confrontés à la figure ; profil FIV du couple |
+
+**Écart signalé, non tranché** : la figure POSEIDON joint AMH et CFA par « ; » sans dire comment classer des marqueurs
+discordants (AMH basse et CFA ≥ 5, ou l'inverse). L'application garde son comportement : réserve basse si l'un des deux
+est bas. À confirmer par le médecin.
+
+**Bologne** : inchangé, toujours sans source (PDF attendu).
+
+**Copie du profil FIV** : le formulaire FIV n'a pas de champs propres de concentration, mobilité ou morphologie ; les
+données masculines du profil viennent des champs du dossier, déjà copiés à l'incrément 2. Rien d'autre à copier.
+
+### Vérifié (incrément 3)
+
+- 319 tests, types, lint, build de production (3 avertissements antérieurs).
+- Navigateur (couple fictif ; session de démonstration locale, contrôle d'accès restauré) : dossier de l'homme, 5 valeurs
+  comparées, 3 signalées sous le 5e centile (concentration 12, nombre total 30, formes typiques 3) avec la mise en garde ;
+  dossier de la femme, spermogramme du conjoint en lecture seule et caryotype ; aucune erreur de console.
+- Non vérifié : profil FIV calculé côté serveur avec le conjoint (MongoDB absente en démonstration) ; couvert par les tests.
