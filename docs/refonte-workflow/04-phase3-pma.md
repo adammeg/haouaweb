@@ -265,3 +265,31 @@ la fragmentation sont enregistrés.
   localisation, vérification discordante consignée avec l'alerte ESHRE T12-03 ; aucune erreur de console.
 - Non vérifié : écriture des événements et du journal d'audit dans MongoDB (absente en démonstration) ; couverte par les
   tests de dérivation.
+
+## Incrément 6 (30/11/2026) : transfert, soutien lutéal, issue et complications
+
+**RAG** (commit `38801cc`, 161 documents, 83 tests, évaluation 237/237) : RCOG Green-top 5 (SHO, 2016), table 3
+(gradation léger, modéré, sévère, critique) et 8 recommandations avec leur grade (lu en fin de ligne) ; 12 énoncés
+VERIFIED, deux témoins négatifs rejetés. **Licence du document RCOG à confirmer** ; validation clinique non encore donnée.
+
+Évolutions de données additives, dans le cycle PMA : `transfert` (date, frais ou congelé, embryons, échoguidé,
+endomètre, difficile), `soutienLuteal` (produit, voie, dose, début), `complications` (date, type, signes de SHO). Type
+d'événement ajouté : `complication`.
+
+| Fichier | Rôle |
+|---|---|
+| `src/lib/workflow/pma-transfert.ts` | Transfert frais : embryons du cycle, passés à « transféré », pas avant la ponction ; transfert congelé : embryons vitrifiés d'un cycle antérieur, sans modifier ce cycle clos ; alerte si endomètre < 5 mm (NICE NG257 1.49.3) ; rappel du transfert échoguidé (1.49.2) ; soutien lutéal (ESHRE 2025 R103, posologies usuelles R105) ; β-hCG lues dans les examens datés après le transfert ; SHO : signes de la table 3, catégorie = la plus grave ayant au moins un signe (note de la table 3), conduites RCOG par catégorie avec leur grade |
+| `src/components/dossier/pma-transfert-card.tsx`, `anamnese-inf.tsx` | Carte « Transfert, soutien lutéal et issue » du cycle ouvert |
+| `src/lib/workflow/derive-core.ts`, `types.ts` | Événements « transfert » et « complication » (avec la catégorie de SHO) ; soutien lutéal dans les données de l'épisode |
+| `tests/pma-transfert.test.mjs` | Repères et forces confrontés au RAG ; signes et règle de gradation ; transferts frais et congelé ; β-hCG ; dérivation |
+
+Toujours sans source : délai du dosage de la β-hCG après le transfert, nombre d'embryons à transférer (recommandation
+ESHRE sur le transfert d'un seul embryon non présente dans le RAG) ; rien n'est proposé à leur place.
+
+### Vérifié (incrément 6)
+
+- 331 tests, types, lint, build de production (3 avertissements antérieurs).
+- Navigateur (dossier fictif ; session de démonstration locale, contrôle d'accès restauré) : transfert frais de l'embryon
+  E01 avec endomètre 4,5 mm et alerte NICE ; SHO avec nausées, ascite à l'échographie et hématocrite > 0,45 classé
+  « sévère » avec les 4 conduites RCOG et leur grade ; aucune erreur de console.
+- Non vérifié : écriture dans MongoDB (absente en démonstration).

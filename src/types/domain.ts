@@ -585,6 +585,29 @@ export type VerificationLabo = {
   note?: string;
 };
 
+/** Transfert embryonnaire (frais : embryons du cycle ; congelé : embryons vitrifiés d'un cycle antérieur). */
+export type TransfertPma = {
+  date: string;
+  type: "frais" | "congele";
+  embryons: string[];
+  echoguide?: boolean;
+  endometreMm?: number;
+  difficile?: boolean;
+  note?: string;
+};
+
+/** Soutien lutéal (ESHRE 2025, R103 ; posologies usuelles R105). */
+export type SoutienLutealPma = { produit: string; voie: "vaginale" | "im" | "sc" | "orale"; dose: string; debutLe: string };
+
+/** Complication du cycle ; pour un SHO, signes cochés de la table 3 du RCOG (Green-top 5, 2016). */
+export type ComplicationPma = {
+  id: string;
+  date: string;
+  type: "sho" | "hemorragie" | "infection" | "torsion" | "geu" | "autre";
+  signesSho?: string[];
+  note?: string;
+};
+
 /** Cycle PMA = un épisode `pma`, de l'ouverture à la clôture avec issue. */
 export type CyclePma = {
   id: string;
@@ -602,6 +625,9 @@ export type CyclePma = {
   fecondation?: FecondationPma;
   embryons?: EmbryonPma[];
   verifications?: VerificationLabo[];
+  transfert?: TransfertPma;
+  soutienLuteal?: SoutienLutealPma;
+  complications?: ComplicationPma[];
 };
 
 /** Situations OMS MEC 2025 retenues pour la contraception (codes du tableau récapitulatif) et suggestions écartées. */

@@ -15,6 +15,7 @@ import { SOCLE_KEYS } from "@/lib/dossier/socle";
 import { CHAMPS, type DefinitionChamp } from "./champs";
 import { creerTerme } from "./terme";
 import { motifCourant } from "./gyn-episodes";
+import { gradeSho } from "./pma-transfert";
 import type { Couple, Donnees, EntreeAudit, Episode, EpisodeEvenement, PatientWorkflow, TypeEpisode, ValeurChamp } from "./types";
 
 /** Champs techniques ou d'affichage qui ne sont pas des données cliniques. */
@@ -223,6 +224,19 @@ export function deriverSansEmpreinte(doctorId: string, d: PatientSnapshot, histo
       evenements.push({ _id: `ev-${e.id}`, doctorId, patientId: d.id, episodeId: ep, type: "laboratoire", date,
         donnees: donneesObjet({ etape: "embryon", embryon_id: e.id, rang: e.rang, pn: e.pn, observations: e.observations.length ? e.observations : undefined, devenir: e.devenir }, date),
         auteur: "dossier", createdAt: date });
+    }
+    if (c.transfert) {
+      const t = c.transfert;
+      evenements.push({ _id: `ev-${c.id}-transfert`, doctorId, patientId: d.id, episodeId: ep, type: "transfert", date: t.date,
+        donnees: donneesObjet(t as Record<string, unknown>, t.date), auteur: "dossier", createdAt: t.date });
+    }
+    for (const x of c.complications ?? []) {
+      evenements.push({ _id: `ev-${x.id}`, doctorId, patientId: d.id, episodeId: ep, type: "complication", date: x.date,
+        donnees: donneesObjet({ type: x.type, signes_sho: x.signesSho, grade_sho: x.signesSho ? gradeSho(x.signesSho)?.code : undefined, note: x.note }, x.date),
+        auteur: "dossier", createdAt: x.date });
+    }
+    if (type === "pma" && c.soutienLuteal && c.id === cyclePmaCourant(d)?.id) {
+      episode.donnees = { ...episode.donnees, pma_soutien_luteal: valeur(JSON.stringify(c.soutienLuteal), c.soutienLuteal.debutLe) };
     }
     for (const v of c.verifications ?? []) {
       verifications.push({

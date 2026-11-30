@@ -76,7 +76,8 @@ export type TypeEvenement =
   | "laboratoire"
   | "transfert"
   | "stimulation"
-  | "declenchement";
+  | "declenchement"
+  | "complication";
 
 export type EpisodeEvenement = {
   _id: string;
