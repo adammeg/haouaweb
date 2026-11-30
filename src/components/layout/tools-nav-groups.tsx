@@ -1,105 +1,28 @@
 "use client";
 
-import { useMemo, useState, type ReactNode, type SVGProps } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import type { NavItem } from "./nav-types";
-
-export function IconCalendar(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden {...props}>
-      <rect x="3" y="5" width="18" height="16" rx="2" />
-      <path d="M8 3v4M16 3v4M3 10h18" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-export function IconBell(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden {...props}>
-      <path d="M6 8a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7Z" strokeLinecap="round" />
-      <path d="M10 20a2 2 0 0 0 4 0" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function IconStethoscope(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden {...props}>
-      <path d="M6 3v6a4 4 0 0 0 8 0V3M10 13v3a4 4 0 0 0 8 0v-2M18 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function IconFolder(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden {...props}>
-      <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function IconSparkles(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden {...props}>
-      <path d="M12 2.5 13.7 8 19 9.7 13.7 11.5 12 17l-1.7-5.5L5 9.7 10.3 8 12 2.5Z" />
-    </svg>
-  );
-}
-
-function IconDashboard(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden {...props}>
-      <rect x="3" y="3" width="8" height="10" rx="2" />
-      <rect x="13" y="3" width="8" height="6" rx="2" />
-      <rect x="13" y="11" width="8" height="10" rx="2" />
-      <rect x="3" y="15" width="8" height="6" rx="2" />
-    </svg>
-  );
-}
-
-function IconShield(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden {...props}>
-      <path d="M12 3 4 6v6c0 4.5 3.2 8.5 8 9 4.8-.5 8-4.5 8-9V6l-8-3Z" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function IconHospital(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden {...props}>
-      <path d="M4 21V9l8-5 8 5v12M9 21V12h6v9M12 6v3M10.5 7.5h3" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function IconSettings(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden {...props}>
-      <circle cx="12" cy="12" r="3" />
-      <path d="M12 3v2M12 19v2M3 12h2M19 12h2" strokeLinecap="round" />
-    </svg>
-  );
-}
+import { Activity, BookOpen, Calculator, FileCheck, Files, ScanLine, Settings, TrendingUp } from "lucide-react";
 
 export const TOOL_GROUPS: { id: string; label: string; items: NavItem[] }[] = [
   {
     id: "clinique",
     label: "Clinique",
     items: [
-      { href: "/scores", label: "Scores cliniques", sub: "Bishop, Manning…", icon: IconStethoscope },
-      { href: "/partogramme", label: "Partogramme", sub: "Travail & dilatation", icon: IconCalendar },
-      { href: "/certificats", label: "Certificats", sub: "PDF médicaux", icon: IconFolder },
-      { href: "/courbes", label: "Courbes croissance", sub: "INTERGROWTH-21st", icon: IconDashboard },
-      { href: "/protocoles", label: "Protocoles", sub: "Fiches procédurales", icon: IconShield },
-      { href: "/bridge", label: "Bridge écho", sub: "DICOM SR & OCR", icon: IconHospital },
+      { href: "/scores", label: "Scores cliniques", sub: "Bishop, Manning…", icon: Calculator },
+      { href: "/partogramme", label: "Partogramme", sub: "Travail & dilatation", icon: Activity },
+      { href: "/certificats", label: "Certificats", sub: "PDF médicaux", icon: FileCheck },
+      { href: "/courbes", label: "Courbes croissance", sub: "INTERGROWTH-21st", icon: TrendingUp },
+      { href: "/protocoles", label: "Protocoles", sub: "Fiches procédurales", icon: BookOpen },
+      { href: "/bridge", label: "Bridge écho", sub: "DICOM SR & OCR", icon: ScanLine },
     ],
   },
   {
     id: "archives",
     label: "Archives",
     items: [
-      { href: "/documents", label: "Documents", sub: "Galerie & backup", icon: IconFolder },
-      { href: "/settings", label: "Paramètres", sub: "Profil & préférences", icon: IconSettings },
+      { href: "/documents", label: "Documents", sub: "Galerie & backup", icon: Files },
+      { href: "/settings", label: "Paramètres", sub: "Profil & préférences", icon: Settings },
     ],
   },
 ];
@@ -138,7 +61,7 @@ export function ToolsNavGroups({
 
   return (
     <>
-      <div className="px-2.5 pb-2">
+      <div className="ds-tools-search px-1 pb-2">
         <input
           type="search"
           value={query}
@@ -157,7 +80,7 @@ export function ToolsNavGroups({
               onClick={() =>
                 setOpen((s) => ({ ...s, [group.id]: !expanded }))
               }
-              className="flex w-full items-center justify-between px-2.5 py-1.5 text-left min-h-9 text-xs font-semibold text-white/75 hover:text-white"
+              className="ds-nav-label ds-group-toggle flex w-[calc(100%-20px)] items-center justify-between text-left hover:text-white"
               aria-expanded={expanded}
             >
               {group.label}

@@ -2,9 +2,24 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { ReactNode, SVGProps } from "react";
+import type { ReactNode } from "react";
 import type { NavItem } from "@/components/layout/nav-types";
-import { IconBell, IconCalendar, ToolsNavGroups } from "@/components/layout/tools-nav-groups";
+import { ToolsNavGroups } from "@/components/layout/tools-nav-groups";
+import {
+  Armchair,
+  BellRing,
+  CalendarDays,
+  DatabaseBackup,
+  FolderOpen,
+  Hospital,
+  LayoutDashboard,
+  ListTodo,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Save,
+  ShieldCheck,
+  UserPlus,
+} from "lucide-react";
 import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
 import { useCallback, useMemo, useState, useEffect } from "react";
 import { useHawaeStore } from "@/stores/hawae-store";
@@ -19,117 +34,18 @@ import { useModulesWorkspace } from "@/stores/modules-store";
 import { todayIso } from "@/lib/waiting-room/utils";
 import { RaccourcisClavier } from "@/components/layout/raccourcis-clavier";
 
-function IconWaiting(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.8}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden
-      {...props}
-    >
-      <path d="M6 3v4a6 6 0 0 0 12 0V3" />
-      <path d="M6 21v-4a6 6 0 0 1 12 0v4" />
-      <path d="M4 3h16" />
-      <path d="M4 21h16" />
-    </svg>
-  );
-}
-
-function IconFolder(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.8}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden
-      {...props}
-    >
-      <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" />
-      <path d="M8 12h8" />
-      <path d="M8 16h5" />
-    </svg>
-  );
-}
-
-function IconDashboard(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.8}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden
-      {...props}
-    >
-      <rect x="3" y="3" width="8" height="10" rx="2" />
-      <rect x="13" y="3" width="8" height="6" rx="2" />
-      <rect x="13" y="11" width="8" height="10" rx="2" />
-      <rect x="3" y="15" width="8" height="6" rx="2" />
-    </svg>
-  );
-}
-
-function IconHospital(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.8}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden
-      {...props}
-    >
-      <path d="M4 21V9l8-5 8 5v12" />
-      <path d="M9 21V12h6v9" />
-      <path d="M12 6v3M10.5 7.5h3" />
-    </svg>
-  );
-}
-
-function IconShield(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.8}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden
-      {...props}
-    >
-      <path d="M12 3 4 6v6c0 4.5 3.2 8.5 8 9 4.8-.5 8-4.5 8-9V6l-8-3Z" />
-      <path d="m9 12 2 2 4-4" />
-    </svg>
-  );
-}
-
 const PRIMARY_NAV: NavItem[] = [
-  {
-    href: "/salle-attente",
-    label: "Salle d'attente",
-    icon: IconWaiting,
-    emoji: "🚪",
-  },
-  { href: "/agenda", label: "Agenda & RDV", icon: IconCalendar },
-  { href: "/dossier", label: "Dossier patiente", icon: IconFolder, emoji: "📋" },
-  { href: "/rappels", label: "Rappels", icon: IconBell },
-  { href: "/a-traiter", label: "À traiter", icon: IconBell, emoji: "⏰" },
-  { href: "/dashboard", label: "Dashboard", icon: IconDashboard, emoji: "📊" },
+  { href: "/salle-attente", label: "Salle d'attente", icon: Armchair },
+  { href: "/agenda", label: "Agenda & RDV", icon: CalendarDays },
+  { href: "/dossier", label: "Dossier patiente", icon: FolderOpen },
+  { href: "/rappels", label: "Rappels", icon: BellRing },
+  { href: "/a-traiter", label: "À traiter", icon: ListTodo },
+  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
 ];
 const SECRETARY_HREFS = ["/salle-attente", "/agenda", "/rappels"];
+const CLE_RAIL = "hawae:barre-laterale";
 
+/** Entrée de la barre latérale : icône Lucide, libellé (info-bulle en mode rail), pastille éventuelle. */
 function SidebarItem({
   item,
   active,
@@ -143,43 +59,13 @@ function SidebarItem({
 }) {
   const Icon = item.icon;
   return (
-    <Link
-      href={item.href}
-      aria-current={active ? "page" : undefined}
-      onClick={onClick}
-      className={`sidebar-nav-item group relative flex items-center gap-3 ${
-        active
-          ? "border-[var(--blush)] bg-white/[0.13] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
-          : "border-transparent hover:border-white/20 hover:bg-white/[0.08]"
-      }`}
-    >
-      <span
-        className={`sidebar-nav-icon flex shrink-0 items-center justify-center transition-transform group-hover:scale-[1.04] ${
-          active ? "bg-[rgba(193,122,122,0.32)]" : "bg-white/[0.07]"
-        }`}
-      >
-        <Icon className="h-4 w-4 text-white/95" />
+    <Link href={item.href} aria-current={active ? "page" : undefined} onClick={onClick} className="ds-item" title={item.label}>
+      <Icon aria-hidden />
+      <span className="ds-item-label">
+        {item.label}
+        {item.sub ? <span className="ds-item-sub">{item.sub}</span> : null}
       </span>
-      <span className="min-w-0 flex-1">
-        <span className="block truncate text-[12.5px] font-semibold leading-tight text-white/90">
-          {item.label}
-        </span>
-        {item.sub ? (
-          <span className="block truncate text-[10px] text-white/45">
-            {item.sub}
-          </span>
-        ) : null}
-      </span>
-      {badge != null && badge > 0 ? (
-        <span className="sidebar-nav-badge flex h-5 min-w-5 shrink-0 items-center justify-center px-1">
-          {badge > 99 ? "99+" : badge}
-        </span>
-      ) : null}
-      {item.soon ? (
-        <span className="shrink-0 rounded-full bg-[var(--gold)] px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[var(--teal-deep-nav)]">
-          Soon
-        </span>
-      ) : null}
+      {badge != null && badge > 0 ? <span className="ds-badge">{badge > 99 ? "99+" : badge}</span> : null}
     </Link>
   );
 }
@@ -238,6 +124,25 @@ export function AppChrome({
 
   const closeMobile = () => setMobileOpen(false);
 
+  // Barre latérale repliée en rail d'icônes (préférence de ce poste, rien n'est envoyé au serveur).
+  const [rail, setRail] = useState(false);
+  useEffect(() => {
+    try {
+      setRail(localStorage.getItem(CLE_RAIL) === "rail");
+    } catch {
+      /* stockage indisponible : barre dépliée */
+    }
+  }, []);
+  const basculerRail = () =>
+    setRail((r) => {
+      try {
+        localStorage.setItem(CLE_RAIL, r ? "deplie" : "rail");
+      } catch {
+        /* préférence non mémorisée */
+      }
+      return !r;
+    });
+
   useEffect(() => {
     if (!mobileOpen) return;
     function onKey(e: KeyboardEvent) {
@@ -248,7 +153,7 @@ export function AppChrome({
   }, [mobileOpen]);
 
   return (
-    <div className="hawae-app-shell min-h-screen bg-[var(--cream)]">
+    <div className="hawae-app-shell min-h-screen bg-[var(--cream)]" data-sidebar={rail ? "rail" : "deplie"}>
       {mobileOpen ? (
         <button
           type="button"
@@ -259,160 +164,104 @@ export function AppChrome({
       ) : null}
 
       <aside
-        className={`app-sidebar fixed bottom-0 left-0 top-0 z-[200] flex w-[var(--sidebar-w)] flex-col transition-transform sm:translate-x-0 ${
+        className={`ds-sidebar app-sidebar fixed bottom-0 left-0 top-0 z-[200] flex flex-col sm:translate-x-0 ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
-        style={{ background: "var(--gradient-sidebar)" }}
         aria-label="Navigation principale"
       >
-        <div className="sidebar-logo flex shrink-0 items-center gap-3">
-          <HawaeLogo
-            size={42}
-            rounded="lg"
-            className="sidebar-logo-icon ring-1 ring-white/25"
-          />
-          <div className="sidebar-logo-text min-w-0">
-            <div className="flex items-center gap-2">
-              <h1 className="font-display text-[17px] font-extrabold leading-tight text-white">
-                HawaeMD
-              </h1>
-            </div>
-            <span className="hawae-brand-tagline block truncate">
-              Intelligence clinique
-            </span>
+        <div className="ds-brand">
+          <HawaeLogo size={36} rounded="lg" className="shrink-0 ring-1 ring-white/25" />
+          <div className="ds-brand-text">
+            <strong>HawaeMD</strong>
+            <span>Intelligence clinique</span>
           </div>
         </div>
 
-        <nav
-          className="sidebar-nav hawae-scroll flex flex-1 flex-col gap-0.5 overflow-y-auto px-2.5 py-3.5"
-          aria-label="Sections principales"
-        >
-          <div className="sidebar-nav-label">
-            Espaces
-          </div>
-          {(doctor.role === "secretary"
-            ? PRIMARY_NAV.filter((item) => SECRETARY_HREFS.includes(item.href))
-            : PRIMARY_NAV
-          ).map((item) => (
+        <nav className="ds-nav hawae-scroll" aria-label="Sections principales">
+          <div className="ds-nav-label">Espaces</div>
+          {(doctor.role === "secretary" ? PRIMARY_NAV.filter((item) => SECRETARY_HREFS.includes(item.href)) : PRIMARY_NAV).map((item) => (
             <SidebarItem
               key={item.href}
               item={item}
               active={isActive(item.href)}
               onClick={closeMobile}
-              badge={
-                item.href === "/salle-attente" && waitingBadge > 0
-                  ? waitingBadge
-                  : undefined
-              }
+              badge={item.href === "/salle-attente" && waitingBadge > 0 ? waitingBadge : undefined}
             />
           ))}
 
           {doctor.role !== "secretary" ? (
-            <div className="sidebar-nav-label">Outils</div>
-          ) : null}
-          {doctor.role !== "secretary" ? (
-          <button
-            type="button"
-            onClick={() => {
-              setNewPatientOpen(true);
-              closeMobile();
-            }}
-            className="sidebar-nav-item group flex w-full items-center gap-3 text-left"
-          >
-            <span className="sidebar-nav-icon flex shrink-0 items-center justify-center">
-              +
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block truncate text-[12.5px] font-semibold leading-tight text-white/90">
-                Nouvelle patiente
-              </span>
-            </span>
-          </button>
-          ) : null}
-          {doctor.role !== "secretary" ? (
-          <button
-            type="button"
-            onClick={() => {
-              setBackupOpen(true);
-              closeMobile();
-            }}
-            className="sidebar-nav-item group flex w-full items-center gap-3 text-left"
-          >
-            <span className="sidebar-nav-icon flex shrink-0 items-center justify-center">
-              ↓
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block truncate text-[12.5px] font-semibold leading-tight text-white/90">
-                Backup
-              </span>
-            </span>
-          </button>
-          ) : null}
-          {doctor.role !== "secretary" ? <ToolsNavGroups
-            isActive={isActive}
-            onNavigate={closeMobile}
-            renderItem={({ item, active, onClick }) => (
-              <SidebarItem
-                key={item.href}
-                item={item}
-                active={active}
-                onClick={onClick}
+            <>
+              <div className="ds-nav-label">Outils</div>
+              <button
+                type="button"
+                onClick={() => {
+                  setNewPatientOpen(true);
+                  closeMobile();
+                }}
+                className="ds-item"
+                title="Nouvelle patiente"
+              >
+                <UserPlus aria-hidden />
+                <span className="ds-item-label">Nouvelle patiente</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setBackupOpen(true);
+                  closeMobile();
+                }}
+                className="ds-item"
+                title="Backup"
+              >
+                <DatabaseBackup aria-hidden />
+                <span className="ds-item-label">Backup</span>
+              </button>
+              <ToolsNavGroups
+                isActive={isActive}
+                onNavigate={closeMobile}
+                renderItem={({ item, active, onClick }) => <SidebarItem key={item.href} item={item} active={active} onClick={onClick} />}
               />
-            )}
-          /> : null}
+            </>
+          ) : null}
 
           {doctor.role === "clinic_admin" || doctor.role === "app_admin" ? (
             <>
-              <div className="sidebar-nav-label">
-                Administration
-              </div>
+              <div className="ds-nav-label">Administration</div>
               {doctor.role === "clinic_admin" ? (
-                <SidebarItem
-                  item={{
-                    href: "/clinic",
-                    label: "Clinique",
-                    sub: "Équipe & médecins",
-                    icon: IconHospital,
-                  }}
-                  active={isActive("/clinic")}
-                  onClick={closeMobile}
-                />
+                <SidebarItem item={{ href: "/clinic", label: "Clinique", sub: "Équipe & médecins", icon: Hospital }} active={isActive("/clinic")} onClick={closeMobile} />
               ) : null}
               {doctor.role === "app_admin" ? (
-                <SidebarItem
-                  item={{
-                    href: "/admin",
-                    label: "Console admin",
-                    sub: "Plateforme",
-                    icon: IconShield,
-                  }}
-                  active={isActive("/admin")}
-                  onClick={closeMobile}
-                />
+                <SidebarItem item={{ href: "/admin", label: "Console admin", sub: "Plateforme", icon: ShieldCheck }} active={isActive("/admin")} onClick={closeMobile} />
               ) : null}
             </>
           ) : null}
         </nav>
 
-        <div className="sidebar-footer border-t border-white/10">
+        <div className="ds-sidebar-foot">
+          <button
+            type="button"
+            className="ds-collapse"
+            onClick={basculerRail}
+            aria-pressed={rail}
+            title={rail ? "Déplier la barre latérale" : "Replier la barre latérale"}
+          >
+            {rail ? <PanelLeftOpen aria-hidden /> : <PanelLeftClose aria-hidden />}
+            <span className="ds-collapse-label">{rail ? "Déplier" : "Replier"}</span>
+          </button>
           <UserSwitcher
-            triggerClassName="flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-left hover:bg-white/[0.05]"
+            triggerClassName="flex w-full cursor-pointer items-center gap-3 rounded-[10px] px-2 py-2 text-left hover:bg-white/[0.06]"
             avatar={
               <div
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white shadow-sm"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white shadow-sm"
                 style={{ background: currentUser?.color ?? "#0d6e6e" }}
               >
                 {currentUser?.initials ?? "?"}
               </div>
             }
             nameLine={
-              <div className="min-w-0 flex-1">
-                <div className="truncate text-xs font-bold text-[var(--cream)]">
-                  {currentUser?.name ?? "Utilisateur"}
-                </div>
-                <div className="text-[10px] text-white/55">
-                  Changer d&apos;utilisateur
-                </div>
+              <div className="ds-user-name min-w-0 flex-1">
+                <div className="truncate text-[13px] font-semibold text-[var(--cream)]">{currentUser?.name ?? "Utilisateur"}</div>
+                <div className="text-[11.5px] text-white/55">Changer d&apos;utilisateur</div>
               </div>
             }
           />
@@ -483,10 +332,13 @@ export function AppChrome({
               <button
                 type="button"
                 onClick={() => saveDraft()}
-                className="btn-header hidden sm:inline-flex"
-                title="Sauvegarder le dossier en cours"
+                className="ds-save hidden sm:inline-flex"
+                title="Sauvegarder le dossier en cours (Ctrl+S)"
+                aria-keyshortcuts="Control+S"
               >
+                <Save aria-hidden />
                 Sauvegarder
+                <kbd>Ctrl S</kbd>
               </button>
               </>
               ) : null}

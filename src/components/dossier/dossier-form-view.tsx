@@ -186,7 +186,11 @@ export function DossierFormView({
 
           <DossierAlertsBar draft={draft} />
 
-          <nav className="stage-nav" aria-label="Étapes du dossier">
+          <nav
+            className="stage-nav"
+            aria-label="Étapes du dossier"
+            style={{ "--n": stages.length, "--i": Math.max(0, stages.findIndex((s) => s.id === stage.id)) } as React.CSSProperties}
+          >
             {stages.map((s) => (
               <button
                 key={s.id}
@@ -222,6 +226,7 @@ export function DossierFormView({
           </div>
 
           <div
+            key={tab}
             className="dossier-tab-panel"
             id="dossier-panel"
             role="tabpanel"

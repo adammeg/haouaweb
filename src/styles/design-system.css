@@ -1,0 +1,314 @@
+/*
+ * Système de design HawaeMD (refonte de l'interface, 30/11/2026).
+ * Couleurs inchangées (sarcelle, or, rose poudré, crème, encre) ; une seule famille, IBM Plex Sans (et Plex Sans Arabic) ;
+ * icônes Lucide ; animations brèves qui accompagnent une action ou un changement d'état. Chargé après globals.css et
+ * ux.css : il prend le pas sur les anciennes règles sans les supprimer.
+ */
+
+:root {
+  /* Mouvement */
+  --ds-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ds-ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --ds-dur-1: 120ms;
+  --ds-dur-2: 200ms;
+  --ds-dur-3: 320ms;
+  --ds-dur-4: 480ms;
+  /* Rayons */
+  --ds-r-xs: 6px;
+  --ds-r-s: 10px;
+  --ds-r-m: 14px;
+  --ds-r-l: 20px;
+  /* Surfaces et filets dérivés des couleurs existantes */
+  --ds-hairline: color-mix(in srgb, var(--teal) 12%, transparent);
+  --ds-hairline-strong: color-mix(in srgb, var(--teal) 22%, transparent);
+  --ds-focus: color-mix(in srgb, var(--teal-light) 45%, transparent);
+  --ds-sidebar-w: 248px;
+  --ds-sidebar-rail: 76px;
+  --sidebar-w: var(--ds-sidebar-w);
+}
+
+/* ─── Typographie ─────────────────────────────────────────────── */
+html,
+body {
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-feature-settings: "ss02" 1;
+  letter-spacing: 0;
+}
+h1, h2, h3, h4,
+.font-display {
+  font-family: var(--font-display), system-ui, sans-serif !important;
+  letter-spacing: -0.01em;
+}
+.ar, [lang="ar"], [dir="rtl"] {
+  font-family: var(--font-arabic), var(--font-body), sans-serif;
+}
+input, select, textarea, td, .ds-num, .pb-facts dd, .pb-progress-head strong {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── Coque : barre latérale ──────────────────────────────────── */
+.hawae-app-shell[data-sidebar="rail"] { --sidebar-w: var(--ds-sidebar-rail); }
+
+.ds-sidebar {
+  width: var(--sidebar-w);
+  background: linear-gradient(180deg, var(--teal-deep) 0%, var(--teal) 55%, var(--teal-mid) 100%) !important;
+  transition: width var(--ds-dur-3) var(--ds-ease), transform var(--ds-dur-3) var(--ds-ease);
+  overflow: hidden;
+}
+.ds-sidebar::before,
+.ds-sidebar::after { display: none !important; }
+
+.ds-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: var(--topbar-h);
+  padding: 0 18px;
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+}
+.ds-brand-text { min-width: 0; white-space: nowrap; transition: opacity var(--ds-dur-2) var(--ds-ease); }
+.ds-brand-text strong { display: block; color: #fff; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+.ds-brand-text span { display: block; color: rgb(255 255 255 / 0.66); font-size: 12px; }
+
+.ds-nav { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 12px 12px 16px; }
+.ds-nav-label {
+  margin: 18px 10px 6px;
+  color: rgb(255 255 255 / 0.55);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: opacity var(--ds-dur-2) var(--ds-ease);
+}
+.ds-nav-label:first-child { margin-top: 4px; }
+
+.ds-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 42px;
+  margin: 2px 0;
+  padding: 0 12px;
+  border-radius: var(--ds-r-s);
+  color: rgb(255 255 255 / 0.82);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+  transition: background-color var(--ds-dur-2) var(--ds-ease), color var(--ds-dur-2) var(--ds-ease);
+}
+.ds-item:hover { background: rgb(255 255 255 / 0.08); color: #fff; }
+.ds-item svg { flex: none; width: 19px; height: 19px; stroke-width: 1.8; }
+.ds-item-label { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; transition: opacity var(--ds-dur-2) var(--ds-ease); }
+.ds-item-sub { display: block; color: rgb(255 255 255 / 0.5); font-size: 11.5px; font-weight: 400; }
+/* Page active : fond légèrement plus clair et filet or qui se dessine depuis le centre. */
+.ds-item[aria-current="page"] { background: rgb(255 255 255 / 0.13); color: #fff; }
+.ds-item::before {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 9px;
+  bottom: 9px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--gold);
+  transform: scaleY(0);
+  transition: transform var(--ds-dur-3) var(--ds-ease);
+}
+.ds-item[aria-current="page"]::before { transform: scaleY(1); }
+.ds-badge {
+  flex: none;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--teal-deep);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+  animation: ds-pop var(--ds-dur-3) var(--ds-ease) both;
+}
+
+.ds-sidebar-foot { border-top: 1px solid rgb(255 255 255 / 0.08); padding: 8px 12px 12px; }
+.ds-collapse {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: var(--ds-r-s);
+  color: rgb(255 255 255 / 0.66);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.ds-collapse:hover { background: rgb(255 255 255 / 0.08); color: #fff; }
+.ds-collapse svg { flex: none; width: 18px; height: 18px; }
+@media (min-width: 640px) { .ds-collapse { display: flex; } }
+
+/* Rail replié : seules les icônes restent ; le libellé passe en info-bulle native (title). */
+.hawae-app-shell[data-sidebar="rail"] :is(.ds-brand-text, .ds-nav-label, .ds-item-label, .ds-badge, .ds-collapse-label, .ds-user-name) { opacity: 0; pointer-events: none; }
+.hawae-app-shell[data-sidebar="rail"] .ds-nav-label { height: 0; margin: 10px 0 0; }
+.hawae-app-shell[data-sidebar="rail"] .ds-badge { position: absolute; top: 4px; left: 34px; opacity: 1; min-width: 16px; height: 16px; line-height: 16px; font-size: 10px; padding: 0 4px; }
+
+/* ─── Coque : en-tête ─────────────────────────────────────────── */
+.app-topbar {
+  border-top: 0 !important;
+  border-bottom: 1px solid var(--ds-hairline) !important;
+  box-shadow: none !important;
+  background: color-mix(in srgb, var(--surface) 82%, transparent) !important;
+}
+.app-topbar::after { display: none; }
+.ds-page-title { color: var(--ink); font-size: 15px; font-weight: 600; white-space: nowrap; }
+.search-trigger {
+  border-color: var(--ds-hairline-strong);
+  border-radius: var(--ds-r-s);
+  transition: border-color var(--ds-dur-2) var(--ds-ease), box-shadow var(--ds-dur-2) var(--ds-ease);
+}
+.search-trigger:hover { border-color: var(--teal-light); box-shadow: 0 0 0 4px var(--teal-glass); }
+.search-trigger kbd {
+  padding: 1px 6px;
+  border: 1px solid var(--ds-hairline-strong);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+.ds-save {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--ds-hairline-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--teal-deep);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color var(--ds-dur-2) var(--ds-ease), border-color var(--ds-dur-2) var(--ds-ease);
+}
+.ds-save:hover { border-color: var(--teal); background: var(--teal-pale); }
+.ds-save svg { width: 16px; height: 16px; }
+.ds-save kbd { color: var(--muted); font: inherit; font-size: 11.5px; font-weight: 500; }
+
+/* ─── Contenu ─────────────────────────────────────────────────── */
+.app-main-zone {
+  background:
+    radial-gradient(60rem 30rem at 100% -10%, color-mix(in srgb, var(--teal-light) 7%, transparent), transparent 70%),
+    var(--cream) !important;
+}
+
+/* Boutons */
+.pb-btn {
+  border-color: var(--ds-hairline-strong);
+  border-radius: var(--ds-r-s);
+  background: var(--surface);
+  transition: background-color var(--ds-dur-2) var(--ds-ease), border-color var(--ds-dur-2) var(--ds-ease), transform var(--ds-dur-1) var(--ds-ease), box-shadow var(--ds-dur-2) var(--ds-ease);
+}
+.pb-btn:hover { border-color: var(--teal-light); background: var(--teal-pale); }
+.pb-btn.primary { background: var(--teal); border-color: var(--teal); color: #fff; box-shadow: 0 1px 0 rgb(255 255 255 / 0.15) inset, 0 2px 6px color-mix(in srgb, var(--teal) 25%, transparent); }
+.pb-btn.primary:hover { background: var(--teal-deep); border-color: var(--teal-deep); }
+.pb-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+button:not(:disabled):active, a:active { transform: scale(0.98); }
+
+/* Cartes : pas d'élévation au survol sur une carte qui n'est pas cliquable. */
+.dossier-card, .socle { border-color: var(--ds-hairline) !important; border-radius: var(--ds-r-m) !important; box-shadow: 0 1px 2px rgb(10 92 92 / 0.04) !important; }
+.card:hover, .hawae-card:hover { transform: none; }
+
+/* Étapes du dossier : contrôle segmenté avec curseur qui glisse (--n étapes, --i étape active, posés par la vue). */
+.stage-nav { position: relative; isolation: isolate; background: color-mix(in srgb, var(--teal) 7%, var(--cream)); border-radius: var(--ds-r-s); }
+.stage-nav::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 8px) / var(--n, 4));
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgb(10 92 92 / 0.12);
+  transform: translateX(calc(100% * var(--i, 0)));
+  transition: transform var(--ds-dur-3) var(--ds-ease);
+}
+.stage-nav button { background: transparent !important; box-shadow: none !important; transition: color var(--ds-dur-2) var(--ds-ease); }
+.stage-nav [aria-current="true"] { color: var(--teal-deep) !important; }
+
+/* Onglets : soulignement qui se dessine ; panneau qui apparaît en fondu à chaque changement. */
+.dossier-tab { position: relative; transition: color var(--ds-dur-2) var(--ds-ease); }
+.dossier-tab::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--teal);
+  transform: scaleX(0);
+  transition: transform var(--ds-dur-3) var(--ds-ease);
+}
+.dossier-tab.active::after { transform: scaleX(1); }
+.dossier-tab-panel { animation: ds-fade-up var(--ds-dur-3) var(--ds-ease) both; }
+
+/* Fenêtres : ouverture en douceur. */
+dialog[open] { animation: ds-dialog-in var(--ds-dur-3) var(--ds-ease) both; }
+dialog[open]::backdrop { background: rgb(8 63 63 / 0.35); backdrop-filter: blur(2px); animation: ds-fade var(--ds-dur-3) var(--ds-ease) both; }
+
+/* Progression de l'épisode : la barre se remplit à l'affichage. */
+.pb-progress-bar span { transform-origin: left; animation: ds-fill var(--ds-dur-4) var(--ds-ease) both; }
+.pb-steps li { transition: background-color var(--ds-dur-3) var(--ds-ease), color var(--ds-dur-3) var(--ds-ease); }
+
+/* Champs */
+input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 4px var(--ds-focus) !important; }
+:where(a, button, [role="tab"], summary):focus-visible { outline: 2px solid var(--teal-light); outline-offset: 2px; border-radius: var(--ds-r-xs); }
+
+/* ─── Animations ──────────────────────────────────────────────── */
+@keyframes ds-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ds-fade-up { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes ds-dialog-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes ds-pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+@keyframes ds-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-nav::before, .dossier-tab::after, .ds-item::before, .ds-sidebar { transition: none !important; }
+  .dossier-tab-panel, dialog[open], dialog[open]::backdrop, .pb-progress-bar span, .ds-badge { animation: none !important; }
+}
+
+/* ─── Thème sombre ────────────────────────────────────────────── */
+[data-theme="dark"] .stage-nav { background: rgb(255 255 255 / 0.05); }
+[data-theme="dark"] .app-main-zone { background: var(--cream) !important; }
+
+/* Outils de la barre latérale : recherche et titres de groupe masqués en mode rail. */
+.ds-tools-search input { border-radius: var(--ds-r-s) !important; background: rgb(255 255 255 / 0.08) !important; border-color: rgb(255 255 255 / 0.14) !important; color: #fff !important; font-size: 13px !important; }
+.ds-group-toggle { min-height: 32px; font-size: 12px; }
+.hawae-app-shell[data-sidebar="rail"] :is(.ds-tools-search, .ds-group-toggle) { display: none; }
+
+/* Compte et déconnexion : une ligne ; en mode rail, l'icône seule. */
+.ds-account { display: flex; align-items: center; gap: 8px; margin-top: 6px; padding: 8px 4px 0 10px; border-top: 1px solid rgb(255 255 255 / 0.08); }
+.ds-account-text { display: grid; min-width: 0; flex: 1; color: rgb(255 255 255 / 0.85); font-size: 12.5px; line-height: 1.35; }
+.ds-account-label { color: rgb(255 255 255 / 0.5); font-size: 11.5px; }
+.ds-account-mail { color: rgb(255 255 255 / 0.55); font-size: 11.5px; }
+.ds-logout { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 6px; min-width: 36px; height: 36px; padding: 0 8px; border-radius: var(--ds-r-s); color: var(--gold-light); }
+.ds-logout:hover { background: rgb(255 255 255 / 0.08); }
+.ds-logout svg { width: 18px; height: 18px; }
+.ds-logout-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.hawae-app-shell[data-sidebar="rail"] :is(.ds-user-name, .ds-account-text) { display: none; }
+.hawae-app-shell[data-sidebar="rail"] .ds-account { justify-content: center; padding-left: 0; }
+
+/* Assistant vocal : pastille aux couleurs de la plateforme, message refermable. */
+.assist-island {
+  border-color: rgb(255 255 255 / 0.16) !important;
+  background: linear-gradient(125deg, var(--teal-deep), var(--teal)) !important;
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--teal-deep) 35%, transparent) !important;
+}
+.assist-island-label small { color: rgb(255 255 255 / 0.7) !important; }
+.assist-island-message, .assist-island-card { border-color: var(--ds-hairline-strong) !important; border-radius: var(--ds-r-m) !important; animation: ds-fade-up var(--ds-dur-3) var(--ds-ease) both; }
+.assist-island-message .assist-masquer { flex: none; width: 28px; height: 28px; padding: 0 !important; border: 0 !important; border-radius: 50%; color: var(--muted) !important; font-size: 18px; line-height: 1; }
+.assist-island-message .assist-masquer:hover { background: var(--teal-pale); color: var(--ink) !important; }
+[data-theme="dark"] .ds-save { background: transparent; color: var(--ink); }
+[data-theme="dark"] .ds-save:hover { background: rgb(255 255 255 / 0.06); }

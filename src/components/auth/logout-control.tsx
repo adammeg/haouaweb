@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { LogOut } from "lucide-react";
 import { VOICE_SESSION_END_EVENT } from "@/lib/voice/preferences";
 
 export function LogoutControl({ email, name }: { email: string; name: string }) {
@@ -21,17 +22,15 @@ export function LogoutControl({ email, name }: { email: string; name: string }) 
   }
 
   return (
-    <div className="border-t border-white/10 px-4 py-3">
-      <p className="text-[10px] font-semibold uppercase tracking-wider text-white/40">Compte</p>
-      <p className="truncate text-xs font-medium text-white/90">{name}</p>
-      <p className="truncate text-[10px] text-white/55">{email}</p>
-      <button
-        type="button"
-        onClick={logout}
-        disabled={loading}
-        className="mt-2 text-[11px] font-semibold text-[#E8D28A] hover:underline disabled:opacity-50"
-      >
-        {loading ? "Déconnexion…" : "Déconnexion"}
+    <div className="ds-account">
+      <div className="ds-account-text">
+        <span className="ds-account-label">Compte</span>
+        <span className="truncate">{name}</span>
+        <span className="truncate ds-account-mail">{email}</span>
+      </div>
+      <button type="button" onClick={logout} disabled={loading} className="ds-logout" title="Déconnexion" aria-label="Déconnexion">
+        <LogOut aria-hidden />
+        <span className="ds-logout-label">{loading ? "Déconnexion…" : "Déconnexion"}</span>
       </button>
     </div>
   );
