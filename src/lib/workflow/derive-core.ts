@@ -17,6 +17,7 @@ import { creerTerme } from "./terme";
 import { motifCourant } from "./gyn-episodes";
 import { gradeSho } from "./pma-transfert";
 import type { Couple, Donnees, EntreeAudit, Episode, EpisodeEvenement, PatientWorkflow, TypeEpisode, ValeurChamp } from "./types";
+import { decisionsAudit } from "./journal";
 
 /** Champs techniques ou d'affichage qui ne sont pas des données cliniques. */
 const IGNORES = new Set<string>([
@@ -129,6 +130,8 @@ export type Derivation = {
   couple?: Couple;
   /** Doubles vérifications du laboratoire PMA, pour le journal d'audit (identifiant stable, écriture unique). */
   verifications?: (EntreeAudit & { _id: string })[];
+  /** Décisions datées du dossier (clôtures, annulations, consentements), pour le journal d'audit (écriture unique). */
+  decisions?: (EntreeAudit & { _id: string })[];
 };
 
 export function deriverSansEmpreinte(doctorId: string, d: PatientSnapshot, historique: ConsultationEntry[] = []): Omit<Derivation, "empreinte"> {
@@ -293,7 +296,8 @@ export function deriverSansEmpreinte(doctorId: string, d: PatientSnapshot, histo
   const couple = d.couple?.role === "femme"
     ? { _id: d.couple.coupleId, doctorId, femmePatientId: d.id, hommePatientId: d.couple.conjointId, createdAt: d.couple.lieLe }
     : undefined;
-  return { patient, episode, evenements, termeSource, ...(couple ? { couple } : {}), ...(verifications.length ? { verifications } : {}) };
+  const decisions = decisionsAudit(doctorId, d);
+  return { patient, episode, evenements, termeSource, ...(couple ? { couple } : {}), ...(verifications.length ? { verifications } : {}), ...(decisions.length ? { decisions } : {}) };
 }
 
 /** Différences de valeurs entre deux versions (la date et l'auteur de reprise ne sont pas des changements). */

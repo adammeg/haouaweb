@@ -98,6 +98,13 @@ export async function synchroniserWorkflow(
           { ordered: false },
         );
       }
+      if (r.decisions?.length) {
+        // Décisions datées (clôtures, annulations, consentements) : écrites une seule fois, avec l'acteur de la session.
+        await db.collection("journal_audit").bulkWrite(
+          r.decisions.map(({ _id, ...v }) => ({ updateOne: { filter: { _id: _id as never }, update: { $setOnInsert: { ...v, acteur } }, upsert: true } })),
+          { ordered: false },
+        );
+      }
       if (r.couple) {
         const { _id: coupleId, ...coupleSansId } = r.couple;
         await db.collection("couples").updateOne({ _id: coupleId as never }, { $set: coupleSansId }, { upsert: true });
@@ -106,4 +113,16 @@ export async function synchroniserWorkflow(
     }
   }
   return bilan;
+}
+
+/** Journal d'audit d'une patiente, du plus récent au plus ancien, limité aux entrées de ce médecin. */
+export async function lireJournal(doctorId: string, patientId: string, limite = 200, db?: Db): Promise<EntreeAudit[]> {
+  const base = db ?? (await getDb());
+  const lignes = await base
+    .collection("journal_audit")
+    .find({ patientId, "acteur.doctorId": doctorId }, { projection: { _id: 0 } })
+    .sort({ at: -1 })
+    .limit(limite)
+    .toArray();
+  return lignes as unknown as EntreeAudit[];
 }

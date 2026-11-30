@@ -9,7 +9,7 @@ Cahier des charges : § 9 (transversal), § 10 (ergonomie), « performances ». 
 | Écran « À traiter » | ✗ | ✅ biologie de grossesse, col, PMA, prescriptions, examens sans résultat, rappels | « résultats à valider » absent : un résultat importé (PDF, photo, OCR) n'a pas d'état « validé par le médecin » |
 | Alertes avec raison et source | ◐ | ◐ scores d'Assist et repères des phases 1 à 3 passent la porte de source | **les 18 calculateurs de la page « Scores »** (`lib/scores` : Apgar, Bishop, Manning, HPP, RCIU, ROMA, ADNEX, LUS, CTG, GEU, MFMU, RASRM, Flamm, HRP, RPM, sein, ménopause, FIGO) ne passent pas par la porte ; seuils non confrontés au RAG |
 | Moteur de scores unique (décision 1A n° 3) | ◐ | ◐ `lib/assist` pour 18 scores ; `lib/scores` reste une seconde implémentation | les calculateurs ne sont pas encore des vues d'Assist |
-| Journal d'audit | ✗ | ◐ une seule action écrite : `verification_identite` (PMA) | décisions et modifications non journalisées (terme retenu, clôtures d'épisode et de cycle, décision de stratégie PMA, annulation de prescription, consentements) ; aucun écran de lecture |
+| Journal d'audit | ✗ | ◐ la double écriture journalise déjà les créations et modifications champ par champ du dossier et de l'épisode en cours, le changement de terme et les doubles vérifications PMA (**corrigé le 30/11/2026** : la première version de ce tableau disait à tort « une seule action ») | clôtures, annulations et consentements datés non journalisés ; aucun écran de lecture |
 | Timeline par patiente, filtrable par épisode | ✗ | ✗ épisodes et événements dérivés existent (double écriture) mais aucune vue | vue à créer, sans donnée nouvelle |
 | Indicateur de progression d'épisode | ✗ | ◐ terme (obstétrique), cycle ouvert (PMA) dans leurs cartes | pas d'indicateur commun dans l'en-tête du dossier |
 | Prochaine action suggérée | ◐ | ◐ bouton « Continuer : … » (navigation entre onglets) | pas reliée aux boucles ouvertes de la patiente |
@@ -137,3 +137,34 @@ de risque », O-RADS 4 « 10 % à < 50 % ».
 
 **Incrément 1 terminé.** Bilan des 19 calculateurs : source vérifiée 2 (HPP, CTG en mode NICE), partiellement sourcés 4
 (Bishop, GEU, RPM, masse annexielle), non sourcés 13 (dont CTG en mode FIGO 2015), hors RAG 1 (ADNEX).
+
+## Incrément 2 (30/11/2026) : journal d'audit
+
+Aucune donnée ajoutée au dossier : les décisions déjà datées deviennent des entrées de `journal_audit` (collection
+existante, actions existantes `cloture` et `decision`), à identifiant stable, écrites une seule fois et jamais modifiées,
+avec l'acteur de la session qui les enregistre.
+
+| Décision | Source dans le dossier | Action |
+|---|---|---|
+| Clôture de la grossesse | `o_episode_cloture` (date, issue, résumé) | `cloture` |
+| Clôture d'un épisode gynécologique | `g_episodes[].closLe` (et résolution) | `cloture` |
+| Clôture d'un cycle PMA | `pma_cycles[].closLe`, `issue` | `cloture` |
+| Signature des consentements PMA | `pma_cycles[].consentementsSignesLe` | `decision` |
+| Annulation d'une prescription | `examensPrescrits[].annuleLe` | `decision` |
+
+| Fichier | Rôle |
+|---|---|
+| `src/lib/workflow/journal.ts` | Décisions datées en entrées d'audit (sans identité de la patiente) ; libellés lisibles des entrées |
+| `src/lib/workflow/derive-core.ts`, `src/lib/db/workflow-repository.ts` | Décisions écrites avec `$setOnInsert` et l'acteur de la session ; `lireJournal` (du plus récent au plus ancien, limité au médecin) |
+| `src/app/api/workflow/journal/route.ts` | Lecture seule ; 401 sans session, **403 pour la secrétaire** ; rien du contenu n'est journalisé côté serveur |
+| `src/components/dossier/journal-audit-card.tsx`, `dossier-form-view.tsx` | Carte « Journal des décisions et modifications » dans l'onglet Historique, chargée à la demande |
+| `tests/journal-audit.test.mjs` | Entrées et identifiants ; aucune identité ; écriture unique avec l'acteur d'origine ; lecture triée et cloisonnée par médecin |
+
+### Vérifié (incrément 2)
+
+- 351 tests, types, lint, build de production.
+- Navigateur (session de démonstration locale, contrôle d'accès restauré) : carte présente dans Suivi > Historique ;
+  sans base de données, réponse 503 et message « Journal indisponible : serveur ou base de données injoignable ».
+  Appel direct de l'API : 403 avec une session de secrétaire fictive, 401 sans session.
+- **Non vérifié** : l'affichage d'entrées réelles, faute de MongoDB en démonstration ; la lecture et l'écriture sont
+  couvertes par les tests sur une base simulée.

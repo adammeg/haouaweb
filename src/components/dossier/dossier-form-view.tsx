@@ -29,6 +29,7 @@ import { DocumentsHub } from "@/components/documents/documents-hub";
 import { DocumentsClient } from "@/components/documents/documents-client";
 import { DossierScoresTab } from "@/components/scores/dossier-scores-tab";
 import { DossierHistoriqueTab } from "@/components/dossier/dossier-tab-panels";
+import { JournalAuditCard } from "@/components/dossier/journal-audit-card";
 
 type Props = {
   draft: PatientSnapshot;
@@ -228,6 +229,7 @@ export function DossierFormView({
                   }}
                   onDelete={onDeleteConsultation}
                 />
+                <JournalAuditCard patientId={draft.id} />
               </div>
             )}
             {tab === "docs" && (
