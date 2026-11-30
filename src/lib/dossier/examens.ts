@@ -347,6 +347,8 @@ export const ECHO_MEASURES: Record<string, Analyte> = {
     targets: [],
     examOnly: true,
   },
+  /** Résidu post-mictionnel (NICE NG123 1.3.10 ; échographie admise pour ce seul usage, 1.3.19). Aucun seuil appliqué. */
+  residu: { id: "residu", label: "Résidu post-mictionnel", unit: "mL", targets: [], examOnly: true },
   ovaire_d: { id: "ovaire_d", label: "Ovaire droit", text: true, targets: [] },
   ovaire_g: { id: "ovaire_g", label: "Ovaire gauche", text: true, targets: [] },
   masse: { id: "masse", label: "Masse annexielle, plus grand diamètre", unit: "mm", targets: ["g_kyste_diam", "i_kyste_diam"] },
@@ -437,6 +439,7 @@ export const ECHO_PANELS: BioPanel[] = [
     kind: "echo",
     analytes: ["uterus", "endometre", "myomes", "myome_type", "myomes_nombre", "ovaire_d", "ovaire_g", "masse", "orads"],
   },
+  { id: "echo_residu", label: "Résidu post-mictionnel (échographie vésicale)", kind: "echo", analytes: ["residu"] },
   { id: "hysteroscopie", label: "Hystéroscopie et biopsie d'endomètre", kind: "echo", analytes: ["hystero_constat", "biopsie_histo"] },
   {
     id: "echo_infertilite",

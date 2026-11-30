@@ -299,3 +299,26 @@ par le médecin au-delà de 60 ans.
 - Constat en passant : en développement, le service worker (`public/sw.js`, cache d'abord pour `/_next/static/`) sert
   l'ancien JavaScript tant qu'il n'est pas désinscrit ; en production les noms de fichiers sont hachés, donc sans effet.
 - Non vérifié : base MongoDB réelle, mobile, mode sombre.
+
+## Incrément 6 (30/11/2026) : endométriose, prolapsus et incontinence, sein, infections, suspicion de cancer
+
+Aucun document nouveau : les énoncés utilisés étaient déjà dans le RAG.
+
+| Fichier | Rôle |
+|---|---|
+| `src/lib/workflow/reperes-motifs.ts` | Repères par motif, force publiée recopiée telle quelle : **endométriose** (ESHRE 2022 : signes d'appel, imagerie même si examen normal, pas de biomarqueur, cœlioscopie si imagerie négative ; HAS-CNGOF 2025 : échographie endovaginale en première intention, IRM en seconde intention et en préopératoire) ; **prolapsus et incontinence** (NICE NG123 : bandelette, résidu post-mictionnel, pas d'imagerie de routine, rééducation 3 mois ou 16 semaines, POP-Q à l'examen, pessaire, critères d'avis spécialisé) ; **sein** (ACR, mastodynie : pas d'imagerie si douleur diffuse ou cyclique ; douleur focale non cyclique : échographie avant 30 ans, mammographie ou tomosynthèse et échographie à partir de 30 ans) ; **infections** (CDC 2021 : abstinence, partenaires des 60 jours, pas de test de guérison hors grossesse ; CNGOF-SPILF 2018 : traitement des partenaires, imagerie si pas de réponse à 72 h, dépistage avant DIU) ; **suspicion de cancer** (RCOG GTG 34, ESGO : concertation pluridisciplinaire) |
+| `src/components/dossier/gyn-reperes-motif-card.tsx`, `anamnese-gyn.tsx` | Carte sous le motif en cours (sous-onglet « 💬 Motif ») ; élément du dossier concordant en gras (âge pour le sein, dysménorrhée pour l'endométriose) ; mention des sources absentes |
+| `src/lib/dossier/examens.ts` | Mesure datée « Résidu post-mictionnel » (mL), sans seuil (NICE n'en donne pas dans ces énoncés) |
+| `tests/workflow-reperes-motifs.test.mjs` | Chaque repère existe dans le RAG avec sa force exacte (ou « Non gradé dans la source ») ; énoncés clés confrontés ; contexte du dossier |
+
+**Sources absentes, rien n'est affiché à leur place** : BI-RADS (ACR), #Enzian (reporté), stades POP-Q (Bump 1996),
+PFDI-20, test à la toux. Les énoncés CDC 2021 du RAG ne portent pas de force : affichés « Non gradé dans la source ».
+
+### Vérifié (incrément 6)
+
+- 296 tests, types, lint, build de production (3 avertissements antérieurs).
+- Navigateur (dossiers fictifs ; session de démonstration locale, contrôle d'accès restauré ensuite) : prolapsus, 5 thèmes
+  NICE, mention des sources absentes, résidu daté 120 mL ; sein à 35 ans : tranche 30-39 ans mise en avant, mention BI-RADS
+  absente ; aucune erreur de console hors 503 attendus.
+- Non vérifié : base MongoDB réelle, mobile, mode sombre ; motifs endométriose, infections et cancer vérifiés par les tests
+  seulement.

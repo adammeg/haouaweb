@@ -17,6 +17,7 @@ import { GynColCard } from "@/components/dossier/gyn-col-card";
 import { GynMarqueursRappel, GynSuaCard } from "@/components/dossier/gyn-sua-card";
 import { GynContraceptionCard } from "@/components/dossier/gyn-contraception-card";
 import { GynMenopauseCard } from "@/components/dossier/gyn-menopause-card";
+import { GynReperesMotifCard } from "@/components/dossier/gyn-reperes-motif-card";
 
 // Antécédents, cycle habituel, contraception, frottis, mode de vie : dans l'anamnèse commune.
 // Poids, taille et IMC : dans l'examen clinique. Masse ovarienne : dans l'échographie pelvienne.
@@ -90,6 +91,7 @@ export function GynAnamnese({
         </AnaCard>
       )}
 
+      {sub === "motif" && <GynReperesMotifCard draft={draft} patchDraft={patchDraft} />}
       {sub === "cycles" && <GynCycleCard draft={draft} patch={patch} />}
 
       {sub === "echo" && <GynMarqueursRappel draft={draft} />}
