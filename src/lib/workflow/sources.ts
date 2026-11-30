@@ -132,6 +132,6 @@ export const ETAT_SOURCES: Record<string, { statut: StatutSource; note: string }
   ADNEX_IOTA: { statut: "hors_rag", note: "Aucun calcul local : renvoie au calculateur officiel IOTA ADNEX (décision du 29/11/2026 ; l'équation locale du prototype est retirée)." },
   POP_Q: { statut: "aucune", note: "Stades de Bump 1996 absents du RAG (NICE NG123 cite le POP-Q sans le définir). Le stade 0 est approché (il exige tous les points à -3)." },
   PFDI_20_Scorer: { statut: "aucune", note: "Calcul des sous-scores (moyenne × 25, total 0-300) conforme à l'usage, mais Barber 2005 est absent du RAG et le seuil « ≥ 150 = élevé » n'a pas de source." },
-  POSEIDON: { statut: "source_verifiee", note: "Seuils de la figure 1 (AMH 1,2 ng/mL, CFA 5, 35 ans, < 4 et 4 à 9 ovocytes). Écart signalé, non tranché : la figure ne dit pas comment classer une AMH et une CFA discordantes ; l'application retient une réserve basse si l'une des deux est basse." },
+  POSEIDON: { statut: "source_verifiee", note: "Seuils de la figure 1 (AMH 1,2 ng/mL, CFA 5, 35 ans, < 4 et 4 à 9 ovocytes). La figure ne dit pas comment classer une AMH et une CFA discordantes : réserve basse si l'une des deux est basse (décision du médecin du 30/11/2026)." },
   OHSS_Risk: { statut: "source_verifiee", note: "Plus de score à points (seuils non sourcés, retirés le 30/11/2026) : repère ESHRE 2025 R121 et conduites en cas de forte réponse attendue (R014, R013, R114, R120, R119)." },
 };

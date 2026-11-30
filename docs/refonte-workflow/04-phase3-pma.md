@@ -193,9 +193,9 @@ fragmentation de l'ADN) seront copiées avec le spermogramme structuré de l'inc
 | `src/lib/pma/ivf-profile-mapper.ts`, `ivf-api-service.ts` | Profil FIV : âge et spermogramme du conjoint lu dans son dossier quand le couple est lié (repli sur les champs historiques) |
 | `tests/pma-bilan-couple.test.mjs` | Valeurs OMS confrontées au RAG ; comparaison (égal au 5e centile = non inférieur) ; seuils POSEIDON confrontés à la figure ; profil FIV du couple |
 
-**Écart signalé, non tranché** : la figure POSEIDON joint AMH et CFA par « ; » sans dire comment classer des marqueurs
-discordants (AMH basse et CFA ≥ 5, ou l'inverse). L'application garde son comportement : réserve basse si l'un des deux
-est bas. À confirmer par le médecin.
+**Marqueurs discordants** : la figure POSEIDON joint AMH et CFA par « ; » sans dire comment classer des marqueurs
+discordants (AMH basse et CFA ≥ 5, ou l'inverse). **Décision du médecin du 30/11/2026 : réserve basse si l'un des deux
+est bas** (comportement conservé).
 
 **Bologne** : inchangé, toujours sans source (PDF attendu).
 
