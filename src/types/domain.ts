@@ -241,6 +241,12 @@ export interface PatientSnapshot {
   g_motif_code?: string;
   /** Épisodes gynécologiques, un par motif, ouverts puis clos à la résolution. */
   g_episodes?: EpisodeGynMotif[];
+  /** Sexe du dossier (le dossier du conjoint en PMA est « M » ; absent : dossier féminin). */
+  sexe?: "F" | "M";
+  /** PMA : lien vers le dossier du conjoint. */
+  couple?: LienCouple;
+  /** PMA : cycles (un épisode par cycle). */
+  pma_cycles?: CyclePma[];
   /** Contraception : situations OMS MEC 2025 retenues. */
   g_mec?: SituationsMec;
   /** Examens prescrits, suivis jusqu'au résultat. */
@@ -492,6 +498,32 @@ export type EpisodeGynMotif = {
   resolution?: string;
   /** Catégories PALM-COEIN retenues par le médecin (épisode « saignements » ; FIGO 2018) : P, A, LSM, LO, M, C, O, E, I, N. */
   palmCoein?: string[];
+};
+
+/** Lien de couple (PMA) : chaque membre garde son propre dossier ; les données d'un dossier ne sont jamais déplacées. */
+export type LienCouple = {
+  coupleId: string;
+  conjointId: string;
+  role: "femme" | "homme";
+  lieLe: string;
+  /** Date de la copie des données masculines saisies auparavant dans le dossier de la femme (copie, jamais suppression). */
+  copieLe?: string;
+};
+
+/** Issue d'un cycle PMA (clôture obligatoire). */
+export type IssueCyclePma = {
+  code: "grossesse" | "pas_de_grossesse" | "sans_transfert" | "annule" | "abandon";
+  date: string;
+  resume?: string;
+};
+
+/** Cycle PMA = un épisode `pma`, de l'ouverture à la clôture avec issue. */
+export type CyclePma = {
+  id: string;
+  ouvertLe: string;
+  technique?: "fiv" | "icsi" | "iiu" | "tec" | "preservation";
+  closLe?: string;
+  issue?: IssueCyclePma;
 };
 
 /** Situations OMS MEC 2025 retenues pour la contraception (codes du tableau récapitulatif) et suggestions écartées. */

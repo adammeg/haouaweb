@@ -15,7 +15,7 @@ import { SOCLE_KEYS } from "@/lib/dossier/socle";
 import { CHAMPS, type DefinitionChamp } from "./champs";
 import { creerTerme } from "./terme";
 import { motifCourant } from "./gyn-episodes";
-import type { Donnees, Episode, EpisodeEvenement, PatientWorkflow, TypeEpisode, ValeurChamp } from "./types";
+import type { Couple, Donnees, Episode, EpisodeEvenement, PatientWorkflow, TypeEpisode, ValeurChamp } from "./types";
 
 /** Champs techniques ou d'affichage qui ne sont pas des données cliniques. */
 const IGNORES = new Set<string>([
@@ -28,6 +28,8 @@ const IGNORES = new Set<string>([
   "o_accouchement", "o_postpartum", "o_episode_cloture",
   // Gynécologie : motif structuré et épisodes par motif (identifiant et état de l'épisode).
   "g_motif_code", "g_episodes",
+  // PMA : sexe du dossier, lien de couple et cycles (identifiant, état et issue de l'épisode ; collection couples).
+  "sexe", "couple", "pma_cycles",
 ]);
 
 /** Objet plat → données d'événement (une valeur par clé non vide ; tableaux et objets en JSON). */
@@ -64,10 +66,18 @@ function lireChampHistorique(def: DefinitionChamp, d: PatientSnapshot): unknown 
   return undefined;
 }
 
-/** Identifiant de l'épisode : un par motif en gynécologie (`ep-<id>-gyn-<motif>`), sinon un par type. */
+/** Cycle PMA courant : le cycle ouvert, sinon le dernier cycle. */
+const cyclePmaCourant = (d: PatientSnapshot) => (d.pma_cycles ?? []).find((c) => !c.closLe) ?? (d.pma_cycles ?? []).at(-1);
+
+/**
+ * Identifiant de l'épisode : un par motif en gynécologie (`ep-<id>-gyn-<motif>`), un par cycle en PMA
+ * (`ep-<id>-pma-<cycle>`), sinon un par type.
+ */
 export function idEpisode(d: PatientSnapshot, type: TypeEpisode = typeEpisode(d)): string {
   const code = type === "gynecologie" ? motifCourant(d) : undefined;
-  return code ? `ep-${d.id}-gyn-${code}` : `ep-${d.id}-${type}`;
+  if (code) return `ep-${d.id}-gyn-${code}`;
+  const cycle = type === "pma" ? cyclePmaCourant(d) : undefined;
+  return cycle ? `ep-${d.id}-pma-${cycle.id}` : `ep-${d.id}-${type}`;
 }
 
 export function typeEpisode(d: PatientSnapshot): TypeEpisode {
@@ -114,6 +124,8 @@ export type Derivation = {
   empreinte: string;
   /** « dossier » : terme tracé saisi par le médecin (fait foi) ; « reprise » : terme déduit de l'ancienne DDR. */
   termeSource: "dossier" | "reprise" | null;
+  /** Lien de couple (PMA), porté par le dossier de la femme. */
+  couple?: Couple;
 };
 
 export function deriverSansEmpreinte(doctorId: string, d: PatientSnapshot, historique: ConsultationEntry[] = []): Omit<Derivation, "empreinte"> {
@@ -127,6 +139,7 @@ export function deriverSansEmpreinte(doctorId: string, d: PatientSnapshot, histo
     type,
     etat: "ouvert",
     ouvertLe: d.createdAt ?? le,
+    ...(d.couple ? { coupleId: d.couple.coupleId } : {}),
     donnees: donneesEpisode(d, type, le),
     ...(type === "gynecologie" && (motifCourant(d) || d.motif) ? { motif: motifCourant(d) ?? d.motif } : {}),
   };
@@ -185,14 +198,31 @@ export function deriverSansEmpreinte(doctorId: string, d: PatientSnapshot, histo
     evenements.push({ _id: `ev-${c.id}`, doctorId, patientId: d.id, episodeId, type: "post_partum", date: c.date,
       donnees: donneesObjet(c as Record<string, unknown>, c.date), auteur: "dossier", createdAt: c.date });
   }
+  if (type === "pma") {
+    // Épisode du cycle PMA courant : ouvert à l'ouverture du cycle, clos avec son issue.
+    const c = cyclePmaCourant(d);
+    if (c) {
+      episode.ouvertLe = c.ouvertLe;
+      if (c.technique) episode.donnees = { ...episode.donnees, pma_technique: valeur(c.technique, c.ouvertLe) };
+      if (c.closLe && c.issue) {
+        episode.etat = "clos";
+        episode.closLe = c.closLe;
+        episode.issue = { code: c.issue.code, date: c.issue.date, details: c.issue.resume ? { resume: valeur(c.issue.resume, c.issue.date) } : {} };
+      }
+    }
+  }
   if (type === "obstetrique" && d.o_episode_cloture) {
     const c = d.o_episode_cloture;
     episode.etat = "clos";
     episode.closLe = c.le;
     episode.issue = { code: c.issue, date: c.date, details: c.resume ? { resume: valeur(c.resume, c.date) } : {} };
   }
-  const patient = { doctorId, patientId: d.id, sexe: "F" as const, socle: donneesSocle(d, le), createdAt: d.createdAt ?? le, updatedAt: le };
-  return { patient, episode, evenements, termeSource };
+  const patient = { doctorId, patientId: d.id, sexe: d.sexe === "M" ? ("M" as const) : ("F" as const), socle: donneesSocle(d, le), createdAt: d.createdAt ?? le, updatedAt: le };
+  // Couple : écrit depuis le dossier de la femme (un document par couple).
+  const couple = d.couple?.role === "femme"
+    ? { _id: d.couple.coupleId, doctorId, femmePatientId: d.id, hommePatientId: d.couple.conjointId, createdAt: d.couple.lieLe }
+    : undefined;
+  return { patient, episode, evenements, termeSource, ...(couple ? { couple } : {}) };
 }
 
 /** Différences de valeurs entre deux versions (la date et l'auteur de reprise ne sont pas des changements). */

@@ -24,6 +24,8 @@ import {
   useAnaPatch,
 } from "@/components/dossier/anamnese-shared";
 import { PmaClient } from "@/components/pma/pma-client";
+import { PmaCoupleCard } from "@/components/dossier/pma-couple-card";
+import { PmaCycleCard } from "@/components/dossier/pma-cycle-card";
 
 const INF_TABS = [
   { id: "motif", label: "💬 Motif" },
@@ -206,6 +208,7 @@ export function InfAnamnese({
         </AnaCard>
       )}
 
+      {sub === "homme" && <PmaCoupleCard draft={draft} />}
       {sub === "homme" && (
         <AnaCard title="👨 Facteur masculin" ar="العامل الذكوري">
           <div className="dossier-form-grid triple">
@@ -237,7 +240,8 @@ export function InfAnamnese({
         </AnaCard>
       )}
 
-      {sub === "pma" && (
+      {sub === "pma" && <PmaCycleCard draft={draft} />}
+      {sub === "pma" && draft.sexe !== "M" && (
         <PmaClient patientId={draft.id} embedded />
       )}
     </div>

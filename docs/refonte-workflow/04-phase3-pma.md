@@ -136,3 +136,43 @@ posologies : le calendrier structuré daté arrive à l'incrément 4.
   avec les fourchettes et références ESHRE, indications AMH/CFA retirées.
 - **Non vérifié dans le navigateur** : l'analyse complète, calculée et enregistrée côté serveur (MongoDB absente en
   démonstration locale) ; couverte par les tests unitaires.
+
+## Incrément 2 (30/11/2026) : épisode PMA et couple
+
+Évolutions de données additives (rien n'est supprimé ni renommé) :
+
+| Champ | Rôle |
+|---|---|
+| `sexe?: "F" \| "M"` | Sexe du dossier ; le dossier du conjoint est « M » (absent : dossier féminin, comme avant) |
+| `couple?: LienCouple` | Lien porté par les deux dossiers : identifiant de couple, conjoint, rôle, date du lien, date de la copie |
+| `pma_cycles?: CyclePma[]` | Un cycle = un épisode `pma` : ouverture (date, technique : FIV, ICSI, IIU, TEC, préservation), clôture obligatoire avec issue (grossesse, pas de grossesse, pas de transfert, annulé, abandon) |
+
+| Fichier | Rôle |
+|---|---|
+| `src/lib/workflow/pma-couple.ts`, `pma-couple-card.tsx` | Création du dossier du conjoint depuis le dossier de la femme (sous-onglet « Facteur ♂ ») : son propre dossier, sexe M, spécialité PMA ; **copie** des champs masculins déjà saisis (`i_age_h`, `i_spermo`, `i_spermo_res`, `i_homme_note`), qui restent aussi dans le dossier de la femme ; lien dans les deux sens et bouton pour ouvrir l'autre dossier |
+| `src/lib/workflow/pma-cycle.ts`, `pma-cycle-card.tsx` | Sous-onglet « PMA / FIV » : un seul cycle ouvert à la fois, jamais sur le dossier du conjoint ; clôture refusée sans issue ou sans date, ou avec une date antérieure à l'ouverture ; issue « grossesse » : bascule vers le suivi de grossesse avec un terme tracé d'origine PMA (date de transfert et âge de l'embryon, ou date de ponction ; calcul existant), spécialité obstétricale, conception « FIV / ICSI » ou « IAC / IAD » |
+| `src/lib/workflow/derive-core.ts`, `src/lib/db/workflow-repository.ts` | Double écriture : un épisode par cycle (`ep-<id>-pma-<cycle>`), ouvert ou clos avec son issue, technique dans les données ; `coupleId` sur l'épisode ; sexe du dossier ; document `couples` écrit depuis le dossier de la femme |
+| `tests/pma-couple-cycle.test.mjs` | Création, lien et copie sans suppression ; cycle unique, clôture obligatoire ; bascule (origine = transfert − (âge de l'embryon + 14) jours) ; dérivation par cycle et document de couple |
+
+**Reste à faire** : les valeurs masculines saisies directement dans le profil FIV (concentration, mobilité, morphologie,
+fragmentation de l'ADN) seront copiées avec le spermogramme structuré de l'incrément 3.
+
+### Vérifié (incrément 2)
+
+- 315 tests, types, lint, build de production (3 avertissements antérieurs).
+- Navigateur (dossier fictif ; session de démonstration locale, contrôle d'accès restauré ensuite) : dossier du conjoint
+  créé (sexe M, lien dans les deux sens, âge et spermogramme copiés, toujours présents dans le dossier de la femme) ;
+  cycle FIV ouvert ; clôture sans issue refusée ; clôture « grossesse » ; bascule avec transfert J5 le 18/11/2026 :
+  origine des SA le 30/10/2026, DPA le 06/08/2027, vue obstétricale.
+- Non vérifié : écriture réelle dans MongoDB (absente en démonstration) ; couverte par les tests de dérivation.
+
+### Recherche des sources de la phase 3 (30/11/2026)
+
+| Source | Fichier trouvé | Taille | Accès |
+|---|---|---|---|
+| POSEIDON (Humaidan, Alviggi, Fischer, Esteves, F1000Research 2016;5:2911) | PDF éditeur, f1000research.com | 1,4 Mo | CC BY |
+| Critères de Bologne (Ferraretti, Hum Reprod 2011;26:1616) | — | — | refus d'accès automatique (OUP) : PDF à fournir |
+| OMS, manuel du sperme, 6e éd. 2021 | PDF anglais, WHO IRIS | 7,6 Mo | CC BY-NC-SA 3.0 IGO |
+| Consensus d'Istanbul mis à jour (Hum Reprod 2025;40:989) | PDF éditeur, dépôt de l'université du Kent | 4,4 Mo | CC BY-NC 4.0 |
+| RCOG Green-top 5, SHO (2016) | PDF à l'adresse rcog.org.uk (titre à confirmer au téléchargement) | 0,4 Mo | RCOG |
+| Intervalle déclenchement-ponction | aucune recommandation trouvée (études primaires seulement, 32 à 40 h) | — | reste « source en attente » |

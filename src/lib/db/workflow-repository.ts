@@ -3,7 +3,7 @@
  * - Lecture inchangée : le document `workspaces` reste la source ; il n'est jamais modifié ici.
  * - Seuls les dossiers dont l'empreinte a changé sont réécrits.
  * - Chaque création ou modification est consignée dans `journal_audit` (collection en ajout seul).
- * - Retour arrière : supprimer les collections patients, episodes, episode_evenements, journal_audit.
+ * - Retour arrière : supprimer les collections patients, episodes, episode_evenements, couples, journal_audit.
  */
 import type { Db } from "mongodb";
 import { getDb } from "./mongo";
@@ -90,6 +90,10 @@ export async function synchroniserWorkflow(
           })),
           { ordered: false },
         );
+      }
+      if (r.couple) {
+        const { _id: coupleId, ...coupleSansId } = r.couple;
+        await db.collection("couples").updateOne({ _id: coupleId as never }, { $set: coupleSansId }, { upsert: true });
       }
       if (audit.length) await db.collection("journal_audit").insertMany(audit);
     }
