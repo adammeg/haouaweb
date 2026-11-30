@@ -172,6 +172,9 @@ Enregistrement proposé : `{ patientId, version du texte, accord: oui | non, le,
 journal d'audit. Sans accord enregistré, aucun export vers Hawae Predict pour cette patiente, en plus du réglage
 existant du médecin. À faire relire au regard de la loi 2004-63 et de l'INPDP.
 
+**Texte validé tel quel par le médecin le 30/11/2026** (version `predict-patiente-2026-11-30`). Relecture juridique (loi
+2004-63, INPDP) non faite à ce jour. Mise en œuvre proposée : [05-consentement-predict.md](05-consentement-predict.md).
+
 ## 8. Ce qui reste à valider avant de coder la phase 1A
 
 1. Les schémas du § 3 (collections, `ValeurChamp`, `TermeObstetrical`, double écriture).
