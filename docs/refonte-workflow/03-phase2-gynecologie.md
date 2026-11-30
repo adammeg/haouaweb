@@ -380,3 +380,5 @@ BI-RADS, #Enzian, Bump 1996, PFDI-20, Moore 2009, ASRM 1997, Higham 1990 (PBAC) 
 situations MEC cochées ; prescription d'examens structurée (pour une vraie boucle « prescrit sans résultat »).
 
 **Constat** : en développement, le service worker sert l'ancien JavaScript (sans effet en production, fichiers hachés).
+
+**Validation** : phase 2 validée par le médecin le 30/11/2026 (« Oui, pousse et valide ») ; branche poussée jusqu'à `93ecb19`.
