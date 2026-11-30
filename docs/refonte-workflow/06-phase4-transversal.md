@@ -196,3 +196,30 @@ Saignements anormaux »), aussi dans le journal d'audit.
 - 356 tests, types, lint, build de production.
 - Navigateur (dossier fictif, supprimé ensuite ; session de démonstration locale, contrôle d'accès restauré) : filtres
   « Tout (5) », cycle ICSI (3 : clôture, ponction, échographie), saignements (1), « Hors épisode » (le bilan de 2025).
+
+## Incrément 4 (30/11/2026) : en-tête du dossier, progression et prochaine action
+
+Aucune donnée ajoutée. Sous l'identité de la patiente, une ligne indique :
+- **l'épisode en cours et sa progression** : grossesse (terme du jour, DPA, barre rapportée à 40 SA, convention de
+  l'application) ; cycle PMA ouvert (7 étapes telles qu'enregistrées : consentements, stimulation, déclenchement,
+  ponction, laboratoire, transfert, β-hCG ; l'étape suivante est celle qui suit la dernière saisie) ; épisode
+  gynécologique ouvert (motif et date d'ouverture). Jamais sur le dossier du conjoint ;
+- **la prochaine action** : la première boucle ouverte de la patiente, dans l'ordre de « À traiter » (urgence, puis
+  retard), avec un lien vers cet écran.
+
+Aucun seuil clinique nouveau (pas de trimestres, faute de bornes vérifiées dans le RAG).
+
+| Fichier | Rôle |
+|---|---|
+| `src/lib/workflow/progression.ts` | Progression de l'épisode et prochaine action |
+| `src/components/dossier/patient-banner.tsx`, `src/styles/ux.css` | Affichage dans l'en-tête (thème sombre compris) |
+| `tests/progression.test.mjs` | Terme et DPA ; étapes PMA et étape suivante ; épisode gynécologique ; ordre des actions |
+
+### Vérifié (incrément 4)
+
+- 361 tests, types, lint, build de production.
+- Navigateur (dossiers fictifs existants ; session de démonstration locale, contrôle d'accès restauré) : grossesse
+  « 30 SA + 3 j, DPA 05/02/2027 » avec l'action urgente « Groupe sanguin… (avant 15 SA) » ; cycle ICSI, étape suivante
+  « β-hCG » et action « aucune β-hCG reçue ni prescrite » ; épisode « Saignements anormaux » avec la NFS attendue ;
+  aucune ligne pour un dossier sans épisode ni boucle. Défaut corrigé pendant la vérification : l'étape suivante
+  désignait la première étape non saisie au lieu de celle qui suit la dernière saisie.
