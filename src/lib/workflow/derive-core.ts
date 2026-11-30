@@ -15,7 +15,7 @@ import { SOCLE_KEYS } from "@/lib/dossier/socle";
 import { CHAMPS, type DefinitionChamp } from "./champs";
 import { creerTerme } from "./terme";
 import { motifCourant } from "./gyn-episodes";
-import type { Couple, Donnees, Episode, EpisodeEvenement, PatientWorkflow, TypeEpisode, ValeurChamp } from "./types";
+import type { Couple, Donnees, EntreeAudit, Episode, EpisodeEvenement, PatientWorkflow, TypeEpisode, ValeurChamp } from "./types";
 
 /** Champs techniques ou d'affichage qui ne sont pas des données cliniques. */
 const IGNORES = new Set<string>([
@@ -126,6 +126,8 @@ export type Derivation = {
   termeSource: "dossier" | "reprise" | null;
   /** Lien de couple (PMA), porté par le dossier de la femme. */
   couple?: Couple;
+  /** Doubles vérifications du laboratoire PMA, pour le journal d'audit (identifiant stable, écriture unique). */
+  verifications?: (EntreeAudit & { _id: string })[];
 };
 
 export function deriverSansEmpreinte(doctorId: string, d: PatientSnapshot, historique: ConsultationEntry[] = []): Omit<Derivation, "empreinte"> {
@@ -188,7 +190,9 @@ export function deriverSansEmpreinte(doctorId: string, d: PatientSnapshot, histo
       donnees: donneesEpisode(c.data, t, c.date), auteur: "reprise", createdAt: c.date,
     });
   }
-  // PMA : jours de stimulation, monitorages et déclenchement de chaque cycle, rattachés à l'épisode de ce cycle.
+  // PMA : stimulation, monitorages, déclenchement, ponction et laboratoire de chaque cycle, rattachés à l'épisode du cycle ;
+  // doubles vérifications : entrées du journal d'audit (vérification d'identité), écrites une seule fois.
+  const verifications: (EntreeAudit & { _id: string })[] = [];
   for (const c of d.pma_cycles ?? []) {
     const ep = `ep-${d.id}-pma-${c.id}`;
     for (const j of c.jours ?? []) {
@@ -203,6 +207,39 @@ export function deriverSansEmpreinte(doctorId: string, d: PatientSnapshot, histo
       const t = c.declenchement;
       evenements.push({ _id: `ev-${c.id}-declenchement`, doctorId, patientId: d.id, episodeId: ep, type: "declenchement", date: t.heure.slice(0, 10),
         donnees: donneesObjet({ produit: t.produit, dose: t.dose, heure: t.heure, endometre_mm: t.endometreMm }, t.heure.slice(0, 10)), auteur: "dossier", createdAt: t.heure });
+    }
+    if (c.ponction) {
+      const p = c.ponction;
+      evenements.push({ _id: `ev-${c.id}-ponction`, doctorId, patientId: d.id, episodeId: ep, type: "ponction", date: p.date,
+        donnees: donneesObjet(p as Record<string, unknown>, p.date), auteur: "dossier", createdAt: p.date });
+    }
+    if (c.fecondation) {
+      const f = c.fecondation;
+      evenements.push({ _id: `ev-${c.id}-fecondation`, doctorId, patientId: d.id, episodeId: ep, type: "laboratoire", date: f.date,
+        donnees: donneesObjet({ etape: "fecondation", ...f }, f.date), auteur: "dossier", createdAt: f.date });
+    }
+    for (const e of c.embryons ?? []) {
+      const date = e.devenir?.date ?? e.observations.at(-1)?.date ?? c.fecondation?.date ?? c.ouvertLe;
+      evenements.push({ _id: `ev-${e.id}`, doctorId, patientId: d.id, episodeId: ep, type: "laboratoire", date,
+        donnees: donneesObjet({ etape: "embryon", embryon_id: e.id, rang: e.rang, pn: e.pn, observations: e.observations.length ? e.observations : undefined, devenir: e.devenir }, date),
+        auteur: "dossier", createdAt: date });
+    }
+    for (const v of c.verifications ?? []) {
+      verifications.push({
+        _id: `audit-${v.id}`,
+        at: v.le,
+        acteur: { doctorId, role: "laboratoire" },
+        action: "verification_identite",
+        entite: { type: "episode", id: ep },
+        patientId: d.id,
+        changements: [
+          { champ: "etape", avant: null, apres: v.etape },
+          { champ: "operateurs", avant: null, apres: [v.operateur1, v.operateur2] },
+          { champ: "embryons", avant: null, apres: v.embryons ?? [] },
+          { champ: "concordant", avant: null, apres: v.concordant },
+        ],
+        ...(v.note ? { motif: v.note } : {}),
+      });
     }
     if (type === "pma" && c.consentementsSignesLe && c.id === cyclePmaCourant(d)?.id) {
       episode.donnees = { ...episode.donnees, pma_consentements_signes_le: valeur(c.consentementsSignesLe, c.consentementsSignesLe) };
@@ -242,7 +279,7 @@ export function deriverSansEmpreinte(doctorId: string, d: PatientSnapshot, histo
   const couple = d.couple?.role === "femme"
     ? { _id: d.couple.coupleId, doctorId, femmePatientId: d.id, hommePatientId: d.couple.conjointId, createdAt: d.couple.lieLe }
     : undefined;
-  return { patient, episode, evenements, termeSource, ...(couple ? { couple } : {}) };
+  return { patient, episode, evenements, termeSource, ...(couple ? { couple } : {}), ...(verifications.length ? { verifications } : {}) };
 }
 
 /** Différences de valeurs entre deux versions (la date et l'auteur de reprise ne sont pas des changements). */

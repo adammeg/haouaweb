@@ -532,6 +532,59 @@ export type DeclenchementPma = {
   endometreMm?: number;
 };
 
+/** Ponction ovocytaire. */
+export type PonctionPma = { date: string; ovocytes: number; mii?: number; mi?: number; gv?: number; degeneres?: number; note?: string };
+
+/** Fécondation : technique et origine du sperme. */
+export type FecondationPma = {
+  date: string;
+  technique: "fiv" | "icsi" | "fiv_icsi";
+  origineSperme: "ejacule_frais" | "ejacule_congele" | "chirurgical" | "donneur";
+};
+
+/** Observation datée d'un embryon : clivage (J2-J3) ou score de Gardner du blastocyste (consensus d'Istanbul 2025, table 9). */
+export type ObservationEmbryon = {
+  jour: number;
+  date: string;
+  cellules?: number;
+  fragmentationPct?: number;
+  expansion?: 1 | 2 | 3 | 4 | 5 | 6;
+  icm?: "A" | "B" | "C" | "D";
+  te?: "A" | "B" | "C" | "D";
+  note?: string;
+};
+
+/** Devenir d'un embryon ; une vitrification exige le support et la localisation. */
+export type DevenirEmbryon = {
+  statut: "en_culture" | "transfere" | "vitrifie" | "ecarte";
+  date: string;
+  support?: string;
+  localisation?: string;
+  motif?: string;
+};
+
+/** Embryon : identifiant unique (dossier, cycle, rang), statut de fécondation, observations, devenir. */
+export type EmbryonPma = {
+  id: string;
+  rang: number;
+  pn?: "2PN" | "1PN" | "3PN" | "0PN" | "autre";
+  observations: ObservationEmbryon[];
+  devenir?: DevenirEmbryon;
+};
+
+/** Double vérification d'une étape critique (ESHRE LAB 2026, T11-T12) ; une discordance appelle l'escalade. */
+export type VerificationLabo = {
+  id: string;
+  etape: "ponction" | "preparation_sperme" | "fecondation" | "transfert" | "vitrification" | "rechauffement";
+  /** Date et heure (AAAA-MM-JJTHH:MM). */
+  le: string;
+  operateur1: string;
+  operateur2: string;
+  embryons?: string[];
+  concordant: boolean;
+  note?: string;
+};
+
 /** Cycle PMA = un épisode `pma`, de l'ouverture à la clôture avec issue. */
 export type CyclePma = {
   id: string;
@@ -545,6 +598,10 @@ export type CyclePma = {
   jours?: JourStimulation[];
   monitorages?: MonitoragePma[];
   declenchement?: DeclenchementPma;
+  ponction?: PonctionPma;
+  fecondation?: FecondationPma;
+  embryons?: EmbryonPma[];
+  verifications?: VerificationLabo[];
 };
 
 /** Situations OMS MEC 2025 retenues pour la contraception (codes du tableau récapitulatif) et suggestions écartées. */

@@ -91,6 +91,13 @@ export async function synchroniserWorkflow(
           { ordered: false },
         );
       }
+      if (r.verifications?.length) {
+        // Journal en ajout seul : une vérification n'est écrite qu'une fois (identifiant stable), jamais modifiée.
+        await db.collection("journal_audit").bulkWrite(
+          r.verifications.map(({ _id, ...v }) => ({ updateOne: { filter: { _id: _id as never }, update: { $setOnInsert: v }, upsert: true } })),
+          { ordered: false },
+        );
+      }
       if (r.couple) {
         const { _id: coupleId, ...coupleSansId } = r.couple;
         await db.collection("couples").updateOne({ _id: coupleId as never }, { $set: coupleSansId }, { upsert: true });

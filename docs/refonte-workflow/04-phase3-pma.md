@@ -234,3 +234,34 @@ ESHRE restent ceux du moteur PMA (incrément 1).
   consentements, signature, jour ajouté (FSH 150 UI), trois monitorages (comptes par ovaire, courbe), déclenchement
   (agoniste 0,2 mg, 30/11/2026 à 21:30), bouton du plan ; aucune erreur de console.
 - Non vérifié : impression réelle du plan (fenêtre d'impression), écriture dans MongoDB.
+
+## Incrément 5 (30/11/2026) : laboratoire, embryons et traçabilité
+
+**RAG** (commit `ee9d196`, 160 documents, 83 tests, évaluation 237/237) : consensus d'Istanbul 2025, 6 points de consensus
+sur le blastocyste et table 9 (système de Gardner : expansion 1 à 6, ICM et TE de A à D ; D pour un blastocyste non
+viable) ; 9 énoncés VERIFIED, deux témoins négatifs rejetés. Validation clinique : non encore donnée.
+
+Évolutions de données additives, dans le cycle PMA : `ponction` (date, ovocytes, MII, MI, GV, dégénérés),
+`fecondation` (date, FIV, ICSI ou les deux, origine du sperme), `embryons` (identifiant unique dossier-cycle-rang,
+statut PN, observations par jour, devenir), `verifications` (étape, date et heure, deux personnes, embryons, concordance).
+
+| Fichier | Rôle |
+|---|---|
+| `src/lib/workflow/pma-labo.ts` | Ponction après le déclenchement, MII + MI + GV + dégénérés ≤ ovocytes, entiers ; fécondation après la ponction ; embryons jamais plus nombreux que les ovocytes, identifiants uniques et stables ; observations de J1 à J7 (cellules, fragmentation, expansion, ICM, TE ; grades seulement avec le stade d'expansion) ; score de Gardner affiché (« 4AB ») ; vitrification refusée sans support ni localisation ; double vérification par deux personnes distinctes (ESHRE LAB 2026, T12-02), discordance conservée et signalée (T12-03) ; récapitulatif |
+| `src/components/dossier/pma-labo-card.tsx`, `anamnese-inf.tsx` | Carte « Laboratoire » du cycle ouvert : ponction, fécondation, création des embryons, tableau, saisie par embryon (observation, devenir), double vérification, alerte de discordance, récapitulatif |
+| `src/lib/workflow/derive-core.ts`, `src/lib/db/workflow-repository.ts` | Événements « ponction » et « laboratoire » (fécondation, un par embryon) dans l'épisode du cycle ; chaque double vérification devient une entrée du journal d'audit (« vérification d'identité », identifiant stable, écrite une seule fois, jamais modifiée) |
+| `tests/pma-labo.test.mjs` | Sources (Istanbul, ESHRE LAB), cohérence de la ponction et de la fécondation, identifiants, score de Gardner, devenir, double vérification, événements et audit dérivés |
+
+L'application n'attribue aucun score : elle enregistre ceux de l'embryologiste et contrôle leur cohérence. Les
+classements du clivage (J2-J3) et de la morula du consensus ne sont pas encore extraits : seuls le nombre de cellules et
+la fragmentation sont enregistrés.
+
+### Vérifié (incrément 5)
+
+- 327 tests (le fichier `voice-island`, sensible à la charge, a échoué une fois puis réussi 3 fois seul et en suite
+  complète), types, lint, build de production.
+- Navigateur (dossier fictif ; session de démonstration locale, contrôle d'accès restauré) : ponction 8 ovocytes dont 6
+  MII, fécondation ICSI, deux embryons `p_demo_labo-cl1-E01` et `E02`, observation J5 « 4AB », vitrification refusée sans
+  localisation, vérification discordante consignée avec l'alerte ESHRE T12-03 ; aucune erreur de console.
+- Non vérifié : écriture des événements et du journal d'audit dans MongoDB (absente en démonstration) ; couverte par les
+  tests de dérivation.
