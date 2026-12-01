@@ -169,7 +169,8 @@ export function DossierFormView({
       ) : null}
 
       <div className="dossier-app-body dossier-app-body--solo">
-        <main className="dossier-main-content">
+        <main className="dossier-main-content dossier-poste">
+          <aside className="dossier-poste-patient" aria-label="Patiente">
           <PatientBanner
             draft={draft}
             history={history}
@@ -185,7 +186,9 @@ export function DossierFormView({
           />
 
           <DossierAlertsBar draft={draft} />
+          </aside>
 
+          <div className="dossier-poste-travail">
           <nav
             className="stage-nav"
             aria-label="Étapes du dossier"
@@ -303,6 +306,7 @@ export function DossierFormView({
                 </button>
               </div>
             ) : null}
+          </div>
           </div>
         </main>
       </div>

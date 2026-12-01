@@ -312,3 +312,73 @@ input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 4px var(--ds-focus
 .assist-island-message .assist-masquer:hover { background: var(--teal-pale); color: var(--ink) !important; }
 [data-theme="dark"] .ds-save { background: transparent; color: var(--ink); }
 [data-theme="dark"] .ds-save:hover { background: rgb(255 255 255 / 0.06); }
+
+/* ─── Dossier : poste de consultation (étape 2) ───────────────── */
+/* Alertes en bande compacte. */
+.ds-alerts { display: grid; gap: 8px; margin-bottom: 14px; }
+.ds-alert-list { display: grid; gap: 6px; }
+.ds-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--ds-hairline);
+  border-left-width: 3px;
+  border-radius: var(--ds-r-s);
+  background: var(--surface);
+  animation: ds-fade-up var(--ds-dur-3) var(--ds-ease) both;
+}
+.ds-alert svg { flex: none; width: 18px; height: 18px; margin-top: 1px; }
+.ds-alert strong { display: block; color: var(--ink); font-size: 13.5px; font-weight: 600; }
+.ds-alert small { display: block; color: var(--muted); font-size: 12.5px; line-height: 1.4; }
+.ds-alert.danger { border-left-color: var(--red); background: color-mix(in srgb, var(--red) 6%, var(--surface)); }
+.ds-alert.danger svg { color: var(--red); }
+.ds-alert.warn { border-left-color: var(--orange); }
+.ds-alert.warn svg { color: var(--orange); }
+.ds-alert.info { border-left-color: var(--teal-light); }
+.ds-alert.info svg { color: var(--teal-light); }
+.ds-alert-group { border: 1px solid color-mix(in srgb, var(--orange) 30%, transparent); border-radius: var(--ds-r-s); background: color-mix(in srgb, var(--orange) 6%, var(--surface)); }
+.ds-alert-group .ds-alert-list { padding: 0 8px 8px; }
+.ds-alert-toggle { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 8px 12px; text-align: left; color: var(--ink); font-size: 13.5px; font-weight: 600; }
+.ds-alert-toggle > svg:first-child { flex: none; width: 18px; height: 18px; color: var(--orange); }
+.ds-alert-toggle > span { min-width: 0; flex: 1; }
+.ds-alert-toggle small { display: block; overflow: hidden; color: var(--muted); font-size: 12px; font-weight: 400; white-space: nowrap; text-overflow: ellipsis; }
+.ds-chevron { flex: none; width: 18px; height: 18px; color: var(--muted); transition: transform var(--ds-dur-3) var(--ds-ease); }
+.ds-alert-group.open .ds-chevron { transform: rotate(180deg); }
+.ds-alert-group.open .ds-alert-toggle small { display: none; }
+[data-theme="dark"] .ds-alert { background: rgb(255 255 255 / 0.03); }
+
+/* Grand écran : colonne patiente fixe à gauche, travail à droite. */
+@media (min-width: 1280px) {
+  .hawae-page:has(.dossier-poste) { max-width: 92rem; }
+  .dossier-poste { display: grid; grid-template-columns: minmax(300px, 340px) minmax(0, 1fr); gap: 24px; align-items: start; }
+  .dossier-poste-patient {
+    position: sticky;
+    top: calc(var(--topbar-h) + 16px);
+    max-height: calc(100vh - var(--topbar-h) - 32px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: 8px;
+    scrollbar-width: thin;
+  }
+  .dossier-poste .patient-banner { position: static; margin-bottom: 14px; padding: 14px 16px; border-color: var(--ds-hairline); border-radius: var(--ds-r-m); box-shadow: 0 1px 2px rgb(10 92 92 / 0.05); }
+  .dossier-poste .pb-main { flex-direction: column; align-items: stretch; gap: 12px; }
+  .dossier-poste .pb-id { max-width: none; }
+  .dossier-poste .pb-facts { flex-direction: column; gap: 8px; padding: 10px 0; border-top: 1px solid var(--ds-hairline); border-bottom: 1px solid var(--ds-hairline); }
+  .dossier-poste .pb-facts > div { max-width: none; }
+  .dossier-poste .pb-actions { flex-wrap: wrap; }
+  .dossier-poste .pb-actions > * { flex: 1; }
+  .dossier-poste .pb-actions .pb-btn { justify-content: center; }
+  .dossier-poste .pb-episode { flex-direction: column; gap: 10px; }
+  .dossier-poste .pb-progress, .dossier-poste .pb-next { flex: none; }
+  .dossier-poste .pb-foot { flex-direction: column; gap: 2px; }
+}
+
+/* Sous-onglets d'anamnèse : icône Lucide et soulignement animé. */
+.ana-sub-tab { display: inline-flex; align-items: center; gap: 7px; position: relative; transition: color var(--ds-dur-2) var(--ds-ease), background-color var(--ds-dur-2) var(--ds-ease); }
+.ana-sub-tab-icon { flex: none; width: 16px; height: 16px; stroke-width: 1.9; opacity: 0.8; }
+.ana-sub-tab.active .ana-sub-tab-icon { opacity: 1; }
+/* Sous 1280 px : la colonne n'existe pas ; l'en-tête patiente reste collé en haut pendant le défilement, comme avant. */
+@media (max-width: 1279px) {
+  .dossier-poste-patient { display: contents; }
+}
