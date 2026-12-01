@@ -98,7 +98,7 @@ export function AssistClient() {
                   onClick={() => openPatient(p.id)}
                   className={`w-full rounded-lg px-2 py-1.5 text-left text-xs ${
                     p.id === currentPatientId
-                      ? "bg-[var(--teal-pale)] font-semibold text-[var(--teal)]"
+                      ? "bg-[var(--teal-pale)] font-semibold text-[var(--accent-texte)]"
                       : "hover:bg-[var(--cream)]"
                   }`}
                 >

@@ -14,7 +14,7 @@ export function EmptyState({
   return (
     <div className="hawae-empty">
       {icon ? (
-        <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--teal-pale)] text-xl text-[var(--teal)]">
+        <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--teal-pale)] text-xl text-[var(--accent-texte)]">
           {icon}
         </div>
       ) : null}

@@ -38,19 +38,30 @@ function DoctorVoiceIsland({ accountId, workspaceDoctorId }: { accountId: string
   const draft = useHawaeStore((state) => state.draft);
   const userId = useHawaeStore((state) => state.currentUserId);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  // Message masqué par l'utilisateur : il réapparaît si le problème change (refonte de l'interface).
+  // Message masqué par l'utilisateur : mémorisé sur ce poste (audit UX du 02/12/2026) ; il réapparaît si le
+  // problème change. Îlot réductible à sa seule pastille, préférence mémorisée sur ce poste.
   const [problemeMasque, setProblemeMasqueEtat] = useState<string | null>(null);
+  const [reduit, setReduitEtat] = useState(false);
   useEffect(() => {
     try {
-      setProblemeMasqueEtat(sessionStorage.getItem("hawae:assist-message-masque"));
+      setProblemeMasqueEtat(localStorage.getItem("hawae:assist-message-masque"));
+      setReduitEtat(localStorage.getItem("hawae:assist-reduit") === "1");
     } catch {
-      /* stockage indisponible : le message reste visible */
+      /* stockage indisponible : message visible, îlot complet */
     }
   }, []);
   const setProblemeMasque = (m: string) => {
     setProblemeMasqueEtat(m);
     try {
-      sessionStorage.setItem("hawae:assist-message-masque", m);
+      localStorage.setItem("hawae:assist-message-masque", m);
+    } catch {
+      /* préférence non mémorisée */
+    }
+  };
+  const changerReduit = (r: boolean) => {
+    setReduitEtat(r);
+    try {
+      localStorage.setItem("hawae:assist-reduit", r ? "1" : "0");
     } catch {
       /* préférence non mémorisée */
     }
@@ -333,7 +344,8 @@ function DoctorVoiceIsland({ accountId, workspaceDoctorId }: { accountId: string
     else voice.startTalk();
   }
 
-  return <aside className="assist-island-wrap print:hidden" aria-label="Assistant vocal Assist">
+  const enCours = listening || voice.speaking || thinking || waiting;
+  return <aside className={`assist-island-wrap print:hidden ${reduit && !enCours && !settingsOpen ? "is-reduit" : ""}`} aria-label="Assistant vocal Assist">
     <div className={`assist-island ${listening || voice.speaking ? "is-active" : ""} ${thinking ? "is-thinking" : ""}`}>
       <button type="button" className="assist-island-main" onClick={toggleActive} aria-label={voice.speaking || voice.preparingSpeech || thinking ? "Interrompre et parler à Assist" : needsSetup ? "Configurer Assist" : "Parler à Assist"}>
         <span className={`assist-wave ${waiting || listening || voice.speaking || thinking ? "is-moving" : ""}`} aria-hidden><i /><i /><i /><i /><i /></span>
@@ -342,6 +354,7 @@ function DoctorVoiceIsland({ accountId, workspaceDoctorId }: { accountId: string
       {lastReply && !loading && <button type="button" className="assist-island-icon" onClick={() => voice.speak(lastReply)} aria-label="Réécouter la réponse" title="Réécouter">▷</button>}
       {voice.preferences.active && <button type="button" className="assist-island-icon assist-pause" onClick={() => { cancelRequest(); voice.updatePreferences({ active: false }); }} aria-label="Mettre Assist en pause" title="Mettre en pause">Ⅱ</button>}
       <button type="button" className="assist-island-icon" aria-label="Réglages d’Assist" aria-expanded={settingsOpen} aria-controls={settingsOpen ? settingsId : undefined} onClick={() => setSettingsOpen(!settingsOpen)}><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden><path d="M4 7h16M4 17h16M8 4v6M16 14v6" strokeLinecap="round" /></svg></button>
+      <button type="button" className="assist-island-icon assist-reduire" onClick={() => changerReduit(!reduit)} aria-label={reduit ? "Agrandir Assist" : "Réduire Assist"} title={reduit ? "Agrandir" : "Réduire"} aria-pressed={reduit}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>{reduit ? <path d="M15 6l-6 6 6 6" strokeLinecap="round" strokeLinejoin="round" /> : <path d="M9 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />}</svg></button>
     </div>
     {problem && !settingsOpen && problem !== problemeMasque && <div className="assist-island-message" role="alert"><span>{problem}</span><button type="button" onClick={() => setSettingsOpen(true)}>Réglages</button><button type="button" className="assist-masquer" onClick={() => setProblemeMasque(problem)} aria-label="Masquer ce message" title="Masquer">×</button></div>}
     {notice && !problem && !voice.speaking && <p className="assist-island-message" role="status">{notice}</p>}

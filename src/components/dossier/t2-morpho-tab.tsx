@@ -347,7 +347,7 @@ export function T2MorphoTab({
       </div>
       <Field label="Conclusion Hawae"><TextArea value={draft.t2_ia_conclusion} onChange={(v) => p("t2_ia_conclusion", v)} rows={6} /></Field>
       <div className="flex flex-wrap gap-3 mt-3">
-        <button type="button" disabled={ocrOpen} onClick={() => setOcrOpen(true)} className="rounded-xl border border-[var(--teal)] px-4 py-2 text-sm font-semibold text-[var(--teal)]">OCR camera</button>
+        <button type="button" disabled={ocrOpen} onClick={() => setOcrOpen(true)} className="rounded-xl border border-[var(--teal)] px-4 py-2 text-sm font-semibold text-[var(--accent-texte)]">OCR camera</button>
         <button type="button" disabled={iaBusy} onClick={() => void onIaOnly()} className="rounded-xl border px-4 py-2 text-sm font-semibold">{iaBusy ? "Hawae…" : "Rédiger CR"}</button>
         <button type="button" disabled={pdfBusy || iaBusy} onClick={() => void onPdf(true)} className="rounded-xl bg-[var(--teal)] px-4 py-2 text-sm font-bold text-white">Hawae + PDF</button>
       </div>

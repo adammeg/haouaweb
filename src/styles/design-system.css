@@ -124,7 +124,7 @@ input, select, textarea, td, .ds-num, .pb-facts dd, .pb-progress-head strong {
   padding: 0 6px;
   border-radius: 999px;
   background: var(--gold);
-  color: var(--teal-deep);
+  color: var(--accent-texte-fort);
   font-size: 11px;
   font-weight: 700;
   line-height: 20px;
@@ -186,7 +186,7 @@ input, select, textarea, td, .ds-num, .pb-facts dd, .pb-progress-head strong {
   border: 1px solid var(--ds-hairline-strong);
   border-radius: 999px;
   background: var(--surface);
-  color: var(--teal-deep);
+  color: var(--accent-texte-fort);
   font-size: 13px;
   font-weight: 600;
   transition: background-color var(--ds-dur-2) var(--ds-ease), border-color var(--ds-dur-2) var(--ds-ease);
@@ -236,7 +236,7 @@ button:not(:disabled):active, a:active { transform: scale(0.98); }
   transition: transform var(--ds-dur-3) var(--ds-ease);
 }
 .stage-nav button { background: transparent !important; box-shadow: none !important; transition: color var(--ds-dur-2) var(--ds-ease); }
-.stage-nav [aria-current="true"] { color: var(--teal-deep) !important; }
+.stage-nav [aria-current="true"] { color: var(--accent-texte-fort) !important; }
 
 /* Onglets : soulignement qui se dessine ; panneau qui apparaît en fondu à chaque changement. */
 .dossier-tab { position: relative; transition: color var(--ds-dur-2) var(--ds-ease); }
@@ -406,7 +406,7 @@ input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 4px var(--ds-focus
 .dl-card:hover { border-color: var(--teal-light) !important; box-shadow: 0 6px 20px rgb(10 92 92 / 0.1) !important; transform: translateY(-2px); }
 .dl-card-avatar { width: 44px !important; height: 44px !important; font-size: 15px !important; font-weight: 600 !important; }
 .dl-card-name { font-size: 15px !important; font-weight: 600 !important; }
-.dl-card-episode { margin-top: 4px; color: var(--teal-deep); font-size: 13px; font-weight: 500; }
+.dl-card-episode { margin-top: 4px; color: var(--accent-texte-fort); font-size: 13px; font-weight: 500; }
 .dl-card-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 8px; }
 .dl-card-foot .dl-card-spec { margin: 0 !important; }
 .dl-card-action { padding: 1px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: #f3f4f6; color: #374151; }
@@ -444,16 +444,26 @@ input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 4px var(--ds-focus
   font-weight: 600;
   transition: background-color var(--ds-dur-2) var(--ds-ease), color var(--ds-dur-2) var(--ds-ease), border-color var(--ds-dur-2) var(--ds-ease);
 }
-.dossier-list-screen .dossier-sf-chip:hover { border-color: var(--teal-light) !important; color: var(--teal-deep) !important; }
+.dossier-list-screen .dossier-sf-chip:hover { border-color: var(--teal-light) !important; color: var(--accent-texte-fort) !important; }
 .dossier-list-screen .dossier-sf-chip.active { border-color: var(--teal) !important; background: var(--teal) !important; color: #fff !important; }
 
 /* Étiquettes de spécialité : contraste suffisant, couleurs de la palette. */
 .dl-card-spec { font-size: 11.5px !important; font-weight: 600 !important; text-transform: none !important; letter-spacing: 0 !important; border-radius: 999px !important; }
 .dl-card-spec.gyn { background: var(--blush-pale) !important; color: var(--pink-deep) !important; border-color: var(--border-blush) !important; }
-.dl-card-spec.obst { background: var(--teal-pale) !important; color: var(--teal-deep) !important; border-color: var(--border-teal) !important; }
+.dl-card-spec.obst { background: var(--teal-pale) !important; color: var(--accent-texte-fort) !important; border-color: var(--border-teal) !important; }
 .dl-card-spec.inf { background: var(--gold-surface) !important; color: var(--gold-dark) !important; border-color: color-mix(in srgb, var(--gold) 35%, transparent) !important; }
 
 /* Onglets et filtres avec icône (étape 4). */
 .score-tab, .pma-subnav-btn, .rapp-filter { display: inline-flex; align-items: center; gap: 6px; }
-.chrono-ico { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 8px; background: var(--teal-pale); color: var(--teal); }
+.chrono-ico { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 8px; background: var(--teal-pale); color: var(--accent-texte); }
 .spec-icon svg { color: currentColor; }
+
+/* Îlot Assist réduit à sa pastille (audit UX du 02/12/2026) : seules la pastille et la flèche restent. */
+.assist-island-wrap.is-reduit .assist-island { padding-left: 8px; }
+.assist-island-wrap.is-reduit :is(.assist-island-label, .assist-island-icon:not(.assist-reduire)) { display: none; }
+.assist-island-wrap.is-reduit .assist-island-main { padding-right: 2px; }
+/* Téléphone : pastille seule tant qu'Assist n'est pas en cours, pour libérer l'écran. */
+@media (max-width: 639px) {
+  .assist-island-wrap:not(:has(.assist-island.is-active, .assist-island.is-thinking)) :is(.assist-island-label, .assist-island-icon:not(.assist-reduire)) { display: none; }
+  .assist-island-wrap .assist-island-message { max-width: calc(100vw - 20px); }
+}

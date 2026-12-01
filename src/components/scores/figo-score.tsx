@@ -23,7 +23,7 @@ export function FigoScore({ type }: { type: FigoType }) {
         <h2 className="font-display text-lg font-bold text-[var(--ink)]">
           Classification FIGO — {FIGO_LABELS[type]}
         </h2>
-        <span className="rounded-full bg-[var(--teal-pale)] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[var(--teal)]">
+        <span className="rounded-full bg-[var(--teal-pale)] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[var(--accent-texte)]">
           Cancer {FIGO_LABELS[type].toLowerCase()}
         </span>
       </header>

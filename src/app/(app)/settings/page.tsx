@@ -23,7 +23,7 @@ export default async function SettingsPage() {
   return (
     <div className="space-y-8 py-4">
       <div>
-        <span className="inline-flex items-center gap-2 rounded-full bg-[var(--teal-pale)] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[var(--teal)]">
+        <span className="inline-flex items-center gap-2 rounded-full bg-[var(--teal-pale)] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[var(--accent-texte)]">
           Paramètres
         </span>
         <h1 className="mt-3 font-display text-2xl font-extrabold tracking-tight text-[var(--ink)] sm:text-3xl">
@@ -41,7 +41,7 @@ export default async function SettingsPage() {
             <h2 className="font-display text-base font-bold text-[var(--ink)]">
               Compte connecté
             </h2>
-            <span className="rounded-full bg-[var(--teal-pale)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[var(--teal)]">
+            <span className="rounded-full bg-[var(--teal-pale)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[var(--accent-texte)]">
               {roleLabel}
             </span>
           </div>

@@ -97,7 +97,7 @@ export function DocumentsClient({
           </span>
         ) : null}
         {importMsg ? (
-          <span className="self-center text-xs font-semibold text-[var(--teal)]">
+          <span className="self-center text-xs font-semibold text-[var(--accent-texte)]">
             {importMsg}
           </span>
         ) : null}

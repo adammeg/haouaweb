@@ -38,7 +38,7 @@ export function ScoresClient() {
   return (
     <div className="space-y-6 py-4">
       <header className="border-b border-[var(--border)] pb-5">
-        <span className="inline-flex items-center gap-2 rounded-full bg-[var(--teal-pale)] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[var(--teal)]">
+        <span className="inline-flex items-center gap-2 rounded-full bg-[var(--teal-pale)] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[var(--accent-texte)]">
           Scores cliniques
         </span>
         <h1 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-[var(--ink)] sm:text-3xl">

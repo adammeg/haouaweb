@@ -248,6 +248,7 @@ export function SalleAttenteClient() {
                 <input
                   type="text"
                   id="wr-new-nom"
+                  aria-label="Nom (obligatoire)"
                   placeholder="Nom *"
                   value={nom}
                   onChange={(e) => setNom(e.target.value)}
@@ -255,6 +256,7 @@ export function SalleAttenteClient() {
                 <input
                   type="text"
                   id="wr-new-prenom"
+                  aria-label="Prénom (obligatoire)"
                   placeholder="Prénom *"
                   value={prenom}
                   onChange={(e) => setPrenom(e.target.value)}
@@ -262,12 +264,14 @@ export function SalleAttenteClient() {
                 <input
                   type="tel"
                   id="wr-new-tel"
+                  aria-label="Téléphone"
                   placeholder="Téléphone"
                   value={tel}
                   onChange={(e) => setTel(e.target.value)}
                 />
                 <select
                   id="wr-new-motif"
+                  aria-label="Motif de la visite"
                   value={motif}
                   onChange={(e) => setMotif(e.target.value)}
                 >
@@ -280,6 +284,7 @@ export function SalleAttenteClient() {
                 <input
                   type="time"
                   id="wr-new-heure"
+                  aria-label="Heure d'arrivée"
                   style={{ gridColumn: "span 2" }}
                   value={heure}
                   onChange={(e) => setHeure(e.target.value)}

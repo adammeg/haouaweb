@@ -65,7 +65,7 @@ export function DicomBridgePanel({ onInject }: Props) {
     <div className="rounded-xl border border-dashed border-[var(--teal)]/40 bg-[var(--teal-pale)]/30 p-4 text-sm">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <strong className="text-[var(--teal)]">Bridge DICOM</strong>
+          <strong className="text-[var(--accent-texte)]">Bridge DICOM</strong>
           <p className="text-xs text-[var(--muted)]">
             Service local {BRIDGE_URL} (Voluson / GE)
           </p>
@@ -96,7 +96,7 @@ export function DicomBridgePanel({ onInject }: Props) {
             : "Inactif"}
       </p>
       {lastMsg ? (
-        <p className="mt-1 text-xs font-medium text-[var(--teal)]">{lastMsg}</p>
+        <p className="mt-1 text-xs font-medium text-[var(--accent-texte)]">{lastMsg}</p>
       ) : null}
     </div>
   );

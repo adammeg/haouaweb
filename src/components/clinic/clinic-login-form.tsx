@@ -57,7 +57,7 @@ export function ClinicLoginForm() {
           Créer une clinique ?{" "}
           <Link
             href="/clinic-signup"
-            className="font-semibold text-[var(--teal)] hover:underline"
+            className="font-semibold text-[var(--accent-texte)] hover:underline"
           >
             Inscription clinique
           </Link>

@@ -130,7 +130,7 @@ export function RappelsClient() {
     <div className="space-y-6 py-4">
       <header className="flex flex-col gap-4 border-b border-[var(--border)] pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <span className="inline-flex items-center gap-2 rounded-full bg-[var(--teal-pale)] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[var(--teal)]">
+          <span className="inline-flex items-center gap-2 rounded-full bg-[var(--teal-pale)] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[var(--accent-texte)]">
             Rappels
           </span>
           <h1 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-[var(--ink)] sm:text-3xl">
@@ -254,7 +254,7 @@ export function RappelsClient() {
                           })
                         : "Sans date"}{" "}
                       {chip ? (
-                        <span className="ml-1 rounded-full bg-[var(--teal-pale)] px-2 py-0.5 text-[10px] font-bold text-[var(--teal)]">
+                        <span className="ml-1 rounded-full bg-[var(--teal-pale)] px-2 py-0.5 text-[10px] font-bold text-[var(--accent-texte)]">
                           {chip}
                         </span>
                       ) : null}
@@ -296,7 +296,7 @@ export function RappelsClient() {
           <span className="font-display text-sm font-bold text-[var(--ink)]">
             Historique des contacts
           </span>
-          <span className="text-[11px] font-bold text-[var(--teal)]">
+          <span className="text-[11px] font-bold text-[var(--accent-texte)]">
             {showHist ? "▲ masquer" : "▼ afficher"}
           </span>
         </button>
@@ -392,7 +392,7 @@ function RdvCard({
             </span>
           ) : null}
           {rdv.rappelAt ? (
-            <span style={{ color: "var(--teal)" }}>
+            <span style={{ color: "var(--accent-texte)" }}>
               Dernier contact :{" "}
               {new Date(rdv.rappelAt).toLocaleTimeString("fr-FR", {
                 hour: "2-digit",

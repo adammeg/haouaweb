@@ -107,7 +107,7 @@ export function ClinicDashboard({
 
       <div className="grid gap-4 sm:grid-cols-3">
         <div className="rounded-2xl border border-[var(--border)] bg-white p-6 shadow-sm">
-          <div className="text-3xl font-bold text-[var(--teal)]">{stats.doctors}</div>
+          <div className="text-3xl font-bold text-[var(--accent-texte)]">{stats.doctors}</div>
           <div className="text-xs font-semibold text-[var(--muted)]">Médecins</div>
         </div>
         <div className="rounded-2xl border border-[var(--border)] bg-white p-6 shadow-sm">
@@ -175,7 +175,7 @@ export function ClinicDashboard({
             <button
               type="button"
               onClick={() => void load()}
-              className="text-sm font-semibold text-[var(--teal)] hover:underline"
+              className="text-sm font-semibold text-[var(--accent-texte)] hover:underline"
             >
               Rafraîchir
             </button>

@@ -132,7 +132,7 @@ export function RadioGroup({
 
 export function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
-    <h3 className="border-b border-[var(--border)] pb-2 text-sm font-bold uppercase tracking-wide text-[var(--teal)]">
+    <h3 className="border-b border-[var(--border)] pb-2 text-sm font-bold uppercase tracking-wide text-[var(--accent-texte)]">
       {children}
     </h3>
   );

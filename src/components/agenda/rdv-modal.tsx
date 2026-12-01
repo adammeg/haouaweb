@@ -205,7 +205,7 @@ export function RdvModal(props: RdvModalProps) {
 
         <form onSubmit={submit} className="space-y-4">
           <div>
-            <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-[var(--teal)]">
+            <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-[var(--accent-texte)]">
               Type de RDV
             </label>
             <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">

@@ -17,7 +17,7 @@
   box-shadow: var(--shadow-s);
 }
 .pb-back { min-height: 32px; font-size: 13px; font-weight: 600; color: var(--muted); }
-.pb-back:hover { color: var(--teal); text-decoration: underline; }
+.pb-back:hover { color: var(--accent-texte); text-decoration: underline; }
 .pb-main { display: flex; align-items: center; gap: 12px 28px; }
 .pb-id { flex: none; max-width: 40%; }
 .pb-id h1 { font-family: var(--font-display); font-size: 20px; font-weight: 700; line-height: 1.2; color: var(--ink); overflow-wrap: anywhere; }
@@ -49,7 +49,7 @@
 
 .stage-nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 4px; background: var(--cream-dark); border-radius: var(--radius-s); }
 .stage-nav button { min-height: 44px; border-radius: 7px; font-size: 14px; font-weight: 600; color: var(--ink-mid); }
-.stage-nav button:hover { color: var(--teal); }
+.stage-nav button:hover { color: var(--accent-texte); }
 .stage-nav [aria-current="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-xs); }
 [data-theme="dark"] .stage-nav button { color: var(--ink); }
 .hawae-page .stage-tabs.dossier-tabs { margin: 8px 0 18px; padding: 0; gap: 4px; border-bottom: 1px solid var(--border); border-radius: 0; background: none; box-shadow: none; }
@@ -344,9 +344,9 @@ span.a-traiter-patiente { text-decoration: none; cursor: default; }
 .pb-progress-bar span { display: block; height: 100%; background: var(--teal); }
 .pb-steps { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0 0; padding: 0; list-style: none; }
 .pb-steps li { font-size: 11px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
-.pb-steps li.done { background: var(--teal-pale); border-color: var(--teal-pale); color: var(--teal); font-weight: 600; }
+.pb-steps li.done { background: var(--teal-pale); border-color: var(--teal-pale); color: var(--accent-texte); font-weight: 600; }
 .pb-next { flex: 1 1 280px; margin: 0; font-size: 13px; color: var(--ink); }
-.pb-next a { margin-left: 4px; text-decoration: underline; color: var(--teal); }
+.pb-next a { margin-left: 4px; text-decoration: underline; color: var(--accent-texte); }
 .pb-next-tag { display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #f3f4f6; color: #374151; }
 .pb-next.haute .pb-next-tag { background: #fee2e2; color: #991b1b; }
 .pb-next.moyenne .pb-next-tag { background: #fff7ed; color: #9a3412; }
@@ -361,7 +361,7 @@ span.a-traiter-patiente { text-decoration: none; cursor: default; }
 /* Phase 4, incrément 6 : aide des raccourcis clavier. */
 .raccourcis-aide .cmd-box { padding: 20px 22px; max-height: 80vh; overflow: auto; }
 .raccourcis-aide h2 { font-size: 16px; font-weight: 700; color: var(--ink); }
-.raccourcis-aide h3 { margin: 14px 0 6px; font-size: 12px; font-weight: 700; color: var(--teal); }
+.raccourcis-aide h3 { margin: 14px 0 6px; font-size: 12px; font-weight: 700; color: var(--accent-texte); }
 .raccourcis-note { margin-top: 4px; font-size: 12px; color: var(--muted); }
 .raccourcis-aide dl > div { display: flex; gap: 12px; align-items: baseline; padding: 3px 0; }
 .raccourcis-aide dt { flex: 0 0 110px; }

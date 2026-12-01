@@ -126,7 +126,7 @@ export function BridgeClient() {
         {ECHO_FIELD_MAP.map((f) => f.source + "→" + f.target).join(" · ")}
       </div>
 
-      {msg ? <p className="text-sm font-semibold text-[var(--teal)]">{msg}</p> : null}
+      {msg ? <p className="text-sm font-semibold text-[var(--accent-texte)]">{msg}</p> : null}
     </div>
   );
 }

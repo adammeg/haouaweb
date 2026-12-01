@@ -97,7 +97,7 @@ function ProtocolCard({
       {proto.recommended ? (
         <div className="pma-rec-banner">RECOMMANDÉ PAR HAWAE</div>
       ) : null}
-      <div style={{ marginBottom: 5 }}><IconeEmoji e={proto.icon} className="h-6 w-6 text-[var(--teal)]" /></div>
+      <div style={{ marginBottom: 5 }}><IconeEmoji e={proto.icon} className="h-6 w-6 text-[var(--accent-texte)]" /></div>
       <div className="pma-protocol-type">{proto.type}</div>
       <div className="pma-protocol-name">{proto.name}</div>
       <div className="pma-protocol-detail">

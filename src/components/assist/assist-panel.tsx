@@ -86,7 +86,7 @@ function ScoreCard({ s }: { s: ScoreOutput }) {
                 key={i}
                 className="flex gap-2 border-b border-[var(--border)]/60 pb-1.5 text-xs text-[var(--ink-mid)] last:border-0"
               >
-                <span className="font-bold text-[var(--teal)]">→</span>
+                <span className="font-bold text-[var(--accent-texte)]">→</span>
                 {a}
               </li>
             ))}

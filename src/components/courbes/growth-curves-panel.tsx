@@ -265,39 +265,39 @@ export function GrowthCurvesPanel({
         <h2>Patiente</h2>
         <div className="growth-patient-grid">
           <div className="growth-field">
-            <label>Prénom</label>
-            <input
+            <label htmlFor="courbes-prenom">Prénom</label>
+            <input id="courbes-prenom"
               value={patient.prenom}
               onChange={(e) => setPatient((p) => ({ ...p, prenom: e.target.value }))}
               placeholder="Prénom"
             />
           </div>
           <div className="growth-field">
-            <label>Nom</label>
-            <input
+            <label htmlFor="courbes-nom">Nom</label>
+            <input id="courbes-nom"
               value={patient.nom}
               onChange={(e) => setPatient((p) => ({ ...p, nom: e.target.value }))}
               placeholder="Nom"
             />
           </div>
           <div className="growth-field">
-            <label>Terme théorique</label>
-            <input
+            <label htmlFor="courbes-terme-theorique">Terme théorique</label>
+            <input id="courbes-terme-theorique"
               value={patient.terme}
               onChange={(e) => setPatient((p) => ({ ...p, terme: e.target.value }))}
               placeholder="DDR / DG"
             />
           </div>
           <div className="growth-field">
-            <label>Parité</label>
-            <input
+            <label htmlFor="courbes-parite">Parité</label>
+            <input id="courbes-parite"
               value={patient.parite}
               onChange={(e) => setPatient((p) => ({ ...p, parite: e.target.value }))}
             />
           </div>
           <div className="growth-field">
-            <label>Praticien</label>
-            <input
+            <label htmlFor="courbes-praticien">Praticien</label>
+            <input id="courbes-praticien"
               value={patient.praticien}
               onChange={(e) => setPatient((p) => ({ ...p, praticien: e.target.value }))}
             />
@@ -314,8 +314,8 @@ export function GrowthCurvesPanel({
         <h2>{editingId ? "Modifier l'échographie" : "Nouvelle mesure"}</h2>
         <div className="growth-entry-grid">
           <div className="growth-field">
-            <label>SA (sem.)</label>
-            <input
+            <label htmlFor="courbes-sa-sem">SA (sem.)</label>
+            <input id="courbes-sa-sem"
               type="number"
               min={14}
               max={42}
@@ -325,8 +325,8 @@ export function GrowthCurvesPanel({
             />
           </div>
           <div className="growth-field">
-            <label>Jours</label>
-            <input
+            <label htmlFor="courbes-jours">Jours</label>
+            <input id="courbes-jours"
               type="number"
               min={0}
               max={6}
@@ -335,32 +335,32 @@ export function GrowthCurvesPanel({
             />
           </div>
           <div className="growth-field growth-field-wide">
-            <label>Date écho</label>
-            <input
+            <label htmlFor="courbes-date-echo">Date écho</label>
+            <input id="courbes-date-echo"
               type="date"
               value={dateEcho}
               onChange={(e) => setDateEcho(e.target.value)}
             />
           </div>
           <div className="growth-field">
-            <label>BIP (mm)</label>
-            <input type="number" step="0.1" value={fBip} onChange={(e) => setFBip(e.target.value)} />
+            <label htmlFor="courbes-bip-mm">BIP (mm)</label>
+            <input id="courbes-bip-mm" type="number" step="0.1" value={fBip} onChange={(e) => setFBip(e.target.value)} />
           </div>
           <div className="growth-field">
-            <label>PC (mm)</label>
-            <input type="number" step="0.1" value={fPc} onChange={(e) => setFPc(e.target.value)} />
+            <label htmlFor="courbes-pc-mm">PC (mm)</label>
+            <input id="courbes-pc-mm" type="number" step="0.1" value={fPc} onChange={(e) => setFPc(e.target.value)} />
           </div>
           <div className="growth-field">
-            <label>PA (mm)</label>
-            <input type="number" step="0.1" value={fPa} onChange={(e) => setFPa(e.target.value)} />
+            <label htmlFor="courbes-pa-mm">PA (mm)</label>
+            <input id="courbes-pa-mm" type="number" step="0.1" value={fPa} onChange={(e) => setFPa(e.target.value)} />
           </div>
           <div className="growth-field">
-            <label>LF (mm)</label>
-            <input type="number" step="0.1" value={fLf} onChange={(e) => setFLf(e.target.value)} />
+            <label htmlFor="courbes-lf-mm">LF (mm)</label>
+            <input id="courbes-lf-mm" type="number" step="0.1" value={fLf} onChange={(e) => setFLf(e.target.value)} />
           </div>
           <div className="growth-field">
-            <label>ILA (cm)</label>
-            <input type="number" step="0.1" value={fIla} onChange={(e) => setFIla(e.target.value)} />
+            <label htmlFor="courbes-ila-cm">ILA (cm)</label>
+            <input id="courbes-ila-cm" type="number" step="0.1" value={fIla} onChange={(e) => setFIla(e.target.value)} />
           </div>
         </div>
 

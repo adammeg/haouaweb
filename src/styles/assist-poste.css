@@ -7,7 +7,7 @@
 
 /* ── En-tête : titre, sélecteur de mode, actions ── */
 .ap-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-.ap-head h2 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; color: var(--teal-deep); }
+.ap-head h2 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; color: var(--accent-texte-fort); }
 .ap-head p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
 .ap-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
@@ -27,7 +27,7 @@
   border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap;
   transition: color var(--ds-dur-2) var(--ds-ease);
 }
-.ap-switch button[aria-checked="true"] { color: var(--teal-deep); }
+.ap-switch button[aria-checked="true"] { color: var(--accent-texte-fort); }
 .ap-switch button:focus-visible { outline: 2px solid var(--teal-light); outline-offset: 1px; }
 .ap-switch svg { width: 15px; height: 15px; }
 
@@ -40,7 +40,7 @@
   font-size: 12px; font-weight: 500; color: var(--ink-mid); text-decoration: none; background: var(--surface-raised);
   transition: border-color var(--ds-dur-2) var(--ds-ease), color var(--ds-dur-2) var(--ds-ease);
 }
-.ap-nav a:hover, .ap-nav a:focus-visible { border-color: var(--teal-light); color: var(--teal-deep); }
+.ap-nav a:hover, .ap-nav a:focus-visible { border-color: var(--teal-light); color: var(--accent-texte-fort); }
 .ap-nav .compte { margin-left: 5px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
 /* ── Sections repliables ── */
@@ -52,7 +52,7 @@
 .ap-sec > summary::-webkit-details-marker { display: none; }
 .ap-sec > summary:focus-visible { outline: 2px solid var(--teal-light); outline-offset: -2px; }
 .ap-sec > summary h3 { margin: 0; flex: 0 1 auto; font-size: 14px; font-weight: 700; color: var(--ink); }
-.ap-sec > summary .ap-sec-ico { width: 18px; height: 18px; color: var(--teal); flex: none; }
+.ap-sec > summary .ap-sec-ico { width: 18px; height: 18px; color: var(--accent-texte); flex: none; }
 .ap-sec > summary .ap-chevron { width: 16px; height: 16px; color: var(--muted); transition: transform var(--ds-dur-2) var(--ds-ease); }
 .ap-sec[open] > summary .ap-chevron { transform: rotate(90deg); }
 .ap-sec > summary .ap-sec-meta { margin-left: auto; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -114,15 +114,15 @@
 
 /* ── Boutons ── */
 .ap-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 13px; border-radius: var(--ds-r-s); border: 1px solid var(--ds-hairline-strong); background: var(--surface-raised); font-size: 12.5px; font-weight: 600; color: var(--ink-mid); transition: border-color var(--ds-dur-2) var(--ds-ease), background-color var(--ds-dur-2) var(--ds-ease); }
-.ap-btn:hover:not(:disabled) { border-color: var(--teal-light); background: var(--teal-pale); color: var(--teal-deep); }
+.ap-btn:hover:not(:disabled) { border-color: var(--teal-light); background: var(--teal-pale); color: var(--accent-texte-fort); }
 .ap-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .ap-btn.primaire { background: var(--teal); border-color: var(--teal); color: #fff; }
 .ap-btn.primaire:hover:not(:disabled) { background: var(--teal-deep); border-color: var(--teal-deep); color: #fff; }
-.ap-btn.lien { border-color: transparent; background: transparent; color: var(--teal); padding: 0 6px; }
+.ap-btn.lien { border-color: transparent; background: transparent; color: var(--accent-texte); padding: 0 6px; }
 .ap-btn.lien:hover:not(:disabled) { background: var(--teal-pale); }
 .ap-btn svg { width: 15px; height: 15px; }
 .ap-copier { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: var(--ds-r-xs); color: var(--muted); transition: color var(--ds-dur-2) var(--ds-ease), background-color var(--ds-dur-2) var(--ds-ease); }
-.ap-copier:hover, .ap-copier:focus-visible { color: var(--teal-deep); background: var(--teal-pale); }
+.ap-copier:hover, .ap-copier:focus-visible { color: var(--accent-texte-fort); background: var(--teal-pale); }
 .ap-copier svg { width: 15px; height: 15px; }
 .ap-copier[data-ok="true"] { color: #1f6b45; }
 .ap-copier[data-ok="true"] svg { animation: ds-pop var(--ds-dur-2) var(--ds-ease) both; }
@@ -133,16 +133,16 @@
 .ap-source.ecart { color: #9b2c1f; }
 .ap-source.non_verifiee, .ap-source.modele { color: var(--muted); }
 .ap-source svg { width: 13px; height: 13px; margin-right: 4px; vertical-align: -2px; }
-.ap-cite { display: inline-flex; align-items: center; min-width: 22px; height: 19px; padding: 0 6px; margin: 0 2px; border-radius: 5px; font-size: 11px; font-weight: 700; color: var(--teal-deep); background: var(--teal-pale); text-decoration: none; font-variant-numeric: tabular-nums; }
+.ap-cite { display: inline-flex; align-items: center; min-width: 22px; height: 19px; padding: 0 6px; margin: 0 2px; border-radius: 5px; font-size: 11px; font-weight: 700; color: var(--accent-texte-fort); background: var(--teal-pale); text-decoration: none; font-variant-numeric: tabular-nums; }
 .ap-cite:hover, .ap-cite:focus-visible { background: var(--teal); color: #fff; }
 .ap-refs { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; counter-reset: none; }
 .ap-ref { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; padding: 10px 12px; border-radius: var(--ds-r-s); border: 1px solid var(--ds-hairline); scroll-margin-top: 90px; }
 .ap-ref:target { border-color: var(--teal-light); box-shadow: 0 0 0 3px var(--ds-focus); }
-.ap-ref-num { font-size: 13px; font-weight: 700; color: var(--teal); font-variant-numeric: tabular-nums; }
+.ap-ref-num { font-size: 13px; font-weight: 700; color: var(--accent-texte); font-variant-numeric: tabular-nums; }
 .ap-ref-titre { font-size: 13px; font-weight: 600; }
 .ap-ref-meta { margin-top: 2px; font-size: 12px; color: var(--ink-mid); }
 .ap-ref details { margin-top: 6px; font-size: 12.5px; color: var(--ink-mid); }
-.ap-ref details summary { cursor: pointer; color: var(--teal); font-weight: 500; }
+.ap-ref details summary { cursor: pointer; color: var(--accent-texte); font-weight: 500; }
 .ap-ref details p { margin: 6px 0 0; white-space: pre-line; max-height: 220px; overflow: auto; }
 .ap-statut { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 600; margin-left: 6px; }
 .ap-statut.ok { color: #1f6b45; background: #effaf3; }
@@ -157,13 +157,13 @@
 @container (min-width: 620px) { .ap-hyp-cols { grid-template-columns: 1fr 1fr; } }
 .ap-hyp-cols h4 { margin: 0 0 4px; font-size: 11.5px; font-weight: 600; color: var(--muted); }
 .ap-hyp-cols ul { margin: 0; padding-left: 18px; font-size: 13px; color: var(--ink-mid); }
-.ap-confiance { font-size: 11.5px; padding: 2px 9px; border-radius: 999px; background: var(--teal-pale); color: var(--teal-deep); font-weight: 600; }
+.ap-confiance { font-size: 11.5px; padding: 2px 9px; border-radius: 999px; background: var(--teal-pale); color: var(--accent-texte-fort); font-weight: 600; }
 
 /* ── Scores détaillés ── */
 .ap-score { display: grid; gap: 8px; padding: 12px 14px; border-radius: var(--ds-r-s); border: 1px solid var(--ds-hairline); }
 .ap-score-tete { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
 .ap-score-tete strong { font-size: 14px; }
-.ap-score-valeur { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--teal-deep); }
+.ap-score-valeur { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent-texte-fort); }
 .ap-score p { margin: 0; font-size: 13px; color: var(--ink-mid); white-space: pre-line; }
 .ap-kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; margin: 0; font-size: 12.5px; }
 .ap-kv dt { color: var(--muted); }
@@ -179,7 +179,7 @@
 /* ── Infobulles médicales ── */
 .ap-bulle { position: relative; display: inline-flex; vertical-align: -2px; }
 .ap-bulle > button { display: inline-flex; color: var(--muted); border-radius: 50%; }
-.ap-bulle > button:hover, .ap-bulle > button:focus-visible { color: var(--teal); }
+.ap-bulle > button:hover, .ap-bulle > button:focus-visible { color: var(--accent-texte); }
 .ap-bulle > button svg { width: 14px; height: 14px; }
 .ap-bulle [role="tooltip"] {
   position: absolute; z-index: 30; left: 50%; bottom: calc(100% + 8px); width: max-content; max-width: 280px;
@@ -191,7 +191,7 @@
 
 /* ── Progression et états ── */
 .ap-progress { padding: 14px 16px; border-radius: var(--ds-r-m); border: 1px solid color-mix(in srgb, var(--teal) 30%, transparent); background: color-mix(in srgb, var(--teal) 5%, var(--surface-raised)); display: grid; gap: 10px; }
-.ap-progress-ligne { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; color: var(--teal-deep); }
+.ap-progress-ligne { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; color: var(--accent-texte-fort); }
 .ap-progress-ligne svg { width: 16px; height: 16px; animation: ap-tourne 900ms linear infinite; }
 .ap-progress-barre { position: relative; height: 4px; overflow: hidden; border-radius: 999px; background: color-mix(in srgb, var(--teal) 12%, transparent); }
 .ap-progress-barre::after { content: ""; position: absolute; inset: 0; width: 40%; border-radius: inherit; background: var(--teal); animation: ap-glisse 1.4s var(--ds-ease-inout) infinite; }
@@ -209,7 +209,7 @@
 .ap-histo { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
 .ap-histo button { width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; padding: 9px 12px; border-radius: var(--ds-r-s); border: 1px solid var(--ds-hairline); text-align: left; font-size: 12.5px; color: var(--ink-mid); transition: border-color var(--ds-dur-2) var(--ds-ease); }
 .ap-histo button:hover, .ap-histo button:focus-visible { border-color: var(--teal-light); }
-.ap-histo button[aria-pressed="true"] { border-color: var(--teal); background: var(--teal-pale); color: var(--teal-deep); }
+.ap-histo button[aria-pressed="true"] { border-color: var(--teal); background: var(--teal-pale); color: var(--accent-texte-fort); }
 
 /* ── Mode Académique : sommaire latéral sur grand écran ── */
 @container (min-width: 900px) {

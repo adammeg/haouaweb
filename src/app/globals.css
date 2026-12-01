@@ -40,6 +40,11 @@
   --teal-light: #1a9a9a;
   --teal-pale: #e8f5f5;
   --teal-glass: rgba(10, 92, 92, 0.09);
+  /* Couleurs de TEXTE d'accent : identiques au teal en clair, éclaircies en sombre (audit UX 02/12/2026). */
+  --accent-texte: var(--teal);
+  --accent-texte-fort: var(--teal-deep);
+  /* Or lisible en texte (contraste ≥ 4,5 sur fond clair) ; l'or de la charte reste pour fonds et filets. */
+  --or-texte: #8a6514;
 
   --accent: var(--teal-light);
   --gold: var(--color-gold);
@@ -157,6 +162,9 @@
   --teal-pale: #14302f;
   --teal-glass: rgba(0, 150, 150, 0.14);
   --gold-surface: #2a2418;
+  --accent-texte: #5fc4c0;
+  --accent-texte-fort: #8ad9d4;
+  --or-texte: #e3c66f;
 }
 
 :root[data-theme="dark"] body {
@@ -243,7 +251,7 @@ html {
 .assist-island-card header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 9px; gap: 8px; }
 .assist-island-card header > button { width: 28px; height: 28px; border-radius: 50%; background: var(--cream); font-size: 19px; }
 .assist-island-card p { margin: 9px 0; color: var(--ink-mid); font-size: 11px; line-height: 1.6; }
-.assist-island-card button:not(header > button), .assist-island-message button { padding: 8px 11px; border: 1px solid var(--border); border-radius: 10px; color: var(--teal); font-weight: 650; }
+.assist-island-card button:not(header > button), .assist-island-message button { padding: 8px 11px; border: 1px solid var(--border); border-radius: 10px; color: var(--accent-texte); font-weight: 650; }
 .assist-island-card .assist-primary { background: var(--teal); color: white; border-color: var(--teal); }
 .assist-island-message { display: flex; align-items: center; gap: 10px; padding: 10px 13px; font-size: 11px; }
 .assist-island-message > span { flex: 1; }
@@ -372,7 +380,7 @@ body {
   font-size: 1.875rem;
   font-weight: 800;
   line-height: 1;
-  color: var(--teal);
+  color: var(--accent-texte);
 }
 
 .hawae-stat-label {
@@ -547,7 +555,7 @@ textarea.hawae-input {
   border-bottom: 1px solid var(--border);
   font-family: var(--font-display), sans-serif;
   font-weight: 700;
-  color: var(--teal);
+  color: var(--accent-texte);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -715,7 +723,7 @@ textarea.hawae-input {
   padding: 4px 10px;
   border-radius: 999px;
   background: var(--teal-pale);
-  color: var(--teal);
+  color: var(--accent-texte);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -806,7 +814,7 @@ textarea.hawae-input {
   border-bottom: 2px solid var(--border);
 }
 .agenda-col-head.today {
-  color: var(--teal);
+  color: var(--accent-texte);
 }
 .agenda-col-head .day-num {
   display: block;
@@ -860,7 +868,7 @@ textarea.hawae-input {
   justify-content: center;
   font-size: 10px;
   font-weight: 700;
-  color: var(--teal);
+  color: var(--accent-texte);
   opacity: 0.7;
 }
 .agenda-rdv {
@@ -929,7 +937,7 @@ textarea.hawae-input {
 .rdv-type-btn.active {
   border-color: var(--teal);
   background: var(--teal-pale);
-  color: var(--teal);
+  color: var(--accent-texte);
 }
 .rdv-type-btn .rdv-type-icon {
   display: block;
@@ -958,7 +966,7 @@ textarea.hawae-input {
 .rdv-item-time {
   font-size: 11px;
   font-weight: 800;
-  color: var(--teal);
+  color: var(--accent-texte);
   min-width: 38px;
 }
 .rdv-item-dot {
@@ -1020,7 +1028,7 @@ textarea.hawae-input {
 }
 .rapp-filter:hover {
   border-color: var(--teal);
-  color: var(--teal);
+  color: var(--accent-texte);
 }
 .rapp-filter.active {
   background: var(--teal);
@@ -1038,7 +1046,7 @@ textarea.hawae-input {
 .rapp-stat-val {
   font-size: 22px;
   font-weight: 900;
-  color: var(--teal);
+  color: var(--accent-texte);
 }
 .rapp-stat-label {
   font-size: 10px;
@@ -1129,7 +1137,7 @@ textarea.hawae-input {
 .rapp-card-tel {
   font-size: 12px;
   font-weight: 700;
-  color: var(--teal);
+  color: var(--accent-texte);
   display: flex;
   align-items: center;
   gap: 5px;
@@ -1265,7 +1273,7 @@ textarea.hawae-input {
 }
 .score-tab:hover {
   border-color: var(--teal);
-  color: var(--teal);
+  color: var(--accent-texte);
 }
 .score-tab.active {
   background: var(--teal);
@@ -1298,7 +1306,7 @@ textarea.hawae-input {
 .btn-header:hover {
   background: var(--teal-pale);
   border-color: var(--teal-light);
-  color: var(--teal);
+  color: var(--accent-texte);
 }
 .topbar-actions {
   display: flex;
@@ -1628,7 +1636,7 @@ video {
   pointer-events: none;
 }
 .topbar-space-title {
-  color: var(--teal-deep) !important;
+  color: var(--accent-texte-fort) !important;
   font-family: var(--font-display) !important;
   font-size: 15px !important;
   font-weight: 800 !important;
@@ -1639,7 +1647,7 @@ video {
   border: 1.5px solid rgba(201,168,76,.4) !important;
   border-radius: 8px !important;
   background: transparent !important;
-  color: var(--teal-deep) !important;
+  color: var(--accent-texte-fort) !important;
   font-family: var(--font-body) !important;
   font-size: 12.5px !important;
   font-weight: 500 !important;

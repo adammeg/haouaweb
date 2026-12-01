@@ -66,7 +66,7 @@ export function ProtocolesClient() {
 
         {selected ? (
           <article className="rounded-2xl border bg-white p-6">
-            <span className="text-[10px] font-bold uppercase text-[var(--teal)]">
+            <span className="text-[10px] font-bold uppercase text-[var(--accent-texte)]">
               {selected.category}
             </span>
             <h2 className="mt-2 font-display text-xl font-bold">{selected.title}</h2>

@@ -70,7 +70,7 @@ export function LoginForm({ from, errorKey }: { from?: string; errorKey?: string
       footer={
         <p className="text-center text-sm text-[var(--muted)]">
           Pas encore de compte ?{" "}
-          <Link href="/signup" className="font-semibold text-[var(--teal)] hover:underline">
+          <Link href="/signup" className="font-semibold text-[var(--accent-texte)] hover:underline">
             Créer un compte
           </Link>
         </p>

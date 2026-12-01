@@ -37,7 +37,7 @@ export function StoreHydration({
 
   if (!ready) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[var(--cream)] font-sans text-[var(--teal)]">
+      <div className="flex min-h-screen items-center justify-center bg-[var(--cream)] font-sans text-[var(--accent-texte)]">
         <p className="text-sm font-medium">Chargement dossiers…</p>
       </div>
     );

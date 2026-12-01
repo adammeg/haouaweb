@@ -434,38 +434,38 @@ export function PartogramPanel({
         <h2>Identité patiente</h2>
         <div className="parto-patient-grid">
           <div className="parto-field">
-            <label>Nom</label>
-            <input
+            <label htmlFor="parto-nom">Nom</label>
+            <input id="parto-nom"
               value={patient.nom}
               onChange={(e) => patchPatient("nom", e.target.value)}
             />
           </div>
           <div className="parto-field">
-            <label>Prénom</label>
-            <input
+            <label htmlFor="parto-prenom">Prénom</label>
+            <input id="parto-prenom"
               value={patient.prenom}
               onChange={(e) => patchPatient("prenom", e.target.value)}
             />
           </div>
           <div className="parto-field">
-            <label>Âge</label>
-            <input
+            <label htmlFor="parto-age">Âge</label>
+            <input id="parto-age"
               type="number"
               value={patient.age}
               onChange={(e) => patchPatient("age", e.target.value)}
             />
           </div>
           <div className="parto-field">
-            <label>Référentiel</label>
-            <select value={referentiel} onChange={(e) => setReferentiel(e.target.value as ReferentielPartogramme)}>
+            <label htmlFor="parto-referentiel">Référentiel</label>
+            <select id="parto-referentiel" value={referentiel} onChange={(e) => setReferentiel(e.target.value as ReferentielPartogramme)}>
               <option value="classique">{REFERENTIELS_PARTOGRAMME.classique.libelle}</option>
               <option value="oms2018">{REFERENTIELS_PARTOGRAMME.oms2018.libelle}</option>
             </select>
             <small className="parto-ref-source">{REFERENTIELS_PARTOGRAMME[referentiel].source}</small>
           </div>
           <div className="parto-field">
-            <label>Parité</label>
-            <select
+            <label htmlFor="parto-parite">Parité</label>
+            <select id="parto-parite"
               value={patient.parite}
               onChange={(e) => patchPatient("parite", e.target.value)}
             >
@@ -476,23 +476,23 @@ export function PartogramPanel({
             </select>
           </div>
           <div className="parto-field">
-            <label>Terme (SA)</label>
-            <input
+            <label htmlFor="parto-terme-sa">Terme (SA)</label>
+            <input id="parto-terme-sa"
               value={patient.terme}
               onChange={(e) => patchPatient("terme", e.target.value)}
             />
           </div>
           <div className="parto-field">
-            <label>Début travail</label>
-            <input
+            <label htmlFor="parto-debut-travail">Début travail</label>
+            <input id="parto-debut-travail"
               type="datetime-local"
               value={patient.debut}
               onChange={(e) => patchPatient("debut", e.target.value)}
             />
           </div>
           <div className="parto-field">
-            <label>Praticien</label>
-            <input
+            <label htmlFor="parto-praticien">Praticien</label>
+            <input id="parto-praticien"
               value={patient.praticien}
               onChange={(e) => patchPatient("praticien", e.target.value)}
             />
@@ -616,8 +616,8 @@ export function PartogramPanel({
             <h3>Nouvelle observation</h3>
             <form className="parto-entry-form" onSubmit={addEntry}>
               <div className="parto-field">
-                <label>Heure</label>
-                <input
+                <label htmlFor="parto-heure">Heure</label>
+                <input id="parto-heure"
                   type="time"
                   required
                   value={entryTime}
@@ -625,8 +625,8 @@ export function PartogramPanel({
                 />
               </div>
               <div className="parto-field">
-                <label>Dilatation (cm)</label>
-                <input
+                <label htmlFor="parto-dilatation-cm">Dilatation (cm)</label>
+                <input id="parto-dilatation-cm"
                   type="number"
                   min={0}
                   max={10}
@@ -636,8 +636,8 @@ export function PartogramPanel({
                 />
               </div>
               <div className="parto-field">
-                <label>Présentation (/5)</label>
-                <select value={eDesc} onChange={(e) => setEDesc(e.target.value)}>
+                <label htmlFor="parto-presentation-5">Présentation (/5)</label>
+                <select id="parto-presentation-5" value={eDesc} onChange={(e) => setEDesc(e.target.value)}>
                   <option value="">—</option>
                   {[5, 4, 3, 2, 1, 0].map((n) => (
                     <option key={n} value={n}>
@@ -647,8 +647,8 @@ export function PartogramPanel({
                 </select>
               </div>
               <div className="parto-field">
-                <label>BCF (/min)</label>
-                <input
+                <label htmlFor="parto-bcf-min">BCF (/min)</label>
+                <input id="parto-bcf-min"
                   type="number"
                   min={60}
                   max={220}
@@ -657,8 +657,8 @@ export function PartogramPanel({
                 />
               </div>
               <div className="parto-field">
-                <label>CX /10min</label>
-                <input
+                <label htmlFor="parto-cx-10min">CX /10min</label>
+                <input id="parto-cx-10min"
                   type="number"
                   min={0}
                   max={10}
@@ -667,16 +667,16 @@ export function PartogramPanel({
                 />
               </div>
               <div className="parto-field">
-                <label>Durée CX (s)</label>
-                <input
+                <label htmlFor="parto-duree-cx-s">Durée CX (s)</label>
+                <input id="parto-duree-cx-s"
                   type="number"
                   value={eCxDur}
                   onChange={(e) => setECxDur(e.target.value)}
                 />
               </div>
               <div className="parto-field">
-                <label>Intensité</label>
-                <select value={eCxInt} onChange={(e) => setECxInt(e.target.value)}>
+                <label htmlFor="parto-intensite">Intensité</label>
+                <select id="parto-intensite" value={eCxInt} onChange={(e) => setECxInt(e.target.value)}>
                   <option value="">—</option>
                   <option value="1">Faible</option>
                   <option value="2">Modérée</option>
@@ -684,8 +684,8 @@ export function PartogramPanel({
                 </select>
               </div>
               <div className="parto-field">
-                <label>LA</label>
-                <select value={eLa} onChange={(e) => setELa(e.target.value)}>
+                <label htmlFor="parto-la">LA</label>
+                <select id="parto-la" value={eLa} onChange={(e) => setELa(e.target.value)}>
                   <option value="C">C — Clair</option>
                   <option value="M">M — Méconial</option>
                   <option value="S">S — Sanglant</option>
@@ -710,16 +710,16 @@ export function PartogramPanel({
                 </div>
               </div>
               <div className="parto-field">
-                <label>Pouls</label>
-                <input
+                <label htmlFor="parto-pouls">Pouls</label>
+                <input id="parto-pouls"
                   type="number"
                   value={ePouls}
                   onChange={(e) => setEPouls(e.target.value)}
                 />
               </div>
               <div className="parto-field">
-                <label>T° (°C)</label>
-                <input
+                <label htmlFor="parto-t-c">T° (°C)</label>
+                <input id="parto-t-c"
                   type="number"
                   step={0.1}
                   value={eTemp}
@@ -727,16 +727,16 @@ export function PartogramPanel({
                 />
               </div>
               <div className="parto-field">
-                <label>Oxytocine</label>
-                <input
+                <label htmlFor="parto-oxytocine">Oxytocine</label>
+                <input id="parto-oxytocine"
                   type="number"
                   value={eOxyt}
                   onChange={(e) => setEOxyt(e.target.value)}
                 />
               </div>
               <div className="parto-field">
-                <label>Urines (mL/h)</label>
-                <input
+                <label htmlFor="parto-urines-ml-h">Urines (mL/h)</label>
+                <input id="parto-urines-ml-h"
                   type="number"
                   value={eUrines}
                   onChange={(e) => setEUrines(e.target.value)}
@@ -834,7 +834,7 @@ export function PartogramPanel({
                   <li key={s.id}>
                     <button
                       type="button"
-                      className="text-left hover:text-[var(--teal)]"
+                      className="text-left hover:text-[var(--accent-texte)]"
                       onClick={() => loadSession(s)}
                     >
                       {s.patientName} — {s.points.length} obs. —{" "}

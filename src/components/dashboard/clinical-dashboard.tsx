@@ -255,7 +255,7 @@ export function ClinicalDashboard() {
                 key={r.id}
                 className="flex items-center gap-3 rounded-xl border border-[var(--border)] bg-white px-4 py-3 text-sm shadow-[var(--shadow-xs)]"
               >
-                <span className="w-12 shrink-0 font-bold text-[var(--teal)]">
+                <span className="w-12 shrink-0 font-bold text-[var(--accent-texte)]">
                   {r.heure || "—"}
                 </span>
                 <span className="min-w-0 flex-1">
@@ -270,7 +270,7 @@ export function ClinicalDashboard() {
                 {r.tel ? (
                   <a
                     href={`tel:${r.tel}`}
-                    className="shrink-0 text-xs text-[var(--teal)] hover:underline"
+                    className="shrink-0 text-xs text-[var(--accent-texte)] hover:underline"
                   >
                     <Phone className="ds-ico" aria-hidden /> {r.tel}
                   </a>
@@ -312,7 +312,7 @@ export function ClinicalDashboard() {
         {(pieFilter || specFilter !== "all") && (
           <button
             type="button"
-            className="text-xs font-semibold text-[var(--teal)] underline-offset-2 hover:underline"
+            className="text-xs font-semibold text-[var(--accent-texte)] underline-offset-2 hover:underline"
             onClick={() => {
               setPieFilter(null);
               setSpecFilter("all");
@@ -350,7 +350,7 @@ export function ClinicalDashboard() {
         >
           {stats.rappelsPending > 0 ? (
             <p className="dash-kpi-trend">
-              <Link href="/rappels" className="text-[var(--teal)] hover:underline">
+              <Link href="/rappels" className="text-[var(--accent-texte)] hover:underline">
                 Voir rappels →
               </Link>
             </p>

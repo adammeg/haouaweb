@@ -44,7 +44,7 @@ export function GreeneScore() {
         return (
           <div key={item.id}>
             {isNewCat ? (
-              <div className="mt-3 border-t border-[var(--border)] pb-1 pt-3 text-[10px] font-extrabold uppercase tracking-wider text-[var(--teal)]">
+              <div className="mt-3 border-t border-[var(--border)] pb-1 pt-3 text-[10px] font-extrabold uppercase tracking-wider text-[var(--accent-texte)]">
                 {GREENE_CAT_LABELS[item.cat]}
               </div>
             ) : null}

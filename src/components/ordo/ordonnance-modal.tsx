@@ -324,7 +324,7 @@ export function OrdonnanceModal({
             </div>
             <button
               type="button"
-              className="text-xs font-semibold text-[var(--teal)]"
+              className="text-xs font-semibold text-[var(--accent-texte)]"
               onClick={() => addLine()}
             >
               + Ligne vide

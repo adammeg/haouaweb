@@ -65,7 +65,7 @@ export function SignupForm() {
       footer={
         <p className="text-center text-sm text-[var(--muted)]">
           Déjà inscrit ?{" "}
-          <Link href="/login" className="font-semibold text-[var(--teal)] hover:underline">
+          <Link href="/login" className="font-semibold text-[var(--accent-texte)] hover:underline">
             Se connecter
           </Link>
         </p>

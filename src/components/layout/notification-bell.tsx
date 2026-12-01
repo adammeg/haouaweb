@@ -149,13 +149,13 @@ export function NotificationBell() {
           aria-label="Notifications"
         >
           <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--teal-pale)]/40 px-4 py-3">
-            <span className="font-display text-sm font-bold text-[var(--teal)]">
+            <span className="font-display text-sm font-bold text-[var(--accent-texte)]">
               Notifications & rappels
             </span>
             <Link
               href="/rappels"
               onClick={() => setOpen(false)}
-              className="text-[11px] font-semibold text-[var(--teal)] hover:underline"
+              className="text-[11px] font-semibold text-[var(--accent-texte)] hover:underline"
             >
               Tout voir
             </Link>

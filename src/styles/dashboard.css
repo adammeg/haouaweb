@@ -37,7 +37,7 @@
 }
 
 .dash-filter-btn.active {
-  color: var(--teal);
+  color: var(--accent-texte);
   background: white;
   box-shadow: var(--shadow-xs);
 }
@@ -101,7 +101,7 @@
 }
 
 .dash-kpi-trend strong {
-  color: var(--teal);
+  color: var(--accent-texte);
 }
 
 .dash-chart-card {
@@ -172,7 +172,7 @@
 
 .dash-chart-tooltip-list strong {
   margin-left: auto;
-  color: var(--teal);
+  color: var(--accent-texte);
 }
 
 .dash-recent-row {
@@ -192,7 +192,7 @@
   font-size: 0.625rem;
   font-weight: 800;
   border: 2px solid var(--teal);
-  color: var(--teal);
+  color: var(--accent-texte);
   background: var(--teal-pale);
 }
 
@@ -213,7 +213,7 @@
   background: var(--teal-pale);
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--teal);
+  color: var(--accent-texte);
   text-align: center;
   transition:
     background-color 0.15s ease,

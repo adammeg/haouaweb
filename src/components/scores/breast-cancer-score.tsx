@@ -111,7 +111,7 @@ export function BreastCancerScore() {
         result={result}
         resultIdSuffix="sein"
       >
-        <p className="text-[10px] font-bold uppercase tracking-wider text-[var(--teal)]">
+        <p className="text-[10px] font-bold uppercase tracking-wider text-[var(--accent-texte)]">
           Tumeur primitive (T)
         </p>
         <ScoreCriterion label="Taille tumorale">
@@ -133,7 +133,7 @@ export function BreastCancerScore() {
             ]}
           />
         </ScoreCriterion>
-        <p className="mt-2 text-[10px] font-bold uppercase tracking-wider text-[var(--teal)]">
+        <p className="mt-2 text-[10px] font-bold uppercase tracking-wider text-[var(--accent-texte)]">
           Ganglions (N)
         </p>
         <ScoreCriterion label="Atteinte ganglionnaire">
@@ -152,7 +152,7 @@ export function BreastCancerScore() {
             ]}
           />
         </ScoreCriterion>
-        <p className="mt-2 text-[10px] font-bold uppercase tracking-wider text-[var(--teal)]">
+        <p className="mt-2 text-[10px] font-bold uppercase tracking-wider text-[var(--accent-texte)]">
           Métastases (M)
         </p>
         <ScoreCriterion label="Métastases à distance">
@@ -165,7 +165,7 @@ export function BreastCancerScore() {
             ]}
           />
         </ScoreCriterion>
-        <p className="mt-2 text-[10px] font-bold uppercase tracking-wider text-[var(--teal)]">
+        <p className="mt-2 text-[10px] font-bold uppercase tracking-wider text-[var(--accent-texte)]">
           Profil biologique
         </p>
         <ScoreCriterion label="RE">

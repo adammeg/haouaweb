@@ -16,7 +16,7 @@ export function StatCard({
       ? "text-[var(--gold)]"
       : accent === "ink"
         ? "text-[var(--ink)]"
-        : "text-[var(--teal)]";
+        : "text-[var(--accent-texte)]";
 
   return (
     <div className="hawae-stat">

@@ -24,7 +24,7 @@
 
 .dossier-back-btn:hover {
   border-color: var(--teal);
-  color: var(--teal);
+  color: var(--accent-texte);
 }
 
 .dl-topbar {
@@ -237,7 +237,7 @@
   width: calc(100% - 24px);
   padding: 10px 14px;
   background: linear-gradient(135deg, var(--gold), var(--gold-light));
-  color: var(--teal-deep);
+  color: var(--accent-texte-fort);
   border: none;
   border-radius: var(--radius-s);
   font-size: 12.5px;
@@ -408,7 +408,7 @@
   font-family: var(--font-display), sans-serif;
   font-size: 21px;
   font-weight: 800;
-  color: var(--teal);
+  color: var(--accent-texte);
   letter-spacing: -0.02em;
   line-height: 1.2;
 }
@@ -438,7 +438,7 @@
 .btn-header:hover {
   background: var(--teal-pale);
   border-color: var(--teal-light);
-  color: var(--teal);
+  color: var(--accent-texte);
 }
 
 .btn-assist-inline {
@@ -455,7 +455,7 @@
 
 .btn-header.primary {
   background: linear-gradient(135deg, var(--gold), var(--gold-light));
-  color: var(--teal-deep);
+  color: var(--accent-texte-fort);
   border-color: transparent;
   font-weight: 700;
   box-shadow: 0 2px 10px var(--gold-glow);
@@ -476,7 +476,7 @@
   align-items: center;
   gap: 10px;
   font-size: 12px;
-  color: var(--teal);
+  color: var(--accent-texte);
   flex-wrap: wrap;
 }
 
@@ -551,7 +551,7 @@
 
 .storage-pill-echo {
   background: var(--teal-pale);
-  color: var(--teal-deep);
+  color: var(--accent-texte-fort);
   border: 1.5px solid var(--teal-light);
   font-weight: 700;
   cursor: pointer;
@@ -682,12 +682,12 @@
 }
 
 .dossier-tab:hover {
-  color: var(--teal);
+  color: var(--accent-texte);
   background: var(--teal-pale);
 }
 
 .dossier-tab.active {
-  color: var(--teal);
+  color: var(--accent-texte);
   border-bottom-color: var(--teal);
   font-weight: 700;
   background: var(--teal-pale);
@@ -736,7 +736,7 @@
 .dossier-card-header h3 {
   font-size: 14px;
   font-weight: 600;
-  color: var(--teal);
+  color: var(--accent-texte);
 }
 
 .dossier-card-header .ar {
@@ -952,7 +952,7 @@
 .cl-prog-txt {
   font-size: 12px;
   font-weight: 700;
-  color: var(--teal);
+  color: var(--accent-texte);
   white-space: nowrap;
 }
 
@@ -1062,7 +1062,7 @@
 
 .exam-chip:hover {
   border-color: var(--teal-light);
-  color: var(--teal);
+  color: var(--accent-texte);
 }
 
 .exam-chip.sel {
@@ -1109,7 +1109,7 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.09em;
-  color: var(--teal);
+  color: var(--accent-texte);
   margin-bottom: 8px;
   padding-bottom: 5px;
   border-bottom: 1.5px solid var(--border);
@@ -1138,7 +1138,7 @@
 
 .dossier-score-btn-ghost {
   background: white;
-  color: var(--teal);
+  color: var(--accent-texte);
   border: 1.5px solid var(--teal);
 }
 
@@ -1390,7 +1390,7 @@
 .radio-pill:has(input:checked) {
   background: var(--teal-pale);
   border-color: var(--teal);
-  color: var(--teal);
+  color: var(--accent-texte);
   font-weight: 600;
 }
 
@@ -1421,7 +1421,7 @@
 .eva-value {
   font-size: 16px;
   font-weight: 700;
-  color: var(--teal);
+  color: var(--accent-texte);
   min-width: 20px;
 }
 
@@ -1688,7 +1688,7 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--teal);
+  color: var(--accent-texte);
   padding: 12px 0 8px;
   border-bottom: 2px solid var(--teal);
   margin-bottom: 12px;
@@ -1744,7 +1744,7 @@
 
 .obst-cal-badge--now {
   background: rgba(10, 92, 92, 0.15);
-  color: var(--teal);
+  color: var(--accent-texte);
 }
 
 .obst-cal-event-meta {
@@ -1827,7 +1827,7 @@
   padding: 12px;
   border: 2px solid var(--teal);
   background: white;
-  color: var(--teal);
+  color: var(--accent-texte);
   border-radius: 10px;
   font-size: 13px;
   font-weight: 700;
@@ -1899,7 +1899,7 @@
 
 .obst-parto-btn.secondary {
   background: white;
-  color: var(--teal);
+  color: var(--accent-texte);
   border: 1.5px solid var(--teal);
 }
 
@@ -1934,7 +1934,7 @@
 .obst-parto-history h4 {
   font-size: 12px;
   font-weight: 700;
-  color: var(--teal);
+  color: var(--accent-texte);
   margin-bottom: 8px;
 }
 

@@ -93,7 +93,7 @@ export function DossierHistoriqueTab({
             key={c.id}
             className="rounded-xl border border-[var(--border)] bg-white p-4 shadow-sm"
           >
-            <div className="text-xs font-semibold text-[var(--teal)]">
+            <div className="text-xs font-semibold text-[var(--accent-texte)]">
               {d.toLocaleString("fr-FR")}
             </div>
             <div className="mt-1 font-medium text-[var(--ink)]">{c.motif}</div>
@@ -103,7 +103,7 @@ export function DossierHistoriqueTab({
             <div className="mt-3 flex flex-wrap gap-2">
               <button
                 type="button"
-                className="rounded-lg bg-[var(--teal-pale)] px-3 py-1 text-xs font-semibold text-[var(--teal)]"
+                className="rounded-lg bg-[var(--teal-pale)] px-3 py-1 text-xs font-semibold text-[var(--accent-texte)]"
                 onClick={() => onLoad(c.id)}
               >
                 Charger

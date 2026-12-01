@@ -200,7 +200,7 @@ export function CrOpModal({
                 className={
                   "rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors " +
                   (type === t
-                    ? "border-[var(--teal)] bg-[var(--teal-pale)] text-[var(--teal)]"
+                    ? "border-[var(--teal)] bg-[var(--teal-pale)] text-[var(--accent-texte)]"
                     : "border-[var(--border)] bg-white text-[var(--ink-mid)] hover:bg-[var(--teal-pale)]/40")
                 }
               >
@@ -281,7 +281,7 @@ export function CrOpModal({
           </div>
 
           <div className="my-4 border-t border-[var(--border)] pt-4">
-            <h3 className="mb-3 text-sm font-bold text-[var(--teal)]">
+            <h3 className="mb-3 text-sm font-bold text-[var(--accent-texte)]">
               <TypeIcone t={type} /> Technique — {CR_OP_LABELS[type]}
             </h3>
             <div className="grid gap-3 sm:grid-cols-2">

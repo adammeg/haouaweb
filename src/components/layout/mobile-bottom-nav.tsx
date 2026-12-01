@@ -55,7 +55,7 @@ export function MobileBottomNav({ onOpenMenu, secretary = false }: { onOpenMenu:
                 <Icon className="h-5 w-5" aria-hidden />
               </NavIcon>
               <span
-                className={`text-xs font-semibold ${active ? "text-[var(--teal)]" : "text-[var(--muted)]"}`}
+                className={`text-xs font-semibold ${active ? "text-[var(--accent-texte)]" : "text-[var(--muted)]"}`}
               >
                 {label}
               </span>

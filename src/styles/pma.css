@@ -62,7 +62,7 @@
 
 .pma-btn.primary {
   background: white;
-  color: var(--teal-deep);
+  color: var(--accent-texte-fort);
 }
 
 .pma-btn.secondary {
@@ -73,7 +73,7 @@
 
 .pma-btn.gold {
   background: var(--gold);
-  color: var(--teal-deep);
+  color: var(--accent-texte-fort);
 }
 
 .pma-subnav {
@@ -240,7 +240,7 @@
 .pma-summary-val {
   font-size: 1.5rem;
   font-weight: 900;
-  color: var(--teal);
+  color: var(--accent-texte);
   font-family: var(--font-display);
 }
 
@@ -347,7 +347,7 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--teal);
+  color: var(--accent-texte);
   margin-bottom: 5px;
 }
 
@@ -406,7 +406,7 @@
   top: -10px;
   right: 14px;
   background: var(--gold);
-  color: var(--teal-deep);
+  color: var(--accent-texte-fort);
   font-size: 0.55rem;
   font-weight: 800;
   padding: 2px 8px;
@@ -423,7 +423,7 @@
 .pma-protocol-type {
   font-size: 0.65rem;
   font-weight: 700;
-  color: var(--teal);
+  color: var(--accent-texte);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   margin-bottom: 8px;
@@ -479,7 +479,7 @@
 .pma-dose-val {
   font-size: 0.85rem;
   font-weight: 800;
-  color: var(--teal);
+  color: var(--accent-texte);
 }
 
 .pma-ohss-badge {
@@ -548,7 +548,7 @@
   min-width: 52px;
   font-size: 0.7rem;
   font-weight: 800;
-  color: var(--teal);
+  color: var(--accent-texte);
 }
 
 .pma-cal-day-title {

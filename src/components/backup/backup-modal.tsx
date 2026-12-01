@@ -93,7 +93,7 @@ export function BackupModal({
           />
         </div>
         {msg ? (
-          <p className="mt-3 text-xs font-medium text-[var(--teal)]">{msg}</p>
+          <p className="mt-3 text-xs font-medium text-[var(--accent-texte)]">{msg}</p>
         ) : null}
         <button
           type="button"

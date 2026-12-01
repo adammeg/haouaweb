@@ -163,7 +163,7 @@ export function UserSwitcher({
             ) : (
               <button
                 type="button"
-                className="mt-3 text-xs font-semibold text-[var(--teal)]"
+                className="mt-3 text-xs font-semibold text-[var(--accent-texte)]"
                 onClick={() => setShowAdd(true)}
               >
                 + Ajouter un utilisateur
@@ -192,7 +192,7 @@ export function UserSwitcher({
             </p>
             <button
               type="button"
-              className="mt-1 text-[10px] text-[var(--teal)] underline"
+              className="mt-1 text-[10px] text-[var(--accent-texte)] underline"
               onClick={() => {
                 const u = users.find((x) => x.id === sel);
                 if (!u) return;

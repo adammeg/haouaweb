@@ -94,7 +94,7 @@ export function AgendaClient() {
     <div className="space-y-6 py-4">
       <header className="flex flex-col gap-4 border-b border-[var(--border)] pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <span className="inline-flex items-center gap-2 rounded-full bg-[var(--teal-pale)] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[var(--teal)]">
+          <span className="inline-flex items-center gap-2 rounded-full bg-[var(--teal-pale)] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[var(--accent-texte)]">
             Agenda
           </span>
           <h1 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-[var(--ink)] sm:text-3xl">
@@ -281,7 +281,7 @@ export function AgendaClient() {
 
           {Object.keys(patientsMap).length > 0 ? (
             <div className="rounded-xl border border-[var(--border)] bg-[var(--teal-pale)]/35 p-3 text-[11px] leading-relaxed text-[var(--ink-mid)]">
-              <span className="font-semibold text-[var(--teal)]">Astuce :</span>{" "}
+              <span className="font-semibold text-[var(--accent-texte)]">Astuce :</span>{" "}
               sur mobile, faites défiler horizontalement la grille. Le champ
               « Patiente » du formulaire propose l&apos;autocomplétion depuis vos
               dossiers ({Object.keys(patientsMap).length} fiche

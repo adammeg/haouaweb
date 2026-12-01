@@ -97,7 +97,7 @@ export function AnnexeScore() {
         <h2 className="font-display text-lg font-bold text-[var(--ink)]">
           Masse Annexielle — IOTA + ADNEX + ROMA + O-RADS
         </h2>
-        <span className="rounded-full bg-[var(--teal-pale)] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[var(--teal)]">
+        <span className="rounded-full bg-[var(--teal-pale)] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[var(--accent-texte)]">
           IOTA · ACR O-RADS 2020
         </span>
       </header>
@@ -141,7 +141,7 @@ export function AnnexeScore() {
           </div>
 
           <div className="rounded-xl border border-[var(--border)] p-4">
-            <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-[var(--teal)]">
+            <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-[var(--accent-texte)]">
               IOTA Simple Rules
             </h3>
             <div className="grid gap-4 sm:grid-cols-2">
@@ -179,7 +179,7 @@ export function AnnexeScore() {
           </div>
 
           <div className="rounded-xl border border-[var(--border)] p-4">
-            <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-[var(--teal)]">
+            <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-[var(--accent-texte)]">
               Données échographiques · ROMA · O-RADS
             </h3>
             <div className="grid gap-3 sm:grid-cols-2">

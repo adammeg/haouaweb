@@ -59,7 +59,7 @@ export function ClinicSignupForm() {
           Déjà une clinique ?{" "}
           <Link
             href="/clinic-login"
-            className="font-semibold text-[var(--teal)] hover:underline"
+            className="font-semibold text-[var(--accent-texte)] hover:underline"
           >
             Connexion clinique
           </Link>

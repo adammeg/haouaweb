@@ -46,7 +46,7 @@ export function ComingSoon({
         </div>
         <div className="flex-1">
           {eyebrow ? (
-            <span className="mb-2 inline-flex items-center gap-2 rounded-full bg-[var(--teal-pale)] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[var(--teal)]">
+            <span className="mb-2 inline-flex items-center gap-2 rounded-full bg-[var(--teal-pale)] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[var(--accent-texte)]">
               {eyebrow}
             </span>
           ) : null}
@@ -90,7 +90,7 @@ export function ComingSoon({
                 key={f.title}
                 className="rounded-2xl border border-[var(--border)] bg-white p-5 shadow-[var(--shadow-xs)] transition-shadow hover:shadow-[var(--shadow-s)]"
               >
-                <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--teal-pale)] text-[var(--teal)]">
+                <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--teal-pale)] text-[var(--accent-texte)]">
                   <svg
                     width="16"
                     height="16"

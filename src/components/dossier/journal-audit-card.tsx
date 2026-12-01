@@ -55,7 +55,7 @@ export function JournalAuditCard({ patientId }: { patientId: string }) {
           <ol className="mt-3 space-y-3">
             {etat.entrees.map((e, i) => (
               <li key={`${e.at}-${e.action}-${i}`} className="border-l-2 border-[var(--teal-pale)] pl-3">
-                <div className="text-xs font-semibold text-[var(--teal)]">
+                <div className="text-xs font-semibold text-[var(--accent-texte)]">
                   {date(e.at)} · {LIBELLES_ACTIONS[e.action] ?? e.action}
                   {e.entite.type === "episode" ? " · épisode" : ""}
                 </div>

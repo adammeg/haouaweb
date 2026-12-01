@@ -370,7 +370,7 @@ export function AnalyticsSearchPanel() {
             className={
               "rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors " +
               (active === c.type
-                ? "border-[var(--teal)] bg-[var(--teal-pale)] text-[var(--teal)]"
+                ? "border-[var(--teal)] bg-[var(--teal-pale)] text-[var(--accent-texte)]"
                 : "border-[var(--border)] bg-white text-[var(--ink-mid)] hover:bg-[var(--teal-pale)]/40")
             }
           >
@@ -407,7 +407,7 @@ export function AnalyticsSearchPanel() {
               {result.badges.map((b) => (
                 <span
                   key={b}
-                  className="rounded-full bg-[var(--teal-pale)] px-2 py-0.5 text-[11px] font-semibold text-[var(--teal)]"
+                  className="rounded-full bg-[var(--teal-pale)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent-texte)]"
                 >
                   {b}
                 </span>

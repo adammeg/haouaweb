@@ -53,7 +53,7 @@ export function AdminLoginForm() {
       footer={
         <p className="text-center text-sm text-[var(--muted)]">
           Retour{" "}
-          <Link href="/" className="font-semibold text-[var(--teal)] hover:underline">
+          <Link href="/" className="font-semibold text-[var(--accent-texte)] hover:underline">
             Accueil
           </Link>
         </p>
