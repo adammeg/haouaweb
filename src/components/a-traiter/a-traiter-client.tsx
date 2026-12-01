@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import { BellRing, CircleCheck, ClipboardClock, Dna, FileCheck, FileSearch, FlaskConical, Microscope, type LucideIcon } from "lucide-react";
 import { useHawaeStore } from "@/stores/hawae-store";
 import { useRappelsStore } from "@/stores/rappels-store";
 import { useRdvStore } from "@/stores/rdv-store";
@@ -9,6 +10,16 @@ import { EMPTY_HISTORY_MAP, EMPTY_PATIENTS_MAP } from "@/lib/empty-stable";
 import { bouclesOuvertes, LIBELLE_TYPE, type TypeBoucle, type Urgence } from "@/lib/workflow/a-traiter";
 
 const URGENCE: Record<Urgence, string> = { haute: "Haute", moyenne: "Moyenne", basse: "Basse" };
+/** Icône de chaque type de tâche (refonte de l'interface). */
+const ICONES: Record<TypeBoucle, LucideIcon> = {
+  bio_grossesse: FlaskConical,
+  col: Microscope,
+  pma: Dna,
+  prescription: ClipboardClock,
+  examen_sans_resultat: FileSearch,
+  resultat_a_valider: FileCheck,
+  rappel: BellRing,
+};
 const frDate = (d: string) => {
   const t = new Date(`${d}T00:00:00`);
   return Number.isNaN(t.getTime()) ? d : t.toLocaleDateString("fr-FR");
@@ -52,17 +63,20 @@ export function ATraiterClient() {
           Tout ({boucles.length})
         </button>
         {(Object.keys(LIBELLE_TYPE) as TypeBoucle[]).map((t) => (
-          <button key={t} type="button" className="pb-btn" aria-pressed={filtre === t} onClick={() => setFiltre(t)}>
+          <button key={t} type="button" className={`pb-btn${compte(t) ? "" : " a-traiter-filtre-vide"}`} aria-pressed={filtre === t} onClick={() => setFiltre(t)}>
             {LIBELLE_TYPE[t]} ({compte(t)})
           </button>
         ))}
       </div>
       {visibles.length === 0 ? (
-        <p className="a-traiter-vide">Rien en retard{filtre === "tous" ? "" : " pour ce type"}.</p>
+        <p className="a-traiter-vide">
+          <CircleCheck className="ds-empty-ico" aria-hidden />
+          Rien en retard{filtre === "tous" ? "" : " pour ce type"}.
+        </p>
       ) : (
         <ul className="a-traiter-liste">
-          {visibles.map((b) => (
-            <li key={b.id} className={`a-traiter-item urg-${b.urgence}`}>
+          {visibles.map((b, i) => (
+            <li key={b.id} className={`a-traiter-item urg-${b.urgence}`} style={{ "--i": Math.min(i, 12) } as React.CSSProperties}>
               <span className={`a-traiter-urg urg-${b.urgence}`}>{URGENCE[b.urgence]}</span>
               <div className="a-traiter-corps">
                 <div className="a-traiter-ligne1">
@@ -73,7 +87,13 @@ export function ATraiterClient() {
                   ) : (
                     <span className="a-traiter-patiente">{b.patient}</span>
                   )}
-                  <span className="a-traiter-type">{LIBELLE_TYPE[b.type]}</span>
+                  <span className="a-traiter-type">
+                    {(() => {
+                      const Icone = ICONES[b.type];
+                      return <Icone className="ds-ico" aria-hidden />;
+                    })()}
+                    {LIBELLE_TYPE[b.type]}
+                  </span>
                 </div>
                 <div>{b.libelle}</div>
                 <div className="bio-meta">
