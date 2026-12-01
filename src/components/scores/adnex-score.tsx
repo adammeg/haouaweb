@@ -14,7 +14,7 @@ export function ADNEXScore() {
 
   return (
     <ScoreShell sourceId="adnex"
-      title="🧪 ADNEX (calculateur IOTA officiel)"
+      title="ADNEX (calculateur IOTA officiel)"
       tag="Renvoi IOTA"
       description="Aucun calcul local : saisissez les données pour les reporter dans le calculateur officiel IOTA ADNEX (modèle validé, 5 catégories de risque)."
       result={result}

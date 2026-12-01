@@ -13,6 +13,8 @@ import {
 } from "@/lib/obst/obst-calendar-config";
 import { printObstCalendarPdf } from "@/lib/obst/obst-calendar-pdf";
 import { AnaCard } from "@/components/dossier/anamnese-shared";
+import { Baby, CalendarDays } from "lucide-react";
+import { IconeEmoji } from "@/components/ui/icone-emoji";
 
 type Props = {
   draft: PatientSnapshot;
@@ -28,7 +30,7 @@ function ProgressHeader({
 }) {
   return (
     <div className="obst-csg-header">
-      <div className="obst-csg-header-icon">🤰</div>
+      <div className="obst-csg-header-icon"><Baby className="ds-ico" aria-hidden /></div>
       <div className="obst-csg-header-info">
         <div className="obst-csg-header-title">Carnet de suivi grossesse</div>
         <div className="obst-csg-header-sub">
@@ -52,12 +54,12 @@ function TimelineEventCard({ item }: { item: CalTimelineEvent }) {
   return (
     <article className={`obst-cal-event obst-cal-event--${item.status}`}>
       <div className="obst-cal-event-head">
-        <span className="obst-cal-event-icon">{item.icon}</span>
+        <span className="obst-cal-event-icon"><IconeEmoji e={item.icon} /></span>
         <div className="obst-cal-event-main">
           <div className="obst-cal-event-title">
             {item.titre}
             {item.status === "past" && (
-              <span className="obst-cal-badge obst-cal-badge--past">✓ Passé</span>
+              <span className="obst-cal-badge obst-cal-badge--past">Passé</span>
             )}
             {item.status === "current" && (
               <span className="obst-cal-badge obst-cal-badge--now">▶ Maintenant</span>
@@ -79,7 +81,7 @@ function TimelineEventCard({ item }: { item: CalTimelineEvent }) {
       </div>
       {item.examens.length > 0 && (
         <div className="obst-cal-examens">
-          <div className="obst-cal-examens-label">🧪 Examens</div>
+          <div className="obst-cal-examens-label">Examens</div>
           <ul>
             {item.examens.map((e) => (
               <li key={e}>{e}</li>
@@ -154,7 +156,7 @@ export function ObstCalendrierPanel({ draft, onDdrChange }: Props) {
     : "";
 
   return (
-    <AnaCard title="📅 Calendrier obstétrical" ar="التقويم الطبي">
+    <AnaCard title="Calendrier obstétrical" ar="التقويم الطبي">
       <p className="ana-hint">
         Calendrier indicatif repris de la version précédente, sans source. La biologie sourcée (HAS 2016, CNGOF-SFD 2010)
         est dans la carte « Biologie attendue » du sous-onglet Consultation.
@@ -250,13 +252,13 @@ export function ObstCalendrierPanel({ draft, onDdrChange }: Props) {
 
           <div className="obst-cal-actions">
             <button type="button" className="obst-cal-btn-pdf" onClick={exportPdf}>
-              📄 Exporter le calendrier en PDF
+              Exporter le calendrier en PDF
             </button>
           </div>
         </>
       ) : (
         <div className="obst-cal-empty">
-          <span className="obst-cal-empty-icon">📅</span>
+          <CalendarDays className="ds-empty-ico" aria-hidden />
           <p>Entrez la DDR ou l&apos;âge gestationnel pour générer le calendrier complet.</p>
         </div>
       )}

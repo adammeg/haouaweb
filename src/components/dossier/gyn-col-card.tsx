@@ -40,10 +40,10 @@ export function GynColCard({
         patchDraft={patchDraft}
         kind="bio"
         panels={["depistage_col"]}
-        title="🔬 Dépistage du col"
+        title="Dépistage du col"
         sub="Chaque examen garde sa date : cytologie (initiale ou réflexe), test HPV et génotype, colposcopie, histologie."
       />
-      <AnaCard title="🧭 Conduite et prochaine échéance (CNGOF 2025, HAS 2019)" ar="الخطوة التالية">
+      <AnaCard title="Conduite et prochaine échéance (CNGOF 2025, HAS 2019)" ar="الخطوة التالية">
         {echeance ? (
           <p className={`score-source ${echeance.enRetard ? "ecart" : "ok"}`}>
             Prochaine échéance : <strong>{echeance.date}</strong> — {echeance.etape.replace(/\s*\[M\d+\]/, "")}

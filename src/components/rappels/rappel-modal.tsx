@@ -10,6 +10,7 @@ import {
 } from "@/stores/rappels-store";
 import { useHawaeStore } from "@/stores/hawae-store";
 import { EMPTY_PATIENTS_MAP } from "@/lib/empty-stable";
+import { X } from "lucide-react";
 
 /**
  * Port fidèle du modal v48 `rappel-modal` (fonctions openRappelModal /
@@ -81,7 +82,7 @@ export function RappelModal({
     e.preventDefault();
     const trimmed = desc.trim();
     if (!trimmed) {
-      setError("⚠️ Description requise");
+      setError("Description requise");
       return;
     }
     addRappel({
@@ -125,7 +126,7 @@ export function RappelModal({
             className="rounded-full p-1 text-[var(--muted)] hover:bg-[var(--cream)]"
             aria-label="Fermer"
           >
-            ✕
+            <X className="ds-ico" aria-hidden />
           </button>
         </header>
 

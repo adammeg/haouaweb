@@ -7,6 +7,7 @@ import {
   profileFromSnapshot,
   runAssist,
 } from "@/lib/assist";
+import { X } from "lucide-react";
 
 export function DossierAssistDrawer({
   open,
@@ -67,7 +68,7 @@ export function DossierAssistDrawer({
             onClick={onClose}
             aria-label="Fermer"
           >
-            ✕
+            <X className="ds-ico" aria-hidden />
           </button>
         </div>
         <div className="adr-body">

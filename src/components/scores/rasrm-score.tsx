@@ -30,7 +30,7 @@ export function RASRMScore() {
 
   return (
     <ScoreShell sourceId="rasrm"
-      title="🟣 Classification rASRM"
+      title="Classification rASRM"
       tag="Endométriose"
       description="Score additif des lésions endométriosiques (Revised American Society for Reproductive Medicine)."
       result={result}

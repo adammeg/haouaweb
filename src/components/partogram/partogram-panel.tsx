@@ -25,6 +25,7 @@ import {
 } from "@/lib/partogram/constants";
 import { buildClinicalSummary } from "@/lib/partogram/summary";
 import { exportPartogramPdf } from "@/lib/partogram/pdf";
+import { Trash } from "lucide-react";
 
 export type PartogramPanelProps = {
   embedded?: boolean;
@@ -392,7 +393,7 @@ export function PartogramPanel({
   return (
     <div className={`parto-root ${embedded ? "embedded" : ""}`}>
       <header className="parto-page-header parto-no-print">
-        <h1>📈 Partogramme OMS</h1>
+        <h1>Partogramme OMS</h1>
         <p className="mt-1 text-sm text-[var(--muted)]">
           Grille OMS · dilatation · descente · contractions · BCF · alertes
           cliniques
@@ -403,14 +404,14 @@ export function PartogramPanel({
             className="parto-btn"
             onClick={() => window.print()}
           >
-            🖨️ Imprimer
+            Imprimer
           </button>
           <button
             type="button"
             className="parto-btn gold"
             onClick={generateSummary}
           >
-            📋 Résumé clinique
+            Résumé clinique
           </button>
           <button
             type="button"
@@ -418,10 +419,10 @@ export function PartogramPanel({
             disabled={pdfBusy || !points.length}
             onClick={() => void exportPdf()}
           >
-            {pdfBusy ? "PDF…" : "📄 Export PDF"}
+            {pdfBusy ? "PDF…" : "Export PDF"}
           </button>
           <button type="button" className="parto-btn" onClick={saveSession}>
-            💾 Enregistrer
+            Enregistrer
           </button>
           <button type="button" className="parto-btn danger" onClick={resetAll}>
             ↺ Réinitialiser
@@ -430,7 +431,7 @@ export function PartogramPanel({
       </header>
 
       <section className="parto-patient-card">
-        <h2>👤 Identité patiente</h2>
+        <h2>Identité patiente</h2>
         <div className="parto-patient-grid">
           <div className="parto-field">
             <label>Nom</label>
@@ -571,7 +572,7 @@ export function PartogramPanel({
 
         <div className="flex flex-col gap-4">
           <div className="parto-card parto-no-print">
-            <h3>🎮 Mode simulation</h3>
+            <h3>Mode simulation</h3>
             <div className="parto-sim-btns">
               <button
                 type="button"
@@ -612,7 +613,7 @@ export function PartogramPanel({
           </div>
 
           <div className="parto-card parto-no-print">
-            <h3>➕ Nouvelle observation</h3>
+            <h3>Nouvelle observation</h3>
             <form className="parto-entry-form" onSubmit={addEntry}>
               <div className="parto-field">
                 <label>Heure</label>
@@ -750,7 +751,7 @@ export function PartogramPanel({
           </div>
 
           <div className="parto-card">
-            <h3>📋 Suivi horaire</h3>
+            <h3>Suivi horaire</h3>
             <div className="parto-table-wrap">
               <table className="parto-table">
                 <thead>
@@ -797,8 +798,10 @@ export function PartogramPanel({
                             type="button"
                             className="parto-no-print text-red-600"
                             onClick={() => removePoint(p.id ?? p.recordedAt)}
+                            aria-label="Supprimer l'observation"
+                            title="Supprimer"
                           >
-                            🗑
+                            <Trash className="ds-ico" aria-hidden />
                           </button>
                         </td>
                       </tr>
@@ -811,7 +814,7 @@ export function PartogramPanel({
 
           {summary ? (
             <div className="parto-card parto-no-print">
-              <h3>📋 Résumé clinique</h3>
+              <h3>Résumé clinique</h3>
               <textarea className="parto-summary" readOnly value={summary} />
               <button
                 type="button"
@@ -825,7 +828,7 @@ export function PartogramPanel({
 
           {linkedSessions.length > 0 ? (
             <div className="parto-card parto-sessions parto-no-print">
-              <h3>💾 Sessions enregistrées</h3>
+              <h3>Sessions enregistrées</h3>
               <ul>
                 {linkedSessions.map((s) => (
                   <li key={s.id}>

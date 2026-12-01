@@ -40,7 +40,7 @@ export function ObstAccouchementCard({
   const peutValider = !!a.naissance && !!a.mode && !a.valideLe;
 
   return (
-    <AnaCard title="🍼 Accouchement" ar="الولادة">
+    <AnaCard title="Accouchement" ar="الولادة">
       <p className="ana-hint">
         Les durées et le terme sont calculés. « Valider l&apos;accouchement » met à jour l&apos;anamnèse commune une seule fois
         (gestité, parité, césariennes, date du dernier accouchement) et permet le score de thrombose postnatal.

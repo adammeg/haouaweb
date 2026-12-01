@@ -21,6 +21,7 @@ import type {
   ClinicalConfidence,
   ClinicalUrgency,
 } from "@/lib/ia/clinical-analysis-schema";
+import { BookOpen } from "lucide-react";
 
 /* ── Progression déterministe ── */
 const PROGRESS: Record<string, number> = {
@@ -416,7 +417,7 @@ export function HawaeUnifiedPanel({
           }}
           title="Base de connaissances RAG sélectionnée côté serveur selon le dossier"
         >
-          <span aria-hidden>📚</span>
+          <BookOpen className="ds-ico" aria-hidden />
           <span id="hawae-rag-count">{ragCount == null ? "Références selon le dossier" : `${ragCount} extraits sélectionnés`}</span>
         </span>
       </div>
@@ -474,7 +475,7 @@ export function HawaeUnifiedPanel({
                 </span>
               </>
             ) : (
-            "🔐 Lancer l'analyse IA"
+            "Lancer l'analyse IA"
             )}
           </button>
         </div>
@@ -483,7 +484,7 @@ export function HawaeUnifiedPanel({
       {/* Bloc scores cliniques */}
       <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-raised)] p-4">
         <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
-          🧮 Évaluations cliniques locales
+          Évaluations cliniques locales
         </h3>
         <AssistPanel
           result={scoresResult}
@@ -494,7 +495,7 @@ export function HawaeUnifiedPanel({
       {/* Bloc analyse LLM */}
       <div className="rounded-xl border border-[var(--border)] bg-white p-4 shadow-sm">
         <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
-          🤖 Analyse diagnostique (Hawae IA)
+          Analyse diagnostique (Hawae IA)
         </h3>
         {diagErr && (
           <p className="mb-3 text-sm text-red-600" role="alert">

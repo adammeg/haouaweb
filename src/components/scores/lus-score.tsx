@@ -11,7 +11,7 @@ export function LUSScore() {
 
   return (
     <ScoreShell sourceId="lus"
-      title="📏 LUS Cicatriciel"
+      title="LUS Cicatriciel"
       tag="Rozenberg 1996"
       description="Épaisseur échographique du segment inférieur (mm) sur utérus cicatriciel. Repère informatif : aucun seuil décisionnel n'est validé (CNGOF 2012)."
       result={result}

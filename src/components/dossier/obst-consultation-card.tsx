@@ -63,7 +63,7 @@ export function ObstConsultationCard({ draft, onField, patchDraft }: Props) {
   const hu = num("hauteur_uterine_cm", draft.o_hu);
 
   return (
-    <AnaCard title="📊 Consultation prénatale" ar="الفحص الدوري">
+    <AnaCard title="Consultation prénatale" ar="الفحص الدوري">
       <div className="consult-head">
         <span>{terme ? <strong>{terme.libelle}</strong> : "Terme non renseigné (onglet Grossesse)"}</span>
         <button

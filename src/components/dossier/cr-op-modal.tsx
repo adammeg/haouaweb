@@ -9,6 +9,7 @@ import {
   type CrOpType,
   type CrOpData,
 } from "@/lib/cr-op/cr-op-pdf";
+import { Baby, Hospital, Microscope, Scissors, Stethoscope, X, type LucideIcon } from "lucide-react";
 
 type Props = {
   open: boolean;
@@ -18,14 +19,18 @@ type Props = {
   etablissement?: string;
 };
 
-const TYPE_ICONS: Record<CrOpType, string> = {
-  coelio: "🔬",
-  hystero: "🩺",
-  cesarienne: "👶",
-  laparotomie: "🔪",
-  conisation: "✂️",
-  autre: "🏥",
+const TYPE_ICONS: Record<CrOpType, LucideIcon> = {
+  coelio: Microscope,
+  hystero: Stethoscope,
+  cesarienne: Baby,
+  laparotomie: Scissors,
+  conisation: Scissors,
+  autre: Hospital,
 };
+function TypeIcone({ t }: { t: CrOpType }) {
+  const Icone = TYPE_ICONS[t];
+  return <Icone className="ds-ico" aria-hidden />;
+}
 
 type FieldDef =
   | { key: string; label: string; type: "text" | "number" | "textarea"; placeholder?: string; full?: boolean }
@@ -171,7 +176,7 @@ export function CrOpModal({
         <div className="flex items-center justify-between bg-gradient-to-r from-[#0d4f4f] to-[#1a9a9a] px-5 py-4">
           <div>
             <h2 className="font-display text-lg font-bold text-white">
-              🏥 Compte-Rendu Opératoire
+              Compte-Rendu Opératoire
             </h2>
             <p className="text-xs text-white/80">{patientName}</p>
           </div>
@@ -179,8 +184,9 @@ export function CrOpModal({
             type="button"
             onClick={onClose}
             className="rounded-full bg-white/15 px-2.5 py-1 text-sm text-white hover:bg-white/25"
+            aria-label="Fermer"
           >
-            ✕
+            <X className="ds-ico" aria-hidden />
           </button>
         </div>
 
@@ -198,7 +204,7 @@ export function CrOpModal({
                     : "border-[var(--border)] bg-white text-[var(--ink-mid)] hover:bg-[var(--teal-pale)]/40")
                 }
               >
-                {TYPE_ICONS[t]} {CR_OP_LABELS[t]}
+                <TypeIcone t={t} /> {CR_OP_LABELS[t]}
               </button>
             ))}
           </div>
@@ -276,7 +282,7 @@ export function CrOpModal({
 
           <div className="my-4 border-t border-[var(--border)] pt-4">
             <h3 className="mb-3 text-sm font-bold text-[var(--teal)]">
-              {TYPE_ICONS[type]} Technique — {CR_OP_LABELS[type]}
+              <TypeIcone t={type} /> Technique — {CR_OP_LABELS[type]}
             </h3>
             <div className="grid gap-3 sm:grid-cols-2">
               {typeFields.map((f) => (
@@ -391,7 +397,7 @@ export function CrOpModal({
             onClick={generate}
             className="rounded-xl bg-[var(--teal)] px-4 py-2 text-sm font-semibold text-white hover:opacity-95"
           >
-            📄 Générer le CR opératoire PDF
+            Générer le CR opératoire PDF
           </button>
         </div>
       </div>

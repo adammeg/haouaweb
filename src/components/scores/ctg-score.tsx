@@ -52,7 +52,7 @@ function CtgFigo({ onRef }: { onRef: (v: Referentiel) => void }) {
 
   return (
     <ScoreShell sourceId="ctg_figo"
-      title="🫀 CTG — FIGO 2015"
+      title="CTG — FIGO 2015"
       tag="Monitoring fœtal"
       description="Classification cardiotocographique intrapartum."
       result={result}
@@ -120,7 +120,7 @@ function CtgNice({ onRef }: { onRef: (v: Referentiel) => void }) {
 
   return (
     <ScoreShell sourceId="ctg_nice"
-      title="🫀 CTG — NICE NG229"
+      title="CTG — NICE NG229"
       tag="Monitoring fœtal"
       description="Catégorisation cardiotocographique intrapartum : 4 caractéristiques blanches, orange ou rouges."
       result={result}

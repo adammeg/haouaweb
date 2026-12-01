@@ -21,7 +21,7 @@ export function HPPScore() {
 
   return (
     <ScoreShell sourceId="hpp"
-      title="🩸 Risque HPP"
+      title="Risque HPP"
       tag="NICE NG235"
       description="Facteurs de risque d'hémorragie du post-partum selon NICE NG235 (2026) : liste sans niveaux de risque."
       result={result}

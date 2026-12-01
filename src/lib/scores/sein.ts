@@ -268,7 +268,7 @@ export function calcSein(input: SeinInput): SeinFullResult {
     max: 0,
     level,
     label: `${mol.name} — Stade ${stade}`,
-    interpretation: `<strong>Stade ${stade}</strong> (${tnm})<br><strong>${mol.name}</strong> — ${mol.desc}<br><br>⚠️ Décision multidisciplinaire obligatoire (RCP oncologie, chirurgie, radiothérapie).`,
+    interpretation: `<strong>Stade ${stade}</strong> (${tnm})<br><strong>${mol.name}</strong> — ${mol.desc}<br><br>Décision multidisciplinaire obligatoire (RCP oncologie, chirurgie, radiothérapie).`,
     details: [
       { label: "TNM", value: tnm },
       { label: "Sous-type", value: mol.name },

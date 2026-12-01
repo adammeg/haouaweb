@@ -54,10 +54,10 @@ export function PmaSpermeCard({ draft }: { draft: PatientSnapshot }) {
           patchDraft={patchDraft}
           kind="bio"
           panels={["spermogramme", "caryotype"]}
-          title="🔬 Spermogramme et caryotype"
+          title="Spermogramme et caryotype"
           sub="Chaque examen garde sa date. Paramètres de la table 8.3 de l'OMS 2021."
         />
-        <AnaCard title="📊 Comparaison aux valeurs de référence (OMS 2021)" ar="القيم المرجعية">
+        <AnaCard title="Comparaison aux valeurs de référence (OMS 2021)" ar="القيم المرجعية">
           <Comparaison dossier={draft} />
         </AnaCard>
       </>
@@ -67,7 +67,7 @@ export function PmaSpermeCard({ draft }: { draft: PatientSnapshot }) {
   return (
     <>
       {conjoint ? (
-        <AnaCard title={`📊 Spermogramme du conjoint (${getPatientDisplayName(conjoint)})`} ar="تحليل السائل المنوي">
+        <AnaCard title={`Spermogramme du conjoint (${getPatientDisplayName(conjoint)})`} ar="تحليل السائل المنوي">
           <Comparaison dossier={conjoint} />
           <p className="ana-hint">Lecture seule : les examens du conjoint se saisissent dans son dossier.</p>
         </AnaCard>
@@ -77,7 +77,7 @@ export function PmaSpermeCard({ draft }: { draft: PatientSnapshot }) {
         patchDraft={patchDraft}
         kind="bio"
         panels={["caryotype"]}
-        title="🧬 Caryotype"
+        title="Caryotype"
         sub="Compte rendu daté du caryotype."
       />
     </>

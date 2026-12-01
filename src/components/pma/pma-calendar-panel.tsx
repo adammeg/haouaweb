@@ -1,6 +1,8 @@
 "use client";
 
 import type { IvfAnalysis, IvfProtocolOption } from "@/lib/pma/ivf-types";
+import { CalendarDays } from "lucide-react";
+import { IconeEmoji } from "@/components/ui/icone-emoji";
 
 export function PmaCalendarPanel({
   analysis,
@@ -12,7 +14,7 @@ export function PmaCalendarPanel({
   if (!selectedProto) {
     return (
       <div className="pma-card pma-empty">
-        <div className="pma-empty-icon">📅</div>
+        <CalendarDays className="ds-empty-ico" aria-hidden />
         <p className="font-bold">Calendrier non généré</p>
         <p className="mt-2 text-sm text-[var(--muted)]">
           Lancez l&apos;analyse puis choisissez un protocole.
@@ -25,7 +27,7 @@ export function PmaCalendarPanel({
     <div className="pma-card">
       <div className="pma-card-header">
         <div className="pma-card-title">
-          📅 Calendrier — {selectedProto.icon} {selectedProto.name}
+          Calendrier — <IconeEmoji e={selectedProto.icon} /> {selectedProto.name}
         </div>
       </div>
       <div>

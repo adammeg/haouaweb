@@ -119,7 +119,7 @@ export function RCIUScore() {
   return (
     <div>
       <ScoreShell sourceId="rciu"
-        title="📈 Croissance fœtale — RCIU"
+        title="Croissance fœtale — RCIU"
         tag="Hadlock 1991"
         description="Évaluation du percentile de poids fœtal estimé (PFE) et conduite selon Doppler et liquide amniotique."
         result={result}

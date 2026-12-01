@@ -34,7 +34,7 @@ export function GynContraceptionCard({
 
   return (
     <>
-      <AnaCard title="💊 Recevabilité contraceptive (OMS MEC 2025)" ar="موانع منع الحمل">
+      <AnaCard title="Recevabilité contraceptive (OMS MEC 2025)" ar="موانع منع الحمل">
         <div className="mec-mode" role="group" aria-label="Initiation ou poursuite">
           <button type="button" className="pb-btn" aria-pressed={mode === "I"} onClick={() => setMode("I")}>Initiation</button>
           <button type="button" className="pb-btn" aria-pressed={mode === "C"} onClick={() => setMode("C")}>Poursuite</button>
@@ -71,7 +71,7 @@ export function GynContraceptionCard({
           <span className="score-source-note">Source : OMS, Medical eligibility criteria for contraceptive use, 6e édition 2025, tableau récapitulatif (section 5.12).</span>
         </p>
       </AnaCard>
-      <AnaCard title="🩺 Situations de la patiente" ar="الحالات">
+      <AnaCard title="Situations de la patiente" ar="الحالات">
         {suggestions.length ? (
           <div className="bio-attendue">
             <h4>D&apos;après le dossier</h4>

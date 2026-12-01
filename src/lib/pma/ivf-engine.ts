@@ -252,7 +252,7 @@ export function generateCalendar(proto: IvfProtocolOption, _p: IvfPatientProfile
   days.push({
     day: "Déclenchement",
     type: "trigger",
-    title: "🎯 Déclenchement : " + (declenchementAgoniste ? "agoniste de la GnRH" : "hCG"),
+    title: "Déclenchement : " + (declenchementAgoniste ? "agoniste de la GnRH" : "hCG"),
     detail:
       `${DECLENCHEMENT.taille.texte} (${court(DECLENCHEMENT.taille.ragId)}). ` +
       (declenchementAgoniste
@@ -264,7 +264,7 @@ export function generateCalendar(proto: IvfProtocolOption, _p: IvfPatientProfile
   days.push({
     day: "Ponction",
     type: "ponction",
-    title: "🥚 Ponction ovocytaire",
+    title: "Ponction ovocytaire",
     detail: freezeAll ? "Freeze-all : vitrification, transfert différé (R114, R120)" : "Transfert frais possible",
     tags: ["ponction"],
   });
@@ -274,7 +274,7 @@ export function generateCalendar(proto: IvfProtocolOption, _p: IvfPatientProfile
   days.push({
     day: freezeAll ? "Cycle ultérieur" : "Après la ponction",
     type: "monitoring",
-    title: freezeAll ? "🧊 Transfert d'embryon congelé" : "🤝 Transfert embryonnaire frais",
+    title: freezeAll ? "Transfert d'embryon congelé" : "Transfert embryonnaire frais",
     detail: `${SOUTIEN_LUTEAL.texte} (${court(SOUTIEN_LUTEAL.ragId)}) ; posologies usuelles : R105.`,
     tags: ["echo"],
   });

@@ -59,7 +59,7 @@ export function MFMUScore() {
 
   return (
     <ScoreShell sourceId="mfmu"
-      title="🏥 Score AVAC — MFMU"
+      title="Score AVAC — MFMU"
       tag="Pronostic AVB"
       description="Probabilité de succès d'une tentative de voie basse après césarienne (MFMU, Grobman 2007). Variables de la première consultation prénatale."
       result={result}

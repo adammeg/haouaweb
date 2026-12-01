@@ -40,7 +40,7 @@ export function ObstTermeCard({ draft, patchDraft }: Props) {
   const disponibles = (Object.keys(BASES) as BaseTerme[]).filter((b) => origines[b]);
 
   return (
-    <AnaCard title="🗓️ Terme de la grossesse" ar="عمر الحمل">
+    <AnaCard title="Terme de la grossesse" ar="عمر الحمل">
       <div className="terme-resume" role="status">
         {t && actuel ? (
           <>

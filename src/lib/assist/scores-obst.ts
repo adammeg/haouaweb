@@ -56,7 +56,7 @@ export function scoreCPR(p: AssistProfile) {
       DOMAIN.OBS,
       +cpr.toFixed(3),
       RISK.HIGH,
-      `🔴 CPR ABAISSÉ (${cpr.toFixed(2)}) < P5 (${p5.toFixed(2)})`,
+      `CPR ABAISSÉ (${cpr.toFixed(2)}) < P5 (${p5.toFixed(2)})`,
       "high",
       ["FGR avec redistribution — Staging FIGO OBLIGATOIRE", "Doppler 2×/semaine"],
     );
@@ -65,7 +65,7 @@ export function scoreCPR(p: AssistProfile) {
     DOMAIN.OBS,
     +cpr.toFixed(3),
     RISK.LOW,
-    `✅ CPR normal (${cpr.toFixed(2)})`,
+    `CPR normal (${cpr.toFixed(2)})`,
     "high",
     ["Suivi Doppler standard"],
   );
@@ -137,12 +137,12 @@ export function scoreFGR(p: AssistProfile) {
     3: [
       RISK.HIGH,
       "FGR Stade III — EDF ombilical absente/inversée",
-      ["🚨 HOSPITALISATION IMMÉDIATE", "CTG continu"],
+      ["HOSPITALISATION IMMÉDIATE", "CTG continu"],
     ],
     4: [
       RISK.CRITICAL,
       "FGR Stade IV — BPP ≤4/10",
-      ["⛔ EXTRACTION EN URGENCE", "Néonatologie niveau III"],
+      ["EXTRACTION EN URGENCE", "Néonatologie niveau III"],
     ],
   };
   const [risk, label, actions] = STAGES[stage];
@@ -178,7 +178,7 @@ export function scoreCL(p: AssistProfile) {
       DOMAIN.OBS,
       `${cl}mm`,
       RISK.CRITICAL,
-      `⛔ COL TRÈS COURT (${cl}mm)`,
+      `COL TRÈS COURT (${cl}mm)`,
       "high",
       ["Hospitalisation à discuter", "Progestérone vaginale 200mg/soir"],
     );
@@ -188,7 +188,7 @@ export function scoreCL(p: AssistProfile) {
       DOMAIN.OBS,
       `${cl}mm`,
       RISK.HIGH,
-      `🔴 Col court (${cl}mm)`,
+      `Col court (${cl}mm)`,
       "high",
       ["Progestérone vaginale", "Contrôle col 2 semaines"],
     );
@@ -198,7 +198,7 @@ export function scoreCL(p: AssistProfile) {
       DOMAIN.OBS,
       `${cl}mm`,
       RISK.INTERMEDIATE,
-      `⚠️ Col intermédiaire (${cl}mm)`,
+      `Col intermédiaire (${cl}mm)`,
       "high",
       ["Surveillance CL mensuelle"],
     );
@@ -207,7 +207,7 @@ export function scoreCL(p: AssistProfile) {
     DOMAIN.OBS,
     `${cl}mm`,
     RISK.LOW,
-    `✅ Col long (${cl}mm)`,
+    `Col long (${cl}mm)`,
     "high",
     ["Suivi standard"],
   );

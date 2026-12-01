@@ -22,13 +22,13 @@ import { GynReperesMotifCard } from "@/components/dossier/gyn-reperes-motif-card
 // Antécédents, cycle habituel, contraception, frottis, mode de vie : dans l'anamnèse commune.
 // Poids, taille et IMC : dans l'examen clinique. Masse ovarienne : dans l'échographie pelvienne.
 const GYN_TABS = [
-  { id: "motif", label: "💬 Motif" },
-  { id: "cycles", label: "🔵 Cycle actuel" },
-  { id: "echo", label: "🔊 Échographie" },
-  { id: "col", label: "🔬 Col" },
-  { id: "sua", label: "🩸 Saignements" },
-  { id: "contraception", label: "💊 Contraception" },
-  { id: "menopause", label: "🌸 Ménopause" },
+  { id: "motif", label: "Motif" },
+  { id: "cycles", label: "Cycle actuel" },
+  { id: "echo", label: "Échographie" },
+  { id: "col", label: "Col" },
+  { id: "sua", label: "Saignements" },
+  { id: "contraception", label: "Contraception" },
+  { id: "menopause", label: "Ménopause" },
 ];
 
 export function GynAnamnese({
@@ -48,7 +48,7 @@ export function GynAnamnese({
       <AnaSubTabs tabs={GYN_TABS} active={sub} onChange={setSub} />
 
       {sub === "motif" && (
-        <AnaCard title="💬 Motif gynécologique" ar="سبب الاستشارة">
+        <AnaCard title="Motif gynécologique" ar="سبب الاستشارة">
           <GynMotifEpisodes draft={draft} patchDraft={patchDraft} />
           <div className="dossier-form-grid full">
             <Field label="Motif principal *">
@@ -101,7 +101,7 @@ export function GynAnamnese({
           patchDraft={patchDraft}
           kind="echo"
           panels={["echo_pelvienne"]}
-          title="🔊 Échographie pelvienne"
+          title="Échographie pelvienne"
           sub="Rédigez le compte rendu, ajoutez les mesures utiles et joignez vos clichés. Chaque échographie garde sa date."
         />
       )}

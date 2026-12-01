@@ -44,7 +44,7 @@ export function ObstPostpartumCard({
 
   return (
     <>
-      <AnaCard title="🤱 Post-partum" ar="ما بعد الولادة">
+      <AnaCard title="Post-partum" ar="ما بعد الولادة">
         <p className="ana-hint">
           {contacts.length} contact{contacts.length > 1 ? "s" : ""} postnatal{contacts.length > 1 ? "s" : ""} sur les {CONTACTS_RECOMMANDES} recommandés.
           {draft.o_accouchement?.valideLe ? "" : " L'accouchement n'est pas encore validé : le jour du post-partum ne peut pas être calculé."}
@@ -120,7 +120,7 @@ export function ObstPostpartumCard({
         ) : null}
       </AnaCard>
 
-      <AnaCard title="🔒 Clôture de la grossesse" ar="إغلاق الحمل">
+      <AnaCard title="Clôture de la grossesse" ar="إغلاق الحمل">
         {cl ? (
           <p className="score-source ok">
             Grossesse clôturée le {cl.date} : {ISSUES_GROSSESSE.find((i) => i.value === cl.issue)?.label}

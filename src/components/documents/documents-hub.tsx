@@ -11,6 +11,8 @@ import { DocumentEditor } from "@/components/documents/document-editor";
 import { useModulesWorkspace } from "@/stores/modules-store";
 import { usePractitionerStore } from "@/stores/practitioner-store";
 import "@/styles/documents.css";
+import { Hospital, Pill } from "lucide-react";
+import { IconeEmoji } from "@/components/ui/icone-emoji";
 
 const CATEGORIES: { id: DocumentCategory | "actions"; label: string }[] = [
   { id: "cr_op", label: "CR opératoires" },
@@ -89,11 +91,11 @@ export function DocumentsHub({ draft, onOpenOrdonnance, onOpenCrOp }: Props) {
       {cat === "actions" ? (
         <div className="doc-hub-grid">
           <button type="button" className="doc-hub-btn" onClick={onOpenOrdonnance}>
-            <span className="icon">💊</span>
+            <span className="icon"><Pill className="ds-ico" aria-hidden /></span>
             <span className="label">Ordonnance structurée</span>
           </button>
           <button type="button" className="doc-hub-btn" onClick={onOpenCrOp}>
-            <span className="icon">🏥</span>
+            <span className="icon"><Hospital className="ds-ico" aria-hidden /></span>
             <span className="label">CR opératoire (modal)</span>
           </button>
         </div>
@@ -106,7 +108,7 @@ export function DocumentsHub({ draft, onOpenOrdonnance, onOpenCrOp }: Props) {
               className="doc-hub-btn"
               onClick={() => setActiveTemplate(t.id)}
             >
-              <span className="icon">{t.icon}</span>
+              <span className="icon"><IconeEmoji e={t.icon} /></span>
               <span className="label">{t.title}</span>
             </button>
           ))}

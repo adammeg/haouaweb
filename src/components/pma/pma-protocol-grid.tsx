@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import type { IvfAnalysis, IvfProtocolOption } from "@/lib/pma/ivf-types";
+import { IconeEmoji } from "@/components/ui/icone-emoji";
 
 export function PmaProtocolGrid({
   analysis,
@@ -19,13 +20,13 @@ export function PmaProtocolGrid({
     <>
       <div className="pma-card">
         <div className="pma-card-header">
-          <div className="pma-card-title">💊 Protocoles proposés — Choix médecin</div>
+          <div className="pma-card-title">Protocoles proposés — Choix médecin</div>
           <span className="pma-card-sub">
             Cliquez sur le protocole retenu — le calendrier se met à jour
           </span>
         </div>
         <p className="mb-3.5 rounded-lg border-l-[3px] border-[var(--gold)] bg-[#fef3c7] px-3.5 py-2.5 text-xs font-semibold text-[#92400e]">
-          ⭐ Hawae recommande un protocole selon le profil clinique. Le médecin
+          Hawae recommande un protocole selon le profil clinique. Le médecin
           reste décisionnaire — sélectionnez le protocole retenu.
         </p>
         <div className="pma-protocol-grid">
@@ -50,7 +51,7 @@ export function PmaProtocolGrid({
       {recProto ? (
         <div className="pma-card">
           <div className="pma-card-header">
-            <div className="pma-card-title">💉 Posologie personnalisée</div>
+            <div className="pma-card-title">Posologie personnalisée</div>
           </div>
           <div className="pma-dose-box">
             <DoseRow label="Dose de départ" value={recProto.dose} />
@@ -94,9 +95,9 @@ function ProtocolCard({
   return (
     <button type="button" className={cls} onClick={onSelect}>
       {proto.recommended ? (
-        <div className="pma-rec-banner">★ RECOMMANDÉ PAR HAWAE</div>
+        <div className="pma-rec-banner">RECOMMANDÉ PAR HAWAE</div>
       ) : null}
-      <div style={{ fontSize: "1.5rem", marginBottom: 5 }}>{proto.icon}</div>
+      <div style={{ marginBottom: 5 }}><IconeEmoji e={proto.icon} className="h-6 w-6 text-[var(--teal)]" /></div>
       <div className="pma-protocol-type">{proto.type}</div>
       <div className="pma-protocol-name">{proto.name}</div>
       <div className="pma-protocol-detail">
@@ -123,7 +124,7 @@ function ProtocolCard({
       </div>
       {proto.freezeAll ? (
         <p className="mt-1 text-[0.65rem] font-bold text-[#7c3aed]">
-          🧊 Freeze-all — TEC différé
+          Freeze-all — TEC différé
         </p>
       ) : null}
     </button>
@@ -134,15 +135,15 @@ function ChosenProtocol({ proto }: { proto: IvfProtocolOption }) {
   return (
     <div className="pma-chosen-box">
       <p className="text-xs font-extrabold text-[#166534]">
-        ✅ Protocole retenu par le médecin
+        Protocole retenu par le médecin
       </p>
       <p className="mt-1 text-[0.95rem] font-bold text-[var(--ink)]">
-        {proto.icon} {proto.name}
+        <IconeEmoji e={proto.icon} /> {proto.name}
       </p>
       <p className="mt-1 text-xs leading-relaxed text-[var(--ink-mid)]">
         Dose : <strong>{proto.dose}</strong>
         {" · "}Trigger : <strong>{proto.trigger}</strong>
-        {proto.freezeAll ? " · 🧊 Freeze-all obligatoire" : ""}
+        {proto.freezeAll ? " · Freeze-all obligatoire" : ""}
       </p>
     </div>
   );

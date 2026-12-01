@@ -32,7 +32,7 @@ export function ObstBiologieCard({ draft }: { draft: PatientSnapshot }) {
   const aVenir = liste.filter((e) => e.etat === "a_venir").length;
 
   return (
-    <AnaCard title="🧪 Biologie et échographies attendues" ar="التحاليل المنتظرة">
+    <AnaCard title="Biologie et échographies attendues" ar="التحاليل المنتظرة">
       <p className="ana-hint">
         Selon le terme ({sa != null ? `${Math.floor(sa)} SA` : "non renseigné"}) et les examens datés. Référentiel : HAS 2016,
         ANAES 2001, CNGOF-SFD 2010.

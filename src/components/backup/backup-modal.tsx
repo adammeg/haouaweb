@@ -20,7 +20,7 @@ export function BackupModal({
 
   function onExport() {
     const n = downloadCabinetBackup();
-    setMsg(`✅ ${n} dossiers + paramètres exportés`);
+    setMsg(`${n} dossiers + paramètres exportés`);
     onClose();
   }
 
@@ -42,7 +42,7 @@ export function BackupModal({
         importCabinetBackup(data, (m) => setMsg(m));
         onClose();
       } catch {
-        setMsg("❌ Erreur lecture fichier");
+        setMsg("Erreur lecture fichier");
       }
     };
     reader.readAsText(file);
@@ -64,7 +64,7 @@ export function BackupModal({
         className="fixed left-1/2 top-1/2 z-[310] w-[min(420px,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-[var(--border)] bg-white p-6 shadow-xl"
       >
         <h2 id="backup-modal-title" className="font-display text-lg font-bold text-[var(--ink)]">
-          💾 Backup cabinet
+          Backup cabinet
         </h2>
         <p className="mt-2 text-sm text-[var(--ink-mid)]">
           Export / import JSON : patients, historique, agenda, rappels, protocoles et paramètres.

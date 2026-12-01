@@ -61,7 +61,7 @@ export function PmaLaboCard({ draft }: { draft: PatientSnapshot }) {
   const rec = recapLabo(c);
 
   return (
-    <AnaCard title="🧫 Laboratoire du cycle en cours" ar="المختبر">
+    <AnaCard title="Laboratoire du cycle en cours" ar="المختبر">
       {rec.discordances ? (
         <p className="score-source ecart">
           {rec.discordances} vérification{rec.discordances > 1 ? "s" : ""} discordante{rec.discordances > 1 ? "s" : ""} : arrêter la procédure, documenter et

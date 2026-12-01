@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { PatientSnapshot } from "@/types/domain";
 import { MOTIFS_GYN, choisirMotif, cloreMotif, motifCourant, motifGyn } from "@/lib/workflow/gyn-episodes";
+import { IconeEmoji } from "@/components/ui/icone-emoji";
 
 /** Motif en un tap et épisodes par motif (gynécologie, phase 2 incrément 1). */
 export function GynMotifEpisodes({
@@ -23,7 +24,7 @@ export function GynMotifEpisodes({
         {MOTIFS_GYN.map((x) => (
           <button key={x.code} type="button" className="pb-btn" aria-pressed={courant === x.code}
             onClick={() => patchDraft(choisirMotif(draft, x.code))}>
-            {x.icone} {x.libelle}
+            <IconeEmoji e={x.icone} /> {x.libelle}
           </button>
         ))}
       </div>
@@ -43,7 +44,7 @@ export function GynMotifEpisodes({
             {episodes.map((e) => (
               <li key={`${e.motif}-${e.ouvertLe}`}>
                 <span className="bio-libelle">
-                  {motifGyn(e.motif)?.icone} {motifGyn(e.motif)?.libelle ?? e.motif}
+                  <IconeEmoji e={motifGyn(e.motif)?.icone} /> {motifGyn(e.motif)?.libelle ?? e.motif}
                 </span>
                 <span className="bio-meta">
                   ouvert le {e.ouvertLe}

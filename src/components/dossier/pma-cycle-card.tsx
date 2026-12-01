@@ -66,7 +66,7 @@ export function PmaCycleCard({ draft }: { draft: PatientSnapshot }) {
   };
 
   return (
-    <AnaCard title="🔁 Cycle PMA" ar="دورة الإنجاب">
+    <AnaCard title="Cycle PMA" ar="دورة الإنجاب">
       {ouvert ? (
         <div className="bio-attendue">
           <h4>

@@ -119,11 +119,11 @@ function drawZoneA(
   if (alertPts.length) {
     ctx.fillStyle = "#dc2626";
     ctx.font = "bold 8px Inter, system-ui, sans-serif";
-    ctx.fillText("⚠ ALERTE", alertPts[0]!.x + 3, alertPts[0]!.y - 5);
+    ctx.fillText("ALERTE", alertPts[0]!.x + 3, alertPts[0]!.y - 5);
   }
   if (actionPts.length) {
     ctx.fillStyle = "#dc2626";
-    ctx.fillText("🚨 ACTION", actionPts[0]!.x + 3, actionPts[0]!.y - 5);
+    ctx.fillText("ACTION", actionPts[0]!.x + 3, actionPts[0]!.y - 5);
   }
 }
 

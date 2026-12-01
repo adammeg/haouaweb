@@ -36,16 +36,16 @@ import { ObstPostpartumCard } from "@/components/dossier/obst-postpartum-card";
 import { appliquerTerme } from "@/lib/workflow/terme-dossier";
 
 const OBST_TABS = [
-  { id: "motif", label: "💬 Motif" },
-  { id: "grossesse", label: "🤰 Grossesse" },
-  { id: "calendrier", label: "📅 Calendrier" },
-  { id: "partogramme", label: "📈 Partogramme" },
-  { id: "accouchement", label: "🍼 Accouchement" },
-  { id: "postpartum", label: "🤱 Post-partum" },
-  { id: "t1", label: "🔬 T1 / FMF" },
-  { id: "morpho", label: "🫀 Morpho T2" },
-  { id: "echo_t3", label: "📡 Écho T3" },
-  { id: "surv", label: "📊 Consultation" },
+  { id: "motif", label: "Motif" },
+  { id: "grossesse", label: "Grossesse" },
+  { id: "calendrier", label: "Calendrier" },
+  { id: "partogramme", label: "Partogramme" },
+  { id: "accouchement", label: "Accouchement" },
+  { id: "postpartum", label: "Post-partum" },
+  { id: "t1", label: "T1 / FMF" },
+  { id: "morpho", label: "Morpho T2" },
+  { id: "echo_t3", label: "Écho T3" },
+  { id: "surv", label: "Consultation" },
 ];
 
 const NON_OUI = [
@@ -98,7 +98,7 @@ export function ObstAnamnese({
       <AnaSubTabs tabs={OBST_TABS} active={sub} onChange={setSub} />
 
       {sub === "motif" && (
-        <AnaCard title="💬 Motif obstétrical" ar="سبب الاستشارة">
+        <AnaCard title="Motif obstétrical" ar="سبب الاستشارة">
           <div className="dossier-form-grid full">
             <Field label="Motif principal *">
               <SelectInput
@@ -134,7 +134,7 @@ export function ObstAnamnese({
       {sub === "grossesse" && <ObstTermeCard draft={draft} patchDraft={patchDraft} />}
 
       {sub === "grossesse" && (
-        <AnaCard title="🤰 Grossesse actuelle" ar="الحمل الحالي">
+        <AnaCard title="Grossesse actuelle" ar="الحمل الحالي">
           <div className="dossier-form-grid triple">
             <Field label="G / P / A (anamnèse commune)">
               <input
@@ -174,7 +174,7 @@ export function ObstAnamnese({
       )}
 
       {sub === "grossesse" && (
-        <AnaCard title="🗣️ Premier entretien" ar="المقابلة الأولى">
+        <AnaCard title="Premier entretien" ar="المقابلة الأولى">
           <p className="ana-hint">
             Antécédents obstétricaux, alcool et antécédents familiaux : anamnèse commune. Les facteurs de l&apos;aspirine
             sont calculés par Hawae Assist.
@@ -199,7 +199,7 @@ export function ObstAnamnese({
       )}
 
       {sub === "grossesse" && (
-        <AnaCard title="🩸 Risque thromboembolique (grossesse en cours)" ar="خطر الجلطات">
+        <AnaCard title="Risque thromboembolique (grossesse en cours)" ar="خطر الجلطات">
           <p className="ana-hint">
             Facteurs transitoires de l&apos;annexe I du RCOG, utilisés par Hawae Assist. Les antécédents (thrombose, varices,
             comorbidités) se saisissent dans l&apos;anamnèse commune.
@@ -220,13 +220,13 @@ export function ObstAnamnese({
           patchDraft={patchDraft}
           kind="echo"
           panels={["echo_t1", "echo_datation"]}
-          title="🔬 Échographie du 1er trimestre"
+          title="Échographie du 1er trimestre"
           sub="Datée, avec son terme : viabilité, chorionicité, LCC, clarté nucale, os nasal, ductus venosus, anatomie précoce (normal, anormal ou non vu), artères utérines, col, annexes. Les mesures du dépistage alimentent le calcul FMF ci-dessous."
         />
       )}
 
       {sub === "t1" && (
-        <AnaCard title="🔬 Dépistage T1 — Marqueurs FMF" ar="الفحص الأول">
+        <AnaCard title="Dépistage T1 — Marqueurs FMF" ar="الفحص الأول">
           <p className="ana-hint">
             Valeurs en MoM — saisir la valeur brute du labo ; conversion automatique
             ci-dessous.
@@ -297,7 +297,7 @@ export function ObstAnamnese({
           patchDraft={patchDraft}
           kind="echo"
           panels={["echo_croissance", "echo_doppler_bpp", "echo_col", "echo_pas", "irm_pas"]}
-          title="📡 Échographie du 3e trimestre"
+          title="Échographie du 3e trimestre"
           sub="Croissance avec percentiles (Salomon), Doppler, score biophysique et col. Chaque échographie garde sa date et son terme ; joignez vos clichés."
         />
       )}

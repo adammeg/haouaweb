@@ -3,26 +3,27 @@
 import { useMemo, useState } from "react";
 import type { ConsultationEntry, PatientSnapshot } from "@/types/domain";
 import { chronologie, type ElementChrono } from "@/lib/workflow/chronologie";
+import { AlarmClock, Baby, ChartLine, Egg, FlaskConical, Handshake, Microscope, Milk, Pin, Radar, Stethoscope, Syringe, TriangleExclamationPoint, type LucideIcon } from "lucide-react";
 
 const fr = (iso: string) => {
   const t = new Date(`${iso.slice(0, 10)}T00:00:00`);
   return Number.isNaN(t.getTime()) ? iso : t.toLocaleDateString("fr-FR");
 };
 
-const ICONES: Record<ElementChrono["nature"], string> = {
-  consultation: "🩺",
-  bio: "🧪",
-  echo: "🔊",
-  accouchement: "👶",
-  post_partum: "🤱",
-  monitorage: "📈",
-  ponction: "🥚",
-  laboratoire: "🔬",
-  transfert: "🤝",
-  stimulation: "💉",
-  declenchement: "⏰",
-  complication: "⚠️",
-  decision: "📌",
+const ICONES: Record<ElementChrono["nature"], LucideIcon> = {
+  consultation: Stethoscope,
+  bio: FlaskConical,
+  echo: Radar,
+  accouchement: Baby,
+  post_partum: Milk,
+  monitorage: ChartLine,
+  ponction: Egg,
+  laboratoire: Microscope,
+  transfert: Handshake,
+  stimulation: Syringe,
+  declenchement: AlarmClock,
+  complication: TriangleExclamationPoint,
+  decision: Pin,
 };
 
 /** Chronologie unique de la patiente, filtrable par épisode (phase 4, incrément 3). Lecture seule. */
@@ -58,7 +59,7 @@ export function ChronologieCard({ draft, historique }: { draft: PatientSnapshot;
         <ol className="space-y-2">
           {visibles.map((e) => (
             <li key={e.id} className="flex gap-3 rounded-lg border border-[var(--border)] bg-white px-3 py-2">
-              <span aria-hidden="true">{ICONES[e.nature]}</span>
+              <span className="chrono-ico">{(() => { const Icone = ICONES[e.nature]; return <Icone className="ds-ico" aria-hidden />; })()}</span>
               <div className="min-w-0">
                 <div className="text-xs font-semibold text-[var(--teal)]">{fr(e.date)}</div>
                 <div className="text-sm text-[var(--ink)]">{e.libelle}</div>

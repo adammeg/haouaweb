@@ -18,7 +18,7 @@ export function ObstAccretaCard({ draft }: { draft: PatientSnapshot }) {
   const conduites = CONDUITES_ACCRETA.filter((c) => c.id !== "centre" || ev.suspecte || ev.echoCiblee.conclusion === "douteux");
 
   return (
-    <AnaCard title="⚠️ Placenta accreta : risque à évaluer" ar="المشيمة الملتصقة">
+    <AnaCard title="Placenta accreta : risque à évaluer" ar="المشيمة الملتصقة">
       <p className="ana-hint">
         Déclenché par : {ev.raisonPlacenta} et {ev.raisonCicatrice}. Aucun score n&apos;est affiché : aucun score accreta validé
         n&apos;est dans le référentiel.

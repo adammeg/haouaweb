@@ -10,6 +10,8 @@ import {
   practitionerHeaderInfo,
   usePractitionerStore,
 } from "@/stores/practitioner-store";
+import { X } from "lucide-react";
+import { IconeEmoji } from "@/components/ui/icone-emoji";
 
 function lineFromSuggestion(s: {
   dci: string;
@@ -261,7 +263,7 @@ export function OrdonnanceModal({
                       );
                     }}
                   >
-                    {t.icon} {t.name}
+                    <IconeEmoji e={t.icon} /> {t.name}
                   </button>
                 ))}
               </div>
@@ -312,8 +314,10 @@ export function OrdonnanceModal({
                     type="button"
                     className="lg:col-span-1 text-xs text-red-500"
                     onClick={() => removeLine(l.id)}
+                    aria-label="Retirer la ligne"
+                    title="Retirer"
                   >
-                    ✕
+                    <X className="ds-ico" aria-hidden />
                   </button>
                 </div>
               ))}

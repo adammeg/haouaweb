@@ -32,7 +32,7 @@ export function PmaAnalysisPanel({ analysis }: { analysis: IvfAnalysis }) {
         <div className="pma-summary-item">
           <div className="pma-summary-label">Bologne</div>
           <div className="pma-summary-val" style={{ fontSize: "1rem" }}>
-            {a.bologna.positive ? "✅ POR" : "❌ Non-POR"}
+            {a.bologna.positive ? "POR" : "Non-POR"}
           </div>
           <div className="pma-summary-sub">{a.bologna.criteria}/3 critères</div>
         </div>
@@ -64,13 +64,13 @@ export function PmaAnalysisPanel({ analysis }: { analysis: IvfAnalysis }) {
             <p className="pma-poseidon-label">{a.poseidon.desc}</p>
             <p className="pma-poseidon-desc">
               {a.poseidon.lowReserve
-                ? "🔴 Réserve diminuée"
-                : "🟢 Réserve adéquate"}
+                ? "Réserve diminuée"
+                : "Réserve adéquate"}
               <br />
               {a.poseidon.poorPrevResponse
-                ? "🔴 Mauvaise réponse antérieure"
+                ? "Mauvaise réponse antérieure"
                 : a.poseidon.group != null && a.poseidon.group <= 2
-                  ? "🟢 Bonne réponse prédite"
+                  ? "Bonne réponse prédite"
                   : "—"}
             </p>
             <div
@@ -79,8 +79,8 @@ export function PmaAnalysisPanel({ analysis }: { analysis: IvfAnalysis }) {
               }
             >
               {a.bologna.positive
-                ? "🔴 POR confirmée (Bologne +)"
-                : "🟢 Non-POR (Bologne négatif)"}
+                ? "POR confirmée (Bologne +)"
+                : "Non-POR (Bologne négatif)"}
             </div>
             {a.bologna.details.length > 0 ? (
               <p className="mt-2 text-[0.65rem] opacity-65 leading-relaxed">
@@ -121,12 +121,12 @@ export function PmaAnalysisPanel({ analysis }: { analysis: IvfAnalysis }) {
         <div>
           <div className="pma-explanation-card">
             <div className="pma-hawae-label">
-              🤖 Raisonnement clinique — IVF Engine
+              Raisonnement clinique — IVF Engine
             </div>
             <p className="pma-explanation-text">{a.explanation}</p>
           </div>
           <div className="pma-disclaimer">
-            ⚠️ Aide à la décision médicale uniquement — Validation médicale
+            Aide à la décision médicale uniquement — Validation médicale
             requise avant toute prescription.
           </div>
         </div>

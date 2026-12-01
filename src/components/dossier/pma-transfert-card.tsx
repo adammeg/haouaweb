@@ -64,7 +64,7 @@ export function PmaTransfertCard({ draft }: { draft: PatientSnapshot }) {
   const bhcg = bhcgApresTransfert(draft, c.transfert);
 
   return (
-    <AnaCard title="🤝 Transfert, soutien lutéal et issue" ar="النقل والمتابعة">
+    <AnaCard title="Transfert, soutien lutéal et issue" ar="النقل والمتابعة">
       <div className="bio-attendue">
         <h4>Transfert</h4>
         {c.transfert ? (

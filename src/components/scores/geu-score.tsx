@@ -25,7 +25,7 @@ export function GEUScore() {
 
   return (
     <ScoreShell sourceId="geu"
-      title="⚠️ GEU"
+      title="GEU"
       tag="NICE NG126"
       description="Grossesse extra-utérine — expectative, méthotrexate ou chirurgie (NICE NG126, 2026)."
       result={result}

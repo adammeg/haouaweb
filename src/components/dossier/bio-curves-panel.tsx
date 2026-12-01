@@ -129,7 +129,7 @@ export function BioCurvesPanel({
   return (
     <section className="rounded-2xl border border-[var(--border)] bg-white p-4 shadow-[var(--shadow-xs)]">
       <h2 className="mb-3 font-display text-sm font-bold text-[var(--ink)]">
-        📈 Courbes biologiques
+        Courbes biologiques
       </h2>
       <div className="mb-3 flex flex-wrap gap-2">
         {METRICS.map((m) => (

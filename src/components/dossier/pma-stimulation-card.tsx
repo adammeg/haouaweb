@@ -98,7 +98,7 @@ ${plan.map((l) => `<tr><td>${esc(l.date)}</td><td>${esc(l.produit)}</td><td>${es
   };
 
   return (
-    <AnaCard title="💉 Stimulation du cycle en cours" ar="التحفيز">
+    <AnaCard title="Stimulation du cycle en cours" ar="التحفيز">
       <div className="bio-attendue">
         <h4>Consentements</h4>
         {c.consentementsSignesLe ? (

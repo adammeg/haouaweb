@@ -452,3 +452,8 @@ input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 4px var(--ds-focus
 .dl-card-spec.gyn { background: var(--blush-pale) !important; color: var(--pink-deep) !important; border-color: var(--border-blush) !important; }
 .dl-card-spec.obst { background: var(--teal-pale) !important; color: var(--teal-deep) !important; border-color: var(--border-teal) !important; }
 .dl-card-spec.inf { background: var(--gold-surface) !important; color: var(--gold-dark) !important; border-color: color-mix(in srgb, var(--gold) 35%, transparent) !important; }
+
+/* Onglets et filtres avec icône (étape 4). */
+.score-tab, .pma-subnav-btn, .rapp-filter { display: inline-flex; align-items: center; gap: 6px; }
+.chrono-ico { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 8px; background: var(--teal-pale); color: var(--teal); }
+.spec-icon svg { color: currentColor; }

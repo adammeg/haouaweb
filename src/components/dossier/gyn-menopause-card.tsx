@@ -10,7 +10,7 @@ export function GynMenopauseCard({ draft }: { draft: PatientSnapshot }) {
   const reperes = reperesMenopause(draft, patientAgeYears(draft.ddn));
   const themes = [...new Set(reperes.map((r) => r.theme))];
   return (
-    <AnaCard title="🌸 Ménopause : repères pour le traitement hormonal (IMS 2025)" ar="سن اليأس">
+    <AnaCard title="Ménopause : repères pour le traitement hormonal (IMS 2025)" ar="سن اليأس">
       {themes.map((t) => (
         <div key={t} className="bio-attendue">
           <h4>{t}</h4>

@@ -99,7 +99,7 @@ export function PreferencesPanel() {
     return (
       <section className="rounded-2xl border border-[var(--border)] bg-white p-6 shadow-[var(--shadow-xs)] sm:col-span-2">
         <h2 className="font-display text-base font-bold text-[var(--ink)]">
-          🔐 Préférences verrouillées
+          Préférences verrouillées
         </h2>
         <p className="mt-1 text-xs text-[var(--muted)]">
           Saisissez le code PIN médecin pour accéder aux réglages.
@@ -163,7 +163,7 @@ export function PreferencesPanel() {
                     : "border-[var(--border)] bg-white text-[var(--ink-mid)]")
                 }
               >
-                {t === "light" ? "☀️ Clair" : "🌙 Sombre"}
+                {t === "light" ? "Clair" : "Sombre"}
               </button>
             ))}
           </div>
@@ -215,7 +215,7 @@ export function PreferencesPanel() {
           {prefs.pin ? (
             <div className="mt-2 flex items-center gap-2">
               <span className="rounded-lg bg-[var(--teal-pale)] px-3 py-1.5 text-sm font-semibold text-[var(--teal)]">
-                🔒 PIN actif
+                PIN actif
               </span>
               <button
                 type="button"

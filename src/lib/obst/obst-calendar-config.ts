@@ -75,7 +75,7 @@ export const CAL_PLANNING: CalPlanningItem[] = [
       "TP/TCA (si indiqué)",
       "Bandelette urinaire",
     ],
-    vaccins: ["💉 Vaccin coqueluche (dTcaP) — à partir de 20 SA"],
+    vaccins: ["Vaccin coqueluche (dTcaP) — à partir de 20 SA"],
     note: "Prescrire HGPO entre 24–28 SA si facteurs de risque DG.",
   },
   {
@@ -108,8 +108,8 @@ export const CAL_PLANNING: CalPlanningItem[] = [
       "Albuminurie si HTA",
     ],
     vaccins: [
-      "💉 Vaccin grippe (si saison)",
-      "💉 Immunoglobulines anti-D 300µg si Rh−",
+      "Vaccin grippe (si saison)",
+      "Immunoglobulines anti-D 300µg si Rh−",
     ],
     note: "HGPO obligatoire si facteurs de risque DG (IMC>25, ATCD, âge>35).",
   },
@@ -126,7 +126,7 @@ export const CAL_PLANNING: CalPlanningItem[] = [
       "TA + poids",
       "Mouvements actifs fœtaux (MAF)",
     ],
-    vaccins: ["💉 Vaccin coqueluche (dTcaP) — si non fait"],
+    vaccins: ["Vaccin coqueluche (dTcaP) — si non fait"],
     note: "Vérifier position fœtale. Prescrire anesthésie prénatale.",
   },
   {
@@ -210,9 +210,9 @@ export type ObstCalendarSummary = {
 };
 
 const TRIM_NAMES: Record<1 | 2 | 3, string> = {
-  1: "🔵 1er Trimestre — S1 à S14",
-  2: "🟢 2ème Trimestre — S15 à S28",
-  3: "🟠 3ème Trimestre — S29 à S41",
+  1: "1er Trimestre — S1 à S14",
+  2: "2ème Trimestre — S15 à S28",
+  3: "3ème Trimestre — S29 à S41",
 };
 
 export function parseTermeSa(terme?: string): number | null {

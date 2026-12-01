@@ -95,7 +95,7 @@ export function AnnexeScore() {
     <section className="rounded-2xl border border-[var(--border)] bg-white p-5 shadow-[var(--shadow-xs)] sm:p-6">
       <header className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-display text-lg font-bold text-[var(--ink)]">
-          🔵 Masse Annexielle — IOTA + ADNEX + ROMA + O-RADS
+          Masse Annexielle — IOTA + ADNEX + ROMA + O-RADS
         </h2>
         <span className="rounded-full bg-[var(--teal-pale)] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[var(--teal)]">
           IOTA · ACR O-RADS 2020

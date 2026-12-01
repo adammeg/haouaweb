@@ -20,13 +20,13 @@ export function computeClinicalAlerts(
   if (evaluation.progress === "action") {
     alerts.push({
       level: "red",
-      text: "🚨 Ligne d'ACTION franchie — Décision obstétricale requise",
+      text: "Ligne d'ACTION franchie — Décision obstétricale requise",
       pulse: true,
     });
   } else if (evaluation.progress === "alerte" && opts.referentiel !== "oms2018") {
     alerts.push({
       level: "orange",
-      text: "⚠️ Ligne d'alerte franchie — Réévaluation et surveillance rapprochée",
+      text: "Ligne d'alerte franchie — Réévaluation et surveillance rapprochée",
     });
   }
 
@@ -41,7 +41,7 @@ export function computeClinicalAlerts(
   if (!alerts.length) {
     alerts.push({
       level: "green",
-      text: "✓ Surveillance en cours — pas d'alerte active",
+      text: "Surveillance en cours — pas d'alerte active",
     });
   }
 

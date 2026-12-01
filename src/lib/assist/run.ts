@@ -101,13 +101,6 @@ function buildReport(
   contras: { message: string; severity: string }[],
 ): AssistReport {
   const meta = computeMetaRisk(scores);
-  const icons: Record<string, string> = {
-    low: "🟢",
-    intermediate: "🟡",
-    high: "🔴",
-    critical: "⛔",
-    unknown: "⚪",
-  };
   const msgs: Record<string, string> = {
     low: "Risque faible parmi les scores évalués — ne préjuge pas des domaines non évalués",
     intermediate: "Profil de risque INTERMÉDIAIRE — Surveillance renforcée",
@@ -136,7 +129,7 @@ function buildReport(
   });
 
   return {
-    summary: `${icons[lv] || "⚪"} ${msgs[lv] || ""}`,
+    summary: msgs[lv] || "",
     priority_actions: priorityActions,
     domain_reports: domainReports,
     contradictions_warnings: contras

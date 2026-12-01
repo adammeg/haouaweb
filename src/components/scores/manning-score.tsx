@@ -27,7 +27,7 @@ export function ManningScore() {
 
   return (
     <ScoreShell sourceId="manning"
-      title="👶 Score de Manning"
+      title="Score de Manning"
       tag="Bien-être fœtal"
       description="Profil biophysique du fœtus : RCF, mouvements respiratoires, mouvements actifs, tonus, liquide amniotique."
       result={result}

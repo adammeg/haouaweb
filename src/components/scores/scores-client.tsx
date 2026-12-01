@@ -6,6 +6,30 @@ import {
   SCORE_TABS,
   type ScoreGroup,
 } from "./score-tabs";
+import { Activity, Baby, ChartLine, CircleDot, ClipboardList, Dna, Droplet, Droplets, Flower2, HeartPulse, Hospital, Microscope, Ribbon, Ruler, Scan, TriangleExclamationPoint, type LucideIcon } from "lucide-react";
+
+/** Icône de chaque calculateur (refonte de l'interface). */
+const ICONES_SCORES: Record<string, LucideIcon> = {
+  mfmu: Hospital,
+  flamm: ClipboardList,
+  bishop: CircleDot,
+  manning: Baby,
+  apgar: HeartPulse,
+  hpp: Droplets,
+  rciu: ChartLine,
+  lus: Ruler,
+  ctg: Activity,
+  rpm: Droplet,
+  hrp: Droplets,
+  geu: TriangleExclamationPoint,
+  rasrm: Dna,
+  annexe: Scan,
+  menopause: Flower2,
+  "figo-col": Microscope,
+  "figo-endo": Microscope,
+  "figo-ovaire": Microscope,
+  sein: Ribbon,
+};
 
 export function ScoresClient() {
   const [active, setActive] = useState<string>(SCORE_TABS[0]!.id);
@@ -49,6 +73,10 @@ export function ScoresClient() {
                       aria-pressed={isActive}
                       className={`score-tab ${isActive ? "active" : ""}`}
                     >
+                      {(() => {
+                        const Icone = ICONES_SCORES[t.id];
+                        return Icone ? <Icone className="ds-ico" aria-hidden /> : null;
+                      })()}
                       {t.label}
                     </button>
                   );

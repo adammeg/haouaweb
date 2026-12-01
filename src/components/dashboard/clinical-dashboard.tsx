@@ -31,6 +31,8 @@ import { StatCard } from "@/components/ui/stat-card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { QuickLink } from "@/components/ui/page-header";
 import "@/styles/dashboard.css";
+import { Phone } from "lucide-react";
+import { IconeEmoji } from "@/components/ui/icone-emoji";
 
 const DashboardChartsPanel = dynamic(
   () =>
@@ -186,7 +188,7 @@ export function ClinicalDashboard() {
               href="/agenda"
               className="rounded-lg bg-white/15 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur transition-colors hover:bg-white/25"
             >
-              📅 Agenda
+              Agenda
             </Link>
           </div>
           <div className="mt-4 grid grid-cols-2 gap-3">
@@ -214,20 +216,20 @@ export function ClinicalDashboard() {
 
         <div className="rounded-2xl border border-[var(--border)] bg-white p-5 shadow-[var(--shadow-xs)] sm:p-6">
           <h2 className="mb-3 font-display text-sm font-bold text-[var(--ink)]">
-            ⚡ Actions rapides
+            Actions rapides
           </h2>
           <div className="grid grid-cols-2 gap-2">
             <Link href="/dossier?new=1" className="dash-quick-action">
-              ➕ Nouvelle patiente
+              Nouvelle patiente
             </Link>
             <Link href="/agenda" className="dash-quick-action">
-              📅 Nouveau RDV
+              Nouveau RDV
             </Link>
             <Link href="/assist" className="dash-quick-action">
-              🌬️ Analyse Hawae
+              Analyse Hawae
             </Link>
             <Link href="/dossier" className="dash-quick-action">
-              📋 Dossiers
+              Dossiers
             </Link>
           </div>
         </div>
@@ -261,7 +263,7 @@ export function ClinicalDashboard() {
                     {r.patient || "Patiente inconnue"}
                   </span>
                   <span className="text-xs text-[var(--muted)]">
-                    {RDV_TYPE_ICONS[r.type]} {RDV_LABELS[r.type] ?? r.type}
+                    <IconeEmoji e={RDV_TYPE_ICONS[r.type]} /> {RDV_LABELS[r.type] ?? r.type}
                     {r.duree ? ` · ${r.duree} min` : ""}
                   </span>
                 </span>
@@ -270,7 +272,7 @@ export function ClinicalDashboard() {
                     href={`tel:${r.tel}`}
                     className="shrink-0 text-xs text-[var(--teal)] hover:underline"
                   >
-                    📞 {r.tel}
+                    <Phone className="ds-ico" aria-hidden /> {r.tel}
                   </a>
                 ) : null}
               </li>

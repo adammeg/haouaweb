@@ -39,7 +39,7 @@ export function GynSuaCard({
 
   return (
     <>
-      <AnaCard title="🩸 Classification PALM-COEIN (FIGO 2018)" ar="تصنيف النزيف">
+      <AnaCard title="Classification PALM-COEIN (FIGO 2018)" ar="تصنيف النزيف">
         <p className="ana-hint">
           SUA chronique : saignement du corps utérin anormal en durée, volume, fréquence ou régularité, présent la majeure
           partie des 6 derniers mois. SUA aigu : épisode abondant justifiant une intervention immédiate selon le clinicien.
@@ -97,11 +97,11 @@ export function GynSuaCard({
         patchDraft={patchDraft}
         kind="echo"
         panels={["hysteroscopie"]}
-        title="🔎 Hystéroscopie et biopsie d'endomètre"
+        title="Hystéroscopie et biopsie d'endomètre"
         addLabel="+ Hystéroscopie"
         sub="Chaque examen garde sa date : constat d'hystéroscopie et histologie de la biopsie."
       />
-      <AnaCard title="🧭 Repères du bilan (NICE NG88)" ar="الفحوصات">
+      <AnaCard title="Repères du bilan (NICE NG88)" ar="الفحوصات">
         <div className="bio-attendue">
         <ul>
           {reperesBilanSua(draft).map((r) => (

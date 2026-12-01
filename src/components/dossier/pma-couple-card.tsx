@@ -52,7 +52,7 @@ export function PmaCoupleCard({ draft }: { draft: PatientSnapshot }) {
 
   if (draft.sexe === "M") {
     return (
-      <AnaCard title="👫 Couple" ar="الزوجان">
+      <AnaCard title="Couple" ar="الزوجان">
         {conjoint ? (
           <p className="score-source absente">
             Dossier de la conjointe : <strong>{getPatientDisplayName(conjoint)}</strong>, lié le {frDate(draft.couple!.lieLe)}.{" "}
@@ -71,7 +71,7 @@ export function PmaCoupleCard({ draft }: { draft: PatientSnapshot }) {
   }
 
   return (
-    <AnaCard title="👫 Dossier du conjoint" ar="ملف الزوج">
+    <AnaCard title="Dossier du conjoint" ar="ملف الزوج">
       {draft.couple ? (
         <>
           <p className="score-source ok">

@@ -18,15 +18,16 @@ import { PmaProfileForm } from "@/components/pma/pma-profile-form";
 import { PmaAnalysisPanel } from "@/components/pma/pma-analysis-panel";
 import { PmaProtocolGrid } from "@/components/pma/pma-protocol-grid";
 import { PmaCalendarPanel } from "@/components/pma/pma-calendar-panel";
+import { CalendarDays, FlaskConical, FolderClock, Microscope, Pill, Sparkles, UserRound, type LucideIcon } from "lucide-react";
 
 const SECTIONS = [
-  { id: "profil", label: "👤 Profil" },
-  { id: "reserve", label: "🔬 Réserve" },
-  { id: "hormones", label: "🧪 Hormones" },
-  { id: "historique", label: "📂 Historique FIV" },
-  { id: "analyse", label: "✦ Analyse Hawae" },
-  { id: "protocole", label: "💊 Protocole" },
-  { id: "calendrier", label: "📅 Calendrier" },
+  { id: "profil", label: "Profil" },
+  { id: "reserve", label: "Réserve" },
+  { id: "hormones", label: "Hormones" },
+  { id: "historique", label: "Historique FIV" },
+  { id: "analyse", label: "Analyse Hawae" },
+  { id: "protocole", label: "Protocole" },
+  { id: "calendrier", label: "Calendrier" },
 ] as const;
 
 type SectionId = (typeof SECTIONS)[number]["id"];
@@ -46,6 +47,17 @@ function calendarToCycleDays(analysis: IvfAnalysis): IvfCycleDay[] {
     notes: d.detail,
   }));
 }
+
+/** Icône de chaque section du module PMA (refonte de l'interface). */
+const ICONES_SECTIONS: Record<string, LucideIcon> = {
+  profil: UserRound,
+  reserve: Microscope,
+  hormones: FlaskConical,
+  historique: FolderClock,
+  analyse: Sparkles,
+  protocole: Pill,
+  calendrier: CalendarDays,
+};
 
 export function PmaClient({ patientId: boundPatientId, embedded = false }: PmaClientProps) {
   const pmaApi = usePmaApi();
@@ -224,11 +236,11 @@ export function PmaClient({ patientId: boundPatientId, embedded = false }: PmaCl
         <div>
           {embedded ? (
             <h2 className="pma-header-title">
-              🧬 PMA / FIV — {patientName || "Patiente"}
+              PMA / FIV — {patientName || "Patiente"}
             </h2>
           ) : (
             <h1 className="pma-header-title">
-              🧬 IVF / PMA Engine{" "}
+              IVF / PMA Engine{" "}
               <span className="pma-engine-tag">Clinical Engine</span>
             </h1>
           )}
@@ -246,7 +258,7 @@ export function PmaClient({ patientId: boundPatientId, embedded = false }: PmaCl
             disabled={!patientId}
             onClick={handleReset}
           >
-            🔄 Réinitialiser
+            Réinitialiser
           </button>
           <button
             type="button"
@@ -254,7 +266,7 @@ export function PmaClient({ patientId: boundPatientId, embedded = false }: PmaCl
             disabled={!patientId || analyzing}
             onClick={runAnalysis}
           >
-            {analyzing ? "Analyse…" : "🤖 Analyser"}
+            {analyzing ? "Analyse…" : "Analyser"}
           </button>
         </div>
       </div>
@@ -285,6 +297,10 @@ export function PmaClient({ patientId: boundPatientId, embedded = false }: PmaCl
             className={"pma-subnav-btn" + (section === s.id ? " active" : "")}
             onClick={() => setSection(s.id)}
           >
+            {(() => {
+              const Icone = ICONES_SECTIONS[s.id];
+              return Icone ? <Icone className="ds-ico" aria-hidden /> : null;
+            })()}
             {s.label}
           </button>
         ))}
@@ -304,13 +320,13 @@ export function PmaClient({ patientId: boundPatientId, embedded = false }: PmaCl
             <PmaAnalysisPanel analysis={analysis} />
           ) : (
             <div className="pma-card pma-empty">
-              <div className="pma-empty-icon">🤖</div>
+              <Sparkles className="ds-empty-ico" aria-hidden />
               <p className="font-bold">Aucune analyse disponible</p>
               <p className="mt-2 text-sm text-[var(--muted)]">
                 Renseignez le profil (âge, AMH, CFA) puis cliquez sur Analyser.
               </p>
               <button type="button" className="pma-btn primary mt-4" onClick={runAnalysis}>
-                🤖 Lancer l&apos;analyse Hawae
+                Lancer l&apos;analyse Hawae
               </button>
             </div>
           )}
@@ -327,10 +343,10 @@ export function PmaClient({ patientId: boundPatientId, embedded = false }: PmaCl
             />
           ) : (
             <div className="pma-card pma-empty">
-              <div className="pma-empty-icon">💊</div>
+              <Pill className="ds-empty-ico" aria-hidden />
               <p className="font-bold">Protocoles non générés</p>
               <button type="button" className="pma-btn primary mt-4" onClick={runAnalysis}>
-                🤖 Analyser pour générer les protocoles
+                Analyser pour générer les protocoles
               </button>
             </div>
           )}

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useHawaeStore } from "@/stores/hawae-store";
 import { NEW_PATIENT_MOTIFS, specialtyFromMotif } from "@/lib/waiting-room/utils";
+import { X } from "lucide-react";
 
 type Props = {
   open: boolean;
@@ -66,7 +67,7 @@ export function NewPatientModal({ open, onClose }: Props) {
           onClick={onClose}
           aria-label="Fermer"
         >
-          ✕
+          <X className="ds-ico" aria-hidden />
         </button>
         <h2
           id="new-patient-title"

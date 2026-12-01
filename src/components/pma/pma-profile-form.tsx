@@ -103,7 +103,7 @@ export function PmaProfileForm({
       <>
         <div className="pma-card">
           <div className="pma-card-header">
-            <div className="pma-card-title">👤 Profil de base</div>
+            <div className="pma-card-title">Profil de base</div>
           </div>
           <div className="pma-form-grid triple">
             <NumField
@@ -164,7 +164,7 @@ export function PmaProfileForm({
         </div>
         <div className="pma-card">
           <div className="pma-card-header">
-            <div className="pma-card-title">📋 Antécédents pertinents</div>
+            <div className="pma-card-title">Antécédents pertinents</div>
           </div>
           <div className="pma-form-grid triple">
             <SelField
@@ -230,7 +230,7 @@ export function PmaProfileForm({
     return (
       <div className="pma-card">
         <div className="pma-card-header">
-          <div className="pma-card-title">🔬 Réserve ovarienne</div>
+          <div className="pma-card-title">Réserve ovarienne</div>
         </div>
         <div className="pma-form-grid">
           <NumField
@@ -268,7 +268,7 @@ export function PmaProfileForm({
     return (
       <div className="pma-card">
         <div className="pma-card-header">
-          <div className="pma-card-title">🧪 Hormones J2–J3</div>
+          <div className="pma-card-title">Hormones J2–J3</div>
         </div>
         <div className="pma-form-grid">
           <NumField label="FSH (UI/L)" value={profile.fsh} onChange={(v) => p("fsh", v)} />
@@ -284,7 +284,7 @@ export function PmaProfileForm({
     return (
       <div className="pma-card">
         <div className="pma-card-header">
-          <div className="pma-card-title">📂 Historique FIV</div>
+          <div className="pma-card-title">Historique FIV</div>
         </div>
         <div className="pma-form-grid triple">
           <NumField

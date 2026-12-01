@@ -20,6 +20,7 @@ import { useHawaeStore } from "@/stores/hawae-store";
 import { FetusPreview } from "@/components/echo/fetus-preview";
 import { OcrCameraModal } from "@/components/echo/ocr-camera-modal";
 import { DicomBridgePanel } from "@/components/echo/dicom-bridge-panel";
+import { CircleCheck, OctagonExclamationPoint, TriangleExclamationPoint } from "lucide-react";
 
 const QUALITE = [
   { value: "bonne", label: "Bonne" },
@@ -49,21 +50,21 @@ const PLACENTA = [
   { value: "praevia", label: "Praevia" },
 ];
 const OK_ND = [
-  { value: "normal", label: "✓ Normal" },
+  { value: "normal", label: "Normal" },
   { value: "anormal", label: "Anormal" },
   { value: "nd", label: "ND" },
 ];
 const OK_ABS = [
-  { value: "normal", label: "✓ Normal" },
+  { value: "normal", label: "Normal" },
   { value: "absent", label: "Absent" },
   { value: "nd", label: "ND" },
 ];
 const OUI_VIS = [
-  { value: "visible", label: "✓ Visible" },
+  { value: "visible", label: "Visible" },
   { value: "absent", label: "Non visible" },
 ];
 const INTACT = [
-  { value: "intact", label: "✓ Intacte" },
+  { value: "intact", label: "Intacte" },
   { value: "defect", label: "Défect" },
 ];
 
@@ -365,7 +366,7 @@ function AnomalyBar({ check }: { check: ReturnType<typeof checkT2Anomalies> }) {
   return (
     <div className={"flex items-start gap-3 rounded-xl border p-4 text-sm font-medium " + cls}>
       <span className="text-xl" aria-hidden>
-        {check.level === "danger" ? "🔴" : check.level === "warn" ? "⚠️" : "✅"}
+        {check.level === "danger" ? <OctagonExclamationPoint className="ds-ico text-red-600" aria-label="Danger" /> : check.level === "warn" ? <TriangleExclamationPoint className="ds-ico text-amber-600" aria-label="Attention" /> : <CircleCheck className="ds-ico text-emerald-600" aria-label="Normal" />}
       </span>
       <div>
         {check.level === "danger" ? (

@@ -56,7 +56,7 @@ export function buildGrowthSummary(
       return `RCIU asymétrique suspecté — PA au P${paEst.pct}, BIP au P${bipEst.pct} (${gaStr}).`;
     }
     const parts = severe.map((e) => `${e.label} P${e.pct}`).join(", ");
-    return `⚠ Anomalie de croissance — ${parts} à ${gaStr}. Surveillance rapprochée recommandée.`;
+    return `Anomalie de croissance — ${parts} à ${gaStr}. Surveillance rapprochée recommandée.`;
   }
 
   if (abnormal.length) {

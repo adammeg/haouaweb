@@ -21,7 +21,7 @@ export function GynReperesMotifCard({
   const themes = [...new Set(r.reperes.map((x) => x.theme))];
   return (
     <>
-      <AnaCard title={`📚 ${r.titre}`} ar="مرجعيات">
+      <AnaCard title={`${r.titre}`} ar="مرجعيات">
         {themes.map((t) => (
           <div key={t} className="bio-attendue">
             <h4>{t}</h4>
@@ -48,7 +48,7 @@ export function GynReperesMotifCard({
           patchDraft={patchDraft}
           kind="echo"
           panels={["echo_residu"]}
-          title="💧 Résidu post-mictionnel"
+          title="Résidu post-mictionnel"
           sub="Chaque mesure garde sa date (échographie vésicale ou sondage). Aucun seuil n'est appliqué."
           addLabel="+ Résidu"
         />

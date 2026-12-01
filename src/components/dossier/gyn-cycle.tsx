@@ -42,7 +42,7 @@ export function GynCycleCard({ draft, patch }: { draft: PatientSnapshot; patch: 
   const menopause = socleValue(draft, "g_meno") === "oui";
 
   return (
-    <AnaCard title="🔵 Cycle actuel et symptômes" ar="الدورة الحالية">
+    <AnaCard title="Cycle actuel et symptômes" ar="الدورة الحالية">
       <div className="dossier-form-grid triple">
         <Field label="Date des dernières règles (DDR)">
           <TextInput type="date" value={draft.g_ddr} onChange={(v) => patch("g_ddr", v)} />

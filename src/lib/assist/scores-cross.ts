@@ -116,7 +116,7 @@ export function scoreGDM(p: AssistProfile) {
       DOMAIN.CROSS,
       overt ? "Diabète manifeste à confirmer" : "DG=OUI",
       RISK.HIGH,
-      `🔴 ${overt ? "DIABÈTE MANIFESTE À CONFIRMER" : "DIABÈTE GESTATIONNEL"} — ${criteria.join("; ")}`,
+      `${overt ? "DIABÈTE MANIFESTE À CONFIRMER" : "DIABÈTE GESTATIONNEL"} — ${criteria.join("; ")}`,
       "high",
       [
         "Autosurveillance glycémique 4×/jour",
@@ -132,7 +132,7 @@ export function scoreGDM(p: AssistProfile) {
       DOMAIN.CROSS,
       "HGPO requise",
       RISK.INTERMEDIATE,
-      `⚠️ Facteurs de risque DG (${riskFactors.join(", ")})`,
+      `Facteurs de risque DG (${riskFactors.join(", ")})`,
       "low",
       ["HGPO 75g si non faite", "HGPO à 24–28 SA"],
     );
@@ -155,7 +155,7 @@ export function scoreGDM(p: AssistProfile) {
     DOMAIN.CROSS,
     "DG=NON",
     RISK.LOW,
-    "✅ HGPO normale — Pas de diabète gestationnel",
+    "HGPO normale — Pas de diabète gestationnel",
     "high",
     ["Suivi standard"],
   );
