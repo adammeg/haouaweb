@@ -3,6 +3,7 @@ import { IBM_Plex_Sans, IBM_Plex_Sans_Arabic } from "next/font/google";
 import "./globals.css";
 import "@/styles/ux.css";
 import "@/styles/design-system.css";
+import "@/styles/assist-poste.css";
 import { PwaRegister } from "@/components/pwa/pwa-register";
 import { VoiceAssistant } from "@/components/voice/voice-assistant";
 import { getSession } from "@/lib/auth/session";

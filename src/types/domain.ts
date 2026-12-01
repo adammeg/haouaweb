@@ -30,7 +30,11 @@ export interface UserProfile {
   role: UserRole;
   color: string;
   initials: string;
+  /** Mode d'affichage de Hawae Assist choisi par l'utilisateur (champ additif, 01/12/2026). Absent = clinique. */
+  modeAssist?: ModeAssist;
 }
+
+export type ModeAssist = "clinique" | "academique";
 
 export interface OrdoLine {
   id: string;

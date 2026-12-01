@@ -8,7 +8,7 @@ import {
   runAssist,
   type AssistRunResult,
 } from "@/lib/assist";
-import { AssistPanel } from "@/components/assist/assist-panel";
+import { construirePresentation, exporterTexte, type MetaAnalyse } from "@/lib/assist/presentation";
 import { AiLearningFeedback } from "./ai-learning-feedback";
 import {
   buildDossierContextForIa,
@@ -16,12 +16,13 @@ import {
 } from "@/lib/ia/build-dossier-context";
 import { preparePatientAiRequest, isCurrentAiRequest } from "@/lib/ia/patient-request-client";
 import { useHawaeStore } from "@/stores/hawae-store";
-import type {
-  ClinicalAiAnalysis,
-  ClinicalConfidence,
-  ClinicalUrgency,
-} from "@/lib/ia/clinical-analysis-schema";
-import { BookOpen } from "lucide-react";
+import type { ClinicalAiAnalysis } from "@/lib/ia/clinical-analysis-schema";
+import { BookOpen, Download, History, LoaderCircle, MessageSquareText, Sparkles, Square, TriangleExclamationPoint } from "lucide-react";
+import { allerA, BoutonCopier, Section } from "@/components/assist/poste/primitives";
+import { VueClinique } from "@/components/assist/poste/vue-clinique";
+import { VueAcademique } from "@/components/assist/poste/vue-academique";
+import { useExtraits } from "@/components/assist/poste/references";
+import { SelecteurMode, useModeAssist } from "@/components/assist/poste/mode-switch";
 
 /* ── Progression déterministe ── */
 const PROGRESS: Record<string, number> = {
@@ -122,100 +123,39 @@ function appendIaToDraft(
   });
 }
 
-/** Barre de progression réutilisable */
-function ProgressBar({
-  value,
-  label,
-}: {
-  value: number;
-  label: string;
-}) {
-  return (
-    <div className="w-full">
-      <div className="mb-1 flex items-center justify-between text-xs text-[var(--ink-mid)]">
-        <span>{label}</span>
-        <span className="font-semibold tabular-nums text-[var(--teal)]">
-          {Math.round(value)}%
-        </span>
-      </div>
-      <div className="h-2 overflow-hidden rounded-full bg-[var(--teal-pale)]/60">
-        <div
-          className="h-full rounded-full bg-gradient-to-r from-[var(--teal)] to-teal-400 transition-all duration-300 ease-out"
-          style={{ width: `${value}%` }}
-        />
-      </div>
-    </div>
-  );
+/** Analyse structurée relue depuis l'historique du dossier (lecture seule, aucun appel). */
+function lireAnalyse(entry: HawaeIaExchange): { analysis: ClinicalAiAnalysis; meta: MetaAnalyse } | null {
+  if (!entry.structuredAnalysisJson) return null;
+  try {
+    const analysis = JSON.parse(entry.structuredAnalysisJson) as ClinicalAiAnalysis;
+    if (analysis?.schemaVersion !== "clinical-analysis-v1") return null;
+    return {
+      analysis,
+      meta: {
+        at: entry.at,
+        provider: entry.provider,
+        model: entry.model,
+        promptVersion: entry.promptVersion,
+        revision: entry.revision,
+        evidenceIds: entry.evidenceIds,
+        learningVersion: entry.learningVersion,
+        contextKeyAtGeneration: entry.contextKeyAtGeneration,
+      },
+    };
+  } catch {
+    return null;
+  }
 }
 
-const CONFIDENCE_LABEL: Record<ClinicalConfidence, string> = {
-  strongly_supported: "Fortement étayée",
-  plausible: "Plausible",
-  must_exclude: "À éliminer",
-  insufficient_information: "Informations insuffisantes",
-};
-const URGENCY_LABEL: Record<ClinicalUrgency, string> = {
-  none: "Aucune urgence identifiée",
-  routine: "Suivi habituel",
-  rapid: "Évaluation rapide",
-  immediate: "Évaluation immédiate",
-};
-
-function StructuredClinicalAnalysis({ analysis }: { analysis: ClinicalAiAnalysis }) {
-  return (
-    <div className="space-y-5 text-sm text-[var(--ink)]">
-      <section>
-        <h4 className="mb-2 font-display text-sm font-bold text-[var(--teal)]">Synthèse clinique</h4>
-        <ul className="list-disc space-y-1 pl-5">{analysis.summary.map((x) => <li key={x}>{x}</li>)}</ul>
-      </section>
-
-      <section>
-        <h4 className="mb-2 font-display text-sm font-bold text-[var(--teal)]">Hypothèses à discuter</h4>
-        <div className="space-y-3">
-          {analysis.hypotheses.length ? analysis.hypotheses.map((h, i) => (
-            <article key={`${h.label}-${i}`} className="rounded-xl border border-[var(--border)] bg-[var(--surface-raised)] p-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <strong>{h.label}</strong>
-                <span className="rounded-full bg-[var(--teal-pale)] px-2 py-0.5 text-[10px] font-bold text-[var(--teal)]">{CONFIDENCE_LABEL[h.confidence]}</span>
-              </div>
-              {h.supportingFacts.length ? <p className="mt-2 text-xs text-[var(--ink-mid)]"><strong>Éléments en faveur :</strong> {h.supportingFacts.join(" · ")}</p> : null}
-              {h.limitingFacts.length ? <p className="mt-1 text-xs text-[var(--muted)]"><strong>Limites :</strong> {h.limitingFacts.join(" · ")}</p> : null}
-              {h.citations.length ? <p className="mt-1 text-xs text-[var(--muted)]">Références : {h.citations.map((c) => `[${c.chunkId}] ${c.source}`).join(" · ")}</p> : null}
-            </article>
-          )) : <p className="text-xs text-[var(--muted)]">Aucune hypothèse structurée.</p>}
-        </div>
-      </section>
-
-      <section>
-        <h4 className="mb-2 font-display text-sm font-bold text-[var(--red)]">Signaux d&apos;alerte</h4>
-        <div className="space-y-2">
-          {analysis.redFlags.length ? analysis.redFlags.map((f, i) => (
-            <div key={`${f.label}-${i}`} className="rounded-xl border border-red-200 bg-red-50 p-3">
-              <div className="flex flex-wrap items-center justify-between gap-2"><strong>{f.label}</strong><span className="text-[10px] font-bold uppercase text-red-700">{URGENCY_LABEL[f.urgency]}</span></div>
-              <p className="mt-1 text-xs text-red-900">{f.rationale}</p>
-              {f.citations.length ? <p className="mt-1 text-xs text-red-900">Références : {f.citations.map((c) => `[${c.chunkId}] ${c.source}`).join(" · ")}</p> : null}
-            </div>
-          )) : <p className="text-xs text-[var(--muted)]">Aucun signal d&apos;alerte ajouté par le modèle. Les alertes déterministes restent prioritaires.</p>}
-        </div>
-      </section>
-
-      {([
-        ["Informations à compléter", analysis.missingInformation],
-        ["Examens à discuter", analysis.suggestedInvestigations],
-        ["Orientation et suivi", analysis.followUp],
-        ["Limites de l’analyse", analysis.limitations],
-      ] as const).map(([title, items]) => items.length ? (
-        <section key={title}><h4 className="mb-2 font-display text-sm font-bold text-[var(--ink)]">{title}</h4><ul className="list-disc space-y-1 pl-5">{items.map((x) => <li key={x}>{x}</li>)}</ul></section>
-      ) : null)}
-
-      {analysis.citations.length ? (
-        <section className="border-t border-[var(--border)] pt-3">
-          <h4 className="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--muted)]">Références déclarées</h4>
-          <ul className="space-y-1 text-xs text-[var(--ink-mid)]">{analysis.citations.map((c, i) => <li key={`${c.source}-${c.title}-${i}`}>[{c.source}{c.year ? ` ${c.year}` : ""}] {c.title}</li>)}</ul>
-        </section>
-      ) : null}
-    </div>
-  );
+function telecharger(nom: string, texte: string) {
+  const url = URL.createObjectURL(new Blob([texte], { type: "text/plain;charset=utf-8" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = nom;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 export function HawaeUnifiedPanel({
@@ -230,11 +170,18 @@ export function HawaeUnifiedPanel({
   const lastReviewableQuestion = reviewableHistory.find((entry) => entry.mode === "question" && entry.learningGenerationId && entry.revision);
 
   /* ── Scores engine (client-side) ── */
-  const scoresResult = useMemo<AssistRunResult | null>(() => draft ? runAssist(profileFromSnapshot(draft)) : null, [draft]);
+  const profil = useMemo(() => (draft ? profileFromSnapshot(draft) : null), [draft]);
+  const scoresResult = useMemo<AssistRunResult | null>(() => (profil ? runAssist(profil) : null), [profil]);
+
+  /* ── Mode d'affichage : préférence du profil utilisateur, synchronisée (champ additif modeAssist) ── */
+  const [mode, changerMode] = useModeAssist();
 
   /* ── LLM diagnostic ── */
   const [diagnosticText, setDiagnosticText] = useState("");
   const [structuredAnalysis, setStructuredAnalysis] = useState<ClinicalAiAnalysis | null>(null);
+  const [analysisMeta, setAnalysisMeta] = useState<MetaAnalyse | null>(null);
+  /** Analyse de l'historique affichée à la demande (lecture seule). */
+  const [histoId, setHistoId] = useState<string | null>(null);
   const [diagLoading, setDiagLoading] = useState(false);
   const [diagErr, setDiagErr] = useState<string | null>(null);
   const abortDiagRef = useRef<AbortController | null>(null);
@@ -248,7 +195,7 @@ export function HawaeUnifiedPanel({
   const abortFollowRef = useRef<AbortController | null>(null);
 
   /* ── Progression ── */
-  const [progress, setProgress] = useState(0);
+  const [, setProgress] = useState(0);
   const [ragCount, setRagCount] = useState<number | null>(null);
   const [phase, setPhase] = useState<
     "idle" | "scores" | "context" | "llm" | "done"
@@ -273,6 +220,8 @@ export function HawaeUnifiedPanel({
     setDiagErr(null);
     setDiagnosticText("");
     setStructuredAnalysis(null);
+    setAnalysisMeta(null);
+    setHistoId(null);
 
     const profile = profileFromSnapshot(draft);
     const sr = runAssist(profile);
@@ -312,6 +261,7 @@ export function HawaeUnifiedPanel({
         const meta = result.meta;
         setDiagnosticText(final);
         setStructuredAnalysis(result.analysis);
+        setAnalysisMeta({ ...meta, at: new Date().toISOString(), contextKeyAtGeneration: request.key });
         setProgress(100);
         appendIaToDraft(patchDraft, {
           mode: "diagnostic",
@@ -346,7 +296,7 @@ export function HawaeUnifiedPanel({
   }, [dataKey]);
 
   useEffect(() => {
-    setDiagnosticText(""); setStructuredAnalysis(null); setFollowUpText("");
+    setDiagnosticText(""); setStructuredAnalysis(null); setAnalysisMeta(null); setHistoId(null); setFollowUpText("");
     setDiagErr(null); setFollowErr(null); setDiagLoading(false); setFollowLoading(false);
     setPhase("idle"); setProgress(0); setRagCount(null);
     return () => {
@@ -399,54 +349,85 @@ export function HawaeUnifiedPanel({
     }
   }, [draft, q, patchDraft]);
 
-  const isWorking = phase !== "idle" && phase !== "done" || diagLoading;
+  const isWorking = (phase !== "idle" && phase !== "done") || diagLoading;
   const progressLabel =
     phase === "llm"
       ? "Analyse par l'assistant Hawae…"
       : STEP_LABELS[phase] ?? "Analyse en cours…";
 
-  return (
-    <div className="space-y-6">
-      <div className="text-center">
-        <span
-          id="hawae-rag-badge"
-          className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold tracking-wide text-[#d6f0ef] shadow-md"
-          style={{
-            background: "linear-gradient(135deg,#0a5c5c 0%,#1a8c7c 100%)",
-            boxShadow: "0 2px 8px rgba(10,92,92,0.4)",
-          }}
-          title="Base de connaissances RAG sélectionnée côté serveur selon le dossier"
-        >
-          <BookOpen className="ds-ico" aria-hidden />
-          <span id="hawae-rag-count">{ragCount == null ? "Références selon le dossier" : `${ragCount} extraits sélectionnés`}</span>
-        </span>
-      </div>
-      {/* Bannière avec barre de progression déterministe */}
-      {isWorking ? (
-        <div className="rounded-xl border border-[var(--teal)]/40 bg-[var(--teal-pale)]/50 px-5 py-4">
-          <div className="mb-3 flex items-center gap-3">
-            <span className="inline-block h-3 w-3 animate-spin rounded-full border-2 border-[var(--teal)] border-t-transparent" />
-            <span className="text-sm font-semibold text-[var(--teal)]">
-              Hawae analyse le dossier…
-            </span>
-          </div>
-          <ProgressBar value={progress} label={progressLabel} />
-        </div>
-      ) : null}
+  /* ── Analyses enregistrées dans le dossier (les plus récentes d'abord) ── */
+  const historiqueDiag = useMemo(
+    () => [...(draft?.hawaeIaHistory ?? [])].filter((e) => e.mode === "diagnostic" && e.structuredAnalysisJson).reverse(),
+    [draft?.hawaeIaHistory],
+  );
+  const analyseAffichee = useMemo(() => {
+    if (histoId) {
+      const e = historiqueDiag.find((x) => x.id === histoId);
+      return e ? lireAnalyse(e) : null;
+    }
+    if (structuredAnalysis) return { analysis: structuredAnalysis, meta: analysisMeta ?? {} };
+    if (diagLoading) return null;
+    // Réaffichage sans appel : dernière analyse générée sur cette même version du dossier.
+    const recente = historiqueDiag.find((e) => e.contextKeyAtGeneration === dataKey);
+    return recente ? lireAnalyse(recente) : null;
+  }, [histoId, historiqueDiag, structuredAnalysis, analysisMeta, diagLoading, dataKey]);
+  const analyseRestauree = !histoId && !structuredAnalysis && !!analyseAffichee;
 
-      {/* Barre d'actions */}
-      <div className="rounded-xl border border-[var(--gold)]/40 bg-[var(--gold-surface)] px-4 py-3 text-xs leading-relaxed text-[var(--ink-mid)]">
-        <strong>Analyse externe sur demande.</strong> Le serveur vérifie la révision du dossier et retire les champs d’identité ainsi que les identifiants connus des notes. Vérifiez les textes libres avant l’envoi.
-      </div>
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="font-display text-sm font-bold text-[var(--teal)]">
-          Analyse Hawae — scores cliniques + intelligence artificielle
-        </h2>
-        <div className="flex flex-wrap items-center gap-2">
-          {diagLoading && (
+  /* Modèle de présentation unique : les deux modes le lisent ; changer de mode ne le recalcule pas. */
+  const presentation = useMemo(
+    () => construirePresentation({ profil, scores: scoresResult, analyse: analyseAffichee, cleDossier: dataKey }),
+    [profil, scoresResult, analyseAffichee, dataKey],
+  );
+  const refs = useExtraits(presentation.citationIds, mode === "academique");
+  const texteExport = useMemo(
+    () => exporterTexte(presentation, mode, [...refs.extraits.values()]),
+    [presentation, mode, refs.extraits],
+  );
+
+  /* « Voir le raisonnement scientifique » : bascule en mode Académique puis va à la section. */
+  const [cible, setCible] = useState<string | null>(null);
+  useEffect(() => {
+    if (!cible || mode !== "academique") return;
+    const id = requestAnimationFrame(() => allerA(cible));
+    setCible(null);
+    return () => cancelAnimationFrame(id);
+  }, [cible, mode]);
+
+  const dateCourte = (iso?: string) => (iso ? new Date(iso).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" }) : "");
+  const etatAnalyse = { chargement: diagLoading, erreur: diagErr };
+
+  return (
+    <div className="ap">
+      <header className="ap-head">
+        <div>
+          <h2>Hawae Assist</h2>
+          <p>
+            {mode === "clinique"
+              ? "L'essentiel pour décider pendant la consultation."
+              : "Raisonnement, preuves et traçabilité de la même analyse."}
+          </p>
+        </div>
+        <SelecteurMode mode={mode} onChange={changerMode} />
+      </header>
+
+      <div className="ap-actions" style={{ justifyContent: "space-between" }}>
+        <div className="ap-actions">
+          <button type="button" className="ap-btn primaire" disabled={diagLoading || !draft?.id} onClick={runFullAnalysis}>
+            {diagLoading ? <LoaderCircle className="ap-tourne" aria-hidden /> : <Sparkles aria-hidden />}
+            {diagLoading
+              ? phase === "scores"
+                ? "Scores cliniques…"
+                : phase === "context"
+                  ? "Construction du dossier…"
+                  : "Analyse IA en cours…"
+              : analyseAffichee
+                ? "Relancer l'analyse IA"
+                : "Lancer l'analyse IA"}
+          </button>
+          {diagLoading ? (
             <button
               type="button"
-              className="rounded-lg border border-[var(--border)] bg-white px-3 py-1.5 text-xs font-medium"
+              className="ap-btn"
               onClick={() => {
                 abortDiagRef.current?.abort();
                 setDiagLoading(false);
@@ -454,166 +435,203 @@ export function HawaeUnifiedPanel({
                 setProgress(100);
               }}
             >
-              Arrêter
+              <Square aria-hidden /> Arrêter
             </button>
-          )}
+          ) : null}
+          <span className="ap-note" title="Base de connaissances RAG sélectionnée côté serveur selon le dossier">
+            <BookOpen className="ds-ico" aria-hidden />{" "}
+            {ragCount != null
+              ? `${ragCount} extraits sélectionnés`
+              : analyseAffichee?.meta.evidenceIds
+                ? `${analyseAffichee.meta.evidenceIds.length} extraits sélectionnés`
+                : "Références selon le dossier"}
+          </span>
+        </div>
+        <div className="ap-actions">
+          <BoutonCopier texte={texteExport} libelle={mode === "clinique" ? "Copier la synthèse clinique" : "Copier le rapport académique"} />
           <button
             type="button"
-            disabled={diagLoading}
-            className="inline-flex items-center gap-2 rounded-lg bg-[var(--teal)] px-4 py-1.5 text-xs font-semibold text-white disabled:opacity-50"
-            onClick={runFullAnalysis}
+            className="ap-btn"
+            onClick={() => telecharger(`hawae-assist-${mode}-${new Date().toISOString().slice(0, 10)}.txt`, texteExport)}
           >
-            {diagLoading ? (
-              <>
-                <span className="inline-block h-3 w-3 animate-spin rounded-full border-2 border-white border-t-transparent" />
-                <span>
-                  {phase === "scores"
-                    ? "Scores cliniques…"
-                    : phase === "context"
-                      ? "Construction du dossier…"
-                      : "Analyse IA en cours…"}
-                </span>
-              </>
-            ) : (
-            "Lancer l'analyse IA"
-            )}
+            <Download aria-hidden /> {mode === "clinique" ? "Exporter la synthèse" : "Exporter le rapport"}
           </button>
         </div>
       </div>
 
-      {/* Bloc scores cliniques */}
-      <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-raised)] p-4">
-        <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
-          Évaluations cliniques locales
-        </h3>
-        <AssistPanel
-          result={scoresResult}
-          emptyMessage="Analyse en cours — calcul des scores cliniques…"
-        />
-      </div>
+      <p className="ap-avert">
+        <TriangleExclamationPoint aria-hidden />
+        <span>
+          <strong>Analyse externe sur demande.</strong> Le serveur vérifie la révision du dossier et retire les champs
+          d&apos;identité ainsi que les identifiants connus des notes. Vérifiez les textes libres avant l&apos;envoi.
+        </span>
+      </p>
 
-      {/* Bloc analyse LLM */}
-      <div className="rounded-xl border border-[var(--border)] bg-white p-4 shadow-sm">
-        <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
-          Analyse diagnostique (Hawae IA)
-        </h3>
-        {diagErr && (
-          <p className="mb-3 text-sm text-red-600" role="alert">
-            {diagErr}
-          </p>
-        )}
-        {structuredAnalysis ? (
-          <StructuredClinicalAnalysis analysis={structuredAnalysis} />
-        ) : diagnosticText ? (
-          <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed text-[var(--ink)]">
-            {diagnosticText}
-          </pre>
-        ) : !diagLoading ? (
-          <p className="text-sm text-[var(--muted)]">
-            Cliquez sur « Relancer l&apos;analyse complète » pour générer
-            l&apos;analyse.
-          </p>
-        ) : null}
+      {isWorking ? (
+        <div className="ap-progress" role="status" aria-live="polite">
+          <div className="ap-progress-ligne">
+            <LoaderCircle aria-hidden /> Hawae analyse le dossier… <span className="ap-note">{progressLabel}</span>
+          </div>
+          <div className="ap-progress-barre" />
+        </div>
+      ) : null}
 
-        {/* Copier le diagnostic */}
-        {!!diagnosticText.trim() && !diagLoading && (
-          <button
-            type="button"
-            className="mt-3 rounded-lg border border-[var(--border)] bg-white px-3 py-1.5 text-xs font-medium"
-            onClick={() => {
-              if (!diagnosticText.trim() || !navigator.clipboard) return;
-              navigator.clipboard.writeText(diagnosticText).catch(() => {});
-            }}
-          >
-            Copier l&apos;analyse
-          </button>
-        )}
-      </div>
+      {diagErr ? (
+        <div className="ap-erreur" role="alert">
+          <TriangleExclamationPoint aria-hidden />
+          <span>
+            {diagErr}{" "}
+            <button type="button" className="ap-btn lien" onClick={runFullAnalysis}>
+              Réessayer
+            </button>
+          </span>
+        </div>
+      ) : null}
 
-      {/* Contexte envoyé (détails repliables) */}
-      {!diagLoading && draft && lastReviewableDiagnostic?.learningGenerationId && lastReviewableDiagnostic.revision ? <div>
-        {!diagnosticText ? <details className="rounded-xl border p-3 text-xs"><summary>Dernière analyse à évaluer</summary><pre className="mt-2 max-h-40 overflow-auto whitespace-pre-wrap font-sans">{lastReviewableDiagnostic.reply}</pre></details> : null}
-        <AiLearningFeedback key={lastReviewableDiagnostic.learningGenerationId} generationId={lastReviewableDiagnostic.learningGenerationId} patientId={draft.id} revision={lastReviewableDiagnostic.revision} />
-      </div> : null}
-      <details className="rounded-xl border border-[var(--border)] bg-[var(--teal-pale)]/30 p-4">
-        <summary className="cursor-pointer text-xs font-semibold text-[var(--ink-mid)]">
-          Aperçu pseudonymisé du contexte clinique (le serveur vérifie et reconstruit le dossier)
-        </summary>
-        <pre className="mt-3 max-h-56 overflow-y-auto whitespace-pre-wrap font-sans text-xs leading-relaxed text-[var(--ink-mid)]">
-          {draft ? buildDossierContextForIa(draft) || "Aucun champ renseigné." : ""}
-        </pre>
-      </details>
-
-      {/* ── Q&R ── */}
-      <section className="space-y-3">
-        <h2 className="font-display text-sm font-bold text-[var(--ink)]">
-          Question complémentaire
-        </h2>
-        <p className="text-xs text-[var(--muted)]">
-          Posez une question sur le dossier. Le contexte clinique complet
-          (données + scores) sera envoyé à l&apos;IA.
+      {histoId && analyseAffichee ? (
+        <p className="ap-avert">
+          <History aria-hidden />
+          <span>
+            Analyse du {dateCourte(analyseAffichee.meta.at)} affichée depuis l&apos;historique, en lecture seule.{" "}
+            <button type="button" className="ap-btn lien" onClick={() => setHistoId(null)}>
+              Revenir à l&apos;analyse actuelle
+            </button>
+          </span>
         </p>
+      ) : analyseRestauree && !diagLoading ? (
+        <p className="ap-note">
+          Dernière analyse enregistrée pour cette version du dossier ({dateCourte(analyseAffichee?.meta.at)}), réaffichée sans nouvel appel.
+        </p>
+      ) : null}
+
+      {diagnosticText && !structuredAnalysis ? (
+        <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed text-[var(--ink)]">{diagnosticText}</pre>
+      ) : null}
+
+      {mode === "clinique" ? (
+        <VueClinique
+          key="clinique"
+          p={presentation}
+          analyse={etatAnalyse}
+          onRaisonnement={() => {
+            setCible("ap-a-raisonnement");
+            changerMode("academique");
+          }}
+        />
+      ) : (
+        <VueAcademique key="academique" p={presentation} analyse={etatAnalyse} refs={refs} />
+      )}
+
+      {!diagLoading && draft && lastReviewableDiagnostic?.learningGenerationId && lastReviewableDiagnostic.revision ? (
+        <div>
+          {!analyseAffichee ? (
+            <details className="rounded-xl border p-3 text-xs">
+              <summary>Dernière analyse à évaluer</summary>
+              <pre className="mt-2 max-h-40 overflow-auto whitespace-pre-wrap font-sans">{lastReviewableDiagnostic.reply}</pre>
+            </details>
+          ) : null}
+          <AiLearningFeedback
+            key={lastReviewableDiagnostic.learningGenerationId}
+            generationId={lastReviewableDiagnostic.learningGenerationId}
+            patientId={draft.id}
+            revision={lastReviewableDiagnostic.revision}
+          />
+        </div>
+      ) : null}
+
+      <Section id="ap-historique" titre="Historique des analyses" icone={History} ouverte={false} discret meta={historiqueDiag.length}>
+        {historiqueDiag.length ? (
+          <ul className="ap-histo">
+            {historiqueDiag.map((e) => (
+              <li key={e.id}>
+                <button type="button" aria-pressed={histoId === e.id} onClick={() => setHistoId(histoId === e.id ? null : e.id)}>
+                  <span>
+                    {dateCourte(e.at)}
+                    {e.model ? <span className="ap-note"> · {e.model}</span> : null}
+                  </span>
+                  <span className={`ap-statut ${e.contextKeyAtGeneration === dataKey ? "ok" : "non"}`}>
+                    {e.contextKeyAtGeneration === dataKey ? "Version actuelle du dossier" : "Dossier modifié depuis"}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="ap-vide">Aucune analyse enregistrée dans ce dossier.</p>
+        )}
+      </Section>
+
+      <Section id="ap-question" titre="Question complémentaire" icone={MessageSquareText} ouverte={false} meta={followUpText ? "Réponse reçue" : undefined}>
+        <p className="ap-note">
+          Posez une question sur le dossier. Le contexte clinique complet (données + scores) sera envoyé à l&apos;IA.
+        </p>
+        <label htmlFor="ap-question-texte" className="sr-only">
+          Question complémentaire
+        </label>
         <textarea
+          id="ap-question-texte"
           className="min-h-[90px] w-full rounded-xl border border-[var(--border)] px-3 py-2 text-sm shadow-sm focus:border-[var(--teal)] focus:outline-none focus:ring-1 focus:ring-[var(--teal)]"
           placeholder="Affinez un point clinique, demandez une piste de suivi…"
           value={q}
           onChange={(e) => setQ(e.target.value)}
         />
-        <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            disabled={followLoading || !q.trim()}
-            className="rounded-xl bg-[var(--teal)] px-5 py-2.5 text-sm font-semibold text-white shadow-sm disabled:opacity-40"
-            onClick={runFollowUp}
-          >
+        <div className="ap-actions">
+          <button type="button" disabled={followLoading || !q.trim()} className="ap-btn primaire" onClick={runFollowUp}>
+            {followLoading ? <LoaderCircle className="ap-tourne" aria-hidden /> : null}
             {followLoading ? "Réponse…" : "Envoyer à Hawae"}
           </button>
-          {followLoading && (
+          {followLoading ? (
             <button
               type="button"
-              className="rounded-xl border border-[var(--border)] bg-white px-4 py-2.5 text-sm font-medium"
+              className="ap-btn"
               onClick={() => {
                 abortFollowRef.current?.abort();
                 setFollowLoading(false);
               }}
             >
-              Arrêter
+              <Square aria-hidden /> Arrêter
             </button>
-          )}
-          {!!followUpText.trim() && !followLoading && (
-            <button
-              type="button"
-              className="rounded-xl border border-[var(--border)] bg-white px-4 py-2.5 text-sm font-medium"
-              onClick={() => {
-                if (!followUpText.trim() || !navigator.clipboard) return;
-                navigator.clipboard.writeText(followUpText).catch(() => {});
-              }}
-            >
-              Copier la réponse
-            </button>
-          )}
+          ) : null}
+          {!!followUpText.trim() && !followLoading ? <BoutonCopier texte={followUpText} libelle="Copier la réponse" /> : null}
         </div>
-        {followErr && (
-          <p className="text-sm text-red-600" role="alert">
+        {followErr ? (
+          <p className="ap-erreur" role="alert">
+            <TriangleExclamationPoint aria-hidden />
             {followErr}
           </p>
-        )}
-        {followUpText && (
-          <div className="rounded-xl border border-[var(--border)] bg-white p-4 shadow-sm">
-            <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed text-[var(--ink)]">
-              {followUpText}
-            </pre>
+        ) : null}
+        {followUpText ? (
+          <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-raised)] p-4">
+            <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed text-[var(--ink)]">{followUpText}</pre>
           </div>
-        )}
-        {!followLoading && draft && lastReviewableQuestion?.learningGenerationId && lastReviewableQuestion.revision ? <div>
-          {!followUpText ? <details className="rounded-xl border p-3 text-xs"><summary>Dernière réponse à évaluer : {lastReviewableQuestion.question}</summary><pre className="mt-2 max-h-40 overflow-auto whitespace-pre-wrap font-sans">{lastReviewableQuestion.reply}</pre></details> : null}
-          <AiLearningFeedback key={lastReviewableQuestion.learningGenerationId} generationId={lastReviewableQuestion.learningGenerationId} patientId={draft.id} revision={lastReviewableQuestion.revision} />
-        </div> : null}
-      </section>
+        ) : null}
+        {!followLoading && draft && lastReviewableQuestion?.learningGenerationId && lastReviewableQuestion.revision ? (
+          <div>
+            {!followUpText ? (
+              <details className="rounded-xl border p-3 text-xs">
+                <summary>Dernière réponse à évaluer : {lastReviewableQuestion.question}</summary>
+                <pre className="mt-2 max-h-40 overflow-auto whitespace-pre-wrap font-sans">{lastReviewableQuestion.reply}</pre>
+              </details>
+            ) : null}
+            <AiLearningFeedback
+              key={lastReviewableQuestion.learningGenerationId}
+              generationId={lastReviewableQuestion.learningGenerationId}
+              patientId={draft.id}
+              revision={lastReviewableQuestion.revision}
+            />
+          </div>
+        ) : null}
+      </Section>
+
+      <Section id="ap-contexte" titre="Aperçu pseudonymisé du contexte clinique" ouverte={false} discret>
+        <p className="ap-note">Le serveur vérifie et reconstruit le dossier avant tout envoi.</p>
+        <pre className="max-h-56 overflow-y-auto whitespace-pre-wrap font-sans text-xs leading-relaxed text-[var(--ink-mid)]">
+          {draft ? buildDossierContextForIa(draft) || "Aucun champ renseigné." : ""}
+        </pre>
+      </Section>
 
       <p className="text-center text-[10px] text-[var(--muted)]">
-        Hawae v2.2 — Aide à la décision uniquement. Ne remplace pas le jugement
-        clinique.
+        Hawae v2.2 — Aide à la décision uniquement. Ne remplace pas le jugement clinique.
       </p>
     </div>
   );

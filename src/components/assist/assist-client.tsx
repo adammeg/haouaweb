@@ -6,7 +6,7 @@ import {
   profileFromSnapshot,
   runAssist,
 } from "@/lib/assist";
-import { AssistPanel } from "./assist-panel";
+import { PosteScores } from "./poste/poste-scores";
 import { getPatientDisplayName } from "@/lib/patient-utils";
 
 export function AssistClient() {
@@ -24,7 +24,8 @@ export function AssistClient() {
 
   const patient = draft ?? (currentPatientId ? patientsMap[currentPatientId] : null);
 
-  const result = useMemo(() => patient ? runAssist(profileFromSnapshot(patient)) : null, [patient]);
+  const profil = useMemo(() => (patient ? profileFromSnapshot(patient) : null), [patient]);
+  const result = useMemo(() => (profil ? runAssist(profil) : null), [profil]);
 
   const run = useCallback(() => {
     if (!patient) return;
@@ -109,9 +110,10 @@ export function AssistClient() {
         </aside>
 
         <div className="min-w-0">
-          <AssistPanel
+          <PosteScores
+            profil={profil}
             result={result}
-            emptyMessage={
+            vide={
               patient
                 ? "Aucune analyse enregistrée — cliquez sur Analyser."
                 : "Sélectionnez une patiente pour lancer notre assistante clinique Hawae."
