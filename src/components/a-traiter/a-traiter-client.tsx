@@ -2,14 +2,26 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { BellRing, CircleCheck, ClipboardClock, Dna, FileCheck, FileSearch, FlaskConical, Microscope, type LucideIcon } from "lucide-react";
+import { BellPlus, BellRing, CircleCheck, FolderOpen, ClipboardClock, Dna, FileCheck, FileSearch, FlaskConical, Microscope, type LucideIcon } from "lucide-react";
 import { useHawaeStore } from "@/stores/hawae-store";
 import { useRappelsStore } from "@/stores/rappels-store";
 import { useRdvStore } from "@/stores/rdv-store";
 import { EMPTY_HISTORY_MAP, EMPTY_PATIENTS_MAP } from "@/lib/empty-stable";
-import { bouclesOuvertes, LIBELLE_TYPE, type TypeBoucle, type Urgence } from "@/lib/workflow/a-traiter";
+import { bouclesOuvertes, grouperParPatiente, LIBELLE_TYPE, type GroupePatiente, type TypeBoucle, type Urgence } from "@/lib/workflow/a-traiter";
+import type { RappelCat, RappelUrgence } from "@/stores/rappels-store";
+import { RappelModal } from "@/components/rappels/rappel-modal";
 
 const URGENCE: Record<Urgence, string> = { haute: "Haute", moyenne: "Moyenne", basse: "Basse" };
+const URGENCE_RAPPEL: Record<Urgence, RappelUrgence> = { haute: "high", moyenne: "medium", basse: "low" };
+const CAT_RAPPEL: Record<TypeBoucle, RappelCat> = {
+  bio_grossesse: "bilan",
+  col: "bilan",
+  pma: "autre",
+  prescription: "bilan",
+  examen_sans_resultat: "bilan",
+  resultat_a_valider: "bilan",
+  rappel: "autre",
+};
 /** Icône de chaque type de tâche (refonte de l'interface). */
 const ICONES: Record<TypeBoucle, LucideIcon> = {
   bio_grossesse: FlaskConical,
@@ -40,6 +52,8 @@ export function ATraiterClient() {
     [patientsMap, histMap, rappels, rdvs],
   );
   const visibles = boucles.filter((b) => filtre === "tous" || b.type === filtre);
+  const groupes = useMemo(() => grouperParPatiente(visibles), [visibles]);
+  const [rappelPour, setRappelPour] = useState<GroupePatiente | null>(null);
   const compte = (t: TypeBoucle) => boucles.filter((b) => b.type === t).length;
 
   const ouvrir = (id?: string) => {
@@ -75,42 +89,69 @@ export function ATraiterClient() {
         </p>
       ) : (
         <ul className="a-traiter-liste">
-          {visibles.map((b, i) => (
-            <li key={b.id} className={`a-traiter-item urg-${b.urgence}`} style={{ "--i": Math.min(i, 12) } as React.CSSProperties}>
-              <span className={`a-traiter-urg urg-${b.urgence}`}>{URGENCE[b.urgence]}</span>
+          {groupes.map((g, i) => (
+            <li key={g.cle} className={`a-traiter-item urg-${g.urgence}`} style={{ "--i": Math.min(i, 6) } as React.CSSProperties}>
+              <span className={`a-traiter-urg urg-${g.urgence}`}>{URGENCE[g.urgence]}</span>
               <div className="a-traiter-corps">
                 <div className="a-traiter-ligne1">
-                  {b.patientId ? (
-                    <button type="button" className="a-traiter-patiente" onClick={() => ouvrir(b.patientId)}>
-                      {b.patient}
-                    </button>
-                  ) : (
-                    <span className="a-traiter-patiente">{b.patient}</span>
-                  )}
+                  <span className="a-traiter-patiente">{g.patient}</span>
                   <span className="a-traiter-type">
-                    {(() => {
-                      const Icone = ICONES[b.type];
-                      return <Icone className="ds-ico" aria-hidden />;
-                    })()}
-                    {LIBELLE_TYPE[b.type]}
+                    {g.boucles.length} élément{g.boucles.length > 1 ? "s" : ""} · jusqu&apos;à {g.retardMax} j de retard
                   </span>
                 </div>
-                <div>{b.libelle}</div>
-                <div className="bio-meta">
-                  Échéance {frDate(b.echeance)} · {b.retardJours} j de retard · {b.source}
-                  {b.ragId ? ` (${b.ragId})` : ""}
-                </div>
-                {b.sansContact || b.rdvPrevu ? (
+                <ul className="a-traiter-sous">
+                  {g.boucles.map((b) => {
+                    const Icone = ICONES[b.type];
+                    return (
+                      <li key={b.id}>
+                        <Icone className="ds-ico" aria-hidden />
+                        <span>
+                          <strong>{b.libelle}</strong>
+                          <span className="bio-meta">
+                            {" "}
+                            · {LIBELLE_TYPE[b.type]} · échéance {frDate(b.echeance)} ({b.retardJours} j) ·{" "}
+                            <span title={b.ragId ? `Référence : ${b.ragId}` : undefined}>{b.source}</span>
+                          </span>
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+                {g.sansContact || g.rdvPrevu ? (
                   <div className="a-traiter-badges">
-                    {b.sansContact ? <span className="a-traiter-badge alerte">Aucun contact depuis l&apos;échéance</span> : null}
-                    {b.rdvPrevu ? <span className="a-traiter-badge">RDV prévu le {frDate(b.rdvPrevu)}</span> : null}
+                    {g.sansContact ? <span className="a-traiter-badge alerte">Aucun contact depuis l&apos;échéance</span> : null}
+                    {g.rdvPrevu ? <span className="a-traiter-badge">RDV prévu le {frDate(g.rdvPrevu)}</span> : null}
                   </div>
                 ) : null}
+                <div className="a-traiter-actions">
+                  {g.patientId ? (
+                    <button type="button" className="pb-btn" onClick={() => ouvrir(g.patientId)}>
+                      <FolderOpen className="ds-ico" aria-hidden /> Ouvrir le dossier
+                    </button>
+                  ) : null}
+                  <button type="button" className="pb-btn" onClick={() => setRappelPour(g)}>
+                    <BellPlus className="ds-ico" aria-hidden /> Planifier un rappel
+                  </button>
+                </div>
               </div>
             </li>
           ))}
         </ul>
       )}
+      <RappelModal
+        open={rappelPour !== null}
+        onClose={() => setRappelPour(null)}
+        initial={
+          rappelPour
+            ? {
+                patient: rappelPour.patient,
+                urgence: URGENCE_RAPPEL[rappelPour.urgence],
+                cat: CAT_RAPPEL[rappelPour.boucles[0]!.type],
+                desc: `Relancer : ${rappelPour.boucles.map((b) => b.libelle).join(" ; ")}`.slice(0, 280),
+              }
+            : undefined
+        }
+      />
     </div>
   );
 }

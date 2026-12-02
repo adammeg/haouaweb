@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from "react";
 import { useHawaeStore } from "@/stores/hawae-store";
 import { ROLE_LABELS, type UserRole } from "@/types/domain";
+import { saisir } from "@/components/ui/dialogue";
 
 export function UserSwitcher({
   triggerClassName,
@@ -193,10 +194,10 @@ export function UserSwitcher({
             <button
               type="button"
               className="mt-1 text-xs text-[var(--accent-texte)] underline"
-              onClick={() => {
+              onClick={async () => {
                 const u = users.find((x) => x.id === sel);
                 if (!u) return;
-                const n = window.prompt("Nouveau nom", u.name);
+                const n = await saisir("Nouveau nom de l'utilisateur", u.name, "Renommer");
                 if (n?.trim()) updateUser(u.id, { name: n.trim() });
               }}
             >

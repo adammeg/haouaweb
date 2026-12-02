@@ -10,9 +10,33 @@ import { deriverSansEmpreinte } from "./derive-core";
 import { decisionsAudit, LIBELLES_ACTIONS, lignesEntree } from "./journal";
 import { motifGyn } from "./gyn-episodes";
 import { panelById } from "@/lib/dossier/examens";
+import { evaluerBiologie } from "./calendrier-bio";
+import { ajouterJours, JOURS_DPA, termeA } from "./terme";
 
 export type EpisodeChrono = { id: string; type: TypeEpisode; libelle: string; debut: string; fin?: string };
-export type ElementChrono = { id: string; date: string; nature: TypeEvenement | "decision"; libelle: string; detail?: string; episodes: string[] };
+/**
+ * « jalon » et « attendu » (audit UX du 02/12/2026, lot 3) : repères déjà calculés par l'application (origine du terme,
+ * DPA, bilans du calendrier de grossesse non encore faits). Lecture seule, aucune donnée nouvelle ; `prevu` marque ce
+ * qui n'a pas eu lieu.
+ */
+export type ElementChrono = {
+  id: string;
+  date: string;
+  nature: TypeEvenement | "decision" | "jalon" | "attendu";
+  libelle: string;
+  detail?: string;
+  episodes: string[];
+  prevu?: boolean;
+};
+
+/** Semaines d'aménorrhée à l'écriture française (32,3). */
+const saFr = (n: number) => String(Math.round(n * 10) / 10).replace(".", ",");
+
+const ETAT_ATTENDU: Record<string, string> = {
+  en_retard: "En retard",
+  a_faire: "À faire maintenant",
+  a_venir: "À venir",
+};
 
 const LIBELLES: Record<TypeEvenement, string> = {
   consultation: "Consultation",
@@ -74,8 +98,38 @@ function rattacher(episodes: EpisodeChrono[], episodeId: string | undefined, dat
   return episodes.filter((e) => e.debut <= j && (!e.fin || j <= e.fin.slice(0, 10))).map((e) => e.id);
 }
 
+/** Repères de la grossesse en cours : origine du terme, DPA, bilans attendus non faits (le fait apparaît déjà comme bilan). */
+export function jalonsGrossesse(d: PatientSnapshot, episodes: EpisodeChrono[], aujourdhui: string): ElementChrono[] {
+  const ep = episodes.find((e) => e.type === "obstetrique" && !e.fin);
+  if (!ep) return [];
+  const origine = ep.debut;
+  const dpa = (d.o_terme_obst?.dpa ?? d.o_dpa ?? ajouterJours(origine, JOURS_DPA)).slice(0, 10);
+  const out: ElementChrono[] = [
+    { id: `jalon-${d.id}-origine`, date: origine, nature: "jalon", libelle: "Début de grossesse (origine du terme)", episodes: [ep.id] },
+    { id: `jalon-${d.id}-dpa`, date: dpa, nature: "jalon", libelle: "Date prévue d'accouchement", episodes: [ep.id], prevu: dpa > aujourdhui },
+  ];
+  const t = termeA(origine, aujourdhui);
+  for (const e of evaluerBiologie(d, t ? t.jours / 7 : null)) {
+    if (!(e.etat in ETAT_ATTENDU)) continue;
+    out.push({
+      id: `attendu-${d.id}-${e.id}`,
+      date: ajouterJours(origine, Math.round(e.debutSa * 7)),
+      nature: "attendu",
+      libelle: `${e.kind === "echo" ? "Échographie attendue" : "Bilan attendu"} : ${e.libelle}`,
+      detail: `${ETAT_ATTENDU[e.etat]} · entre ${saFr(e.debutSa)} et ${saFr(e.finSa)} SA · ${e.source}`,
+      episodes: [ep.id],
+      prevu: true,
+    });
+  }
+  return out;
+}
+
 /** Événements et décisions datés, du plus récent au plus ancien, avec leurs épisodes. */
-export function chronologie(d: PatientSnapshot, historique: ConsultationEntry[] = []): { episodes: EpisodeChrono[]; elements: ElementChrono[] } {
+export function chronologie(
+  d: PatientSnapshot,
+  historique: ConsultationEntry[] = [],
+  aujourdhui: string = new Date().toISOString().slice(0, 10),
+): { episodes: EpisodeChrono[]; elements: ElementChrono[] } {
   const episodes = episodesChrono(d);
   const r = deriverSansEmpreinte("local", d, historique);
   const elements: ElementChrono[] = [];
@@ -101,6 +155,7 @@ export function chronologie(d: PatientSnapshot, historique: ConsultationEntry[] 
       episodes: a.entite.type === "episode" ? [a.entite.id] : rattacher(episodes, undefined, date, "decision"),
     });
   }
+  elements.push(...jalonsGrossesse(d, episodes, aujourdhui));
   elements.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.id < b.id ? -1 : 1));
   return { episodes, elements };
 }

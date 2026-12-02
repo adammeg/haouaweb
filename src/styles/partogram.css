@@ -418,3 +418,13 @@
     min-width: 720px;
   }
 }
+
+/* Choix du référentiel par le médecin (décision du 02/12/2026). */
+.parto-choix-ref { margin: 16px 0; padding: 18px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface-raised); }
+.parto-choix-ref h2 { margin: 0 0 4px; font-size: 16px; font-weight: 700; color: var(--ink); }
+.parto-choix-ref p { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+.parto-choix-options { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.parto-choix-options button { display: grid; gap: 4px; padding: 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--cream); text-align: left; }
+.parto-choix-options button:hover, .parto-choix-options button:focus-visible { border-color: var(--teal-light); background: var(--teal-pale); }
+.parto-choix-options strong { font-size: 14px; color: var(--ink); }
+.parto-choix-options span { font-size: 12.5px; color: var(--ink-mid); }

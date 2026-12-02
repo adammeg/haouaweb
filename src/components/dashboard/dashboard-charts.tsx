@@ -7,6 +7,7 @@ import {
   BarChart,
   CartesianGrid,
   Cell,
+  LabelList,
   Legend,
   Pie,
   PieChart,
@@ -62,6 +63,25 @@ export function ActivityChart({
 }) {
   if (data.length === 0) {
     return <p className="dash-chart-empty">Pas encore de données sur cette période.</p>;
+  }
+  if (data.length < 4) {
+    return (
+      <ResponsiveContainer width="100%" height={280}>
+        <BarChart data={data} margin={{ top: 20, right: 8, left: -8, bottom: 0 }}>
+          <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.06)" vertical={false} />
+          <XAxis dataKey="label" tick={{ fontSize: 12, fill: MUTED }} axisLine={false} tickLine={false} />
+          <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: MUTED }} axisLine={false} tickLine={false} width={28} />
+          <Tooltip content={<ChartTooltip />} cursor={{ fill: "rgba(0,112,112,0.06)" }} />
+          <Legend wrapperStyle={{ fontSize: 12, paddingTop: 8 }} formatter={(v) => <span style={{ color: INK }}>{v}</span>} />
+          <Bar dataKey="dossiers" name="Dossiers modifiés" fill={TEAL} radius={[6, 6, 0, 0]} maxBarSize={40}>
+            <LabelList dataKey="dossiers" position="top" style={{ fontSize: 12, fill: INK }} />
+          </Bar>
+          <Bar dataKey="consultations" name="Consultations" fill={GOLD} radius={[6, 6, 0, 0]} maxBarSize={40}>
+            <LabelList dataKey="consultations" position="top" style={{ fontSize: 12, fill: INK }} />
+          </Bar>
+        </BarChart>
+      </ResponsiveContainer>
+    );
   }
   return (
     <ResponsiveContainer width="100%" height={280}>
@@ -128,6 +148,8 @@ export function SpecialtyPieChart({
   if (data.length === 0) {
     return <p className="dash-chart-empty">Aucun dossier.</p>;
   }
+  const total = data.reduce((n, d) => n + d.value, 0) || 1;
+  const parNom = new Map(data.map((d) => [d.name, d.value]));
   return (
     <ResponsiveContainer width="100%" height={260}>
       <PieChart>
@@ -163,7 +185,14 @@ export function SpecialtyPieChart({
           align="right"
           verticalAlign="middle"
           wrapperStyle={{ fontSize: 12 }}
-          formatter={(v) => <span style={{ color: INK }}>{v}</span>}
+          formatter={(v) => {
+            const n = parNom.get(String(v)) ?? 0;
+            return (
+              <span style={{ color: INK }}>
+                {v} : {n} ({Math.round((n / total) * 100)} %)
+              </span>
+            );
+          }}
         />
       </PieChart>
     </ResponsiveContainer>
@@ -178,7 +207,7 @@ export function AgeBarChart({
   const max = Math.max(1, ...data.map((d) => d.count));
   return (
     <ResponsiveContainer width="100%" height={260}>
-      <BarChart data={data} layout="vertical" margin={{ top: 4, right: 16, left: 4, bottom: 4 }}>
+      <BarChart data={data} layout="vertical" margin={{ top: 4, right: 36, left: 4, bottom: 4 }}>
         <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.06)" horizontal={false} />
         <XAxis type="number" domain={[0, max]} hide />
         <YAxis
@@ -194,6 +223,7 @@ export function AgeBarChart({
           {data.map((_, i) => (
             <Cell key={i} fill={i % 2 === 0 ? TEAL : "#0d8a8a"} />
           ))}
+          <LabelList dataKey="count" position="right" style={{ fontSize: 12, fill: INK }} />
         </Bar>
       </BarChart>
     </ResponsiveContainer>

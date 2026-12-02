@@ -16,6 +16,7 @@ import { dossierStages, type DossierTabId } from "@/lib/dossier/dossier-nav";
 import { PatientBanner } from "@/components/dossier/patient-banner";
 import { DossierAlertsBar } from "@/components/dossier/dossier-alerts-bar";
 import { AnamneseTab } from "@/components/dossier/anamnese-tab";
+import { confirmer } from "@/components/ui/dialogue";
 
 /**
  * Onglets et outils chargés à la demande (phase 4, incrément 7) : seule l'anamnèse, onglet d'ouverture, est dans le
@@ -257,8 +258,8 @@ export function DossierFormView({
                 <BioCurvesPanel entries={history} draft={draft} />
                 <DossierHistoriqueTab
                   entries={history}
-                  onLoad={(id) => {
-                    if (!window.confirm("Ouvrir cette consultation remplace la consultation en cours dans le dossier. Les allergies actuelles sont conservées. Continuer ?")) return;
+                  onLoad={async (id) => {
+                    if (!(await confirmer("Ouvrir cette consultation remplace la consultation en cours dans le dossier. Les allergies actuelles sont conservées.", { titre: "Ouvrir une consultation", libelleOk: "Ouvrir" }))) return;
                     onLoadConsultation(id);
                     onTab("anamnese");
                   }}

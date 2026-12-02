@@ -142,7 +142,7 @@ export function AgendaClient() {
         </div>
       </header>
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_280px]">
+      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_280px]">
         <section className="rounded-2xl border border-[var(--border)] bg-white p-4 shadow-[var(--shadow-xs)] sm:p-5">
           <div className="mb-4 flex items-center justify-between gap-3">
             <div>

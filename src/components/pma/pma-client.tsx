@@ -19,6 +19,7 @@ import { PmaAnalysisPanel } from "@/components/pma/pma-analysis-panel";
 import { PmaProtocolGrid } from "@/components/pma/pma-protocol-grid";
 import { PmaCalendarPanel } from "@/components/pma/pma-calendar-panel";
 import { CalendarDays, FlaskConical, FolderClock, Microscope, Pill, Sparkles, UserRound, type LucideIcon } from "lucide-react";
+import { confirmer, informer } from "@/components/ui/dialogue";
 
 const SECTIONS = [
   { id: "profil", label: "Profil" },
@@ -134,11 +135,11 @@ export function PmaClient({ patientId: boundPatientId, embedded = false }: PmaCl
 
   async function runAnalysis() {
     if (!patientId) {
-      alert(embedded ? "Enregistrez la fiche patiente avant l'analyse PMA." : "Choisissez une patiente.");
+      void informer(embedded ? "Enregistrez la fiche patiente avant l'analyse PMA." : "Choisissez une patiente.");
       return;
     }
     if (profile.age == null) {
-      alert("L'âge est obligatoire pour l'analyse.");
+      void informer("L'âge est obligatoire pour l'analyse.");
       return;
     }
     setAnalyzing(true);
@@ -147,7 +148,7 @@ export function PmaClient({ patientId: boundPatientId, embedded = false }: PmaCl
       const result = await pmaApi.analyze(patientId, profile);
       setAnalysis(result);
     } catch {
-      alert("Erreur lors de l'analyse. Vérifiez la connexion.");
+      void informer("Erreur lors de l'analyse. Vérifiez la connexion.");
     } finally {
       setAnalyzing(false);
     }
@@ -160,13 +161,13 @@ export function PmaClient({ patientId: boundPatientId, embedded = false }: PmaCl
       setAnalysis(next);
       setSection("calendrier");
     } catch {
-      alert("Impossible de mettre à jour le protocole.");
+      void informer("Impossible de mettre à jour le protocole.");
     }
   }
 
   async function handleReset() {
     if (!patientId) return;
-    if (!confirm("Réinitialiser le profil et l'analyse PMA pour cette patiente ?"))
+    if (!(await confirmer("Le profil et l'analyse PMA de cette patiente seront effacés.", { titre: "Réinitialiser la PMA", libelleOk: "Réinitialiser", danger: true })))
       return;
     try {
       await pmaApi.reset(patientId);
@@ -174,13 +175,13 @@ export function PmaClient({ patientId: boundPatientId, embedded = false }: PmaCl
       else setProfile(EMPTY_IVF_PROFILE);
       setAnalysis(null);
     } catch {
-      alert("Erreur lors de la réinitialisation.");
+      void informer("Erreur lors de la réinitialisation.");
     }
   }
 
   async function saveCycle() {
     if (!patientId || !patient || !analysis || !selectedProto) {
-      alert("Analysez et sélectionnez un protocole avant d'enregistrer le cycle.");
+      void informer("Analysez et sélectionnez un protocole avant d'enregistrer le cycle.");
       return;
     }
     const pr: IvfProfile = {
@@ -201,7 +202,7 @@ export function PmaClient({ patientId: boundPatientId, embedded = false }: PmaCl
         : await pmaApi.listCycles();
       setCycles(list);
     } catch {
-      alert("Erreur lors de l'enregistrement du cycle.");
+      void informer("Erreur lors de l'enregistrement du cycle.");
     }
   }
 
@@ -218,7 +219,7 @@ export function PmaClient({ patientId: boundPatientId, embedded = false }: PmaCl
         setCycles(list);
       }
     } catch {
-      alert("Erreur lors de la suppression.");
+      void informer("Erreur lors de la suppression.");
     }
   }
 

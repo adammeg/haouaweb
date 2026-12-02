@@ -47,7 +47,7 @@ export function ScoresClient() {
         </h1>
         <p className="mt-1 max-w-3xl text-sm leading-relaxed text-[var(--ink-mid)]">
           19 scores cliniques en obstétrique, gynécologie, ménopause et classifications
-          FIGO oncologiques — parité HawaeMD v51.
+          FIGO oncologiques.
         </p>
       </header>
 

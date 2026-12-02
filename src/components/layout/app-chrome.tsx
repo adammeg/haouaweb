@@ -38,8 +38,8 @@ const PRIMARY_NAV: NavItem[] = [
   { href: "/salle-attente", label: "Salle d'attente", icon: Armchair },
   { href: "/agenda", label: "Agenda & RDV", icon: CalendarDays },
   { href: "/dossier", label: "Dossier patiente", icon: FolderOpen },
-  { href: "/rappels", label: "Rappels", icon: BellRing },
-  { href: "/a-traiter", label: "À traiter", icon: ListTodo },
+  { href: "/rappels", label: "Rappels", sub: "Appels aux patientes", icon: BellRing },
+  { href: "/a-traiter", label: "À traiter", sub: "Boucles cliniques ouvertes", icon: ListTodo },
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
 ];
 const SECRETARY_HREFS = ["/salle-attente", "/agenda", "/rappels"];

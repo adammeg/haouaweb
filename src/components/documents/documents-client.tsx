@@ -65,7 +65,7 @@ export function DocumentsClient({
         <header className="border-b border-[var(--border)] pb-6">
           <h1 className="font-display text-2xl font-bold">Galerie & sauvegarde</h1>
           <p className="mt-2 text-sm text-[var(--muted)]">
-            Documents scannés, export / import JSON du cabinet.
+            Documents scannés et sauvegarde complète du cabinet (fichier à conserver en lieu sûr).
           </p>
         </header>
       ) : null}
@@ -79,17 +79,22 @@ export function DocumentsClient({
           Ajouter document
         </button>
         <input ref={fileRef} type="file" className="hidden" onChange={onUpload} />
-        <button
-          type="button"
-          onClick={exportBackup}
-          className="rounded-xl border px-4 py-2 text-sm font-semibold"
-        >
-          Export JSON backup
-        </button>
-        <label className="cursor-pointer rounded-xl border px-4 py-2 text-sm font-semibold">
-          Import JSON
-          <input type="file" accept=".json" className="hidden" onChange={onImportJson} />
-        </label>
+        {/* Sauvegarde du cabinet : page Documents seulement, pas dans un dossier (audit UX du 02/12/2026). */}
+        {!embedded ? (
+          <>
+            <button
+              type="button"
+              onClick={exportBackup}
+              className="rounded-xl border px-4 py-2 text-sm font-semibold"
+            >
+              Exporter la sauvegarde
+            </button>
+            <label className="cursor-pointer rounded-xl border px-4 py-2 text-sm font-semibold">
+              Importer une sauvegarde
+              <input type="file" accept=".json" className="hidden" onChange={onImportJson} />
+            </label>
+          </>
+        ) : null}
         {ws.lastBackupAt ? (
           <span className="self-center text-xs text-[var(--muted)]">
             Dernier backup :{" "}

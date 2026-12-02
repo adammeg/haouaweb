@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import type { ConsultationEntry, PatientSnapshot } from "@/types/domain";
 import { chronologie, type ElementChrono } from "@/lib/workflow/chronologie";
-import { AlarmClock, Baby, ChartLine, Egg, FlaskConical, Handshake, Microscope, Milk, Pin, Radar, Stethoscope, Syringe, TriangleExclamationPoint, type LucideIcon } from "lucide-react";
+import { AlarmClock, Baby, CalendarClock, ChartLine, Egg, Flag, FlaskConical, Handshake, Microscope, Milk, Pin, Radar, Stethoscope, Syringe, TriangleExclamationPoint, type LucideIcon } from "lucide-react";
 
 const fr = (iso: string) => {
   const t = new Date(`${iso.slice(0, 10)}T00:00:00`);
@@ -24,6 +24,8 @@ const ICONES: Record<ElementChrono["nature"], LucideIcon> = {
   declenchement: AlarmClock,
   complication: TriangleExclamationPoint,
   decision: Pin,
+  jalon: Flag,
+  attendu: CalendarClock,
 };
 
 /** Chronologie unique de la patiente, filtrable par épisode (phase 4, incrément 3). Lecture seule. */
@@ -58,10 +60,13 @@ export function ChronologieCard({ draft, historique }: { draft: PatientSnapshot;
       {visibles.length ? (
         <ol className="space-y-2">
           {visibles.map((e) => (
-            <li key={e.id} className="flex gap-3 rounded-lg border border-[var(--border)] bg-white px-3 py-2">
+            <li key={e.id} className={`flex gap-3 rounded-lg border px-3 py-2 ${e.prevu ? "border-dashed border-[var(--border)] bg-transparent" : "border-[var(--border)] bg-white"}`}>
               <span className="chrono-ico">{(() => { const Icone = ICONES[e.nature]; return <Icone className="ds-ico" aria-hidden />; })()}</span>
               <div className="min-w-0">
-                <div className="text-xs font-semibold text-[var(--accent-texte)]">{fr(e.date)}</div>
+                <div className="text-xs font-semibold text-[var(--accent-texte)]">
+                  {fr(e.date)}
+                  {e.prevu ? <span className="ml-2 font-normal text-[var(--muted)]">prévu</span> : null}
+                </div>
                 <div className="text-sm text-[var(--ink)]">{e.libelle}</div>
                 {e.detail ? <div className="text-xs text-[var(--muted)]">{e.detail}</div> : null}
               </div>

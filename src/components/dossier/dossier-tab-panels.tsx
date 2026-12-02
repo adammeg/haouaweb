@@ -1,6 +1,7 @@
 "use client";
 
 import type { ConsultationEntry, PatientSnapshot } from "@/types/domain";
+import { confirmer } from "@/components/ui/dialogue";
 
 /** @deprecated Utiliser ExamenCliniqueTab */
 export function DossierExamenTab({
@@ -111,8 +112,8 @@ export function DossierHistoriqueTab({
               <button
                 type="button"
                 className="rounded-lg px-3 py-1 text-xs text-red-600"
-                onClick={() => {
-                  if (confirm("Supprimer cette consultation ?")) {
+                onClick={async () => {
+                  if (await confirmer("Supprimer cette consultation ?", { titre: "Supprimer la consultation", libelleOk: "Supprimer", danger: true })) {
                     onDelete(c.id);
                   }
                 }}

@@ -21,6 +21,7 @@ import {
   validerExamen,
 } from "@/lib/dossier/examens";
 import { useHawaeStore } from "@/stores/hawae-store";
+import { confirmer, informer } from "@/components/ui/dialogue";
 
 type Kind = ExamEntry["kind"];
 
@@ -360,7 +361,7 @@ export function ExamsCard({ draft, patchDraft, kind, incoming, onIncomingDone, p
   function openSource(e: ExamEntry) {
     const doc = ws.documents.find((d) => d.id === e.documentId);
     if (doc) openDataUrl(doc.dataUrl);
-    else window.alert("Le document source n'est plus disponible dans le module Documents.");
+    else void informer("Le document source n'est plus disponible dans le module Documents.", "Document introuvable");
   }
 
   return (
@@ -464,8 +465,8 @@ export function ExamsCard({ draft, patchDraft, kind, incoming, onIncomingDone, p
                     <button
                       type="button"
                       className="pb-btn"
-                      onClick={() => {
-                        if (window.confirm(`Supprimer l'examen du ${frDate(e.date)} ?`)) {
+                      onClick={async () => {
+                        if (await confirmer(`Supprimer l'examen du ${frDate(e.date)} ?`, { titre: "Supprimer l’examen", libelleOk: "Supprimer", danger: true })) {
                           patchDraft(deleteExam(draft, e.id));
                           if (editing?.id === e.id) setEditing(null);
                         }

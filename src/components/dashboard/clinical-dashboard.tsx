@@ -170,7 +170,7 @@ export function ClinicalDashboard() {
   return (
     <div className="space-y-8">
       {/* Cabinet overview — vue du jour (port v50 « Dashboard Cabinet ») */}
-      <section className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
+      <section className="grid gap-4">
         <div className="rounded-2xl border border-[var(--border)] bg-gradient-to-br from-[var(--teal)] to-[var(--teal-deep,#0a5c5c)] p-5 text-white shadow-sm sm:p-6">
           <div className="flex items-start justify-between gap-4">
             <div>
@@ -214,25 +214,6 @@ export function ClinicalDashboard() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[var(--border)] bg-white p-5 shadow-[var(--shadow-xs)] sm:p-6">
-          <h2 className="mb-3 font-display text-sm font-bold text-[var(--ink)]">
-            Actions rapides
-          </h2>
-          <div className="grid grid-cols-2 gap-2">
-            <Link href="/dossier?new=1" className="dash-quick-action">
-              Nouvelle patiente
-            </Link>
-            <Link href="/agenda" className="dash-quick-action">
-              Nouveau RDV
-            </Link>
-            <Link href="/assist" className="dash-quick-action">
-              Analyse Hawae
-            </Link>
-            <Link href="/dossier" className="dash-quick-action">
-              Dossiers
-            </Link>
-          </div>
-        </div>
       </section>
 
       {/* RDV du jour */}

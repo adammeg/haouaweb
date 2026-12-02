@@ -479,3 +479,30 @@ input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 4px var(--ds-focus
 .lien-dossier.hors { background: var(--gold-surface); border-color: color-mix(in srgb, var(--gold) 45%, transparent); }
 .lien-dossier button { min-height: 32px; padding: 0 12px; border-radius: var(--ds-r-s); border: 1px solid var(--ds-hairline-strong); background: var(--surface-raised); font-size: 12.5px; font-weight: 600; color: var(--accent-texte); }
 .lien-dossier button:hover { border-color: var(--teal-light); background: var(--teal-pale); }
+
+/* Bandeau patiente compact sur téléphone (audit UX du 02/12/2026, lot 3) : allergies, terme et alertes restent visibles. */
+.pb-deplier { display: none; }
+@media (max-width: 639px) {
+  .pb-deplier { display: block; width: 100%; margin-top: 8px; padding: 8px 0 0; border-top: 1px solid var(--ds-hairline); color: var(--accent-texte); font-size: 13px; font-weight: 600; text-align: left; }
+  .patient-banner[data-compact="true"] :is(.pb-episode, .pb-foot, .pb-id > p) { display: none; }
+  .patient-banner[data-compact="true"] .pb-facts > div:not(.pb-fact-cle):not(.alert) { display: none; }
+}
+
+/* Boîte de dialogue de l'application (remplace alert / confirm / prompt ; audit UX du 02/12/2026). */
+.dlg { width: min(440px, calc(100vw - 32px)); padding: 0; border: 1px solid var(--ds-hairline-strong); border-radius: var(--ds-r-l); background: var(--surface-raised); color: var(--ink); box-shadow: 0 24px 60px rgb(0 0 0 / 0.22); }
+.dlg[open] { animation: ds-dialog-in var(--ds-dur-3) var(--ds-ease) both; }
+.dlg::backdrop { background: rgb(17 22 27 / 0.45); backdrop-filter: blur(2px); }
+.dlg form { display: grid; gap: 12px; padding: 22px; }
+.dlg h2 { margin: 0; font-size: 17px; font-weight: 700; }
+.dlg p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink-mid); white-space: pre-line; }
+.dlg input { min-height: 40px; padding: 0 12px; border-radius: var(--ds-r-s); border: 1px solid var(--ds-hairline-strong); background: var(--surface-raised); color: var(--ink); font-size: 14px; }
+.dlg input:focus { outline: none; border-color: var(--teal-light); box-shadow: 0 0 0 3px var(--ds-focus); }
+.dlg-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+.dlg-btn { min-height: 38px; padding: 0 16px; border-radius: var(--ds-r-s); border: 1px solid var(--ds-hairline-strong); background: var(--surface-raised); font-size: 14px; font-weight: 600; color: var(--ink-mid); }
+.dlg-btn:focus-visible { outline: 2px solid var(--teal-light); outline-offset: 2px; }
+.dlg-btn.primaire { background: var(--teal); border-color: var(--teal); color: #fff; }
+.dlg-btn.danger { background: #b42318; border-color: #b42318; color: #fff; }
+@media (prefers-reduced-motion: reduce) { .dlg[open] { animation: none; } }
+
+/* L'îlot Assist ne recouvre pas une fenêtre modale ouverte (boutons masqués en bas à droite). */
+body:has([role="dialog"][aria-modal="true"], dialog[open]) .assist-island-wrap { display: none; }

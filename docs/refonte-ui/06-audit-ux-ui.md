@@ -277,7 +277,7 @@ Le lot 1 change peu de comportements. Les lots 2 et 3 modifient des parcours : c
 |---|---|---|
 | 1. Lisibilité et accessibilité | Fait le 02/12/2026 ; en plus, police du corps de texte rétablie (IBM Plex ne s'appliquait pas) | 64c657a, a9efbdb |
 | 2. Moins de saisie, moins de risque | Fait le 02/12/2026, validé tel que proposé (4 changements) | voir ci-dessous |
-| 3. Parcours et navigation | À faire | |
+| 3. Parcours et navigation | Fait le 02/12/2026, 8 changements validés | voir ci-dessous |
 
 Lot 2, vérifié dans le navigateur sur dossiers fictifs :
 - Calculateurs du dossier (AVAC, Flamm, ADNEX, croissance fœtale, RPM) : âge, IMC et terme repris, mention « Repris du
@@ -289,3 +289,30 @@ Lot 2, vérifié dans le navigateur sur dossiers fictifs :
   utilisé directement, annonce « un nouveau dossier sera créé » sinon ; débordement de 11 px corrigé.
 - Scores du dossier : rangés par domaine, celui du parcours en tête, scores liés à une césarienne en fin de domaine si
   la patiente est nullipare ou sans césarienne ; aucun score masqué (`src/lib/scores/ordre-dossier.ts`).
+
+Lot 3, vérifié dans le navigateur sur dossiers fictifs :
+- Partogramme (décision du 02/12/2026 : « garder les deux et laisser le médecin choisir ») : aucun référentiel imposé ;
+  à la première ouverture, choix entre classique et OMS 2018 avec leur source, mémorisé sur le poste et modifiable ;
+  grille et alertes affichées seulement après le choix.
+- À traiter : une carte par patiente (12 examens en retard = 1 carte), source en clair et code en infobulle, boutons
+  « Ouvrir le dossier » et « Planifier un rappel » (formulaire de rappel prérempli ; rien n'est marqué fait depuis la
+  liste) — `grouperParPatiente` dans `src/lib/workflow/a-traiter.ts`.
+- Navigation : Hawae Assist dans la barre latérale ; « PMA / FIV » retiré de la palette ; sous-titres « Appels aux
+  patientes » et « Boucles cliniques ouvertes » ; « Actions rapides » du tableau de bord retirées ; dans la salle
+  d'attente, seul le raccourci vers le tableau de bord est retiré (la secrétaire garde « Nouveau dossier » et
+  « Dossier actif », absents de sa barre latérale).
+- Agenda : colonne latérale sous la grille en dessous de 1280 px. Tableau de bord : barres chiffrées tant qu'il y a
+  moins de 4 périodes, effectifs et pourcentages du donut, effectifs de la pyramide des âges.
+- Dossier sur téléphone : bandeau compact (nom, allergies, terme, alertes) avec « Plus de détails » ; les étapes
+  apparaissent dès le premier écran.
+- Jargon : mention de version retirée ; sauvegarde du cabinet (« Exporter la sauvegarde », « Importer une
+  sauvegarde ») seulement sur la page Documents ; correspondance du bridge sous « Détails techniques » ; simulation du
+  partogramme sous « Enseignement », avec confirmation car elle remplace les observations saisies.
+- Certificats : titre en haut, modèles, puis « Certificat libre ».
+- Chronologie : origine du terme, DPA et bilans attendus non faits, marqués « prévu » (`jalonsGrossesse`).
+- Fenêtres natives : les 22 appels alert / confirm / prompt remplacés par la boîte de dialogue de l'application
+  (`src/components/ui/dialogue.tsx`), suppressions en rouge, Annuler toujours disponible ; l'îlot Assist se masque
+  pendant une fenêtre modale.
+
+Non vérifié dans le navigateur : console admin et panneau secrétaire (confirmations remplacées dans le code), import de
+sauvegarde, PMA (messages d'erreur remplacés dans le code).

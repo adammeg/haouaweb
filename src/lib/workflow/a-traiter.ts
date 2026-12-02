@@ -195,3 +195,48 @@ export function bouclesOuvertes(
   }
   return out.sort((a, b) => RANG[a.urgence] - RANG[b.urgence] || b.retardJours - a.retardJours || a.patient.localeCompare(b.patient));
 }
+
+export type GroupePatiente = {
+  /** Identifiant du dossier, ou nom pour un rappel sans dossier. */
+  cle: string;
+  patientId?: string;
+  patient: string;
+  urgence: Urgence;
+  retardMax: number;
+  sansContact: boolean;
+  rdvPrevu?: string;
+  boucles: Boucle[];
+};
+
+/**
+ * Regroupe les boucles par patiente (audit UX du 02/12/2026, lot 3) : une carte par patiente, la plus urgente en tête ;
+ * à l'intérieur, l'ordre de bouclesOuvertes (urgence puis retard) est conservé. Aucune boucle n'est retirée.
+ */
+export function grouperParPatiente(boucles: Boucle[]): GroupePatiente[] {
+  const groupes = new Map<string, GroupePatiente>();
+  for (const b of boucles) {
+    const cle = b.patientId ?? `nom:${norm(b.patient)}`;
+    const g = groupes.get(cle);
+    if (!g) {
+      groupes.set(cle, {
+        cle,
+        patientId: b.patientId,
+        patient: b.patient,
+        urgence: b.urgence,
+        retardMax: b.retardJours,
+        sansContact: !!b.sansContact,
+        rdvPrevu: b.rdvPrevu,
+        boucles: [b],
+      });
+      continue;
+    }
+    g.boucles.push(b);
+    if (RANG[b.urgence] < RANG[g.urgence]) g.urgence = b.urgence;
+    g.retardMax = Math.max(g.retardMax, b.retardJours);
+    g.sansContact = g.sansContact || !!b.sansContact;
+    if (b.rdvPrevu && (!g.rdvPrevu || b.rdvPrevu < g.rdvPrevu)) g.rdvPrevu = b.rdvPrevu;
+  }
+  return [...groupes.values()].sort(
+    (a, b) => RANG[a.urgence] - RANG[b.urgence] || b.retardMax - a.retardMax || a.patient.localeCompare(b.patient),
+  );
+}

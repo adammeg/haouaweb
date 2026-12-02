@@ -16,8 +16,7 @@ const PAGES = [
   { href: "/a-traiter", label: "À traiter (boucles ouvertes)" },
   { href: "/dossier", label: "Dossiers patientes" },
   { href: "/dashboard", label: "Tableau de bord" },
-  { href: "/pma", label: "PMA / FIV" },
-  { href: "/assist", label: "Hawae" },
+  { href: "/assist", label: "Hawae Assist" },
 ];
 const SECRETARY_PAGES = ["/salle-attente", "/agenda", "/rappels", "/settings"];
 

@@ -123,10 +123,10 @@ export function BridgeClient() {
         </div>
       </section>
 
-      <div className="rounded-xl bg-[var(--teal-pale)]/40 p-4 text-xs">
-        <strong>Mapping :</strong>{" "}
-        {ECHO_FIELD_MAP.map((f) => f.source + "→" + f.target).join(" · ")}
-      </div>
+      <details className="rounded-xl bg-[var(--teal-pale)]/40 p-4 text-xs">
+        <summary className="cursor-pointer font-semibold">Détails techniques : correspondance des champs</summary>
+        <p className="mt-2">{ECHO_FIELD_MAP.map((f) => f.source + " → " + f.target).join(" · ")}</p>
+      </details>
 
       {msg ? <p className="text-sm font-semibold text-[var(--accent-texte)]">{msg}</p> : null}
     </div>

@@ -26,6 +26,7 @@ import {
 import { buildClinicalSummary } from "@/lib/partogram/summary";
 import { exportPartogramPdf } from "@/lib/partogram/pdf";
 import { Trash } from "lucide-react";
+import { confirmer } from "@/components/ui/dialogue";
 
 export type PartogramPanelProps = {
   embedded?: boolean;
@@ -92,7 +93,27 @@ export function PartogramPanel({
     };
   });
 
-  const [referentiel, setReferentiel] = useState<ReferentielPartogramme>("classique");
+  // Référentiel choisi par le médecin (décision du 02/12/2026 : les deux restent proposés, aucun n'est imposé) ;
+  // dernier choix mémorisé sur ce poste.
+  const [referentiel, setReferentielEtat] = useState<ReferentielPartogramme | null>(null);
+  useEffect(() => {
+    try {
+      const r = localStorage.getItem("hawae:parto-referentiel");
+      if (r === "classique" || r === "oms2018") setReferentielEtat((v) => v ?? r);
+    } catch {
+      /* stockage indisponible : le choix est demandé */
+    }
+  }, []);
+  const setReferentiel = (r: ReferentielPartogramme) => {
+    setReferentielEtat(r);
+    try {
+      localStorage.setItem("hawae:parto-referentiel", r);
+    } catch {
+      /* choix non mémorisé */
+    }
+  };
+  /** Référentiel effectif des calculs ; tant qu'aucun n'est choisi, la grille et les alertes ne sont pas affichées. */
+  const refEff: ReferentielPartogramme = referentiel ?? "classique";
   const [entryTime, setEntryTime] = useState(defaultTime);
   const [eDil, setEDil] = useState("");
   const [eDesc, setEDesc] = useState("");
@@ -124,8 +145,8 @@ export function PartogramPanel({
 
   const canvasEntries = useMemo(() => pointsToCanvasEntries(points), [points]);
   const alerts = useMemo(
-    () => computeClinicalAlerts(points, { referentiel, parite: patient.parite }),
-    [points, referentiel, patient.parite],
+    () => computeClinicalAlerts(points, { referentiel: refEff, parite: patient.parite }),
+    [points, refEff, patient.parite],
   );
   const info = useMemo(() => {
     const strip = computeInfoStrip(canvasEntries);
@@ -149,7 +170,7 @@ export function PartogramPanel({
       termeSa: patient.terme,
       patientAge: patient.age,
       parite: patient.parite,
-      referentiel,
+      referentiel: referentiel ?? undefined,
       praticien: patient.praticien,
       dossierId: patient.dossierId,
       points,
@@ -174,9 +195,9 @@ export function PartogramPanel({
       canvas,
       canvasEntries,
       wrapRef.current?.clientWidth,
-      referentiel,
+      refEff,
     );
-  }, [canvasEntries, referentiel]);
+  }, [canvasEntries, refEff]);
 
   useEffect(() => {
     redraw();
@@ -258,8 +279,8 @@ export function PartogramPanel({
     setEntryTime(defaultTime());
   }
 
-  function removePoint(id: string) {
-    if (!confirm("Supprimer cette observation ?")) return;
+  async function removePoint(id: string) {
+    if (!(await confirmer("Supprimer cette observation ?", { titre: "Supprimer l’observation", libelleOk: "Supprimer", danger: true }))) return;
     setPoints((prev) => prev.filter((p) => p.id !== id));
   }
 
@@ -289,8 +310,8 @@ export function PartogramPanel({
     setReferentiel(s.referentiel ?? "classique");
   }
 
-  function resetAll() {
-    if (points.length && !confirm("Réinitialiser le partogramme ?")) return;
+  async function resetAll() {
+    if (points.length && !(await confirmer("Toutes les observations saisies seront effacées.", { titre: "Réinitialiser le partogramme", libelleOk: "Réinitialiser", danger: true }))) return;
     simStop();
     setPoints([]);
     setSummary(null);
@@ -303,7 +324,9 @@ export function PartogramPanel({
     setSimLabel("");
   }
 
-  function simStart(scenario: SimScenario) {
+  async function simStart(scenario: SimScenario) {
+    // La simulation efface la saisie en cours : confirmation (audit UX du 02/12/2026).
+    if (points.length && !(await confirmer("La simulation remplace les observations saisies.", { titre: "Lancer une simulation", libelleOk: "Lancer", danger: true }))) return;
     simStop();
     setPoints([]);
     if (!patient.debut) patchPatient("debut", defaultDebut());
@@ -457,11 +480,12 @@ export function PartogramPanel({
           </div>
           <div className="parto-field">
             <label htmlFor="parto-referentiel">Référentiel</label>
-            <select id="parto-referentiel" value={referentiel} onChange={(e) => setReferentiel(e.target.value as ReferentielPartogramme)}>
+            <select id="parto-referentiel" value={referentiel ?? ""} onChange={(e) => setReferentiel(e.target.value as ReferentielPartogramme)}>
+              {referentiel === null ? <option value="" disabled>— Choisir —</option> : null}
               <option value="classique">{REFERENTIELS_PARTOGRAMME.classique.libelle}</option>
               <option value="oms2018">{REFERENTIELS_PARTOGRAMME.oms2018.libelle}</option>
             </select>
-            <small className="parto-ref-source">{REFERENTIELS_PARTOGRAMME[referentiel].source}</small>
+            <small className="parto-ref-source">{referentiel ? REFERENTIELS_PARTOGRAMME[referentiel].source : "Choisissez le référentiel avant la saisie."}</small>
           </div>
           <div className="parto-field">
             <label htmlFor="parto-parite">Parité</label>
@@ -504,6 +528,21 @@ export function PartogramPanel({
         </div>
       </section>
 
+      {referentiel === null ? (
+        <section className="parto-choix-ref" aria-labelledby="parto-choix-titre">
+          <h2 id="parto-choix-titre">Choisissez le référentiel du partogramme</h2>
+          <p>Les deux sont proposés ; votre choix est mémorisé sur ce poste et reste modifiable à tout moment.</p>
+          <div className="parto-choix-options">
+            {(Object.keys(REFERENTIELS_PARTOGRAMME) as ReferentielPartogramme[]).map((r) => (
+              <button key={r} type="button" onClick={() => setReferentiel(r)}>
+                <strong>{REFERENTIELS_PARTOGRAMME[r].libelle}</strong>
+                <span>{REFERENTIELS_PARTOGRAMME[r].source}</span>
+              </button>
+            ))}
+          </div>
+        </section>
+      ) : (
+      <>
       {canvasEntries.length > 0 ? (
         <div className="parto-alerts">
           {alerts.map((a, i) => (
@@ -571,8 +610,9 @@ export function PartogramPanel({
         </div>
 
         <div className="flex flex-col gap-4">
-          <div className="parto-card parto-no-print">
-            <h3>Mode simulation</h3>
+          <details className="parto-card parto-no-print">
+            <summary><h3 style={{ display: "inline" }}>Enseignement : simulation</h3></summary>
+            <p className="parto-sim-note">Courbes fictives pour la formation ; elles remplacent la saisie en cours.</p>
             <div className="parto-sim-btns">
               <button
                 type="button"
@@ -610,7 +650,7 @@ export function PartogramPanel({
                 </label>
               ))}
             </div>
-          </div>
+          </details>
 
           <div className="parto-card parto-no-print">
             <h3>Nouvelle observation</h3>
@@ -843,8 +883,8 @@ export function PartogramPanel({
                     <button
                       type="button"
                       className="text-xs text-red-600"
-                      onClick={() => {
-                        if (confirm("Supprimer ?")) deletePartogram(s.id);
+                      onClick={async () => {
+                        if (await confirmer("Supprimer ce partogramme enregistré ?", { titre: "Supprimer le partogramme", libelleOk: "Supprimer", danger: true })) deletePartogram(s.id);
                       }}
                     >
                       Supprimer
@@ -856,6 +896,8 @@ export function PartogramPanel({
           ) : null}
         </div>
       </div>
+      </>
+      )}
     </div>
   );
 }

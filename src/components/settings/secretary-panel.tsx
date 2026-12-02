@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import { confirmer } from "@/components/ui/dialogue";
 
 type Secretary = { id: string; name: string; email: string; active?: boolean; createdAt: string };
 
@@ -33,7 +34,7 @@ export function SecretaryPanel() {
     await load();
   }
   async function remove(row: Secretary) {
-    if (!window.confirm(`Supprimer définitivement le compte de ${row.name} ?`)) return;
+    if (!(await confirmer(`Supprimer définitivement le compte de ${row.name} ?`, { titre: "Supprimer le compte", libelleOk: "Supprimer", danger: true }))) return;
     await fetch(`/api/secretaries?id=${encodeURIComponent(row.id)}`, { method: "DELETE" }); await load();
   }
   return (

@@ -16,6 +16,7 @@ import { registerArrival } from "@/lib/waiting-room/register-arrival";
 import { motifFromRdvType } from "@/lib/waiting-room/rdv-motif";
 import { todayIso } from "@/lib/waiting-room/utils";
 import { Check, DoorOpen, X } from "lucide-react";
+import { confirmer } from "@/components/ui/dialogue";
 
 type Props = {
   onToast: (msg: string, ok: boolean) => void;
@@ -157,9 +158,9 @@ export function WaitingRoomRdvSidebar({ onToast }: Props) {
                   className="rdv-item-del"
                   title="Supprimer"
                   aria-label="Supprimer le rendez-vous"
-                  onClick={(e) => {
+                  onClick={async (e) => {
                     e.stopPropagation();
-                    if (confirm("Supprimer ce RDV ?")) deleteRdv(r.id);
+                    if (await confirmer("Supprimer ce rendez-vous ?", { titre: "Supprimer le rendez-vous", libelleOk: "Supprimer", danger: true })) deleteRdv(r.id);
                   }}
                 >
                   <X className="ds-ico" aria-hidden />

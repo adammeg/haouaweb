@@ -5,6 +5,7 @@ import {
   downloadCabinetBackup,
   importCabinetBackup,
 } from "@/lib/backup/cabinet-backup";
+import { confirmer } from "@/components/ui/dialogue";
 
 export function BackupModal({
   open,
@@ -28,14 +29,15 @@ export function BackupModal({
     const file = e.target.files?.[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = () => {
+    reader.onload = async () => {
       try {
         const data = JSON.parse(String(reader.result));
         const count = Object.keys(data.patients ?? {}).length;
         if (
-          !confirm(
+          !(await confirmer(
             `Importer ${count} dossier${count > 1 ? "s" : ""} ?\n\nLes dossiers existants avec le même ID seront écrasés.`,
-          )
+            { titre: "Importer une sauvegarde", libelleOk: "Importer", danger: true },
+          ))
         ) {
           return;
         }

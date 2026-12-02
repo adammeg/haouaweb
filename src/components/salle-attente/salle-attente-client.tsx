@@ -22,7 +22,7 @@ import { registerArrival } from "@/lib/waiting-room/register-arrival";
 import { NewPatientModal } from "@/components/patient/new-patient-modal";
 import { WaitingRoomAgendaPane } from "@/components/salle-attente/waiting-room-agenda-pane";
 import { WaitingRoomRdvSidebar } from "@/components/salle-attente/waiting-room-rdv-sidebar";
-import { Armchair, CalendarDays, Check, DoorOpen, FolderOpen, LayoutDashboard, X, Zap } from "lucide-react";
+import { Armchair, CalendarDays, Check, DoorOpen, FolderOpen, X, Zap } from "lucide-react";
 
 const STATUS_LABELS: Record<WaitingStatus, string> = {
   waiting: "En attente",
@@ -483,7 +483,7 @@ export function SalleAttenteClient() {
           </div>
 
           <div className="wr-sidebar-card">
-            <div className="wr-sidebar-title"><Zap className="ds-ico" aria-hidden /> Actions rapides</div>
+            <div className="wr-sidebar-title"><Zap className="ds-ico" aria-hidden /> Dossiers</div>
             <div className="wr-sidebar-actions">
               <button
                 type="button"
@@ -498,13 +498,6 @@ export function SalleAttenteClient() {
                 onClick={openActiveDossier}
               >
                 <FolderOpen className="ds-ico" aria-hidden /> Accéder au dossier actif
-              </button>
-              <button
-                type="button"
-                className="wr-action-btn sec"
-                onClick={() => router.push("/dashboard")}
-              >
-                <LayoutDashboard className="ds-ico" aria-hidden /> Voir le dashboard
               </button>
             </div>
           </div>

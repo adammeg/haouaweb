@@ -16,6 +16,7 @@ import { EMPTY_PATIENTS_MAP } from "@/lib/empty-stable";
 import { getPatientDisplayName } from "@/lib/patient-utils";
 import { X } from "lucide-react";
 import { IconeEmoji } from "@/components/ui/icone-emoji";
+import { confirmer } from "@/components/ui/dialogue";
 
 const TYPES: RdvType[] = [
   "consultation",
@@ -160,9 +161,9 @@ export function RdvModal(props: RdvModalProps) {
     onClose();
   }
 
-  function onDelete() {
+  async function onDelete() {
     if (mode !== "edit") return;
-    if (!confirm("Supprimer ce rendez-vous ?")) return;
+    if (!(await confirmer("Supprimer ce rendez-vous ?", { titre: "Supprimer le rendez-vous", libelleOk: "Supprimer", danger: true }))) return;
     removeRdv(props.rdv.id);
     onClose();
   }

@@ -20,9 +20,12 @@ import { X } from "lucide-react";
 export function RappelModal({
   open,
   onClose,
+  initial,
 }: {
   open: boolean;
   onClose: () => void;
+  /** Valeurs proposées à l'ouverture (depuis « À traiter », audit UX du 02/12/2026) ; toutes restent modifiables. */
+  initial?: { desc?: string; urgence?: RappelUrgence; cat?: RappelCat; patient?: string };
 }) {
   const addRappel = useRappelsStore((s) => s.addRappel);
   const patientsMap = useHawaeStore((s) => {
@@ -53,12 +56,14 @@ export function RappelModal({
 
   useEffect(() => {
     if (!open) return;
-    setDesc("");
+    setDesc(initial?.desc ?? "");
     setDate(tomorrowISO);
-    setUrgence("medium");
-    setCat("autre");
-    setPatient("");
+    setUrgence(initial?.urgence ?? "medium");
+    setCat(initial?.cat ?? "autre");
+    setPatient(initial?.patient ?? "");
     setError(null);
+    // Valeurs relues à chaque ouverture seulement.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, tomorrowISO]);
 
   useEffect(() => {

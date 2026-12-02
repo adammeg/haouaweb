@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { prochaineAction, progressionEpisode } from "@/lib/workflow/progression";
 import type { ConsultationEntry, PatientSnapshot } from "@/types/domain";
 import { computeCompleteness } from "@/lib/patient-utils";
@@ -89,6 +89,8 @@ function SaveState({ saving }: { saving: boolean }) {
 export function PatientBanner(p: Props) {
   const { draft } = p;
   const menu = useRef<HTMLDetailsElement>(null);
+  // Téléphone : bandeau compact par défaut (nom, allergies, terme, alertes), déplié au toucher (audit UX du 02/12/2026).
+  const [deplie, setDeplie] = useState(false);
   const allergies = knownAllergies(draft, p.history);
   // Tant que deux groupes contradictoires n'ont pas été tranchés, aucun des deux n'est affiché seul.
   const groupConflict = draft.socleMigrated
@@ -125,7 +127,7 @@ export function PatientBanner(p: Props) {
   };
 
   return (
-    <section className="patient-banner" aria-label="Patiente">
+    <section className="patient-banner" aria-label="Patiente" data-compact={deplie ? "false" : "true"}>
       <button type="button" className="pb-back" onClick={p.onClose}>
         <span aria-hidden>‹</span> Patientes
       </button>
@@ -135,7 +137,7 @@ export function PatientBanner(p: Props) {
           <p>{buildPatientSubtitle(draft)}</p>
         </div>
         <dl className="pb-facts">
-          <div className={allergies ? "alert" : ""}>
+          <div className={`pb-fact-cle${allergies ? " alert" : ""}`}>
             <dt>Allergies</dt>
             <dd>
               {allergies ? allergies.text : "Non renseignées"}
@@ -145,7 +147,7 @@ export function PatientBanner(p: Props) {
             </dd>
           </div>
           {draft.specialite === "obst" && draft.o_terme ? (
-            <div>
+            <div className="pb-fact-cle">
               <dt>Terme</dt>
               <dd>{draft.o_terme}</dd>
             </div>
@@ -186,6 +188,9 @@ export function PatientBanner(p: Props) {
           </details>
         </div>
       </div>
+      <button type="button" className="pb-deplier" aria-expanded={deplie} onClick={() => setDeplie(!deplie)}>
+        {deplie ? "Moins de détails" : "Plus de détails (parcours, traitements, sauvegarde)"}
+      </button>
       <EpisodeEnCours draft={draft} history={p.history} />
       <div className="pb-foot">
         <SaveState saving={p.saving} />

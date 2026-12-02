@@ -2,13 +2,14 @@
 
 import { useMemo, useState, type ReactNode } from "react";
 import type { NavItem } from "./nav-types";
-import { Activity, BookOpen, Calculator, FileCheck, Files, ScanLine, Settings, TrendingUp } from "lucide-react";
+import { Activity, BookOpen, Calculator, FileCheck, Files, ScanLine, Settings, Sparkles, TrendingUp } from "lucide-react";
 
 export const TOOL_GROUPS: { id: string; label: string; items: NavItem[] }[] = [
   {
     id: "clinique",
     label: "Clinique",
     items: [
+      { href: "/assist", label: "Hawae Assist", sub: "Scores et analyse IA", icon: Sparkles },
       { href: "/scores", label: "Scores cliniques", sub: "Bishop, Manning…", icon: Calculator },
       { href: "/partogramme", label: "Partogramme", sub: "Travail & dilatation", icon: Activity },
       { href: "/certificats", label: "Certificats", sub: "PDF médicaux", icon: FileCheck },
@@ -21,7 +22,7 @@ export const TOOL_GROUPS: { id: string; label: string; items: NavItem[] }[] = [
     id: "archives",
     label: "Archives",
     items: [
-      { href: "/documents", label: "Documents", sub: "Galerie & backup", icon: Files },
+      { href: "/documents", label: "Documents", sub: "Galerie & sauvegarde", icon: Files },
       { href: "/settings", label: "Paramètres", sub: "Profil & préférences", icon: Settings },
     ],
   },

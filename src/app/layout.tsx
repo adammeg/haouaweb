@@ -5,6 +5,7 @@ import "@/styles/ux.css";
 import "@/styles/design-system.css";
 import "@/styles/assist-poste.css";
 import { PwaRegister } from "@/components/pwa/pwa-register";
+import { DialogueHote } from "@/components/ui/dialogue";
 import { VoiceAssistant } from "@/components/voice/voice-assistant";
 import { getSession } from "@/lib/auth/session";
 
@@ -61,6 +62,7 @@ export default async function RootLayout({
         className={`${display.variable} ${arabic.variable} font-sans antialiased`}
       >
         <PwaRegister />
+        <DialogueHote />
         {children}
         <VoiceAssistant
           key={session ? `${session.sub}:${session.role}` : "guest"}
