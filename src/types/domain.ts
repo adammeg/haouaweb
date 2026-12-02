@@ -661,6 +661,12 @@ export type ExamenPrescrit = {
   annuleLe?: string;
 };
 
+/**
+ * Conclusion obligatoire d'une consultation terminée (02/12/2026) : diagnostic posé, ou attente d'un complément
+ * (texte libre). Rappelée en tête du dossier à la consultation suivante.
+ */
+export type ClotureConsultation = { statut: "diagnostic" | "attente"; texte: string; le: string };
+
 /** Clôture de l'épisode de grossesse. */
 export type ClotureGrossesse = { date: string; issue: string; resume?: string; le: string };
 
@@ -732,6 +738,8 @@ export interface ConsultationEntry {
   symptomes: string;
   terme?: string;
   data: PatientSnapshot;
+  /** Présente quand la consultation a été terminée par « Terminer la consultation ». */
+  cloture?: ClotureConsultation;
 }
 
 export interface OrdoSuggestion {

@@ -3,6 +3,7 @@ import { persist, createJSONStorage } from "zustand/middleware";
 import { createDoctorScopedStorage } from "@/lib/storage/doctor-scoped-storage";
 import { nanoid } from "nanoid";
 import type {
+  ClotureConsultation,
   ConsultationEntry,
   PatientSnapshot,
   SuiviBoucle,
@@ -84,6 +85,8 @@ export interface HawaeState {
   saveDraft: () => void;
 
   startNewConsultation: () => void;
+  /** Archive la consultation avec sa conclusion (même vide) et prépare la suivante. */
+  cloturerConsultation: (cloture: Omit<ClotureConsultation, "le">) => void;
   pushConsultationSnapshot: () => void;
   loadConsultation: (consultId: string) => void;
   deleteConsultation: (consultId: string) => void;
@@ -128,7 +131,52 @@ function emptyDraft(id: string): PatientSnapshot {
 
 export const useHawaeStore = create<HawaeState>()(
   persist(
-    (set, get) => ({
+    (set, get) => {
+      /** Range la consultation en cours dans l'historique (si `archiver`) et ouvre une consultation vierge. */
+      const archiverEtRepartir = (archiver: boolean, cloture?: ClotureConsultation) => {
+        const uid = get().currentUserId;
+        const id = get().currentPatientId;
+        const draft = get().draft;
+        if (!uid || !id || !draft) return;
+
+        if (archiver) {
+          const hist = { ...(get().historyByUser[uid] ?? {}) };
+          const list = [...(hist[id] ?? [])];
+          list.unshift({
+            id: `c_${Date.now()}`,
+            date: new Date().toISOString(),
+            specialite: (draft.specialite as Specialty) || "",
+            motif: draft.motif?.trim() || "Consultation",
+            symptomes: draft.symptomes?.trim() || "",
+            terme: draft.o_terme,
+            data: { ...draft },
+            ...(cloture ? { cloture } : {}),
+          });
+          hist[id] = list;
+          set({ historyByUser: { ...get().historyByUser, [uid]: hist } });
+        }
+
+        const identity = extractIdentitySnapshot(draft);
+        set({
+          draft: {
+            ...emptyDraft(id),
+            ...identity,
+            id,
+            specialite: (draft.specialite as Specialty) || "",
+            ...emptyConsultFields(),
+            // Les résultats datés restent connus : leur valeur la plus récente reste dans le dossier.
+            ...projectLatest(draft.examens ?? []),
+            hawaeIaHistory: draft.hawaeIaHistory,
+            ordonnanceLines: draft.ordonnanceLines,
+            ordonnanceNote: draft.ordonnanceNote,
+            ordonnanceValidite: draft.ordonnanceValidite,
+            // Contacts et reports notés dans « À traiter » (02/12/2026) : ils suivent la patiente, pas la consultation.
+            suiviBoucles: draft.suiviBoucles,
+          } as PatientSnapshot,
+        });
+      };
+
+      return {
       users: [
         {
           id: "user_default",
@@ -325,51 +373,19 @@ export const useHawaeStore = create<HawaeState>()(
       },
 
       startNewConsultation: () => {
-        const uid = get().currentUserId;
-        const id = get().currentPatientId;
         const draft = get().draft;
-        if (!uid || !id || !draft) return;
-
+        if (!draft) return;
         const hasContent =
           Boolean(draft.motif?.trim()) ||
           Boolean(draft.symptomes?.trim()) ||
           Boolean(draft.o_terme?.trim()) ||
           Boolean(draft.o_gest?.trim());
+        archiverEtRepartir(hasContent);
+      },
 
-        if (hasContent) {
-          const hist = { ...(get().historyByUser[uid] ?? {}) };
-          const list = [...(hist[id] ?? [])];
-          list.unshift({
-            id: `c_${Date.now()}`,
-            date: new Date().toISOString(),
-            specialite: (draft.specialite as Specialty) || "",
-            motif: draft.motif?.trim() || "Consultation",
-            symptomes: draft.symptomes?.trim() || "",
-            terme: draft.o_terme,
-            data: { ...draft },
-          });
-          hist[id] = list;
-          set({ historyByUser: { ...get().historyByUser, [uid]: hist } });
-        }
-
-        const identity = extractIdentitySnapshot(draft);
-        set({
-          draft: {
-            ...emptyDraft(id),
-            ...identity,
-            id,
-            specialite: (draft.specialite as Specialty) || "",
-            ...emptyConsultFields(),
-            // Les résultats datés restent connus : leur valeur la plus récente reste dans le dossier.
-            ...projectLatest(draft.examens ?? []),
-            hawaeIaHistory: draft.hawaeIaHistory,
-            ordonnanceLines: draft.ordonnanceLines,
-            ordonnanceNote: draft.ordonnanceNote,
-            ordonnanceValidite: draft.ordonnanceValidite,
-            // Contacts et reports notés dans « À traiter » (02/12/2026) : ils suivent la patiente, pas la consultation.
-            suiviBoucles: draft.suiviBoucles,
-          } as PatientSnapshot,
-        });
+      cloturerConsultation: (cloture) => {
+        // Une consultation terminée est toujours archivée, même sans motif : sa conclusion doit rester visible.
+        archiverEtRepartir(true, { ...cloture, texte: cloture.texte.trim(), le: new Date().toISOString() });
       },
 
       pushConsultationSnapshot: () => {
@@ -421,7 +437,8 @@ export const useHawaeStore = create<HawaeState>()(
         hist[id] = (hist[id] ?? []).filter((c) => c.id !== consultId);
         set({ historyByUser: { ...get().historyByUser, [uid]: hist } });
       },
-    }),
+      };
+    },
     {
       name: "hawae-md-v1",
       storage: createJSONStorage(() => createDoctorScopedStorage()),

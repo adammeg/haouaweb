@@ -101,6 +101,12 @@ export function DossierHistoriqueTab({
             <p className="mt-1 line-clamp-3 text-xs text-[var(--muted)]">
               {c.symptomes || "—"}
             </p>
+            {c.cloture ? (
+              <p className="mt-2 text-xs text-[var(--ink)]">
+                <strong>{c.cloture.statut === "attente" ? "En attente : " : "Diagnostic : "}</strong>
+                {c.cloture.texte}
+              </p>
+            ) : null}
             <div className="mt-3 flex flex-wrap gap-2">
               <button
                 type="button"

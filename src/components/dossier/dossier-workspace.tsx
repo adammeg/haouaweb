@@ -10,6 +10,7 @@ import {
   EMPTY_PATIENTS_MAP,
 } from "@/lib/empty-stable";
 import { CrOpModal } from "@/components/dossier/cr-op-modal";
+import { ClotureConsultationModal } from "@/components/dossier/cloture-consultation-modal";
 import { OrdonnanceModal } from "@/components/ordo/ordonnance-modal";
 import { practitionerDisplayName, usePractitionerStore } from "@/stores/practitioner-store";
 import { DossierFormView } from "@/components/dossier/dossier-form-view";
@@ -36,6 +37,7 @@ export function DossierWorkspace() {
     "idle",
   );
   const [newPatientModal, setNewPatientModal] = useState(false);
+  const [clotureOpen, setClotureOpen] = useState(false);
 
   const patientsMap = useHawaeStore((s) => {
     const id = s.currentUserId;
@@ -57,6 +59,7 @@ export function DossierWorkspace() {
   const patchDraft = useHawaeStore((s) => s.patchDraft);
   const saveDraft = useHawaeStore((s) => s.saveDraft);
   const startNewConsultation = useHawaeStore((s) => s.startNewConsultation);
+  const cloturerConsultation = useHawaeStore((s) => s.cloturerConsultation);
   const loadConsultation = useHawaeStore((s) => s.loadConsultation);
   const deleteConsultation = useHawaeStore((s) => s.deleteConsultation);
   const setSidebarSpecFilter = useHawaeStore((s) => s.setSidebarSpecFilter);
@@ -195,6 +198,7 @@ export function DossierWorkspace() {
             closePatient();
             setTab("anamnese");
           }}
+          onTerminer={() => setClotureOpen(true)}
           onNewConsultation={() => startNewConsultation()}
           history={history}
           onLoadConsultation={loadConsultation}
@@ -204,6 +208,19 @@ export function DossierWorkspace() {
           onOpenCrOp={() => setCrOpOpen(true)}
         />
       ) : null}
+
+      <ClotureConsultationModal
+        open={clotureOpen}
+        onClose={() => setClotureOpen(false)}
+        onConfirm={(c) => {
+          // Archive la consultation avec sa conclusion, enregistre la consultation vierge suivante, retour à la liste.
+          cloturerConsultation(c);
+          saveDraft();
+          setClotureOpen(false);
+          closePatient();
+          setTab("anamnese");
+        }}
+      />
 
       <NewPatientModal
         open={newPatientModal}

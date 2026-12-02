@@ -49,6 +49,7 @@ type Props = {
   onField: (p: Record<string, string | undefined>) => void;
   patchDraft: (p: Partial<PatientSnapshot>) => void;
   onClose: () => void;
+  onTerminer: () => void;
   onNewConsultation: () => void;
   history: ConsultationEntry[];
   onLoadConsultation: (id: string) => void;
@@ -65,6 +66,7 @@ export function DossierFormView({
   onField,
   patchDraft,
   onClose,
+  onTerminer,
   onNewConsultation,
   history,
   onLoadConsultation,
@@ -178,6 +180,7 @@ export function DossierFormView({
             saving={saveStatus === "saving"}
             pdfBusy={pdfBusy}
             onClose={onClose}
+            onTerminer={onTerminer}
             onNewConsultation={onNewConsultation}
             onOrdonnance={onOpenOrdonnance}
             onCrOp={onOpenCrOp}

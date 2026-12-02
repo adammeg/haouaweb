@@ -51,12 +51,29 @@ function EpisodeEnCours({ draft, history }: { draft: PatientSnapshot; history: C
   );
 }
 
+/** Conclusion de la dernière consultation terminée, rappelée à la suivante (02/12/2026). */
+function DerniereConclusion({ history }: { history: ConsultationEntry[] }) {
+  const c = history.find((h) => h.cloture);
+  if (!c?.cloture) return null;
+  const date = new Date(c.cloture.le).toLocaleDateString("fr-FR");
+  const attente = c.cloture.statut === "attente";
+  return (
+    <p className={`pb-derniere${attente ? " attente" : ""}`}>
+      <span className="pb-derniere-tag">
+        {attente ? "En attente de complément" : "Dernier diagnostic"} · consultation du {date}
+      </span>
+      {c.cloture.texte}
+    </p>
+  );
+}
+
 type Props = {
   draft: PatientSnapshot;
   history: ConsultationEntry[];
   saving: boolean;
   pdfBusy: boolean;
   onClose: () => void;
+  onTerminer: () => void;
   onNewConsultation: () => void;
   onOrdonnance?: () => void;
   onCrOp?: () => void;
@@ -166,6 +183,9 @@ export function PatientBanner(p: Props) {
           ) : null}
         </dl>
         <div className="pb-actions">
+          <button type="button" className="pb-btn" onClick={p.onTerminer}>
+            Terminer la consultation
+          </button>
           {p.onOrdonnance ? (
             <button type="button" className="pb-btn primary" onClick={p.onOrdonnance}>
               Ordonnance
@@ -191,6 +211,7 @@ export function PatientBanner(p: Props) {
       <button type="button" className="pb-deplier" aria-expanded={deplie} onClick={() => setDeplie(!deplie)}>
         {deplie ? "Moins de détails" : "Plus de détails (parcours, traitements, sauvegarde)"}
       </button>
+      <DerniereConclusion history={p.history} />
       <EpisodeEnCours draft={draft} history={p.history} />
       <div className="pb-foot">
         <SaveState saving={p.saving} />

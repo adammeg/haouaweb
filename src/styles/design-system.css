@@ -524,6 +524,27 @@ input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 4px var(--ds-focus
 .dlg-btn.primaire { background: var(--teal); border-color: var(--teal); color: #fff; }
 .dlg-btn.danger { background: #b42318; border-color: #b42318; color: #fff; }
 @media (prefers-reduced-motion: reduce) { .dlg[open] { animation: none; } }
+/* Terminer la consultation (02/12/2026) */
+.dlg-cloture { width: min(520px, calc(100vw - 32px)); }
+.cloture-choix { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; }
+.cloture-choix label { display: flex; gap: 10px; align-items: flex-start; padding: 12px; border: 1px solid var(--ds-hairline-strong); border-radius: var(--ds-r-s); cursor: pointer; }
+.cloture-choix label.actif { border-color: var(--teal); box-shadow: 0 0 0 1px var(--teal); }
+.dlg .cloture-choix input { min-height: 0; margin: 3px 0 0; padding: 0; accent-color: var(--teal); box-shadow: none; }
+.cloture-choix span { display: grid; gap: 2px; }
+.cloture-choix strong { font-size: 14px; }
+.cloture-choix small { font-size: 13px; color: var(--ink-mid); }
+.cloture-texte { display: grid; gap: 6px; font-size: 13px; font-weight: 600; }
+.cloture-texte textarea { padding: 10px 12px; border-radius: var(--ds-r-s); border: 1px solid var(--ds-hairline-strong); background: var(--surface-raised); color: var(--ink); font: inherit; font-weight: 400; font-size: 14px; resize: vertical; }
+.cloture-texte textarea:focus { outline: none; border-color: var(--teal-light); box-shadow: 0 0 0 3px var(--ds-focus); }
+.cloture-texte textarea[aria-invalid="true"] { border-color: #b42318; }
+.dlg p.cloture-erreur { color: #b42318; font-weight: 600; }
+[data-theme="dark"] .dlg p.cloture-erreur { color: #fca5a5; }
+/* Rappel de la consultation précédente dans le bandeau patiente */
+.pb-derniere { margin: 10px 0 0; padding: 8px 12px; border-radius: var(--ds-r-s); border-left: 3px solid var(--teal); background: rgb(13 110 110 / 0.07); font-size: 13px; line-height: 1.45; color: var(--ink); white-space: pre-line; }
+.pb-derniere.attente { border-left-color: #c2410c; background: #fff7ed; }
+[data-theme="dark"] .pb-derniere { background: rgb(13 110 110 / 0.18); }
+[data-theme="dark"] .pb-derniere.attente { background: rgb(234 88 12 / 0.14); }
+.pb-derniere-tag { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: var(--ink-mid); white-space: normal; }
 
 /* L'îlot Assist ne recouvre pas une fenêtre modale ouverte (boutons masqués en bas à droite). */
 body:has([role="dialog"][aria-modal="true"], dialog[open]) .assist-island-wrap { display: none; }
