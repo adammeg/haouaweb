@@ -314,5 +314,14 @@ Lot 3, vérifié dans le navigateur sur dossiers fictifs :
   (`src/components/ui/dialogue.tsx`), suppressions en rouge, Annuler toujours disponible ; l'îlot Assist se masque
   pendant une fenêtre modale.
 
-Non vérifié dans le navigateur : console admin et panneau secrétaire (confirmations remplacées dans le code), import de
-sauvegarde, PMA (messages d'erreur remplacés dans le code).
+Vérifié ensuite dans le navigateur (02/12/2026), réponses du serveur simulées avec des données fictives (base
+injoignable en démonstration) :
+- Import de sauvegarde : confirmation ; « Annuler » ne change rien, « Importer » ajoute le dossier et ferme la fenêtre.
+- PMA : erreur d'analyse et confirmation de réinitialisation dans la boîte de l'application ; titres corrigés
+  (« Action impossible », « Information manquante » au lieu de « Information »).
+- Panneau secrétaire : suppression envoyée seulement après confirmation ; ajout de compte envoyé normalement.
+- Console admin : suppression d'un médecin, d'une clinique et d'un protocole confirmée ; « Annuler » n'envoie rien ;
+  les onglets fonctionnent toujours.
+
+Constat restant : la console admin affiche le code brut « db_error » quand la base est injoignable (message à
+formuler en clair).

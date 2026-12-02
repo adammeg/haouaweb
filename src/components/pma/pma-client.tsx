@@ -135,11 +135,11 @@ export function PmaClient({ patientId: boundPatientId, embedded = false }: PmaCl
 
   async function runAnalysis() {
     if (!patientId) {
-      void informer(embedded ? "Enregistrez la fiche patiente avant l'analyse PMA." : "Choisissez une patiente.");
+      void informer(embedded ? "Enregistrez la fiche patiente avant l'analyse PMA." : "Choisissez une patiente.", "Information manquante");
       return;
     }
     if (profile.age == null) {
-      void informer("L'âge est obligatoire pour l'analyse.");
+      void informer("L'âge est obligatoire pour l'analyse.", "Information manquante");
       return;
     }
     setAnalyzing(true);
@@ -148,7 +148,7 @@ export function PmaClient({ patientId: boundPatientId, embedded = false }: PmaCl
       const result = await pmaApi.analyze(patientId, profile);
       setAnalysis(result);
     } catch {
-      void informer("Erreur lors de l'analyse. Vérifiez la connexion.");
+      void informer("Erreur lors de l'analyse. Vérifiez la connexion.", "Action impossible");
     } finally {
       setAnalyzing(false);
     }
@@ -161,7 +161,7 @@ export function PmaClient({ patientId: boundPatientId, embedded = false }: PmaCl
       setAnalysis(next);
       setSection("calendrier");
     } catch {
-      void informer("Impossible de mettre à jour le protocole.");
+      void informer("Impossible de mettre à jour le protocole.", "Action impossible");
     }
   }
 
@@ -175,13 +175,13 @@ export function PmaClient({ patientId: boundPatientId, embedded = false }: PmaCl
       else setProfile(EMPTY_IVF_PROFILE);
       setAnalysis(null);
     } catch {
-      void informer("Erreur lors de la réinitialisation.");
+      void informer("Erreur lors de la réinitialisation.", "Action impossible");
     }
   }
 
   async function saveCycle() {
     if (!patientId || !patient || !analysis || !selectedProto) {
-      void informer("Analysez et sélectionnez un protocole avant d'enregistrer le cycle.");
+      void informer("Analysez et sélectionnez un protocole avant d'enregistrer le cycle.", "Information manquante");
       return;
     }
     const pr: IvfProfile = {
@@ -202,7 +202,7 @@ export function PmaClient({ patientId: boundPatientId, embedded = false }: PmaCl
         : await pmaApi.listCycles();
       setCycles(list);
     } catch {
-      void informer("Erreur lors de l'enregistrement du cycle.");
+      void informer("Erreur lors de l'enregistrement du cycle.", "Action impossible");
     }
   }
 
@@ -219,7 +219,7 @@ export function PmaClient({ patientId: boundPatientId, embedded = false }: PmaCl
         setCycles(list);
       }
     } catch {
-      void informer("Erreur lors de la suppression.");
+      void informer("Erreur lors de la suppression.", "Action impossible");
     }
   }
 
