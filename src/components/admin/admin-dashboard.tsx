@@ -41,6 +41,24 @@ function PatientCountsView({ doctors, counts, clinics, periodDays, onPeriodChang
   </section>;
 }
 
+// Codes techniques renvoyés par les routes admin → message lisible (vérification UX du 02/12/2026).
+const MESSAGES_ERREUR: Record<string, string> = {
+  db_error: "La base de données est injoignable. Réessayez dans quelques instants.",
+  overview_failed: "Le chargement de la console a échoué. Réessayez.",
+  unauthorized: "Votre session a expiré. Reconnectez-vous.",
+  forbidden: "Accès refusé : ce compte n'est pas administrateur.",
+  not_app_admin: "Accès refusé : ce compte n'est pas administrateur.",
+  rate_limited: "Trop de requêtes. Patientez quelques secondes.",
+  cannot_delete_self: "Vous ne pouvez pas supprimer votre propre compte.",
+  cannot_disable_self: "Vous ne pouvez pas désactiver votre propre compte.",
+  missing_fields: "Des champs obligatoires sont vides.",
+  invalid_protocol: "Le protocole est incomplet ou invalide.",
+  not_found: "Élément introuvable : il a peut-être déjà été supprimé.",
+  not_found_or_builtin: "Ce protocole est intégré ou introuvable : il ne peut pas être modifié.",
+  not_found_or_protected: "Élément protégé ou introuvable.",
+};
+function lisible(code: string) { return MESSAGES_ERREUR[code] ?? code; }
+
 export function AdminDashboard({ adminName }: { adminName: string }) {
   const [tab, setTab] = useState<Tab>("overview");
   const [clinics, setClinics] = useState<ClinicRow[]>([]);
@@ -63,7 +81,7 @@ export function AdminDashboard({ adminName }: { adminName: string }) {
     setLoading(true); setErr(null);
     try {
       const [overviewRes, protocolRes, trainingRes] = await Promise.all([fetch(`/api/admin/overview?days=${periodDays}`), fetch("/api/admin/protocols"), fetch("/api/admin/training/stats")]);
-      const overview = await overviewRes.json(); if (!overviewRes.ok) throw new Error(overview.error || "overview_failed");
+      const overview = await overviewRes.json(); if (!overviewRes.ok) throw new Error(lisible(overview.error || "overview_failed"));
       setClinics(overview.clinics ?? []); setDoctors(overview.doctors ?? []); setMetrics(overview.metrics ?? null); setPatientMetrics(overview.patientMetrics ?? []);
       if (protocolRes.ok) { const data = await protocolRes.json(); setBuiltInProtocols(data.builtIn ?? []); setManagedProtocols(data.managed ?? []); }
       if (trainingRes.ok) { const data = await trainingRes.json(); setTrainingStats(data.stats ?? null); }
@@ -79,7 +97,7 @@ export function AdminDashboard({ adminName }: { adminName: string }) {
 
   async function mutate(url:string, init:RequestInit, success:string) {
     setErr(null); const res = await fetch(url, init); const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error || res.statusText); notify(success); await load(); return data;
+    if (!res.ok) throw new Error(lisible(data.error || res.statusText)); notify(success); await load(); return data;
   }
   async function setActive(id:string, active:boolean) { setBusyId(id); try { await mutate("/api/admin/overview",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({doctorId:id,active})},active?"Compte réactivé":"Compte désactivé"); } catch(e){setErr(e instanceof Error?e.message:"Erreur");} finally{setBusyId(null);} }
   async function createClinic() { if(!clinicName.trim())return; try { await mutate("/api/admin/overview",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:"clinic",name:clinicName})},"Clinique créée"); setClinicName(""); } catch(e){setErr(e instanceof Error?e.message:"Erreur");} }
