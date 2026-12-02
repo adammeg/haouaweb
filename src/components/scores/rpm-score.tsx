@@ -9,12 +9,18 @@ import {
   type RpmTest,
 } from "@/lib/scores/rpm";
 import { ScoreCriterion, ScoreInput, ScoreShell } from "./score-shell";
+import { ReprisDuDossier, useValeursDossier } from "./contexte-dossier";
 
 const SELECT_CLS =
   "w-full rounded-lg border border-[var(--border)] bg-white px-2.5 py-1.5 text-sm text-[var(--ink)] outline-none focus:border-[var(--teal)] sm:w-auto sm:min-w-[180px]";
 
 export function RPMScore() {
-  const [input, setInput] = useState<RPMInput>(RPM_DEFAULT);
+  const dossier = useValeursDossier();
+  const [repris] = useState(() => (dossier?.enceinte && dossier.sa ? ["terme (SA révolues)"] : []));
+  const [input, setInput] = useState<RPMInput>(() => ({
+    ...RPM_DEFAULT,
+    ...(dossier?.enceinte && dossier.sa ? { sa: dossier.sa } : {}),
+  }));
   const result = useMemo(() => calcRPM(input), [input]);
 
   function patch<K extends keyof RPMInput>(k: K, v: RPMInput[K]) {
@@ -28,6 +34,7 @@ export function RPMScore() {
       description="Rupture prématurée des membranes — conduite selon terme."
       result={result}
     >
+      <ReprisDuDossier champs={repris} />
       <ScoreCriterion label="Âge gestationnel (SA)">
         <ScoreInput value={input.sa} onChange={(v) => patch("sa", v)} min={0} max={42} />
       </ScoreCriterion>

@@ -49,6 +49,32 @@ export function findPatientByIdentity(
   );
 }
 
+const plier = (s: string) =>
+  s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+
+/**
+ * Dossiers existants proposés pendant la saisie d'une arrivée (audit UX du 02/12/2026, lot 2) : nom et prénom saisis
+ * sont cherchés au début des nom et prénom, sans accents ni casse. Rien n'est proposé avant 2 lettres.
+ */
+export function suggestionsArrivee(
+  patients: Record<string, PatientSnapshot>,
+  nom: string,
+  prenom: string,
+  max = 5,
+): PatientSnapshot[] {
+  const n = plier(nom);
+  const pr = plier(prenom);
+  if (n.length + pr.length < 2) return [];
+  return Object.values(patients)
+    .filter((p) => {
+      const pn = plier(p.nom ?? "");
+      const pp = plier(p.prenom ?? "");
+      return (!n || pn.startsWith(n)) && (!pr || pp.startsWith(pr));
+    })
+    .sort((a, b) => (a.nom ?? "").localeCompare(b.nom ?? "", "fr") || (a.prenom ?? "").localeCompare(b.prenom ?? "", "fr"))
+    .slice(0, max);
+}
+
 export function todayIso(): string {
   return new Date().toISOString().slice(0, 10);
 }

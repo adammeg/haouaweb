@@ -248,7 +248,7 @@ export function DossierFormView({
             )}
             {tab === "bilans" && <ExamensBilansTab draft={draft} onField={onField} patchDraft={patchDraft} />}
             {tab === "pma" && <PmaClient patientId={draft.id} embedded />}
-            {tab === "scores" && <DossierScoresTab />}
+            {tab === "scores" && <DossierScoresTab draft={draft} />}
             {tab === "hawae" && <HawaeUnifiedPanel draft={draft} />}
             {tab === "checklist" && <DossierChecklistTab draft={draft} />}
             {tab === "chronologie" && <ChronologieCard draft={draft} historique={history} />}

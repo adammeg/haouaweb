@@ -9,6 +9,7 @@ import {
 } from "@/lib/scores";
 import { SCORE_LEVEL_COLORS, SCORE_LEVEL_BG } from "@/lib/scores";
 import { ScoreCriterion, ScoreInput, ScoreShell } from "./score-shell";
+import { ReprisDuDossier, useValeursDossier } from "./contexte-dossier";
 
 function StrSelect<T extends string>({
   value,
@@ -109,7 +110,12 @@ function RciuGrowthChart({ result }: { result: RCIUFullResult }) {
 }
 
 export function RCIUScore() {
-  const [input, setInput] = useState<RCIUInput>(RCIU_DEFAULT);
+  const dossier = useValeursDossier();
+  const [repris] = useState(() => (dossier?.enceinte && dossier.sa ? ["terme (SA révolues)"] : []));
+  const [input, setInput] = useState<RCIUInput>(() => ({
+    ...RCIU_DEFAULT,
+    ...(dossier?.enceinte && dossier.sa ? { sa: dossier.sa } : {}),
+  }));
   const result = useMemo(() => calcRCIU(input), [input]);
 
   function patch<K extends keyof RCIUInput>(key: K, val: RCIUInput[K]) {
@@ -125,6 +131,7 @@ export function RCIUScore() {
         result={result}
         resultIdSuffix="rciu"
       >
+        <ReprisDuDossier champs={repris} />
         <ScoreCriterion label="Âge gestationnel (SA)">
           <ScoreInput
             value={input.sa}

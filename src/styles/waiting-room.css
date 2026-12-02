@@ -524,3 +524,17 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Arrivée : dossiers existants proposés, annonce de création (audit UX du 02/12/2026, lot 2). */
+.wr-suggestions { margin: 2px 0 10px; }
+.wr-suggestions > p { margin: 0 0 4px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.wr-suggestions ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.wr-suggestions button { width: 100%; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-raised); text-align: left; font-size: 13px; color: var(--ink); }
+.wr-suggestions button:hover, .wr-suggestions button:focus-visible { border-color: var(--teal-light); background: var(--teal-pale); }
+.wr-suggestions button span { color: var(--muted); }
+.wr-arrivee-info { margin: 2px 0 10px; padding: 8px 10px; border-radius: 8px; font-size: 12.5px; color: var(--ink-mid); }
+.wr-arrivee-info.ok { background: var(--teal-pale); }
+.wr-arrivee-info.nouveau { background: var(--gold-surface); }
+.wr-arrivee-info button { margin-left: 4px; color: var(--accent-texte); font-weight: 600; text-decoration: underline; }
+/* La grille du formulaire ne déborde plus de sa colonne. */
+.wr-add-grid > * { min-width: 0; }

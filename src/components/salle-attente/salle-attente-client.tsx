@@ -14,6 +14,8 @@ import {
   formatWrDateFr,
   minutesWaitingLabel,
   STATUS_SORT,
+  findPatientByIdentity,
+  suggestionsArrivee,
   todayIso,
 } from "@/lib/waiting-room/utils";
 import { registerArrival } from "@/lib/waiting-room/register-arrival";
@@ -56,6 +58,8 @@ export function SalleAttenteClient() {
   const [nom, setNom] = useState("");
   const [prenom, setPrenom] = useState("");
   const [tel, setTel] = useState("");
+  /** Dossier choisi dans les suggestions (audit UX du 02/12/2026, lot 2). */
+  const [choisi, setChoisi] = useState<string | null>(null);
   const [motif, setMotif] = useState<string>(WR_MOTIFS[0]);
   const [heure, setHeure] = useState(currentTimeHm);
 
@@ -64,6 +68,11 @@ export function SalleAttenteClient() {
     if (!id) return EMPTY_PATIENTS_MAP;
     return s.patientsByUser[id] ?? EMPTY_PATIENTS_MAP;
   });
+  const suggestions = useMemo(
+    () => (choisi ? [] : suggestionsArrivee(patientsMap, nom, prenom)),
+    [patientsMap, nom, prenom, choisi],
+  );
+  const existant = useMemo(() => findPatientByIdentity(patientsMap, nom, prenom), [patientsMap, nom, prenom]);
   const currentPatientId = useHawaeStore((s) => s.currentPatientId);
   const createPatientFromForm = useHawaeStore((s) => s.createPatientFromForm);
   const openPatient = useHawaeStore((s) => s.openPatient);
@@ -119,7 +128,7 @@ export function SalleAttenteClient() {
 
   function submitArrival() {
     const result = registerArrival(
-      { nom, prenom, tel, motif, arrivalTime: heure },
+      { nom, prenom, tel, motif, arrivalTime: heure, patientId: choisi ?? undefined },
       {
         patientsMap,
         queueToday,
@@ -134,6 +143,7 @@ export function SalleAttenteClient() {
     setNom("");
     setPrenom("");
     setTel("");
+    setChoisi(null);
     setMotif(WR_MOTIFS[0]);
     setHeure("");
     setAddOpen(false);
@@ -252,7 +262,10 @@ export function SalleAttenteClient() {
                   aria-label="Nom (obligatoire)"
                   placeholder="Nom *"
                   value={nom}
-                  onChange={(e) => setNom(e.target.value)}
+                  onChange={(e) => {
+                    setNom(e.target.value);
+                    setChoisi(null);
+                  }}
                 />
                 <input
                   type="text"
@@ -260,7 +273,10 @@ export function SalleAttenteClient() {
                   aria-label="Prénom (obligatoire)"
                   placeholder="Prénom *"
                   value={prenom}
-                  onChange={(e) => setPrenom(e.target.value)}
+                  onChange={(e) => {
+                    setPrenom(e.target.value);
+                    setChoisi(null);
+                  }}
                 />
                 <input
                   type="tel"
@@ -291,6 +307,42 @@ export function SalleAttenteClient() {
                   onChange={(e) => setHeure(e.target.value)}
                 />
               </div>
+              {choisi && patientsMap[choisi] ? (
+                <p className="wr-arrivee-info ok" role="status">
+                  Dossier existant : <strong>{displayName(patientsMap[choisi]!.prenom ?? "", patientsMap[choisi]!.nom ?? "")}</strong>
+                  {patientsMap[choisi]!.ddn ? ` · née le ${new Date(patientsMap[choisi]!.ddn!).toLocaleDateString("fr-FR")}` : ""}{" "}
+                  <button type="button" onClick={() => setChoisi(null)}>
+                    Changer
+                  </button>
+                </p>
+              ) : suggestions.length ? (
+                <div className="wr-suggestions">
+                  <p id="wr-suggestions-titre">Dossiers existants</p>
+                  <ul aria-labelledby="wr-suggestions-titre">
+                    {suggestions.map((p) => (
+                      <li key={p.id}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setNom(p.nom ?? "");
+                            setPrenom(p.prenom ?? "");
+                            if (p.tel) setTel(p.tel);
+                            setChoisi(p.id);
+                          }}
+                        >
+                          <strong>{displayName(p.prenom ?? "", p.nom ?? "")}</strong>
+                          {p.ddn ? <span> · née le {new Date(p.ddn).toLocaleDateString("fr-FR")}</span> : null}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+              {!choisi && nom.trim() && prenom.trim() && !existant ? (
+                <p className="wr-arrivee-info nouveau" role="status">
+                  Aucun dossier à ce nom : un nouveau dossier sera créé à l&apos;enregistrement.
+                </p>
+              ) : null}
               <div style={{ display: "flex", gap: 8 }}>
                 <button
                   type="button"

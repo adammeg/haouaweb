@@ -7,9 +7,15 @@ import {
   ScoreSelect,
   ScoreShell,
 } from "./score-shell";
+import { ReprisDuDossier, useValeursDossier } from "./contexte-dossier";
 
 export function FlammScore() {
-  const [input, setInput] = useState<FlammInput>(FLAMM_DEFAULT);
+  const dossier = useValeursDossier();
+  const [repris] = useState(() => (dossier?.age != null ? ["âge"] : []));
+  const [input, setInput] = useState<FlammInput>(() => ({
+    ...FLAMM_DEFAULT,
+    ...(dossier?.age != null ? { age: (dossier.age < 40 ? 2 : 0) as FlammInput["age"] } : {}),
+  }));
   const result = useMemo(() => calcFlamm(input), [input]);
 
   function patch<K extends keyof FlammInput>(key: K, val: FlammInput[K]) {
@@ -24,6 +30,7 @@ export function FlammScore() {
       result={result}
       resultIdSuffix="flamm"
     >
+      <ReprisDuDossier champs={repris} />
       <ScoreCriterion label="Âge < 40 ans">
         <ScoreSelect
           value={input.age}

@@ -270,3 +270,22 @@ Les associations du tableau servent notamment aux initiales des cartes de dossie
 | 3. Parcours et navigation | Carte de navigation unique, À traiter groupé avec actions, certificats unifiés, chronologie, dialogues de l'application, agenda et mobile, tableau de bord | 6, 7, 9, 11, 12, 15, 16, 17, 18 |
 
 Le lot 1 change peu de comportements. Les lots 2 et 3 modifient des parcours : chaque changement vous sera présenté avant réalisation, et le choix du référentiel du partogramme (constat 15) reste une décision clinique.
+
+## 5. Avancement
+
+| Lot | État | Commits |
+|---|---|---|
+| 1. Lisibilité et accessibilité | Fait le 02/12/2026 ; en plus, police du corps de texte rétablie (IBM Plex ne s'appliquait pas) | 64c657a, a9efbdb |
+| 2. Moins de saisie, moins de risque | Fait le 02/12/2026, validé tel que proposé (4 changements) | voir ci-dessous |
+| 3. Parcours et navigation | À faire | |
+
+Lot 2, vérifié dans le navigateur sur dossiers fictifs :
+- Calculateurs du dossier (AVAC, Flamm, ADNEX, croissance fœtale, RPM) : âge, IMC et terme repris, mention « Repris du
+  dossier », valeurs modifiables, dossier non modifié (`src/components/scores/contexte-dossier.tsx`).
+- Partogramme et courbes : rattachés au dossier ouvert avec bandeau et bouton « Saisie hors dossier »
+  (`src/components/patient/lien-dossier.tsx`). Le dossier ouvert est gardé en navigation dans l'application, pas après
+  un rechargement complet de la page (comportement existant).
+- Arrivée en salle d'attente : dossiers existants proposés dès 2 lettres (sans accents ni casse), dossier choisi
+  utilisé directement, annonce « un nouveau dossier sera créé » sinon ; débordement de 11 px corrigé.
+- Scores du dossier : rangés par domaine, celui du parcours en tête, scores liés à une césarienne en fin de domaine si
+  la patiente est nullipare ou sans césarienne ; aucun score masqué (`src/lib/scores/ordre-dossier.ts`).

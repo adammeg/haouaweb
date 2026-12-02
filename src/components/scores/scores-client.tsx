@@ -5,6 +5,7 @@ import {
   SCORE_GROUP_LABELS,
   SCORE_TABS,
   type ScoreGroup,
+  type ScoreTab,
 } from "./score-tabs";
 import { Activity, Baby, ChartLine, CircleDot, ClipboardList, Dna, Droplet, Droplets, Flower2, HeartPulse, Hospital, Microscope, Ribbon, Ruler, Scan, TriangleExclamationPoint, type LucideIcon } from "lucide-react";
 
@@ -50,44 +51,62 @@ export function ScoresClient() {
         </p>
       </header>
 
-      <nav
-        aria-label="Catégories de scores"
-        className="flex flex-col gap-3 rounded-2xl border border-[var(--border)] bg-white p-3 shadow-[var(--shadow-xs)] sm:p-4"
-      >
-        {(Object.keys(SCORE_GROUP_LABELS) as ScoreGroup[]).map((g) => {
-          const items = SCORE_TABS.filter((t) => t.group === g);
-          if (!items.length) return null;
-          return (
-            <div key={g} className="flex flex-wrap items-center gap-2">
-              <span className="min-w-[110px] text-xs font-extrabold uppercase tracking-wider text-[var(--muted)]">
-                {SCORE_GROUP_LABELS[g]}
-              </span>
-              <div className="flex flex-1 flex-wrap gap-1.5">
-                {items.map((t) => {
-                  const isActive = t.id === active;
-                  return (
-                    <button
-                      key={t.id}
-                      type="button"
-                      onClick={() => setActive(t.id)}
-                      aria-pressed={isActive}
-                      className={`score-tab ${isActive ? "active" : ""}`}
-                    >
-                      {(() => {
-                        const Icone = ICONES_SCORES[t.id];
-                        return Icone ? <Icone className="ds-ico" aria-hidden /> : null;
-                      })()}
-                      {t.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          );
-        })}
-      </nav>
+      <NavScores
+        label="Catégories de scores"
+        groupes={(Object.keys(SCORE_GROUP_LABELS) as ScoreGroup[]).map((g) => ({ groupe: g, items: SCORE_TABS.filter((t) => t.group === g) }))}
+        active={active}
+        onSelect={setActive}
+      />
 
       <div>{tab.render()}</div>
     </div>
+  );
+}
+
+/** Navigation des scores rangés par domaine (page Scores et onglet Scores du dossier). */
+export function NavScores({
+  label,
+  groupes,
+  active,
+  onSelect,
+}: {
+  label: string;
+  groupes: { groupe: ScoreGroup; items: ScoreTab[] }[];
+  active: string;
+  onSelect: (id: string) => void;
+}) {
+  return (
+    <nav
+      aria-label={label}
+      className="flex flex-col gap-3 rounded-2xl border border-[var(--border)] bg-white p-3 shadow-[var(--shadow-xs)] sm:p-4"
+    >
+      {groupes.map(({ groupe, items }) =>
+        items.length ? (
+          <div key={groupe} className="flex flex-wrap items-center gap-2">
+            <span className="min-w-[110px] text-xs font-extrabold uppercase tracking-wider text-[var(--muted)]">
+              {SCORE_GROUP_LABELS[groupe]}
+            </span>
+            <div className="flex flex-1 flex-wrap gap-1.5">
+              {items.map((t) => {
+                const isActive = t.id === active;
+                const Icone = ICONES_SCORES[t.id];
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => onSelect(t.id)}
+                    aria-pressed={isActive}
+                    className={`score-tab ${isActive ? "active" : ""}`}
+                  >
+                    {Icone ? <Icone className="ds-ico" aria-hidden /> : null}
+                    {t.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ) : null,
+      )}
+    </nav>
   );
 }

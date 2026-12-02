@@ -3,9 +3,15 @@
 import { useMemo, useState } from "react";
 import { ADNEX_DEFAULT, calcADNEX, type ADNEXInput } from "@/lib/scores";
 import { ScoreCriterion, ScoreInput, ScoreShell } from "./score-shell";
+import { ReprisDuDossier, useValeursDossier } from "./contexte-dossier";
 
 export function ADNEXScore() {
-  const [input, setInput] = useState<ADNEXInput>(ADNEX_DEFAULT);
+  const dossier = useValeursDossier();
+  const [repris] = useState(() => (dossier?.age != null ? ["âge"] : []));
+  const [input, setInput] = useState<ADNEXInput>(() => ({
+    ...ADNEX_DEFAULT,
+    ...(dossier?.age != null ? { age: dossier.age } : {}),
+  }));
   const result = useMemo(() => calcADNEX(input), [input]);
 
   function patch<K extends keyof ADNEXInput>(key: K, val: ADNEXInput[K]) {
@@ -20,6 +26,7 @@ export function ADNEXScore() {
       result={result}
       resultIdSuffix="adnex"
     >
+      <ReprisDuDossier champs={repris} />
       <ScoreCriterion label="Âge (ans)">
         <ScoreInput value={input.age} onChange={(v) => patch("age", v)} min={15} max={90} />
       </ScoreCriterion>

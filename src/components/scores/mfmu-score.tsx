@@ -8,6 +8,7 @@ import {
   ScoreSelect,
   ScoreShell,
 } from "./score-shell";
+import { ReprisDuDossier, useValeursDossier } from "./contexte-dossier";
 
 const ETHNIE_OPTS = [
   { value: 0, label: "Autre" },
@@ -50,7 +51,18 @@ function indIdx(v: MFMUInput["indication"]): number {
 }
 
 export function MFMUScore() {
-  const [input, setInput] = useState<MFMUInput>(MFMU_DEFAULT);
+  const dossier = useValeursDossier();
+  const [repris] = useState(() => {
+    const champs: string[] = [];
+    if (dossier?.age != null) champs.push("âge");
+    if (dossier?.imc != null) champs.push(dossier.imcDebutGrossesse ? "IMC de début de grossesse" : "IMC");
+    return champs;
+  });
+  const [input, setInput] = useState<MFMUInput>(() => ({
+    ...MFMU_DEFAULT,
+    ...(dossier?.age != null ? { age: dossier.age } : {}),
+    ...(dossier?.imc != null ? { imc: dossier.imc } : {}),
+  }));
   const result = useMemo(() => calcMFMU(input), [input]);
 
   function patch<K extends keyof MFMUInput>(key: K, val: MFMUInput[K]) {
@@ -65,6 +77,7 @@ export function MFMUScore() {
       result={result}
       resultIdSuffix="mfmu"
     >
+      <ReprisDuDossier champs={repris} note={repris.includes("IMC") ? "Vérifiez qu'il s'agit bien de l'IMC de début de grossesse." : undefined} />
       <ScoreCriterion label="Âge maternel">
         <ScoreInput
           value={input.age}

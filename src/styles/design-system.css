@@ -470,3 +470,12 @@ input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 4px var(--ds-focus
   .assist-island-wrap:not(:has(.assist-island.is-active, .assist-island.is-thinking)) :is(.assist-island-label, .assist-island-icon:not(.assist-reduire)) { display: none; }
   .assist-island-wrap .assist-island-message { max-width: calc(100vw - 20px); }
 }
+
+/* Valeurs reprises du dossier dans les calculateurs et outils (audit UX du 02/12/2026, lot 2). */
+.repris-dossier { display: flex; align-items: flex-start; gap: 6px; margin: 0 0 12px; padding: 8px 12px; border-radius: var(--ds-r-s); background: var(--teal-pale); color: var(--ink-mid); font-size: 12.5px; line-height: 1.45; }
+.repris-dossier svg { flex: none; margin-top: 2px; color: var(--accent-texte); }
+.lien-dossier { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; padding: 10px 14px; border-radius: var(--ds-r-m); border: 1px solid var(--ds-hairline-strong); background: var(--surface-raised); font-size: 13px; color: var(--ink-mid); }
+.lien-dossier strong { color: var(--ink); }
+.lien-dossier.hors { background: var(--gold-surface); border-color: color-mix(in srgb, var(--gold) 45%, transparent); }
+.lien-dossier button { min-height: 32px; padding: 0 12px; border-radius: var(--ds-r-s); border: 1px solid var(--ds-hairline-strong); background: var(--surface-raised); font-size: 12.5px; font-weight: 600; color: var(--accent-texte); }
+.lien-dossier button:hover { border-color: var(--teal-light); background: var(--teal-pale); }

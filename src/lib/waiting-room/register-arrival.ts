@@ -14,6 +14,8 @@ export type RegisterArrivalInput = {
   motif: string;
   arrivalTime?: string;
   ddn?: string;
+  /** Dossier choisi dans les suggestions : prioritaire sur la recherche par nom et prénom. */
+  patientId?: string;
 };
 
 export type RegisterArrivalDeps = {
@@ -44,7 +46,9 @@ export function registerArrival(
   const motif = input.motif.trim() || "Consultation";
 
   let patient =
-    findPatientByIdentity(deps.patientsMap, nom, prenom) ?? undefined;
+    (input.patientId ? deps.patientsMap[input.patientId] : undefined) ??
+    findPatientByIdentity(deps.patientsMap, nom, prenom) ??
+    undefined;
   let created = false;
 
   if (!patient) {
