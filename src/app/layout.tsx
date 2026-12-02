@@ -8,6 +8,7 @@ import { PwaRegister } from "@/components/pwa/pwa-register";
 import { DialogueHote } from "@/components/ui/dialogue";
 import { VoiceAssistant } from "@/components/voice/voice-assistant";
 import { getSession } from "@/lib/auth/session";
+import { ACCENTS } from "@/lib/preferences/accents";
 
 /**
  * Refonte de l'interface : une seule famille, IBM Plex Sans, et sa version arabe dessinée pour l'accompagner.
@@ -54,7 +55,7 @@ export default async function RootLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var p=JSON.parse(localStorage.getItem('hawae-prefs-v1')||'{}');var r=document.documentElement;if(p.theme==='dark')r.setAttribute('data-theme','dark');if(p.accent){r.style.setProperty('--teal',p.accent);r.style.setProperty('--color-teal',p.accent);r.style.setProperty('--teal-light',p.accent);r.style.setProperty('--accent',p.accent);}}catch(e){}})();`,
+            __html: `(function(){try{var p=JSON.parse(localStorage.getItem('hawae-prefs-v1')||'{}');var r=document.documentElement;if(p.theme==='dark')r.setAttribute('data-theme','dark');if(p.accent&&${JSON.stringify(ACCENTS.map((c) => c.value))}.indexOf(String(p.accent).toLowerCase())>-1){r.style.setProperty('--teal',p.accent);r.style.setProperty('--color-teal',p.accent);r.style.setProperty('--teal-light',p.accent);r.style.setProperty('--accent',p.accent);}}catch(e){}})();`,
           }}
         />
       </head>

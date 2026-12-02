@@ -395,7 +395,27 @@ input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 4px var(--ds-focus
 .dl-search .ds-ico { color: var(--muted); }
 
 /* Entrée en cascade des éléments d'une liste (--i posé par l'écran ; une seule animation d'ensemble par écran). */
-.dl-card, .a-traiter-item { animation: ds-fade-up var(--ds-dur-3) var(--ds-ease) both; animation-delay: calc(var(--i, 0) * 28ms); }
+.dl-card, .a-traiter-item { animation: ds-fade-up var(--ds-dur-3) var(--ds-ease) both; animation-delay: calc(min(var(--i, 0), 6) * 28ms); }
+
+/* Liste des dossiers : choix Cartes / Tableau et tableau triable (audit UX du 02/12/2026, finitions P2). */
+.dl-vue { display: inline-flex; margin-left: auto; padding: 3px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.dl-vue button { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 7px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.dl-vue button[aria-pressed="true"] { background: var(--teal-pale); color: var(--accent-texte-fort); }
+.dl-vue button:focus-visible, .dl-table button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.dl-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+.dl-table { width: 100%; border-collapse: collapse; font-size: 14px; color: var(--ink); }
+.dl-table thead th { position: sticky; top: 0; background: var(--surface); border-bottom: 1px solid var(--border); text-align: left; font-weight: 600; }
+.dl-table thead button { display: inline-flex; align-items: center; gap: 4px; width: 100%; padding: 10px 14px; font-size: 13px; color: var(--ink-mid); }
+.dl-table th[aria-sort="ascending"] button, .dl-table th[aria-sort="descending"] button { color: var(--accent-texte-fort); }
+.dl-tri-ico { width: 14px; height: 14px; opacity: .7; }
+.dl-table tbody tr + tr { border-top: 1px solid var(--border); }
+.dl-table tbody tr:hover { background: var(--teal-pale); }
+.dl-table tbody th, .dl-table td { padding: 10px 14px; text-align: left; font-weight: 400; vertical-align: middle; }
+.dl-table tbody th { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.dl-table-nom { font-weight: 600; color: var(--accent-texte-fort); text-align: left; }
+.dl-table-nom:hover { text-decoration: underline; }
+.dl-table td:last-child { color: var(--muted); white-space: nowrap; }
+[data-theme="dark"] .dl-table tbody tr:hover { background: rgb(255 255 255 / 0.04); }
 
 /* Cartes de dossiers : surface pleine, filet, élévation légère au survol (elles sont cliquables). */
 .dl-card {

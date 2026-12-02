@@ -1,11 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { ACCENT_CHARTE, ACCENTS, accentValide } from "@/lib/preferences/accents";
 
 /**
  * Préférences locales (port v50 « Apparence » + « Sécurité ») :
  *   - Thème clair / sombre
- *   - Couleur d'accent (8 choix) appliquée globalement
+ *   - Couleur d'accent (teintes de la charte) appliquée globalement
  *   - Code PIN médecin (4 chiffres) verrouillant l'accès aux préférences
  *   - Mode secrétaire (masque les réglages sensibles)
  *
@@ -24,27 +25,18 @@ type Prefs = {
 
 const DEFAULT_PREFS: Prefs = {
   theme: "light",
-  accent: "#007070",
+  accent: ACCENT_CHARTE,
   pin: "",
   secretary: false,
 };
 
-const ACCENTS: { value: string; label: string }[] = [
-  { value: "#007070", label: "Teal" },
-  { value: "#2563eb", label: "Bleu" },
-  { value: "#7c3aed", label: "Violet" },
-  { value: "#0ea5e9", label: "Ciel" },
-  { value: "#16a34a", label: "Vert" },
-  { value: "#9f1239", label: "Bordeaux" },
-  { value: "#d97706", label: "Ambre" },
-  { value: "#334155", label: "Anthracite" },
-];
 
 function readPrefs(): Prefs {
   if (typeof window === "undefined") return DEFAULT_PREFS;
   try {
     const raw = JSON.parse(localStorage.getItem(PREFS_KEY) || "{}");
-    return { ...DEFAULT_PREFS, ...raw };
+    const prefs = { ...DEFAULT_PREFS, ...raw };
+    return { ...prefs, accent: accentValide(prefs.accent) };
   } catch {
     return DEFAULT_PREFS;
   }
@@ -174,7 +166,7 @@ export function PreferencesPanel() {
           <span className="text-xs font-semibold text-[var(--muted)]">
             Couleur d&apos;accent
           </span>
-          <div className="mt-2 grid grid-cols-4 gap-2">
+          <div className="mt-2 grid grid-cols-3 gap-2">
             {ACCENTS.map((c) => (
               <button
                 key={c.value}
