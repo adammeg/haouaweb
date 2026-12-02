@@ -5,6 +5,7 @@ import { nanoid } from "nanoid";
 import type {
   ConsultationEntry,
   PatientSnapshot,
+  SuiviBoucle,
   Specialty,
   UserProfile,
   UserRole,
@@ -70,6 +71,8 @@ export interface HawaeState {
   markSetupDone: () => void;
 
   openPatient: (id: string) => void;
+  /** Note un contact ou un report sur des lignes « À traiter » d'un dossier (ajout seulement, 02/12/2026). */
+  noterSuiviBoucles: (patientId: string, boucleIds: string[], patch: SuiviBoucle) => void;
   closePatient: () => void;
   createNewPatient: () => string;
   createPatientFromForm: (
@@ -224,6 +227,25 @@ export const useHawaeStore = create<HawaeState>()(
         });
       },
 
+      noterSuiviBoucles: (patientId, boucleIds, patch) => {
+        const uid = get().currentUserId;
+        if (!uid || !boucleIds.length) return;
+        const p = get().patientsByUser[uid]?.[patientId];
+        if (!p) return;
+        const fusion = (suivi: PatientSnapshot["suiviBoucles"]) => {
+          const next = { ...(suivi ?? {}) };
+          for (const id of boucleIds) next[id] = { ...(next[id] ?? {}), ...patch };
+          return next;
+        };
+        const maj: PatientSnapshot = { ...p, suiviBoucles: fusion(p.suiviBoucles) };
+        const draft = get().draft;
+        set({
+          patientsByUser: { ...get().patientsByUser, [uid]: { ...get().patientsByUser[uid], [patientId]: maj } },
+          // Dossier ouvert : le brouillon reçoit le même suivi, sinon le prochain enregistrement l'effacerait.
+          ...(draft && get().currentPatientId === patientId ? { draft: { ...draft, suiviBoucles: fusion(draft.suiviBoucles) } } : {}),
+        });
+      },
+
       closePatient: () => set({ currentPatientId: null, draft: null }),
 
       createNewPatient: () => {
@@ -344,6 +366,8 @@ export const useHawaeStore = create<HawaeState>()(
             ordonnanceLines: draft.ordonnanceLines,
             ordonnanceNote: draft.ordonnanceNote,
             ordonnanceValidite: draft.ordonnanceValidite,
+            // Contacts et reports notés dans « À traiter » (02/12/2026) : ils suivent la patiente, pas la consultation.
+            suiviBoucles: draft.suiviBoucles,
           } as PatientSnapshot,
         });
       },

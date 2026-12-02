@@ -17,6 +17,9 @@ import { getPatientDisplayName } from "@/lib/patient-utils";
 import { X } from "lucide-react";
 import { IconeEmoji } from "@/components/ui/icone-emoji";
 import { confirmer } from "@/components/ui/dialogue";
+import { dossierDuRdv } from "@/lib/agenda/dossier-du-rdv";
+import { useRouter } from "next/navigation";
+import { FolderOpen } from "lucide-react";
 
 const TYPES: RdvType[] = [
   "consultation",
@@ -112,6 +115,10 @@ export function RdvModal(props: RdvModalProps) {
   });
 
   const [error, setError] = useState<string | null>(null);
+  const router = useRouter();
+  // Dossier de la patiente du rendez-vous enregistré, par nom exact et unique (audit UX du 02/12/2026).
+  const nomEnregistre = mode === "edit" ? props.rdv.patient : "";
+  const dossier = useMemo(() => dossierDuRdv(Object.values(patientsMap), nomEnregistre), [patientsMap, nomEnregistre]);
   const firstInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -387,13 +394,33 @@ export function RdvModal(props: RdvModalProps) {
 
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-4">
             {mode === "edit" ? (
-              <button
-                type="button"
-                onClick={onDelete}
-                className="hawae-btn hawae-btn-danger"
-              >
-                Supprimer
-              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={onDelete}
+                  className="hawae-btn hawae-btn-danger"
+                >
+                  Supprimer
+                </button>
+                {dossier.statut === "trouve" ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      router.push(`/dossier?patient=${encodeURIComponent(dossier.id)}`);
+                    }}
+                    className="hawae-btn hawae-btn-ghost"
+                  >
+                    <FolderOpen className="ds-ico" aria-hidden /> Ouvrir le dossier
+                  </button>
+                ) : (
+                  <span className="text-xs text-[var(--muted)]">
+                    {dossier.statut === "plusieurs"
+                      ? "Plusieurs dossiers portent ce nom : ouvrez-le depuis la liste."
+                      : "Aucun dossier à ce nom exact."}
+                  </span>
+                )}
+              </div>
             ) : (
               <span />
             )}

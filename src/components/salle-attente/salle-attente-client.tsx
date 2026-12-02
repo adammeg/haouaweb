@@ -23,6 +23,7 @@ import { NewPatientModal } from "@/components/patient/new-patient-modal";
 import { WaitingRoomAgendaPane } from "@/components/salle-attente/waiting-room-agenda-pane";
 import { WaitingRoomRdvSidebar } from "@/components/salle-attente/waiting-room-rdv-sidebar";
 import { Armchair, CalendarDays, Check, DoorOpen, FolderOpen, X, Zap } from "lucide-react";
+import { usePractitionerStore } from "@/stores/practitioner-store";
 
 const STATUS_LABELS: Record<WaitingStatus, string> = {
   waiting: "En attente",
@@ -48,7 +49,9 @@ function displayName(prenom?: string, nom?: string): string {
 export function SalleAttenteClient() {
   const router = useRouter();
   const today = todayIso();
-  const dateFr = useMemo(() => formatWrDateFr(), []);
+  const profil = usePractitionerStore((st) => st.profile);
+  const nomEtablissement = [profil.etablissement, profil.service].filter(Boolean).join(" — ");
+  const dateFr = useMemo(() => formatWrDateFr(new Date(), nomEtablissement), [nomEtablissement]);
 
   const [wrTab, setWrTab] = useState<"file" | "agenda">("file");
   const [addOpen, setAddOpen] = useState(false);

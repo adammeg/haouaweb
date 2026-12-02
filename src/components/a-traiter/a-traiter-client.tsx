@@ -2,12 +2,12 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { BellPlus, BellRing, CircleCheck, FolderOpen, ClipboardClock, Dna, FileCheck, FileSearch, FlaskConical, Microscope, type LucideIcon } from "lucide-react";
+import { BellPlus, BellRing, CalendarClock, CircleCheck, FolderOpen, Phone, Undo2, ClipboardClock, Dna, FileCheck, FileSearch, FlaskConical, Microscope, type LucideIcon } from "lucide-react";
 import { useHawaeStore } from "@/stores/hawae-store";
 import { useRappelsStore } from "@/stores/rappels-store";
 import { useRdvStore } from "@/stores/rdv-store";
 import { EMPTY_HISTORY_MAP, EMPTY_PATIENTS_MAP } from "@/lib/empty-stable";
-import { bouclesOuvertes, grouperParPatiente, LIBELLE_TYPE, type GroupePatiente, type TypeBoucle, type Urgence } from "@/lib/workflow/a-traiter";
+import { ajouterJours, bouclesOuvertes, etatSuivi, grouperParPatiente, LIBELLE_TYPE, type EtatSuivi, type GroupePatiente, type TypeBoucle, type Urgence } from "@/lib/workflow/a-traiter";
 import type { RappelCat, RappelUrgence } from "@/stores/rappels-store";
 import { RappelModal } from "@/components/rappels/rappel-modal";
 
@@ -54,6 +54,19 @@ export function ATraiterClient() {
   const visibles = boucles.filter((b) => filtre === "tous" || b.type === filtre);
   const groupes = useMemo(() => grouperParPatiente(visibles), [visibles]);
   const [rappelPour, setRappelPour] = useState<GroupePatiente | null>(null);
+  const noterSuivi = useHawaeStore((s) => s.noterSuiviBoucles);
+  const [montrerReportes, setMontrerReportes] = useState(false);
+  const aujourdhui = new Date().toISOString().slice(0, 10);
+  // Contact noté et report (audit UX du 02/12/2026) : une carte reportée quitte la liste jusqu'à la date choisie.
+  const avecEtat = groupes.map((g) => ({
+    g,
+    e: etatSuivi(g, g.patientId ? patientsMap[g.patientId]?.suiviBoucles : undefined, aujourdhui),
+  }));
+  const actifs = avecEtat.filter((x) => !x.e.reporte);
+  const reportes = avecEtat.filter((x) => x.e.reporte);
+  const noter = (g: GroupePatiente, patch: Parameters<typeof noterSuivi>[2]) => {
+    if (g.patientId) noterSuivi(g.patientId, g.boucles.map((b) => b.id), patch);
+  };
   const compte = (t: TypeBoucle) => boucles.filter((b) => b.type === t).length;
 
   const ouvrir = (id?: string) => {
@@ -62,6 +75,77 @@ export function ATraiterClient() {
     router.push("/dossier");
   };
 
+  const carte = (g: GroupePatiente, e: EtatSuivi, i: number) => (
+    <li key={g.cle} className={`a-traiter-item urg-${g.urgence}`} style={{ "--i": Math.min(i, 6) } as React.CSSProperties}>
+      <span className={`a-traiter-urg urg-${g.urgence}`}>{URGENCE[g.urgence]}</span>
+      <div className="a-traiter-corps">
+        <div className="a-traiter-ligne1">
+          <span className="a-traiter-patiente">{g.patient}</span>
+          <span className="a-traiter-type">
+            {g.boucles.length} élément{g.boucles.length > 1 ? "s" : ""} · jusqu&apos;à {g.retardMax} j de retard
+          </span>
+        </div>
+        <ul className="a-traiter-sous">
+          {g.boucles.map((b) => {
+            const Icone = ICONES[b.type];
+            return (
+              <li key={b.id}>
+                <Icone className="ds-ico" aria-hidden />
+                <span>
+                  <strong>{b.libelle}</strong>
+                  <span className="bio-meta">
+                    {" "}
+                    · {LIBELLE_TYPE[b.type]} · échéance {frDate(b.echeance)} ({b.retardJours} j) ·{" "}
+                    <span title={b.ragId ? `Référence : ${b.ragId}` : undefined}>{b.source}</span>
+                  </span>
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+        {g.sansContact || g.rdvPrevu || e.contacteeLe || e.reporte ? (
+          <div className="a-traiter-badges">
+            {g.sansContact && !e.contacteeLe ? <span className="a-traiter-badge alerte">Aucun contact depuis l&apos;échéance</span> : null}
+            {e.contacteeLe ? <span className="a-traiter-badge">Contactée le {frDate(e.contacteeLe)}</span> : null}
+            {e.reporte && e.reporteJusquau ? <span className="a-traiter-badge">Reportée jusqu&apos;au {frDate(e.reporteJusquau)}</span> : null}
+            {g.rdvPrevu ? <span className="a-traiter-badge">RDV prévu le {frDate(g.rdvPrevu)}</span> : null}
+          </div>
+        ) : null}
+        <div className="a-traiter-actions">
+          {g.patientId ? (
+            <button type="button" className="pb-btn" onClick={() => ouvrir(g.patientId)}>
+              <FolderOpen className="ds-ico" aria-hidden /> Ouvrir le dossier
+            </button>
+          ) : null}
+          <button type="button" className="pb-btn" onClick={() => setRappelPour(g)}>
+            <BellPlus className="ds-ico" aria-hidden /> Planifier un rappel
+          </button>
+          {g.patientId ? (
+            <button type="button" className="pb-btn" onClick={() => noter(g, { contacteeLe: aujourdhui })}>
+              <Phone className="ds-ico" aria-hidden /> Patiente contactée
+            </button>
+          ) : null}
+          {g.patientId && !e.reporte ? (
+            <span className="a-traiter-reporter" role="group" aria-label={`Reporter ${g.patient}`}>
+              <CalendarClock className="ds-ico" aria-hidden /> Reporter
+              <button type="button" className="pb-btn" onClick={() => noter(g, { reporteJusquau: ajouterJours(aujourdhui, 7) })}>
+                7 jours
+              </button>
+              <button type="button" className="pb-btn" onClick={() => noter(g, { reporteJusquau: ajouterJours(aujourdhui, 14) })}>
+                14 jours
+              </button>
+            </span>
+          ) : null}
+          {g.patientId && e.reporte ? (
+            <button type="button" className="pb-btn" onClick={() => noter(g, { reporteJusquau: undefined })}>
+              <Undo2 className="ds-ico" aria-hidden /> Annuler le report
+            </button>
+          ) : null}
+        </div>
+      </div>
+    </li>
+  );
+
   return (
     <div className="a-traiter">
       <header className="a-traiter-head">
@@ -69,7 +153,8 @@ export function ATraiterClient() {
         <p>
           Ce qui aurait dû être fait et ne l&apos;est pas : biologie de grossesse, dépistage du col, parcours PMA, examens prescrits ou restés sans résultat, résultats importés à valider
           et
-          rappels en retard. Trié par urgence, puis par retard.
+          rappels en retard. Trié par urgence, puis par retard. Une ligne disparaît quand le résultat est saisi dans
+          le dossier ; « Reporter » la masque seulement pour quelques jours.
         </p>
       </header>
       <div className="a-traiter-filtres" role="group" aria-label="Filtrer par type">
@@ -88,55 +173,24 @@ export function ATraiterClient() {
           Rien en retard{filtre === "tous" ? "" : " pour ce type"}.
         </p>
       ) : (
-        <ul className="a-traiter-liste">
-          {groupes.map((g, i) => (
-            <li key={g.cle} className={`a-traiter-item urg-${g.urgence}`} style={{ "--i": Math.min(i, 6) } as React.CSSProperties}>
-              <span className={`a-traiter-urg urg-${g.urgence}`}>{URGENCE[g.urgence]}</span>
-              <div className="a-traiter-corps">
-                <div className="a-traiter-ligne1">
-                  <span className="a-traiter-patiente">{g.patient}</span>
-                  <span className="a-traiter-type">
-                    {g.boucles.length} élément{g.boucles.length > 1 ? "s" : ""} · jusqu&apos;à {g.retardMax} j de retard
-                  </span>
-                </div>
-                <ul className="a-traiter-sous">
-                  {g.boucles.map((b) => {
-                    const Icone = ICONES[b.type];
-                    return (
-                      <li key={b.id}>
-                        <Icone className="ds-ico" aria-hidden />
-                        <span>
-                          <strong>{b.libelle}</strong>
-                          <span className="bio-meta">
-                            {" "}
-                            · {LIBELLE_TYPE[b.type]} · échéance {frDate(b.echeance)} ({b.retardJours} j) ·{" "}
-                            <span title={b.ragId ? `Référence : ${b.ragId}` : undefined}>{b.source}</span>
-                          </span>
-                        </span>
-                      </li>
-                    );
-                  })}
-                </ul>
-                {g.sansContact || g.rdvPrevu ? (
-                  <div className="a-traiter-badges">
-                    {g.sansContact ? <span className="a-traiter-badge alerte">Aucun contact depuis l&apos;échéance</span> : null}
-                    {g.rdvPrevu ? <span className="a-traiter-badge">RDV prévu le {frDate(g.rdvPrevu)}</span> : null}
-                  </div>
-                ) : null}
-                <div className="a-traiter-actions">
-                  {g.patientId ? (
-                    <button type="button" className="pb-btn" onClick={() => ouvrir(g.patientId)}>
-                      <FolderOpen className="ds-ico" aria-hidden /> Ouvrir le dossier
-                    </button>
-                  ) : null}
-                  <button type="button" className="pb-btn" onClick={() => setRappelPour(g)}>
-                    <BellPlus className="ds-ico" aria-hidden /> Planifier un rappel
-                  </button>
-                </div>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <>
+          {actifs.length ? (
+            <ul className="a-traiter-liste">{actifs.map(({ g, e }, i) => carte(g, e, i))}</ul>
+          ) : (
+            <p className="a-traiter-vide">
+              <CircleCheck className="ds-empty-ico" aria-hidden />
+              Tout le reste est reporté.
+            </p>
+          )}
+          {reportes.length ? (
+            <section className="a-traiter-reportes">
+              <button type="button" className="pb-btn" aria-expanded={montrerReportes} onClick={() => setMontrerReportes((v) => !v)}>
+                {montrerReportes ? "Masquer" : "Afficher"} les reportées ({reportes.length})
+              </button>
+              {montrerReportes ? <ul className="a-traiter-liste">{reportes.map(({ g, e }, i) => carte(g, e, i))}</ul> : null}
+            </section>
+          ) : null}
+        </>
       )}
       <RappelModal
         open={rappelPour !== null}

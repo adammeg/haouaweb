@@ -103,7 +103,11 @@ export const STATUS_SORT: Record<WaitingStatus, number> = {
   cancelled: 3,
 };
 
-export function formatWrDateFr(d = new Date()): {
+/**
+ * En-tête de la salle d'attente. Le nom de l'établissement vient du profil praticien ; sans nom renseigné, l'heure
+ * s'affiche seule (audit UX du 02/12/2026 : plus de « Votre Établissement » générique).
+ */
+export function formatWrDateFr(d = new Date(), etablissement = ""): {
   title: string;
   sub: string;
 } {
@@ -135,6 +139,6 @@ export function formatWrDateFr(d = new Date()): {
     sub: `${d.toLocaleTimeString("fr-FR", {
       hour: "2-digit",
       minute: "2-digit",
-    })} — Votre Établissement`,
+    })}${etablissement.trim() ? ` — ${etablissement.trim()}` : ""}`,
   };
 }

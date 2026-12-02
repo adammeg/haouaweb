@@ -75,8 +75,21 @@ export interface HawaeIaExchange {
 }
 
 /** Snapshot dossier — champs optionnels pour évolution sans migration lourde. */
+/**
+ * Suivi d'une ligne « À traiter » (audit UX du 02/12/2026, champ additif) : contact noté et report d'affichage.
+ * Ne ferme jamais la ligne : elle disparaît seulement quand le résultat est saisi dans le dossier.
+ */
+export type SuiviBoucle = {
+  /** Date (AAAA-MM-JJ) du dernier contact noté avec la patiente. */
+  contacteeLe?: string;
+  /** Ligne masquée de « À traiter » jusqu'à cette date exclue (AAAA-MM-JJ). */
+  reporteJusquau?: string;
+};
+
 export interface PatientSnapshot {
   id: string;
+  /** Suivi des lignes « À traiter », par identifiant de ligne (champ additif, 02/12/2026). */
+  suiviBoucles?: Record<string, SuiviBoucle>;
   specialite: Specialty | "";
   nom?: string;
   prenom?: string;

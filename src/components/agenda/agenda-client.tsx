@@ -18,6 +18,8 @@ import { useRdvStore } from "@/stores/rdv-store";
 import { RdvModal } from "./rdv-modal";
 import { useHawaeStore } from "@/stores/hawae-store";
 import { EMPTY_PATIENTS_MAP } from "@/lib/empty-stable";
+import { dossierDuRdv } from "@/lib/agenda/dossier-du-rdv";
+import { informer } from "@/components/ui/dialogue";
 
 type Prefill = { date: string; heure: string };
 
@@ -79,15 +81,17 @@ export function AgendaClient() {
       .slice(0, 10);
   }, [list]);
 
+  // Correspondance exacte et unique du nom (audit UX du 02/12/2026) : jamais le dossier d'une homonyme partielle.
   function openRdvFromAgendaDouble(r: Rdv) {
-    const all = Object.values(patientsMap);
-    const first = r.patient.split(" ")[0]?.toLowerCase() ?? "";
-    const match = all.find((p) =>
-      `${(p.prenom ?? "")} ${(p.nom ?? "")}`.toLowerCase().includes(first),
-    );
-    if (match) {
-      router.push(`/dossier?patient=${encodeURIComponent(match.id)}`);
-    }
+    const res = dossierDuRdv(Object.values(patientsMap), r.patient);
+    if (res.statut === "trouve") router.push(`/dossier?patient=${encodeURIComponent(res.id)}`);
+    else
+      void informer(
+        res.statut === "plusieurs"
+          ? `Plusieurs dossiers portent le nom « ${r.patient} ». Ouvrez le bon dossier depuis la liste des dossiers.`
+          : `Aucun dossier ne porte exactement le nom « ${r.patient} ».`,
+        "Dossier non ouvert",
+      );
   }
 
   return (
@@ -101,9 +105,9 @@ export function AgendaClient() {
             Agenda & rendez-vous
           </h1>
           <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[var(--ink-mid)]">
-            Semaine du lundi au samedi : créneau vide = nouveau RDV. Clic sur un
-            RDV = modifier. Double-clic = ouvrir le dossier si la patiente est
-            reconnue.
+            Semaine du lundi au samedi. Cliquez sur un créneau vide pour créer un
+            rendez-vous, sur un rendez-vous pour le modifier ou ouvrir le dossier
+            de la patiente.
           </p>
         </div>
         <div className="flex w-full flex-wrap gap-2 sm:w-auto sm:justify-end">
@@ -375,7 +379,7 @@ function HourRow({
                   key={r.id}
                   className={`agenda-rdv type-${r.type}`}
                   style={{ height: `${heightPx}px`, top: "1px" }}
-                  title={`${r.patient} — ${RDV_LABELS[r.type]} (${r.heure}, ${r.duree}min) — Double-clic: ouvrir dossier`}
+                  title={`${r.patient} — ${RDV_LABELS[r.type]} (${r.heure}, ${r.duree}min) — cliquer pour modifier ou ouvrir le dossier`}
                   onClick={(e) => {
                     e.stopPropagation();
                     onRdvClick(r);

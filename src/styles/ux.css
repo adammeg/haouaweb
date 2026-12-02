@@ -376,3 +376,8 @@ span.a-traiter-patiente { text-decoration: none; cursor: default; }
 .a-traiter-sous strong { font-weight: 600; }
 .a-traiter-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .a-traiter-actions .pb-btn { display: inline-flex; align-items: center; gap: 6px; }
+.a-traiter-reporter { display: inline-flex; align-items: center; gap: 6px; padding-left: 4px; color: var(--ink-mid); font-size: 13px; font-weight: 600; }
+.a-traiter-reporter .pb-btn { padding-inline: 10px; }
+.a-traiter-reportes { margin-top: 18px; }
+.a-traiter-reportes > .pb-btn { margin-bottom: 10px; }
+.a-traiter-reportes .a-traiter-item { opacity: .85; }

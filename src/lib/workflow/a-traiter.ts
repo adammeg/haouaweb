@@ -5,7 +5,7 @@
  * manuel). « Sans contact depuis l'échéance » : ni consultation ni examen daté après la date due, sans délai arbitraire.
  * Le niveau d'urgence est un classement d'organisation (à valider par le médecin), pas un seuil clinique.
  */
-import type { ConsultationEntry, PatientSnapshot } from "@/types/domain";
+import type { ConsultationEntry, PatientSnapshot, SuiviBoucle } from "@/types/domain";
 import { evaluerBiologie } from "./calendrier-bio";
 import { echeanceCol } from "./col";
 import { termeA } from "./terme";
@@ -240,3 +240,21 @@ export function grouperParPatiente(boucles: Boucle[]): GroupePatiente[] {
     (a, b) => RANG[a.urgence] - RANG[b.urgence] || b.retardMax - a.retardMax || a.patient.localeCompare(b.patient),
   );
 }
+
+/** Suivi d'une carte : dernier contact noté et report, à partir du suivi enregistré de chacune de ses lignes. */
+export type EtatSuivi = { contacteeLe?: string; reporteJusquau?: string; reporte: boolean };
+
+/**
+ * Une carte est reportée seulement si toutes ses lignes le sont encore à la date du jour : une nouvelle ligne,
+ * ou une date de report atteinte, la fait revenir. Le contact noté le plus récent est affiché.
+ */
+export function etatSuivi(g: GroupePatiente, suivi: Record<string, SuiviBoucle> | undefined, aujourdhui: string): EtatSuivi {
+  const s = g.boucles.map((b) => suivi?.[b.id] ?? {});
+  const contacts = s.map((x) => x.contacteeLe).filter((x): x is string => !!x).sort();
+  const reports = s.map((x) => x.reporteJusquau);
+  const reporte = reports.length > 0 && reports.every((r) => !!r && r > aujourdhui);
+  const fin = reporte ? (reports as string[]).sort()[0] : undefined;
+  return { contacteeLe: contacts.at(-1), reporteJusquau: fin, reporte };
+}
+
+export { ajouterJours };

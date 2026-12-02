@@ -348,3 +348,18 @@ Finitions P2 (02/12/2026, choix validés : vue tableau + doublon, teintes de la 
   parcourus, et 6 qui doivent rester tant que leurs concurrents restent marqués.
 - Non vérifié : survol et focus des déclarations retirées, écrans non parcourus (console admin, PMA, landing).
 
+Restes des lots (02/12/2026), vérifiés dans le navigateur sur données fictives :
+- À traiter (choix validé : « Patiente contactée » et « Reporter », pas de « Fait ») : le contact et le report sont
+  enregistrés dans le dossier (champ additif `suiviBoucles`, conservé à la nouvelle consultation). Report de 7 ou
+  14 jours ; la carte revient seule à la date, ou dès qu'une nouvelle ligne apparaît ; section « Afficher les
+  reportées » avec « Annuler le report ». Une ligne ne disparaît que quand le résultat est saisi dans le dossier.
+  L'alerte « Aucun contact depuis l'échéance » se retire une fois un contact noté. Les compteurs ailleurs (barre
+  latérale, tableau de bord) comptent toujours les lignes reportées.
+- Agenda : bouton « Ouvrir le dossier » dans la fiche du rendez-vous ; texte d'aide sans double-clic. Correction de
+  sécurité : le double-clic ouvrait le premier dossier dont le nom contenait le premier mot du rendez-vous (risque
+  d'ouvrir le dossier d'une autre patiente) ; le dossier n'est maintenant retrouvé que par nom exact et unique
+  (`src/lib/agenda/dossier-du-rdv.ts`), sinon un message l'explique.
+- Salle d'attente : le nom de l'établissement vient du profil praticien ; sans nom, l'heure s'affiche seule.
+- Constat en passant : les champs du profil praticien (Paramètres) n'ont pas de libellé associé pour les lecteurs
+  d'écran.
+
