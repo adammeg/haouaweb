@@ -324,3 +324,27 @@ injoignable en démonstration) :
   les onglets fonctionnent toujours.
 
 Console admin : les codes d'erreur des routes (dont « db_error ») sont affichés en phrases lisibles (1f7db06).
+
+Finitions P2 (02/12/2026, choix validés : vue tableau + doublon, teintes de la charte, suppression de
+`assist-panel.tsx`, passe complète des couleurs) :
+- Liste des dossiers : choix Cartes / Tableau mémorisé sur le poste ; tableau triable (patiente, âge, parcours,
+  prochaine action, mise à jour), valeurs manquantes toujours en fin ; motif non répété quand l'épisode le reprend
+  (`src/lib/dossier/liste.ts`). Cascade d'apparition limitée aux 6 premiers éléments.
+- Couleur d'accent : trois teintes de la charte (teal charte, teal vif, teal profond) ; un ancien choix hors charte
+  n'est plus appliqué (`src/lib/preferences/accents.ts`). Encre et anthracite écartées : en thème sombre, les
+  boutons pleins se confondaient avec le fond.
+- `assist-panel.tsx` supprimé (plus importé).
+- Couleurs : jetons de statut danger / alerte / succès et `--rose-texte`, mêmes teintes en clair, lisibles en
+  sombre ; 106 classes Tailwind hors charte et les couleurs hexadécimales d'interface remplacées ; graphiques et
+  canvas lisent la charte à l'exécution (`useCouleursCharte`). Gardées : couleurs des séries de données (courbes
+  biologiques, partogramme, réponse PMA) et documents imprimés.
+- Défauts corrigés au passage en thème sombre : boutons secondaires blancs à texte clair (tableau de bord), fonds
+  blancs en dur de `dossier.css` et `dashboard.css`, états vides ; texte rose pâle illisible en thème clair
+  (contraste ≈ 1,3:1) sur 4 styles.
+- `!important` : 53 retirés sur 171. Méthode : dans le navigateur, styles calculés de chaque élément comparés avec et
+  sans ces déclarations, sur 15 pages et le dossier ouvert (étapes et onglets), en clair et en sombre, sur bureau
+  et téléphone : aucune différence. Les 118 restants sont gardés : 36 indispensables (leur retrait change
+  l'affichage), 17 liés au survol ou au focus, 12 animations ou impression, 47 non vérifiables sur les écrans
+  parcourus, et 6 qui doivent rester tant que leurs concurrents restent marqués.
+- Non vérifié : survol et focus des déclarations retirées, écrans non parcourus (console admin, PMA, landing).
+

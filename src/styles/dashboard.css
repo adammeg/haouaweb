@@ -33,12 +33,12 @@
 
 .dash-filter-btn:hover {
   color: var(--ink);
-  background: rgba(255, 255, 255, 0.7);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
 }
 
 .dash-filter-btn.active {
   color: var(--accent-texte);
-  background: white;
+  background: var(--surface);
   box-shadow: var(--shadow-xs);
 }
 
@@ -64,7 +64,7 @@
   .dash-layout-charts,
   .dash-grid,
   .dash-kpi-grid {
-    grid-template-columns: 1fr !important;
+    grid-template-columns: 1fr;
   }
 
   .dash-card,
@@ -84,7 +84,7 @@
 
   .recharts-responsive-container,
   .recharts-wrapper {
-    max-width: 100% !important;
+    max-width: 100%;
   }
 }
 
@@ -107,7 +107,7 @@
 .dash-chart-card {
   border-radius: var(--radius-lg);
   border: 1px solid var(--glass-border);
-  background: white;
+  background: var(--surface);
   padding: 1.25rem 1.35rem;
   box-shadow: var(--shadow-xs);
 }
@@ -138,7 +138,7 @@
 .dash-chart-tooltip {
   border-radius: var(--radius-s);
   border: 1px solid var(--border);
-  background: white;
+  background: var(--surface);
   padding: 0.5rem 0.65rem;
   box-shadow: var(--shadow-m);
   font-size: 0.75rem;

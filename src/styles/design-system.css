@@ -54,12 +54,12 @@ input, select, textarea, td, .ds-num, .pb-facts dd, .pb-progress-head strong {
 
 .ds-sidebar {
   width: var(--sidebar-w);
-  background: linear-gradient(180deg, var(--teal-deep) 0%, var(--teal) 55%, var(--teal-mid) 100%) !important;
+  background: linear-gradient(180deg, var(--teal-deep) 0%, var(--teal) 55%, var(--teal-mid) 100%);
   transition: width var(--ds-dur-3) var(--ds-ease), transform var(--ds-dur-3) var(--ds-ease);
   overflow: hidden;
 }
 .ds-sidebar::before,
-.ds-sidebar::after { display: none !important; }
+.ds-sidebar::after { display: none; }
 
 .ds-brand {
   display: flex;
@@ -159,10 +159,10 @@ input, select, textarea, td, .ds-num, .pb-facts dd, .pb-progress-head strong {
 
 /* ─── Coque : en-tête ─────────────────────────────────────────── */
 .app-topbar {
-  border-top: 0 !important;
-  border-bottom: 1px solid var(--ds-hairline) !important;
-  box-shadow: none !important;
-  background: color-mix(in srgb, var(--surface) 82%, transparent) !important;
+  border-top: 0;
+  border-bottom: 1px solid var(--ds-hairline);
+  box-shadow: none;
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
 }
 .app-topbar::after { display: none; }
 .ds-page-title { color: var(--ink); font-size: 15px; font-weight: 600; white-space: nowrap; }
@@ -202,7 +202,7 @@ input, select, textarea, td, .ds-num, .pb-facts dd, .pb-progress-head strong {
 .app-main-zone {
   background:
     radial-gradient(60rem 30rem at 100% -10%, color-mix(in srgb, var(--teal-light) 7%, transparent), transparent 70%),
-    var(--cream) !important;
+    var(--cream);
 }
 
 /* Boutons */
@@ -284,10 +284,10 @@ input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 4px var(--ds-focus
 
 /* ─── Thème sombre ────────────────────────────────────────────── */
 [data-theme="dark"] .stage-nav { background: rgb(255 255 255 / 0.05); }
-[data-theme="dark"] .app-main-zone { background: var(--cream) !important; }
+[data-theme="dark"] .app-main-zone { background: var(--cream); }
 
 /* Outils de la barre latérale : recherche et titres de groupe masqués en mode rail. */
-.ds-tools-search input { border-radius: var(--ds-r-s) !important; background: rgb(255 255 255 / 0.08) !important; border-color: rgb(255 255 255 / 0.14) !important; color: #fff !important; font-size: 13px !important; }
+.ds-tools-search input { border-radius: var(--ds-r-s); background: rgb(255 255 255 / 0.08); border-color: rgb(255 255 255 / 0.14); color: #fff; font-size: 13px; }
 .ds-group-toggle { min-height: 32px; font-size: 12px; }
 .hawae-app-shell[data-sidebar="rail"] :is(.ds-tools-search, .ds-group-toggle) { display: none; }
 
@@ -305,11 +305,11 @@ input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 4px var(--ds-focus
 
 /* Assistant vocal : pastille aux couleurs de la plateforme, message refermable. */
 .assist-island {
-  border-color: rgb(255 255 255 / 0.16) !important;
-  background: linear-gradient(125deg, var(--teal-deep), var(--teal)) !important;
-  box-shadow: 0 10px 30px color-mix(in srgb, var(--teal-deep) 35%, transparent) !important;
+  border-color: rgb(255 255 255 / 0.16);
+  background: linear-gradient(125deg, var(--teal-deep), var(--teal));
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--teal-deep) 35%, transparent);
 }
-.assist-island-label small { color: rgb(255 255 255 / 0.7) !important; }
+.assist-island-label small { color: rgb(255 255 255 / 0.7); }
 .assist-island-message, .assist-island-card { border-color: var(--ds-hairline-strong) !important; border-radius: var(--ds-r-m) !important; animation: ds-fade-up var(--ds-dur-3) var(--ds-ease) both; }
 .assist-island-message .assist-masquer { flex: none; width: 28px; height: 28px; padding: 0 !important; border: 0 !important; border-radius: 50%; color: var(--muted) !important; font-size: 18px; line-height: 1; }
 .assist-island-message .assist-masquer:hover { background: var(--teal-pale); color: var(--ink) !important; }
@@ -414,7 +414,8 @@ input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 4px var(--ds-focus
 .dl-table tbody th { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .dl-table-nom { font-weight: 600; color: var(--accent-texte-fort); text-align: left; }
 .dl-table-nom:hover { text-decoration: underline; }
-.dl-table td:last-child { color: var(--muted); white-space: nowrap; }
+.dl-table td:last-child { color: var(--muted); }
+.dl-table thead button, .dl-table td:not(:nth-child(3)) { white-space: nowrap; }
 [data-theme="dark"] .dl-table tbody tr:hover { background: rgb(255 255 255 / 0.04); }
 
 /* Cartes de dossiers : surface pleine, filet, élévation légère au survol (elles sont cliquables). */
@@ -431,7 +432,7 @@ input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 4px var(--ds-focus
 .dl-card-name { font-size: 15px !important; font-weight: 600 !important; }
 .dl-card-episode { margin-top: 4px; color: var(--accent-texte-fort); font-size: 13px; font-weight: 500; }
 .dl-card-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 8px; }
-.dl-card-foot .dl-card-spec { margin: 0 !important; }
+.dl-card-foot .dl-card-spec { margin: 0; }
 .dl-card-action { padding: 1px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: #f3f4f6; color: #374151; }
 .dl-card-action.haute { background: #fee2e2; color: #991b1b; }
 .dl-card-action.moyenne { background: #fff7ed; color: #9a3412; }
@@ -439,9 +440,9 @@ input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 4px var(--ds-focus
 
 /* À traiter */
 .a-traiter-filtres .pb-btn { min-height: 36px; padding: 0 12px; border-radius: 999px; font-size: 13px; }
-.a-traiter-filtres .pb-btn[aria-pressed="true"] { background: var(--teal) !important; border-color: var(--teal) !important; color: #fff; }
+.a-traiter-filtres .pb-btn[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: #fff; }
 .a-traiter-filtre-vide { opacity: 0.55; }
-.a-traiter-item { border-color: var(--ds-hairline) !important; border-left-width: 3px !important; border-radius: var(--ds-r-m) !important; transition: box-shadow var(--ds-dur-2) var(--ds-ease); }
+.a-traiter-item { border-color: var(--ds-hairline) !important; border-left-width: 3px; border-radius: var(--ds-r-m); transition: box-shadow var(--ds-dur-2) var(--ds-ease); }
 .a-traiter-item:hover { box-shadow: 0 4px 14px rgb(10 92 92 / 0.08); }
 .a-traiter-type { display: inline-flex; align-items: center; gap: 5px; }
 .a-traiter-vide { display: grid; justify-items: center; padding: 32px 24px; border-radius: var(--ds-r-m); }
@@ -459,20 +460,20 @@ input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 4px var(--ds-focus
 .dossier-list-screen .dossier-sf-chip {
   min-height: 34px;
   padding: 0 14px;
-  border: 1px solid var(--ds-hairline-strong) !important;
+  border: 1px solid var(--ds-hairline-strong);
   border-radius: 999px;
-  background: var(--surface) !important;
-  color: var(--ink-mid) !important;
+  background: var(--surface);
+  color: var(--ink-mid);
   font-size: 13px;
   font-weight: 600;
   transition: background-color var(--ds-dur-2) var(--ds-ease), color var(--ds-dur-2) var(--ds-ease), border-color var(--ds-dur-2) var(--ds-ease);
 }
 .dossier-list-screen .dossier-sf-chip:hover { border-color: var(--teal-light) !important; color: var(--accent-texte-fort) !important; }
-.dossier-list-screen .dossier-sf-chip.active { border-color: var(--teal) !important; background: var(--teal) !important; color: #fff !important; }
+.dossier-list-screen .dossier-sf-chip.active { border-color: var(--teal); background: var(--teal); color: #fff; }
 
 /* Étiquettes de spécialité : contraste suffisant, couleurs de la palette. */
 .dl-card-spec { font-size: 11.5px !important; font-weight: 600 !important; text-transform: none !important; letter-spacing: 0 !important; border-radius: 999px !important; }
-.dl-card-spec.gyn { background: var(--blush-pale) !important; color: var(--pink-deep) !important; border-color: var(--border-blush) !important; }
+.dl-card-spec.gyn { background: var(--blush-pale); color: var(--pink-deep) !important; border-color: var(--border-blush); }
 .dl-card-spec.obst { background: var(--teal-pale) !important; color: var(--accent-texte-fort) !important; border-color: var(--border-teal) !important; }
 .dl-card-spec.inf { background: var(--gold-surface) !important; color: var(--gold-dark) !important; border-color: color-mix(in srgb, var(--gold) 35%, transparent) !important; }
 
