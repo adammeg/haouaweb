@@ -9,6 +9,7 @@ import {
 } from "@/lib/db/workspace-repository";
 import { dbError } from "@/lib/api/error-response";
 import { ingestWorkspaceForTraining } from "@/lib/training/sync-from-workspace";
+import { synchroniserWorkflow } from "@/lib/db/workflow-repository";
 
 export const dynamic = "force-dynamic";
 
@@ -111,6 +112,13 @@ export async function PUT(req: Request) {
     void ingestWorkspaceForTraining(session.doctorId, workspace, updatedAt).catch(
       (err) => console.error("[training] workspace ingest failed", err),
     );
+    // Refonte du workflow : double écriture vers les collections par épisodes (lecture inchangée).
+    // Journal sans donnée patiente : seul le message d'erreur est consigné.
+    void synchroniserWorkflow(session.doctorId, workspace, {
+      doctorId: session.doctorId,
+      userId: session.sub,
+      role: session.role,
+    }).catch((err) => console.error("[workflow] double écriture échouée :", (err as Error).message));
     return withCors(NextResponse.json({ ok: true, updatedAt }), req);
   } catch (e) {
     return withCors(dbError("workspace.state.PUT", e), req);

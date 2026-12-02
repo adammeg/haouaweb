@@ -38,6 +38,23 @@ function DoctorVoiceIsland({ accountId, workspaceDoctorId }: { accountId: string
   const draft = useHawaeStore((state) => state.draft);
   const userId = useHawaeStore((state) => state.currentUserId);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  // Message masqué par l'utilisateur : il réapparaît si le problème change (refonte de l'interface).
+  const [problemeMasque, setProblemeMasqueEtat] = useState<string | null>(null);
+  useEffect(() => {
+    try {
+      setProblemeMasqueEtat(sessionStorage.getItem("hawae:assist-message-masque"));
+    } catch {
+      /* stockage indisponible : le message reste visible */
+    }
+  }, []);
+  const setProblemeMasque = (m: string) => {
+    setProblemeMasqueEtat(m);
+    try {
+      sessionStorage.setItem("hawae:assist-message-masque", m);
+    } catch {
+      /* préférence non mémorisée */
+    }
+  };
   const [usePatient, setUsePatient] = useState(true);
   const [pendingEdit, setPendingEdit] = useState<PendingVoiceEdit | null>(null);
   const [loading, setLoading] = useState(false);
@@ -326,7 +343,7 @@ function DoctorVoiceIsland({ accountId, workspaceDoctorId }: { accountId: string
       {voice.preferences.active && <button type="button" className="assist-island-icon assist-pause" onClick={() => { cancelRequest(); voice.updatePreferences({ active: false }); }} aria-label="Mettre Assist en pause" title="Mettre en pause">Ⅱ</button>}
       <button type="button" className="assist-island-icon" aria-label="Réglages d’Assist" aria-expanded={settingsOpen} aria-controls={settingsOpen ? settingsId : undefined} onClick={() => setSettingsOpen(!settingsOpen)}><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden><path d="M4 7h16M4 17h16M8 4v6M16 14v6" strokeLinecap="round" /></svg></button>
     </div>
-    {problem && !settingsOpen && <div className="assist-island-message" role="alert"><span>{problem}</span><button type="button" onClick={() => setSettingsOpen(true)}>Réglages</button></div>}
+    {problem && !settingsOpen && problem !== problemeMasque && <div className="assist-island-message" role="alert"><span>{problem}</span><button type="button" onClick={() => setSettingsOpen(true)}>Réglages</button><button type="button" className="assist-masquer" onClick={() => setProblemeMasque(problem)} aria-label="Masquer ce message" title="Masquer">×</button></div>}
     {notice && !problem && !voice.speaking && <p className="assist-island-message" role="status">{notice}</p>}
     {selection && <section className="assist-island-card" aria-label="Choisir une patiente"><header><strong>Plusieurs dossiers correspondent</strong><button type="button" onClick={() => setSelection(null)} aria-label="Annuler le choix">×</button></header><p>Choisissez le bon dossier.</p>{selection.matches.map((match) => <button type="button" key={`${match.userId}:${match.patient.id}`} onClick={() => choosePatient(match, selection.intent)}>{patientName(match.patient)}{match.patient.ddn ? ` · ${match.patient.ddn}` : ""} · {useHawaeStore.getState().users.find((user) => user.id === match.userId)?.name ?? "profil cabinet"}</button>)}</section>}
     {appointment && createPortal(<RdvModal mode="create" open prefillDate={appointment.date} prefillHeure={appointment.heure} prefillPatient={appointment.patient} onClose={() => setAppointment(null)} onSaved={(id) => { savedAppointment.current = id; setAppointment(null); setNotice("Rendez-vous ajouté à l’agenda. La synchronisation du cabinet est en cours."); }} />, document.body)}

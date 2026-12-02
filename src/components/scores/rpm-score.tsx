@@ -22,8 +22,8 @@ export function RPMScore() {
   }
 
   return (
-    <ScoreShell
-      title="💧 RPM"
+    <ScoreShell sourceId="rpm"
+      title="RPM"
       tag="CNGOF 2018"
       description="Rupture prématurée des membranes — conduite selon terme."
       result={result}

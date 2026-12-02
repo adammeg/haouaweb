@@ -8,9 +8,10 @@ import {
   scoreCPR,
   scoreFGR,
   scoreCL,
+  scoreAspirine,
 } from "./scores-obst";
-import { scoreROMA, scoreADNEX, scorePOPQ, scorePFDI20 } from "./scores-gyn";
-import { scorePOSEIDON, scoreOHSS, scoreIVFPrognosis } from "./scores-pma";
+import { scoreROMA, scoreADNEX, scorePOPQ, scorePFDI20, scoreORADS } from "./scores-gyn";
+import { scorePOSEIDON, scoreOHSS } from "./scores-pma";
 import { scoreBMI, scoreGDM, scoreVTE } from "./scores-cross";
 import type {
   AssistProfile,
@@ -33,13 +34,14 @@ const SCORE_RUNNERS: ScoreFn[] = [
   scoreCPR,
   scoreFGR,
   scoreCL,
+  scoreAspirine,
   scoreROMA,
+  scoreORADS,
   scoreADNEX,
   scorePOPQ,
   scorePFDI20,
   scorePOSEIDON,
   scoreOHSS,
-  scoreIVFPrognosis,
   scoreBMI,
   scoreGDM,
   scoreVTE,
@@ -99,13 +101,6 @@ function buildReport(
   contras: { message: string; severity: string }[],
 ): AssistReport {
   const meta = computeMetaRisk(scores);
-  const icons: Record<string, string> = {
-    low: "🟢",
-    intermediate: "🟡",
-    high: "🔴",
-    critical: "⛔",
-    unknown: "⚪",
-  };
   const msgs: Record<string, string> = {
     low: "Risque faible parmi les scores évalués — ne préjuge pas des domaines non évalués",
     intermediate: "Profil de risque INTERMÉDIAIRE — Surveillance renforcée",
@@ -134,7 +129,7 @@ function buildReport(
   });
 
   return {
-    summary: `${icons[lv] || "⚪"} ${msgs[lv] || ""}`,
+    summary: msgs[lv] || "",
     priority_actions: priorityActions,
     domain_reports: domainReports,
     contradictions_warnings: contras

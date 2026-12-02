@@ -1,8 +1,10 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useHawaeStore } from "@/stores/hawae-store";
+import { EVENEMENT_DOSSIER } from "@/lib/raccourcis";
 import { useModulesStore, useModulesWorkspace } from "@/stores/modules-store";
 import { EMPTY_PATIENTS_MAP } from "@/lib/empty-stable";
 import { addPatientToWaitingQueue } from "@/lib/waiting-room/register-arrival";
@@ -12,23 +14,32 @@ import { patientAgeYears } from "@/lib/patient-utils";
 import { dossierDisplayName } from "@/lib/dossier/patient-meta";
 import { dossierStages, type DossierTabId } from "@/lib/dossier/dossier-nav";
 import { PatientBanner } from "@/components/dossier/patient-banner";
-import { generateDossierCompletPdf } from "@/lib/dossier/dossier-pdf";
 import { DossierAlertsBar } from "@/components/dossier/dossier-alerts-bar";
-import { BioCurvesPanel } from "@/components/dossier/bio-curves-panel";
-import { DossierChecklistTab } from "@/components/dossier/dossier-checklist-tab";
-import { OcrCameraModal } from "@/components/echo/ocr-camera-modal";
-import { HawaeUnifiedPanel } from "@/components/ia/hawae-unified-panel";
-import { ExamenCliniqueTab } from "@/components/dossier/examen-clinique-tab";
-import { ExamensBilansTab } from "@/components/dossier/examens-bilans-tab";
 import { AnamneseTab } from "@/components/dossier/anamnese-tab";
-import { PmaClient } from "@/components/pma/pma-client";
-import { ProtocolesClient } from "@/components/protocoles/protocoles-client";
-import { RappelsClient } from "@/components/rappels/rappels-client";
-import { PartogramPanel } from "@/components/partogram/partogram-panel";
-import { DocumentsHub } from "@/components/documents/documents-hub";
-import { DocumentsClient } from "@/components/documents/documents-client";
-import { DossierScoresTab } from "@/components/scores/dossier-scores-tab";
-import { DossierHistoriqueTab } from "@/components/dossier/dossier-tab-panels";
+
+/**
+ * Onglets et outils chargés à la demande (phase 4, incrément 7) : seule l'anamnèse, onglet d'ouverture, est dans le
+ * premier chargement du dossier.
+ */
+function Chargement() {
+  return <p className="socle-empty">Chargement…</p>;
+}
+const BioCurvesPanel = dynamic(() => import("@/components/dossier/bio-curves-panel").then((m) => m.BioCurvesPanel), { loading: Chargement });
+const DossierChecklistTab = dynamic(() => import("@/components/dossier/dossier-checklist-tab").then((m) => m.DossierChecklistTab), { loading: Chargement });
+const OcrCameraModal = dynamic(() => import("@/components/echo/ocr-camera-modal").then((m) => m.OcrCameraModal), { loading: () => null });
+const HawaeUnifiedPanel = dynamic(() => import("@/components/ia/hawae-unified-panel").then((m) => m.HawaeUnifiedPanel), { loading: Chargement });
+const ExamenCliniqueTab = dynamic(() => import("@/components/dossier/examen-clinique-tab").then((m) => m.ExamenCliniqueTab), { loading: Chargement });
+const ExamensBilansTab = dynamic(() => import("@/components/dossier/examens-bilans-tab").then((m) => m.ExamensBilansTab), { loading: Chargement });
+const PmaClient = dynamic(() => import("@/components/pma/pma-client").then((m) => m.PmaClient), { loading: Chargement });
+const ProtocolesClient = dynamic(() => import("@/components/protocoles/protocoles-client").then((m) => m.ProtocolesClient), { loading: Chargement });
+const RappelsClient = dynamic(() => import("@/components/rappels/rappels-client").then((m) => m.RappelsClient), { loading: Chargement });
+const PartogramPanel = dynamic(() => import("@/components/partogram/partogram-panel").then((m) => m.PartogramPanel), { loading: Chargement });
+const DocumentsHub = dynamic(() => import("@/components/documents/documents-hub").then((m) => m.DocumentsHub), { loading: Chargement });
+const DocumentsClient = dynamic(() => import("@/components/documents/documents-client").then((m) => m.DocumentsClient), { loading: Chargement });
+const DossierScoresTab = dynamic(() => import("@/components/scores/dossier-scores-tab").then((m) => m.DossierScoresTab), { loading: Chargement });
+const DossierHistoriqueTab = dynamic(() => import("@/components/dossier/dossier-tab-panels").then((m) => m.DossierHistoriqueTab), { loading: Chargement });
+const JournalAuditCard = dynamic(() => import("@/components/dossier/journal-audit-card").then((m) => m.JournalAuditCard), { loading: Chargement });
+const ChronologieCard = dynamic(() => import("@/components/dossier/chronologie-card").then((m) => m.ChronologieCard), { loading: Chargement });
 
 type Props = {
   draft: PatientSnapshot;
@@ -95,6 +106,22 @@ export function DossierFormView({
     onTab(target.tabs.some((t) => t.id === last) ? last! : target.tabs[0]!.id);
   }
 
+  // Raccourcis clavier du dossier (phase 4, incrément 6) : « o » ordonnance, « 1 » à « 4 » étapes.
+  const raccourci = useRef<(c: string) => void>(() => undefined);
+  raccourci.current = (c: string) => {
+    if (c === "ordonnance") onOpenOrdonnance?.();
+    const n = /^etape-(\d)$/.exec(c);
+    if (n) {
+      const cible = stages[Number(n[1]) - 1];
+      if (cible) openStage(cible.id);
+    }
+  };
+  useEffect(() => {
+    const ecoute = (e: Event) => raccourci.current((e as CustomEvent<string>).detail);
+    window.addEventListener(EVENEMENT_DOSSIER, ecoute);
+    return () => window.removeEventListener(EVENEMENT_DOSSIER, ecoute);
+  }, []);
+
   function moveTab(e: React.KeyboardEvent) {
     const n = stage.tabs.length;
     const to =
@@ -111,7 +138,7 @@ export function DossierFormView({
 
   const exportPdf = useCallback(() => {
     setPdfBusy(true);
-    void generateDossierCompletPdf(draft).finally(() => setPdfBusy(false));
+    void import("@/lib/dossier/dossier-pdf").then((m) => m.generateDossierCompletPdf(draft)).finally(() => setPdfBusy(false));
   }, [draft]);
 
   const sendToWaiting = useCallback(() => {
@@ -142,7 +169,8 @@ export function DossierFormView({
       ) : null}
 
       <div className="dossier-app-body dossier-app-body--solo">
-        <main className="dossier-main-content">
+        <main className="dossier-main-content dossier-poste">
+          <aside className="dossier-poste-patient" aria-label="Patiente">
           <PatientBanner
             draft={draft}
             history={history}
@@ -158,8 +186,14 @@ export function DossierFormView({
           />
 
           <DossierAlertsBar draft={draft} />
+          </aside>
 
-          <nav className="stage-nav" aria-label="Étapes du dossier">
+          <div className="dossier-poste-travail">
+          <nav
+            className="stage-nav"
+            aria-label="Étapes du dossier"
+            style={{ "--n": stages.length, "--i": Math.max(0, stages.findIndex((s) => s.id === stage.id)) } as React.CSSProperties}
+          >
             {stages.map((s) => (
               <button
                 key={s.id}
@@ -195,6 +229,7 @@ export function DossierFormView({
           </div>
 
           <div
+            key={tab}
             className="dossier-tab-panel"
             id="dossier-panel"
             role="tabpanel"
@@ -216,6 +251,7 @@ export function DossierFormView({
             {tab === "scores" && <DossierScoresTab />}
             {tab === "hawae" && <HawaeUnifiedPanel draft={draft} />}
             {tab === "checklist" && <DossierChecklistTab draft={draft} />}
+            {tab === "chronologie" && <ChronologieCard draft={draft} historique={history} />}
             {tab === "historique" && (
               <div className="space-y-6">
                 <BioCurvesPanel entries={history} draft={draft} />
@@ -228,6 +264,7 @@ export function DossierFormView({
                   }}
                   onDelete={onDeleteConsultation}
                 />
+                <JournalAuditCard patientId={draft.id} />
               </div>
             )}
             {tab === "docs" && (
@@ -270,17 +307,20 @@ export function DossierFormView({
               </div>
             ) : null}
           </div>
+          </div>
         </main>
       </div>
 
-      <OcrCameraModal
-        open={ocrOpen}
-        onClose={() => setOcrOpen(false)}
-        onApply={(patch) => {
-          onField(patch);
-          setOcrOpen(false);
-        }}
-      />
+      {ocrOpen ? (
+        <OcrCameraModal
+          open={ocrOpen}
+          onClose={() => setOcrOpen(false)}
+          onApply={(patch) => {
+            onField(patch);
+            setOcrOpen(false);
+          }}
+        />
+      ) : null}
 
     </>
   );

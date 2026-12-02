@@ -31,8 +31,8 @@ export function GreeneScore() {
 
   let lastCat = "";
   return (
-    <ScoreShell
-      title="🌸 Score de Greene"
+    <ScoreShell sourceId="menopause"
+      title="Score de Greene"
       tag="Ménopause"
       description="Greene Climacteric Scale (1998) : 21 items cotés 0–3, sous-échelles psychologique, somatique, vasomotrice et sexuelle. Outil de suivi, sans seuil décisionnel."
       result={result}
@@ -74,8 +74,8 @@ export function KuppermanScore() {
   }
 
   return (
-    <ScoreShell
-      title="💗 Index de Kupperman"
+    <ScoreShell sourceId="menopause"
+      title="Index de Kupperman"
       tag="Ménopause pondérée"
       description="Score pondéré (coefficients) de 11 symptômes — score 0–51."
       result={result}

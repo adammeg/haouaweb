@@ -1,4 +1,8 @@
-/** POSEIDON 2016, AMH in ng/mL; age defines group, observed yield defines subgroup. */
+/**
+ * POSEIDON 2016 (Humaidan et al., F1000Research 2016;5:2911, figure 1 ; RAG POSEIDON-2016-G1 à G4) : réserve basse si
+ * CFA < 5 et AMH < 1,2 ng/mL (la figure ne dit pas comment classer des marqueurs discordants : l'un des deux suffit,
+ * décision du médecin du 30/11/2026) ; âge < 35 ou ≥ 35 ans ; sous-groupe a < 4 ovocytes, b 4 à 9 ovocytes après stimulation standard.
+ */
 export function poseidonClassification(input: {
   age: number | null;
   amhNgml: number | null;

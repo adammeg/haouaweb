@@ -19,6 +19,7 @@ import {
   type RappelContactAction,
 } from "@/stores/rappels-store";
 import { RappelModal } from "./rappel-modal";
+import { CircleCheck, CircleX, ListChecks, NotebookPen, Phone, PhoneCall, PhoneOff, X, type LucideIcon } from "lucide-react";
 
 /**
  * Port fidèle du tab v48 `tab-rappels` :
@@ -35,11 +36,20 @@ type FilterKey = "all" | RappelContactAction;
 
 const FILTERS: { key: FilterKey; label: string }[] = [
   { key: "all", label: "Tous" },
-  { key: "a_rappeler", label: "📞 À rappeler" },
-  { key: "confirme", label: "✅ Confirmés" },
-  { key: "non_joint", label: "📵 Non joint" },
-  { key: "annule", label: "❌ Annulés" },
+  { key: "a_rappeler", label: "À rappeler" },
+  { key: "confirme", label: "Confirmés" },
+  { key: "non_joint", label: "Non joint" },
+  { key: "annule", label: "Annulés" },
 ];
+
+/** Icône de chaque filtre de rappel (refonte de l'interface). */
+const ICONES_FILTRES: Record<string, LucideIcon> = {
+  all: ListChecks,
+  a_rappeler: PhoneCall,
+  confirme: CircleCheck,
+  non_joint: PhoneOff,
+  annule: CircleX,
+};
 
 export function RappelsClient() {
   const rdvList = useRdvStore((s) => s.list);
@@ -140,10 +150,10 @@ export function RappelsClient() {
             className="hawae-btn hawae-btn-ghost"
             aria-label="Actualiser"
           >
-            {refreshFx ? "🔄 …" : "🔄 Actualiser"}
+            {refreshFx ? "…" : "Actualiser"}
           </button>
           <Link href="/agenda" className="hawae-btn hawae-btn-ghost">
-            📅 Ouvrir Agenda
+            Ouvrir Agenda
           </Link>
           <button
             type="button"
@@ -167,6 +177,10 @@ export function RappelsClient() {
               className={`rapp-filter ${active ? "active" : ""}`}
               aria-pressed={active}
             >
+              {(() => {
+                const Icone = ICONES_FILTRES[f.key];
+                return Icone ? <Icone className="ds-ico" aria-hidden /> : null;
+              })()}
               {f.label}
             </button>
           );
@@ -186,13 +200,13 @@ export function RappelsClient() {
 
       <div className="grid gap-5 lg:grid-cols-2">
         <RdvSection
-          title={`📅 Aujourd’hui — ${rappelsFmtDate(today)}`}
+          title={`Aujourd’hui — ${rappelsFmtDate(today)}`}
           rdvs={filterFn(rdvToday)}
           emptyMsg="Aucun RDV aujourd'hui"
           onAction={setStatut}
         />
         <RdvSection
-          title={`📅 Demain — ${rappelsFmtDate(tomorrow)}`}
+          title={`Demain — ${rappelsFmtDate(tomorrow)}`}
           rdvs={filterFn(rdvTomorrow)}
           emptyMsg="Aucun RDV demain"
           onAction={setStatut}
@@ -252,14 +266,16 @@ export function RappelsClient() {
                       onClick={() => doneRappel(r.id)}
                       className="rounded-md bg-[#dcfce7] px-3 py-1 text-[11px] font-bold text-[#166534] hover:bg-[#bbf7d0]"
                     >
-                      ✓ Fait
+                      Fait
                     </button>
                     <button
                       type="button"
                       onClick={() => deleteRappel(r.id)}
                       className="rounded-md bg-[#fee2e2] px-3 py-1 text-[11px] font-bold text-[#b91c1c] hover:bg-[#fecaca]"
+                      aria-label="Supprimer le rappel"
+                      title="Supprimer"
                     >
-                      ✕
+                      <X className="ds-ico" aria-hidden />
                     </button>
                   </div>
                 </li>
@@ -278,7 +294,7 @@ export function RappelsClient() {
           aria-expanded={showHist}
         >
           <span className="font-display text-sm font-bold text-[var(--ink)]">
-            🗂️ Historique des contacts
+            Historique des contacts
           </span>
           <span className="text-[11px] font-bold text-[var(--teal)]">
             {showHist ? "▲ masquer" : "▼ afficher"}
@@ -371,7 +387,7 @@ function RdvCard({
           <span>⏱ {rdv.duree || 30} min</span>
           {rdv.notes ? (
             <span>
-              📝 {rdv.notes.slice(0, 40)}
+              <NotebookPen className="ds-ico" aria-hidden /> {rdv.notes.slice(0, 40)}
               {rdv.notes.length > 40 ? "…" : ""}
             </span>
           ) : null}
@@ -387,7 +403,7 @@ function RdvCard({
         </div>
         {rdv.tel ? (
           <div className="rapp-card-tel">
-            📞{" "}
+            <Phone className="ds-ico" aria-hidden />{" "}
             <a href={`tel:${rdv.tel}`} style={{ color: "inherit", textDecoration: "none" }}>
               {rdv.tel}
             </a>
@@ -413,28 +429,28 @@ function RdvCard({
                 className="rapp-action-btn confirme"
                 onClick={() => onAction(rdv.id, "confirme")}
               >
-                ✅ Confirmé
+                Confirmé
               </button>
               <button
                 type="button"
                 className="rapp-action-btn non_joint"
                 onClick={() => onAction(rdv.id, "non_joint")}
               >
-                📵 Non joint
+                Non joint
               </button>
               <button
                 type="button"
                 className="rapp-action-btn rappeler"
                 onClick={() => onAction(rdv.id, "a_rappeler")}
               >
-                📞 À rappeler
+                À rappeler
               </button>
               <button
                 type="button"
                 className="rapp-action-btn annule"
                 onClick={() => onAction(rdv.id, "annule")}
               >
-                ❌ Annuler
+                Annuler
               </button>
             </>
           )}

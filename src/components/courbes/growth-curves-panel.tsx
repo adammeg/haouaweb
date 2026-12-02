@@ -14,6 +14,8 @@ import { drawGrowthChart, hitTestChart } from "@/lib/growth-curves/canvas";
 import { estimatePercentile } from "@/lib/growth-curves/percentile-engine";
 import { buildGrowthSummary } from "@/lib/growth-curves/summary";
 import type { GrowthMeasure, GrowthParamKey } from "@/lib/growth-curves/types";
+import { Pencil, X } from "lucide-react";
+import { IconeEmoji } from "@/components/ui/icone-emoji";
 
 export type GrowthCurvesPanelProps = {
   embedded?: boolean;
@@ -373,7 +375,7 @@ export function GrowthCurvesPanel({
             {liveEstimates.map(({ key, est }) =>
               est ? (
                 <span key={key} style={{ color: est.color }}>
-                  {est.icon} {PARAM_META[key].shortLabel} : {est.label}
+                  <IconeEmoji e={est.icon} /> {PARAM_META[key].shortLabel} : {est.label}
                 </span>
               ) : null,
             )}
@@ -472,16 +474,20 @@ export function GrowthCurvesPanel({
                         className="growth-btn growth-btn-secondary"
                         style={{ padding: "0.2rem 0.5rem", fontSize: "0.7rem" }}
                         onClick={() => editMeasure(m)}
+                        aria-label="Modifier la mesure"
+                        title="Modifier"
                       >
-                        ✎
+                        <Pencil className="ds-ico" aria-hidden />
                       </button>
                       <button
                         type="button"
                         className="growth-btn growth-btn-secondary"
                         style={{ padding: "0.2rem 0.5rem", fontSize: "0.7rem", marginLeft: 4 }}
                         onClick={() => deleteMeasure(m.id)}
+                        aria-label="Supprimer la mesure"
+                        title="Supprimer"
                       >
-                        ✕
+                        <X className="ds-ico" aria-hidden />
                       </button>
                     </td>
                   </tr>

@@ -9,6 +9,7 @@ import {
 } from "@/lib/scores";
 import { SCORE_LEVEL_COLORS } from "@/lib/scores";
 import { ScoreCriterion, ScoreShell } from "./score-shell";
+import { TriangleExclamationPoint } from "lucide-react";
 
 function StrSelect<T extends string>({
   value,
@@ -63,7 +64,7 @@ function SeinResultExtras({ result }: { result: SeinFullResult }) {
       {result.remarques.length > 0 && (
         <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900">
           {result.remarques.map((r) => (
-            <p key={r}>⚠️ {r}</p>
+            <p key={r}><TriangleExclamationPoint className="ds-ico" aria-hidden /> {r}</p>
           ))}
         </div>
       )}
@@ -103,8 +104,8 @@ export function BreastCancerScore() {
 
   return (
     <div>
-      <ScoreShell
-        title="🎗️ Cancer du sein"
+      <ScoreShell sourceId="sein"
+        title="Cancer du sein"
         tag="TNM · Sous-type · Aide thérapeutique"
         description="Classification TNM (AJCC 8) + sous-type moléculaire → stade clinique et orientation thérapeutique."
         result={result}

@@ -12,13 +12,23 @@ import { DEBUT_OPTIONS, GYN_MOTIFS } from "@/lib/dossier/anamnese-config";
 import { AnaCard, AnaSubTabs, useAnaPatch } from "@/components/dossier/anamnese-shared";
 import { ExamsCard } from "@/components/dossier/exams-card";
 import { GynCycleCard } from "@/components/dossier/gyn-cycle";
+import { GynMotifEpisodes } from "@/components/dossier/gyn-motif-episodes";
+import { GynColCard } from "@/components/dossier/gyn-col-card";
+import { GynMarqueursRappel, GynSuaCard } from "@/components/dossier/gyn-sua-card";
+import { GynContraceptionCard } from "@/components/dossier/gyn-contraception-card";
+import { GynMenopauseCard } from "@/components/dossier/gyn-menopause-card";
+import { GynReperesMotifCard } from "@/components/dossier/gyn-reperes-motif-card";
 
 // Antécédents, cycle habituel, contraception, frottis, mode de vie : dans l'anamnèse commune.
 // Poids, taille et IMC : dans l'examen clinique. Masse ovarienne : dans l'échographie pelvienne.
 const GYN_TABS = [
-  { id: "motif", label: "💬 Motif" },
-  { id: "cycles", label: "🔵 Cycle actuel" },
-  { id: "echo", label: "🔊 Échographie" },
+  { id: "motif", label: "Motif" },
+  { id: "cycles", label: "Cycle actuel" },
+  { id: "echo", label: "Échographie" },
+  { id: "col", label: "Col" },
+  { id: "sua", label: "Saignements" },
+  { id: "contraception", label: "Contraception" },
+  { id: "menopause", label: "Ménopause" },
 ];
 
 export function GynAnamnese({
@@ -38,7 +48,8 @@ export function GynAnamnese({
       <AnaSubTabs tabs={GYN_TABS} active={sub} onChange={setSub} />
 
       {sub === "motif" && (
-        <AnaCard title="💬 Motif gynécologique" ar="سبب الاستشارة">
+        <AnaCard title="Motif gynécologique" ar="سبب الاستشارة">
+          <GynMotifEpisodes draft={draft} patchDraft={patchDraft} />
           <div className="dossier-form-grid full">
             <Field label="Motif principal *">
               <SelectInput
@@ -80,18 +91,24 @@ export function GynAnamnese({
         </AnaCard>
       )}
 
+      {sub === "motif" && <GynReperesMotifCard draft={draft} patchDraft={patchDraft} />}
       {sub === "cycles" && <GynCycleCard draft={draft} patch={patch} />}
 
+      {sub === "echo" && <GynMarqueursRappel draft={draft} />}
       {sub === "echo" && (
         <ExamsCard
           draft={draft}
           patchDraft={patchDraft}
           kind="echo"
           panels={["echo_pelvienne"]}
-          title="🔊 Échographie pelvienne"
+          title="Échographie pelvienne"
           sub="Rédigez le compte rendu, ajoutez les mesures utiles et joignez vos clichés. Chaque échographie garde sa date."
         />
       )}
+      {sub === "col" && <GynColCard draft={draft} patchDraft={patchDraft} />}
+      {sub === "sua" && <GynSuaCard draft={draft} patchDraft={patchDraft} />}
+      {sub === "contraception" && <GynContraceptionCard draft={draft} patchDraft={patchDraft} />}
+      {sub === "menopause" && <GynMenopauseCard draft={draft} />}
     </div>
   );
 }

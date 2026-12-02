@@ -1,6 +1,12 @@
 import { poseidonClassification } from "@/lib/clinical/poseidon";
+import { bologneClassification } from "@/lib/clinical/bologna";
 /**
- * IVF / PMA Engine — porté depuis hawaemd_v50.html (IVFEngineService).
+ * Moteur PMA. Phase 3, incrément 1 (30/11/2026) : mis en conformité avec ESHRE 2025 (ovarian stimulation), voir
+ * docs/refonte-workflow/04-phase3-pma.md. Plus de réponse chiffrée « AMH × 5,4 », plus de correction par l'âge ou l'IMC
+ * (R002), plus de dosage d'E2 au monitorage (R079), plus d'ajustement de dose en cours de stimulation (R043), plus de
+ * protocole court agoniste (R021) ; la dose suit la catégorie de réponse attendue choisie par le médecin (R013, R016,
+ * R020) ; le score SHO à points est remplacé par les conduites sourcées en cas de forte réponse attendue (R121, R014,
+ * R013, R114, R119, R120). Aucune posologie de produit n'est affichée sans source dans le RAG.
  */
 import type {
   BolognaResult,
@@ -12,701 +18,289 @@ import type {
   OvarianResponseResult,
   PoseidonResult,
 } from "./ivf-types";
+import {
+  AVANT_STIMULATION,
+  CONDUITES_FORTE_REPONSE,
+  DECLENCHEMENT,
+  DOSE_PAR_REPONSE,
+  LIBELLE_REPONSE,
+  MONITORAGE,
+  PRESERVATION_MEDICALE,
+  PROTOCOLES_ESHRE,
+  SOUTIEN_LUTEAL,
+  type RepereEshre,
+} from "./eshre-os-2025";
+
+/** Version du moteur inscrite dans chaque analyse : une analyse plus ancienne est recalculée à l'affichage. */
+export const VERSION_MOTEUR_PMA = "eshre-os-2025-bologne";
 
 export function classifyPoseidon(p: IvfPatientProfile): PoseidonResult {
   const result = poseidonClassification({ age: p.age, amhNgml: p.amh, afc: p.afc, previousOocytes: p.prevCycles > 0 ? p.prevOocytes : null, previousPoorResponse: p.previousPoorResponse });
   return { ...result, desc: result.group == null ? "Groupe non etabli : reserve ou reponse observee incomplete" : result.lowReserve ? "Reserve ovarienne diminuee" : "Reponse diminuee inattendue" };
 }
 
+/** Critères de Bologne (ESHRE 2011, cités par Younis 2015 ; seuils et décisions dans `@/lib/clinical/bologna`). */
 export function classifyBologna(p: IvfPatientProfile): BolognaResult {
-  let c = 0;
-  const d: string[] = [];
-  const risk = p.chirOv !== "non" || p.endo === "stade34";
-  if ((p.age != null && p.age >= 40) || risk) {
-    c++;
-    if (p.age != null && p.age >= 40) d.push("Âge ≥ 40 ans");
-    if (p.chirOv !== "non") d.push("Chirurgie ovarienne");
-    if (p.endo === "stade34") d.push("Endométriose III–IV");
-  }
-  if (p.prevCycles > 0 && p.prevOocytes !== null && p.prevOocytes <= 3) {
-    c++;
-    d.push("Réponse pauvre antérieure (≤3 ovocytes)");
-  }
-  const abnOrt =
-    (p.amh !== null && p.amh < 1.1) || (p.afc !== null && p.afc < 7);
-  if (abnOrt) {
-    c++;
-    if (p.amh !== null && p.amh < 1.1) d.push("AMH < 1.1 ng/mL");
-    if (p.afc !== null && p.afc < 7) d.push("AFC < 7");
-  }
-  return {
-    positive: c >= 2,
-    criteria: c,
-    details: d,
-    extremePor: c >= 2 && p.amh !== null && p.amh < 0.5,
-  };
+  const r = bologneClassification({
+    age: p.age,
+    facteurRisque: p.facteurRisquePor,
+    ovocytesAnterieurs: p.prevCycles > 0 ? p.prevOocytes : null,
+    amhNgml: p.amh,
+    cfa: p.afc,
+  });
+  return { ...r, extremePor: r.positive && p.amh !== null && p.amh < 0.5 };
 }
 
-export function classifyOvarianResponse(
-  p: IvfPatientProfile,
-): OvarianResponseResult {
-  const sopk = p.sopk === "oui" || p.sopk === "probable";
-  let exp: number | null = null;
-  if (p.amh !== null) {
-    exp = Math.round(p.amh * 5.4);
-    if (p.age != null && p.age >= 40) exp = Math.round(exp * 0.75);
-    else if (p.age != null && p.age >= 38) exp = Math.round(exp * 0.85);
-    if (sopk) exp = Math.round(exp * 1.4);
-  }
-  if (p.prevOocytes !== null && p.prevOocytes > 0) exp = p.prevOocytes;
-  let rt: string;
-  let oh: string;
-  if (exp === null) {
-    rt = "Indéterminée";
-    oh = "low";
-  } else if (exp < 4) {
-    rt = "Mauvaise répondante (Poor responder)";
-    oh = "low";
-  } else if (exp < 10) {
-    rt = "Répondante sous-optimale (Suboptimal)";
-    oh = "low";
-  } else if (exp < 18) {
-    rt = "Répondante normale (Normal responder)";
-    oh = "medium";
-  } else {
-    rt = "Hyper-répondante (OHSS risk élevé)";
-    oh = sopk ? "critical" : "high";
-  }
-  if (sopk && oh === "low") oh = "medium";
-  if (p.ohssAtcd === "severe") oh = "critical";
-  if (p.ohssAtcd === "modere" && oh !== "critical") oh = "high";
-  // Aucun modèle validé de taux de succès par cycle n'est implémenté : pas de pronostic chiffré.
+export function classifyOvarianResponse(p: IvfPatientProfile): OvarianResponseResult {
+  const cat = p.reponseAttendue || null;
   return {
-    responseType: rt,
-    expectedOocytes: exp,
-    ohssRisk: oh,
+    responseType: cat ? `${LIBELLE_REPONSE[cat]} (choix du médecin)` : "Catégorie de réponse attendue à choisir (AMH, CFA)",
+    // Aucun nombre d'ovocytes attendu : pas de modèle sourcé (l'âge et l'IMC ne prédisent pas la réponse, R002).
+    expectedOocytes: null,
+    ohssRisk: cat === "forte" ? "high" : cat ? "low" : "unknown",
     prognosis: null,
   };
 }
 
-/** ESHRE : pas de bénéfice démontré au-delà de 300 UI/j ; dose réduite si forte réponse attendue. */
-const MAX_DAILY_DOSE = 300;
-const HIGH_RESPONDER_MAX_DOSE = 150;
-
-function calcStartDose(p: IvfPatientProfile): number {
-  const highResponder =
-    p.sopk === "oui" ||
-    (p.amh !== null && p.amh > 3.5) ||
-    (p.afc !== null && p.afc > 20);
-
-  let dose = 225;
-  if (p.amh !== null) {
-    if (p.amh < 1.5) dose = 300;
-    else if (p.amh < 2.5) dose = 225;
-    else if (p.amh <= 3.5) dose = 150;
-    else dose = 100;
-  }
-  if (p.afc !== null && p.afc < 5) dose = Math.max(dose, 300);
-  if (!highResponder) {
-    if (p.age != null && p.age >= 40) dose = Math.max(dose, 300);
-    else if (p.age != null && p.age >= 38) dose = Math.max(dose, 250);
-    if (p.prevOocytes !== null && p.prevOocytes < 4) dose = Math.max(dose, 300);
-  }
-  if (p.bmi != null) {
-    if (p.bmi > 30) dose = Math.round(dose * 1.15);
-    if (p.bmi < 19) dose = Math.round(dose * 0.9);
-  }
-  dose = Math.min(dose, highResponder ? HIGH_RESPONDER_MAX_DOSE : MAX_DAILY_DOSE);
-  return Math.round(dose / 25) * 25;
+/** Fourchette de dose ESHRE 2025 pour la catégorie de réponse attendue ; null si la catégorie n'est pas choisie. */
+export function doseEshre(p: IvfPatientProfile): RepereEshre | null {
+  return p.reponseAttendue ? DOSE_PAR_REPONSE[p.reponseAttendue] : null;
 }
 
-export function calcOhssRisk(p: IvfPatientProfile): OhssRiskResult {
-  let s = 0;
-  const f: string[] = [];
-  if (p.afc !== null && p.afc > 20) {
-    s += 3;
-    f.push("CFA > 20 follicules");
-  } else if (p.afc != null && p.afc > 15) {
-    s += 1;
-    f.push("CFA > 15");
+/**
+ * Risque de forte réponse (et donc de SHO) : évalué par le médecin avant la stimulation (R121) ; en cas de forte réponse
+ * attendue, conduites sourcées. Les antécédents de SHO et le SOPK sont rappelés au médecin sans être cotés.
+ */
+export function evaluerForteReponse(p: IvfPatientProfile): OhssRiskResult {
+  const factors: string[] = [];
+  if (p.ohssAtcd === "modere" || p.ohssAtcd === "severe") factors.push(`Antécédent de SHO ${p.ohssAtcd === "severe" ? "sévère" : "modéré"}`);
+  if (p.sopk === "oui" || p.sopk === "probable") factors.push(`SOPK ${p.sopk === "oui" ? "connu" : "probable"}`);
+  if (p.reponseAttendue === "forte") {
+    return {
+      level: "high",
+      label: "Forte réponse attendue",
+      strategy: CONDUITES_FORTE_REPONSE.map((c) => c.texte).join(" ; "),
+      factors,
+      sources: [AVANT_STIMULATION, ...CONDUITES_FORTE_REPONSE],
+    };
   }
-  if (p.amh !== null && p.amh > 3.5) {
-    s += 2;
-    f.push("AMH > 3.5 ng/mL");
-  }
-  if (p.age != null && p.age < 35) {
-    s += 1;
-    f.push("Âge < 35 ans");
-  }
-  if (p.sopk !== "non") {
-    s += 3;
-    f.push("SOPK");
-  }
-  if (p.ohssAtcd === "modere") {
-    s += 2;
-    f.push("ATCD OHSS modéré");
-  }
-  if (p.ohssAtcd === "severe") {
-    s += 4;
-    f.push("ATCD OHSS sévère");
-  }
-  if (p.bmi != null && p.bmi < 20) {
-    s += 1;
-    f.push("IMC bas < 20");
-  }
-  let lv: string;
-  let lb: string;
-  let st: string;
-  if (s === 0) {
-    lv = "low";
-    lb = "Faible";
-    st = "Protocole standard";
-  } else if (s <= 3) {
-    lv = "medium";
-    lb = "Modéré";
-    st = "Antagoniste + surveillance E2 rapprochée";
-  } else if (s <= 6) {
-    lv = "high";
-    lb = "Élevé";
-    st = "Trigger agoniste + Freeze-all recommandé";
-  } else {
-    lv = "critical";
-    lb = "Très élevé";
-    st =
-      "PPOS ou dose minimale + trigger agoniste obligatoire + Freeze-all";
-  }
-  return { score: s, level: lv, label: lb, strategy: st, factors: f };
+  return {
+    level: p.reponseAttendue ? "low" : "unknown",
+    label: p.reponseAttendue ? "Pas de forte réponse attendue" : "Risque de forte réponse à évaluer",
+    strategy: AVANT_STIMULATION.texte,
+    factors,
+    sources: [AVANT_STIMULATION],
+  };
 }
+
+const court = (id: string) => id.replace("ESHRE-OS-2025-", "");
+
+const doseTexte = (p: IvfPatientProfile) => {
+  const d = doseEshre(p);
+  return d ? `${d.texte} (ESHRE 2025, ${court(d.ragId)})` : "Dose selon la catégorie de réponse attendue (à choisir)";
+};
 
 export function generateProtocols(
   p: IvfPatientProfile,
-  poseidon: PoseidonResult,
+  _poseidon: PoseidonResult,
   _bologna: BolognaResult,
   response: OvarianResponseResult,
 ): IvfProtocolOption[] {
-  const sopk = p.sopk !== "non";
-  const poor =
-    (poseidon.group ?? 0) >= 3 || response.responseType.includes("Poor");
-  const extremePoor =
-    (p.amh !== null && p.amh < 0.5) ||
-    (p.afc !== null && p.afc < 3);
-  const endoSev = p.endo === "stade34";
-  const ohssHigh =
-    response.ohssRisk === "high" || response.ohssRisk === "critical";
-  const ohssCrit = response.ohssRisk === "critical";
-  const prevPoorResp =
-    p.prevCycles > 0 && p.prevOocytes !== null && p.prevOocytes <= 3;
+  const forte = response.ohssRisk === "high";
   const preservation = p.indication === "preservation";
-  const dose = calcStartDose(p);
-  const doseCourt = Math.min(dose + 75, MAX_DAILY_DOSE);
-  // Sous agoniste (long ou flare-up), l'hypophyse est désensibilisée : seul l'hCG déclenche l'ovulation.
-  const triggerSousAgoniste = ohssHigh
-    ? "hCG uniquement (déclenchement par agoniste impossible sous agoniste) — risque OHSS élevé : changer pour un protocole antagoniste"
-    : "hCG (Ovitrelle 250µg)";
-
-  const r1_ohssCrit =
-    ohssCrit || (sopk && p.afc !== null && p.afc > 20);
-  const r2_extremePoor =
-    extremePoor && ((p.age != null && p.age >= 40) || prevPoorResp);
-  const r2_poor = poor && !extremePoor;
-  const r2_duostim = poor && prevPoorResp && p.prevCycles >= 2;
-  const r3_endo = endoSev && !poor && !ohssHigh;
-  const r4_preservation = preservation && !r1_ohssCrit;
-
+  const dose = doseTexte(p);
+  const trigger = forte
+    ? `Agoniste de la GnRH (triptoréline 0,1 à 0,4 mg, ${court(DECLENCHEMENT.triptoreline.ragId)}) et freeze-all (R114)`
+    : "hCG recombinante ou urinaire (R096)";
   const protos: IvfProtocolOption[] = [
     {
       id: "antagoniste",
       icon: "⚡",
-      name: "Protocole Antagoniste GnRH",
-      type: "1re intention — Flexible — Adaptable",
+      name: "Protocole antagoniste de la GnRH",
+      type: "Première intention",
       dose,
-      trigger: ohssHigh
-        ? "Agoniste GnRH (Décapeptyl 0.2mg) — Freeze-all obligatoire"
-        : "hCG (Ovitrelle 250µg)",
-      strategy:
-        "Démarrage J2–J3 · Antagoniste dès follicule ≥ 14mm ou J5–J6 · Très flexible · Cycle court (14–16j)",
-      meds: [
-        "rFSH " + dose + " UI/j J2–J3",
-        "Orgalutran / Cetrotide 0.25mg/j dès J5–J6",
-        ohssHigh
-          ? "Décapeptyl 0.2mg trigger + Freeze-all"
-          : "hCG Ovitrelle 250µg trigger",
-      ],
-      pros: "Protocole le plus étudié · Sécuritaire · Idéal si risque OHSS · Cycle court · Facilement adaptable",
-      cons: "Légèrement moins synchrone que le long protocole en endométriose sévère",
-      indication:
-        "Indiqué pour la majorité des patientes. Protocole de première intention (ESHRE).",
-      freezeAll: ohssHigh,
-      ohssStrategy: ohssHigh
-        ? "Trigger agoniste + Freeze-all — contreindique transfert frais"
-        : null,
+      trigger,
+      strategy: "Gonadotrophines dès le début du cycle ; antagoniste selon un protocole fixe (R023)",
+      meds: ["Gonadotrophines : " + dose, "Antagoniste de la GnRH", "Déclenchement : " + trigger],
+      pros: "Efficacité comparable aux protocoles agonistes, meilleure sécurité (R022)",
+      cons: "",
+      indication: forte
+        ? "Forte réponse attendue : protocole antagoniste recommandé (R014)"
+        : preservation
+          ? "Préservation de fertilité pour raison médicale : protocole antagoniste (R063)"
+          : "Population générale FIV/ICSI (R022)",
+      freezeAll: forte,
+      ohssStrategy: forte ? "Déclenchement par agoniste et freeze-all (R114, R120)" : null,
+      sources: [...PROTOCOLES_ESHRE.antagoniste!, ...(forte ? CONDUITES_FORTE_REPONSE : []), ...(preservation ? [PRESERVATION_MEDICALE] : [])],
     },
     {
       id: "ppos",
       icon: "💊",
-      name: "PPOS — Progestin-Primed Ovarian Stimulation",
-      type: r1_ohssCrit
-        ? "★ RECOMMANDÉ — SOPK / OHSS critique"
-        : "Blocage LH oral — Freeze-all",
+      name: "Blocage par progestatif (PPOS)",
+      type: "Si freeze-all prévu",
       dose,
-      trigger: "Agoniste GnRH (Décapeptyl 0.2mg) — Freeze-all systématique",
-      strategy:
-        "Progestérone 200mg ×2/j dès J2 (ou MPA 10mg/j) + FSH · Pas d'antagoniste injecté · Blocage LH oral",
-      meds: [
-        "rFSH " + dose + " UI/j J2",
-        "Progestérone 200mg ×2/j OU MPA 10mg/j (blocage LH)",
-        "Décapeptyl 0.2mg trigger — Freeze-all obligatoire",
-      ],
-      pros: "Très bien toléré · Prise orale (pas d'antagoniste injecté) · Adapté au SOPK · Risque OHSS réduit avec trigger agoniste et freeze-all",
-      cons: "Freeze-all obligatoire — pas de transfert frais · TEC différé 4–8 semaines",
-      indication: r1_ohssCrit
-        ? "SOPK + CFA > 20 ou ATCD OHSS sévère → PPOS avec trigger agoniste et freeze-all : option de prévention OHSS"
-        : "Option chez les patientes SOPK ou préférant la prise orale",
+      trigger: "Déclenchement par agoniste de la GnRH ; freeze-all",
+      strategy: "Gonadotrophines et progestatif oral pour le blocage hypophysaire ; pas de transfert frais",
+      meds: ["Gonadotrophines : " + dose, "Progestatif oral", "Déclenchement par agoniste de la GnRH"],
+      pros: "Aussi recommandé que les analogues de la GnRH quand un freeze-all est prévu (R024)",
+      cons: "Freeze-all : pas de transfert frais",
+      indication: "Option quand un freeze-all est prévu (R024)",
       freezeAll: true,
-      ohssStrategy: r1_ohssCrit
-        ? "PPOS = stratégie de prévention OHSS — Freeze-all systématique"
-        : "Freeze-all par protocole",
+      ohssStrategy: null,
+      sources: PROTOCOLES_ESHRE.ppos!,
     },
     {
       id: "long",
       icon: "⏳",
-      name: "Protocole Long Agoniste GnRH",
-      type: r3_endo
-        ? "★ Option — Endométriose sévère"
-        : "Synchronisation forte — Cycle prévisible",
+      name: "Protocole long agoniste de la GnRH",
+      type: "Si un agoniste est choisi",
       dose,
-      trigger: triggerSousAgoniste,
-      strategy:
-        "Décapeptyl 3.75mg LP J21 du cycle précédent · Désensibilisation 10–14j · Stimulation J2",
-      meds: [
-        "Décapeptyl 3.75mg LP J21 (cycle précédent)",
-        "rFSH " + dose + " UI/j J2 (après désensibilisation)",
-        ohssHigh ? "hCG trigger + Freeze-all (pas de trigger agoniste possible)" : "hCG Ovitrelle trigger",
-      ],
-      pros: "Synchronisation parfaite · Suppression kyste endométriosique · Contrôle optimal · Endométriose sévère",
-      cons: "Durée totale ~6 semaines · Effets climatériques transitoires · Contre-indiqué si réserve basse",
-      indication: r3_endo
-        ? "Endométriose stade III–IV sans mauvaise réponse → Long protocole : option à discuter (pas de supériorité démontrée)"
-        : "À considérer si synchronisation importante ou endométriose modérée",
-      freezeAll: ohssHigh,
-      ohssStrategy: ohssHigh
-        ? "Risque OHSS élevé sous long protocole — préférer antagoniste"
-        : null,
+      trigger: forte
+        ? "hCG seulement (déclenchement par agoniste impossible sous agoniste) ; freeze-all (R120)"
+        : "hCG recombinante ou urinaire (R096)",
+      strategy: "Désensibilisation par agoniste avant la stimulation",
+      meds: ["Agoniste de la GnRH (désensibilisation)", "Gonadotrophines : " + dose, "Déclenchement par hCG"],
+      pros: "Si un agoniste est utilisé, protocole long plutôt que court ou ultracourt (R021)",
+      cons: "Antagoniste préféré en population générale (R022)",
+      indication: forte ? "Forte réponse attendue : antagoniste préféré (R014)" : "Option si un agoniste est choisi (R021)",
+      freezeAll: forte,
+      ohssStrategy: forte ? "Sous agoniste avec hCG : freeze-all (R120)" : null,
+      sources: PROTOCOLES_ESHRE.long!,
     },
     {
       id: "duostim",
       icon: "🔁",
-      name: "DuoStim — Double Stimulation",
-      type:
-        r2_duostim || r4_preservation
-          ? "★ RECOMMANDÉ — Accumulation ovocytes"
-          : "Option — Poor responders sévères",
+      name: "Double stimulation (DuoStim)",
+      type: "Accumulation, sans transfert frais",
       dose,
-      trigger:
-        "Agoniste GnRH ×2 (ponction 1 + ponction 2) — Freeze-all obligatoire",
-      strategy:
-        "Stimulation phase folliculaire → Ponction 1 (J14–J16) → Stimulation phase lutéale → Ponction 2 (J28–J32)",
-      meds: [
-        "rFSH " + dose + " UI/j phase folliculaire (J2–J14)",
-        "Antagoniste GnRH J5–J6 (phase folliculaire)",
-        "rFSH " + dose + " UI/j phase lutéale (J16–J28)",
-        "Décapeptyl trigger ×2 · Freeze-all",
-      ],
-      pros: "Double production ovocytaire en 1 seul cycle · Optimal pour accumulation · Préservation fertilité",
-      cons: "Complexe · Freeze-all obligatoire · Nécessite centre expérimenté · Durée ~5 semaines",
-      indication:
-        r2_duostim || r4_preservation
-          ? preservation
-            ? "Préservation fertilité → DuoStim maximise le nombre d'ovocytes"
-            : "≥ 2 cycles FIV avec ≤ 3 ovocytes → DuoStim pour accumulation"
-          : "Mauvaises répondantes avec cycles FIV antérieurs décevants",
+      trigger: "Deux déclenchements et deux ponctions ; freeze-all",
+      strategy: "Stimulation en phase folliculaire puis en phase lutéale du même cycle",
+      meds: ["Gonadotrophines : " + dose, "Blocage hypophysaire", "Deux déclenchements"],
+      pros: "Accumuler ovocytes ou embryons quand un transfert frais n'est pas prévu (R061)",
+      cons: "Freeze-all",
+      indication: preservation ? "Préservation de fertilité urgente (R060)" : "Accumulation sans transfert frais (R061)",
       freezeAll: true,
       ohssStrategy: null,
-    },
-    {
-      id: "court",
-      icon: "🏃",
-      name: "Protocole Court Agoniste (Flare-up)",
-      type:
-        r2_poor && !sopk && !ohssHigh
-          ? "★ Option — Mauvaises répondantes"
-          : "Boost FSH endogène — Usage limité",
-      dose: doseCourt,
-      trigger: triggerSousAgoniste,
-      strategy:
-        "J2 : agoniste 0.1mg + FSH simultanément · Effet flare-up FSH endogène J1–J3 · Cycle court",
-      meds: [
-        "Décapeptyl 0.1mg/j dès J2",
-        "rFSH " + doseCourt + " UI/j dès J2 (dose augmentée)",
-        ohssHigh ? "hCG trigger + Freeze-all (pas de trigger agoniste possible)" : "hCG trigger",
-      ],
-      pros: "Boost FSH endogène utile en mauvaise réponse · Cycle court · Peu coûteux",
-      cons: "Résultats controversés vs antagoniste · Risque pic LH prématuré · Déconseillé si SOPK",
-      indication:
-        r2_poor && !sopk
-          ? "Option chez mauvaise répondante sans SOPK après échec antagoniste"
-          : "Usage de seconde intention — préférer antagoniste ou DuoStim",
-      freezeAll: ohssHigh,
-      ohssStrategy: ohssHigh
-        ? "Déconseillé si OHSS — préférer PPOS ou antagoniste"
-        : null,
+      sources: PROTOCOLES_ESHRE.duostim!,
     },
     {
       id: "naturel",
       icon: "🌱",
-      name: "Cycle Naturel Modifié (CNM)",
-      type: r2_extremePoor
-        ? "★ Option — Réserve extrêmement basse"
-        : "Très faible réserve / AMH critique",
-      dose: 0,
-      trigger: "hCG ou Agoniste GnRH selon follicule dominant",
-      strategy:
-        "Suivi follicule dominant naturel · FSH 75–150 UI/j J5–J7 (CNM modifié) · 1 ovocyte attendu · Répétable",
-      meds: [
-        "FSH 75–150 UI/j J5–J7 (CNM modifié)",
-        "hCG ou Décapeptyl trigger selon contexte",
-      ],
-      pros: "Aucun risque OHSS · Peu contraignant · Répétable cycles consécutifs · Accumulation progressive",
-      cons: "1 seul ovocyte par cycle · Taux annulation élevé (30–40%) · Nécessite plusieurs cycles",
-      indication: r2_extremePoor
-        ? "AMH < 0.5 ng/mL + âge ≥ 40 → CNM ou mini-FIV : options à discuter, avec information sur le don d'ovocytes"
-        : "AMH effondrée après échec de stimulation standard",
-      freezeAll: false,
-      ohssStrategy: null,
-    },
-    {
-      id: "mini",
-      icon: "🌿",
-      name: "Mini-FIV — Stimulation Douce",
-      type: "Faible réserve / Confort patient / Accumulation progressive",
-      dose: 75,
-      trigger: "hCG ou Agoniste GnRH (selon nombre follicules)",
-      strategy:
-        "Clomifène 50mg/j J2–J6 + FSH 75–150 UI/j J5 · Objectif 2–4 follicules · Bien toléré · Répétable",
-      meds: [
-        "Clomifène 50mg/j J2–J6",
-        "FSH 75–150 UI/j J5",
-        "hCG ou Agoniste trigger",
-      ],
-      pros: "Très bien toléré · Moins coûteux · Répétable · Accumulation progressive · IMC élevé",
-      cons: "Moins d'ovocytes par cycle · Nécessite plusieurs tentatives pour accumuler",
+      name: "Cycle naturel modifié",
+      type: "Réserve ovarienne très basse, au choix du clinicien",
+      dose: "Cycle naturel modifié",
+      trigger: "hCG recombinante ou urinaire (R096)",
+      strategy: "Suivi du follicule dominant",
+      meds: ["Déclenchement selon le follicule dominant"],
+      pros: "Possible en cas de réserve très basse (R019)",
+      cons: "Probablement pas en routine chez les faibles répondeuses (R018)",
       indication:
-        "Faible réserve modérée, préférence patiente, ou IMC > 30 avec mauvaise accessibilité",
+        p.reponseAttendue === "faible"
+          ? "Réponse faible attendue : option au choix du clinicien (R018, R019)"
+          : "Réserve ovarienne très basse (R019)",
       freezeAll: false,
       ohssStrategy: null,
+      sources: PROTOCOLES_ESHRE.naturel!,
     },
   ];
-
-  let recommendedId: string;
-  if (r1_ohssCrit) recommendedId = "ppos";
-  else if (r2_extremePoor)
-    recommendedId = prevPoorResp ? "duostim" : "naturel";
-  else if (r2_duostim) recommendedId = "duostim";
-  else if (r4_preservation) recommendedId = "duostim";
-  else if (ohssHigh && sopk) recommendedId = "ppos";
-  else recommendedId = "antagoniste";
-
+  // Protocole mis en avant : antagoniste (R022 ; R014 si forte réponse ; R063 en préservation médicale).
   protos.forEach((pt) => {
-    pt.recommended = pt.id === recommendedId;
-  });
-  protos.sort((a, b) => {
-    if (a.recommended && !b.recommended) return -1;
-    if (!a.recommended && b.recommended) return 1;
-    return 0;
+    pt.recommended = pt.id === "antagoniste";
   });
   return protos;
 }
 
-export function generateCalendar(
-  proto: IvfProtocolOption,
-  p: IvfPatientProfile,
-  ohss: OhssRiskResult,
-): IvfCalendarDay[] {
-  const dose = proto.dose;
-  const ohssH = ohss.level === "high" || ohss.level === "critical";
-  const sousAgoniste = proto.id === "long" || proto.id === "court";
-  const trigType =
-    !sousAgoniste && (ohssH || proto.id === "ppos" || proto.id === "duostim")
-      ? "agoniste"
-      : "hcg";
-  const fAll = proto.freezeAll || ohssH;
+export function generateCalendar(proto: IvfProtocolOption, _p: IvfPatientProfile, ohss: OhssRiskResult): IvfCalendarDay[] {
+  const forte = ohss.level === "high";
+  const sousAgoniste = proto.id === "long";
+  const declenchementAgoniste = !sousAgoniste && (forte || proto.id === "ppos" || proto.id === "duostim");
+  const freezeAll = proto.freezeAll || forte;
   const days: IvfCalendarDay[] = [];
-
-  if (proto.id === "long") {
-    days.push({
-      day: "J-21",
-      type: "injection",
-      title: "Désensibilisation — Agoniste LP",
-      detail:
-        "Décapeptyl 3.75mg LP injection unique · Ou Synarel nasal 200µg ×2/j dès J21 du cycle précédent",
-      tags: ["injection"],
-    });
-    days.push({
-      day: "J1–J2",
-      type: "monitoring",
-      title: "Contrôle désensibilisation",
-      detail:
-        "Écho : absence follicule dominant, endomètre fin · E2 < 50 pg/mL · Si ok → FSH J2",
-      tags: ["echo", "labo"],
-    });
-    days.push({
-      day: "J2–J3",
-      type: "key",
-      title: "Début stimulation FSH",
-      detail:
-        "rFSH " +
-        dose +
-        " UI/j · Poursuite Décapeptyl 0.1mg/j jusqu'au trigger",
-      tags: ["injection"],
-    });
-  } else if (proto.id === "court") {
-    days.push({
-      day: "J2",
-      type: "key",
-      title: "Début flare-up agoniste + FSH",
-      detail:
-        "Décapeptyl 0.1mg/j + rFSH " +
-        dose +
-        " UI/j simultanément · Effet flare FSH endogène J1–J3",
-      tags: ["injection"],
-    });
-  } else if (proto.id === "duostim") {
-    days.push({
-      day: "J2–J3",
-      type: "key",
-      title: "Phase folliculaire — Stimulation 1",
-      detail:
-        "rFSH " +
-        dose +
-        " UI/j · Antagoniste J5–J6 · Ponction 1 → vitrification",
-      tags: ["injection"],
-    });
-  } else if (proto.id === "ppos") {
-    days.push({
-      day: "J2–J3",
-      type: "key",
-      title: "Début PPOS — FSH + Progestérone orale",
-      detail:
-        "rFSH " +
-        dose +
-        " UI/j + Progestérone 200mg ×2/j (ou MPA 10mg/j) · Pas d'antagoniste injecté",
-      tags: ["injection"],
-    });
-  } else if (proto.id === "naturel") {
-    days.push({
-      day: "J2–J3",
-      type: "monitoring",
-      title: "Écho de base — Surveillance follicule naturel",
-      detail:
-        "Suivi follicule dominant naturel · FSH 75–150 UI/j à J5 si naturel modifié · 1 ovocyte attendu",
-      tags: ["echo"],
-    });
-  } else if (proto.id === "mini") {
-    days.push({
-      day: "J2–J3",
-      type: "key",
-      title: "Stimulation douce — Clomifène + FSH",
-      detail:
-        "Clomifène 50mg/j J2–J6 + FSH 75–150 UI/j J5 · Objectif 2–4 follicules · Bien toléré",
-      tags: ["injection"],
-    });
+  if (sousAgoniste) {
+    days.push({ day: "Cycle précédent", type: "injection", title: "Désensibilisation par agoniste de la GnRH", detail: "Protocole long (R021)", tags: ["injection"] });
+  }
+  if (proto.id === "naturel") {
+    days.push({ day: "Début de cycle", type: "monitoring", title: "Suivi du follicule dominant", detail: "Cycle naturel modifié (R019)", tags: ["echo"] });
   } else {
-    days.push({
-      day: "J2–J3",
-      type: "key",
-      title: "Début stimulation FSH",
-      detail:
-        "rFSH " +
-        dose +
-        " UI/j (Gonal-F / Puregon / Fostimon) · Démarrage J2–J3 du cycle naturel",
-      tags: ["injection"],
-    });
+    days.push({ day: "Début de stimulation", type: "key", title: "Gonadotrophines", detail: proto.dose, tags: ["injection"] });
   }
-
-  if (proto.id === "antagoniste" || proto.id === "duostim" || proto.id === "mini") {
+  if (proto.id === "antagoniste" || proto.id === "duostim") {
     days.push({
-      day: "J5–J6",
+      day: "Stimulation",
       type: "injection",
-      title: "Ajout antagoniste GnRH",
-      detail:
-        "Orgalutran / Cetrotide 0.25mg/j · Quand follicule ≥ 14mm OU systématiquement J5–J6 · Prévention pic LH",
+      title: "Antagoniste de la GnRH",
+      detail: `Protocole fixe probablement préférable au flexible (${court(PROTOCOLES_ESHRE.antagoniste![1]!.ragId)})`,
+      tags: ["injection"],
+    });
+  }
+  if (proto.id === "ppos") {
+    days.push({
+      day: "Stimulation",
+      type: "injection",
+      title: "Progestatif oral (blocage hypophysaire)",
+      detail: `Freeze-all prévu (${court(PROTOCOLES_ESHRE.ppos![0]!.ragId)})`,
       tags: ["injection"],
     });
   }
   days.push({
-    day: "J6–J8",
+    day: "Stimulation",
     type: "monitoring",
-    title: "1er monitoring — Écho + E2",
-    detail:
-      "Écho pelvienne : taille et nombre follicules, endomètre · Dosage E2 · Ajuster dose si besoin",
-    tags: ["echo", "labo"],
+    title: "Monitorage échographique",
+    detail: `Taille et nombre des follicules par ovaire. ${MONITORAGE.map((m) => `${m.texte} (${court(m.ragId)})`).join(". ")}.`,
+    tags: ["echo"],
   });
   days.push({
-    day: "J8–J10",
-    type: "monitoring",
-    title: "Monitoring J8–J10",
-    detail:
-      "Écho + E2 · Adapter la dose à la réponse folliculaire · Alerte OHSS si nombreux follicules ou E2 très élevé",
-    tags: ["echo", "labo"],
-  });
-  const tDay = proto.id === "naturel" ? "J10–J12" : "J10–J14";
-  days.push({
-    day: tDay,
+    day: "Déclenchement",
     type: "trigger",
-    title:
-      "🎯 Trigger — " +
-      (trigType === "agoniste"
-        ? "Agoniste GnRH (Décapeptyl)"
-        : "hCG (Ovitrelle)"),
+    title: "Déclenchement : " + (declenchementAgoniste ? "agoniste de la GnRH" : "hCG"),
     detail:
-      trigType === "agoniste"
-        ? "Décapeptyl 0.2mg SC · Critères : plusieurs follicules de 16–22 mm · Freeze-all (ou soutien lutéal renforcé)"
-        : "Ovitrelle 250µg SC · Critères : plusieurs follicules de 16–22 mm · Ponction H+36",
-    tags: ["trigger", "labo"],
+      `${DECLENCHEMENT.taille.texte} (${court(DECLENCHEMENT.taille.ragId)}). ` +
+      (declenchementAgoniste
+        ? `${DECLENCHEMENT.triptoreline.texte} (${court(DECLENCHEMENT.triptoreline.ragId)}).`
+        : `${DECLENCHEMENT.hcg.texte} (${court(DECLENCHEMENT.hcg.ragId)}).`) +
+      " Heure exacte à noter ; intervalle jusqu'à la ponction : source en attente dans le RAG.",
+    tags: ["trigger"],
   });
   days.push({
-    day: "J12–J16",
+    day: "Ponction",
     type: "ponction",
-    title: "🥚 Ponction ovocytaire (H+36)",
-    detail:
-      "Anesthésie · Aspiration transvaginale échoguidée · Préparation conjoint simultanée · " +
-      (fAll
-        ? "FREEZE-ALL → vitrification embryonnaire · TEC différé"
-        : "Transfert J3 ou J5 planifié"),
+    title: "Ponction ovocytaire",
+    detail: freezeAll ? "Freeze-all : vitrification, transfert différé (R114, R120)" : "Transfert frais possible",
     tags: ["ponction"],
   });
   if (proto.id === "duostim") {
-    days.push({
-      day: "J14–J16",
-      type: "key",
-      title: "Phase lutéale — Stimulation 2 (DuoStim)",
-      detail:
-        "Reprise rFSH " +
-        dose +
-        " UI/j · Antagoniste si nécessaire · 2e trigger + 2e ponction",
-      tags: ["injection"],
-    });
-    days.push({
-      day: "J18–J22",
-      type: "ponction",
-      title: "🥚 Ponction 2 — Accumulation DuoStim",
-      detail:
-        "Deuxième aspiration en phase lutéale · Accumulation blastos vitrifiés des 2 ponctions",
-      tags: ["ponction"],
-    });
+    days.push({ day: "Phase lutéale", type: "key", title: "Deuxième stimulation (DuoStim)", detail: "Deuxième déclenchement et deuxième ponction (R061)", tags: ["injection"] });
   }
   days.push({
-    day: fAll ? "J+4 semaines (TEC)" : "J+3 ou J+5",
+    day: freezeAll ? "Cycle ultérieur" : "Après la ponction",
     type: "monitoring",
-    title: fAll
-      ? "🧊 TEC — Transfert différé"
-      : "🤝 Transfert embryonnaire frais",
-    detail: fAll
-      ? "Préparation endomètre : estrogènes + progestérone · Transfert 4–8 sem après stimulation"
-      : "Progestérone vaginale 600mg/j · Transfert J3 clivage ou J5 blastocyste",
-    tags: ["echo", "labo"],
+    title: freezeAll ? "Transfert d'embryon congelé" : "Transfert embryonnaire frais",
+    detail: `${SOUTIEN_LUTEAL.texte} (${court(SOUTIEN_LUTEAL.ragId)}) ; posologies usuelles : R105.`,
+    tags: ["echo"],
   });
-  days.push({
-    day: "J+12 post-transfert",
-    type: "monitoring",
-    title: "β-hCG plasmatique",
-    detail:
-      "Dosage qualitatif et quantitatif · Si positif : contrôle J+15 · Écho de grossesse à 5–6 SA",
-    tags: ["labo"],
-  });
+  days.push({ day: "Après le transfert", type: "monitoring", title: "β-hCG plasmatique", detail: "Délai du dosage : source en attente dans le RAG.", tags: ["labo"] });
   return days;
 }
 
-function buildExplanation(
-  p: IvfPatientProfile,
-  pos: PoseidonResult,
-  bol: BolognaResult,
-  resp: OvarianResponseResult,
-  ohss: OhssRiskResult,
-): string {
+function buildExplanation(p: IvfPatientProfile, pos: PoseidonResult, bol: BolognaResult, resp: OvarianResponseResult, ohss: OhssRiskResult): string {
   const pts: string[] = [];
-  pts.push(
-    "Patiente de " +
-      (p.age ?? "?") +
-      " ans. " +
-      (pos.group == null
-        ? "POSEIDON : " + pos.desc + "."
-        : "POSEIDON groupe " + pos.group + " (" + pos.desc + ")."),
-  );
-  if (p.amh !== null)
-    pts.push(
-      "AMH " +
-        p.amh +
-        " ng/mL — " +
-        (p.amh < 0.5
-          ? "très basse, réserve critique"
-          : p.amh < 1.2
-            ? "diminuée"
-            : p.amh > 3.5
-              ? "élevée (SOPK ?)"
-              : "normale") +
-        ".",
-    );
-  if (p.afc !== null)
-    pts.push(
-      "CFA " +
-        p.afc +
-        " follicules — " +
-        (p.afc < 5
-          ? "très bas"
-          : p.afc < 7
-            ? "bas"
-            : p.afc > 20
-              ? "élevé (hyperréponse probable)"
-              : "normal") +
-        ".",
-    );
-  if (bol.positive)
-    pts.push(
-      "Critères Bologne remplis (" +
-        bol.criteria +
-        "/3 — POR confirmée) : " +
-        bol.details.join(", ") +
-        ".",
-    );
-  if (p.sopk !== "non")
-    pts.push(
-      "SOPK identifié → stimulation douce recommandée, risque OHSS majoré.",
-    );
-  if (p.endo === "stade34")
-    pts.push(
-      "Endométriose sévère : pas de protocole de stimulation dont la supériorité soit démontrée (ESHRE).",
-    );
-  pts.push(
-    "Réponse prédite : " +
-      resp.responseType +
-      ". Risque OHSS : " +
-      ohss.label +
-      " — " +
-      ohss.strategy +
-      ".",
-  );
-  if (resp.prognosis !== null)
-    pts.push(
-      "Pronostic estimé ~" +
-        resp.prognosis +
-        "% par cycle (données indicatives, à contextualiser).",
-    );
+  pts.push(`Patiente de ${p.age ?? "?"} ans. ` + (pos.group == null ? `POSEIDON : ${pos.desc}.` : `POSEIDON groupe ${pos.group} (${pos.desc}).`));
+  if (p.amh !== null) pts.push(`AMH ${p.amh} ng/mL.`);
+  if (p.afc !== null) pts.push(`CFA ${p.afc} follicules.`);
+  pts.push("AMH ou CFA pour prédire la réponse (ESHRE 2025, R001) ; ni l'âge ni l'IMC (R002).");
+  if (bol.positive) pts.push(`Critères de Bologne remplis (${bol.criteria}/3) : ${bol.details.join(", ")}.`);
+  if (p.endo === "stade34") pts.push("Endométriose sévère : pas de protocole de stimulation dont la supériorité soit démontrée (ESHRE).");
+  pts.push(`${resp.responseType}. ${ohss.label} : ${ohss.strategy}.`);
   return pts.join(" ");
 }
 
-export function analyzeIVF(
-  profile: IvfPatientProfile,
-  patientId: string,
-): IvfAnalysis {
+export function analyzeIVF(profile: IvfPatientProfile, patientId: string): IvfAnalysis {
   const pos = classifyPoseidon(profile);
   const bol = classifyBologna(profile);
   const resp = classifyOvarianResponse(profile);
-  const ohss = calcOhssRisk(profile);
+  const ohss = evaluerForteReponse(profile);
   const protos = generateProtocols(profile, pos, bol, resp);
-  const rec = protos.find((p) => p.recommended) ?? protos[0]!;
-  const cal = generateCalendar(rec, profile, ohss);
-  const expl = buildExplanation(profile, pos, bol, resp, ohss);
+  const rec = protos.find((x) => x.recommended) ?? protos[0]!;
   return {
     id: "ivf_" + Date.now(),
     patientId,
@@ -715,23 +309,24 @@ export function analyzeIVF(
     response: resp,
     ohss,
     protocols: protos,
-    calendar: cal,
-    explanation: expl,
+    calendar: generateCalendar(rec, profile, ohss),
+    explanation: buildExplanation(profile, pos, bol, resp, ohss),
     selectedProtocolId: rec.id,
     createdAt: new Date().toISOString(),
+    version: VERSION_MOTEUR_PMA,
   };
 }
 
-export function selectProtocol(
-  analysis: IvfAnalysis,
-  protocolId: string,
-  profile: IvfPatientProfile,
-): IvfAnalysis {
-  const proto = analysis.protocols.find((p) => p.id === protocolId);
+export function selectProtocol(analysis: IvfAnalysis, protocolId: string, profile: IvfPatientProfile): IvfAnalysis {
+  const proto = analysis.protocols.find((x) => x.id === protocolId);
   if (!proto) return analysis;
-  return {
-    ...analysis,
-    selectedProtocolId: protocolId,
-    calendar: generateCalendar(proto, profile, analysis.ohss),
-  };
+  return { ...analysis, selectedProtocolId: protocolId, calendar: generateCalendar(proto, profile, analysis.ohss) };
+}
+
+/** Analyse à jour : une analyse enregistrée par une version antérieure du moteur est recalculée (sans être réécrite). */
+export function analyseAJour(analysis: IvfAnalysis | null, profile: IvfPatientProfile | null, patientId: string): IvfAnalysis | null {
+  if (!analysis || analysis.version === VERSION_MOTEUR_PMA || !profile || profile.age == null) return analysis;
+  const neuve = analyzeIVF(profile, patientId);
+  const choisi = neuve.protocols.find((x) => x.id === analysis.selectedProtocolId);
+  return choisi ? selectProtocol(neuve, choisi.id, profile) : neuve;
 }

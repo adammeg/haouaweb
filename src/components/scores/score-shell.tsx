@@ -6,6 +6,27 @@ import {
   SCORE_LEVEL_COLORS,
   type ScoreResult,
 } from "@/lib/scores";
+import { SOURCES_CALCULATEURS, type EtatSourceCalculateur, type IdCalculateur } from "@/lib/scores/sources-calculateurs";
+
+/** État de la source du calculateur (phase 4) : jamais masqué, toujours affiché sous la description. */
+export function SourceCalculateur({ id }: { id: IdCalculateur }) {
+  const etat: EtatSourceCalculateur = SOURCES_CALCULATEURS[id];
+  const classe = etat.statut === "source_verifiee" ? "ok" : etat.statut === "ecart" ? "ecart" : "absente";
+  const libelle =
+    etat.statut === "source_verifiee"
+      ? "Source vérifiée dans le RAG : "
+      : etat.statut === "ecart"
+        ? "Partiellement sourcé : "
+        : etat.statut === "hors_rag"
+          ? "Hors RAG : "
+          : "Non sourcé : ";
+  return (
+    <p className={`score-source ${classe} mb-4`} data-source-calculateur={id}>
+      {libelle}
+      {etat.note}
+    </p>
+  );
+}
 
 /**
  * Squelette d'affichage d'un score : titre + description + form + résultat.
@@ -16,6 +37,7 @@ export function ScoreShell({
   title,
   tag,
   description,
+  sourceId,
   children,
   result,
   resultIdSuffix,
@@ -23,6 +45,8 @@ export function ScoreShell({
   title: string;
   tag?: string;
   description?: string;
+  /** Identifiant du calculateur dans `SOURCES_CALCULATEURS` (obligatoire : « pas de source, pas d'affichage » sans le dire). */
+  sourceId: IdCalculateur;
   children: ReactNode;
   result: ScoreResult | null;
   resultIdSuffix?: string;
@@ -45,6 +69,7 @@ export function ScoreShell({
             {description}
           </p>
         ) : null}
+        <SourceCalculateur id={sourceId} />
         <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_280px]">
           <div className="space-y-3">{children}</div>
           <ScoreResultPanel result={result} idSuffix={resultIdSuffix} />

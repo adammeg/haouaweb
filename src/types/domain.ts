@@ -1,3 +1,4 @@
+import type { EtatValeur, TermeObstetrical } from "@/lib/workflow/types";
 /** Aligné sur la logique HawaeMD (spécialités + dossier clinique). */
 
 export type Specialty = "gyn" | "obst" | "inf";
@@ -29,7 +30,11 @@ export interface UserProfile {
   role: UserRole;
   color: string;
   initials: string;
+  /** Mode d'affichage de Hawae Assist choisi par l'utilisateur (champ additif, 01/12/2026). Absent = clinique. */
+  modeAssist?: ModeAssist;
 }
+
+export type ModeAssist = "clinique" | "academique";
 
 export interface OrdoLine {
   id: string;
@@ -189,6 +194,67 @@ export interface PatientSnapshot {
   o_vte_immob?: string;
   o_vte_inf?: string;
   o_vte_chir?: string;
+  /** Circonstances de l'antécédent de MTEV : « chirurgie » = épisode unique provoqué par une chirurgie majeure, « autre ». */
+  o_vte_atcd_type?: string;
+  /** Varices importantes (oui / non). */
+  o_vte_varices?: string;
+  /** Comorbidité à risque thrombotique de l'annexe I du RCOG (oui / non). */
+  o_vte_comorbidites?: string;
+  /** Hyperemesis, grossesse en cours (oui / non). */
+  o_hyperemese?: string;
+  /** Syndrome d'hyperstimulation ovarienne actuel (oui / non). */
+  o_sho_actuel?: string;
+  /** Premier entretien (§ 6.2). Antécédents obstétricaux complémentaires (anamnèse commune), oui / non. */
+  o_atcd_hta_gross?: string;
+  o_atcd_rciu?: string;
+  o_atcd_mfiu?: string;
+  o_atcd_hpp?: string;
+  o_atcd_dg?: string;
+  /** Date du dernier accouchement (AAAA-MM-JJ). */
+  o_date_dernier_acc?: string;
+  /** Prééclampsie chez la mère ou une sœur (oui / non). */
+  fam_pe?: string;
+  /** Consommation d'alcool : non / occasionnel / regulier. */
+  alcool?: string;
+  /** Grossesse en cours : désirée / non_desiree / ambivalente. */
+  o_desir?: string;
+  o_planifiee?: string;
+  /** Signes sympathiques : absents / moderes / importants. */
+  o_signes_sympa?: string;
+  o_saignements_debut?: string;
+  o_douleurs_debut?: string;
+  o_sympt_urinaires?: string;
+  /** Vaccinations faites ou proposées pendant la grossesse (texte). */
+  o_vaccins?: string;
+  /** Soutien social : entouree / isolee / precarite. */
+  o_soutien_social?: string;
+  /**
+   * Dépistage des violences : non_posee / non / oui / refus. Donnée sensible : jamais dans le bandeau, le résumé, le
+   * contexte envoyé à l'IA ni le jeu d'entraînement.
+   */
+  o_violences?: string;
+  /** Cicatrice utérine (module accreta) : aucune / cesarienne / myomectomie / autre. */
+  o_cicatrice_uterine?: string;
+  /** Accouchement de la grossesse en cours (§ 6.10), saisi puis validé : voir lib/workflow/accouchement.ts. */
+  o_accouchement?: Accouchement;
+  /** Contacts postnatals datés (§ 6.11). */
+  o_postpartum?: ContactPostnatal[];
+  /** Clôture de l'épisode de grossesse : issue structurée ; aucune donnée n'est effacée. */
+  o_episode_cloture?: ClotureGrossesse;
+  /** Gynécologie (phase 2) : motif structuré de la consultation (code, voir lib/workflow/gyn-episodes.ts). */
+  g_motif_code?: string;
+  /** Épisodes gynécologiques, un par motif, ouverts puis clos à la résolution. */
+  g_episodes?: EpisodeGynMotif[];
+  /** Sexe du dossier (le dossier du conjoint en PMA est « M » ; absent : dossier féminin). */
+  sexe?: "F" | "M";
+  /** PMA : lien vers le dossier du conjoint. */
+  couple?: LienCouple;
+  /** PMA : cycles (un épisode par cycle). */
+  pma_cycles?: CyclePma[];
+  /** Contraception : situations OMS MEC 2025 retenues. */
+  g_mec?: SituationsMec;
+  /** Examens prescrits, suivis jusqu'au résultat. */
+  examensPrescrits?: ExamenPrescrit[];
   o_bandelette?: string;
   o_cephalees?: string;
   o_epigastre?: string;
@@ -381,11 +447,244 @@ export interface PatientSnapshot {
   g_leuco_signes?: string;
   g_grossesse_possible?: string;
   g_symptomes_cycle?: string;
+  /** Terme obstétrical tracé (refonte du workflow) : source de vérité du terme de la grossesse. */
+  o_terme_obst?: TermeObstetrical;
+  /** États explicites des champs du registre (« non fait », « non applicable »), par identifiant de champ. */
+  etatsChamps?: Record<string, EtatValeur>;
   /** Longueur cranio-caudale (mm), écho de datation. */
   o_lcc?: string;
 }
 
 export type SocleLogEntry = { date: string; text: string };
+
+/** Nouveau-né (un par enfant). Valeurs saisies telles quelles (texte), unités dans les libellés. */
+export type NouveauNe = {
+  sexe?: string;
+  poids?: string;
+  taille?: string;
+  pc?: string;
+  apgar1?: string;
+  apgar5?: string;
+  apgar10?: string;
+  ph?: string;
+  lactates?: string;
+  transfert?: string;
+  mortNe?: string;
+};
+
+/** Contact postnatal daté (§ 6.11). */
+export type ContactPostnatal = {
+  id: string;
+  date: string;
+  ta?: string;
+  pouls?: string;
+  temperature?: string;
+  saignement?: string;
+  involution?: string;
+  douleurEva?: string;
+  perinee?: string;
+  allaitement?: string;
+  difficultesAllaitement?: string;
+  /** Score total de l'EPDS (0-30) saisi tel quel, sans interprétation (seuil non sourcé dans le RAG). */
+  epds?: string;
+  contraception?: string;
+  vaccins?: string;
+  examensAReprogrammer?: string;
+  reeducationPerineale?: string;
+  notes?: string;
+};
+
+/** Épisode gynécologique d'un motif. */
+export type EpisodeGynMotif = {
+  motif: string;
+  ouvertLe: string;
+  closLe?: string;
+  resolution?: string;
+  /** Catégories PALM-COEIN retenues par le médecin (épisode « saignements » ; FIGO 2018) : P, A, LSM, LO, M, C, O, E, I, N. */
+  palmCoein?: string[];
+};
+
+/** Lien de couple (PMA) : chaque membre garde son propre dossier ; les données d'un dossier ne sont jamais déplacées. */
+export type LienCouple = {
+  coupleId: string;
+  conjointId: string;
+  role: "femme" | "homme";
+  lieLe: string;
+  /** Date de la copie des données masculines saisies auparavant dans le dossier de la femme (copie, jamais suppression). */
+  copieLe?: string;
+};
+
+/** Issue d'un cycle PMA (clôture obligatoire). */
+export type IssueCyclePma = {
+  code: "grossesse" | "pas_de_grossesse" | "sans_transfert" | "annule" | "abandon";
+  date: string;
+  resume?: string;
+};
+
+/** Jour de stimulation : produit et dose administrés (saisis par le médecin). */
+export type JourStimulation = { id: string; date: string; gonadotrophine?: string; doseUI?: number; autres?: string };
+
+/** Monitorage échographique : diamètres des follicules par ovaire (mm). */
+export type MonitoragePma = { id: string; date: string; folliculesD: number[]; folliculesG: number[]; note?: string };
+
+/** Déclenchement : produit, dose, heure exacte ; une seule mesure de l'endomètre ce jour-là (ESHRE 2025, R082). */
+export type DeclenchementPma = {
+  produit: "hcg_recombinante" | "hcg_urinaire" | "agoniste" | "agoniste_hcg";
+  dose: string;
+  /** Date et heure exactes (AAAA-MM-JJTHH:MM). */
+  heure: string;
+  endometreMm?: number;
+};
+
+/** Ponction ovocytaire. */
+export type PonctionPma = { date: string; ovocytes: number; mii?: number; mi?: number; gv?: number; degeneres?: number; note?: string };
+
+/** Fécondation : technique et origine du sperme. */
+export type FecondationPma = {
+  date: string;
+  technique: "fiv" | "icsi" | "fiv_icsi";
+  origineSperme: "ejacule_frais" | "ejacule_congele" | "chirurgical" | "donneur";
+};
+
+/** Observation datée d'un embryon : clivage (J2-J3) ou score de Gardner du blastocyste (consensus d'Istanbul 2025, table 9). */
+export type ObservationEmbryon = {
+  jour: number;
+  date: string;
+  cellules?: number;
+  fragmentationPct?: number;
+  expansion?: 1 | 2 | 3 | 4 | 5 | 6;
+  icm?: "A" | "B" | "C" | "D";
+  te?: "A" | "B" | "C" | "D";
+  note?: string;
+};
+
+/** Devenir d'un embryon ; une vitrification exige le support et la localisation. */
+export type DevenirEmbryon = {
+  statut: "en_culture" | "transfere" | "vitrifie" | "ecarte";
+  date: string;
+  support?: string;
+  localisation?: string;
+  motif?: string;
+};
+
+/** Embryon : identifiant unique (dossier, cycle, rang), statut de fécondation, observations, devenir. */
+export type EmbryonPma = {
+  id: string;
+  rang: number;
+  pn?: "2PN" | "1PN" | "3PN" | "0PN" | "autre";
+  observations: ObservationEmbryon[];
+  devenir?: DevenirEmbryon;
+};
+
+/** Double vérification d'une étape critique (ESHRE LAB 2026, T11-T12) ; une discordance appelle l'escalade. */
+export type VerificationLabo = {
+  id: string;
+  etape: "ponction" | "preparation_sperme" | "fecondation" | "transfert" | "vitrification" | "rechauffement";
+  /** Date et heure (AAAA-MM-JJTHH:MM). */
+  le: string;
+  operateur1: string;
+  operateur2: string;
+  embryons?: string[];
+  concordant: boolean;
+  note?: string;
+};
+
+/** Transfert embryonnaire (frais : embryons du cycle ; congelé : embryons vitrifiés d'un cycle antérieur). */
+export type TransfertPma = {
+  date: string;
+  type: "frais" | "congele";
+  embryons: string[];
+  echoguide?: boolean;
+  endometreMm?: number;
+  difficile?: boolean;
+  note?: string;
+};
+
+/** Soutien lutéal (ESHRE 2025, R103 ; posologies usuelles R105). */
+export type SoutienLutealPma = { produit: string; voie: "vaginale" | "im" | "sc" | "orale"; dose: string; debutLe: string };
+
+/** Complication du cycle ; pour un SHO, signes cochés de la table 3 du RCOG (Green-top 5, 2016). */
+export type ComplicationPma = {
+  id: string;
+  date: string;
+  type: "sho" | "hemorragie" | "infection" | "torsion" | "geu" | "autre";
+  signesSho?: string[];
+  note?: string;
+};
+
+/** Cycle PMA = un épisode `pma`, de l'ouverture à la clôture avec issue. */
+export type CyclePma = {
+  id: string;
+  ouvertLe: string;
+  technique?: "fiv" | "icsi" | "iiu" | "tec" | "preservation";
+  closLe?: string;
+  issue?: IssueCyclePma;
+  /** Date de signature des consentements ; exigée avant le premier jour de stimulation. */
+  consentementsSignesLe?: string;
+  protocole?: string;
+  jours?: JourStimulation[];
+  monitorages?: MonitoragePma[];
+  declenchement?: DeclenchementPma;
+  ponction?: PonctionPma;
+  fecondation?: FecondationPma;
+  embryons?: EmbryonPma[];
+  verifications?: VerificationLabo[];
+  transfert?: TransfertPma;
+  soutienLuteal?: SoutienLutealPma;
+  complications?: ComplicationPma[];
+};
+
+/** Situations OMS MEC 2025 retenues pour la contraception (codes du tableau récapitulatif) et suggestions écartées. */
+export type SituationsMec = { situations: string[]; ecartees: string[]; le: string };
+
+/** Examen prescrit (biologie ou imagerie) : boucle ouverte tant qu'aucun examen daté du même type ne le complète. */
+export type ExamenPrescrit = {
+  id: string;
+  kind: "bio" | "echo";
+  panel: string;
+  prescritLe: string;
+  /** Date à laquelle le résultat est attendu (choisie par le médecin) ; au-delà, l'examen apparaît dans « À traiter ». */
+  attenduLe?: string;
+  annuleLe?: string;
+};
+
+/** Clôture de l'épisode de grossesse. */
+export type ClotureGrossesse = { date: string; issue: string; resume?: string; le: string };
+
+/** Accouchement de la grossesse en cours. Dates et heures au format AAAA-MM-JJTHH:MM. */
+export type Accouchement = {
+  debutTravail?: string;
+  modeEntree?: string;
+  ruptureMembranes?: string;
+  liquide?: string;
+  saignementEntree?: string;
+  partogrammeId?: string;
+  analgesie?: string;
+  oxytocine?: string;
+  dilatationComplete?: string;
+  debutEfforts?: string;
+  naissance?: string;
+  mode?: string;
+  niveauExtraction?: string;
+  rotation?: string;
+  indication?: string;
+  presentation?: string;
+  nouveauNes?: NouveauNe[];
+  delivranceDirigee?: string;
+  delivranceHeure?: string;
+  delivrance?: string;
+  revisionUterine?: string;
+  perteSanguineMl?: string;
+  perteMesuree?: string;
+  transfusion?: string;
+  perinee?: string;
+  episiotomie?: string;
+  complicationsMaternelles?: string[];
+  complicationsNeonatales?: string[];
+  complicationsTexte?: string;
+  /** Date de validation : l'anamnèse commune a été mise à jour une fois (G/P, césariennes, dernier accouchement). */
+  valideLe?: string;
+};
 
 /** Examen daté : bilan biologique ou échographie. */
 export type ExamEntry = {
@@ -405,6 +704,9 @@ export type ExamEntry = {
   documentName?: string;
   /** Clichés joints (module Documents). */
   imageIds?: string[];
+  /** Examen importé (origin « import ») : date et auteur de la validation des valeurs par le médecin (phase 4). */
+  valideLe?: string;
+  validePar?: string;
   createdAt?: string;
   updatedAt?: string;
 };

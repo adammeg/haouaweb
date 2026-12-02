@@ -3,6 +3,7 @@ import { Norm } from "./norm";
 import { insufficient, scoreOut } from "./helpers";
 import type { AssistProfile } from "./types";
 import { DOMAIN, RISK } from "./types";
+import { AVANT_STIMULATION, CONDUITES_FORTE_REPONSE } from "@/lib/pma/eshre-os-2025";
 
 export function scorePOSEIDON(p: AssistProfile) {
   if (!p.is_infertility) return null;
@@ -19,80 +20,33 @@ export function scorePOSEIDON(p: AssistProfile) {
     "Classification de réserve et de réponse, sans prédiction individuelle de naissance vivante.");
 }
 
+/**
+ * Risque de forte réponse et de SHO (phase 3, incrément 1) : le score à points du prototype (seuils non sourcés) est
+ * remplacé par le repère ESHRE 2025 R121 (évaluer le risque avant la stimulation) et les conduites sourcées en cas de
+ * forte réponse attendue. La catégorie de réponse attendue est choisie par le médecin dans le module PMA.
+ */
 export function scoreOHSS(p: AssistProfile) {
-  if (!p.is_infertility || p.afc == null) return null;
-  let score = 0;
-  const factors: string[] = [];
-  const amh = p.amh_normalized_pmol;
-  if (p.afc > 15) {
-    score += 3;
-    factors.push(`AFC=${p.afc}>15`);
-  } else if (p.afc > 10) {
-    score += 2;
-    factors.push(`AFC=${p.afc}`);
-  }
-  if (amh) {
-    const ng = Norm.amhPmolToNgml(amh);
-    if (ng > 3.0) {
-      score += 3;
-      factors.push(`AMH=${ng.toFixed(1)}ng/mL très élevée`);
-    } else if (ng > 2.0) {
-      score += 1;
-      factors.push(`AMH=${ng.toFixed(1)}ng/mL élevée`);
-    }
-  }
-  if (p.age && p.age < 30) {
-    score += 1;
-    factors.push("Âge<30");
-  }
-  if (p.weight_kg && p.weight_kg < 55) {
-    score += 1;
-    factors.push("Poids<55kg");
-  }
-  if (p.previous_ohss) {
-    score += 3;
-    factors.push("ATCD OHSS");
-  }
-  if (score >= 6)
-    return scoreOut(
-      "OHSS_Risk",
-      DOMAIN.PMA,
-      score,
-      RISK.HIGH,
-      `🔴 OHSS RISQUE ÉLEVÉ (score ${score}/10)`,
-      "moderate",
-      ["🔴 PROTOCOLE ANTAGONISTE OBLIGATOIRE", "FREEZE-ALL systématique"],
-      [],
-      { score, factors },
-      "Score heuristique Hawae — valider en cohorte locale.",
-    );
-  if (score >= 3)
-    return scoreOut(
-      "OHSS_Risk",
-      DOMAIN.PMA,
-      score,
-      RISK.INTERMEDIATE,
-      `⚠️ OHSS risque modéré (score ${score}/10)`,
-      "moderate",
-      ["Préférer antagoniste", "Envisager Freeze-All"],
-      [],
-      { score },
-    );
-  const missing = (["age", "weight_kg", "amh_normalized_pmol", "previous_ohss"] as const).filter((f) => p[f] == null);
-  if (missing.length) return insufficient("OHSS_Risk", DOMAIN.PMA, [...missing]);
+  if (!p.is_infertility) return null;
+  const conduites = CONDUITES_FORTE_REPONSE.map((c) => `${c.texte} (${c.ragId.replace("ESHRE-OS-2025-", "")})`);
   return scoreOut(
     "OHSS_Risk",
     DOMAIN.PMA,
-    score,
-    RISK.LOW,
-    `✅ OHSS risque faible (score ${score}/10)`,
+    null,
+    RISK.UNKNOWN,
+    `${AVANT_STIMULATION.texte} (ESHRE 2025, R121).` + (p.previous_ohss ? " Antécédent de SHO noté au dossier." : ""),
     "moderate",
-    ["Protocole standard"],
+    ["Si forte réponse attendue : " + conduites.join(" ; ")],
     [],
-    { score },
+    { sources: [AVANT_STIMULATION, ...CONDUITES_FORTE_REPONSE].map((c) => c.ragId) },
+    "Aucun score chiffré : la catégorie de réponse attendue (AMH, CFA) est choisie par le médecin.",
   );
 }
 
+/**
+ * DÉSACTIVÉ (refonte du workflow, décision du 29/11/2026) : modèle logistique maison aux coefficients non sourcés.
+ * Aucune probabilité de succès n'est affichée ni transmise à Hawae avant validation sur les données du projet
+ * (Hawae Predict). Conservé pour cette validation ; ne pas le rebrancher dans run.ts sans elle.
+ */
 export function scoreIVFPrognosis(p: AssistProfile) {
   if (!p.is_infertility || p.age == null) return null;
   const missing: string[] = (["infertility_cause", "sperm_quality", "previous_ivf_attempts", "bmi"] as const).filter((f) => p[f] == null);

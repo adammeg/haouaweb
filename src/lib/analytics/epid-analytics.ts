@@ -43,16 +43,16 @@ export type AnalyticResult = {
 };
 
 export const ANALYTIC_CHIPS: { type: AnalyticType; label: string }[] = [
-  { type: "pyramide", label: "👥 Pyramide des âges" },
-  { type: "prevalence", label: "📊 Top pathologies" },
-  { type: "age_patho", label: "🔗 Âge × pathologie" },
-  { type: "activite", label: "📅 Activité mensuelle" },
-  { type: "specs", label: "🥧 Par spécialité" },
-  { type: "imc", label: "⚖️ IMC distribution" },
-  { type: "dg_terme", label: "🍬 DG par terme" },
-  { type: "parite", label: "🤰 Distribution parité" },
-  { type: "ta_age", label: "💉 HTA par âge" },
-  { type: "tendance", label: "📈 Tendances 12 mois" },
+  { type: "pyramide", label: "Pyramide des âges" },
+  { type: "prevalence", label: "Top pathologies" },
+  { type: "age_patho", label: "Âge × pathologie" },
+  { type: "activite", label: "Activité mensuelle" },
+  { type: "specs", label: "Par spécialité" },
+  { type: "imc", label: "IMC distribution" },
+  { type: "dg_terme", label: "DG par terme" },
+  { type: "parite", label: "Distribution parité" },
+  { type: "ta_age", label: "HTA par âge" },
+  { type: "tendance", label: "Tendances 12 mois" },
 ];
 
 const ANALYTIC_KEYWORDS: { keys: string[]; type: AnalyticType }[] = [
@@ -113,7 +113,7 @@ function pyramide(pts: PatientSnapshot[]): AnalyticResult {
   const colors = ["#a78bfa", "#818cf8", "#38bdf8", "#34d399", "#0d6e6e", "#1a9a9a", "#d97706", "#f87171"];
   return {
     type: "pyramide",
-    title: "👥 Pyramide des âges de la patientèle",
+    title: "Pyramide des âges de la patientèle",
     badges: [`${pts.length} patientes`, `Âge moyen ${mean || "—"} ans`, `Pic : ${groups[peak] ?? "—"}`],
     insight: `Tranche dominante : ${groups[peak] ?? "—"} ans (${counts[peak] ?? 0} patientes · ${pct(counts[peak] ?? 0, pts.length)}%) · Âge moyen : ${mean || "—"} ans · N avec DDN : ${ages.length}/${pts.length}`,
     chart: { kind: "bar", labels: groups, values: counts, colors, axisTitle: "Distribution par tranche d'âge (5 ans)" },
@@ -135,7 +135,7 @@ function prevalence(pts: PatientSnapshot[]): AnalyticResult {
   const top3 = sorted.slice(0, 3).map(([m, n]) => `${m} (${n} · ${pct(n, pts.length)}%)`).join(" · ");
   return {
     type: "prevalence",
-    title: "📊 Top 10 pathologies / motifs",
+    title: "Top 10 pathologies / motifs",
     badges: [`${pts.length} dossiers`, `${sorted.length} motifs distincts`, `1er : ${sorted[0]?.[0] ?? "—"}`],
     insight: top3 ? `Top 3 : ${top3}` : "Aucun motif renseigné.",
     chart: { kind: "bar", labels, values, colors: pal, axisTitle: "Fréquence des motifs de consultation" },
@@ -168,7 +168,7 @@ function agePatho(pts: PatientSnapshot[]): AnalyticResult {
   const colors = ["#7c3aed", "#0d6e6e", "#d97706", "#0369a1", "#dc2626"];
   return {
     type: "age_patho",
-    title: "🔗 Âge moyen par pathologie (Top 5)",
+    title: "Âge moyen par pathologie (Top 5)",
     badges: [`${allAges.length} dossiers avec DDN`, `Top : ${top5[0] ?? "—"}`],
     insight: top5.map((m, i) => `${m} ${means[i]} ans (n=${ns[i]})`).join(" · ") + (overall ? ` · Âge moyen global : ${overall} ans` : ""),
     chart: {
@@ -194,7 +194,7 @@ function activite(pts: PatientSnapshot[]): AnalyticResult {
   }
   const months = Object.keys(byMonth).sort();
   if (!months.length) {
-    return { type: "activite", title: "📅 Activité mensuelle", badges: [], insight: "Aucune donnée sur cette période.", chart: null, raw: [] };
+    return { type: "activite", title: "Activité mensuelle", badges: [], insight: "Aucune donnée sur cette période.", chart: null, raw: [] };
   }
   const values = months.map((m) => byMonth[m]);
   const labels = months.map((m) => {
@@ -207,7 +207,7 @@ function activite(pts: PatientSnapshot[]): AnalyticResult {
   const lowI = values.indexOf(Math.min(...values));
   return {
     type: "activite",
-    title: "📅 Activité mensuelle du service",
+    title: "Activité mensuelle du service",
     badges: [`${total} consultations`, `Moy. ${mean}/mois`, `${months.length} mois`],
     insight: `Total : ${total} · Moyenne : ${mean}/mois · Pic : ${months[peakI]} (${values[peakI]}) · Creux : ${months[lowI]} (${values[lowI]})`,
     chart: { kind: "bar", labels, values, colors: ["#1a9a9a"], axisTitle: "Consultations par mois" },
@@ -240,10 +240,10 @@ function tendance(pts: PatientSnapshot[]): AnalyticResult {
   const sumX2 = (n * (n - 1) * (2 * n - 1)) / 6;
   const denom = n * sumX2 - sumX * sumX;
   const slope = denom ? (n * sumXY - sumX * sumY) / denom : 0;
-  const trend = slope > 0.3 ? "📈 En hausse" : slope < -0.3 ? "📉 En baisse" : "➡️ Stable";
+  const trend = slope > 0.3 ? "En hausse" : slope < -0.3 ? "En baisse" : "Stable";
   return {
     type: "tendance",
-    title: "📈 Tendance d'activité — 12 derniers mois",
+    title: "Tendance d'activité — 12 derniers mois",
     badges: [`${total} consultations`, `Moy. ${Math.round(total / 12)}/mois`],
     insight: `Tendance : ${trend} (pente ${slope > 0 ? "+" : ""}${slope.toFixed(1)}/mois) · Cumul 12 mois : ${total} consultations`,
     chart: { kind: "line", labels, values, colors: ["#0d6e6e"], axisTitle: "Évolution de l'activité — 12 mois glissants" },
@@ -266,7 +266,7 @@ function specs(pts: PatientSnapshot[]): AnalyticResult {
   const top = labels[values.indexOf(Math.max(...values))];
   return {
     type: "specs",
-    title: "🥧 Répartition par spécialité",
+    title: "Répartition par spécialité",
     badges: [`${total} dossiers`, `Dominant : ${top}`],
     insight: labels.map((l, i) => `${l} : ${values[i]} (${pct(values[i], total)}%)`).join(" · "),
     chart: { kind: "donut", labels, values, colors },
@@ -290,11 +290,11 @@ function imc(pts: PatientSnapshot[]): AnalyticResult {
   }
   const colors = ["#38bdf8", "#34d399", "#f59e0b", "#f97316", "#ef4444"];
   if (!n) {
-    return { type: "imc", title: "⚖️ Distribution IMC", badges: [], insight: "⚠️ Données IMC insuffisantes — renseignez poids et taille dans l'examen clinique.", chart: null, raw: [] };
+    return { type: "imc", title: "Distribution IMC", badges: [], insight: "Données IMC insuffisantes — renseignez poids et taille dans l'examen clinique.", chart: null, raw: [] };
   }
   return {
     type: "imc",
-    title: "⚖️ Distribution IMC de la patientèle",
+    title: "Distribution IMC de la patientèle",
     badges: [`${n} patientes avec IMC`, `Surpoids+obésité : ${pct(counts[2] + counts[3] + counts[4], n)}%`],
     insight: `Normal : ${pct(counts[1], n)}% · Surpoids : ${pct(counts[2], n)}% · Obésité : ${pct(counts[3] + counts[4], n)}% · N=${n}`,
     chart: { kind: "bar", labels, values: counts, colors, axisTitle: "Répartition par IMC (kg/m²)" },
@@ -319,7 +319,7 @@ function dgTerme(pts: PatientSnapshot[]): AnalyticResult {
   const peak = labels[counts.indexOf(Math.max(...counts, 0))];
   return {
     type: "dg_terme",
-    title: "🍬 Consultations obstétricales par terme",
+    title: "Consultations obstétricales par terme",
     badges: [`${obst.length} dossiers obstétrique`, `${nTerme} avec terme`],
     insight: `Terme le plus consulté : ${peak} (${Math.max(...counts, 0)} cas) · Total obstétrique : ${obst.length} dossiers`,
     chart: { kind: "bar", labels, values: counts, colors, axisTitle: "Répartition par terme de grossesse" },
@@ -342,11 +342,11 @@ function parite(pts: PatientSnapshot[]): AnalyticResult {
   }
   const colors = ["#38bdf8", "#34d399", "#0d6e6e", "#7c3aed"];
   if (!n) {
-    return { type: "parite", title: "🤰 Distribution de la parité", badges: [], insight: "⚠️ Données de parité insuffisantes.", chart: null, raw: [] };
+    return { type: "parite", title: "Distribution de la parité", badges: [], insight: "Données de parité insuffisantes.", chart: null, raw: [] };
   }
   return {
     type: "parite",
-    title: "🤰 Distribution de la parité",
+    title: "Distribution de la parité",
     badges: [`${n} patientes avec parité`, `Nullipares : ${pct(counts[0], n)}%`, `Multipares : ${pct(counts[3], n)}%`],
     insight: labels.map((l, i) => `${l} : ${counts[i]} (${pct(counts[i], n)}%)`).join(" · ") + ` · N=${n}`,
     chart: { kind: "bar", labels, values: counts, colors, axisTitle: "Distribution de la parité (P0 → P4+)" },
@@ -374,7 +374,7 @@ function taAge(pts: PatientSnapshot[]): AnalyticResult {
   const nHta = htas.reduce((a, b) => a + b, 0);
   return {
     type: "ta_age",
-    title: "💉 Prévalence HTA par tranche d'âge",
+    title: "Prévalence HTA par tranche d'âge",
     badges: [`${nTotal} patientes`, `HTA globale : ${pct(nHta, nTotal)}%`],
     insight: labels.map((l, i) => `${l} : ${rates[i]}% (${htas[i]}/${totals[i]})`).join(" · "),
     chart: { kind: "bar", labels, values: rates, colors, axisTitle: "Taux d'HTA (TA syst. ≥ 140) par âge (%)", maxOverride: 100 },

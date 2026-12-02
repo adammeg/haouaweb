@@ -62,10 +62,10 @@ function levelFor(score: number): {
   level: ScoreResult["level"];
   text: string;
 } {
-  if (score >= 7) return { level: "low", text: "Normal ✅" };
+  if (score >= 7) return { level: "low", text: "Normal" };
   if (score >= 4)
-    return { level: "medium", text: "Dépression modérée ⚠️" };
-  return { level: "high", text: "Dépression sévère 🚨" };
+    return { level: "medium", text: "Dépression modérée" };
+  return { level: "high", text: "Dépression sévère" };
 }
 
 export function calcApgar(input: ApgarInput): ScoreResult {
@@ -81,22 +81,22 @@ export function calcApgar(input: ApgarInput): ScoreResult {
     level = "low";
     label = "Adaptation normale";
     interpretation =
-      "<strong>Nouveau-né en bonne adaptation ✅</strong><br>Soins de routine. Surveillance standard.";
+      "<strong>Nouveau-né en bonne adaptation</strong><br>Soins de routine. Surveillance standard.";
   } else if (s5 >= 7) {
     level = "medium";
     label = "Récupération satisfaisante";
     interpretation =
-      "<strong>Récupération satisfaisante ⚠️</strong><br>Dépression initiale mais récupération à 5 min. Surveillance rapprochée recommandée.";
+      "<strong>Récupération satisfaisante</strong><br>Dépression initiale mais récupération à 5 min. Surveillance rapprochée recommandée.";
   } else if (s5 >= 4) {
     level = "high";
     label = "Dépression persistante";
     interpretation =
-      "<strong>Dépression persistante ❌</strong><br>Réanimation néonatale nécessaire. Transfert en néonatologie à envisager.";
+      "<strong>Dépression persistante</strong><br>Réanimation néonatale nécessaire. Transfert en néonatologie à envisager.";
   } else {
     level = "critical";
     label = "Dépression sévère";
     interpretation =
-      "<strong>Dépression sévère 🚨</strong><br>Réanimation néonatale urgente. Pédiatre / néonatologiste en urgence.";
+      "<strong>Dépression sévère</strong><br>Réanimation néonatale urgente. Pédiatre / néonatologiste en urgence.";
   }
 
   return {

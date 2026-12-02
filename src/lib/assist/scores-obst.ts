@@ -2,6 +2,7 @@ import { Norm, CPR_P5, UA_P95 } from "./norm";
 import { insufficient, scoreOut } from "./helpers";
 import type { AssistProfile, RiskLevel } from "./types";
 import { DOMAIN, RISK } from "./types";
+import { FACTEURS_PE, SEUILS_ASPIRINE } from "@/lib/workflow/facteurs-aspirine";
 
 export function scoreFMFT21(p: AssistProfile) {
   if (!p.is_pregnant || (p.gestational_age_weeks != null && (p.gestational_age_weeks < 11 || p.gestational_age_weeks >= 14))) return null;
@@ -55,7 +56,7 @@ export function scoreCPR(p: AssistProfile) {
       DOMAIN.OBS,
       +cpr.toFixed(3),
       RISK.HIGH,
-      `🔴 CPR ABAISSÉ (${cpr.toFixed(2)}) < P5 (${p5.toFixed(2)})`,
+      `CPR ABAISSÉ (${cpr.toFixed(2)}) < P5 (${p5.toFixed(2)})`,
       "high",
       ["FGR avec redistribution — Staging FIGO OBLIGATOIRE", "Doppler 2×/semaine"],
     );
@@ -64,7 +65,7 @@ export function scoreCPR(p: AssistProfile) {
     DOMAIN.OBS,
     +cpr.toFixed(3),
     RISK.LOW,
-    `✅ CPR normal (${cpr.toFixed(2)})`,
+    `CPR normal (${cpr.toFixed(2)})`,
     "high",
     ["Suivi Doppler standard"],
   );
@@ -136,12 +137,12 @@ export function scoreFGR(p: AssistProfile) {
     3: [
       RISK.HIGH,
       "FGR Stade III — EDF ombilical absente/inversée",
-      ["🚨 HOSPITALISATION IMMÉDIATE", "CTG continu"],
+      ["HOSPITALISATION IMMÉDIATE", "CTG continu"],
     ],
     4: [
       RISK.CRITICAL,
       "FGR Stade IV — BPP ≤4/10",
-      ["⛔ EXTRACTION EN URGENCE", "Néonatologie niveau III"],
+      ["EXTRACTION EN URGENCE", "Néonatologie niveau III"],
     ],
   };
   const [risk, label, actions] = STAGES[stage];
@@ -177,7 +178,7 @@ export function scoreCL(p: AssistProfile) {
       DOMAIN.OBS,
       `${cl}mm`,
       RISK.CRITICAL,
-      `⛔ COL TRÈS COURT (${cl}mm)`,
+      `COL TRÈS COURT (${cl}mm)`,
       "high",
       ["Hospitalisation à discuter", "Progestérone vaginale 200mg/soir"],
     );
@@ -187,7 +188,7 @@ export function scoreCL(p: AssistProfile) {
       DOMAIN.OBS,
       `${cl}mm`,
       RISK.HIGH,
-      `🔴 Col court (${cl}mm)`,
+      `Col court (${cl}mm)`,
       "high",
       ["Progestérone vaginale", "Contrôle col 2 semaines"],
     );
@@ -197,7 +198,7 @@ export function scoreCL(p: AssistProfile) {
       DOMAIN.OBS,
       `${cl}mm`,
       RISK.INTERMEDIATE,
-      `⚠️ Col intermédiaire (${cl}mm)`,
+      `Col intermédiaire (${cl}mm)`,
       "high",
       ["Surveillance CL mensuelle"],
     );
@@ -206,8 +207,60 @@ export function scoreCL(p: AssistProfile) {
     DOMAIN.OBS,
     `${cl}mm`,
     RISK.LOW,
-    `✅ Col long (${cl}mm)`,
+    `Col long (${cl}mm)`,
     "high",
     ["Suivi standard"],
   );
+}
+
+/**
+ * Aspirine à faible dose pour prévenir la prééclampsie : ESC 2025 (tableau 15 et recommandation du tableau 13), lus
+ * dans `@/lib/workflow/facteurs-aspirine`. La maladie rénale chronique n'est pas recueillie dans le dossier.
+ */
+export function scoreAspirine(p: AssistProfile) {
+  if (!p.is_pregnant) return null;
+  const ga = p.gestational_age_weeks;
+  if (ga != null && ga >= 37) return null;
+  const S = SEUILS_ASPIRINE;
+  const art = typeof p.conception_method === "string" && p.conception_method !== "" ? /fiv|icsi/i.test(p.conception_method) : null;
+  const diabetes = p.diabetes_type1 === true || p.diabetes_type2 === true ? true : p.diabetes_type1 === false && p.diabetes_type2 === false ? false : null;
+  const autoImmune = p.sle === true || p.antiphospholipid === true ? true : p.sle === false && p.antiphospholipid === false ? false : null;
+  const bmi = p.bmi_booking ?? null;
+  const nullipare = p.parity == null ? null : p.parity === 0;
+  const interval = nullipare ? false : p.pregnancy_interval_years == null ? null : p.pregnancy_interval_years > S.intervalleAnnees;
+  const valeurs: Record<string, boolean | null> = {
+    atcd_hta_grossesse: nullipare ? false : p.previous_hypertensive_pregnancy ?? null,
+    hta_chronique: p.chronic_hypertension ?? null,
+    diabete: diabetes,
+    auto_immun: autoImmune,
+    amp: art,
+    nulliparite: nullipare,
+    age_40: p.age == null ? null : p.age >= S.age,
+    intervalle_10: interval,
+    imc_35: bmi == null ? null : bmi >= S.imc,
+    atcd_familial: p.family_pe ?? null,
+    multiple: p.multiple_pregnancy ?? null,
+  };
+  const champ: Record<string, string> = {
+    atcd_hta_grossesse: "previous_hypertensive_pregnancy", hta_chronique: "chronic_hypertension", diabete: "diabetes_type1", auto_immun: "sle",
+    amp: "conception_method", nulliparite: "parity", age_40: "age", intervalle_10: "pregnancy_interval_years", imc_35: "bmi_booking",
+    atcd_familial: "family_pe", multiple: "multiple_pregnancy",
+  };
+  const retenus = FACTEURS_PE.filter((f) => valeurs[f.id] === true);
+  const eleves = retenus.filter((f) => f.niveau === "eleve");
+  const moderes = retenus.filter((f) => f.niveau === "modere");
+  const missing = FACTEURS_PE.filter((f) => f.id in valeurs && valeurs[f.id] == null).map((f) => champ[f.id]);
+  const meta = { eleves: eleves.map((f) => f.libelle), moderes: moderes.map((f) => f.libelle), non_recueilli: ["Maladie rénale chronique"] };
+  const limite = "Maladie rénale chronique (facteur élevé) non recueillie dans le dossier.";
+  const indique = eleves.length >= S.minEleves || moderes.length >= S.minModeres;
+  if (indique) {
+    const raison = [...eleves.map((f) => f.libelle + " (élevé)"), ...moderes.map((f) => f.libelle + " (modéré)")].join(", ");
+    const action = ga != null && ga < 12 ? `Aspirine ${S.dose} à débuter à 12 SA, jusqu'à 36-37 SA` : `Aspirine ${S.dose} ${S.fenetre}`;
+    return scoreOut("Aspirin_PE_ESC", DOMAIN.OBS, `${eleves.length} élevé(s), ${moderes.length} modéré(s)`, eleves.length ? RISK.HIGH : RISK.INTERMEDIATE,
+      `Aspirine indiquée selon l'ESC 2025 : ${raison}`, "high", [action], [...missing], meta, limite);
+  }
+  if (missing.length) return insufficient("Aspirin_PE_ESC", DOMAIN.OBS, [...missing]);
+  return scoreOut("Aspirin_PE_ESC", DOMAIN.OBS, `${moderes.length} modéré(s)`, RISK.LOW,
+    `Pas d'indication d'aspirine selon l'ESC 2025${moderes.length ? ` (1 facteur modéré : ${moderes[0].libelle})` : ""}`, "high",
+    ["Réévaluer les facteurs au 2e trimestre"], [], meta, limite);
 }

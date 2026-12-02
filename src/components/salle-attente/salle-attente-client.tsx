@@ -20,6 +20,7 @@ import { registerArrival } from "@/lib/waiting-room/register-arrival";
 import { NewPatientModal } from "@/components/patient/new-patient-modal";
 import { WaitingRoomAgendaPane } from "@/components/salle-attente/waiting-room-agenda-pane";
 import { WaitingRoomRdvSidebar } from "@/components/salle-attente/waiting-room-rdv-sidebar";
+import { Armchair, CalendarDays, Check, DoorOpen, FolderOpen, LayoutDashboard, X, Zap } from "lucide-react";
 
 const STATUS_LABELS: Record<WaitingStatus, string> = {
   waiting: "En attente",
@@ -142,15 +143,15 @@ export function SalleAttenteClient() {
       : displayName(prenom, nom);
     showToast(
       result.created
-        ? `✅ ${name} enregistré(e) — dossier créé automatiquement`
-        : `✅ ${name} enregistré(e) en salle d'attente`,
+        ? `${name} enregistré(e) — dossier créé automatiquement`
+        : `${name} enregistré(e) en salle d'attente`,
       true,
     );
   }
 
   function openActiveDossier() {
     if (!currentPatientId) {
-      showToast("⚠️ Aucun dossier actif", false);
+      showToast("Aucun dossier actif", false);
       return;
     }
     openDossier(currentPatientId);
@@ -215,14 +216,14 @@ export function SalleAttenteClient() {
               className={`wr-tab ${wrTab === "file" ? "active" : ""}`}
               onClick={() => switchTab("file")}
             >
-              🪑 File du jour
+              <Armchair className="ds-ico" aria-hidden /> File du jour
             </button>
             <button
               type="button"
               className={`wr-tab ${wrTab === "agenda" ? "active" : ""}`}
               onClick={() => switchTab("agenda")}
             >
-              📅 Agenda semaine
+              <CalendarDays className="ds-ico" aria-hidden /> Agenda semaine
             </button>
           </div>
 
@@ -313,7 +314,7 @@ export function SalleAttenteClient() {
                     fontSize: 13,
                   }}
                 >
-                  <div style={{ fontSize: 32, marginBottom: 12 }}>🚪</div>
+                  <DoorOpen className="ds-empty-ico" aria-hidden />
                   Aucun patient pour aujourd&apos;hui.
                   <br />
                   <span style={{ fontSize: 12 }}>
@@ -389,7 +390,7 @@ export function SalleAttenteClient() {
                               updateWaitingStatus(entry.id, "done")
                             }
                           >
-                            ✓ Terminer
+                            <Check className="ds-ico" aria-hidden /> Terminer
                           </button>
                         ) : null}
                         <button
@@ -397,8 +398,9 @@ export function SalleAttenteClient() {
                           className="wr-action-btn sec"
                           onClick={() => removeWaiting(entry.id)}
                           title="Retirer"
+                          aria-label="Retirer"
                         >
-                          ✕
+                          <X className="ds-ico" aria-hidden />
                         </button>
                       </div>
                     </div>
@@ -418,12 +420,12 @@ export function SalleAttenteClient() {
 
         <div className="wr-sidebar">
           <div className="wr-sidebar-card">
-            <div className="wr-sidebar-title">📅 RDV programmés</div>
+            <div className="wr-sidebar-title"><CalendarDays className="ds-ico" aria-hidden /> RDV programmés</div>
             <WaitingRoomRdvSidebar onToast={showToast} />
           </div>
 
           <div className="wr-sidebar-card">
-            <div className="wr-sidebar-title">⚡ Actions rapides</div>
+            <div className="wr-sidebar-title"><Zap className="ds-ico" aria-hidden /> Actions rapides</div>
             <div className="wr-sidebar-actions">
               <button
                 type="button"
@@ -437,14 +439,14 @@ export function SalleAttenteClient() {
                 className="wr-action-btn sec"
                 onClick={openActiveDossier}
               >
-                📋 Accéder au dossier actif
+                <FolderOpen className="ds-ico" aria-hidden /> Accéder au dossier actif
               </button>
               <button
                 type="button"
                 className="wr-action-btn sec"
                 onClick={() => router.push("/dashboard")}
               >
-                📊 Voir le dashboard
+                <LayoutDashboard className="ds-ico" aria-hidden /> Voir le dashboard
               </button>
             </div>
           </div>

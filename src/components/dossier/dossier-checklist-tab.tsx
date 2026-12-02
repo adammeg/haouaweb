@@ -6,6 +6,7 @@ import {
   CHECKLISTS,
   CHECKLIST_SPEC_TITLES,
 } from "@/lib/dossier/checklists";
+import { Check, TriangleExclamationPoint } from "lucide-react";
 
 export function DossierChecklistTab({ draft }: { draft: PatientSnapshot }) {
   const spec = draft.specialite as Specialty | undefined;
@@ -44,7 +45,7 @@ export function DossierChecklistTab({ draft }: { draft: PatientSnapshot }) {
   return (
     <div className="dossier-card">
       <div className="dossier-card-header">
-        <h3>✅ Checklist de consultation</h3>
+        <h3>Checklist de consultation</h3>
         <span className="ar">قائمة التحقق</span>
       </div>
       <div className="dossier-card-body">
@@ -78,12 +79,12 @@ export function DossierChecklistTab({ draft }: { draft: PatientSnapshot }) {
                 setManual((m) => ({ ...m, [item.id]: !m[item.id] }))
               }
             >
-              <div className="ci-check">{item.isDone ? "✓" : ""}</div>
+              <div className="ci-check">{item.isDone ? <Check className="ds-ico" aria-hidden /> : null}</div>
               <div>
                 <div className="ci-label">
                   {item.label}
                   {item.warn && !item.isDone ? (
-                    <span className="ml-1 text-[11px] text-amber-600">⚠</span>
+                    <TriangleExclamationPoint className="ds-ico ml-1 text-amber-600" aria-label="Important" />
                   ) : null}
                 </div>
                 <div className="ci-sub">{item.sub}</div>
@@ -92,7 +93,7 @@ export function DossierChecklistTab({ draft }: { draft: PatientSnapshot }) {
           );
         })}
         <p className="mt-3 text-[11px] text-[var(--muted)]">
-          ✓ = rempli automatiquement · Cliquer pour cocher/décocher manuellement
+          = rempli automatiquement · Cliquer pour cocher/décocher manuellement
         </p>
       </div>
     </div>

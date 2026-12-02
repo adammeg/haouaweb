@@ -15,6 +15,7 @@ import { RdvModal } from "@/components/agenda/rdv-modal";
 import { registerArrival } from "@/lib/waiting-room/register-arrival";
 import { motifFromRdvType } from "@/lib/waiting-room/rdv-motif";
 import { todayIso } from "@/lib/waiting-room/utils";
+import { Check, DoorOpen, X } from "lucide-react";
 
 type Props = {
   onToast: (msg: string, ok: boolean) => void;
@@ -79,7 +80,7 @@ export function WaitingRoomRdvSidebar({ onToast }: Props) {
       onToast(result.error, false);
       return;
     }
-    onToast(`🚪 ${r.patient} enregistré(e) en salle d'attente`, true);
+    onToast(`${r.patient} enregistré(e) en salle d'attente`, true);
   }
 
   return (
@@ -136,7 +137,7 @@ export function WaitingRoomRdvSidebar({ onToast }: Props) {
                         faireEntrer(r);
                       }}
                     >
-                      🚪 Faire entrer
+                      <DoorOpen className="ds-ico" aria-hidden /> Faire entrer
                     </button>
                   ) : (
                     <span
@@ -147,7 +148,7 @@ export function WaitingRoomRdvSidebar({ onToast }: Props) {
                         display: "block",
                       }}
                     >
-                      ✓ En salle
+                      <Check className="ds-ico" aria-hidden /> En salle
                     </span>
                   )}
                 </div>
@@ -155,12 +156,13 @@ export function WaitingRoomRdvSidebar({ onToast }: Props) {
                   type="button"
                   className="rdv-item-del"
                   title="Supprimer"
+                  aria-label="Supprimer le rendez-vous"
                   onClick={(e) => {
                     e.stopPropagation();
                     if (confirm("Supprimer ce RDV ?")) deleteRdv(r.id);
                   }}
                 >
-                  ✕
+                  <X className="ds-ico" aria-hidden />
                 </button>
               </div>
             );

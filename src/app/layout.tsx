@@ -1,24 +1,30 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Noto_Naskh_Arabic, Poppins } from "next/font/google";
+import { IBM_Plex_Sans, IBM_Plex_Sans_Arabic } from "next/font/google";
 import "./globals.css";
 import "@/styles/ux.css";
+import "@/styles/design-system.css";
+import "@/styles/assist-poste.css";
 import { PwaRegister } from "@/components/pwa/pwa-register";
 import { VoiceAssistant } from "@/components/voice/voice-assistant";
 import { getSession } from "@/lib/auth/session";
 
-const display = Poppins({
+/**
+ * Refonte de l'interface : une seule famille, IBM Plex Sans, et sa version arabe dessinée pour l'accompagner.
+ * Les variables --font-display et --font-body pointent sur la même famille (les feuilles existantes les utilisent).
+ */
+const display = IBM_Plex_Sans({
   subsets: ["latin"],
   variable: "--font-display",
-  weight: ["400", "600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
 });
 
-const arabic = Noto_Naskh_Arabic({
+const arabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic"],
   variable: "--font-arabic",
   weight: ["400", "500", "600"],
 });
 
-const body = DM_Sans({
+const body = IBM_Plex_Sans({
   subsets: ["latin"],
   variable: "--font-body",
   weight: ["400", "500", "600", "700"],

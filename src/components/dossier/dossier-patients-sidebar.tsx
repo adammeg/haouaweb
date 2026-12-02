@@ -10,6 +10,7 @@ import {
   patientInitials,
   SPEC_AVATAR_COLORS,
 } from "@/lib/dossier/patient-meta";
+import { Search, UserPlus } from "lucide-react";
 
 const SPECS: Specialty[] = ["gyn", "obst", "inf"];
 
@@ -37,11 +38,11 @@ export function DossierPatientsSidebar({
   return (
     <aside className="dossier-patients-sidebar">
       <button type="button" className="dossier-new-patient-btn" onClick={onNewPatient}>
-        ＋ Nouvelle patiente
+        <UserPlus className="ds-ico" aria-hidden /> Nouvelle patiente
       </button>
       <div className="dossier-search-box">
         <span className="si" aria-hidden>
-          🔍
+          <Search className="ds-ico" aria-hidden />
         </span>
         <input
           type="search"

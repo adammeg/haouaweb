@@ -39,6 +39,7 @@ export const config = {
     "/salle-attente/:path*",
     "/agenda/:path*",
     "/rappels/:path*",
+    "/a-traiter/:path*",
     "/settings/:path*",
     "/assist/:path*",
     "/scores/:path*",

@@ -1,13 +1,55 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
+import { prochaineAction, progressionEpisode } from "@/lib/workflow/progression";
 import type { ConsultationEntry, PatientSnapshot } from "@/types/domain";
 import { computeCompleteness } from "@/lib/patient-utils";
 import { buildPatientSubtitle, dossierDisplayName } from "@/lib/dossier/patient-meta";
 import { knownAllergies } from "@/lib/dossier/dossier-nav";
 import { useSyncStatus } from "@/stores/sync-status";
 import { planSocleMigration, socleValue } from "@/lib/dossier/socle";
+
+const URGENCE: Record<string, string> = { haute: "Urgent", moyenne: "À faire", basse: "À prévoir" };
+
+/** Progression de l'épisode en cours et prochaine action suggérée (phase 4, incrément 4). */
+function EpisodeEnCours({ draft, history }: { draft: PatientSnapshot; history: ConsultationEntry[] }) {
+  const prog = useMemo(() => progressionEpisode(draft), [draft]);
+  const action = useMemo(() => prochaineAction(draft, history), [draft, history]);
+  if (!prog && !action) return null;
+  return (
+    <div className="pb-episode">
+      {prog ? (
+        <div className="pb-progress">
+          <div className="pb-progress-head">
+            <strong>{prog.titre}</strong>
+            {prog.detail ? <span>{prog.detail}</span> : null}
+          </div>
+          {prog.ratio != null ? (
+            <div className="pb-progress-bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(prog.ratio * 100)} aria-label={prog.titre}>
+              <span style={{ width: `${Math.round(prog.ratio * 100)}%` }} />
+            </div>
+          ) : null}
+          {prog.etapes ? (
+            <ol className="pb-steps">
+              {prog.etapes.map((e) => (
+                <li key={e.libelle} className={e.faite ? "done" : ""}>
+                  {e.libelle}
+                </li>
+              ))}
+            </ol>
+          ) : null}
+        </div>
+      ) : null}
+      {action ? (
+        <p className={`pb-next ${action.urgence}`}>
+          <span className="pb-next-tag">{URGENCE[action.urgence]}</span> Prochaine action : {action.libelle}{" "}
+          <Link href="/a-traiter">Voir « À traiter »</Link>
+        </p>
+      ) : null}
+    </div>
+  );
+}
 
 type Props = {
   draft: PatientSnapshot;
@@ -144,6 +186,7 @@ export function PatientBanner(p: Props) {
           </details>
         </div>
       </div>
+      <EpisodeEnCours draft={draft} history={p.history} />
       <div className="pb-foot">
         <SaveState saving={p.saving} />
         <span>Dossier complété à {computeCompleteness(draft)} %</span>

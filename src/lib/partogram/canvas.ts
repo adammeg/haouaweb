@@ -1,8 +1,9 @@
 import {
   PARTO_ACTION_OFFSET_H,
-  PARTO_ACTIVE_PHASE_CM,
   PARTO_ALERT_OFFSET_H,
   PARTO_MAX_HOURS,
+  REFERENTIELS_PARTOGRAMME,
+  type ReferentielPartogramme,
 } from "./constants";
 import type { PartoCanvasEntry } from "./canvas-types";
 import { toHoursFromFirst } from "./canvas-types";
@@ -118,11 +119,11 @@ function drawZoneA(
   if (alertPts.length) {
     ctx.fillStyle = "#dc2626";
     ctx.font = "bold 8px Inter, system-ui, sans-serif";
-    ctx.fillText("⚠ ALERTE", alertPts[0]!.x + 3, alertPts[0]!.y - 5);
+    ctx.fillText("ALERTE", alertPts[0]!.x + 3, alertPts[0]!.y - 5);
   }
   if (actionPts.length) {
     ctx.fillStyle = "#dc2626";
-    ctx.fillText("🚨 ACTION", actionPts[0]!.x + 3, actionPts[0]!.y - 5);
+    ctx.fillText("ACTION", actionPts[0]!.x + 3, actionPts[0]!.y - 5);
   }
 }
 
@@ -324,7 +325,9 @@ export function drawPartogramCanvas(
   canvas: HTMLCanvasElement,
   entries: PartoCanvasEntry[],
   containerWidth?: number,
+  referentiel: ReferentielPartogramme = "classique",
 ): void {
+  const ref = REFERENTIELS_PARTOGRAMME[referentiel];
   const wrapW = containerWidth ?? canvas.parentElement?.clientWidth ?? 900;
   const dpr = typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1;
   const displayW = Math.min(900, wrapW);
@@ -365,9 +368,9 @@ export function drawPartogramCanvas(
   ctx.fillRect(0, 0, W, H);
 
   const firstActive = entries.find(
-    (e) => e.dil != null && e.dil >= PARTO_ACTIVE_PHASE_CM,
+    (e) => e.dil != null && e.dil >= ref.phaseActiveCm,
   );
-  const initDil = firstActive?.dil ?? PARTO_ACTIVE_PHASE_CM;
+  const initDil = firstActive?.dil ?? ref.phaseActiveCm;
   // Sans observation : gabarit tracé depuis H0 ; en latence : pas de ligne.
   const activeStartH = !entries.length
     ? 0
@@ -375,7 +378,8 @@ export function drawPartogramCanvas(
       ? toHoursFromFirst(entries, firstActive.time)
       : null;
 
-  drawZoneA(ctx, ml, gW, hA, yA, maxH, xScale, yDil, yDesc, initDil, activeStartH);
+  // OMS 2018 : pas de lignes d'alerte ni d'action (le seuil de 1 cm/h n'est pas recommandé).
+  drawZoneA(ctx, ml, gW, hA, yA, maxH, xScale, yDil, yDesc, initDil, ref.lignes ? activeStartH : null);
   drawZoneB(ctx, ml, gW, hB, yB);
   drawZoneC(ctx, ml, gW, hC, yC, yBCF);
 

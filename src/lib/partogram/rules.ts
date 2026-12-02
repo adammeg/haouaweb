@@ -1,5 +1,5 @@
 import type { PartogramPoint } from "@/types/modules";
-import { PARTO_ACTION_OFFSET_H, PARTO_ACTIVE_PHASE_CM } from "./constants";
+import { PARTO_ACTION_OFFSET_H, REFERENTIELS_PARTOGRAMME, type ReferentielPartogramme } from "./constants";
 
 /**
  * Règles uniques du partogramme (partogramme OMS modifié) :
@@ -44,7 +44,12 @@ export function sortPoints(points: PartogramPoint[]): PartogramPoint[] {
   );
 }
 
-export function evaluateLabour(rawPoints: PartogramPoint[]): LabourEvaluation {
+export function evaluateLabour(
+  rawPoints: PartogramPoint[],
+  opts: { referentiel?: ReferentielPartogramme; parite?: string | null } = {},
+): LabourEvaluation {
+  const ref = REFERENTIELS_PARTOGRAMME[opts.referentiel ?? "classique"];
+  const PARTO_ACTIVE_PHASE_CM = ref.phaseActiveCm;
   const points = sortPoints(rawPoints);
   const findings: LabourFinding[] = [];
   const exams = points.filter((p) => p.dilatationCm != null);
@@ -62,7 +67,21 @@ export function evaluateLabour(rawPoints: PartogramPoint[]): LabourEvaluation {
 
   // Progression : jugée au dernier toucher vaginal, uniquement en phase active.
   let progress: LabourEvaluation["progress"] = "ok";
-  if (activeStart && lastExam && lastExam.dilatationCm! < 10) {
+  if (activeStart && lastExam && lastExam.dilatationCm! < 10 && !ref.lignes && ref.dureeMaxH) {
+    // OMS 2018 : pas de ligne d'alerte ; on signale seulement une phase active plus longue que sa durée habituelle (R6),
+    // un ralentissement sous 1 cm/h n'étant pas en soi une indication d'intervention (R8).
+    const elapsed = hoursBetween(activeStart.at, lastExam.recordedAt);
+    const premiere = opts.parite == null || opts.parite === "" || opts.parite === "0";
+    const max = premiere ? ref.dureeMaxH.premiere : ref.dureeMaxH.suivantes;
+    if (elapsed > max) {
+      progress = "alerte";
+      findings.push({
+        level: "orange",
+        text: `Phase active depuis ${Math.round(elapsed * 10) / 10} h (habituellement ≤ ${max} h ${premiere ? "pour une première naissance" : "pour les naissances suivantes"}, OMS 2018)`,
+      });
+    }
+  }
+  if (ref.lignes && activeStart && lastExam && lastExam.dilatationCm! < 10) {
     const elapsed = hoursBetween(activeStart.at, lastExam.recordedAt);
     const onAlertLine = Math.min(10, activeStart.dil + elapsed);
     const onActionLine = Math.min(10, activeStart.dil + elapsed - PARTO_ACTION_OFFSET_H);

@@ -1,9 +1,35 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { sansEmoji } from "@/lib/ui/sans-emoji";
+import { Baby, CalendarRange, ChartLine, Check, CircleDot, Dna, Droplet, FlaskConical, Flower2, Heart, Mars, MessageSquare, Microscope, Milk, Pill, Radar, ScanHeart, Stethoscope, type LucideIcon } from "lucide-react";
 import type { PatientSnapshot, Specialty } from "@/types/domain";
 import { SPECIALTY_LABELS } from "@/types/domain";
 import type { FieldPatch } from "@/components/dossier/form-primitives";
+
+
+/** Icône de chaque sous-onglet d'anamnèse, par identifiant (gynécologie, obstétrique, PMA). */
+const ICONES_SOUS_ONGLETS: Record<string, LucideIcon> = {
+  motif: MessageSquare,
+  cycles: CircleDot,
+  echo: Radar,
+  col: Microscope,
+  sua: Droplet,
+  contraception: Pill,
+  menopause: Flower2,
+  grossesse: Heart,
+  calendrier: CalendarRange,
+  partogramme: ChartLine,
+  accouchement: Baby,
+  postpartum: Milk,
+  t1: Microscope,
+  morpho: ScanHeart,
+  echo_t3: Radar,
+  surv: Stethoscope,
+  bilan: FlaskConical,
+  homme: Mars,
+  pma: Dna,
+};
 
 export function AnaCard({
   title,
@@ -17,7 +43,7 @@ export function AnaCard({
   return (
     <div className="dossier-card">
       <div className="dossier-card-header">
-        <h3>{title}</h3>
+        <h3>{sansEmoji(title)}</h3>
         {ar ? <span className="ar">{ar}</span> : null}
       </div>
       <div className="dossier-card-body">{children}</div>
@@ -56,11 +82,15 @@ export function AnaSubTabs({
           type="button"
           role="tab"
           aria-selected={active === t.id}
-          title={t.label}
+          title={sansEmoji(t.label)}
           className={`ana-sub-tab ${active === t.id ? "active" : ""}`}
           onClick={() => onChange(t.id)}
         >
-          {t.label}
+          {(() => {
+            const Icone = ICONES_SOUS_ONGLETS[t.id];
+            return Icone ? <Icone className="ana-sub-tab-icon" aria-hidden /> : null;
+          })()}
+          {sansEmoji(t.label)}
         </button>
       ))}
     </div>
@@ -123,20 +153,20 @@ export function PillGroup({
 
 const SPEC_META: Record<
   Specialty,
-  { icon: string; sub: string; cls: string }
+  { icon: LucideIcon; sub: string; cls: string }
 > = {
   gyn: {
-    icon: "🔵",
+    icon: Flower2,
     sub: "Pathologies gynéco, cycles, contraception, chirurgie",
     cls: "sg",
   },
   obst: {
-    icon: "🤰",
+    icon: Baby,
     sub: "Suivi grossesse, accouchement, urgences, post-partum",
     cls: "so",
   },
   inf: {
-    icon: "🔬",
+    icon: Dna,
     sub: "Bilan du couple, FIV, SOPK, endométriose, FCR",
     cls: "si",
   },
@@ -160,8 +190,8 @@ export function SpecChooser({
             className={`spec-card ${m.cls} ${spec === s ? "active" : ""}`}
             onClick={() => onSelect(s)}
           >
-            <span className="spec-check">✓</span>
-            <span className="spec-icon">{m.icon}</span>
+            <span className="spec-check"><Check className="ds-ico" aria-hidden /></span>
+            <span className="spec-icon"><m.icon className="h-6 w-6" aria-hidden /></span>
             <div className="spec-title">{SPECIALTY_LABELS[s]}</div>
             <div className="spec-sub">{m.sub}</div>
           </button>

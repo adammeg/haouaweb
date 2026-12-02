@@ -8,7 +8,9 @@ import {
   type OradsInput,
 } from "@/lib/scores/annexe";
 import { SCORE_LEVEL_BG, SCORE_LEVEL_COLORS } from "@/lib/scores";
-import { ScoreCriterion, ScoreInput } from "./score-shell";
+import { ScoreCriterion, ScoreInput, SourceCalculateur } from "./score-shell";
+import { IOTA_ADNEX_URL } from "@/lib/scores/adnex";
+import { ORADS_CATEGORIES } from "@/lib/workflow/orads";
 
 const SELECT_CLS =
   "w-full rounded-lg border border-[var(--border)] bg-white px-2.5 py-1.5 text-sm";
@@ -26,14 +28,7 @@ const DEFAULT_IOTA: IotaCriteria = {
   m5: false,
 };
 
-const DEFAULT_ORADS: OradsInput = {
-  visComplete: true,
-  ovariesNormal: false,
-  type: "kyste_simple",
-  solidComponent: false,
-  doppler: "faible",
-  ascite: false,
-};
+const DEFAULT_ORADS: OradsInput = { categorie: "" };
 
 const DEFAULT: AnnexeInput = {
   age: 45,
@@ -100,12 +95,13 @@ export function AnnexeScore() {
     <section className="rounded-2xl border border-[var(--border)] bg-white p-5 shadow-[var(--shadow-xs)] sm:p-6">
       <header className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-display text-lg font-bold text-[var(--ink)]">
-          🔵 Masse Annexielle — IOTA + ADNEX + ROMA + O-RADS
+          Masse Annexielle — IOTA + ADNEX + ROMA + O-RADS
         </h2>
         <span className="rounded-full bg-[var(--teal-pale)] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[var(--teal)]">
-          Van Calster · ACR 2022
+          IOTA · ACR O-RADS 2020
         </span>
       </header>
+      <SourceCalculateur id="annexe" />
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
         <div className="space-y-5">
@@ -184,7 +180,7 @@ export function AnnexeScore() {
 
           <div className="rounded-xl border border-[var(--border)] p-4">
             <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-[var(--teal)]">
-              ADNEX · ROMA · O-RADS
+              Données échographiques · ROMA · O-RADS
             </h3>
             <div className="grid gap-3 sm:grid-cols-2">
               <ScoreCriterion label="Composante solide (%)">
@@ -222,53 +218,18 @@ export function AnnexeScore() {
                   onChange={(e) => patchAdnex("ascites", e.target.checked)}
                 />
               </ScoreCriterion>
-              <ScoreCriterion label="Évaluation complète">
-                <input
-                  type="checkbox"
-                  checked={input.orads.visComplete}
-                  onChange={(e) => patchOrads("visComplete", e.target.checked)}
-                />
-              </ScoreCriterion>
-              <ScoreCriterion label="Ovaires normaux">
-                <input
-                  type="checkbox"
-                  checked={input.orads.ovariesNormal}
-                  onChange={(e) => patchOrads("ovariesNormal", e.target.checked)}
-                />
-              </ScoreCriterion>
-              <ScoreCriterion label="Type lésion">
+              <ScoreCriterion label="Catégorie O-RADS (échographiste)">
                 <select
                   className={SELECT_CLS}
-                  value={input.orads.type}
-                  onChange={(e) =>
-                    patchOrads("type", e.target.value as OradsInput["type"])
-                  }
+                  value={input.orads.categorie}
+                  onChange={(e) => patchOrads("categorie", e.target.value as OradsInput["categorie"])}
                 >
-                  <option value="kyste_simple">Kyste simple</option>
-                  <option value="corps_jaune">Corps jaune</option>
-                  <option value="kyste_hemorragique_typique">Kyste hémorragique typique</option>
-                  <option value="endometriome_typique">Endométriome typique</option>
-                  <option value="autre">Autre</option>
-                </select>
-              </ScoreCriterion>
-              <ScoreCriterion label="Composante solide">
-                <input
-                  type="checkbox"
-                  checked={input.orads.solidComponent}
-                  onChange={(e) => patchOrads("solidComponent", e.target.checked)}
-                />
-              </ScoreCriterion>
-              <ScoreCriterion label="Doppler">
-                <select
-                  className={SELECT_CLS}
-                  value={input.orads.doppler}
-                  onChange={(e) =>
-                    patchOrads("doppler", e.target.value as OradsInput["doppler"])
-                  }
-                >
-                  <option value="faible">Faible</option>
-                  <option value="modere">Modéré</option>
-                  <option value="abondant">Abondant</option>
+                  <option value="">Non renseignée</option>
+                  {ORADS_CATEGORIES.map((c) => (
+                    <option key={c.code} value={c.code}>
+                      O-RADS {c.code} : {c.libelle}
+                    </option>
+                  ))}
                 </select>
               </ScoreCriterion>
             </div>
@@ -292,6 +253,12 @@ export function AnnexeScore() {
             value={result.iota.verdict}
             level={result.iota.level}
           />
+          <p className="text-xs text-[var(--muted)]">
+            ADNEX : aucun calcul local.{" "}
+            <a href={IOTA_ADNEX_URL} target="_blank" rel="noopener noreferrer" className="underline">
+              Calculateur officiel IOTA ADNEX
+            </a>
+          </p>
           {result.adnex ? (
             <SubScore
               title="ADNEX"
@@ -312,14 +279,14 @@ export function AnnexeScore() {
               level={result.roma.risk === "HAUT RISQUE" ? "high" : "low"}
             />
           ) : null}
-          <SubScore
-            title={`O-RADS ${result.orads.cat}`}
-            value={result.orads.label}
-            level={
-              result.orads.cat >= 4 ? "high" : result.orads.cat === 3 ? "medium" : "low"
-            }
-            hint={`Risque : ${result.orads.risk}`}
-          />
+          {result.orads ? (
+            <SubScore
+              title={`O-RADS ${result.orads.cat}`}
+              value={result.orads.label}
+              level={result.orads.cat >= 4 ? "high" : result.orads.cat === 3 ? "medium" : "low"}
+              hint={result.orads.risk ? `Risque de malignité : ${result.orads.risk} (ACR O-RADS US 2020)` : "Sans pourcentage de risque (ACR O-RADS US 2020)"}
+            />
+          ) : null}
         </aside>
       </div>
     </section>

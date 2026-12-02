@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ExamPrescriptions } from "@/components/dossier/exam-prescriptions";
 import type { ExamEntry, PatientSnapshot } from "@/types/domain";
 import { Field, SelectInput, TextArea, TextInput } from "@/components/dossier/form-primitives";
 import { useModulesStore, useModulesWorkspace } from "@/stores/modules-store";
@@ -13,10 +14,13 @@ import {
   examSummary,
   newExamId,
   panelById,
+  resultatAValider,
   saveExam,
   sortExams,
   termeAt,
+  validerExamen,
 } from "@/lib/dossier/examens";
+import { useHawaeStore } from "@/stores/hawae-store";
 
 type Kind = ExamEntry["kind"];
 
@@ -31,6 +35,8 @@ type Props = {
   panels?: string[];
   title?: string;
   sub?: string;
+  /** Libellé du bouton d'ajout quand le type d'examen n'est ni une biologie ni une échographie (ex. hystéroscopie). */
+  addLabel?: string;
 };
 
 const PANEL_ORDER: Record<string, string[]> = {
@@ -109,12 +115,15 @@ function ExamForm({
   draft,
   initial,
   notes,
+  validateur,
   onCancel,
   onSave,
 }: {
   draft: PatientSnapshot;
   initial: ExamEntry;
   notes: string[];
+  /** Nom de l'utilisateur courant, consigné comme auteur de la validation d'un examen importé. */
+  validateur: string;
   onCancel: () => void;
   onSave: (e: ExamEntry) => void;
 }) {
@@ -159,7 +168,10 @@ function ExamForm({
       className="socle-event"
       onSubmit={(e) => {
         e.preventDefault();
-        if (filled && exam.date) onSave({ ...exam, terme: terme || undefined });
+        if (!filled || !exam.date) return;
+        const change = exam.date !== initial.date || exam.conclusion !== initial.conclusion || JSON.stringify(exam.values) !== JSON.stringify(initial.values);
+        const { valideLe, validePar, ...sansValidation } = exam;
+        onSave(initial.valideLe && change ? { ...sansValidation, terme: terme || undefined } : { ...exam, ...(valideLe ? { valideLe, validePar } : {}), terme: terme || undefined });
       }}
     >
       <h3>{panel?.label ?? text.title}</h3>
@@ -240,10 +252,23 @@ function ExamForm({
         <button type="button" className="pb-btn" onClick={onCancel}>
           Annuler
         </button>
-        <button type="submit" className="pb-btn primary" disabled={!filled || !exam.date}>
+        <button type="submit" className={imported && !initial.valideLe ? "pb-btn" : "pb-btn primary"} disabled={!filled || !exam.date}>
           {text.save}
         </button>
+        {imported && !initial.valideLe ? (
+          <button
+            type="button"
+            className="pb-btn primary"
+            disabled={!filled || !exam.date}
+            onClick={() => onSave({ ...exam, terme: terme || undefined, valideLe: new Date().toISOString(), validePar: validateur })}
+          >
+            Valider et enregistrer
+          </button>
+        ) : null}
       </div>
+      {imported && initial.valideLe ? (
+        <p className="ana-hint">Modifier une valeur, la date ou la conclusion retire la validation : l&apos;examen redevient « à valider ».</p>
+      ) : null}
     </form>
   );
 }
@@ -304,11 +329,12 @@ function LegacyValues({ draft, kind }: { draft: PatientSnapshot; kind: Kind }) {
   );
 }
 
-export function ExamsCard({ draft, patchDraft, kind, incoming, onIncomingDone, panels, title, sub }: Props) {
+export function ExamsCard({ draft, patchDraft, kind, incoming, onIncomingDone, panels, title, sub, addLabel }: Props) {
   const [editing, setEditing] = useState<ExamEntry | null>(null);
   const [notes, setNotes] = useState<string[]>([]);
   const [choosing, setChoosing] = useState(false);
   const ws = useModulesWorkspace();
+  const validateur = useHawaeStore((s) => s.users.find((u) => u.id === s.currentUserId)?.name ?? "Médecin");
   const exams = sortExams(
     (draft.examens ?? []).filter((e) => e.kind === kind && (!panels || panels.includes(e.panel ?? ""))),
   );
@@ -355,11 +381,12 @@ export function ExamsCard({ draft, patchDraft, kind, incoming, onIncomingDone, p
               else setChoosing((v) => !v);
             }}
           >
-            {text.add}
+            {addLabel ?? text.add}
           </button>
         </div>
       </div>
       <div className="dossier-card-body">
+        <ExamPrescriptions draft={draft} patchDraft={patchDraft} kind={kind} panels={choices} />
         {choosing ? (
           <div className="bio-panels" role="group" aria-label="Choisir le type">
             {choices.map((p) => (
@@ -375,6 +402,7 @@ export function ExamsCard({ draft, patchDraft, kind, incoming, onIncomingDone, p
             draft={draft}
             initial={editing}
             notes={notes}
+            validateur={validateur}
             onCancel={() => setEditing(null)}
             onSave={(e) => {
               patchDraft(saveExam(draft, e));
@@ -396,8 +424,28 @@ export function ExamsCard({ draft, patchDraft, kind, incoming, onIncomingDone, p
                     {examSummary(e) ? <p>{examSummary(e)}</p> : null}
                     {e.conclusion ? <p className="muted">{e.conclusion}</p> : null}
                     <Thumbs ids={e.imageIds} />
+                    {resultatAValider(e) ? (
+                      <p className="exam-a-valider">À valider : valeurs importées non encore validées.</p>
+                    ) : e.origin === "import" && e.valideLe ? (
+                      <p className="muted">
+                        Valeurs importées validées le {frDate(e.valideLe.slice(0, 10))}
+                        {e.validePar ? ` par ${e.validePar}` : ""}.
+                      </p>
+                    ) : null}
                   </div>
                   <div className="socle-actions">
+                    {resultatAValider(e) ? (
+                      <button
+                        type="button"
+                        className="pb-btn primary"
+                        onClick={() => {
+                          const patch = validerExamen(draft, e.id, validateur);
+                          if (patch) patchDraft(patch);
+                        }}
+                      >
+                        Valider
+                      </button>
+                    ) : null}
                     {e.documentId ? (
                       <button type="button" className="pb-btn" onClick={() => openSource(e)}>
                         Document
@@ -431,7 +479,7 @@ export function ExamsCard({ draft, patchDraft, kind, incoming, onIncomingDone, p
             ))}
           </ul>
         ) : !editing && !choosing ? (
-          <p className="socle-empty">{text.empty}</p>
+          <p className="socle-empty">{addLabel ? `Aucun examen daté. Ajoutez-en un avec « ${addLabel} ».` : text.empty}</p>
         ) : null}
         {panels ? null : <LegacyValues draft={draft} kind={kind} />}
       </div>

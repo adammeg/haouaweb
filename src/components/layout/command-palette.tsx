@@ -13,6 +13,7 @@ const PAGES = [
   { href: "/salle-attente", label: "Salle d'attente" },
   { href: "/agenda", label: "Agenda et rendez-vous" },
   { href: "/rappels", label: "Rappels" },
+  { href: "/a-traiter", label: "À traiter (boucles ouvertes)" },
   { href: "/dossier", label: "Dossiers patientes" },
   { href: "/dashboard", label: "Tableau de bord" },
   { href: "/pma", label: "PMA / FIV" },

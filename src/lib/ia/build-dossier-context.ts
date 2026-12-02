@@ -8,6 +8,7 @@ import { profileFromSnapshot } from "@/lib/assist/profile";
 import { runAssist } from "@/lib/assist/run";
 import { ageYears as parsedAge } from "@/lib/clinical/parse";
 import { clinicalProjection } from "./clinical-revision";
+import { contexteDepuisDossier, VERSION_CONTEXTE } from "@/lib/workflow/contexte";
 import { socleValue } from "@/lib/dossier/socle";
 export { stableClinicalDataKey } from "./clinical-revision";
 import { stableClinicalDataKey } from "./clinical-revision";
@@ -127,6 +128,23 @@ export function buildDossierContextForIa(d: PatientSnapshot | null): string {
     add("Gestité / parité / avortements", s("o_gest") || s("o_par") ? `G${s("o_gest") || "?"}P${s("o_par") || "?"}A${s("o_abort") || "0"}` : ""),
     add("ATCD pré-éclampsie", s("o_atcd_pe")),
     add("ATCD prématurité", s("o_atcd_prematurite")),
+    add("ATCD HTA gravidique", s("o_atcd_hta_gross")),
+    add("ATCD RCIU", s("o_atcd_rciu")),
+    add("ATCD MFIU", s("o_atcd_mfiu")),
+    add("ATCD hémorragie du post-partum", s("o_atcd_hpp")),
+    add("ATCD diabète gestationnel", s("o_atcd_dg")),
+    add("Dernier accouchement", s("o_date_dernier_acc")),
+    add("Prééclampsie familiale", s("fam_pe")),
+    add("Alcool", s("alcool")),
+    // Premier entretien. Le dépistage des violences (o_violences) n'est jamais transmis.
+    add("Grossesse désirée", d.o_desir),
+    add("Grossesse planifiée", d.o_planifiee),
+    add("Signes sympathiques", d.o_signes_sympa),
+    add("Saignements (début de grossesse)", d.o_saignements_debut),
+    add("Douleurs (début de grossesse)", d.o_douleurs_debut),
+    add("Symptômes urinaires", d.o_sympt_urinaires),
+    add("Vaccinations", d.o_vaccins),
+    add("Soutien social", d.o_soutien_social),
     add("DDR (grossesse)", d.o_ddr),
     add("Terme", d.o_terme),
     add("DPA", d.o_dpa),
@@ -206,9 +224,19 @@ export function buildDossierContextForIa(d: PatientSnapshot | null): string {
     if (line.length + 1 > remaining) { raw.push("[autres données complémentaires omises]"); break; }
     raw.push(line); remaining -= line.length + 1;
   }
+  // Contexte clinique structuré par épisode (phase 1B) : terme tracé, mesures avec leur état explicite, manquants,
+  // accouchement, post-partum, issue. Budget propre ; une erreur de dérivation ne bloque jamais le reste du contexte.
+  let structure = "";
+  try {
+    const ctx = JSON.stringify(contexteDepuisDossier(d));
+    structure = `--- Contexte clinique structuré (${VERSION_CONTEXTE}) ---
+${ctx.length > 8000 ? ctx.slice(0, 8000) + " [contexte tronqué]" : ctx}`;
+  } catch {
+    structure = "";
+  }
   // Reserve independent budgets: a long narrative cannot remove scores/allergies/medications.
   const safety = `Allergies: ${(d.allergies ?? "inconnues").slice(0, 1000)}\nTraitements: ${(d.traitements ?? "inconnus").slice(0, 1500)}`;
-  let text = [safety, normalized, assistBlock, ordo.length > 3000 ? ordo.slice(0, 3000) + " [ordonnance tronquée]" : ordo, clinical.length > 7000 ? clinical.slice(0, 7000) + " [export descriptif tronqué]" : clinical, `--- Autres données saisies ---\n${raw.join("\n")}`].filter(Boolean).join("\n\n");
+  let text = [safety, structure, normalized, assistBlock, ordo.length > 3000 ? ordo.slice(0, 3000) + " [ordonnance tronquée]" : ordo, clinical.length > 7000 ? clinical.slice(0, 7000) + " [export descriptif tronqué]" : clinical, `--- Autres données saisies ---\n${raw.join("\n")}`].filter(Boolean).join("\n\n");
   // Remove known identity strings even if they were pasted into narrative fields.
   for (const identifier of [d.nom, d.prenom, d.cin, d.tel, d.ddn]) {
     if (identifier && identifier.trim().length >= 3) text = text.replace(new RegExp(identifier.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), "[identité retirée]");

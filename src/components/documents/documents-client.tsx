@@ -7,6 +7,7 @@ import {
   downloadCabinetBackup,
   importCabinetBackup,
 } from "@/lib/backup/cabinet-backup";
+import { FileText } from "lucide-react";
 
 export function DocumentsClient({
   embedded = false,
@@ -122,7 +123,7 @@ export function DocumentsClient({
               </div>
             ) : (
               <div className="flex h-40 items-center justify-center bg-[var(--cream)] text-4xl">
-                📄
+                <FileText className="h-10 w-10 text-[var(--teal-light)]" aria-hidden />
               </div>
             )}
             <figcaption className="flex items-center justify-between gap-2 p-3 text-xs">

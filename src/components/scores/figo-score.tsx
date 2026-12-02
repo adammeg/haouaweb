@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { SourceCalculateur } from "./score-shell";
 import {
   FIGO_COLORS,
   FIGO_DATA,
@@ -20,12 +21,13 @@ export function FigoScore({ type }: { type: FigoType }) {
     <section className="rounded-2xl border border-[var(--border)] bg-white p-5 shadow-[var(--shadow-xs)] sm:p-6">
       <header className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-display text-lg font-bold text-[var(--ink)]">
-          🔬 Classification FIGO — {FIGO_LABELS[type]}
+          Classification FIGO — {FIGO_LABELS[type]}
         </h2>
         <span className="rounded-full bg-[var(--teal-pale)] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[var(--teal)]">
           Cancer {FIGO_LABELS[type].toLowerCase()}
         </span>
       </header>
+      <SourceCalculateur id="figo" />
 
       <label className="mb-4 flex flex-col gap-1.5 sm:max-w-md">
         <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--ink-mid)]">
@@ -58,15 +60,15 @@ export function FigoScore({ type }: { type: FigoType }) {
               Stade {stade}
             </span>
           </div>
-          <Section title="📋 Définition" color={color.text}>
+          <Section title="Définition" color={color.text}>
             {info.desc}
           </Section>
           {info.surv5 ? (
-            <Section title="📈 Survie à 5 ans (ordre de grandeur indicatif)" color={color.text} highlight>
+            <Section title="Survie à 5 ans (ordre de grandeur indicatif)" color={color.text} highlight>
               {info.surv5}
             </Section>
           ) : null}
-          <Section title="💊 Principes de prise en charge (décision en RCP)" color={color.text}>
+          <Section title="Principes de prise en charge (décision en RCP)" color={color.text}>
             {info.pec}
           </Section>
           {type === "endo" ? (

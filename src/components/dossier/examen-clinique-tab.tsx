@@ -112,7 +112,7 @@ export function ExamenCliniqueTab({
     <div className="space-y-0">
       <div className="dossier-card">
         <div className="dossier-card-header">
-          <h3>⚖️ Constantes générales</h3>
+          <h3>Constantes générales</h3>
           <span className="ar">القياسات العامة</span>
         </div>
         <div className="dossier-card-body">
@@ -171,7 +171,7 @@ export function ExamenCliniqueTab({
 
       <div className="dossier-card">
         <div className="dossier-card-header">
-          <h3>🫀 Examen général</h3>
+          <h3>Examen général</h3>
           <span className="ar">الفحص العام</span>
         </div>
         <div className="dossier-card-body">
@@ -188,7 +188,7 @@ export function ExamenCliniqueTab({
 
       <div className="dossier-card">
         <div className="dossier-card-header">
-          <h3>🫁 Examen cardio-respiratoire</h3>
+          <h3>Examen cardio-respiratoire</h3>
           <span className="ar">الفحص القلبي الرئوي</span>
         </div>
         <div className="dossier-card-body">
@@ -205,7 +205,7 @@ export function ExamenCliniqueTab({
 
       <div className="dossier-card">
         <div className="dossier-card-header">
-          <h3>🫃 Examen abdomino-pelvien</h3>
+          <h3>Examen abdomino-pelvien</h3>
           <span className="ar">الفحص البطني الحوضي</span>
         </div>
         <div className="dossier-card-body">
@@ -241,8 +241,8 @@ export function ExamenCliniqueTab({
                 value={draft.ec_bcf || "pos"}
                 onChange={(v) => p("ec_bcf", v)}
                 options={[
-                  { value: "pos", label: "✅ Positifs" },
-                  { value: "abs", label: "❌ Absents" },
+                  { value: "pos", label: "Positifs" },
+                  { value: "abs", label: "Absents" },
                 ]}
               />
             </Field>
@@ -257,7 +257,7 @@ export function ExamenCliniqueTab({
 
       <div className="dossier-card">
         <div className="dossier-card-header">
-          <h3>🔍 Examen au spéculum</h3>
+          <h3>Examen au spéculum</h3>
           <span className="ar">فحص المنظار المهبلي</span>
         </div>
         <div className="dossier-card-body">
@@ -309,7 +309,7 @@ export function ExamenCliniqueTab({
 
       <div className="dossier-card">
         <div className="dossier-card-header">
-          <h3>🩺 Examen des seins</h3>
+          <h3>Examen des seins</h3>
           <span className="ar">فحص الثديين</span>
         </div>
         <div className="dossier-card-body">
@@ -323,7 +323,7 @@ export function ExamenCliniqueTab({
 
       <div className="dossier-card">
         <div className="dossier-card-header">
-          <h3>📝 Conclusion de l&apos;examen clinique</h3>
+          <h3>Conclusion de l&apos;examen clinique</h3>
           <span className="ar">خلاصة الفحص السريري</span>
         </div>
         <div className="dossier-card-body">
@@ -354,7 +354,7 @@ export function ExamenCliniqueTab({
                 }
               }}
             >
-              ✨ Synthèse rapide
+              Synthèse rapide
             </button>
           </div>
         </div>

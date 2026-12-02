@@ -1,5 +1,5 @@
-import { calcADNEX } from "./adnex";
 import { calcROMA } from "./roma";
+import { categorieOrads } from "@/lib/workflow/orads";
 
 export type IotaCriteria = {
   b1: boolean;
@@ -14,19 +14,8 @@ export type IotaCriteria = {
   m5: boolean;
 };
 
-export type OradsInput = {
-  visComplete: boolean;
-  ovariesNormal: boolean;
-  type:
-    | "kyste_simple"
-    | "corps_jaune"
-    | "kyste_hemorragique_typique"
-    | "endometriome_typique"
-    | "autre";
-  solidComponent: boolean;
-  doppler: "faible" | "modere" | "abondant";
-  ascite: boolean;
-};
+/** Catégorie O-RADS attribuée par l'échographiste (décision du médecin du 30/11/2026) ; vide = non renseignée. */
+export type OradsInput = { categorie: "" | "0" | "1" | "2" | "3" | "4" | "5" };
 
 export type AnnexeInput = {
   age: number;
@@ -49,7 +38,8 @@ export type AnnexeSubResult = {
   iota: { verdict: string; level: "low" | "medium" | "high" };
   adnex: { pMalin: number } | null;
   roma: { prob: number; risk: string } | null;
-  orads: { cat: number; label: string; risk: string };
+  /** Catégorie et intitulé de l'ACR O-RADS US 2020 (RAG) ; null si non renseignée. */
+  orads: { cat: number; label: string; risk: string | null } | null;
   verdict: string;
   verdictLevel: "low" | "medium" | "high" | "critical";
 };
@@ -80,23 +70,8 @@ export function calcAnnexeUnified(input: AnnexeInput): AnnexeSubResult {
     iotaLevel = "high";
   }
 
-  let adnexResult: AnnexeSubResult["adnex"] = null;
-  if (input.ca125 > 0 && input.dmax > 0) {
-    const papMap = { "0": 0, "1_3": 2, "4plus": 4 } as const;
-    const adnexScore = calcADNEX({
-      age: input.age,
-      ca125: input.ca125,
-      cystMaxMm: input.dmax,
-      solidPct: input.adnex.solidPct,
-      papillaryProjections: papMap[input.adnex.pap],
-      acousticShadows: input.adnex.acousticShadows,
-      ascites: input.adnex.ascites,
-      oncologyCenter: input.oncologyCenter,
-    });
-    if (adnexScore) {
-      adnexResult = { pMalin: adnexScore.raw };
-    }
-  }
+  // ADNEX : plus de calcul local (renvoi au calculateur officiel IOTA) ; il ne pèse plus dans le verdict.
+  const adnexResult: AnnexeSubResult["adnex"] = null;
 
   let romaResult: AnnexeSubResult["roma"] = null;
   if (input.ca125 > 0 && input.he4 > 0) {
@@ -113,58 +88,18 @@ export function calcAnnexeUnified(input: AnnexeInput): AnnexeSubResult {
     }
   }
 
-  const o = input.orads;
-  let oradsResult: AnnexeSubResult["orads"];
-  if (!o.visComplete) {
-    oradsResult = {
-      cat: 0,
-      label: "Évaluation incomplète",
-      risk: "NA",
-    };
-  } else if (o.ovariesNormal) {
-    oradsResult = { cat: 1, label: "Ovaires normaux", risk: "< 1%" };
-  } else {
-    const cat2 = [
-      "kyste_simple",
-      "corps_jaune",
-      "kyste_hemorragique_typique",
-      "endometriome_typique",
-    ];
-    if (cat2.includes(o.type) && !o.solidComponent) {
-      oradsResult = {
-        cat: 2,
-        label: "Presque certainement bénin",
-        risk: "< 1%",
-      };
-    } else if (!o.solidComponent && !o.ascite) {
-      oradsResult = { cat: 3, label: "Risque faible", risk: "1–< 10%" };
-    } else if (
-      o.solidComponent &&
-      (o.doppler === "faible" || o.doppler === "modere")
-    ) {
-      oradsResult = {
-        cat: 4,
-        label: "Risque intermédiaire",
-        risk: "10–< 50%",
-      };
-    } else {
-      oradsResult = { cat: 5, label: "Risque élevé", risk: "≥ 50%" };
-    }
-  }
-
-  const adnexHaut = adnexResult && adnexResult.pMalin >= 30;
-  const adnexMoyen =
-    adnexResult && adnexResult.pMalin >= 10 && adnexResult.pMalin < 30;
+  const c = categorieOrads(input.orads.categorie);
+  const oradsResult: AnnexeSubResult["orads"] = c ? { cat: Number(c.code), label: c.libelle, risk: c.risque } : null;
   const romaHaut = romaResult?.risk === "HAUT RISQUE";
-  const oradsHaut = oradsResult.cat >= 4;
+  const oradsHaut = (oradsResult?.cat ?? 0) >= 4;
   const iotaMalin = iotaVerdict === "MALIN";
 
   let verdict: string;
   let verdictLevel: AnnexeSubResult["verdictLevel"];
-  if (adnexHaut || romaHaut || oradsHaut || iotaMalin) {
+  if (romaHaut || oradsHaut || iotaMalin) {
     verdict = "RCP oncogynécologique recommandée";
     verdictLevel = "critical";
-  } else if (adnexMoyen || oradsResult.cat === 3) {
+  } else if (oradsResult?.cat === 3) {
     verdict = "Zone grise — avis oncogynécologique à considérer";
     verdictLevel = "medium";
   } else {

@@ -1,6 +1,8 @@
 import type { PatientSnapshot } from "@/types/domain";
 import { patientAgeYears } from "@/lib/patient-utils";
 import type { AssistProfile } from "./types";
+import { facteursPostnatalsVte } from "@/lib/workflow/accouchement";
+import { derniereOrads } from "@/lib/workflow/orads";
 import { clinicalNumber as num, clinicalInteger, clinicalBoolean, bloodPressure, gestationalWeeks } from "@/lib/clinical/parse";
 
 /** g/L → mmol/L (glucose). */
@@ -70,6 +72,20 @@ export function profileFromSnapshot(d: PatientSnapshot): AssistProfile {
     previous_vte: radio(d.o_atcd_vte),
     thrombophilia_high: d.o_thrombophilie ? d.o_thrombophilie === "haute" : null,
     thrombophilia_low: d.o_thrombophilie ? d.o_thrombophilie === "basse" : null,
+    family_vte: radio(d.fam_thrombose),
+    previous_vte_surgery_only: d.o_vte_atcd_type ? d.o_vte_atcd_type === "chirurgie" : null,
+    vte_varicose_veins: radio(d.o_vte_varices),
+    vte_comorbidity: radio(d.o_vte_comorbidites),
+    hyperemesis: radio(d.o_hyperemese),
+    current_ohss: radio(d.o_sho_actuel),
+    previous_hypertensive_pregnancy: anyYes(radio(d.o_atcd_pe), radio(d.o_atcd_hta_gross)),
+    family_pe: radio(d.fam_pe),
+    bmi_booking: num(d.imc),
+    pregnancy_interval_years: yearsBetween(d.o_date_dernier_acc, d.o_ddr),
+    postnatal_vte_factors: facteursPostnatalsVte(d),
+    orads_category: derniereOrads(d)?.code ?? null,
+    orads_date: derniereOrads(d)?.date ?? null,
+    roma_assay: derniereTechniqueRoma(d),
 
     sbp_mmhg: bp?.systolic ?? null,
     dbp_mmhg: bp?.diastolic ?? null,
@@ -153,6 +169,26 @@ export function profileFromSnapshot(d: PatientSnapshot): AssistProfile {
 
     pfdi20_items: d.pfdi20_items,
   };
+}
+
+/** Oui si l'un est oui ; non seulement si tous sont renseignés à non ; sinon inconnu. */
+function anyYes(...v: (boolean | null)[]): boolean | null {
+  if (v.some((x) => x === true)) return true;
+  return v.every((x) => x === false) ? false : null;
+}
+
+/** Années (décimales) entre deux dates AAAA-MM-JJ ; null si l'une manque ou si l'ordre est incohérent. */
+function yearsBetween(from?: string, to?: string): number | null {
+  const a = from ? Date.parse(from) : NaN;
+  const b = to ? Date.parse(to) : NaN;
+  if (!Number.isFinite(a) || !Number.isFinite(b) || b < a) return null;
+  return +((b - a) / (365.25 * 24 * 3600 * 1000)).toFixed(2);
+}
+
+/** Technique de dosage du dernier examen daté qui la renseigne. */
+function derniereTechniqueRoma(d: PatientSnapshot): string | null {
+  const e = [...(d.examens ?? [])].filter((x) => (x.values?.roma_technique ?? "") !== "").sort((a, b) => (a.date < b.date ? 1 : -1))[0];
+  return e ? e.values.roma_technique : null;
 }
 
 function infertilityCause(value?: string): string | null {

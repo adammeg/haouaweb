@@ -131,6 +131,28 @@ export interface AssistProfile {
   thrombophilia_high?: boolean | null;
   thrombophilia_low?: boolean | null;
   chronic_kidney_disease?: boolean | null;
+  /** Antécédent familial de thrombose (anamnèse commune, fam_thrombose). */
+  family_vte?: boolean | null;
+  /** MTEV antérieure : épisode unique provoqué par une chirurgie majeure (o_vte_atcd_type). */
+  previous_vte_surgery_only?: boolean | null;
+  vte_varicose_veins?: boolean | null;
+  vte_comorbidity?: boolean | null;
+  hyperemesis?: boolean | null;
+  current_ohss?: boolean | null;
+  /** Prééclampsie ou HTA gravidique lors d'une grossesse précédente (o_atcd_pe, o_atcd_hta_gross). */
+  previous_hypertensive_pregnancy?: boolean | null;
+  family_pe?: boolean | null;
+  /** IMC en début de grossesse (champ « IMC pré-grossesse »). */
+  bmi_booking?: number | null;
+  /** Années entre le dernier accouchement et le début de la grossesse en cours. */
+  pregnancy_interval_years?: number | null;
+  /** Facteurs postnatals RCOG tirés de l'accouchement saisi (null tant qu'il n'est pas renseigné). */
+  postnatal_vte_factors?: string[] | null;
+  /** Dernière catégorie O-RADS US saisie (écho datée) et sa date. */
+  orads_category?: string | null;
+  orads_date?: string | null;
+  /** Technique de dosage HE4 / CA-125 du dernier examen daté qui la précise (seuils du ROMA). */
+  roma_assay?: string | null;
 
   sbp_mmhg: number | null;
   dbp_mmhg: number | null;

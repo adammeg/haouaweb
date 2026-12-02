@@ -1,10 +1,10 @@
-import type { ReactNode, SVGProps } from "react";
+import type { ComponentType } from "react";
 
 export type NavItem = {
   href: string;
   label: string;
   sub?: string;
-  icon: (props: SVGProps<SVGSVGElement>) => ReactNode;
+  icon: ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
   emoji?: string;
   soon?: boolean;
 };

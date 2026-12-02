@@ -329,20 +329,6 @@
   margin-bottom: 10px;
 }
 
-.pma-prognosis-bar {
-  height: 10px;
-  border-radius: 5px;
-  background: #e5e7eb;
-  overflow: hidden;
-  margin-bottom: 8px;
-}
-
-.pma-prognosis-fill {
-  height: 100%;
-  border-radius: 5px;
-  background: linear-gradient(90deg, var(--teal), var(--accent));
-}
-
 .pma-explanation-card {
   background: var(--teal-pale);
   border-radius: 12px;

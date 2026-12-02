@@ -14,6 +14,8 @@ import { useRdvStore } from "@/stores/rdv-store";
 import { useHawaeStore } from "@/stores/hawae-store";
 import { EMPTY_PATIENTS_MAP } from "@/lib/empty-stable";
 import { getPatientDisplayName } from "@/lib/patient-utils";
+import { X } from "lucide-react";
+import { IconeEmoji } from "@/components/ui/icone-emoji";
 
 const TYPES: RdvType[] = [
   "consultation",
@@ -197,7 +199,7 @@ export function RdvModal(props: RdvModalProps) {
             className="rounded-full p-1.5 text-[var(--muted)] hover:bg-[var(--cream)]"
             aria-label="Fermer"
           >
-            ✕
+            <X className="ds-ico" aria-hidden />
           </button>
         </div>
 
@@ -218,7 +220,7 @@ export function RdvModal(props: RdvModalProps) {
                   data-type={t}
                 >
                   <span className="rdv-type-icon" aria-hidden>
-                    {RDV_TYPE_ICONS[t]}
+                    <IconeEmoji e={RDV_TYPE_ICONS[t]} />
                   </span>
                   {RDV_LABELS[t]}
                 </button>

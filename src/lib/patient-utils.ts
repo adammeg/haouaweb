@@ -55,6 +55,8 @@ export function extractIdentitySnapshot(
 export function emptyConsultFields(): Partial<PatientSnapshot> {
   const fields: Partial<PatientSnapshot> = {
     motif: "",
+    // Motif structuré de la consultation ; les épisodes par motif (g_episodes) sont conservés.
+    g_motif_code: "",
     symptomes: "",
     debut: "",
     eva: "0",

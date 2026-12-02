@@ -39,11 +39,11 @@ export const GREENE_ITEMS: { id: string; label: string; cat: GreeneCat }[] = [
 ];
 
 export const GREENE_CAT_LABELS: Record<GreeneCat, string> = {
-  anxiete: "😰 Psychologique — anxiété (items 1–6)",
-  depression: "😔 Psychologique — dépression (items 7–11)",
-  somatique: "🩺 Somatique (items 12–18)",
-  vasomoteur: "🔥 Vasomoteur (items 19–20)",
-  sexuel: "💙 Sexuel (item 21)",
+  anxiete: "Psychologique — anxiété (items 1–6)",
+  depression: "Psychologique — dépression (items 7–11)",
+  somatique: "Somatique (items 12–18)",
+  vasomoteur: "Vasomoteur (items 19–20)",
+  sexuel: "Sexuel (item 21)",
 };
 
 export type GreeneInput = Record<string, 0 | 1 | 2 | 3>;

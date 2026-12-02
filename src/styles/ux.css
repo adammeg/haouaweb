@@ -176,3 +176,195 @@
 .exam-thumbs li { display: grid; gap: 4px; justify-items: center; }
 .exam-thumbs img { width: 96px; height: 72px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); }
 .exam-thumb-remove { font-size: 12px; color: var(--muted); text-decoration: underline; }
+
+/* Terme de la grossesse et consultation prénatale */
+.terme-resume { margin-bottom: 14px; padding: 10px 14px; border-radius: var(--radius-s); background: var(--cream); font-size: 15px; color: var(--ink); }
+.terme-datation, .terme-bases { margin-top: 14px; }
+.terme-datation h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+.terme-datation li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 4px 0; font-size: 14px; }
+.terme-tag { font-size: 12px; font-weight: 700; color: #15703a; }
+.terme-bases table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.terme-bases th, .terme-bases td { padding: 8px; border-bottom: 1px solid var(--border); text-align: left; }
+.terme-bases th { font-size: 12px; color: var(--muted); font-weight: 600; }
+.terme-ecart { margin-top: 8px; font-weight: 600; color: #9a3412; }
+[data-theme="dark"] .terme-ecart { color: #fdba74; }
+.terme-choix { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; margin-top: 10px; }
+.consult-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; font-size: 15px; }
+.champ-etat { display: flex; gap: 6px; align-items: center; }
+.champ-etat > :first-child { flex: 1; min-width: 0; }
+.etat-toggle { flex: none; min-height: 36px; padding: 0 10px; border: 1px solid var(--border-teal); border-radius: 999px; font-size: 12px; color: var(--ink-mid); background: var(--surface); }
+.etat-toggle.on { background: #4b5563; border-color: #4b5563; color: #fff; font-weight: 600; }
+.saisie-alerte { margin-top: 6px; font-size: 13px; font-weight: 600; color: #b91c1c; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+[data-theme="dark"] .saisie-alerte { color: #fca5a5; }
+.consult-note { margin-top: 10px; font-size: 13px; }
+
+/* Source des scores (Hawae Assist) */
+.score-source { margin-top: 8px; padding: 6px 8px; border-radius: 6px; font-size: 12px; line-height: 1.45; }
+.score-source.ok { background: #ecfdf5; color: #065f46; }
+.score-source.ecart { background: #fff7ed; color: #9a3412; }
+.score-source.absente { background: #f3f4f6; color: #374151; }
+.score-source a { text-decoration: underline; }
+.score-source-note { display: block; margin-top: 2px; color: inherit; opacity: 0.9; }
+[data-theme="dark"] .score-source.ok { background: rgb(16 185 129 / 0.15); color: #6ee7b7; }
+[data-theme="dark"] .score-source.ecart { background: rgb(234 88 12 / 0.15); color: #fdba74; }
+[data-theme="dark"] .score-source.absente { background: rgb(255 255 255 / 0.06); color: #d1d5db; }
+
+/* Premier entretien : question sensible, isolée visuellement */
+.entretien-sensible {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+}
+
+/* Biologie attendue (calendrier sourcé) */
+.bio-attendue { margin-top: 10px; }
+.bio-attendue h4 { margin: 0 0 4px; font-size: 13px; font-weight: 700; }
+.bio-attendue ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.bio-attendue li { display: grid; gap: 1px; padding: 6px 8px; border-radius: 8px; background: var(--surface-raised, #f7f7f5); }
+.bio-libelle { font-size: 13px; font-weight: 600; }
+.bio-meta, .bio-source { font-size: 12px; color: var(--muted); }
+.bio-en_retard h4 { color: #b42318; }
+.bio-en_retard li { border-left: 3px solid #b42318; }
+.bio-a_faire h4 { color: #9a3412; }
+.bio-a_faire li { border-left: 3px solid #f59e0b; }
+.bio-fait h4 { color: #065f46; }
+.hawae-btn-link { margin-top: 8px; padding: 0; border: 0; background: none; color: var(--teal, #0a5c5c); font-size: 13px; text-decoration: underline; cursor: pointer; }
+.parto-ref-source { display: block; margin-top: 2px; font-size: 11px; color: var(--muted); }
+
+/* Accouchement */
+.acc-titre { margin: 14px 0 6px; font-size: 13px; font-weight: 700; color: var(--ink); }
+.acc-apgar { display: flex; gap: 6px; }
+.acc-apgar input { min-width: 0; }
+.acc-calcul { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
+.acc-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.acc-chips .pb-btn[aria-pressed="true"] { background: var(--teal, #0a5c5c); border-color: var(--teal, #0a5c5c); color: #fff; }
+.acc-validation { margin-top: 14px; }
+.pp-form { margin-top: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; }
+
+/* Gynécologie : motif en un tap, épisodes par motif */
+.gyn-motif-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.gyn-motif-chips .pb-btn[aria-pressed="true"] { background: var(--teal, #0a5c5c); border-color: var(--teal, #0a5c5c); color: #fff; }
+.gyn-clore { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.gyn-clore input { flex: 1 1 180px; min-width: 0; }
+.col-etapes { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0; }
+.col-etapes .pb-btn[aria-pressed="true"] { background: var(--teal, #0a5c5c); border-color: var(--teal, #0a5c5c); color: #fff; }
+
+/* Recevabilité contraceptive (OMS MEC 2025) */
+.mec-mode { display: flex; gap: 8px; margin-bottom: 10px; }
+.mec-mode .pb-btn[aria-pressed="true"] { background: var(--teal-pale); border-color: var(--teal, #0f766e); }
+.mec-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.mec-table th, .mec-table td { padding: 6px 8px; border-bottom: 1px solid var(--border, #e5e7eb); text-align: left; vertical-align: top; }
+.mec-table thead th { font-size: 12px; color: var(--muted); font-weight: 600; }
+.mec-cat { display: inline-block; min-width: 2.2em; padding: 2px 8px; border-radius: 999px; font-weight: 700; text-align: center; }
+.mec-cat.c1 { background: #dcfce7; color: #14532d; }
+.mec-cat.c2 { background: #ecfccb; color: #365314; }
+.mec-cat.c3 { background: #ffedd5; color: #9a3412; }
+.mec-cat.c4 { background: #fee2e2; color: #991b1b; }
+.mec-cat.na, .mec-cat.vide { background: #f3f4f6; color: #374151; }
+[data-theme="dark"] .mec-cat.c1 { background: #14532d; color: #dcfce7; }
+[data-theme="dark"] .mec-cat.c2 { background: #365314; color: #ecfccb; }
+[data-theme="dark"] .mec-cat.c3 { background: #7c2d12; color: #ffedd5; }
+[data-theme="dark"] .mec-cat.c4 { background: #7f1d1d; color: #fee2e2; }
+[data-theme="dark"] .mec-cat.na, [data-theme="dark"] .mec-cat.vide { background: #374151; color: #f3f4f6; }
+.mec-filtre { width: 100%; min-height: 40px; margin: 10px 0; padding: 0 10px; border: 1px solid var(--border, #d1d5db); border-radius: 8px; font-size: 14px; background: var(--surface, #fff); color: var(--ink); }
+.mec-groupes details { border-bottom: 1px solid var(--border, #e5e7eb); padding: 4px 0; }
+.mec-groupes summary { cursor: pointer; font-weight: 600; font-size: 14px; padding: 6px 0; }
+.mec-ligne { display: flex; gap: 8px; align-items: flex-start; padding: 4px 0 4px 12px; font-size: 13px; }
+@media (max-width: 600px) { .mec-table th[scope="row"] { min-width: 120px; } }
+
+/* Écran « À traiter » (boucles ouvertes) */
+.a-traiter { max-width: 960px; margin: 0 auto; padding: 16px; display: grid; gap: 14px; }
+.a-traiter-head h1 { margin: 0 0 4px; font-size: 22px; }
+.a-traiter-head p { margin: 0; color: var(--muted); font-size: 14px; max-width: 70ch; }
+.a-traiter-filtres { display: flex; flex-wrap: wrap; gap: 8px; }
+.a-traiter-filtres .pb-btn[aria-pressed="true"] { background: var(--teal-pale); border-color: var(--teal, #0f766e); }
+.a-traiter-vide { padding: 24px; text-align: center; color: var(--muted); border: 1px dashed var(--border, #d1d5db); border-radius: 10px; }
+.a-traiter-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.a-traiter-item { display: grid; grid-template-columns: 84px 1fr; gap: 12px; padding: 12px; border: 1px solid var(--border, #e5e7eb); border-left-width: 4px; border-radius: 10px; background: var(--surface, #fff); font-size: 14px; }
+.a-traiter-item.urg-haute { border-left-color: #dc2626; }
+.a-traiter-item.urg-moyenne { border-left-color: #ea580c; }
+.a-traiter-item.urg-basse { border-left-color: #65a30d; }
+.a-traiter-urg { align-self: start; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; text-align: center; }
+.a-traiter-urg.urg-haute { background: #fee2e2; color: #991b1b; }
+.a-traiter-urg.urg-moyenne { background: #ffedd5; color: #9a3412; }
+.a-traiter-urg.urg-basse { background: #ecfccb; color: #365314; }
+.a-traiter-corps { display: grid; gap: 3px; min-width: 0; }
+.a-traiter-ligne1 { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+.a-traiter-patiente { font-weight: 700; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; font-size: 15px; }
+span.a-traiter-patiente { text-decoration: none; cursor: default; }
+.a-traiter-type { font-size: 12px; color: var(--muted); }
+.a-traiter-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.a-traiter-badge { padding: 2px 8px; border-radius: 6px; font-size: 12px; background: #f3f4f6; color: #374151; }
+.a-traiter-badge.alerte { background: #fef3c7; color: #92400e; }
+[data-theme="dark"] .a-traiter-urg.urg-haute { background: #7f1d1d; color: #fee2e2; }
+[data-theme="dark"] .a-traiter-urg.urg-moyenne { background: #7c2d12; color: #ffedd5; }
+[data-theme="dark"] .a-traiter-urg.urg-basse { background: #365314; color: #ecfccb; }
+[data-theme="dark"] .a-traiter-badge { background: #374151; color: #f3f4f6; }
+[data-theme="dark"] .a-traiter-badge.alerte { background: #78350f; color: #fef3c7; }
+@media (max-width: 600px) { .a-traiter-item { grid-template-columns: 1fr; } }
+
+/* Examens prescrits */
+.rx-bloc { margin-bottom: 10px; padding: 8px 10px; border: 1px dashed var(--border, #d1d5db); border-radius: 8px; display: grid; gap: 8px; }
+.rx-tete { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.rx-titre { font-size: 13px; font-weight: 600; }
+.rx-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; font-size: 13px; }
+.rx-form label { display: grid; gap: 4px; }
+.rx-form select, .rx-form input { min-height: 40px; padding: 0 8px; border: 1px solid var(--border, #d1d5db); border-radius: 8px; background: var(--surface, #fff); color: var(--ink); }
+.rx-erreur { margin: 0; color: #b91c1c; font-size: 13px; width: 100%; }
+.rx-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.rx-liste li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; }
+.rx-liste li > span:first-child { flex: 1 1 220px; }
+.rx-etat { padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; background: #f3f4f6; color: #374151; }
+.rx-etat.en_retard { background: #ffedd5; color: #9a3412; }
+[data-theme="dark"] .rx-etat { background: #374151; color: #f3f4f6; }
+[data-theme="dark"] .rx-etat.en_retard { background: #7c2d12; color: #ffedd5; }
+
+/* Courbe folliculaire (PMA) */
+.pma-courbe { margin: 8px 0 0; max-width: 420px; }
+.pma-courbe svg { width: 100%; height: auto; }
+.pma-courbe .axe { stroke: var(--border, #d1d5db); stroke-width: 1; }
+.pma-courbe .lbl { font-size: 9px; fill: var(--muted, #6b7280); }
+.pma-courbe .serie { stroke-width: 2; }
+.pma-courbe .s10 { stroke: #0f766e; color: #0f766e; }
+.pma-courbe .s14 { stroke: #b45309; color: #b45309; }
+.pma-courbe .s18 { stroke: #b91c1c; color: #b91c1c; }
+.pma-courbe figcaption { font-size: 12px; color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap; }
+.pma-courbe .leg::before { content: ""; display: inline-block; width: 14px; height: 3px; margin-right: 4px; vertical-align: middle; background: currentColor; }
+[data-theme="dark"] .pma-courbe .s10 { stroke: #5eead4; color: #5eead4; }
+[data-theme="dark"] .pma-courbe .s14 { stroke: #fbbf24; color: #fbbf24; }
+[data-theme="dark"] .pma-courbe .s18 { stroke: #fca5a5; color: #fca5a5; }
+
+/* Phase 4, incrément 4 : épisode en cours et prochaine action dans l'en-tête du dossier. */
+.pb-episode { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: flex-start; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+.pb-progress { flex: 1 1 280px; min-width: 0; }
+.pb-progress-head { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; font-size: 13px; color: var(--ink); }
+.pb-progress-head span { font-size: 12px; color: var(--muted); }
+.pb-progress-bar { margin-top: 6px; height: 6px; border-radius: 3px; background: var(--teal-pale); overflow: hidden; }
+.pb-progress-bar span { display: block; height: 100%; background: var(--teal); }
+.pb-steps { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0 0; padding: 0; list-style: none; }
+.pb-steps li { font-size: 11px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+.pb-steps li.done { background: var(--teal-pale); border-color: var(--teal-pale); color: var(--teal); font-weight: 600; }
+.pb-next { flex: 1 1 280px; margin: 0; font-size: 13px; color: var(--ink); }
+.pb-next a { margin-left: 4px; text-decoration: underline; color: var(--teal); }
+.pb-next-tag { display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #f3f4f6; color: #374151; }
+.pb-next.haute .pb-next-tag { background: #fee2e2; color: #991b1b; }
+.pb-next.moyenne .pb-next-tag { background: #fff7ed; color: #9a3412; }
+[data-theme="dark"] .pb-next-tag { background: rgb(255 255 255 / 0.08); color: #d1d5db; }
+[data-theme="dark"] .pb-next.haute .pb-next-tag { background: rgb(239 68 68 / 0.18); color: #fca5a5; }
+[data-theme="dark"] .pb-next.moyenne .pb-next-tag { background: rgb(234 88 12 / 0.18); color: #fdba74; }
+
+/* Phase 4, incrément 5 : examen importé à valider. */
+.exam-a-valider { display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; background: #fff7ed; color: #9a3412; }
+[data-theme="dark"] .exam-a-valider { background: rgb(234 88 12 / 0.18); color: #fdba74; }
+
+/* Phase 4, incrément 6 : aide des raccourcis clavier. */
+.raccourcis-aide .cmd-box { padding: 20px 22px; max-height: 80vh; overflow: auto; }
+.raccourcis-aide h2 { font-size: 16px; font-weight: 700; color: var(--ink); }
+.raccourcis-aide h3 { margin: 14px 0 6px; font-size: 12px; font-weight: 700; color: var(--teal); }
+.raccourcis-note { margin-top: 4px; font-size: 12px; color: var(--muted); }
+.raccourcis-aide dl > div { display: flex; gap: 12px; align-items: baseline; padding: 3px 0; }
+.raccourcis-aide dt { flex: 0 0 110px; }
+.raccourcis-aide dd { font-size: 13px; color: var(--ink-mid); }
+.raccourcis-aide kbd { display: inline-block; padding: 1px 6px; border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 4px; font-size: 12px; background: var(--white, #fff); color: var(--ink); }
+.raccourcis-aide .pb-btn { margin-top: 16px; }

@@ -17,8 +17,8 @@ export function FlammScore() {
   }
 
   return (
-    <ScoreShell
-      title="🟢 Score de Flamm & Geiger"
+    <ScoreShell sourceId="flamm"
+      title="Score de Flamm & Geiger"
       tag="Pronostic AVAC"
       description="Score additif (0–10) évalué à l'admission en travail, estimant le succès d'une tentative de voie basse après césarienne (Flamm & Geiger 1997)."
       result={result}

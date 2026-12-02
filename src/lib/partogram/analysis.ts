@@ -33,7 +33,7 @@ export function analyzePartogram(session: PartogramSession): PartogramAnalysis {
   const m = Math.floor((ms % 3600000) / 60000);
   const durationStr = h + "h" + (m > 0 ? m + "min" : "");
 
-  const evaluation = evaluateLabour(entries);
+  const evaluation = evaluateLabour(entries, { referentiel: session.referentiel, parite: session.parite });
   const anomalies = evaluation.findings.map((f) => f.text);
 
   let decision = "Pas d'alerte de progression.";
@@ -41,6 +41,9 @@ export function analyzePartogram(session: PartogramSession): PartogramAnalysis {
   if (evaluation.progress === "action") {
     decision = "LIGNE D'ACTION franchie — décision obstétricale requise";
     decisionColor = "#dc2626";
+  } else if (evaluation.progress === "alerte" && session.referentiel === "oms2018") {
+    decision = "Phase active plus longue que sa durée habituelle (OMS 2018) — réévaluation";
+    decisionColor = "#d97706";
   } else if (evaluation.progress === "alerte") {
     decision = "LIGNE D'ALERTE franchie — réévaluation et surveillance rapprochée";
     decisionColor = "#d97706";
@@ -48,7 +51,7 @@ export function analyzePartogram(session: PartogramSession): PartogramAnalysis {
     decision = "Anomalie sévère signalée — évaluation immédiate";
     decisionColor = "#dc2626";
   } else if (evaluation.phase === "latente") {
-    decision = "Phase de latence — les lignes d'alerte ne s'appliquent pas encore.";
+    decision = session.referentiel === "oms2018" ? "Phase de latence (avant 5 cm, OMS 2018)." : "Phase de latence — les lignes d'alerte ne s'appliquent pas encore.";
     decisionColor = "#6b7280";
   }
 

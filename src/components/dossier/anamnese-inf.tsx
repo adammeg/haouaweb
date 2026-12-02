@@ -24,13 +24,19 @@ import {
   useAnaPatch,
 } from "@/components/dossier/anamnese-shared";
 import { PmaClient } from "@/components/pma/pma-client";
+import { PmaCoupleCard } from "@/components/dossier/pma-couple-card";
+import { PmaCycleCard } from "@/components/dossier/pma-cycle-card";
+import { PmaSpermeCard } from "@/components/dossier/pma-sperme-card";
+import { PmaStimulationCard } from "@/components/dossier/pma-stimulation-card";
+import { PmaLaboCard } from "@/components/dossier/pma-labo-card";
+import { PmaTransfertCard } from "@/components/dossier/pma-transfert-card";
 
 const INF_TABS = [
-  { id: "motif", label: "💬 Motif" },
-  { id: "cycles", label: "🔵 Cycle actuel" },
-  { id: "bilan", label: "🔬 Bilan réalisé" },
-  { id: "homme", label: "👨 Facteur ♂" },
-  { id: "pma", label: "🧬 PMA / FIV" },
+  { id: "motif", label: "Motif" },
+  { id: "cycles", label: "Cycle actuel" },
+  { id: "bilan", label: "Bilan réalisé" },
+  { id: "homme", label: "Facteur ♂" },
+  { id: "pma", label: "PMA / FIV" },
 ];
 
 export function InfAnamnese({
@@ -48,7 +54,7 @@ export function InfAnamnese({
       <AnaSubTabs tabs={INF_TABS} active={sub} onChange={setSub} />
 
       {sub === "motif" && (
-        <AnaCard title="💬 Motif — Infertilité / AMP" ar="سبب الاستشارة">
+        <AnaCard title="Motif — Infertilité / AMP" ar="سبب الاستشارة">
           <div className="dossier-form-grid full">
             <Field label="Motif *">
               <SelectInput
@@ -89,7 +95,7 @@ export function InfAnamnese({
       )}
 
       {sub === "cycles" && (
-        <AnaCard title="🔵 Cycle actuel et ovulation" ar="الدورة والإباضة">
+        <AnaCard title="Cycle actuel et ovulation" ar="الدورة والإباضة">
           <div className="dossier-form-grid triple">
             <Field label="DDR">
               <TextInput type="date" value={draft.i_ddr} onChange={(v) => patch("i_ddr", v)} />
@@ -110,7 +116,7 @@ export function InfAnamnese({
       )}
 
       {sub === "bilan" && (
-        <AnaCard title="🔬 Bilan déjà réalisé" ar="الفحوصات السابقة">
+        <AnaCard title="Bilan déjà réalisé" ar="الفحوصات السابقة">
           <div className="dossier-form-grid">
             <Field label="Bilan hormonal J3">
               <TextArea
@@ -206,8 +212,10 @@ export function InfAnamnese({
         </AnaCard>
       )}
 
+      {sub === "homme" && <PmaCoupleCard draft={draft} />}
+      {sub === "homme" && <PmaSpermeCard draft={draft} />}
       {sub === "homme" && (
-        <AnaCard title="👨 Facteur masculin" ar="العامل الذكوري">
+        <AnaCard title="Facteur masculin" ar="العامل الذكوري">
           <div className="dossier-form-grid triple">
             <Field label="Âge du conjoint">
               <TextInput type="number" value={draft.i_age_h} onChange={(v) => patch("i_age_h", v)} />
@@ -237,7 +245,11 @@ export function InfAnamnese({
         </AnaCard>
       )}
 
-      {sub === "pma" && (
+      {sub === "pma" && <PmaCycleCard draft={draft} />}
+      {sub === "pma" && <PmaStimulationCard draft={draft} />}
+      {sub === "pma" && <PmaLaboCard draft={draft} />}
+      {sub === "pma" && <PmaTransfertCard draft={draft} />}
+      {sub === "pma" && draft.sexe !== "M" && (
         <PmaClient patientId={draft.id} embedded />
       )}
     </div>

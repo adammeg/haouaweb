@@ -27,7 +27,7 @@ export function buildAssistContextBlock(result: AssistRunResult | null): string 
   });
   if (result.contradictions.length) {
     lines.push("\nContradictions :");
-    result.contradictions.forEach((c) => lines.push(`⚡ ${c.message}`));
+    result.contradictions.forEach((c) => lines.push(`${c.message}`));
   }
   if (result.questions_needed.length) lines.push("Questions à compléter:", ...result.questions_needed.map((q) => q.text));
   if (result.assessments) lines.push(`Couverture: ${result.assessments.filter((s) => s.status === "ok").length} calculs exploitables ; ${result.assessments.filter((s) => s.status === "incomplete" || s.status === "error").length} incomplets ou en échec.`);

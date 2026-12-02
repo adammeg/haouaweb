@@ -2,11 +2,12 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { PatientSnapshot } from "@/types/domain";
-import { AssistPanel } from "@/components/assist/assist-panel";
+import { PosteScores } from "@/components/assist/poste/poste-scores";
 import {
   profileFromSnapshot,
   runAssist,
 } from "@/lib/assist";
+import { X } from "lucide-react";
 
 export function DossierAssistDrawer({
   open,
@@ -20,7 +21,8 @@ export function DossierAssistDrawer({
   patchDraft: (p: Partial<PatientSnapshot>) => void;
 }) {
   const [loading, setLoading] = useState(false);
-  const result = useMemo(() => open ? runAssist(profileFromSnapshot(draft)) : null, [open, draft]);
+  const profil = useMemo(() => (open ? profileFromSnapshot(draft) : null), [open, draft]);
+  const result = useMemo(() => (profil ? runAssist(profil) : null), [profil]);
 
   useEffect(() => {
     if (!open) return;
@@ -67,7 +69,7 @@ export function DossierAssistDrawer({
             onClick={onClose}
             aria-label="Fermer"
           >
-            ✕
+            <X className="ds-ico" aria-hidden />
           </button>
         </div>
         <div className="adr-body">
@@ -79,7 +81,7 @@ export function DossierAssistDrawer({
           >
             {loading ? "Analyse en cours…" : "Relancer l'analyse"}
           </button>
-          <AssistPanel result={result} />
+          <PosteScores profil={profil} result={result} vide="Analyse en cours — calcul des scores cliniques…" />
         </div>
       </div>
     </>

@@ -12,6 +12,7 @@ import {
   type AnalyticResult,
   type AnalyticType,
 } from "@/lib/analytics/epid-analytics";
+import { Search, X } from "lucide-react";
 
 const PERIODS: { value: number | "all"; label: string }[] = [
   { value: 3, label: "3 mois" },
@@ -310,7 +311,7 @@ export function AnalyticsSearchPanel() {
     <section className="rounded-2xl border border-[var(--border)] bg-white p-5 shadow-[var(--shadow-xs)]">
       <div className="flex items-center justify-between gap-3">
         <h2 className="font-display text-base font-bold text-[var(--ink)]">
-          🔬 Recherche analytique
+          Recherche analytique
         </h2>
         <div className="flex flex-wrap gap-1">
           {PERIODS.map((p) => (
@@ -336,7 +337,7 @@ export function AnalyticsSearchPanel() {
       </p>
 
       <div className="mt-3 flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--cream)] px-3 py-2">
-        <span className="text-base">🔍</span>
+        <Search className="ds-ico" aria-hidden />
         <input
           type="text"
           value={query}
@@ -353,8 +354,9 @@ export function AnalyticsSearchPanel() {
               setActive(null);
             }}
             className="text-[var(--muted)] hover:text-[var(--ink)]"
+            aria-label="Effacer la recherche"
           >
-            ✕
+            <X className="ds-ico" aria-hidden />
           </button>
         )}
       </div>
@@ -388,7 +390,7 @@ export function AnalyticsSearchPanel() {
                 disabled={!result.raw.length}
                 className="rounded-lg bg-[var(--teal)] px-2.5 py-1 text-[11px] font-semibold text-white disabled:opacity-40"
               >
-                📥 CSV
+                CSV
               </button>
               <button
                 type="button"

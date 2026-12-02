@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { SVGProps } from "react";
-import { IconCalendar } from "@/components/layout/tools-nav-groups";
+import { Armchair, CalendarDays, FolderOpen, Menu } from "lucide-react";
 
 function NavIcon({
   children,
@@ -25,34 +24,10 @@ function NavIcon({
   );
 }
 
-function IconWaiting(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden {...props}>
-      <path d="M6 3v4a6 6 0 0 0 12 0V3M6 21v-4a6 6 0 0 1 12 0v4M4 3h16M4 21h16" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function IconFolder(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden {...props}>
-      <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function IconMenu(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden {...props}>
-      <path d="M4 6h16M4 12h16M4 18h16" strokeLinecap="round" />
-    </svg>
-  );
-}
-
 const ITEMS = [
-  { href: "/salle-attente", label: "Attente", icon: IconWaiting },
-  { href: "/agenda", label: "Agenda", icon: IconCalendar },
-  { href: "/dossier", label: "Dossier", icon: IconFolder },
+  { href: "/salle-attente", label: "Attente", icon: Armchair },
+  { href: "/agenda", label: "Agenda", icon: CalendarDays },
+  { href: "/dossier", label: "Dossier", icon: FolderOpen },
 ] as const;
 
 export function MobileBottomNav({ onOpenMenu, secretary = false }: { onOpenMenu: () => void; secretary?: boolean }) {
@@ -77,7 +52,7 @@ export function MobileBottomNav({ onOpenMenu, secretary = false }: { onOpenMenu:
               className="flex min-h-[var(--bottom-nav-h)] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 px-1 py-1"
             >
               <NavIcon active={active}>
-                <Icon className="h-5 w-5" />
+                <Icon className="h-5 w-5" aria-hidden />
               </NavIcon>
               <span
                 className={`text-xs font-semibold ${active ? "text-[var(--teal)]" : "text-[var(--muted)]"}`}
@@ -94,7 +69,7 @@ export function MobileBottomNav({ onOpenMenu, secretary = false }: { onOpenMenu:
           aria-label="Ouvrir le menu complet"
         >
           <NavIcon active={false}>
-            <IconMenu className="h-5 w-5" />
+            <Menu className="h-5 w-5" aria-hidden />
           </NavIcon>
           <span className="text-xs font-semibold text-[var(--muted)]">Menu</span>
         </button>

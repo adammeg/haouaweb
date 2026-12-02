@@ -45,6 +45,13 @@ async function ensureIndexes(db: Db): Promise<void> {
     db.collection("clinics").createIndex({ id: 1 }, { unique: true }),
     db.collection("clinics").createIndex({ slug: 1 }, { unique: true }),
     db.collection("workspaces").createIndex({ doctorId: 1 }, { unique: true }),
+    // Workflow par épisodes (refonte, phase 1A) : collections additives.
+    db.collection("patients").createIndex({ doctorId: 1, patientId: 1 }, { unique: true }),
+    db.collection("couples").createIndex({ doctorId: 1, femmePatientId: 1 }),
+    db.collection("episodes").createIndex({ doctorId: 1, patientId: 1, ouvertLe: 1 }),
+    db.collection("episode_evenements").createIndex({ episodeId: 1, date: 1 }),
+    db.collection("episode_evenements").createIndex({ doctorId: 1, patientId: 1 }),
+    db.collection("journal_audit").createIndex({ doctorId: 1, patientId: 1, at: -1 }),
     db
       .collection("doctor_clinical_bundles")
       .createIndex({ doctorId: 1 }, { unique: true }),

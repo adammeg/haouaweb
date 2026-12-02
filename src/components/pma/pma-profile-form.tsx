@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import type { IvfPatientProfile } from "@/lib/pma/ivf-types";
+import { FACTEURS_RISQUE_POR_REVUE } from "@/lib/clinical/bologna";
 
 type Patch = <K extends keyof IvfPatientProfile>(
   key: K,
@@ -102,7 +103,7 @@ export function PmaProfileForm({
       <>
         <div className="pma-card">
           <div className="pma-card-header">
-            <div className="pma-card-title">👤 Profil de base</div>
+            <div className="pma-card-title">Profil de base</div>
           </div>
           <div className="pma-form-grid triple">
             <NumField
@@ -163,7 +164,7 @@ export function PmaProfileForm({
         </div>
         <div className="pma-card">
           <div className="pma-card-header">
-            <div className="pma-card-title">📋 Antécédents pertinents</div>
+            <div className="pma-card-title">Antécédents pertinents</div>
           </div>
           <div className="pma-form-grid triple">
             <SelField
@@ -206,6 +207,19 @@ export function PmaProfileForm({
                 { value: "severe", label: "Sévère" },
               ]}
             />
+            <FieldWrap
+              label="Facteur de risque de mauvaise réponse"
+              hint={`Critère 1 de Bologne, coché par vous. Liste proposée par Younis 2015 (avant 40 ans) : ${FACTEURS_RISQUE_POR_REVUE.join(", ")}.`}
+            >
+              <label className="pma-check">
+                <input
+                  type="checkbox"
+                  checked={!!profile.facteurRisquePor}
+                  onChange={(e) => p("facteurRisquePor", e.target.checked)}
+                />{" "}
+                Présent
+              </label>
+            </FieldWrap>
           </div>
         </div>
       </>
@@ -216,7 +230,7 @@ export function PmaProfileForm({
     return (
       <div className="pma-card">
         <div className="pma-card-header">
-          <div className="pma-card-title">🔬 Réserve ovarienne</div>
+          <div className="pma-card-title">Réserve ovarienne</div>
         </div>
         <div className="pma-form-grid">
           <NumField
@@ -224,15 +238,28 @@ export function PmaProfileForm({
             value={profile.amh}
             onChange={(v) => p("amh", v)}
             step={0.01}
-            hint="Diminuée < 1.2 · Très basse < 0.5"
           />
           <NumField
             label="CFA / AFC"
             value={profile.afc}
             onChange={(v) => p("afc", v != null ? Math.round(v) : null)}
-            hint="Bas < 7 · Très bas < 5"
+          />
+          <SelField
+            label="Réponse attendue (choix du médecin)"
+            value={profile.reponseAttendue ?? ""}
+            onChange={(v) => p("reponseAttendue", v as IvfPatientProfile["reponseAttendue"])}
+            options={[
+              { value: "", label: "À choisir" },
+              { value: "faible", label: "Faible : jusqu'à 300 UI/j (ESHRE 2025, R020)" },
+              { value: "normale", label: "Normale : 150 à 225 UI/j (R016)" },
+              { value: "forte", label: "Forte : 100 à < 150 UI/j, antagoniste (R013, R014)" },
+            ]}
           />
         </div>
+        <p className="pma-field-hint">
+          L&apos;AMH ou la CFA prédisent la réponse (ESHRE 2025, R001) ; l&apos;âge et l&apos;IMC ne la prédisent pas (R002). ESHRE ne
+          chiffre pas de seuil d&apos;AMH ou de CFA pour une forte réponse : la catégorie est choisie par le médecin.
+        </p>
       </div>
     );
   }
@@ -241,7 +268,7 @@ export function PmaProfileForm({
     return (
       <div className="pma-card">
         <div className="pma-card-header">
-          <div className="pma-card-title">🧪 Hormones J2–J3</div>
+          <div className="pma-card-title">Hormones J2–J3</div>
         </div>
         <div className="pma-form-grid">
           <NumField label="FSH (UI/L)" value={profile.fsh} onChange={(v) => p("fsh", v)} />
@@ -257,7 +284,7 @@ export function PmaProfileForm({
     return (
       <div className="pma-card">
         <div className="pma-card-header">
-          <div className="pma-card-title">📂 Historique FIV</div>
+          <div className="pma-card-title">Historique FIV</div>
         </div>
         <div className="pma-form-grid triple">
           <NumField

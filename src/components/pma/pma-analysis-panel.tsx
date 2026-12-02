@@ -1,6 +1,7 @@
 "use client";
 
 import type { IvfAnalysis } from "@/lib/pma/ivf-types";
+import { BOLOGNE } from "@/lib/clinical/bologna";
 
 const RESPONSE_COLORS: Record<string, string> = {
   Poor: "#dc2626",
@@ -31,27 +32,25 @@ export function PmaAnalysisPanel({ analysis }: { analysis: IvfAnalysis }) {
         <div className="pma-summary-item">
           <div className="pma-summary-label">Bologne</div>
           <div className="pma-summary-val" style={{ fontSize: "1rem" }}>
-            {a.bologna.positive ? "✅ POR" : "❌ Non-POR"}
+            {a.bologna.positive ? "POR" : "Non-POR"}
           </div>
           <div className="pma-summary-sub">{a.bologna.criteria}/3 critères</div>
         </div>
         <div className="pma-summary-item">
-          <div className="pma-summary-label">Ovocytes attendus</div>
-          <div className="pma-summary-val">
-            {a.response.expectedOocytes != null
-              ? "~" + a.response.expectedOocytes
-              : "?"}
+          <div className="pma-summary-label">Réponse attendue</div>
+          <div className="pma-summary-val" style={{ fontSize: "0.85rem" }}>
+            {a.response.responseType}
           </div>
-          <div className="pma-summary-sub">par ponction</div>
+          <div className="pma-summary-sub">AMH ou CFA (ESHRE 2025, R001)</div>
         </div>
         <div className="pma-summary-item">
-          <div className="pma-summary-label">Risque OHSS</div>
+          <div className="pma-summary-label">Forte réponse / SHO</div>
           <div className="pma-summary-val" style={{ fontSize: "0.85rem" }}>
             <span className={"pma-ohss-badge " + a.ohss.level}>
               {a.ohss.label}
             </span>
           </div>
-          <div className="pma-summary-sub">Score {a.ohss.score}/12</div>
+          <div className="pma-summary-sub">Évaluation avant stimulation (R121)</div>
         </div>
       </div>
 
@@ -65,13 +64,13 @@ export function PmaAnalysisPanel({ analysis }: { analysis: IvfAnalysis }) {
             <p className="pma-poseidon-label">{a.poseidon.desc}</p>
             <p className="pma-poseidon-desc">
               {a.poseidon.lowReserve
-                ? "🔴 Réserve diminuée"
-                : "🟢 Réserve adéquate"}
+                ? "Réserve diminuée"
+                : "Réserve adéquate"}
               <br />
               {a.poseidon.poorPrevResponse
-                ? "🔴 Mauvaise réponse antérieure"
+                ? "Mauvaise réponse antérieure"
                 : a.poseidon.group != null && a.poseidon.group <= 2
-                  ? "🟢 Bonne réponse prédite"
+                  ? "Bonne réponse prédite"
                   : "—"}
             </p>
             <div
@@ -80,14 +79,19 @@ export function PmaAnalysisPanel({ analysis }: { analysis: IvfAnalysis }) {
               }
             >
               {a.bologna.positive
-                ? "🔴 POR confirmée (Bologne +)"
-                : "🟢 Non-POR (Bologne négatif)"}
+                ? "POR confirmée (Bologne +)"
+                : "Non-POR (Bologne négatif)"}
             </div>
             {a.bologna.details.length > 0 ? (
               <p className="mt-2 text-[0.65rem] opacity-65 leading-relaxed">
                 {a.bologna.details.join(" · ")}
               </p>
             ) : null}
+            <p className="mt-2 text-[0.65rem] opacity-65 leading-relaxed">
+              Au moins 2 des 3 critères. Seuils de la source en fourchette (CFA &lt; {BOLOGNE.fourchetteCfa.join(" à ")}, AMH &lt;{" "}
+              {BOLOGNE.fourchetteAmh.map((x) => String(x).replace(".", ",")).join(" à ")} ng/mL) : bornes hautes appliquées. Source : critères de
+              Bologne (ESHRE 2011) cités par Younis et al., J Ovarian Res 2015 (source secondaire).
+            </p>
           </div>
 
           <div className="pma-response-card">
@@ -95,43 +99,34 @@ export function PmaAnalysisPanel({ analysis }: { analysis: IvfAnalysis }) {
             <div className="pma-response-type" style={{ color: rc }}>
               {a.response.responseType}
             </div>
-            {a.response.prognosis != null ? (
-              <>
-                <div className="pma-hawae-label mt-2.5">Pronostic par cycle</div>
-                <div className="pma-prognosis-bar">
-                  <div
-                    className="pma-prognosis-fill"
-                    style={{ width: a.response.prognosis + "%" }}
-                  />
-                </div>
-                <p className="pma-prognosis-label">
-                  ~{a.response.prognosis}% de succès estimé
-                </p>
-              </>
-            ) : null}
-            {a.ohss.factors.length > 0 ? (
-              <div className="mt-2.5">
-                <div className="pma-hawae-label">Facteurs OHSS</div>
-                <p className="text-[0.7rem] text-[var(--ink-mid)] leading-relaxed">
-                  {a.ohss.factors.join(" · ")}
-                </p>
-                <p className="text-[0.7rem] font-bold text-[var(--teal)] mt-1">
-                  {a.ohss.strategy}
-                </p>
-              </div>
-            ) : null}
+            {/* Pas de pronostic de succès affiché avant validation sur les données du projet (Hawae Predict). */}
+            <div className="mt-2.5">
+              {a.ohss.factors.length > 0 ? (
+                <>
+                  <div className="pma-hawae-label">À prendre en compte (non coté)</div>
+                  <p className="text-[0.7rem] text-[var(--ink-mid)] leading-relaxed">{a.ohss.factors.join(" · ")}</p>
+                </>
+              ) : null}
+              <ul className="mt-1 text-[0.7rem] leading-relaxed">
+                {(a.ohss.sources ?? []).map((s) => (
+                  <li key={s.ragId}>
+                    {s.texte} <span className="text-[var(--ink-mid)]">({s.ragId} : {s.force})</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
 
         <div>
           <div className="pma-explanation-card">
             <div className="pma-hawae-label">
-              🤖 Raisonnement clinique — IVF Engine
+              Raisonnement clinique — IVF Engine
             </div>
             <p className="pma-explanation-text">{a.explanation}</p>
           </div>
           <div className="pma-disclaimer">
-            ⚠️ Aide à la décision médicale uniquement — Validation médicale
+            Aide à la décision médicale uniquement — Validation médicale
             requise avant toute prescription.
           </div>
         </div>

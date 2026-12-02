@@ -13,6 +13,7 @@ import { addDays, computeDpaFromDdr } from "@/lib/documents/smart-fields";
 import { usePractitionerStore } from "@/stores/practitioner-store";
 import { useModulesStore } from "@/stores/modules-store";
 import "@/styles/documents.css";
+import { IconeEmoji } from "@/components/ui/icone-emoji";
 
 type Props = {
   templateId: string;
@@ -136,7 +137,7 @@ export function DocumentEditor({
           </button>
         ) : null}
         <h2 className="font-display text-base font-bold text-[var(--ink)]">
-          {template.icon} {template.title}
+          <IconeEmoji e={template.icon} /> {template.title}
         </h2>
         <span className="ml-auto text-xs font-mono text-[var(--muted)]">{docNumber}</span>
       </div>
@@ -163,7 +164,7 @@ export function DocumentEditor({
               onChange={(e) => setFavName(e.target.value)}
             />
             <button type="button" className="doc-btn doc-btn-secondary" onClick={saveFavorite}>
-              ⭐ Favori
+              Favori
             </button>
           </div>
         </div>

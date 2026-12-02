@@ -1,6 +1,8 @@
 import type { ExamEntry, PatientSnapshot } from "@/types/domain";
-import { O_EDF, O_GRP, O_RUBEO, O_TOXO } from "@/lib/dossier/anamnese-config";
+import { O_DV_FLUX, O_EDF, O_GRP, O_RUBEO, O_TOXO } from "@/lib/dossier/anamnese-config";
 import { appendSocleLog } from "@/lib/dossier/socle";
+import { ORADS_CATEGORIES } from "@/lib/workflow/orads";
+import { MYOME_TYPES } from "@/lib/workflow/saignements";
 import { computeBiometryPercentile, type SalomonKey } from "@/lib/t2-echo/salomon";
 
 /**
@@ -21,6 +23,8 @@ export type Analyte = {
   text?: boolean;
   /** Champs du dossier qui reçoivent la valeur la plus récente (tous les doublons, pour qu'aucun ne reste périmé). */
   targets: Key[];
+  /** Valeur gardée seulement dans l'examen daté (aucun champ du dossier, choix explicite). */
+  examOnly?: boolean;
   placeholder?: string;
 };
 
@@ -82,10 +86,47 @@ export const ANALYTES: Record<string, Analyte> = {
   testo: { id: "testo", label: "Testostérone", unit: "ng/mL", targets: ["bio_testo"] },
   dheas: { id: "dheas", label: "DHEAS", unit: "µg/dL", targets: ["bio_dheas"] },
   tsh: { id: "tsh", label: "TSH", unit: "mUI/L", targets: ["bio_tsh"] },
+  /** Sérologie VHC : valeur gardée dans l'examen daté uniquement (aucun champ du dossier). */
+  vhc: { id: "vhc", label: "Sérologie VHC", options: NEG_POS, targets: [], examOnly: true },
   t4l: { id: "t4l", label: "T4 libre", unit: "pmol/L", targets: ["bio_t4l"] },
   bhcg: { id: "bhcg", label: "βhCG", unit: "UI/L", targets: ["bio_bhcg"] },
   ca125: { id: "ca125", label: "CA-125", unit: "UI/mL", targets: ["bio_ca125", "i_ca125"] },
   he4: { id: "he4", label: "HE4", unit: "pmol/L", targets: ["bio_he4", "g_he4", "i_he4_inf"] },
+  // Spermogramme (phase 3, incrément 3) : paramètres de la table 8.3 de l'OMS 2021 ; valeurs gardées dans l'examen daté.
+  sp_volume: { id: "sp_volume", label: "Volume", unit: "mL", targets: [], examOnly: true },
+  sp_concentration: { id: "sp_concentration", label: "Concentration", unit: "M/mL", targets: [], examOnly: true },
+  sp_total: { id: "sp_total", label: "Nombre total", unit: "M/éjaculat", targets: [], examOnly: true },
+  sp_mob_totale: { id: "sp_mob_totale", label: "Mobilité totale (PR + NP)", unit: "%", targets: [], examOnly: true },
+  sp_mob_prog: { id: "sp_mob_prog", label: "Mobilité progressive (PR)", unit: "%", targets: [], examOnly: true },
+  sp_vitalite: { id: "sp_vitalite", label: "Vitalité", unit: "%", targets: [], examOnly: true },
+  sp_formes: { id: "sp_formes", label: "Formes typiques", unit: "%", targets: [], examOnly: true },
+  /** Caryotype (texte du compte rendu), femme ou homme. */
+  caryotype: { id: "caryotype", label: "Caryotype", text: true, targets: [], examOnly: true },
+  /** Marqueurs germinaux (RCOG GTG 62, R002) : valeurs gardées dans l'examen daté. */
+  afp: { id: "afp", label: "AFP", unit: "ng/mL", targets: [], examOnly: true },
+  ldh: { id: "ldh", label: "LDH", unit: "UI/L", targets: [], examOnly: true },
+  // Dépistage du col (phase 2, incrément 3 ; arbres CNGOF 2025). Valeurs gardées dans l'examen daté.
+  col_test: { id: "col_test", label: "Examen", options: [{ value: "cytologie", label: "Cytologie" }, { value: "hpv", label: "Test HPV" }, { value: "cotest", label: "Cytologie + test HPV" }], targets: [], examOnly: true },
+  col_contexte: { id: "col_contexte", label: "Cytologie", options: [{ value: "initiale", label: "Initiale" }, { value: "reflexe", label: "Réflexe sur test HPV positif" }], targets: [], examOnly: true },
+  col_hpv: { id: "col_hpv", label: "Test HPV", options: [{ value: "negatif", label: "Négatif" }, { value: "hpv16", label: "Positif HPV 16" }, { value: "hpv18", label: "Positif HPV 18" }, { value: "autres", label: "Positif, autres HPV à haut risque" }, { value: "positif", label: "Positif (génotype non précisé)" }], targets: [], examOnly: true },
+  col_cyto: { id: "col_cyto", label: "Résultat cytologique", options: [{ value: "negative", label: "Négative" }, { value: "ascus", label: "ASC-US" }, { value: "lsil", label: "LSIL" }, { value: "asch", label: "ASC-H" }, { value: "agc", label: "AGC" }, { value: "hsil", label: "HSIL" }, { value: "inadequate", label: "Non interprétable" }], targets: [], examOnly: true },
+  col_colpo: { id: "col_colpo", label: "Colposcopie", options: [{ value: "normale_jonction_vue", label: "Normale, jonction vue" }, { value: "jonction_non_vue", label: "Jonction non vue" }, { value: "anormale", label: "Anormale" }], targets: [], examOnly: true },
+  col_histo: { id: "col_histo", label: "Histologie", options: [{ value: "lsil_ou_normal", label: "Normale ou lésion de bas grade" }, { value: "hsil", label: "Lésion de haut grade (HSIL)" }, { value: "ais", label: "Adénocarcinome in situ" }, { value: "invasif", label: "Invasif" }], targets: [], examOnly: true },
+  col_grossesse: { id: "col_grossesse", label: "Grossesse en cours", options: [{ value: "non", label: "Non" }, { value: "oui", label: "Oui" }], targets: [], examOnly: true },
+  /** Étape programmée « <branche CNGOF>|<mois> », choisie dans la carte du col. */
+  col_suivi: { id: "col_suivi", label: "Étape programmée", text: true, targets: [], examOnly: true },
+  /** Technique de dosage HE4 / CA-125 : choisit les seuils du ROMA (décision du médecin du 29/11/2026). Examen daté seulement. */
+  roma_technique: {
+    id: "roma_technique",
+    label: "Technique de dosage (ROMA)",
+    options: [
+      { value: "roche", label: "Roche Elecsys" },
+      { value: "abbott", label: "Abbott Architect" },
+      { value: "fujirebio", label: "Fujirebio EIA" },
+    ],
+    targets: [],
+    examOnly: true,
+  },
 };
 
 const PRESENT_ABSENT: Option[] = [
@@ -101,6 +142,24 @@ const BPP = (normal: string, abnormal: string): Option[] => [
  * Mesures échographiques. Les champs cibles sont ceux que lisent déjà les scores ; une mesure sans
  * cible est conservée dans l'examen et affichée, sans alimenter de calcul.
  */
+/** Signe échographique : présent / absent / non évalué. */
+function SIGNE(): Option[] {
+  return [
+    { value: "present", label: "Présent" },
+    { value: "absent", label: "Absent" },
+    { value: "non_evalue", label: "Non évalué" },
+  ];
+}
+
+/** Normal / anormal / non vu (un organe non vu n'est jamais compté comme normal). */
+function NORMAL_ANORMAL(normal = "Normal", anormal = "Anormal"): Option[] {
+  return [
+    { value: "normal", label: normal },
+    { value: "anormal", label: anormal },
+    { value: "non_vu", label: "Non vu" },
+  ];
+}
+
 export const ECHO_MEASURES: Record<string, Analyte> = {
   localisation: {
     id: "localisation",
@@ -124,7 +183,91 @@ export const ECHO_MEASURES: Record<string, Analyte> = {
   },
   sac: { id: "sac", label: "Sac gestationnel", unit: "mm", targets: [] },
   lcc: { id: "lcc", label: "LCC", unit: "mm", targets: ["o_lcc"] },
+  terme_echo: { id: "terme_echo", label: "Terme échographique (SA + j)", text: true, placeholder: "12+3", targets: [] },
   activite_cardiaque: { id: "activite_cardiaque", label: "Activité cardiaque", options: PRESENT_ABSENT, targets: [] },
+  // Écho du 1er trimestre, 11 à 13 SA + 6 j (ISUOG 2023 ; HAS 2016 encadré 4). Les mesures du dépistage alimentent les
+  // champs déjà lus par les calculs FMF (o_nt, o_os_nasal, o_dv_flux, o_uta_ip_g/d) : aucun nouveau champ de dossier.
+  chorionicite: {
+    id: "chorionicite",
+    label: "Chorionicité / amnionicité (si grossesse multiple)",
+    options: [
+      { value: "bcba", label: "Bichoriale biamniotique" },
+      { value: "mcba", label: "Monochoriale biamniotique" },
+      { value: "mcma", label: "Monochoriale monoamniotique" },
+      { value: "na", label: "Non applicable (grossesse unique)" },
+    ],
+    targets: [],
+  },
+  fc: { id: "fc", label: "Fréquence cardiaque fœtale", unit: "bpm", targets: [] },
+  cn: { id: "cn", label: "Clarté nucale", unit: "mm", targets: ["o_nt"] },
+  os_nasal: {
+    id: "os_nasal",
+    label: "Os nasal",
+    options: [
+      { value: "present", label: "Présent" },
+      { value: "absent", label: "Absent" },
+      { value: "nd", label: "Non vu" },
+    ],
+    targets: ["o_os_nasal"],
+  },
+  dv: { id: "dv", label: "Ductus venosus", options: O_DV_FLUX.filter((o) => o.value), targets: ["o_dv_flux"] },
+  regurg_tricuspide: { id: "regurg_tricuspide", label: "Régurgitation tricuspide", options: NORMAL_ANORMAL("Absente", "Présente"), targets: [] },
+  crane: { id: "crane", label: "Crâne et cerveau", options: NORMAL_ANORMAL(), targets: [] },
+  paroi: { id: "paroi", label: "Paroi abdominale", options: NORMAL_ANORMAL(), targets: [] },
+  membres: { id: "membres", label: "Membres", options: NORMAL_ANORMAL(), targets: [] },
+  uta_ip_g: { id: "uta_ip_g", label: "IP artère utérine gauche", targets: ["o_uta_ip_g"] },
+  uta_ip_d: { id: "uta_ip_d", label: "IP artère utérine droite", targets: ["o_uta_ip_d"] },
+  annexes: { id: "annexes", label: "Annexes", text: true, targets: [] },
+  // Écho ciblée accreta (NICE NG192 1.2.7 : écho de gris + Doppler couleur vers 28 SA). Signes : présent / absent / non évalué.
+  placenta_pas: {
+    id: "placenta_pas",
+    label: "Placenta",
+    options: [
+      { value: "praevia_recouvrant", label: "Praevia recouvrant" },
+      { value: "praevia_marginal", label: "Praevia marginal" },
+      { value: "bas_insere", label: "Bas inséré" },
+      { value: "normal", label: "Normalement inséré" },
+    ],
+    targets: [],
+  },
+  placenta_face: {
+    id: "placenta_face",
+    label: "Face",
+    options: [
+      { value: "anterieure", label: "Antérieure" },
+      { value: "posterieure", label: "Postérieure" },
+      { value: "laterale", label: "Latérale" },
+    ],
+    targets: [],
+  },
+  pas_lacunes: { id: "pas_lacunes", label: "Lacunes placentaires", options: SIGNE(), targets: [] },
+  pas_lisere: { id: "pas_lisere", label: "Perte du liseré clair", options: SIGNE(), targets: [] },
+  pas_myometre: { id: "pas_myometre", label: "Amincissement myométrial", options: SIGNE(), targets: [] },
+  pas_vessie: { id: "pas_vessie", label: "Interruption de la paroi vésicale", options: SIGNE(), targets: [] },
+  pas_hypervasc: { id: "pas_hypervasc", label: "Hypervascularisation utéro-vésicale", options: SIGNE(), targets: [] },
+  pas_bombement: { id: "pas_bombement", label: "Bombement placentaire", options: SIGNE(), targets: [] },
+  pas_pontants: { id: "pas_pontants", label: "Vaisseaux pontants", options: SIGNE(), targets: [] },
+  pas_conclusion: {
+    id: "pas_conclusion",
+    label: "Conclusion",
+    options: [
+      { value: "non_suspecte", label: "Accreta non suspecté" },
+      { value: "douteux", label: "Douteux" },
+      { value: "suspecte", label: "Accreta suspecté" },
+    ],
+    targets: [],
+  },
+  irm_conclusion: {
+    id: "irm_conclusion",
+    label: "Conclusion de l'IRM",
+    options: [
+      { value: "non_suspecte", label: "Pas d'argument pour un accreta" },
+      { value: "douteux", label: "Douteux" },
+      { value: "suspecte", label: "Accreta suspecté" },
+    ],
+    targets: [],
+  },
+  irm_invasion: { id: "irm_invasion", label: "Profondeur d'invasion, paramètres, vessie", text: true, targets: [] },
   bip: { id: "bip", label: "BIP", unit: "mm", targets: ["o_bip"] },
   pc: { id: "pc", label: "PC", unit: "mm", targets: ["o_pc"] },
   ca: { id: "ca", label: "CA", unit: "mm", targets: ["o_ca"] },
@@ -165,13 +308,65 @@ export const ECHO_MEASURES: Record<string, Analyte> = {
   uterus: { id: "uterus", label: "Utérus (taille, position)", text: true, targets: [] },
   endometre: { id: "endometre", label: "Endomètre", unit: "mm", targets: [] },
   myomes: { id: "myomes", label: "Myomes (taille, type FIGO)", text: true, targets: [] },
+  /** Type FIGO du myome principal (FIGO 2018, figure 4) ; un myome transmural se décrit dans le texte (ex. type 2-5). */
+  myome_type: {
+    id: "myome_type",
+    label: "Myome principal : type FIGO",
+    options: MYOME_TYPES.map((m) => ({ value: m.type, label: `Type ${m.type} : ${m.libelle}` })),
+    targets: [],
+    examOnly: true,
+  },
+  /** Nombre de myomes (jeu minimal de données FIGO 2018 : 1, 2, 3, 4 ou plus de 4). */
+  myomes_nombre: {
+    id: "myomes_nombre",
+    label: "Nombre de myomes",
+    options: [
+      { value: "1", label: "1" },
+      { value: "2", label: "2" },
+      { value: "3", label: "3" },
+      { value: "4", label: "4" },
+      { value: "plus4", label: "Plus de 4" },
+    ],
+    targets: [],
+    examOnly: true,
+  },
+  // Hystéroscopie et biopsie d'endomètre (phase 2, incrément 4) : valeurs gardées dans l'examen daté.
+  hystero_constat: {
+    id: "hystero_constat",
+    label: "Hystéroscopie : constat principal",
+    options: [
+      { value: "normale", label: "Cavité normale" },
+      { value: "polype", label: "Polype" },
+      { value: "myome_sm", label: "Myome sous-muqueux" },
+      { value: "endometre_anormal", label: "Endomètre d'aspect anormal" },
+      { value: "autre", label: "Autre" },
+    ],
+    targets: [],
+    examOnly: true,
+  },
+  biopsie_histo: {
+    id: "biopsie_histo",
+    label: "Biopsie d'endomètre : histologie",
+    options: [
+      { value: "normale", label: "Endomètre normal" },
+      { value: "hyperplasie_sans_atypie", label: "Hyperplasie sans atypie" },
+      { value: "hyperplasie_atypique", label: "Hyperplasie atypique (EIN)" },
+      { value: "cancer", label: "Carcinome de l'endomètre" },
+      { value: "autre", label: "Autre" },
+    ],
+    targets: [],
+    examOnly: true,
+  },
+  /** Résidu post-mictionnel (NICE NG123 1.3.10 ; échographie admise pour ce seul usage, 1.3.19). Aucun seuil appliqué. */
+  residu: { id: "residu", label: "Résidu post-mictionnel", unit: "mL", targets: [], examOnly: true },
   ovaire_d: { id: "ovaire_d", label: "Ovaire droit", text: true, targets: [] },
   ovaire_g: { id: "ovaire_g", label: "Ovaire gauche", text: true, targets: [] },
   masse: { id: "masse", label: "Masse annexielle, plus grand diamètre", unit: "mm", targets: ["g_kyste_diam", "i_kyste_diam"] },
   orads: {
     id: "orads",
     label: "O-RADS",
-    options: ["1", "2", "3", "4", "5"].map((v) => ({ value: v, label: `O-RADS ${v}` })),
+    // Catégories ACR O-RADS US 2020 (lib/workflow/orads.ts, vérifiées contre le RAG) ; « 0 » = évaluation incomplète.
+    options: ORADS_CATEGORIES.map((c) => ({ value: c.code, label: `${c.code} : ${c.libelle}${c.risque ? ` (${c.risque})` : ""}` })),
     targets: [],
   },
   cfa_d: { id: "cfa_d", label: "CFA ovaire droit", targets: [] },
@@ -194,10 +389,10 @@ export const BIO_PANELS: BioPanel[] = [
   {
     id: "prenatal_t1",
     label: "Bilan prénatal du 1er trimestre",
-    analytes: ["groupe", "rai", "toxo", "rubeole", "hbs", "vih", "syphilis", "hb", "plq", "gly", "ecbu"],
+    analytes: ["groupe", "rai", "toxo", "rubeole", "hbs", "vih", "syphilis", "vhc", "hb", "plq", "gly", "tsh", "ecbu"],
   },
   { id: "hgpo", label: "Dépistage du diabète gestationnel (HGPO 75 g)", analytes: ["hgpo0", "hgpo1", "hgpo2"] },
-  { id: "t2_t3", label: "Bilan des 2e et 3e trimestres", analytes: ["hb", "plq", "rai", "toxo", "sgb"] },
+  { id: "t2_t3", label: "Bilan des 2e et 3e trimestres", analytes: ["hb", "plq", "ferritine", "rai", "toxo", "rubeole", "groupe", "sgb"] },
   {
     id: "pre_eclampsie",
     label: "Bilan de pré-éclampsie",
@@ -205,7 +400,10 @@ export const BIO_PANELS: BioPanel[] = [
   },
   { id: "hormonal", label: "Bilan hormonal (J2-J4)", analytes: ["fsh", "lh", "e2", "amh", "prl", "tsh", "testo", "dheas", "prog"] },
   { id: "thyroide", label: "Bilan thyroïdien", analytes: ["tsh", "t4l"] },
-  { id: "marqueurs", label: "Marqueurs tumoraux", analytes: ["ca125", "he4"] },
+  { id: "marqueurs", label: "Marqueurs tumoraux", analytes: ["ca125", "he4", "roma_technique", "afp", "ldh", "bhcg"] },
+  { id: "depistage_col", label: "Dépistage du col (cytologie, HPV, colposcopie, histologie)", analytes: ["col_test", "col_contexte", "col_hpv", "col_cyto", "col_colpo", "col_histo", "col_grossesse"] },
+  { id: "spermogramme", label: "Spermogramme (OMS 2021)", analytes: ["sp_volume", "sp_concentration", "sp_total", "sp_mob_totale", "sp_mob_prog", "sp_vitalite", "sp_formes"] },
+  { id: "caryotype", label: "Caryotype", analytes: ["caryotype"] },
   { id: "preop", label: "Bilan préopératoire", analytes: ["hb", "plq", "tp", "tca", "fibri", "groupe", "rai"] },
   { id: "nfs", label: "NFS, fer, inflammation", analytes: ["hb", "vgm", "gb", "plq", "ferritine", "crp"] },
   { id: "grossesse", label: "βhCG", analytes: ["bhcg"] },
@@ -218,7 +416,7 @@ export const ECHO_PANELS: BioPanel[] = [
     id: "echo_datation",
     label: "Écho de datation précoce",
     kind: "echo",
-    analytes: ["localisation", "nb_embryons", "sac", "lcc", "activite_cardiaque"],
+    analytes: ["localisation", "nb_embryons", "sac", "lcc", "terme_echo", "activite_cardiaque"],
   },
   {
     id: "echo_croissance",
@@ -232,13 +430,29 @@ export const ECHO_PANELS: BioPanel[] = [
     kind: "echo",
     analytes: ["ip_ao", "edf", "ip_acm", "bpp_nst", "bpp_resp", "bpp_mvt", "bpp_tonus", "bpp_la"],
   },
+  {
+    id: "echo_t1",
+    label: "Échographie du 1er trimestre (11-13 SA + 6 j)",
+    kind: "echo",
+    analytes: ["localisation", "nb_embryons", "chorionicite", "activite_cardiaque", "fc", "lcc", "terme_echo", "cn", "os_nasal", "dv",
+      "regurg_tricuspide", "crane", "paroi", "membres", "uta_ip_g", "uta_ip_d", "col", "placenta", "annexes"],
+  },
   { id: "echo_col", label: "Cervicométrie", kind: "echo", analytes: ["col"] },
+  {
+    id: "echo_pas",
+    label: "Écho ciblée accreta (gris + Doppler couleur)",
+    kind: "echo",
+    analytes: ["placenta_pas", "placenta_face", "pas_lacunes", "pas_lisere", "pas_myometre", "pas_vessie", "pas_hypervasc", "pas_bombement", "pas_pontants", "pas_conclusion"],
+  },
+  { id: "irm_pas", label: "IRM placentaire", kind: "echo", analytes: ["irm_conclusion", "irm_invasion"] },
   {
     id: "echo_pelvienne",
     label: "Écho pelvienne",
     kind: "echo",
-    analytes: ["uterus", "endometre", "myomes", "ovaire_d", "ovaire_g", "masse", "orads"],
+    analytes: ["uterus", "endometre", "myomes", "myome_type", "myomes_nombre", "ovaire_d", "ovaire_g", "masse", "orads"],
   },
+  { id: "echo_residu", label: "Résidu post-mictionnel (échographie vésicale)", kind: "echo", analytes: ["residu"] },
+  { id: "hysteroscopie", label: "Hystéroscopie et biopsie d'endomètre", kind: "echo", analytes: ["hystero_constat", "biopsie_histo"] },
   {
     id: "echo_infertilite",
     label: "Écho de bilan d'infertilité",
@@ -323,6 +537,16 @@ export function examsPatch(d: PatientSnapshot, next: ExamEntry[], at = new Date(
 
 export function newExamId(): string {
   return `ex_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+}
+
+/** Examen importé dont les valeurs n'ont pas encore été validées (un examen saisi à la main compte comme validé). */
+export const resultatAValider = (e: ExamEntry) => e.origin === "import" && !e.valideLe;
+
+/** Valide les valeurs d'un examen importé (rien d'autre n'est modifié). */
+export function validerExamen(d: PatientSnapshot, id: string, par: string, at = new Date()): Partial<PatientSnapshot> | null {
+  const e = (d.examens ?? []).find((x) => x.id === id);
+  if (!e || !resultatAValider(e)) return null;
+  return { examens: (d.examens ?? []).map((x) => (x.id === id ? { ...x, valideLe: at.toISOString(), validePar: par } : x)) };
 }
 
 export function saveExam(d: PatientSnapshot, exam: ExamEntry, at = new Date()): Partial<PatientSnapshot> {

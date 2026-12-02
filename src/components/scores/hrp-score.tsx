@@ -21,8 +21,8 @@ export function HRPScore() {
   }
 
   return (
-    <ScoreShell
-      title="🩸 HRP"
+    <ScoreShell sourceId="hrp"
+      title="HRP"
       tag="Grades Sher 1985"
       description="Hématome rétroplacentaire — classification et urgence."
       result={result}
