@@ -323,5 +323,4 @@ injoignable en démonstration) :
 - Console admin : suppression d'un médecin, d'une clinique et d'un protocole confirmée ; « Annuler » n'envoie rien ;
   les onglets fonctionnent toujours.
 
-Constat restant : la console admin affiche le code brut « db_error » quand la base est injoignable (message à
-formuler en clair).
+Console admin : les codes d'erreur des routes (dont « db_error ») sont affichés en phrases lisibles (1f7db06).
