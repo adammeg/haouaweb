@@ -12,6 +12,10 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Base clinique vérifiée lue à l'exécution par les routes de Hawae : elle doit accompagner le serveur déployé.
+  outputFileTracingIncludes: {
+    "/api/**/*": ["./data/clinical-kb/clinical-kb.json"],
+  },
   async headers() {
     return [
       {

@@ -38,7 +38,8 @@ test("follow-up conversation and prior user topic reach the model with current e
   const res = await ask({ mode: "chat", question: "Et le diagnostic ?", history, stream: false });
   assert.equal(res.status, 200);
   assert.deepEqual(sent.messages.slice(1, 3), history);
-  assert.match(sent.messages.at(-1).content, /eshre-endometriose-2022/);
+  // Le sujet précédent (endométriose) oriente la recherche : recommandations vérifiées sur l'endométriose.
+  assert.match(sent.messages.at(-1).content, /"pathology":"[^"]*Endom/);
   assert.match(sent.messages.at(-1).content, /Et le diagnostic/);
   assert.equal(patientReads, 0);
 });
