@@ -1735,7 +1735,7 @@ a:active {
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 
@@ -1746,16 +1746,18 @@ a:active {
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: none;
   }
 }
 
+/* « backwards » et fin sur « transform: none » (audit UX du 02/12/2026) : une fois l'entrée finie, la page ne garde
+   aucun transform, sinon les fenêtres en position fixe de la page se calent sur elle et non sur l'écran. */
 .hawae-page-enter {
-  animation: hawae-page-in 360ms var(--ease-out-smooth) both;
+  animation: hawae-page-in 360ms var(--ease-out-smooth) backwards;
 }
 
 .hawae-page-enter > * {
-  animation: hawae-soft-pop 420ms var(--ease-out-smooth) both;
+  animation: hawae-soft-pop 420ms var(--ease-out-smooth) backwards;
 }
 
 .hawae-page-enter > :nth-child(2) { animation-delay: 45ms; }

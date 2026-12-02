@@ -353,8 +353,8 @@ Restes des lots (02/12/2026), vérifiés dans le navigateur sur données fictive
   enregistrés dans le dossier (champ additif `suiviBoucles`, conservé à la nouvelle consultation). Report de 7 ou
   14 jours ; la carte revient seule à la date, ou dès qu'une nouvelle ligne apparaît ; section « Afficher les
   reportées » avec « Annuler le report ». Une ligne ne disparaît que quand le résultat est saisi dans le dossier.
-  L'alerte « Aucun contact depuis l'échéance » se retire une fois un contact noté. Les compteurs ailleurs (barre
-  latérale, tableau de bord) comptent toujours les lignes reportées.
+  L'alerte « Aucun contact depuis l'échéance » se retire une fois un contact noté. (Correction : la barre latérale et
+  le tableau de bord n'ont pas de compteur « À traiter » ; seuls les filtres de la page en ont, voir ci-dessous.)
 - Agenda : bouton « Ouvrir le dossier » dans la fiche du rendez-vous ; texte d'aide sans double-clic. Correction de
   sécurité : le double-clic ouvrait le premier dossier dont le nom contenait le premier mot du rendez-vous (risque
   d'ouvrir le dossier d'une autre patiente) ; le dossier n'est maintenant retrouvé que par nom exact et unique
@@ -362,4 +362,14 @@ Restes des lots (02/12/2026), vérifiés dans le navigateur sur données fictive
 - Salle d'attente : le nom de l'établissement vient du profil praticien ; sans nom, l'heure s'affiche seule.
 - Constat en passant : les champs du profil praticien (Paramètres) n'ont pas de libellé associé pour les lecteurs
   d'écran.
+
+Corrections suivantes (02/12/2026), vérifiées dans le navigateur :
+- Profil praticien (Paramètres) : chaque libellé est relié à son champ (htmlFor / id) ; logo et signature forment
+  des groupes nommés.
+- Fenêtres en position fixe : les animations d'entrée de page laissaient un `transform` actif, si bien que la
+  fiche de rendez-vous (et les autres fenêtres rendues dans la page) se calaient sur la page et non sur l'écran ;
+  page défilée, la fenêtre pouvait s'ouvrir hors de vue. Animations en `backwards` finissant sur `transform: none`.
+  La fiche de rendez-vous héritait aussi d'une marge de 24 px (espacement du conteneur) : marge annulée sur les
+  9 fenêtres plein écran. Vérifié à 1024 × 560, page défilée de 600 px : fenêtre calée sur l'écran et défilable.
+- À traiter : les compteurs des filtres (« Tout », par type) ne comptent plus les cartes reportées.
 

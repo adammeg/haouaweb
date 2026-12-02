@@ -158,7 +158,7 @@ export function AppChrome({
         <button
           type="button"
           aria-label="Fermer le menu"
-          className="fixed inset-0 z-[190] bg-black/45 backdrop-blur-[2px] sm:hidden"
+          className="fixed inset-0 z-[190] !m-0 bg-black/45 backdrop-blur-[2px] sm:hidden"
           onClick={closeMobile}
         />
       ) : null}

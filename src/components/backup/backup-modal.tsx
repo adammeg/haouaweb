@@ -56,7 +56,7 @@ export function BackupModal({
       <button
         type="button"
         aria-label="Fermer"
-        className="fixed inset-0 z-[300] bg-black/45"
+        className="fixed inset-0 z-[300] !m-0 bg-black/45"
         onClick={onClose}
       />
       <div

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { Children, cloneElement, isValidElement, useId, useRef, type ReactNode } from "react";
 import {
   usePractitionerStore,
   practitionerDisplayName,
@@ -208,6 +208,10 @@ export function PractitionerPanel() {
   );
 }
 
+/**
+ * Champ libellé (audit UX du 02/12/2026) : le libellé est relié au contrôle par htmlFor / id, pour les lecteurs
+ * d'écran ; un champ à plusieurs contrôles (logo, signature) devient un groupe nommé par son libellé.
+ */
 function Field({
   label,
   children,
@@ -217,12 +221,26 @@ function Field({
   children: ReactNode;
   className?: string;
 }) {
+  const id = useId();
+  const enfants = Children.toArray(children);
+  const seul = enfants.length === 1 && isValidElement<{ id?: string }>(enfants[0]) ? enfants[0] : null;
+  if (seul) {
+    const idControle = seul.props.id ?? id;
+    return (
+      <div className={"block text-sm " + className}>
+        <label htmlFor={idControle} className="mb-1 block text-xs font-semibold text-[var(--muted)]">
+          {label}
+        </label>
+        {cloneElement(seul, { id: idControle })}
+      </div>
+    );
+  }
   return (
-    <label className={"block text-sm " + className}>
-      <span className="mb-1 block text-xs font-semibold text-[var(--muted)]">
+    <div role="group" aria-labelledby={id} className={"block text-sm " + className}>
+      <span id={id} className="mb-1 block text-xs font-semibold text-[var(--muted)]">
         {label}
       </span>
       {children}
-    </label>
+    </div>
   );
 }

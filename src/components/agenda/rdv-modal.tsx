@@ -180,7 +180,7 @@ export function RdvModal(props: RdvModalProps) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="rdv-modal-title"
-      className="fixed inset-0 z-[500] flex items-start justify-center overflow-y-auto bg-black/45 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-[500] !m-0 flex items-start justify-center overflow-y-auto bg-black/45 p-4 backdrop-blur-[2px]"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}

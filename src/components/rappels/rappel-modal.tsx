@@ -102,7 +102,7 @@ export function RappelModal({
 
   return (
     <div
-      className="fixed inset-0 z-[500] flex items-center justify-center bg-black/40 p-4"
+      className="fixed inset-0 z-[500] !m-0 flex items-center justify-center bg-black/40 p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="rappel-modal-title"

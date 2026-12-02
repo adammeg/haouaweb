@@ -183,7 +183,7 @@ export function OrdonnanceModal({
 
   return (
     <div
-      className="fixed inset-0 z-[400] flex items-stretch justify-center bg-black/45 p-4 sm:p-8"
+      className="fixed inset-0 z-[400] !m-0 flex items-stretch justify-center bg-black/45 p-4 sm:p-8"
       role="dialog"
       aria-modal="true"
       onClick={closeAndPersist}

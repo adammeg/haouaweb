@@ -58,16 +58,25 @@ export function ATraiterClient() {
   const [montrerReportes, setMontrerReportes] = useState(false);
   const aujourdhui = new Date().toISOString().slice(0, 10);
   // Contact noté et report (audit UX du 02/12/2026) : une carte reportée quitte la liste jusqu'à la date choisie.
-  const avecEtat = groupes.map((g) => ({
-    g,
-    e: etatSuivi(g, g.patientId ? patientsMap[g.patientId]?.suiviBoucles : undefined, aujourdhui),
-  }));
+  // Le report se juge sur la carte complète de la patiente (tous types), puis s'applique au filtre choisi.
+  const clesReportees = new Set(
+    grouperParPatiente(boucles)
+      .filter((g) => etatSuivi(g, g.patientId ? patientsMap[g.patientId]?.suiviBoucles : undefined, aujourdhui).reporte)
+      .map((g) => g.cle),
+  );
+  const avecEtat = groupes.map((g) => {
+    const e = etatSuivi(g, g.patientId ? patientsMap[g.patientId]?.suiviBoucles : undefined, aujourdhui);
+    return { g, e: { ...e, reporte: clesReportees.has(g.cle) } };
+  });
   const actifs = avecEtat.filter((x) => !x.e.reporte);
   const reportes = avecEtat.filter((x) => x.e.reporte);
+  const cleDe = (b: (typeof boucles)[number]) => (b.patientId ? b.patientId : null);
+  const actives = boucles.filter((b) => !(cleDe(b) && clesReportees.has(cleDe(b)!)));
   const noter = (g: GroupePatiente, patch: Parameters<typeof noterSuivi>[2]) => {
     if (g.patientId) noterSuivi(g.patientId, g.boucles.map((b) => b.id), patch);
   };
-  const compte = (t: TypeBoucle) => boucles.filter((b) => b.type === t).length;
+  // Compteurs des filtres : lignes à traiter maintenant, sans les cartes reportées.
+  const compte = (t: TypeBoucle) => actives.filter((b) => b.type === t).length;
 
   const ouvrir = (id?: string) => {
     if (!id) return;
@@ -159,7 +168,7 @@ export function ATraiterClient() {
       </header>
       <div className="a-traiter-filtres" role="group" aria-label="Filtrer par type">
         <button type="button" className="pb-btn" aria-pressed={filtre === "tous"} onClick={() => setFiltre("tous")}>
-          Tout ({boucles.length})
+          Tout ({actives.length})
         </button>
         {(Object.keys(LIBELLE_TYPE) as TypeBoucle[]).map((t) => (
           <button key={t} type="button" className={`pb-btn${compte(t) ? "" : " a-traiter-filtre-vide"}`} aria-pressed={filtre === t} onClick={() => setFiltre(t)}>

@@ -51,7 +51,7 @@ export function NewPatientModal({ open, onClose }: Props) {
 
   return (
     <div
-      className="fixed inset-0 z-[250] flex items-center justify-center bg-black/45 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-[250] !m-0 flex items-center justify-center bg-black/45 p-4 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="new-patient-title"
