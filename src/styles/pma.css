@@ -24,7 +24,7 @@
 }
 
 .pma-engine-tag {
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 800;
   padding: 3px 8px;
   border-radius: 6px;
@@ -73,7 +73,7 @@
 
 .pma-btn.gold {
   background: var(--gold);
-  color: var(--accent-texte-fort);
+  color: var(--teal-deep);
 }
 
 .pma-subnav {
@@ -148,7 +148,7 @@
 }
 
 .pma-card-sub {
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: var(--muted);
   text-transform: uppercase;
@@ -203,7 +203,7 @@
 }
 
 .pma-field-hint {
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   color: var(--muted);
 }
 
@@ -229,7 +229,7 @@
 }
 
 .pma-summary-label {
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -343,7 +343,7 @@
 }
 
 .pma-hawae-label {
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -406,8 +406,8 @@
   top: -10px;
   right: 14px;
   background: var(--gold);
-  color: var(--accent-texte-fort);
-  font-size: 0.55rem;
+  color: var(--teal-deep);
+  font-size: 0.75rem;
   font-weight: 800;
   padding: 2px 8px;
   border-radius: 6px;
@@ -421,7 +421,7 @@
 }
 
 .pma-protocol-type {
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: var(--accent-texte);
   text-transform: uppercase;
@@ -443,7 +443,7 @@
 }
 
 .pma-protocol-tag {
-  font-size: 0.55rem;
+  font-size: 0.75rem;
   font-weight: 700;
   padding: 2px 7px;
   border-radius: 5px;
@@ -567,7 +567,7 @@
 .pma-rec-banner {
   background: linear-gradient(135deg, var(--teal), var(--teal-light));
   color: white;
-  font-size: 0.55rem;
+  font-size: 0.75rem;
   font-weight: 800;
   text-align: center;
   padding: 3px 0;

@@ -54,7 +54,7 @@ export function DossierListView({
     <div className="dossier-list-screen">
       <div className="dl-topbar">
         <div>
-          <div className="dl-title"><FolderOpen className="ds-ico" aria-hidden /> Dossiers patientes</div>
+          <h1 className="dl-title"><FolderOpen className="ds-ico" aria-hidden /> Dossiers patientes</h1>
           <div className="dl-count">
             {count} dossier{count !== 1 ? "s" : ""} affiché{count !== 1 ? "s" : ""}
           </div>

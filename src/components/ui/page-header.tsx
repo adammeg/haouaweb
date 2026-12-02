@@ -16,7 +16,7 @@ export function PageHeader({
     <header className="hawae-page-header flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
       <div>
         {badge ? (
-          <span className="mb-2 inline-flex rounded-full bg-[var(--teal-pale)] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[var(--accent-texte)]">
+          <span className="mb-2 inline-flex rounded-full bg-[var(--teal-pale)] px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-[var(--accent-texte)]">
             {badge}
           </span>
         ) : null}

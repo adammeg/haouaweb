@@ -44,7 +44,7 @@ export function GreeneScore() {
         return (
           <div key={item.id}>
             {isNewCat ? (
-              <div className="mt-3 border-t border-[var(--border)] pb-1 pt-3 text-[10px] font-extrabold uppercase tracking-wider text-[var(--accent-texte)]">
+              <div className="mt-3 border-t border-[var(--border)] pb-1 pt-3 text-xs font-extrabold uppercase tracking-wider text-[var(--accent-texte)]">
                 {GREENE_CAT_LABELS[item.cat]}
               </div>
             ) : null}
@@ -88,7 +88,7 @@ export function KuppermanScore() {
         >
           <span className="text-[12px] font-semibold text-[var(--ink)]">
             {item.label}{" "}
-            <span className="ml-1 text-[10px] font-medium text-[var(--muted)]">
+            <span className="ml-1 text-xs font-medium text-[var(--muted)]">
               (×{item.coef})
             </span>
           </span>

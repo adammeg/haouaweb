@@ -254,7 +254,7 @@ export function RappelsClient() {
                           })
                         : "Sans date"}{" "}
                       {chip ? (
-                        <span className="ml-1 rounded-full bg-[var(--teal-pale)] px-2 py-0.5 text-[10px] font-bold text-[var(--accent-texte)]">
+                        <span className="ml-1 rounded-full bg-[var(--teal-pale)] px-2 py-0.5 text-xs font-bold text-[var(--accent-texte)]">
                           {chip}
                         </span>
                       ) : null}

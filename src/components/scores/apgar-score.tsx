@@ -33,7 +33,7 @@ export function ApgarScore() {
       result={result}
       resultIdSuffix="apgar"
     >
-      <div className="grid grid-cols-[1fr_auto_auto] gap-2 px-2 text-[10px] font-bold uppercase tracking-wide text-[var(--muted)]">
+      <div className="grid grid-cols-[1fr_auto_auto] gap-2 px-2 text-xs font-bold uppercase tracking-wide text-[var(--muted)]">
         <span />
         <span className="px-2 text-center">1 min</span>
         <span className="px-2 text-center">5 min</span>

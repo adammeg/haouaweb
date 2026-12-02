@@ -170,7 +170,7 @@ export function DocumentEditor({
         </div>
 
         <div className="doc-preview-panel">
-          <p className="doc-no-print mb-2 text-[10px] font-bold uppercase tracking-wider text-[var(--muted)]">
+          <p className="doc-no-print mb-2 text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
             Aperçu live
           </p>
           <div

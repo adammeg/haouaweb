@@ -33,7 +33,7 @@ export function LUSScore() {
               style={{ left: `${pct}%` }}
             />
           </div>
-          <p className="mt-1 text-[10px] text-[var(--muted)]">Position LUS sur l&apos;échelle 0–6 mm</p>
+          <p className="mt-1 text-xs text-[var(--muted)]">Position LUS sur l&apos;échelle 0–6 mm</p>
         </div>
       ) : null}
     </ScoreShell>

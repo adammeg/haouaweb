@@ -1,3 +1,6 @@
+/* Police du corps de texte : même famille que les titres (voir layout.tsx). */
+body { --font-body: var(--font-display); }
+
 /*
  * Système de design HawaeMD (refonte de l'interface, 30/11/2026).
  * Couleurs inchangées (sarcelle, or, rose poudré, crème, encre) ; une seule famille, IBM Plex Sans (et Plex Sans Arabic) ;
@@ -124,7 +127,7 @@ input, select, textarea, td, .ds-num, .pb-facts dd, .pb-progress-head strong {
   padding: 0 6px;
   border-radius: 999px;
   background: var(--gold);
-  color: var(--accent-texte-fort);
+  color: var(--teal-deep);
   font-size: 11px;
   font-weight: 700;
   line-height: 20px;
@@ -152,7 +155,7 @@ input, select, textarea, td, .ds-num, .pb-facts dd, .pb-progress-head strong {
 /* Rail replié : seules les icônes restent ; le libellé passe en info-bulle native (title). */
 .hawae-app-shell[data-sidebar="rail"] :is(.ds-brand-text, .ds-nav-label, .ds-item-label, .ds-badge, .ds-collapse-label, .ds-user-name) { opacity: 0; pointer-events: none; }
 .hawae-app-shell[data-sidebar="rail"] .ds-nav-label { height: 0; margin: 10px 0 0; }
-.hawae-app-shell[data-sidebar="rail"] .ds-badge { position: absolute; top: 4px; left: 34px; opacity: 1; min-width: 16px; height: 16px; line-height: 16px; font-size: 10px; padding: 0 4px; }
+.hawae-app-shell[data-sidebar="rail"] .ds-badge { position: absolute; top: 4px; left: 34px; opacity: 1; min-width: 16px; height: 16px; line-height: 16px; font-size: 12px; padding: 0 4px; }
 
 /* ─── Coque : en-tête ─────────────────────────────────────────── */
 .app-topbar {

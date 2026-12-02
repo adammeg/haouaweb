@@ -63,7 +63,7 @@ export function FmfConverterPanel({
   const badge = (r: { label: string; level: string } | null) =>
     r ? (
       <span
-        className={`mt-1 inline-block rounded-full px-2 py-0.5 text-[10px] font-bold ${
+        className={`mt-1 inline-block rounded-full px-2 py-0.5 text-xs font-bold ${
           r.level === "high"
             ? "bg-red-100 text-red-800"
             : r.level === "low"

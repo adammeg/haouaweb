@@ -39,7 +39,7 @@ function RciuGrowthChart({ result }: { result: RCIUFullResult }) {
   return (
     <div className="mt-4 space-y-4 border-t border-[var(--border)] pt-4">
       <div>
-        <p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-[var(--muted)]">
+        <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
           Courbe de croissance — {result.sa} SA
         </p>
         <div className="relative h-12 overflow-hidden rounded-lg bg-gray-100">
@@ -48,7 +48,7 @@ function RciuGrowthChart({ result }: { result: RCIUFullResult }) {
             style={{ left: `${result.pfeMarkerPct}%`, background: color }}
           />
           <div
-            className="absolute top-1 rounded px-2 py-0.5 text-[10px] font-extrabold text-white"
+            className="absolute top-1 rounded px-2 py-0.5 text-xs font-extrabold text-white"
             style={{
               left: `${Math.min(result.pfeMarkerPct, 85)}%`,
               background: color,
@@ -57,7 +57,7 @@ function RciuGrowthChart({ result }: { result: RCIUFullResult }) {
             {result.pfe}g
           </div>
         </div>
-        <div className="mt-2 flex justify-between text-[9px] text-[var(--muted)]">
+        <div className="mt-2 flex justify-between text-xs text-[var(--muted)]">
           {result.growthBars.map((b) => (
             <div key={b.label} className="text-center">
               <div>{b.label}</div>
@@ -67,7 +67,7 @@ function RciuGrowthChart({ result }: { result: RCIUFullResult }) {
         </div>
       </div>
       <div>
-        <p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-[var(--muted)]">
+        <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
           Bilan Doppler
         </p>
         <ul className="divide-y divide-[var(--border)] rounded-lg border border-[var(--border)] bg-white text-xs">
@@ -94,14 +94,14 @@ function RciuGrowthChart({ result }: { result: RCIUFullResult }) {
           background: SCORE_LEVEL_BG[result.level],
         }}
       >
-        <p className="text-[10px] font-bold uppercase" style={{ color }}>
+        <p className="text-xs font-bold uppercase" style={{ color }}>
           {result.urgence === "urgent" ? "Urgence" : "Conduite à tenir"}
         </p>
         <p className="mt-1 text-xs leading-relaxed text-[var(--ink)]">
           {result.conduite}
         </p>
       </div>
-      <p className="text-[10px] text-[var(--muted)]">
+      <p className="text-xs text-[var(--muted)]">
         Référence : courbes Hadlock 1991. Décision en RCP selon contexte clinique.
       </p>
     </div>

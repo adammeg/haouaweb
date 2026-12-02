@@ -24,7 +24,7 @@ export function AuthCard({
           >
             HawaeMD
           </Link>
-          <p className="text-[10px] font-semibold uppercase tracking-[1.4px] text-[var(--muted)]">
+          <p className="text-xs font-semibold uppercase tracking-[1.4px] text-[var(--muted)]">
             Intelligence clinique
           </p>
         </div>

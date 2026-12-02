@@ -13,7 +13,7 @@ export function StatCard({
 }) {
   const valueColor =
     accent === "gold"
-      ? "text-[var(--gold)]"
+      ? "text-[var(--or-texte)]"
       : accent === "ink"
         ? "text-[var(--ink)]"
         : "text-[var(--accent-texte)]";

@@ -308,7 +308,7 @@ function SubScore({
   const bg = SCORE_LEVEL_BG[level];
   return (
     <div className="rounded-xl border p-3" style={{ background: bg, borderColor: color }}>
-      <div className="text-[10px] font-bold uppercase tracking-wider" style={{ color }}>
+      <div className="text-xs font-bold uppercase tracking-wider" style={{ color }}>
         {title}
       </div>
       <div className="mt-1 text-sm font-semibold" style={{ color }}>

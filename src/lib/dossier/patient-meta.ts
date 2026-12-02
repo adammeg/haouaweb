@@ -35,6 +35,7 @@ export function patientInitials(p: PatientSnapshot): string {
 
 export const SPEC_AVATAR_COLORS: Record<string, string> = {
   gyn: "#007070",
-  obst: "#c17a7a",
-  inf: "#b8963e",
+  // Teintes rose et or assombries pour que les initiales blanches restent lisibles (audit UX du 02/12/2026).
+  obst: "#a35a5a",
+  inf: "#8a6d24",
 };

@@ -153,7 +153,7 @@ export function AgendaClient() {
                 {weekTitle}
               </div>
             </div>
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[10px] font-medium text-[var(--ink-mid)] sm:justify-end sm:text-[11px]">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-medium text-[var(--ink-mid)] sm:justify-end sm:text-[11px]">
               <LegendDot type="consultation" />
               <LegendDot type="grossesse" />
               <LegendDot type="echo" />
@@ -267,7 +267,7 @@ export function AgendaClient() {
                         <span className="block truncate text-xs font-semibold text-[var(--ink)]">
                           {r.patient}
                         </span>
-                        <span className="block truncate text-[10px] text-[var(--muted)]">
+                        <span className="block truncate text-xs text-[var(--muted)]">
                           {rdvFmtDate(r.date)} · {r.heure} ·{" "}
                           {RDV_LABELS[r.type]}
                         </span>
@@ -385,10 +385,10 @@ function HourRow({
                     onRdvDouble(r);
                   }}
                 >
-                  <div className="truncate text-[10px] font-extrabold">
+                  <div className="truncate text-xs font-extrabold">
                     {r.heure} {r.patient}
                   </div>
-                  <div className="text-[9px] opacity-80">
+                  <div className="text-xs opacity-80">
                     {RDV_LABELS[r.type]}
                   </div>
                 </div>

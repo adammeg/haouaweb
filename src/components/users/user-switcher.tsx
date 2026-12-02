@@ -187,12 +187,12 @@ export function UserSwitcher({
               </button>
             </div>
 
-            <p className="mt-3 text-[10px] text-[var(--muted)]">
+            <p className="mt-3 text-xs text-[var(--muted)]">
               Astuce : double-clic sur un nom dans la liste pour le renommer (rapide).
             </p>
             <button
               type="button"
-              className="mt-1 text-[10px] text-[var(--accent-texte)] underline"
+              className="mt-1 text-xs text-[var(--accent-texte)] underline"
               onClick={() => {
                 const u = users.find((x) => x.id === sel);
                 if (!u) return;

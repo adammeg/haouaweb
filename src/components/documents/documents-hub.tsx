@@ -137,7 +137,7 @@ export function DocumentsHub({ draft, onOpenOrdonnance, onOpenCrOp }: Props) {
                 >
                   <span className="icon">⭐</span>
                   <span className="label">{f.name}</span>
-                  <span className="text-[10px] text-[var(--muted)]">{t?.title}</span>
+                  <span className="text-xs text-[var(--muted)]">{t?.title}</span>
                 </button>
               );
             })}
@@ -160,7 +160,7 @@ export function DocumentsHub({ draft, onOpenOrdonnance, onOpenCrOp }: Props) {
                 <div>
                   <strong>{d.title}</strong>
                   <span className="ml-2 text-[var(--muted)]">{d.patientName}</span>
-                  <div className="text-[10px] text-[var(--muted)]">
+                  <div className="text-xs text-[var(--muted)]">
                     {d.docNumber} ·{" "}
                     {new Date(d.createdAt).toLocaleString("fr-FR")}
                   </div>

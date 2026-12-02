@@ -162,7 +162,7 @@ export function ScoreCriterion({
       <span className="text-[12px] font-semibold text-[var(--ink)]">
         {label}
         {hint ? (
-          <span className="ml-1 text-[10px] font-medium text-[var(--muted)]">
+          <span className="ml-1 text-xs font-medium text-[var(--muted)]">
             {hint}
           </span>
         ) : null}

@@ -10,7 +10,8 @@ import { getSession } from "@/lib/auth/session";
 
 /**
  * Refonte de l'interface : une seule famille, IBM Plex Sans, et sa version arabe dessinée pour l'accompagner.
- * Les variables --font-display et --font-body pointent sur la même famille (les feuilles existantes les utilisent).
+ * Une seule déclaration : deux déclarations identiques sont fusionnées par Next et --font-body n'était jamais posée
+ * (texte en police par défaut du navigateur). --font-body pointe sur --font-display dans design-system.css.
  */
 const display = IBM_Plex_Sans({
   subsets: ["latin"],
@@ -24,11 +25,6 @@ const arabic = IBM_Plex_Sans_Arabic({
   weight: ["400", "500", "600"],
 });
 
-const body = IBM_Plex_Sans({
-  subsets: ["latin"],
-  variable: "--font-body",
-  weight: ["400", "500", "600", "700"],
-});
 
 export const metadata: Metadata = {
   title: "HawaeMD — Intelligence clinique pour la gynéco-obstétrique",
@@ -62,7 +58,7 @@ export default async function RootLayout({
         />
       </head>
       <body
-        className={`${display.variable} ${body.variable} ${arabic.variable} font-sans antialiased`}
+        className={`${display.variable} ${arabic.variable} font-sans antialiased`}
       >
         <PwaRegister />
         {children}

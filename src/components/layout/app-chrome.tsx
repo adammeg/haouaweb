@@ -314,7 +314,7 @@ export function AppChrome({
                 triggerClassName="hidden items-center gap-2 rounded-lg border border-[var(--border)] bg-white px-2 py-1.5 text-left hover:bg-[var(--cream)] sm:inline-flex"
                 avatar={
                   <div
-                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[10px] font-bold text-white"
+                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
                     style={{ background: currentUser?.color ?? "#1a9a9a" }}
                   >
                     {currentUser?.initials ?? "?"}

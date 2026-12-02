@@ -41,7 +41,7 @@ export default async function SettingsPage() {
             <h2 className="font-display text-base font-bold text-[var(--ink)]">
               Compte connecté
             </h2>
-            <span className="rounded-full bg-[var(--teal-pale)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[var(--accent-texte)]">
+            <span className="rounded-full bg-[var(--teal-pale)] px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-[var(--accent-texte)]">
               {roleLabel}
             </span>
           </div>

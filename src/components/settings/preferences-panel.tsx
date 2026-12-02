@@ -106,6 +106,7 @@ export function PreferencesPanel() {
         </p>
         <div className="mt-4 flex flex-wrap items-center gap-2">
           <input
+            aria-label="Code PIN médecin"
             inputMode="numeric"
             maxLength={4}
             value={pinEntry}
@@ -191,7 +192,7 @@ export function PreferencesPanel() {
                   }
                   style={{ background: c.value }}
                 />
-                <span className="text-[10px] font-semibold text-[var(--muted)]">
+                <span className="text-xs font-semibold text-[var(--muted)]">
                   {c.label}
                 </span>
               </button>
@@ -228,6 +229,7 @@ export function PreferencesPanel() {
           ) : (
             <div className="mt-2 flex flex-wrap items-center gap-2">
               <input
+                aria-label="Nouveau code PIN"
                 inputMode="numeric"
                 maxLength={4}
                 value={pinDraft}

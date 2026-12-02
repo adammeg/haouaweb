@@ -340,6 +340,7 @@ export function AnalyticsSearchPanel() {
         <Search className="ds-ico" aria-hidden />
         <input
           type="text"
+          aria-label="Rechercher un indicateur"
           value={query}
           onChange={(e) => onSearch(e.target.value)}
           placeholder="ex : pyramide des âges, top pathologies, IMC, HTA par âge…"

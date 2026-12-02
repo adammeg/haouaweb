@@ -49,7 +49,7 @@ function TherapeuticBlock({
       className="rounded-lg border-l-[3px] bg-[var(--surface-raised)] px-3 py-2.5"
       style={{ borderLeftColor: color }}
     >
-      <div className="text-[10px] font-bold uppercase tracking-wide" style={{ color }}>
+      <div className="text-xs font-bold uppercase tracking-wide" style={{ color }}>
         {title}
       </div>
       <p className="mt-1 text-xs leading-relaxed text-[var(--ink)]">{text}</p>
@@ -81,7 +81,7 @@ function SeinResultExtras({ result }: { result: SeinFullResult }) {
         color="#0891b2"
       />
       <TherapeuticBlock title="Radiothérapie" text={result.therapeutic.radio} color="#ea580c" />
-      <p className="text-[10px] leading-relaxed text-[var(--muted)]">
+      <p className="text-xs leading-relaxed text-[var(--muted)]">
         Décision multidisciplinaire obligatoire — validation en RCP.
       </p>
       <div
@@ -111,7 +111,7 @@ export function BreastCancerScore() {
         result={result}
         resultIdSuffix="sein"
       >
-        <p className="text-[10px] font-bold uppercase tracking-wider text-[var(--accent-texte)]">
+        <p className="text-xs font-bold uppercase tracking-wider text-[var(--accent-texte)]">
           Tumeur primitive (T)
         </p>
         <ScoreCriterion label="Taille tumorale">
@@ -133,7 +133,7 @@ export function BreastCancerScore() {
             ]}
           />
         </ScoreCriterion>
-        <p className="mt-2 text-[10px] font-bold uppercase tracking-wider text-[var(--accent-texte)]">
+        <p className="mt-2 text-xs font-bold uppercase tracking-wider text-[var(--accent-texte)]">
           Ganglions (N)
         </p>
         <ScoreCriterion label="Atteinte ganglionnaire">
@@ -152,7 +152,7 @@ export function BreastCancerScore() {
             ]}
           />
         </ScoreCriterion>
-        <p className="mt-2 text-[10px] font-bold uppercase tracking-wider text-[var(--accent-texte)]">
+        <p className="mt-2 text-xs font-bold uppercase tracking-wider text-[var(--accent-texte)]">
           Métastases (M)
         </p>
         <ScoreCriterion label="Métastases à distance">
@@ -165,7 +165,7 @@ export function BreastCancerScore() {
             ]}
           />
         </ScoreCriterion>
-        <p className="mt-2 text-[10px] font-bold uppercase tracking-wider text-[var(--accent-texte)]">
+        <p className="mt-2 text-xs font-bold uppercase tracking-wider text-[var(--accent-texte)]">
           Profil biologique
         </p>
         <ScoreCriterion label="RE">

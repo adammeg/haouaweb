@@ -61,7 +61,7 @@
 
 .growth-field label {
   display: block;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -166,7 +166,7 @@
   background: var(--gc-teal-deep);
   color: #fff;
   font-weight: 600;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -184,7 +184,7 @@
   display: inline-block;
   padding: 0.15rem 0.45rem;
   border-radius: 999px;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 700;
 }
 
@@ -216,7 +216,7 @@
 }
 
 .growth-dash-card .dash-label {
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   color: var(--muted);

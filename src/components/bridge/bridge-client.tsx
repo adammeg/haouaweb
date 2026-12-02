@@ -85,6 +85,7 @@ export function BridgeClient() {
             Collez le texte copié depuis l&apos;écran ou photo (BIP, HC, AC, FL…).
           </p>
           <textarea
+            aria-label="Texte OCR de l'échographe"
             className="mt-3 w-full rounded-xl border px-3 py-2 font-mono text-xs"
             rows={8}
             value={ocrText}
@@ -106,6 +107,7 @@ export function BridgeClient() {
             Clés : BPD, HC, AC, FL, EFW, UA-PI, MCA-PI…
           </p>
           <textarea
+            aria-label="DICOM SR au format JSON"
             className="mt-3 w-full rounded-xl border px-3 py-2 font-mono text-xs"
             rows={8}
             value={dicomJson}

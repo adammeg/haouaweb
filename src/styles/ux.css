@@ -324,7 +324,7 @@ span.a-traiter-patiente { text-decoration: none; cursor: default; }
 .pma-courbe { margin: 8px 0 0; max-width: 420px; }
 .pma-courbe svg { width: 100%; height: auto; }
 .pma-courbe .axe { stroke: var(--border, #d1d5db); stroke-width: 1; }
-.pma-courbe .lbl { font-size: 9px; fill: var(--muted, #6b7280); }
+.pma-courbe .lbl { font-size: 12px; fill: var(--muted, #6b7280); }
 .pma-courbe .serie { stroke-width: 2; }
 .pma-courbe .s10 { stroke: #0f766e; color: #0f766e; }
 .pma-courbe .s14 { stroke: #b45309; color: #b45309; }

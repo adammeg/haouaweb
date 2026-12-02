@@ -133,7 +133,7 @@ export function MedicamentSearchInput({
         onKeyDown={onKeyDown}
       />
       {!ready ? (
-        <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-[var(--muted)]">
+        <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-xs text-[var(--muted)]">
           …
         </span>
       ) : null}
@@ -160,7 +160,7 @@ export function MedicamentSearchInput({
                 <span className="font-semibold text-[var(--ink)]">
                   {highlightMatch(h.med.nom, value)}
                 </span>
-                <span className="mt-0.5 block text-[10px] text-[var(--muted)]">
+                <span className="mt-0.5 block text-xs text-[var(--muted)]">
                   {h.med.dci}
                   {h.med.categorie ? ` · Classe ${h.med.categorie}` : ""}
                   {h.med.ap === "O" ? " · Rx" : ""}
@@ -172,7 +172,7 @@ export function MedicamentSearchInput({
       ) : null}
 
       {open && ready && value.trim().length >= 2 && hits.length === 0 ? (
-        <div className="absolute left-0 right-0 top-full z-50 mt-1 rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-[10px] text-[var(--muted)] shadow">
+        <div className="absolute left-0 right-0 top-full z-50 mt-1 rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-xs text-[var(--muted)] shadow">
           Aucun médicament — liste VEI 3244 réf.
         </div>
       ) : null}

@@ -210,7 +210,7 @@ export function OrdonnanceModal({
 
         <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-auto p-5 lg:flex-row">
           <div className="flex min-h-[200px] flex-1 flex-col rounded-xl border border-[var(--border)] bg-[var(--surface-raised)] p-4 lg:max-w-sm">
-            <p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-[var(--muted)]">
+            <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
               Recherche VEI — 3244 médicaments
             </p>
             <MedicamentSearchInput
@@ -227,7 +227,7 @@ export function OrdonnanceModal({
                 setSidebarQuery("");
               }}
             />
-            <p className="mb-2 text-[10px] text-[var(--muted)]">
+            <p className="mb-2 text-xs text-[var(--muted)]">
               Raccourcis gynéco / obst
             </p>
             <div className="flex-1 space-y-2 overflow-y-auto">
@@ -246,7 +246,7 @@ export function OrdonnanceModal({
               ))}
             </div>
             <div className="mt-4 border-t border-[var(--border)] pt-3">
-              <p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-[var(--muted)]">
+              <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
                 Modèles
               </p>
               <div className="flex flex-col gap-2">

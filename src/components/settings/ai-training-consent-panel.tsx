@@ -117,7 +117,7 @@ export function AiTrainingConsentPanel() {
         </div>
         <span
           className={
-            "rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide " +
+            "rounded-full px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide " +
             (enabled
               ? "bg-[var(--teal-pale)] text-[var(--green)]"
               : "bg-[var(--cream)] text-[var(--muted)]")

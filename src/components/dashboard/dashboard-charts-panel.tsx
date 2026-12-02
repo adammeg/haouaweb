@@ -74,7 +74,7 @@ export function DashboardChartsPanel({
             .map((s) => (
               <span
                 key={s.statut}
-                className="rounded-full bg-[var(--cream)] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-[var(--muted)]"
+                className="rounded-full bg-[var(--cream)] px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-[var(--muted)]"
               >
                 {s.label} : {s.count}
               </span>

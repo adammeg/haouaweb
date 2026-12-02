@@ -64,7 +64,7 @@ function ScoreCard({ s }: { s: ScoreOutput }) {
             {String(s.value ?? "—").slice(0, 28)}
           </span>
           <span
-            className="rounded-full border px-2 py-0.5 text-[10px] font-bold"
+            className="rounded-full border px-2 py-0.5 text-xs font-bold"
             style={{
               background: st.bg,
               borderColor: st.border,
@@ -94,7 +94,7 @@ function ScoreCard({ s }: { s: ScoreOutput }) {
         )}
         <SourceLine s={s} />
         {s.disclaimer ? (
-          <p className="mt-2 rounded-lg bg-amber-50 px-2 py-1.5 text-[10px] text-amber-800">
+          <p className="mt-2 rounded-lg bg-amber-50 px-2 py-1.5 text-xs text-amber-800">
             <TriangleExclamationPoint className="ds-ico" aria-hidden /> {s.disclaimer}
           </p>
         ) : null}
@@ -219,7 +219,7 @@ export function AssistPanel({
         </div>
       )}
 
-      <p className="text-center text-[10px] text-[var(--muted)]">
+      <p className="text-center text-xs text-[var(--muted)]">
         Hawae v2.2 — Aide à la décision uniquement
       </p>
     </div>

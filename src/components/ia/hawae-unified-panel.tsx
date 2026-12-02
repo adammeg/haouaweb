@@ -630,7 +630,7 @@ export function HawaeUnifiedPanel({
         </pre>
       </Section>
 
-      <p className="text-center text-[10px] text-[var(--muted)]">
+      <p className="text-center text-xs text-[var(--muted)]">
         Hawae v2.2 — Aide à la décision uniquement. Ne remplace pas le jugement clinique.
       </p>
     </div>

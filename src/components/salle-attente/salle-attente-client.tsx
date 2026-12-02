@@ -162,9 +162,10 @@ export function SalleAttenteClient() {
       <div className="waiting-room" id="space-waiting">
         <div className="wr-header">
           <div>
-            <div className="wr-date" id="wr-date-title">
+            <h1 className="wr-date" id="wr-date-title">
+              <span className="sr-only">Salle d&apos;attente, </span>
               {dateFr.title}
-            </div>
+            </h1>
             <div className="wr-date-sub" id="wr-date-sub">
               {dateFr.sub}
             </div>
@@ -180,7 +181,7 @@ export function SalleAttenteClient() {
               <div
                 className="wr-stat-n"
                 id="wr-count-waiting"
-                style={{ color: "#f59e0b" }}
+                style={{ color: "var(--or-texte)" }}
               >
                 {stats.waiting}
               </div>
@@ -190,7 +191,7 @@ export function SalleAttenteClient() {
               <div
                 className="wr-stat-n"
                 id="wr-count-consult"
-                style={{ color: "#10b981" }}
+                style={{ color: "var(--accent-texte)" }}
               >
                 {stats.consult}
               </div>
@@ -200,7 +201,7 @@ export function SalleAttenteClient() {
               <div
                 className="wr-stat-n"
                 id="wr-count-done"
-                style={{ color: "#9ca3af" }}
+                style={{ color: "var(--muted)" }}
               >
                 {stats.done}
               </div>

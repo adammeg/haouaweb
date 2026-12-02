@@ -59,7 +59,7 @@ export function ScoresClient() {
           if (!items.length) return null;
           return (
             <div key={g} className="flex flex-wrap items-center gap-2">
-              <span className="min-w-[110px] text-[10px] font-extrabold uppercase tracking-wider text-[var(--muted)]">
+              <span className="min-w-[110px] text-xs font-extrabold uppercase tracking-wider text-[var(--muted)]">
                 {SCORE_GROUP_LABELS[g]}
               </span>
               <div className="flex flex-1 flex-wrap gap-1.5">
