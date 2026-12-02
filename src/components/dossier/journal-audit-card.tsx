@@ -46,7 +46,7 @@ export function JournalAuditCard({ patientId }: { patientId: string }) {
         chaque synchronisation. Lecture seule.
       </p>
       {etat.statut === "erreur" ? (
-        <p className="mt-3 text-sm text-[var(--danger,#b91c1c)]" role="alert">
+        <p className="mt-3 text-sm text-[var(--danger-texte)]" role="alert">
           {etat.message}
         </p>
       ) : null}

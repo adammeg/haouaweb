@@ -59,7 +59,7 @@ export function AssistClient() {
           type="button"
           disabled={!patient || loading}
           onClick={run}
-          className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-gradient-to-r from-[#083F3F] to-[#0D7272] px-6 py-2.5 text-sm font-bold text-white shadow-md transition-opacity hover:opacity-95 disabled:opacity-50"
+          className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-gradient-to-r from-[var(--teal-deep)] to-[var(--teal-mid)] px-6 py-2.5 text-sm font-bold text-white shadow-md transition-opacity hover:opacity-95 disabled:opacity-50"
         >
           {loading ? "Analyse en cours…" : "Analyser le dossier actif"}
         </button>

@@ -408,7 +408,7 @@ export function PmaClient({ patientId: boundPatientId, embedded = false }: PmaCl
                 {pr.bolognaPor ? " · Bologne POR" : ""}
                 <button
                   type="button"
-                  className="ml-3 text-xs text-red-600"
+                  className="ml-3 text-xs text-[var(--danger-texte)]"
                   onClick={() => handleDeleteCycle(pr.id, pr.patientId)}
                 >
                   Supprimer

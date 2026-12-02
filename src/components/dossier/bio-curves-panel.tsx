@@ -159,7 +159,7 @@ export function BioCurvesPanel({
         <>
           <svg
             viewBox={`0 0 ${w} ${h}`}
-            className="w-full max-w-2xl rounded-xl border border-[var(--border)] bg-[var(--surface-raised,#fafafa)]"
+            className="w-full max-w-2xl rounded-xl border border-[var(--border)] bg-[var(--surface-raised)]"
             role="img"
             aria-label={`Courbe ${metric.label}`}
           >
@@ -173,10 +173,10 @@ export function BioCurvesPanel({
                     y1={yy}
                     x2={w - pad}
                     y2={yy}
-                    stroke="#e5e7eb"
+                    style={{ stroke: "var(--border)" }}
                     strokeDasharray="4 4"
                   />
-                  <text x={6} y={yy + 4} fontSize={9} fill="#9ca3af">
+                  <text x={6} y={yy + 4} fontSize={9} style={{ fill: "var(--muted)" }}>
                     {val.toFixed(1)}
                   </text>
                 </g>
@@ -192,7 +192,7 @@ export function BioCurvesPanel({
                   x={xAt(i)}
                   y={yAt(p.value) - 8}
                   fontSize={9}
-                  fill="#374151"
+                  style={{ fill: "var(--ink-mid)" }}
                   textAnchor="middle"
                 >
                   {p.value}

@@ -125,7 +125,7 @@ export function PreferencesPanel() {
           </button>
         </div>
         {pinError ? (
-          <p className="mt-2 text-sm text-red-600">Code PIN incorrect.</p>
+          <p className="mt-2 text-sm text-[var(--danger-texte)]">Code PIN incorrect.</p>
         ) : null}
       </section>
     );

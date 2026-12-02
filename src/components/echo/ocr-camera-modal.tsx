@@ -165,7 +165,7 @@ export function OcrCameraModal({ open, onClose, onApply }: Props) {
             {(Object.keys(preview) as OcrFieldKey[]).map((k) => (
               <div
                 key={k}
-                className="flex justify-between rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs"
+                className="flex justify-between rounded-lg border border-[var(--succes-bord)] bg-[var(--succes-fond)] px-3 py-2 text-xs"
               >
                 <span>{OCR_LABELS[k]}</span>
                 <strong>{preview[k]}</strong>

@@ -77,7 +77,7 @@ export function ProtocolesClient() {
               ))}
             </ol>
             {ws.teachMode && selected.references ? (
-              <p className="mt-6 rounded-lg bg-amber-50 p-3 text-xs text-amber-900">
+              <p className="mt-6 rounded-lg bg-[var(--alerte-fond)] p-3 text-xs text-[var(--alerte-texte-fort)]">
                 Réf. : {selected.references}
               </p>
             ) : null}

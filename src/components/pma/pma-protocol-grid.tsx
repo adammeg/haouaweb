@@ -25,7 +25,7 @@ export function PmaProtocolGrid({
             Cliquez sur le protocole retenu — le calendrier se met à jour
           </span>
         </div>
-        <p className="mb-3.5 rounded-lg border-l-[3px] border-[var(--gold)] bg-[#fef3c7] px-3.5 py-2.5 text-xs font-semibold text-[#92400e]">
+        <p className="mb-3.5 rounded-lg border-l-[3px] border-[var(--gold)] bg-[var(--alerte-fond)] px-3.5 py-2.5 text-xs font-semibold text-[var(--alerte-texte-fort)]">
           Hawae recommande un protocole selon le profil clinique. Le médecin
           reste décisionnaire — sélectionnez le protocole retenu.
         </p>
@@ -107,7 +107,7 @@ function ProtocolCard({
         <br />
         <strong>Stratégie :</strong> {proto.strategy}
       </div>
-      <p className="mt-2 rounded-md bg-[#eff6ff] px-2 py-1.5 text-[0.65rem] font-semibold leading-snug text-[#1e40af]">
+      <p className="mt-2 rounded-md bg-[var(--teal-pale)] px-2 py-1.5 text-[0.65rem] font-semibold leading-snug text-[var(--accent-texte-fort)]">
         ℹ️ {proto.indication}
       </p>
       {(proto.sources ?? []).length ? (
@@ -123,7 +123,7 @@ function ProtocolCard({
         ))}
       </div>
       {proto.freezeAll ? (
-        <p className="mt-1 text-[0.65rem] font-bold text-[#7c3aed]">
+        <p className="mt-1 text-[0.65rem] font-bold text-[var(--accent-texte-fort)]">
           Freeze-all — TEC différé
         </p>
       ) : null}
@@ -134,7 +134,7 @@ function ProtocolCard({
 function ChosenProtocol({ proto }: { proto: IvfProtocolOption }) {
   return (
     <div className="pma-chosen-box">
-      <p className="text-xs font-extrabold text-[#166534]">
+      <p className="text-xs font-extrabold text-[var(--succes-texte-fort)]">
         Protocole retenu par le médecin
       </p>
       <p className="mt-1 text-[0.95rem] font-bold text-[var(--ink)]">

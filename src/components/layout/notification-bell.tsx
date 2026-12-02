@@ -135,7 +135,7 @@ export function NotificationBell() {
           <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
         </svg>
         {unreadCount > 0 ? (
-          <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-xs font-bold text-white shadow">
+          <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--red)] px-1 text-xs font-bold text-white shadow">
             {unreadCount > 99 ? "99+" : unreadCount}
           </span>
         ) : null}
@@ -187,7 +187,7 @@ export function NotificationBell() {
                           {it.rdv.heure || "—"} ·{" "}
                           {it.when === "today" ? "Aujourd'hui" : "Demain"}
                         </div>
-                        <div className="mt-0.5 text-[11px] font-semibold text-amber-600">
+                        <div className="mt-0.5 text-[11px] font-semibold text-[var(--alerte-texte)]">
                           À rappeler / confirmer
                         </div>
                       </div>
@@ -206,7 +206,7 @@ export function NotificationBell() {
                           {it.rappel.date || "Sans date"}
                         </div>
                         {it.overdue ? (
-                          <div className="mt-0.5 text-[11px] font-semibold text-red-600">
+                          <div className="mt-0.5 text-[11px] font-semibold text-[var(--danger-texte)]">
                             Échu
                           </div>
                         ) : null}

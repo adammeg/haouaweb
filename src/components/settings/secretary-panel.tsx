@@ -51,9 +51,9 @@ export function SecretaryPanel() {
       <div className="mt-5 space-y-2">
         {rows.map((row) => <div key={row.id} className="flex flex-wrap items-center gap-3 rounded-xl border border-[var(--border)] px-4 py-3">
           <div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold text-[var(--ink)]">{row.name}</p><p className="truncate text-xs text-[var(--muted)]">{row.email}</p></div>
-          <span className={`text-xs font-semibold ${row.active === false ? "text-red-600" : "text-emerald-700"}`}>{row.active === false ? "Désactivé" : "Actif"}</span>
+          <span className={`text-xs font-semibold ${row.active === false ? "text-[var(--danger-texte)]" : "text-[var(--succes-texte)]"}`}>{row.active === false ? "Désactivé" : "Actif"}</span>
           <button type="button" onClick={() => void toggle(row)} className="rounded-lg border px-3 py-1.5 text-xs font-semibold">{row.active === false ? "Réactiver" : "Désactiver"}</button>
-          <button type="button" onClick={() => void remove(row)} className="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-700">Supprimer</button>
+          <button type="button" onClick={() => void remove(row)} className="rounded-lg border border-[var(--danger-bord)] px-3 py-1.5 text-xs font-semibold text-[var(--danger-texte)]">Supprimer</button>
         </div>)}
         {!rows.length ? <p className="text-sm text-[var(--muted)]">Aucun compte secrétaire.</p> : null}
       </div>

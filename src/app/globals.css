@@ -113,6 +113,20 @@
   --red: #dc2626;
   --green: #16a34a;
   --orange: #d97706;
+  /* Statuts en texte, fond et filet (audit UX du 02/12/2026, finitions P2) : mêmes teintes qu'avant en clair,
+     variantes lisibles en sombre. */
+  --danger-texte: #b91c1c;
+  --danger-texte-fort: #991b1b;
+  --danger-fond: #fef2f2;
+  --danger-bord: #fecaca;
+  --alerte-texte: #b45309;
+  --alerte-texte-fort: #78350f;
+  --alerte-fond: #fffbeb;
+  --alerte-bord: #fde68a;
+  --succes-texte: #047857;
+  --succes-texte-fort: #065f46;
+  --succes-fond: #ecfdf5;
+  --succes-bord: #a7f3d0;
 
   /* Ombres */
   --shadow-xs: 0 1px 2px rgba(10, 92, 92, 0.06);
@@ -165,6 +179,18 @@
   --accent-texte: #5fc4c0;
   --accent-texte-fort: #8ad9d4;
   --or-texte: #e3c66f;
+  --danger-texte: #fca5a5;
+  --danger-texte-fort: #fecaca;
+  --danger-fond: rgb(239 68 68 / 0.14);
+  --danger-bord: rgb(239 68 68 / 0.35);
+  --alerte-texte: #fcd34d;
+  --alerte-texte-fort: #fde68a;
+  --alerte-fond: rgb(245 158 11 / 0.14);
+  --alerte-bord: rgb(245 158 11 / 0.35);
+  --succes-texte: #6ee7b7;
+  --succes-texte-fort: #a7f3d0;
+  --succes-fond: rgb(16 185 129 / 0.14);
+  --succes-bord: rgb(16 185 129 / 0.35);
 }
 
 :root[data-theme="dark"] body {

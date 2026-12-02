@@ -16,19 +16,14 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { useCouleursCharte } from "@/lib/ui/couleurs-charte";
 
-const TEAL = "#007070";
-const GOLD = "#B8963E";
-const BLUSH = "#C17A7A";
-const INK = "#1A1A2E";
-const MUTED = "#94a3b8";
-
-const SPEC_COLORS: Record<string, string> = {
-  gyn: BLUSH,
-  obst: TEAL,
-  inf: GOLD,
-  "—": MUTED,
-};
+// Couleurs de la charte résolues à l'exécution : suivent le thème sombre et la couleur d'accent (audit UX, finitions P2).
+function usePalette() {
+  const c = useCouleursCharte();
+  const SPEC_COLORS: Record<string, string> = { gyn: c.rose, obst: c.teal, inf: c.gold, "—": c.muted };
+  return { TEAL: c.teal, TEAL2: c.tealLight, GOLD: c.gold, BLUSH: c.rose, INK: c.ink, MUTED: c.muted, SPEC_COLORS };
+}
 
 function ChartTooltip({
   active,
@@ -61,6 +56,7 @@ export function ActivityChart({
 }: {
   data: { label: string; dossiers: number; consultations: number }[];
 }) {
+  const { TEAL, GOLD, INK, MUTED } = usePalette();
   if (data.length === 0) {
     return <p className="dash-chart-empty">Pas encore de données sur cette période.</p>;
   }
@@ -145,6 +141,7 @@ export function SpecialtyPieChart({
   activeKey: string | null;
   onSelect: (key: string | null) => void;
 }) {
+  const { INK, MUTED, SPEC_COLORS } = usePalette();
   if (data.length === 0) {
     return <p className="dash-chart-empty">Aucun dossier.</p>;
   }
@@ -204,6 +201,7 @@ export function AgeBarChart({
 }: {
   data: { label: string; count: number }[];
 }) {
+  const { TEAL, TEAL2, INK } = usePalette();
   const max = Math.max(1, ...data.map((d) => d.count));
   return (
     <ResponsiveContainer width="100%" height={260}>
@@ -221,7 +219,7 @@ export function AgeBarChart({
         <Tooltip content={<ChartTooltip />} cursor={{ fill: "rgba(0,112,112,0.06)" }} />
         <Bar dataKey="count" name="Patientes" radius={[0, 6, 6, 0]} maxBarSize={22}>
           {data.map((_, i) => (
-            <Cell key={i} fill={i % 2 === 0 ? TEAL : "#0d8a8a"} />
+            <Cell key={i} fill={i % 2 === 0 ? TEAL : TEAL2} />
           ))}
           <LabelList dataKey="count" position="right" style={{ fontSize: 12, fill: INK }} />
         </Bar>
@@ -235,6 +233,7 @@ export function ClinicalRisksChart({
 }: {
   data: { label: string; value: number }[];
 }) {
+  const { GOLD, BLUSH, MUTED } = usePalette();
   return (
     <ResponsiveContainer width="100%" height={280}>
       <BarChart data={data} margin={{ top: 8, right: 8, left: -12, bottom: 48 }}>
@@ -266,6 +265,7 @@ export function RdvTypeChart({
 }: {
   data: { label: string; count: number }[];
 }) {
+  const { TEAL, MUTED } = usePalette();
   const filtered = data.filter((d) => d.count > 0);
   if (filtered.length === 0) {
     return <p className="dash-chart-empty">Aucun rendez-vous enregistré.</p>;

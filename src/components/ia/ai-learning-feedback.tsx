@@ -54,7 +54,7 @@ export function AiLearningFeedback({ generationId, patientId, revision }: { gene
         <button type="submit" disabled={busy} className="rounded-lg bg-[var(--teal)] px-4 py-2 text-xs font-semibold text-white">{busy ? "Enregistrement…" : "Enregistrer ma correction"}</button>
       </form> : null}
       {message ? <p className="mt-3 text-xs text-[var(--green)]" role="status">{message}</p> : null}
-      {error ? <p className="mt-3 text-xs text-red-700" role="alert">{error}</p> : null}
+      {error ? <p className="mt-3 text-xs text-[var(--danger-texte)]" role="alert">{error}</p> : null}
     </section>
   );
 }

@@ -61,7 +61,7 @@ export function DocumentsHub({ draft, onOpenOrdonnance, onOpenCrOp }: Props) {
   return (
     <div className="doc-editor-root space-y-6">
       {!practitionerOk ? (
-        <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+        <div className="rounded-xl border border-[var(--alerte-bord)] bg-[var(--alerte-fond)] px-4 py-3 text-sm text-[var(--alerte-texte-fort)]">
           Complétez votre{" "}
           <a href="/settings" className="font-semibold underline">
             profil praticien

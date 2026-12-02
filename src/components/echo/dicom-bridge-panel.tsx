@@ -80,7 +80,7 @@ export function DicomBridgePanel({ onInject }: Props) {
           className={
             "rounded-lg px-3 py-1.5 text-xs font-semibold " +
             (polling
-              ? "bg-red-100 text-red-800"
+              ? "bg-[var(--danger-fond)] text-[var(--danger-texte-fort)]"
               : "bg-[var(--teal)] text-white")
           }
         >

@@ -84,7 +84,7 @@ export function DossierChecklistTab({ draft }: { draft: PatientSnapshot }) {
                 <div className="ci-label">
                   {item.label}
                   {item.warn && !item.isDone ? (
-                    <TriangleExclamationPoint className="ds-ico ml-1 text-amber-600" aria-label="Important" />
+                    <TriangleExclamationPoint className="ds-ico ml-1 text-[var(--alerte-texte)]" aria-label="Important" />
                   ) : null}
                 </div>
                 <div className="ci-sub">{item.sub}</div>

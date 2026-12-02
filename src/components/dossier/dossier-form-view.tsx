@@ -164,7 +164,7 @@ export function DossierFormView({
   return (
     <>
       {wrToast ? (
-        <div className="fixed bottom-6 left-1/2 z-[200] -translate-x-1/2 rounded-lg border border-amber-200 bg-amber-50 px-4 py-2 text-sm font-medium text-amber-900 shadow-lg">
+        <div className="fixed bottom-6 left-1/2 z-[200] -translate-x-1/2 rounded-lg border border-[var(--alerte-bord)] bg-[var(--alerte-fond)] px-4 py-2 text-sm font-medium text-[var(--alerte-texte-fort)] shadow-lg">
           {wrToast}
         </div>
       ) : null}

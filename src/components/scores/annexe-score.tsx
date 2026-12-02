@@ -146,7 +146,7 @@ export function AnnexeScore() {
             </h3>
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <p className="mb-2 text-[11px] font-semibold text-emerald-700">Critères B (bénins)</p>
+                <p className="mb-2 text-[11px] font-semibold text-[var(--succes-texte)]">Critères B (bénins)</p>
                 <div className="space-y-1.5">
                   {IOTA_B.map(({ key, label }) => (
                     <label key={key} className="flex gap-2 text-xs">
@@ -161,7 +161,7 @@ export function AnnexeScore() {
                 </div>
               </div>
               <div>
-                <p className="mb-2 text-[11px] font-semibold text-red-700">Critères M (malins)</p>
+                <p className="mb-2 text-[11px] font-semibold text-[var(--danger-texte)]">Critères M (malins)</p>
                 <div className="space-y-1.5">
                   {IOTA_M.map(({ key, label }) => (
                     <label key={key} className="flex gap-2 text-xs">

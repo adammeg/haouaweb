@@ -253,7 +253,7 @@ export function AppChrome({
             avatar={
               <div
                 className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white shadow-sm"
-                style={{ background: currentUser?.color ?? "#0d6e6e" }}
+                style={{ background: currentUser?.color ?? "var(--teal-mid)" }}
               >
                 {currentUser?.initials ?? "?"}
               </div>
@@ -315,7 +315,7 @@ export function AppChrome({
                 avatar={
                   <div
                     className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
-                    style={{ background: currentUser?.color ?? "#1a9a9a" }}
+                    style={{ background: currentUser?.color ?? "var(--teal-light)" }}
                   >
                     {currentUser?.initials ?? "?"}
                   </div>

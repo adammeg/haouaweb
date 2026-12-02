@@ -62,25 +62,25 @@ function SeinResultExtras({ result }: { result: SeinFullResult }) {
   return (
     <div className="mt-4 space-y-3 border-t border-[var(--border)] pt-4">
       {result.remarques.length > 0 && (
-        <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900">
+        <div className="rounded-lg border border-[var(--alerte-bord)] bg-[var(--alerte-fond)] px-3 py-2 text-xs leading-relaxed text-[var(--alerte-texte-fort)]">
           {result.remarques.map((r) => (
             <p key={r}><TriangleExclamationPoint className="ds-ico" aria-hidden /> {r}</p>
           ))}
         </div>
       )}
-      <TherapeuticBlock title="Chirurgie" text={result.therapeutic.chir} color="#374151" />
-      <TherapeuticBlock title="Chimiothérapie" text={result.therapeutic.chemo} color="#7c3aed" />
+      <TherapeuticBlock title="Chirurgie" text={result.therapeutic.chir} color="var(--ink-mid)" />
+      <TherapeuticBlock title="Chimiothérapie" text={result.therapeutic.chemo} color="var(--pink-deep)" />
       <TherapeuticBlock
         title="Hormonothérapie"
         text={result.therapeutic.hormono}
-        color="#16a34a"
+        color="var(--succes-texte)"
       />
       <TherapeuticBlock
         title="Thérapie ciblée HER2"
         text={result.therapeutic.her2}
-        color="#0891b2"
+        color="var(--accent-texte)"
       />
-      <TherapeuticBlock title="Radiothérapie" text={result.therapeutic.radio} color="#ea580c" />
+      <TherapeuticBlock title="Radiothérapie" text={result.therapeutic.radio} color="var(--alerte-texte)" />
       <p className="text-xs leading-relaxed text-[var(--muted)]">
         Décision multidisciplinaire obligatoire — validation en RCP.
       </p>

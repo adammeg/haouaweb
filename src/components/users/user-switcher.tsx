@@ -105,7 +105,7 @@ export function UserSwitcher({
                     {u.id !== "user_default" && (
                       <button
                         type="button"
-                        className="shrink-0 text-red-500 hover:underline"
+                        className="shrink-0 text-[var(--danger-texte)] hover:underline"
                         onClick={(e) => {
                           e.stopPropagation();
                           deleteUser(u.id);

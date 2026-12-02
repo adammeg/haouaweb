@@ -171,7 +171,7 @@ export function ClinicalDashboard() {
     <div className="space-y-8">
       {/* Cabinet overview — vue du jour (port v50 « Dashboard Cabinet ») */}
       <section className="grid gap-4">
-        <div className="rounded-2xl border border-[var(--border)] bg-gradient-to-br from-[var(--teal)] to-[var(--teal-deep,#0a5c5c)] p-5 text-white shadow-sm sm:p-6">
+        <div className="rounded-2xl border border-[var(--border)] bg-gradient-to-br from-[var(--teal)] to-[var(--teal-deep)] p-5 text-white shadow-sm sm:p-6">
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-white/70">

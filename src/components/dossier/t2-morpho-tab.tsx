@@ -72,7 +72,7 @@ function PctBadge({ txt, alert }: { txt: string; alert?: boolean }) {
   if (!txt) return null;
   return (
     <span
-      className={`mt-1 block text-[11px] font-semibold ${alert ? "text-red-600" : "text-emerald-700"}`}
+      className={`mt-1 block text-[11px] font-semibold ${alert ? "text-[var(--danger-texte)]" : "text-[var(--succes-texte)]"}`}
     >
       {txt}
     </span>
@@ -135,7 +135,7 @@ export function T2MorphoTab({
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-[var(--border)] bg-gradient-to-br from-[var(--teal)] to-[#0d7a7a] p-5 text-white shadow-md">
+      <div className="rounded-2xl border border-[var(--border)] bg-gradient-to-br from-[var(--teal)] to-[var(--teal-mid)] p-5 text-white shadow-md">
         <h2 className="font-display text-lg font-bold">Échographie morphologique T2</h2>
         <p className="mt-1 text-xs text-white/75">20–24 SA · ISUOG 2022 · Percentiles Salomon 2011</p>
       </div>
@@ -359,14 +359,14 @@ export function T2MorphoTab({
 function AnomalyBar({ check }: { check: ReturnType<typeof checkT2Anomalies> }) {
   const cls =
     check.level === "danger"
-      ? "border-red-200 bg-red-50 text-red-900"
+      ? "border-[var(--danger-bord)] bg-[var(--danger-fond)] text-[var(--danger-texte-fort)]"
       : check.level === "warn"
-        ? "border-amber-200 bg-amber-50 text-amber-900"
-        : "border-emerald-200 bg-emerald-50 text-emerald-900";
+        ? "border-[var(--alerte-bord)] bg-[var(--alerte-fond)] text-[var(--alerte-texte-fort)]"
+        : "border-[var(--succes-bord)] bg-[var(--succes-fond)] text-[var(--succes-texte-fort)]";
   return (
     <div className={"flex items-start gap-3 rounded-xl border p-4 text-sm font-medium " + cls}>
       <span className="text-xl" aria-hidden>
-        {check.level === "danger" ? <OctagonExclamationPoint className="ds-ico text-red-600" aria-label="Danger" /> : check.level === "warn" ? <TriangleExclamationPoint className="ds-ico text-amber-600" aria-label="Attention" /> : <CircleCheck className="ds-ico text-emerald-600" aria-label="Normal" />}
+        {check.level === "danger" ? <OctagonExclamationPoint className="ds-ico text-[var(--danger-texte)]" aria-label="Danger" /> : check.level === "warn" ? <TriangleExclamationPoint className="ds-ico text-[var(--alerte-texte)]" aria-label="Attention" /> : <CircleCheck className="ds-ico text-[var(--succes-texte)]" aria-label="Normal" />}
       </span>
       <div>
         {check.level === "danger" ? (

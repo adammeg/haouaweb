@@ -13,6 +13,7 @@ import {
   type AnalyticType,
 } from "@/lib/analytics/epid-analytics";
 import { Search, X } from "lucide-react";
+import { useCouleursCharte, type CouleursCharte } from "@/lib/ui/couleurs-charte";
 
 const PERIODS: { value: number | "all"; label: string }[] = [
   { value: 3, label: "3 mois" },
@@ -21,13 +22,13 @@ const PERIODS: { value: number | "all"; label: string }[] = [
   { value: "all", label: "Tout" },
 ];
 
-function drawBar(ctx: CanvasRenderingContext2D, chart: AnalyticChart, W: number, H: number) {
+function drawBar(ctx: CanvasRenderingContext2D, chart: AnalyticChart, W: number, H: number, c: CouleursCharte) {
   const pad = { top: 34, right: 20, bottom: 56, left: 46 };
   const pw = W - pad.left - pad.right;
   const ph = H - pad.top - pad.bottom;
   const maxV = chart.maxOverride ?? Math.max(...chart.values, 1);
   const steps = 4;
-  ctx.strokeStyle = "#e5e7eb";
+  ctx.strokeStyle = c.border;
   ctx.lineWidth = 1;
   for (let i = 0; i <= steps; i++) {
     const y = pad.top + i * (ph / steps);
@@ -35,7 +36,7 @@ function drawBar(ctx: CanvasRenderingContext2D, chart: AnalyticChart, W: number,
     ctx.moveTo(pad.left, y);
     ctx.lineTo(pad.left + pw, y);
     ctx.stroke();
-    ctx.fillStyle = "#9ca3af";
+    ctx.fillStyle = c.muted;
     ctx.font = "10px 'DM Sans',sans-serif";
     ctx.textAlign = "right";
     ctx.fillText(String(Math.round(maxV * (1 - i / steps))), pad.left - 5, y + 4);
@@ -69,12 +70,12 @@ function drawBar(ctx: CanvasRenderingContext2D, chart: AnalyticChart, W: number,
       ctx.translate(tx, ty);
       ctx.rotate(-Math.PI / 5);
       ctx.font = "9px 'DM Sans',sans-serif";
-      ctx.fillStyle = "#6b7280";
+      ctx.fillStyle = c.muted;
       ctx.textAlign = "right";
       ctx.fillText(chart.labels[i], 0, 0);
     } else {
       ctx.font = "10px 'DM Sans',sans-serif";
-      ctx.fillStyle = "#6b7280";
+      ctx.fillStyle = c.muted;
       ctx.textAlign = "center";
       ctx.fillText(chart.labels[i], tx, ty);
     }
@@ -82,7 +83,7 @@ function drawBar(ctx: CanvasRenderingContext2D, chart: AnalyticChart, W: number,
   });
   if (chart.refLine) {
     const lineY = pad.top + ph - (chart.refLine.value / chart.refLine.max) * ph;
-    ctx.strokeStyle = "#f59e0b";
+    ctx.strokeStyle = c.orange;
     ctx.lineWidth = 1.5;
     ctx.setLineDash([5, 4]);
     ctx.beginPath();
@@ -90,27 +91,27 @@ function drawBar(ctx: CanvasRenderingContext2D, chart: AnalyticChart, W: number,
     ctx.lineTo(pad.left + pw, lineY);
     ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle = "#f59e0b";
+    ctx.fillStyle = c.orange;
     ctx.font = "bold 10px 'DM Sans',sans-serif";
     ctx.textAlign = "right";
     ctx.fillText(chart.refLine.label, pad.left + pw - 4, lineY - 4);
   }
   if (chart.axisTitle) {
-    ctx.fillStyle = "#1a1a2e";
+    ctx.fillStyle = c.ink;
     ctx.font = "bold 12px 'DM Sans',sans-serif";
     ctx.textAlign = "center";
     ctx.fillText(chart.axisTitle, W / 2, 18);
   }
 }
 
-function drawLine(ctx: CanvasRenderingContext2D, chart: AnalyticChart, W: number, H: number) {
+function drawLine(ctx: CanvasRenderingContext2D, chart: AnalyticChart, W: number, H: number, c: CouleursCharte) {
   const pad = { top: 40, right: 20, bottom: 40, left: 42 };
   const pw = W - pad.left - pad.right;
   const ph = H - pad.top - pad.bottom;
   const maxV = Math.max(...chart.values, 1);
   const n = chart.values.length;
   const gap = pw / n;
-  ctx.strokeStyle = "#e5e7eb";
+  ctx.strokeStyle = c.border;
   ctx.lineWidth = 1;
   for (let i = 0; i <= 4; i++) {
     const y = pad.top + i * (ph / 4);
@@ -118,7 +119,7 @@ function drawLine(ctx: CanvasRenderingContext2D, chart: AnalyticChart, W: number
     ctx.moveTo(pad.left, y);
     ctx.lineTo(pad.left + pw, y);
     ctx.stroke();
-    ctx.fillStyle = "#9ca3af";
+    ctx.fillStyle = c.muted;
     ctx.font = "10px 'DM Sans',sans-serif";
     ctx.textAlign = "right";
     ctx.fillText(String(Math.round(maxV * (1 - i / 4))), pad.left - 5, y + 4);
@@ -161,7 +162,7 @@ function drawLine(ctx: CanvasRenderingContext2D, chart: AnalyticChart, W: number
     ctx.strokeStyle = chart.colors[0];
     ctx.lineWidth = 2;
     ctx.stroke();
-    ctx.fillStyle = "#6b7280";
+    ctx.fillStyle = c.muted;
     ctx.font = "9px 'DM Sans',sans-serif";
     ctx.textAlign = "center";
     ctx.fillText(chart.labels[i], x, pad.top + ph + 14);
@@ -172,14 +173,14 @@ function drawLine(ctx: CanvasRenderingContext2D, chart: AnalyticChart, W: number
     }
   });
   if (chart.axisTitle) {
-    ctx.fillStyle = "#1a1a2e";
+    ctx.fillStyle = c.ink;
     ctx.font = "bold 12px 'DM Sans',sans-serif";
     ctx.textAlign = "center";
     ctx.fillText(chart.axisTitle, W / 2, 20);
   }
 }
 
-function drawDonut(ctx: CanvasRenderingContext2D, chart: AnalyticChart, W: number, H: number) {
+function drawDonut(ctx: CanvasRenderingContext2D, chart: AnalyticChart, W: number, H: number, c: CouleursCharte) {
   const total = chart.values.reduce((a, b) => a + b, 0) || 1;
   const cx = W / 2;
   const cy = H / 2 - 10;
@@ -212,19 +213,19 @@ function drawDonut(ctx: CanvasRenderingContext2D, chart: AnalyticChart, W: numbe
   ctx.arc(cx, cy, R * 0.45, 0, Math.PI * 2);
   ctx.fillStyle = "#fff";
   ctx.fill();
-  ctx.fillStyle = "#1a1a2e";
+  ctx.fillStyle = c.ink;
   ctx.font = "bold 14px 'DM Sans',sans-serif";
   ctx.textAlign = "center";
   ctx.fillText(String(total), cx, cy + 4);
   ctx.font = "10px 'DM Sans',sans-serif";
-  ctx.fillStyle = "#9ca3af";
+  ctx.fillStyle = c.muted;
   ctx.fillText("dossiers", cx, cy + 18);
   const legY = H - 24;
   chart.labels.forEach((l, i) => {
     const lx = 16 + i * (W / chart.labels.length);
     ctx.fillStyle = chart.colors[i];
     ctx.fillRect(lx, legY, 10, 10);
-    ctx.fillStyle = "#6b7280";
+    ctx.fillStyle = c.muted;
     ctx.font = "9px 'DM Sans',sans-serif";
     ctx.textAlign = "left";
     ctx.fillText(l.length > 10 ? l.slice(0, 9) + "…" : l, lx + 13, legY + 9);
@@ -253,6 +254,7 @@ export function AnalyticsSearchPanel() {
   const [period, setPeriod] = useState<number | "all">("all");
   const [active, setActive] = useState<AnalyticType | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const couleurs = useCouleursCharte();
 
   const cohort = useMemo(
     () => filterByPeriod(allPatients, period),
@@ -280,10 +282,10 @@ export function AnalyticsSearchPanel() {
     if (!ctx) return;
     ctx.scale(dpr, dpr);
     ctx.clearRect(0, 0, W, H);
-    if (result.chart.kind === "bar") drawBar(ctx, result.chart, W, H);
-    else if (result.chart.kind === "line") drawLine(ctx, result.chart, W, H);
-    else drawDonut(ctx, result.chart, W, H);
-  }, [result]);
+    if (result.chart.kind === "bar") drawBar(ctx, result.chart, W, H, couleurs);
+    else if (result.chart.kind === "line") drawLine(ctx, result.chart, W, H, couleurs);
+    else drawDonut(ctx, result.chart, W, H, couleurs);
+  }, [result, couleurs]);
 
   const onSearch = (v: string) => {
     setQuery(v);
@@ -396,7 +398,7 @@ export function AnalyticsSearchPanel() {
               <button
                 type="button"
                 onClick={exportJson}
-                className="rounded-lg bg-[#374151] px-2.5 py-1 text-[11px] font-semibold text-white"
+                className="rounded-lg bg-[var(--teal-deep)] px-2.5 py-1 text-[11px] font-semibold text-white"
               >
                 {"{ } JSON"}
               </button>

@@ -173,7 +173,7 @@ export function CrOpModal({
         className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl bg-[var(--surface,#fff)] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between bg-gradient-to-r from-[#0d4f4f] to-[#1a9a9a] px-5 py-4">
+        <div className="flex items-center justify-between bg-gradient-to-r from-[var(--teal-deep)] to-[var(--teal-light)] px-5 py-4">
           <div>
             <h2 className="font-display text-lg font-bold text-white">
               Compte-Rendu Opératoire

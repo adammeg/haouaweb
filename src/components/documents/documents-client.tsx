@@ -135,7 +135,7 @@ export function DocumentsClient({
               <span className="truncate font-medium">{d.name}</span>
               <button
                 type="button"
-                className="text-red-600"
+                className="text-[var(--danger-texte)]"
                 onClick={() => deleteDocument(d.id)}
               >
                 ×

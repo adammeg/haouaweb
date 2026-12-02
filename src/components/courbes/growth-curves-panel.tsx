@@ -408,10 +408,10 @@ export function GrowthCurvesPanel({
               return (
                 <div key={key} className="growth-dash-card">
                   <div className="dash-label">{meta.shortLabel}</div>
-                  <div className="dash-value" style={{ color: est?.color ?? "#9ca3af" }}>
+                  <div className="dash-value" style={{ color: est?.color ?? "var(--muted)" }}>
                     {est ? `P${est.percentile}` : "—"}
                   </div>
-                  <div className="dash-pct" style={{ color: est?.color ?? "#9ca3af" }}>
+                  <div className="dash-pct" style={{ color: est?.color ?? "var(--muted)" }}>
                     {est ? est.icon + " " + est.label.split("(")[0].trim() : "Non mesuré"}
                   </div>
                 </div>

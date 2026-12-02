@@ -43,7 +43,7 @@ function RciuGrowthChart({ result }: { result: RCIUFullResult }) {
         <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
           Courbe de croissance — {result.sa} SA
         </p>
-        <div className="relative h-12 overflow-hidden rounded-lg bg-gray-100">
+        <div className="relative h-12 overflow-hidden rounded-lg bg-[var(--cream-dark)]">
           <div
             className="absolute bottom-0 top-0 w-0.5 rounded"
             style={{ left: `${result.pfeMarkerPct}%`, background: color }}
@@ -80,7 +80,7 @@ function RciuGrowthChart({ result }: { result: RCIUFullResult }) {
               <span className="text-[var(--ink)]">{d.label}</span>
               <span
                 className="font-semibold"
-                style={{ color: d.ok ? "#16a34a" : "#dc2626" }}
+                style={{ color: d.ok ? "var(--succes-texte)" : "var(--danger-texte)" }}
               >
                 {d.text}
               </span>

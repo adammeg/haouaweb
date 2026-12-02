@@ -836,7 +836,7 @@ export function PartogramPanel({
                         <td>
                           <button
                             type="button"
-                            className="parto-no-print text-red-600"
+                            className="parto-no-print text-[var(--danger-texte)]"
                             onClick={() => removePoint(p.id ?? p.recordedAt)}
                             aria-label="Supprimer l'observation"
                             title="Supprimer"
@@ -882,7 +882,7 @@ export function PartogramPanel({
                     </button>
                     <button
                       type="button"
-                      className="text-xs text-red-600"
+                      className="text-xs text-[var(--danger-texte)]"
                       onClick={async () => {
                         if (await confirmer("Supprimer ce partogramme enregistré ?", { titre: "Supprimer le partogramme", libelleOk: "Supprimer", danger: true })) deletePartogram(s.id);
                       }}

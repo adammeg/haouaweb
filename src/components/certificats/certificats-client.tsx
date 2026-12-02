@@ -149,7 +149,7 @@ export function CertificatsClient({
               </button>
               <button
                 type="button"
-                className="text-xs text-red-600"
+                className="text-xs text-[var(--danger-texte)]"
                 onClick={() => deleteCertificate(c.id)}
               >
                 Supprimer

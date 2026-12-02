@@ -248,7 +248,7 @@ export function RappelModal({
           </div>
 
           {error ? (
-            <p className="rounded-md bg-[#fef2f2] px-3 py-2 text-[12px] font-semibold text-[#b91c1c]">
+            <p className="rounded-md bg-[var(--danger-fond)] px-3 py-2 text-[12px] font-semibold text-[var(--danger-texte)]">
               {error}
             </p>
           ) : null}

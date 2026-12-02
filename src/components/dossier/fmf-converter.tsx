@@ -65,10 +65,10 @@ export function FmfConverterPanel({
       <span
         className={`mt-1 inline-block rounded-full px-2 py-0.5 text-xs font-bold ${
           r.level === "high"
-            ? "bg-red-100 text-red-800"
+            ? "bg-[var(--danger-fond)] text-[var(--danger-texte-fort)]"
             : r.level === "low"
-              ? "bg-amber-100 text-amber-900"
-              : "bg-green-100 text-green-800"
+              ? "bg-[var(--alerte-fond)] text-[var(--alerte-texte-fort)]"
+              : "bg-[var(--succes-fond)] text-[var(--succes-texte-fort)]"
         }`}
       >
         {r.label}

@@ -81,7 +81,7 @@ export function NewPatientModal({ open, onClose }: Props) {
 
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
           <label className="block text-xs font-semibold text-[var(--ink)]">
-            Nom <span className="text-red-600">*</span>
+            Nom <span className="text-[var(--danger-texte)]">*</span>
             <input
               className="hawae-input mt-1 w-full"
               value={nom}
@@ -91,7 +91,7 @@ export function NewPatientModal({ open, onClose }: Props) {
             />
           </label>
           <label className="block text-xs font-semibold text-[var(--ink)]">
-            Prénom <span className="text-red-600">*</span>
+            Prénom <span className="text-[var(--danger-texte)]">*</span>
             <input
               className="hawae-input mt-1 w-full"
               value={prenom}

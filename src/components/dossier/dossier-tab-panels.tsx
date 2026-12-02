@@ -111,7 +111,7 @@ export function DossierHistoriqueTab({
               </button>
               <button
                 type="button"
-                className="rounded-lg px-3 py-1 text-xs text-red-600"
+                className="rounded-lg px-3 py-1 text-xs text-[var(--danger-texte)]"
                 onClick={async () => {
                   if (await confirmer("Supprimer cette consultation ?", { titre: "Supprimer la consultation", libelleOk: "Supprimer", danger: true })) {
                     onDelete(c.id);

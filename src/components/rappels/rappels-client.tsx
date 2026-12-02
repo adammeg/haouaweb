@@ -193,9 +193,9 @@ export function RappelsClient() {
         id="rapp-stats"
       >
         <StatItem val={stats.total} label="Total" color="var(--teal)" />
-        <StatItem val={stats.a_rappeler} label="À rappeler" color="#f59e0b" />
-        <StatItem val={stats.confirme} label="Confirmés" color="#10b981" />
-        <StatItem val={stats.non_joint} label="Non joint" color="#6b7280" />
+        <StatItem val={stats.a_rappeler} label="À rappeler" color="var(--alerte-texte)" />
+        <StatItem val={stats.confirme} label="Confirmés" color="var(--succes-texte)" />
+        <StatItem val={stats.non_joint} label="Non joint" color="var(--muted)" />
       </section>
 
       <div className="grid gap-5 lg:grid-cols-2">
@@ -264,14 +264,14 @@ export function RappelsClient() {
                     <button
                       type="button"
                       onClick={() => doneRappel(r.id)}
-                      className="rounded-md bg-[#dcfce7] px-3 py-1 text-[11px] font-bold text-[#166534] hover:bg-[#bbf7d0]"
+                      className="rounded-md bg-[var(--succes-fond)] px-3 py-1 text-[11px] font-bold text-[var(--succes-texte-fort)] hover:bg-[var(--succes-bord)]"
                     >
                       Fait
                     </button>
                     <button
                       type="button"
                       onClick={() => deleteRappel(r.id)}
-                      className="rounded-md bg-[#fee2e2] px-3 py-1 text-[11px] font-bold text-[#b91c1c] hover:bg-[#fecaca]"
+                      className="rounded-md bg-[var(--danger-fond)] px-3 py-1 text-[11px] font-bold text-[var(--danger-texte)] hover:bg-[var(--danger-bord)]"
                       aria-label="Supprimer le rappel"
                       title="Supprimer"
                     >
@@ -366,7 +366,7 @@ function RdvCard({
   onAction: (rdvId: string, action: RappelContactAction) => void;
 }) {
   const statut: RdvStatut = rdv.statut ?? "a_rappeler";
-  const typeColor = RDV_COLORS[rdv.type] ?? "#6b7280";
+  const typeColor = RDV_COLORS[rdv.type] ?? "var(--muted)";
   const typeLabel = RDV_LABELS[rdv.type] ?? rdv.type;
   const isAnnule = statut === "annule";
 
@@ -476,10 +476,10 @@ function HistList({
     return <p className="rapp-empty">Aucun contact enregistré</p>;
   }
   const labels: Record<RappelContactAction, { label: string; color: string }> = {
-    confirme: { label: "RDV confirmé", color: "#10b981" },
-    non_joint: { label: "Non joint", color: "#6b7280" },
-    annule: { label: "RDV annulé", color: "#ef4444" },
-    a_rappeler: { label: "À rappeler", color: "#f59e0b" },
+    confirme: { label: "RDV confirmé", color: "var(--succes-texte)" },
+    non_joint: { label: "Non joint", color: "var(--muted)" },
+    annule: { label: "RDV annulé", color: "var(--danger-texte)" },
+    a_rappeler: { label: "À rappeler", color: "var(--alerte-texte)" },
   };
   return (
     <ul className="mt-3 space-y-2" id="rapp-hist-list">

@@ -312,7 +312,7 @@ export function OrdonnanceModal({
                   />
                   <button
                     type="button"
-                    className="lg:col-span-1 text-xs text-red-500"
+                    className="lg:col-span-1 text-xs text-[var(--danger-texte)]"
                     onClick={() => removeLine(l.id)}
                     aria-label="Retirer la ligne"
                     title="Retirer"
