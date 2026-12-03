@@ -39,16 +39,16 @@ function defaultConclusion(d: ReturnType<typeof collectT2FromSnapshot>): string 
   const { check } = d;
   if (check.anomalies.length) {
     return (
-      "Examen morphologique a " +
+      "Examen morphologique à " +
       d.ag_sa +
       " objectivant : " +
       check.anomalies.join(", ") +
-      ". Avis en medecine foetale recommande."
+      ". Avis en médecine fœtale recommandé."
     );
   }
   if (check.warnings.length) {
     return (
-      "Examen a " +
+      "Examen à " +
       d.ag_sa +
       " globalement rassurant. Vigilance : " +
       check.warnings.join(", ") +
@@ -56,9 +56,9 @@ function defaultConclusion(d: ReturnType<typeof collectT2FromSnapshot>): string 
     );
   }
   return (
-    "Examen morphologique a " +
+    "Examen morphologique à " +
     d.ag_sa +
-    " dans les limites de la normale. Aucune anomalie structurelle identifiee."
+    " dans les limites de la normale. Aucune anomalie structurelle identifiée."
   );
 }
 
@@ -69,7 +69,8 @@ export async function generateT2MorphoPdf(
 ): Promise<void> {
   const d = collectT2FromSnapshot(draft, doctorName);
   if (iaText) d.ia_conclusion = iaText;
-  const agNum = parseFloat(d.ag) || 22;
+  // Percentiles du schéma avec l'âge gestationnel saisi pour l'écho seulement, comme le tableau et les alertes.
+  const agNum = parseFloat(String(draft.t2_ag ?? "").replace(",", "."));
   const svgStr = buildFetusSvgString(d, d.check, agNum);
   const png = await svgToPngDataUri(svgStr);
 
@@ -80,7 +81,7 @@ export async function generateT2MorphoPdf(
   header.style.cssText =
     "padding:20px 24px;background:linear-gradient(135deg,#0a5c5c,#0d7a7a);color:#fff;font-family:Arial,sans-serif";
   const h1 = document.createElement("h1");
-  h1.textContent = "Compte-rendu echographie morphologique T2";
+  h1.textContent = "Compte rendu d'échographie morphologique T2";
   h1.style.cssText = "margin:0;font-size:18px";
   const sub = document.createElement("p");
   sub.textContent = d.pat + " \u00b7 " + d.ag_sa + " \u00b7 " + d.date;
@@ -88,7 +89,10 @@ export async function generateT2MorphoPdf(
   header.appendChild(h1);
   header.appendChild(sub);
   const op = document.createElement("p");
-  op.textContent = "Operateur : " + d.operateur + " \u00b7 " + d.machine;
+  // Seulement les éléments renseignés (« Opérateur : Médecin · — » auparavant).
+  op.textContent = [d.operateur ? "Opérateur : " + d.operateur : "", d.machine && d.machine !== "\u2014" ? "Appareil : " + d.machine : ""]
+    .filter(Boolean)
+    .join(" \u00b7 ");
   op.style.cssText = "margin:4px 0 0;font-size:11px;opacity:.75";
   header.appendChild(op);
   root.appendChild(header);
@@ -112,16 +116,19 @@ export async function generateT2MorphoPdf(
   const statusBox = document.createElement("div");
   const hasA = d.check.anomalies.length > 0;
   const hasW = d.check.warnings.length > 0;
+  // Même seuil que le schéma (« Col court (< 25 mm) ») : l'encadré ne dit plus « Morphologie normale » sans le signaler.
+  const colN = parseFloat(String(d.col).replace(",", "."));
+  const colCourt = Number.isFinite(colN) && colN < 25 && !d.check.warnings.some((w) => /col/i.test(w));
   statusBox.style.cssText =
     "margin:0 0 16px;padding:12px;border-radius:8px;font-size:12px;font-weight:600";
   if (hasA) {
     statusBox.style.background = "#fee2e2";
     statusBox.style.color = "#991b1b";
     statusBox.textContent = "ANOMALIE(S) : " + d.check.anomalies.join(" \u00b7 ");
-  } else if (hasW) {
+  } else if (hasW || colCourt) {
     statusBox.style.background = "#fef9c3";
     statusBox.style.color = "#92400e";
-    statusBox.textContent = "Vigilance : " + d.check.warnings.join(" \u00b7 ");
+    statusBox.textContent = "Vigilance : " + [...d.check.warnings, ...(colCourt ? ["col court (< 25 mm)"] : [])].join(" \u00b7 ");
   } else {
     statusBox.style.background = "#f0fdf4";
     statusBox.style.color = "#166534";
@@ -129,7 +136,16 @@ export async function generateT2MorphoPdf(
   }
   body.appendChild(statusBox);
 
-  appendPdfSection(body, "Biometrie (Salomon 2011)", [
+  // Sans âge gestationnel, pas de percentile : les mesures saisies sont tout de même imprimées.
+  const mesures = [
+    { label: "BIP", value: d.bip ? d.bip + " mm" : "" },
+    { label: "PC", value: d.pc ? d.pc + " mm" : "" },
+    { label: "CA", value: d.ca ? d.ca + " mm" : "" },
+    { label: "LF", value: d.lf ? d.lf + " mm" : "" },
+    { label: "PFE", value: d.pfe ? d.pfe + " g" : "" },
+  ].filter((m) => m.value);
+  appendPdfSection(body, pcts.length ? "Biométrie (Salomon 2011)" : "Biométrie (percentiles : âge gestationnel non saisi)", [
+    ...(pcts.length ? [] : mesures),
     ...pcts.map((r) => ({
       label: r.label,
       value: r.value
@@ -148,12 +164,12 @@ export async function generateT2MorphoPdf(
     },
     { label: "Atrium", value: d.atrium ? d.atrium + " mm" : "\u2014" },
     {
-      label: "Profil / Levres",
+      label: "Profil / Lèvres",
       value: lbl(d.profil) + " / " + lbl(d.levres),
     },
   ]);
 
-  appendPdfSection(body, "Coeur et thoraco-abdominal", [
+  appendPdfSection(body, "Cœur et thoraco-abdominal", [
     {
       label: "Situs / 4 cav / VEJ / 3VT",
       value: [d.situs, d.q4cav, d.vej, d.q3vt].map(lbl).join(" \u00b7 "),
@@ -167,7 +183,7 @@ export async function generateT2MorphoPdf(
       value: lbl(d.poumons) + " / " + lbl(d.estomac),
     },
     {
-      label: "Paroi / Reins / Pyelon",
+      label: "Paroi / Reins / Pyélon",
       value:
         lbl(d.paroi) + " / " + lbl(d.reins) + " / " + (d.pyelon || "\u2014"),
     },
@@ -195,7 +211,7 @@ export async function generateT2MorphoPdf(
         " / " +
         (d.ip_acm || "\u2014"),
     },
-    { label: "UtA G/D", value: d.uta_g + " / " + d.uta_d },
+    { label: "UtA G/D", value: (d.uta_g || "\u2014") + " / " + (d.uta_d || "\u2014") },
     {
       label: "CPR",
       value:

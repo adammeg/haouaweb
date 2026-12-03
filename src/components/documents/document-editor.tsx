@@ -9,7 +9,9 @@ import {
   buildDocumentContext,
   defaultFieldsForTemplate,
 } from "@/lib/documents/build-context";
-import { addDays, computeDpaFromDdr } from "@/lib/documents/smart-fields";
+import { addDays, computeDpaFromDdr, formatGaFromDdr } from "@/lib/documents/smart-fields";
+import { STYLE_FONDS_IMPRIMES } from "@/lib/print/document-commun";
+import { dossierDisplayName } from "@/lib/dossier/patient-meta";
 import { usePractitionerStore } from "@/stores/practitioner-store";
 import { useModulesStore } from "@/stores/modules-store";
 import "@/styles/documents.css";
@@ -70,6 +72,9 @@ export function DocumentEditor({
       if (id === "gro_ddr" && !next.gro_dpa) {
         next.gro_dpa = computeDpaFromDdr(value);
       }
+      if (id === "gro_ddr" && !next.gro_sa) {
+        next.gro_sa = formatGaFromDdr(value).replace(/\s*SA.*/, "").trim();
+      }
       return next;
     });
   }, []);
@@ -88,8 +93,7 @@ export function DocumentEditor({
       category: template.category,
       title: template.title,
       patientId: draft?.id,
-      patientName: buildDocumentContext(fields, docNumber, profile, draft).patient
-        .fullName,
+      patientName: draft ? dossierDisplayName(draft) : fields.patient_nom?.trim() || "",
       fields: { ...fields },
       renderedHtml,
       createdAt: new Date().toISOString(),
@@ -121,7 +125,7 @@ export function DocumentEditor({
     const w = window.open("", "_blank");
     if (!w) return;
     w.document.write(`<!DOCTYPE html><html><head><title>${template.title}</title>
-      <style>body{margin:0;font-family:Georgia,serif} @page{margin:12mm}</style></head><body>
+      <style>${STYLE_FONDS_IMPRIMES} body{margin:0;font-family:Georgia,serif} @page{margin:12mm}</style></head><body>
       ${renderedHtml}
       <script>window.onload=function(){window.print()}</script></body></html>`);
     w.document.close();
@@ -144,6 +148,17 @@ export function DocumentEditor({
 
       <div className="doc-editor-layout">
         <div className="doc-form-panel doc-no-print">
+          {!draft ? (
+            <div className="doc-field doc-field-full">
+              <label htmlFor="doc-patient-nom">Patiente</label>
+              <input
+                id="doc-patient-nom"
+                value={fields.patient_nom ?? ""}
+                placeholder="Prénom et nom (laisser vide pour compléter à la main)"
+                onChange={(e) => patch("patient_nom", e.target.value)}
+              />
+            </div>
+          ) : null}
           <RenderFields template={template} fields={fields} onPatch={patch} />
           <div className="doc-actions">
             <button type="button" className="doc-btn doc-btn-primary" onClick={printDoc}>

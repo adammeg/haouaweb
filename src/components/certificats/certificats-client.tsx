@@ -14,6 +14,8 @@ import {
   createHiddenPrintRoot,
   exportElementToPdf,
 } from "@/lib/pdf/html2pdf-export";
+import { appendEnTetePraticien, appendSignature } from "@/lib/print/document-commun";
+import { usePractitionerStore } from "@/stores/practitioner-store";
 
 const TYPES: CertificateType[] = [
   "arret_travail",
@@ -43,6 +45,9 @@ export function CertificatsClient({
 
   async function exportPdf(cert: CertificateDraft) {
     const root = createHiddenPrintRoot("hawae-cert-pdf");
+    // En-tête du praticien, puis lieu, date, signature et cachet (vérification des documents du 03/12/2026).
+    const praticien = usePractitionerStore.getState().profile;
+    appendEnTetePraticien(root, praticien);
     const header = document.createElement("header");
     header.style.cssText = "padding:24px;background:#0a5c5c;color:#fff";
     const h1 = document.createElement("h1");
@@ -60,6 +65,7 @@ export function CertificatsClient({
     p.textContent = cert.body;
     main.appendChild(p);
     root.appendChild(main);
+    appendSignature(root, praticien, new Date(cert.createdAt || Date.now()));
     await exportElementToPdf(root, {
       filename: "certificat-" + cert.patientName.replace(/\s+/g, "-") + ".pdf",
     });

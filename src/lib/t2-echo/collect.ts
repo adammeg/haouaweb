@@ -61,7 +61,9 @@ export function collectT2FromSnapshot(
   doctorName?: string,
 ): T2Collected {
   const ageY = patientAgeYears(draft.ddn);
-  const ag = draft.t2_ag || draft.o_terme || "22";
+  // Plus de « 22 » supposé par défaut (vérification des documents du 03/12/2026) : un âge inventé s'imprimait dans
+  // l'en-tête du compte rendu et servait aux percentiles du schéma.
+  const ag = draft.t2_ag || draft.o_terme || "";
   const dt = draft.t2_date
     ? new Date(draft.t2_date + "T12:00:00").toLocaleDateString("fr-FR")
     : new Date().toLocaleDateString("fr-FR");
@@ -70,7 +72,8 @@ export function collectT2FromSnapshot(
     pat: getPatientDisplayName(draft),
     age: ageY != null ? ageY + " ans" : "—",
     ag,
-    ag_sa: ag ? ag + " SA" : "—",
+    // « 30 SA + 2j » contient déjà « SA » : ne pas le doubler.
+    ag_sa: ag ? (/SA/i.test(ag) ? ag : ag + " SA") : "—",
     date: dt,
     operateur: draft.t2_operateur || doctorName || "Dr Médecin",
     machine: draft.t2_machine || "—",
@@ -121,9 +124,10 @@ export function collectT2FromSnapshot(
 }
 
 export function buildT2IaPrompt(d: T2Collected): string {
-  const agNum = parseFloat(d.ag) || 22;
+  // Pas d'âge supposé (22 SA auparavant) : sans âge gestationnel, pas de percentile transmis.
+  const agNum = parseFloat(d.ag);
   function ps(val: string, k: "bip" | "pc" | "ca" | "lf" | "pfe"): string {
-    if (!val) return "";
+    if (!val || !Number.isFinite(agNum)) return "";
     const ref = computeBiometryPercentile(k, agNum, parseFloat(val));
     return ref ? " (" + ref.result.txt + " pct)" : "";
   }

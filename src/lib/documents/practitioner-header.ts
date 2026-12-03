@@ -93,9 +93,10 @@ function formatDateFr(iso: string): string {
   });
 }
 
+/** Échappement sans doubler une entité déjà présente : le contexte des documents est échappé en amont (03/12/2026). */
 function escapeHtml(s: string): string {
   return s
-    .replace(/&/g, "&amp;")
+    .replace(/&(?!amp;|lt;|gt;|quot;|#\d+;)/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");

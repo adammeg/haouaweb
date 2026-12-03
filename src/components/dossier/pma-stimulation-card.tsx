@@ -18,6 +18,8 @@ import {
   retirerMonitorage,
   signerConsentements,
 } from "@/lib/workflow/pma-stimulation";
+import { usePractitionerStore } from "@/stores/practitioner-store";
+import { dateCourteFr, dateFr, enTetePraticienHtml, STYLE_FONDS_IMPRIMES } from "@/lib/print/document-commun";
 
 const today = () => new Date().toISOString().slice(0, 10);
 const frDate = (d: string) => {
@@ -87,12 +89,16 @@ export function PmaStimulationCard({ draft }: { draft: PatientSnapshot }) {
   const imprimer = () => {
     const w = window.open("", "_blank");
     if (!w) return;
+    // Vérification des documents du 03/12/2026 : dates en français, en-tête du centre, date d'édition, fonds
+    // imprimés ; la consigne porte sur l'heure du déclenchement, seule heure du plan.
+    const praticien = usePractitionerStore.getState().profile;
     w.document.write(`<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Plan d'injections</title>
-<style>body{font-family:system-ui,sans-serif;margin:24px;color:#111}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:6px 8px;text-align:left}h1{font-size:18px}</style></head><body>
-<h1>Plan d'injections : ${esc(getPatientDisplayName(draft))}</h1><p>Cycle ouvert le ${esc(frDate(c.ouvertLe))}${c.protocole ? ` · ${esc(c.protocole)}` : ""}</p>
+<style>${STYLE_FONDS_IMPRIMES}@page{size:A4;margin:14mm}body{font-family:system-ui,sans-serif;margin:24px;color:#111}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:6px 8px;text-align:left}h1{font-size:18px}@media print{body{margin:0}}</style></head><body>
+${enTetePraticienHtml(praticien)}
+<h1>Plan d'injections : ${esc(getPatientDisplayName(draft))}</h1><p>Cycle ouvert le ${esc(dateFr(c.ouvertLe))}${c.protocole ? ` · ${esc(c.protocole)}` : ""} · édité le ${esc(dateFr(new Date()))}</p>
 <table><thead><tr><th>Date</th><th>Produit</th><th>Dose</th></tr></thead><tbody>
-${plan.map((l) => `<tr><td>${esc(l.date)}</td><td>${esc(l.produit)}</td><td>${esc(l.dose)}</td></tr>`).join("")}
-</tbody></table><p>Respectez les heures indiquées. En cas de doute, appelez le centre.</p></body></html>`);
+${plan.map((l) => `<tr><td>${esc(dateCourteFr(l.date.replace(" à ", "T")))}</td><td>${esc(l.produit)}</td><td>${esc(l.dose)}</td></tr>`).join("")}
+</tbody></table><p>Faites l'injection de déclenchement à l'heure exacte indiquée. En cas de doute, appelez le centre${praticien.telephone ? ` au ${esc(praticien.telephone)}` : ""}.</p></body></html>`);
     w.document.close();
     w.print();
   };

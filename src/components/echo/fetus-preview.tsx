@@ -14,7 +14,8 @@ export function FetusPreview({
 }) {
   const dataUrl = useMemo(() => {
     const d = collectT2FromSnapshot(draft, doctorName);
-    const agNum = parseFloat(d.ag) || 22;
+    // Même règle que le compte rendu : percentiles seulement avec l'âge gestationnel saisi pour l'écho.
+    const agNum = parseFloat(String(draft.t2_ag ?? "").replace(",", "."));
     const svg = buildFetusSvgString(d, d.check, agNum);
     return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   }, [draft, doctorName]);

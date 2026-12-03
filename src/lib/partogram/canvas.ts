@@ -127,6 +127,20 @@ function drawZoneA(
   }
 }
 
+/**
+ * Titre de zone posé dans la zone, sur un fond clair (vérification des documents du 03/12/2026) : placé dans
+ * l'espace de 6 px entre deux zones, il était recouvert par les durées des contractions et les graduations.
+ */
+function titreZone(ctx: CanvasRenderingContext2D, texte: string, x: number, y: number) {
+  ctx.font = "bold 9px Inter, system-ui, sans-serif";
+  ctx.textAlign = "left";
+  const w = ctx.measureText(texte).width;
+  ctx.fillStyle = "rgba(255,255,255,0.9)";
+  ctx.fillRect(x - 2, y - 9, w + 4, 12);
+  ctx.fillStyle = "#111827";
+  ctx.fillText(texte, x, y);
+}
+
 function drawZoneB(
   ctx: CanvasRenderingContext2D,
   ml: number,
@@ -138,10 +152,6 @@ function drawZoneB(
   ctx.fillRect(ml, yB, gW, hB);
   ctx.strokeStyle = "#d1d5db";
   ctx.strokeRect(ml, yB, gW, hB);
-  ctx.fillStyle = "#111827";
-  ctx.font = "bold 9px Inter, system-ui, sans-serif";
-  ctx.textAlign = "left";
-  ctx.fillText("Contractions utérines (/10 min)", ml + 2, yB - 4);
   for (let n = 0; n <= 5; n++) {
     const y = yB + hB - (n / 5) * hB;
     ctx.strokeStyle = "#ebebeb";
@@ -154,6 +164,7 @@ function drawZoneB(
     ctx.textAlign = "right";
     ctx.fillText(String(n), ml - 4, y + 3);
   }
+  titreZone(ctx, "Contractions utérines (/10 min)", ml + 4, yB + 11);
 }
 
 function drawZoneC(
@@ -170,10 +181,6 @@ function drawZoneC(
   ctx.fillRect(ml, yBCF(160), gW, yBCF(110) - yBCF(160));
   ctx.strokeStyle = "#d1d5db";
   ctx.strokeRect(ml, yC, gW, hC);
-  ctx.fillStyle = "#111827";
-  ctx.font = "bold 9px Inter, system-ui, sans-serif";
-  ctx.textAlign = "left";
-  ctx.fillText("BCF — rythme cardiaque fœtal (bpm)", ml + 2, yC - 4);
   [80, 110, 140, 160, 200].forEach((b) => {
     const y = yBCF(b);
     ctx.strokeStyle =
@@ -187,10 +194,11 @@ function drawZoneC(
     ctx.textAlign = "right";
     ctx.fillText(String(b), ml - 4, y + 3);
   });
-  ctx.fillStyle = "rgba(234,88,12,0.5)";
+  ctx.fillStyle = "rgba(234,88,12,0.6)";
   ctx.font = "7px Inter, system-ui, sans-serif";
-  ctx.textAlign = "left";
-  ctx.fillText("Zone normale 110–160", ml + 4, yBCF(155));
+  ctx.textAlign = "right";
+  ctx.fillText("Zone normale 110–160", ml + gW - 4, yBCF(155));
+  titreZone(ctx, "BCF — rythme cardiaque fœtal (bpm)", ml + 4, yC + 11);
 }
 
 function plotZoneA(
@@ -353,10 +361,11 @@ export function drawPartogramCanvas(
   const totalH = H - mt - mb;
   const hA = Math.round(totalH * 0.52);
   const hB = Math.round(totalH * 0.26);
-  const hC = totalH - hA - hB - 12;
+  // Espaces de 12 px entre zones : les durées des contractions s'y logent sans toucher la zone suivante.
+  const hC = totalH - hA - hB - 24;
   const yA = mt;
-  const yB = yA + hA + 6;
-  const yC = yB + hB + 6;
+  const yB = yA + hA + 12;
+  const yC = yB + hB + 12;
   const maxH = PARTO_MAX_HOURS;
 
   const xScale = (t: number) => ml + (t / maxH) * gW;

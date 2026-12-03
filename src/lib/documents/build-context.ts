@@ -14,6 +14,7 @@ import {
   genDossierNumber,
 } from "@/lib/documents/smart-fields";
 import { socleValue } from "@/lib/dossier/socle";
+import { escapeHtml } from "@/data/documents/template-helpers";
 
 export function buildPatientDocContext(
   draft?: PatientSnapshot | null,
@@ -60,10 +61,22 @@ export function buildDocumentContext(
   draft?: PatientSnapshot | null,
 ): DocumentRenderContext {
   const dr = practitionerHeaderInfo(practitioner);
+  const patient = buildPatientDocContext(draft);
+  // Sans dossier ouvert (page Certificats), le nom vient du champ « Patiente » de l'éditeur ; à défaut, une ligne
+  // pointillée à compléter à la main plutôt qu'un trou dans la phrase (vérification des documents du 03/12/2026).
+  if (!draft && fields.patient_nom?.trim()) {
+    patient.fullName = fields.patient_nom.trim();
+    patient.nom = fields.patient_nom.trim();
+  }
+  // Valeurs insérées telles quelles dans le HTML des modèles : échappées ici, une seule fois.
+  const sur = <T extends Record<string, string | undefined>>(o: T): T =>
+    Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeof v === "string" ? escapeHtml(v) : v])) as T;
+  const patientSur = sur(patient);
+  if (!patientSur.fullName) patientSur.fullName = "…………………………………";
   return {
     fields,
     docNumber,
-    practitioner: {
+    practitioner: sur({
       displayName: dr.displayName,
       titre: dr.titre,
       specialite: dr.specialite,
@@ -78,8 +91,8 @@ export function buildDocumentContext(
       logoBase64: dr.logoBase64,
       signatureBase64: dr.signatureBase64,
       tamponTexte: dr.tamponTexte,
-    },
-    patient: buildPatientDocContext(draft),
+    }),
+    patient: patientSur,
   };
 }
 

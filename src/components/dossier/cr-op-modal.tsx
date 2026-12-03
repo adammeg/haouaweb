@@ -10,6 +10,7 @@ import {
   type CrOpData,
 } from "@/lib/cr-op/cr-op-pdf";
 import { Baby, Hospital, Microscope, Scissors, Stethoscope, X, type LucideIcon } from "lucide-react";
+import { usePractitionerStore } from "@/stores/practitioner-store";
 
 type Props = {
   open: boolean;
@@ -157,7 +158,7 @@ export function CrOpModal({
       commentaire: common.commentaire,
       fields,
     };
-    printCrOpPdf(data);
+    printCrOpPdf(data, usePractitionerStore.getState().profile);
     onClose();
   };
 
@@ -166,7 +167,7 @@ export function CrOpModal({
 
   return (
     <div
-      className="fixed inset-0 z-[120] !m-0 flex items-center justify-center bg-black/40 p-4"
+      className="fixed inset-0 z-[500] !m-0 flex items-center justify-center bg-black/40 p-4"
       onClick={onClose}
     >
       <div

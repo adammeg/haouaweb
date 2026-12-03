@@ -30,12 +30,12 @@ export async function exportPartogramPdf(
   header.style.cssText =
     "padding:20px 24px;background:#0a5c5c;color:#fff;font-family:Arial,sans-serif";
   const h1 = document.createElement("h1");
-  h1.textContent = "PARTOGRAMME OMS";
+  h1.textContent = "Partogramme";
   h1.style.cssText = "margin:0;font-size:18px";
   const sub = document.createElement("p");
   sub.textContent =
     session.patientName +
-    " — Admission " +
+    " — admission le " +
     new Date(session.admissionAt).toLocaleString("fr-FR");
   sub.style.cssText = "margin:8px 0 0;font-size:12px";
   header.appendChild(h1);
@@ -46,17 +46,18 @@ export async function exportPartogramPdf(
   body.style.cssText = "padding:20px 24px;font-family:Arial,sans-serif;font-size:11px";
   root.appendChild(body);
 
-  appendPdfSection(body, "Resume", [
-    { label: "Duree travail", value: a.durationStr },
+  appendPdfSection(body, "Résumé", [
+    { label: "Durée du travail", value: a.durationStr },
     { label: "Phase", value: a.phase },
     { label: "Anomalies", value: String(a.anomalies.length) },
-    { label: "Decision", value: a.decision },
+    { label: "Décision", value: a.decision },
   ]);
 
   if (canvasPng) {
     const img = document.createElement("img");
     img.src = canvasPng;
-    img.style.cssText = "width:100%;max-width:700px;margin:12px 0";
+    // Hauteur limitée pour tenir sous le résumé en page 1 (A4 paysage) au lieu d'être renvoyé seul en page 2.
+    img.style.cssText = "display:block;width:auto;max-width:100%;max-height:112mm;margin:10px auto";
     body.appendChild(img);
   }
 
@@ -71,7 +72,7 @@ export async function exportPartogramPdf(
       .filter(Boolean)
       .join(" · "),
   }));
-  appendPdfSection(body, "Releves horaires", rows);
+  appendPdfSection(body, "Relevés horaires", rows);
 
   if (a.anomalies.length) {
     appendPdfSection(

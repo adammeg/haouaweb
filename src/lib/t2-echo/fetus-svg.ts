@@ -15,6 +15,8 @@ function num(v: string): number | null {
 
 function colorV(val: string, k: SalomonKey, agNum: number): string {
   if (!val) return "#9ca3af";
+  // Sans âge gestationnel saisi pour l'écho : pas de percentile, couleur neutre (ni « normal » ni « anormal »).
+  if (!Number.isFinite(agNum) || agNum <= 0) return "#64748b";
   const ref = interpSalomon(SALOMON_TABLES[k], agNum);
   const res = ref ? getPercentile(parseFloat(val), ref) : null;
   return res ? res.col : "#16a34a";
@@ -28,6 +30,7 @@ const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 
 function badgeT(val: string, k: SalomonKey, agNum: number, u: string): string {
   if (!val) return "ND";
+  if (!Number.isFinite(agNum) || agNum <= 0) return val + u;
   const ref = interpSalomon(SALOMON_TABLES[k], agNum);
   const res = ref ? getPercentile(parseFloat(val), ref) : null;
   // res.txt porte déjà le « e » (« 50e », « < 5e ») : ne pas le doubler.

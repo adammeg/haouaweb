@@ -6,10 +6,8 @@ import { ORDO_SUGGESTIONS, ORDO_TEMPLATES } from "@/data/ordo-catalog";
 import { MedicamentSearchInput } from "@/components/ordo/medicament-search-input";
 import type { OrdoLine, PatientSnapshot, Specialty } from "@/types/domain";
 import { getPatientDisplayName, patientAgeYears } from "@/lib/patient-utils";
-import {
-  practitionerHeaderInfo,
-  usePractitionerStore,
-} from "@/stores/practitioner-store";
+import { usePractitionerStore } from "@/stores/practitioner-store";
+import { blocSignatureHtml, enTetePraticienHtml, STYLE_FONDS_IMPRIMES } from "@/lib/print/document-commun";
 import { X } from "lucide-react";
 import { IconeEmoji } from "@/components/ui/icone-emoji";
 
@@ -147,35 +145,36 @@ export function OrdonnanceModal({
   function printOrdo() {
     const w = window.open("", "_blank");
     if (!w) return;
+    // Vérification des documents du 03/12/2026 : date, signature et cachet, n° d'ordre, nombre de boîtes,
+    // et fonds imprimés (l'en-tête blanc sur teal du tableau disparaissait sur papier).
     const rows = lines
       .filter((l) => l.dci.trim())
       .map(
         (l) =>
-          `<tr><td>${escapeHtml(l.dci)}</td><td>${escapeHtml(l.dose)}</td><td>${escapeHtml(l.posologie)}</td><td>${escapeHtml(l.duree)}</td></tr>`,
+          `<tr><td>${escapeHtml(l.dci)}</td><td>${escapeHtml(l.dose)}</td><td>${escapeHtml(l.posologie)}</td><td>${escapeHtml(l.duree)}</td><td class="qte">${l.boites ? escapeHtml(String(l.boites)) : ""}</td></tr>`,
       )
       .join("");
-    const dr = practitionerHeaderInfo(practitioner);
-    const drBlock = `<div style="border-bottom:2px solid #0a5c5c;padding-bottom:12px;margin-bottom:16px;font-size:11px">
-      <div style="font-family:Georgia,serif;font-size:15px;font-weight:700;color:#0a5c5c">${escapeHtml(dr.displayName)}</div>
-      <div>${escapeHtml(dr.specialite)}</div>
-      <div>${escapeHtml(dr.cabinet)}${dr.ville ? " — " + escapeHtml(dr.ville) : ""}${dr.telephone ? " — Tél. " + escapeHtml(dr.telephone) : ""}</div>
-    </div>`;
-    w.document.write(`<!DOCTYPE html><html><head><title>Ordonnance</title>
+    w.document.write(`<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><title>Ordonnance</title>
       <style>
-        body{font-family:Georgia,serif;padding:24px;max-width:720px;margin:0 auto;color:#1a2e2e;background:#fafaf8}
+        ${STYLE_FONDS_IMPRIMES}
+        @page{size:A4;margin:14mm}
+        body{font-family:Georgia,serif;padding:24px;max-width:720px;margin:0 auto;color:#1a2e2e;background:#fff}
         h1{font-size:16px;color:#0a5c5c;text-align:center;text-decoration:underline}
         table{width:100%;border-collapse:collapse;margin-top:16px;font-size:11px;font-family:Inter,system-ui,sans-serif}
-        th,td{border:1px solid #d4e8e8;padding:8px;text-align:left}
+        th,td{border:1px solid #d4e8e8;padding:8px;text-align:left;vertical-align:top}
         th{background:#0a5c5c;color:#fff}
+        td.qte,th.qte{text-align:center;width:56px}
         .meta{font-size:11px;color:#3d5c5c;margin-top:8px}
+        @media print{body{padding:0}}
       </style></head><body>
-      ${drBlock}
+      ${enTetePraticienHtml(practitioner)}
       <h1>Ordonnance</h1>
       <div class="meta">${escapeHtml(header)}</div>
       <p class="meta">Validité : ${escapeHtml(validite)}</p>
       ${note ? `<p>${escapeHtml(note)}</p>` : ""}
-      <table><thead><tr><th>Médicament</th><th>Dose</th><th>Posologie</th><th>Durée</th></tr></thead>
+      <table><thead><tr><th>Médicament</th><th>Dose</th><th>Posologie</th><th>Durée</th><th class="qte">Boîtes</th></tr></thead>
       <tbody>${rows}</tbody></table>
+      ${blocSignatureHtml(practitioner)}
       <script>window.onload=function(){window.print();}</script>
       </body></html>`);
     w.document.close();

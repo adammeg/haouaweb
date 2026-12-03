@@ -17,6 +17,7 @@ import { PatientBanner } from "@/components/dossier/patient-banner";
 import { DossierAlertsBar } from "@/components/dossier/dossier-alerts-bar";
 import { AnamneseTab } from "@/components/dossier/anamnese-tab";
 import { confirmer } from "@/components/ui/dialogue";
+import { usePractitionerStore } from "@/stores/practitioner-store";
 
 /**
  * Onglets et outils chargés à la demande (phase 4, incrément 7) : seule l'anamnèse, onglet d'ouverture, est dans le
@@ -141,7 +142,7 @@ export function DossierFormView({
 
   const exportPdf = useCallback(() => {
     setPdfBusy(true);
-    void import("@/lib/dossier/dossier-pdf").then((m) => m.generateDossierCompletPdf(draft)).finally(() => setPdfBusy(false));
+    void import("@/lib/dossier/dossier-pdf").then((m) => m.generateDossierCompletPdf(draft, usePractitionerStore.getState().profile)).finally(() => setPdfBusy(false));
   }, [draft]);
 
   const sendToWaiting = useCallback(() => {

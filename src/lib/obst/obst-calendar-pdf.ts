@@ -1,3 +1,5 @@
+import type { PractitionerProfile } from "@/types/practitioner";
+import { dateFr, enTetePraticienHtml, STYLE_FONDS_IMPRIMES } from "@/lib/print/document-commun";
 import type { CalTimelineEvent, ObstCalendarSummary } from "@/lib/obst/obst-calendar-config";
 import {
   CAL_TYPE_LABELS,
@@ -16,6 +18,9 @@ export function printObstCalendarPdf(
   patientName: string,
   summary: ObstCalendarSummary,
   events: CalTimelineEvent[],
+  praticien?: PractitionerProfile,
+  /** Groupe sanguin déjà connu : l'examen « Groupe sanguin (si inconnu) » n'est pas rappelé. */
+  groupeConnu = false,
 ): void {
   const fmt = formatCalDate;
   const daysLabel =
@@ -48,6 +53,7 @@ export function printObstCalendarPdf(
 
     let inner = "";
     for (const e of item.examens) {
+      if (groupeConnu && /^Groupe sanguin.*si inconnu/i.test(e)) continue;
       inner += '<div class="exam">• ' + esc(e) + "</div>";
     }
     for (const v of item.vaccins) {
@@ -57,14 +63,14 @@ export function printObstCalendarPdf(
         "</div>";
     }
     if (item.note) {
-      inner += '<div class="note">ℹ️ ' + esc(item.note) + "</div>";
+      inner += '<div class="note"><strong>Note :</strong> ' + esc(item.note) + "</div>";
     }
 
     parts.push(
       '<div class="' +
         cls +
         '"><strong>' +
-        esc(item.icon + " " + item.titre) +
+        esc(item.titre) +
         '</strong><br><span class="tag">' +
         esc(CAL_TYPE_LABELS[item.type]) +
         "</span> " +
@@ -104,7 +110,7 @@ export function printObstCalendarPdf(
 
   const html = [
     "<!DOCTYPE html><html><head><meta charset=\"UTF-8\"><title>Calendrier grossesse</title>",
-    "<style>body{font-family:Arial,sans-serif;font-size:12px;padding:20px}",
+    "<style>" + STYLE_FONDS_IMPRIMES + "@page{size:A4;margin:12mm}body{font-family:Arial,sans-serif;font-size:12px;padding:20px}.item{break-inside:avoid;page-break-inside:avoid}@media print{body{padding:0}}",
     "h1{color:#0a5a5a;font-size:16px}",
     ".resume{background:#0a5a5a;color:#fff;padding:12px;border-radius:8px;margin-bottom:16px;display:flex;gap:20px;flex-wrap:wrap}",
     ".resume>div{text-align:center;flex:1;min-width:100px}",
@@ -114,8 +120,9 @@ export function printObstCalendarPdf(
     ".tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:10px;font-weight:bold;color:#fff;background:#0a5a5a}",
     ".trim{font-weight:800;color:#0a5a5a;border-bottom:2px solid #0a5a5a;padding:10px 0 4px;margin:12px 0 8px}",
     "</style></head><body>",
+    praticien ? enTetePraticienHtml(praticien) : "",
     "<h1>Calendrier de suivi de grossesse</h1>",
-    "<p>Patiente : " + esc(patientName) + " · HawaeMD</p>",
+    "<p>Patiente : " + esc(patientName) + " · édité le " + esc(dateFr(new Date())) + "</p>",
     resumeClean,
     body,
     "</body></html>",

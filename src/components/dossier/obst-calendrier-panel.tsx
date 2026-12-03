@@ -15,6 +15,7 @@ import { printObstCalendarPdf } from "@/lib/obst/obst-calendar-pdf";
 import { AnaCard } from "@/components/dossier/anamnese-shared";
 import { Baby, CalendarDays } from "lucide-react";
 import { IconeEmoji } from "@/components/ui/icone-emoji";
+import { usePractitionerStore } from "@/stores/practitioner-store";
 
 type Props = {
   draft: PatientSnapshot;
@@ -144,7 +145,7 @@ export function ObstCalendrierPanel({ draft, onDdrChange }: Props) {
 
   const exportPdf = () => {
     if (!summary) return;
-    printObstCalendarPdf(dossierDisplayName(draft), summary, events);
+    printObstCalendarPdf(dossierDisplayName(draft), summary, events, usePractitionerStore.getState().profile, Boolean(draft.o_grp?.trim()));
   };
 
   const daysLabel = summary

@@ -12,7 +12,38 @@ fonds ont été retirés, comme le fait l'impression par défaut de Chrome (opti
 | Texte coupé à droite : bloc de 210 mm dans une zone imprimable de 190 mm | Les 4 PDF | Le bloc prend la largeur imprimable |
 | Schéma fœtal absent du compte rendu T2 dès qu'une valeur est anormale : « < 5e » et « Col court (< 25 mm) » non échappés rendaient le SVG invalide | Écho T2 | Textes échappés ; « 5ee » corrigé en « 5e » (`src/lib/t2-echo/fetus-svg.ts`, test `t2-schema-svg`) |
 
-## Constats restants (non corrigés, à valider)
+## Corrigé ensuite (03/12/2026, demande « corrige tout »), vérifié dans le navigateur
+
+Socle commun `src/lib/print/document-commun.ts` (en-tête du praticien avec n° d'ordre, « Fait à …, le … », signature
+et cachet, dates en français, règle d'impression des fonds) ; tests `documents-impression`.
+
+- Fonds imprimés : règle `print-color-adjust: exact` sur ordonnance, compte rendu opératoire, calendrier, modèles de
+  documents et plan d'injections.
+- Ordonnance : date, signature et cachet, n° d'ordre et adresse, colonne « Boîtes ».
+- Certificats (modèles) : champ « Patiente » quand aucun dossier n'est ouvert, pointillés à compléter sinon ; terme
+  en SA calculé depuis la DDR ; valeurs du dossier et du praticien échappées.
+- Certificat libre (PDF) : en-tête du praticien, lieu, date, signature et cachet.
+- Compte rendu opératoire : sections vides non imprimées, libellés alignés, signature datée ; fenêtre de saisie
+  au-dessus de la barre latérale.
+- Calendrier de grossesse : en-tête du praticien et date d'édition, sans emoji, « Groupe sanguin (si inconnu) »
+  retiré quand le groupe est connu, cartes non coupées entre deux pages.
+- Dossier complet (PDF) : allergies (« Non renseignées » si absentes), traitements, groupe sanguin, antécédents et
+  ordonnance en cours ; parcours en clair ; dates en français ; aucune ligne ni section vide ; en-tête du praticien.
+- PDF (tous) : typographie de la page neutralisée (espaces irréguliers entre les mots) ; pas de coupure au milieu
+  d'une image, d'une ligne de tableau ou d'un titre.
+- Partogramme : titres des zones dans leur zone sur fond clair, espaces agrandis, « Zone normale » à droite ;
+  accents rétablis ; graphique entier sous le résumé en page 1.
+- Écho T2 : mesures imprimées sans âge gestationnel (titre « percentiles : âge gestationnel non saisi ») ; titre et
+  libellés accentués ; ligne « Opérateur » sans éléments vides ; « Vigilance : col court (< 25 mm) » quand le col
+  mesure moins de 25 mm (même seuil que le schéma). Plus d'âge gestationnel supposé (22 SA par défaut, ou terme du
+  jour) : le schéma, le compte rendu et le texte envoyé à l'IA n'affichent des percentiles qu'avec l'âge saisi pour
+  l'écho, comme le moteur d'alertes ; « SA » n'est plus doublé.
+- Plan d'injections PMA : en-tête du centre, date d'édition, dates en français, consigne sur l'heure du
+  déclenchement (seule heure du plan), téléphone du centre.
+
+Non revérifié dans le navigateur : plan d'injections PMA (relu dans le code, types et lint au vert).
+
+## Constats initiaux
 
 ### Communs aux documents imprimés
 - **Fonds non imprimés** : aucun document ne force l'impression des fonds. Sur papier, le texte blanc sur bandeau
@@ -56,7 +87,7 @@ fonds ont été retirés, comme le fait l'impression par défaut de Chrome (opti
   en-tête du centre ni date d'édition.
 - Plan patiente (calendrier de stimulation) : correct ; seules les barres de couleur disparaissent sur papier.
 
-## Non vérifié
+## Toujours non vérifié
 - Impression de la page entière du partogramme et des courbes de croissance (`window.print()` de l'écran) : le
   rendu dépend des règles d'impression de la page, non simulables ici.
 - Rendu sur une vraie imprimante.

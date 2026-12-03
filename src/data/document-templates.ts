@@ -12,6 +12,7 @@ import {
   addDays,
   computeDpaFromDdr,
   formatDateFr,
+  formatGaFromDdr,
   todayIso,
 } from "@/lib/documents/smart-fields";
 import {
@@ -35,11 +36,12 @@ const CERT_GROSSESSE: DocumentTemplate = {
     { id: "cert_notes", label: "Notes", type: "textarea", full: true },
   ],
   render(ctx) {
-    const dpa =
-      ctx.fields.gro_dpa ||
-      computeDpaFromDdr(ctx.fields.gro_ddr || ctx.patient.ddr);
+    const ddr = ctx.fields.gro_ddr || ctx.patient.ddr;
+    const dpa = ctx.fields.gro_dpa || computeDpaFromDdr(ddr);
+    // Terme déduit de la DDR quand il n'est pas saisi (il restait vide alors que la DPA était calculée).
+    const sa = f(ctx, "gro_sa", ctx.patient.terme.replace(/\s*SA.*/, "").trim() || formatGaFromDdr(ddr).replace(/\s*SA.*/, "").trim() || "……");
     const body = `
-<p><em>Je soussigné(e), <strong>${ctx.practitioner.displayName}</strong>, certifie avoir examiné ce jour <strong>${ctx.patient.fullName}</strong>${ctx.patient.ddn ? `, née le ${formatDateFr(ctx.patient.ddn)}` : ""}, et avoir constaté une grossesse évolutive de <strong>${f(ctx, "gro_sa", ctx.patient.terme)}</strong> semaines d'aménorrhée${dpa ? `, correspondant à une date probable d'accouchement le <strong>${formatDateFr(dpa)}</strong>` : ""}.</em></p>
+<p><em>Je soussigné(e), <strong>${ctx.practitioner.displayName}</strong>, certifie avoir examiné ce jour <strong>${ctx.patient.fullName}</strong>${ctx.patient.ddn ? `, née le ${formatDateFr(ctx.patient.ddn)}` : ""}, et avoir constaté une grossesse évolutive de <strong>${sa}</strong> semaines d'aménorrhée${dpa ? `, correspondant à une date probable d'accouchement le <strong>${formatDateFr(dpa)}</strong>` : ""}.</em></p>
 <p>Ce certificat est établi à la demande de l'intéressée pour faire valoir ce que de droit.</p>
 ${ctx.fields.cert_notes ? `<p><em>${f(ctx, "cert_notes")}</em></p>` : ""}`;
     return renderCert(ctx, "CERTIFICAT DE GROSSESSE", body);

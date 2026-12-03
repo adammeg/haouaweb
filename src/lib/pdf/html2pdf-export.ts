@@ -12,18 +12,23 @@ export async function exportElementToPdf(
 ): Promise<void> {
   const html2pdf = (await import("html2pdf.js")).default;
   const margin = options.margin ?? [10, 10, 10, 10];
-  await html2pdf()
-    .set({
+  // « pagebreak » est géré par html2pdf.js mais absent de ses types : objet typé à part puis passé tel quel.
+  const reglages = {
       margin,
       filename: options.filename,
       image: { type: "jpeg", quality: 0.98 },
       html2canvas: { scale: 2, useCORS: true, logging: false },
+      // Pas de coupure au milieu d'une image (schéma, graphique), d'une ligne de tableau ou de la signature
+      // (vérification des documents du 03/12/2026 : l'axe du temps du partogramme passait sur la page suivante).
+      pagebreak: { mode: ["css", "legacy"], avoid: ["img", "tr", "header", "h3"] },
       jsPDF: {
         unit: "mm",
         format: "a4",
         orientation: options.orientation ?? "portrait",
       },
-    })
+  };
+  await html2pdf()
+    .set(reglages as never)
     .from(element)
     .save();
 }
@@ -53,7 +58,10 @@ export function createHiddenPrintRoot(id: string): HTMLDivElement {
   el.id = id;
   el.setAttribute("data-pdf-root", "1");
   // Sans largeur fixe : dans le PDF, le bloc prend la largeur imprimable de la page (texte coupé à droite sinon).
-  el.style.cssText = "background:#fff;color:#1a2e2e";
+  // Typographie neutre : hérités de la page, « font-feature-settings: ss02 » et la police d'interface décalaient
+  // les mots à la capture (espaces irréguliers dans les PDF, vérification du 03/12/2026).
+  el.style.cssText =
+    "background:#fff;color:#1a2e2e;font-family:Arial,Helvetica,sans-serif;font-feature-settings:normal;font-variant-ligatures:normal;letter-spacing:normal;word-spacing:normal";
   hote.appendChild(el);
   return el;
 }

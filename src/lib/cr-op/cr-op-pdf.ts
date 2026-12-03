@@ -1,3 +1,6 @@
+import type { PractitionerProfile } from "@/types/practitioner";
+import { blocSignatureHtml, STYLE_FONDS_IMPRIMES } from "@/lib/print/document-commun";
+
 /**
  * Génération PDF du Compte-Rendu Opératoire (port v50 « generateOpCR »).
  * Pattern fenêtre d'impression (window.open + print) comme obst-calendar-pdf.
@@ -52,11 +55,12 @@ function nl(s: string): string {
 function row(label: string, value: string): string {
   if (!value) return "";
   return (
-    '<div style="margin:3px 0"><span style="color:#6b7280;display:inline-block;min-width:160px">' +
+    // Grille à deux colonnes : un libellé long (« Saignement post-opératoire ») ne touche plus sa valeur.
+    '<div style="margin:3px 0;display:grid;grid-template-columns:190px 1fr;gap:8px"><span style="color:#6b7280">' +
     esc(label) +
-    " :</span>" +
+    " :</span><span>" +
     esc(value) +
-    "</div>"
+    "</span></div>"
   );
 }
 
@@ -117,7 +121,7 @@ function techSection(data: CrOpData): string {
   }
 }
 
-export function printCrOpPdf(data: CrOpData): void {
+export function printCrOpPdf(data: CrOpData, praticien: PractitionerProfile): void {
   const opDateFr = data.date
     ? new Date(data.date + "T12:00").toLocaleDateString("fr-FR", {
         day: "numeric",
@@ -126,6 +130,8 @@ export function printCrOpPdf(data: CrOpData): void {
       })
     : "—";
   const label = CR_OP_LABELS[data.type];
+  const conditions = row("Indication", data.indication) + row("Anesthésie", data.anesthesie) + row("Position", data.position);
+  const technique = techSection(data);
 
   const sectionTitle = (t: string): string =>
     '<div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#0d6e6e;border-bottom:1px solid #b2dfdf;padding-bottom:4px;margin:16px 0 10px">' +
@@ -146,7 +152,7 @@ export function printCrOpPdf(data: CrOpData): void {
   const html = [
     '<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">',
     "<title>CR Opératoire — " + esc(data.patientName) + "</title>",
-    "<style>body{font-family:Arial,'DM Sans',sans-serif;color:#1a1a2e;margin:0;padding:0;font-size:13px}",
+    "<style>" + STYLE_FONDS_IMPRIMES + "@page{size:A4;margin:12mm}body{font-family:Arial,'DM Sans',sans-serif;color:#1a1a2e;margin:0;padding:0;font-size:13px}",
     ".wrap{max-width:680px;margin:0 auto;padding:16px}",
     "@media print{.noprint{display:none}}</style></head><body><div class='wrap'>",
     '<div style="background:linear-gradient(135deg,#0d4f4f,#1a9a9a);padding:20px 24px;border-radius:12px 12px 0 0;display:flex;justify-content:space-between;align-items:flex-start">',
@@ -173,26 +179,15 @@ export function printCrOpPdf(data: CrOpData): void {
     '<div><span style="color:#6b7280;min-width:90px;display:inline-block">Âge :</span>' +
       (esc(data.age) || "—") +
       "</div></div>",
-    sectionTitle("Conditions opératoires"),
-    row("Indication", data.indication),
-    row("Anesthésie", data.anesthesie),
-    row("Position", data.position),
-    sectionTitle("Technique opératoire"),
-    techSection(data),
+    conditions ? sectionTitle("Conditions opératoires") + conditions : "",
+    // Section imprimée seulement si quelque chose a été saisi (vérification du 03/12/2026).
+    technique ? sectionTitle("Technique opératoire") + technique : "",
     sectionTitle("Suites opératoires immédiates"),
     row("Suites", data.suites || "Simples"),
     row("Saignement post-opératoire", data.saignement || "Minime"),
     presc,
     comm,
-    '<div style="margin-top:32px;padding-top:16px;border-top:1px solid #e5e7eb;display:flex;justify-content:flex-end">',
-    '<div style="text-align:center;font-size:12px;color:#6b7280">',
-    '<strong style="display:block;color:#0d6e6e;font-size:13px;margin-bottom:4px">' +
-      esc(data.operateur) +
-      "</strong>",
-    "<div>Gynécologue-Obstétricien</div>",
-    "<div>" + esc(data.etablissement) + "</div>",
-    '<div style="width:160px;height:40px;border-bottom:1px solid #1a1a2e;margin:12px auto 4px"></div>',
-    "<div>Signature &amp; Cachet</div></div></div>",
+    blocSignatureHtml(praticien, new Date()),
     "</div></div></body></html>",
   ].join("");
 
