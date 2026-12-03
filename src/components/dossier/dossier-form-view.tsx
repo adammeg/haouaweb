@@ -287,7 +287,7 @@ export function DossierFormView({
             )}
             {tab === "protocoles" && <ProtocolesClient />}
             {tab === "rappels" && <RappelsClient />}
-            {tab === "partogramme" && (
+            {tab === "partogramme" && draft.specialite === "obst" && (
               <PartogramPanel
                 embedded
                 patientId={draft.id}

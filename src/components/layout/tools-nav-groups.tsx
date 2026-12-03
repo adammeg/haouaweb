@@ -11,11 +11,11 @@ export const TOOL_GROUPS: { id: string; label: string; items: NavItem[] }[] = [
     items: [
       { href: "/assist", label: "Hawae Assist", sub: "Scores et analyse IA", icon: Sparkles },
       { href: "/scores", label: "Scores cliniques", sub: "Bishop, Manning…", icon: Calculator },
-      { href: "/partogramme", label: "Partogramme", sub: "Travail & dilatation", icon: Activity },
-      { href: "/certificats", label: "Certificats", sub: "PDF médicaux", icon: FileCheck },
+      // Grossesse avant travail ; les outils d'appui (écho, protocoles) ensuite.
       { href: "/courbes", label: "Courbes croissance", sub: "INTERGROWTH-21st", icon: TrendingUp },
-      { href: "/protocoles", label: "Protocoles", sub: "Fiches procédurales", icon: BookOpen },
+      { href: "/partogramme", label: "Partogramme", sub: "Travail & dilatation", icon: Activity },
       { href: "/bridge", label: "Bridge écho", sub: "DICOM SR & OCR", icon: ScanLine },
+      { href: "/protocoles", label: "Protocoles", sub: "Fiches procédurales", icon: BookOpen },
     ],
   },
   {
@@ -23,6 +23,7 @@ export const TOOL_GROUPS: { id: string; label: string; items: NavItem[] }[] = [
     label: "Archives",
     items: [
       { href: "/documents", label: "Documents", sub: "Galerie & sauvegarde", icon: Files },
+      { href: "/certificats", label: "Certificats", sub: "PDF médicaux", icon: FileCheck },
       { href: "/settings", label: "Paramètres", sub: "Profil & préférences", icon: Settings },
     ],
   },

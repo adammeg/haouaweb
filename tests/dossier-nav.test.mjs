@@ -2,11 +2,15 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { dossierStages, knownAllergies } from "../src/lib/dossier/dossier-nav.ts";
 
-test("every dossier section stays reachable exactly once and PMA only for infertility", () => {
+test("every dossier section stays reachable exactly once, PMA only for infertility, partogram only for obstetrics", () => {
   const ids = (spec) => dossierStages(spec).flatMap((s) => s.tabs.map((t) => t.id));
-  assert.equal(new Set(ids("inf")).size, 14);
-  assert.equal(ids("inf").length, 14);
+  assert.equal(new Set(ids("inf")).size, 13);
+  assert.equal(ids("inf").length, 13);
+  assert.equal(new Set(ids("obst")).size, 13);
   assert.ok(!ids("gyn").includes("pma"));
+  assert.ok(ids("obst").includes("partogramme"));
+  assert.ok(!ids("gyn").includes("partogramme"));
+  assert.ok(!ids("inf").includes("partogramme"));
 });
 
 test("archived allergies remain visible, dated, when the current field is empty", () => {

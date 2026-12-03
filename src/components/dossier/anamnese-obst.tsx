@@ -35,17 +35,18 @@ import { ObstAccouchementCard } from "@/components/dossier/obst-accouchement-car
 import { ObstPostpartumCard } from "@/components/dossier/obst-postpartum-card";
 import { appliquerTerme } from "@/lib/workflow/terme-dossier";
 
+/** Ordre chronologique de la grossesse : suivi, trois échographies, travail, naissance, suites de couches. */
 const OBST_TABS = [
   { id: "motif", label: "Motif" },
   { id: "grossesse", label: "Grossesse" },
   { id: "calendrier", label: "Calendrier" },
-  { id: "partogramme", label: "Partogramme" },
-  { id: "accouchement", label: "Accouchement" },
-  { id: "postpartum", label: "Post-partum" },
+  { id: "surv", label: "Consultation" },
   { id: "t1", label: "T1 / FMF" },
   { id: "morpho", label: "Morpho T2" },
   { id: "echo_t3", label: "Écho T3" },
-  { id: "surv", label: "Consultation" },
+  { id: "partogramme", label: "Partogramme" },
+  { id: "accouchement", label: "Accouchement" },
+  { id: "postpartum", label: "Post-partum" },
 ];
 
 const NON_OUI = [

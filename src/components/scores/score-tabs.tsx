@@ -26,20 +26,23 @@ export type ScoreTab = {
   render: () => ReactElement;
 };
 
-/** 19 onglets scores — parité v51 */
+/**
+ * 19 onglets scores. L'obstétrique suit le déroulé de la grossesse : début de grossesse, surveillance fœtale,
+ * complications, voie d'accouchement, travail, délivrance, naissance.
+ */
 export const SCORE_TABS: ScoreTab[] = [
-  { id: "mfmu", label: "Score AVAC — MFMU", group: "obst", render: () => <MFMUScore /> },
-  { id: "flamm", label: "Flamm & Geiger", group: "obst", render: () => <FlammScore /> },
-  { id: "bishop", label: "Score de Bishop", group: "obst", render: () => <BishopScore /> },
-  { id: "manning", label: "Score de Manning", group: "obst", render: () => <ManningScore /> },
-  { id: "apgar", label: "Score d'Apgar", group: "obst", render: () => <ApgarScore /> },
-  { id: "hpp", label: "Risque HPP", group: "obst", render: () => <HPPScore /> },
+  { id: "geu", label: "GEU", group: "obst", render: () => <GEUScore /> },
   { id: "rciu", label: "Croissance fœtale", group: "obst", render: () => <RCIUScore /> },
-  { id: "lus", label: "LUS Cicatriciel", group: "obst", render: () => <LUSScore /> },
+  { id: "manning", label: "Score de Manning", group: "obst", render: () => <ManningScore /> },
   { id: "ctg", label: "CTG", group: "obst", render: () => <CTGScore /> },
   { id: "rpm", label: "RPM", group: "obst", render: () => <RPMScore /> },
   { id: "hrp", label: "HRP", group: "obst", render: () => <HRPScore /> },
-  { id: "geu", label: "GEU", group: "obst", render: () => <GEUScore /> },
+  { id: "lus", label: "LUS Cicatriciel", group: "obst", render: () => <LUSScore /> },
+  { id: "mfmu", label: "Score AVAC — MFMU", group: "obst", render: () => <MFMUScore /> },
+  { id: "flamm", label: "Flamm & Geiger", group: "obst", render: () => <FlammScore /> },
+  { id: "bishop", label: "Score de Bishop", group: "obst", render: () => <BishopScore /> },
+  { id: "hpp", label: "Risque HPP", group: "obst", render: () => <HPPScore /> },
+  { id: "apgar", label: "Score d'Apgar", group: "obst", render: () => <ApgarScore /> },
   { id: "rasrm", label: "rASRM Endométriose", group: "gyn", render: () => <RASRMScore /> },
   { id: "annexe", label: "Masse Annexielle", group: "gyn", render: () => <AnnexeScore /> },
   { id: "menopause", label: "Ménopause", group: "menop", render: () => <MenopauseScorePanel /> },

@@ -21,14 +21,15 @@ import { GynReperesMotifCard } from "@/components/dossier/gyn-reperes-motif-card
 
 // Antécédents, cycle habituel, contraception, frottis, mode de vie : dans l'anamnèse commune.
 // Poids, taille et IMC : dans l'examen clinique. Masse ovarienne : dans l'échographie pelvienne.
+// Ordre : interrogatoire (motif, cycle, saignements, contraception, ménopause), puis dépistage et examens.
 const GYN_TABS = [
   { id: "motif", label: "Motif" },
   { id: "cycles", label: "Cycle actuel" },
-  { id: "echo", label: "Échographie" },
-  { id: "col", label: "Col" },
   { id: "sua", label: "Saignements" },
   { id: "contraception", label: "Contraception" },
   { id: "menopause", label: "Ménopause" },
+  { id: "col", label: "Col" },
+  { id: "echo", label: "Échographie" },
 ];
 
 export function GynAnamnese({

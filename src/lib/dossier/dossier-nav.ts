@@ -25,10 +25,10 @@ export function dossierStages(specialite: string | undefined): DossierStage[] {
     { id: "scores", label: "Scores" },
     { id: "hawae", label: "Hawae" },
     { id: "protocoles", label: "Protocoles" },
-    { id: "partogramme", label: "Partogramme" },
   ];
-  // L'onglet PMA n'est utilisable que pour un dossier d'infertilité.
+  // L'onglet PMA n'est utilisable que pour un dossier d'infertilité, le partogramme que pour un dossier d'obstétrique.
   if (specialite === "inf") decision.unshift({ id: "pma", label: "PMA / FIV" });
+  if (specialite === "obst") decision.push({ id: "partogramme", label: "Partogramme" });
   return [
     {
       id: "consultation",
