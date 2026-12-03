@@ -13,8 +13,25 @@ const GPP = "Good practice point - avis d'experts, non gradé";
 export type RepereMeno = { ragId: string; theme: string; texte: string; force: string; contexte?: string };
 
 /** Repères IMS 2025 et contexte tiré du dossier (âge, hystérectomie notée, IMC, statut ménopausique). */
+/**
+ * Hystérectomie mentionnée dans les antécédents, sans négation devant (« pas d'hystérectomie », « sans hystérectomie »,
+ * « aucune hystérectomie », « hystérectomie : non ») : correctif de l'audit du 04/12/2026, la simple présence du mot
+ * faisait conclure à une hystérectomie.
+ */
+export function hysterectomieMentionnee(texte: string): boolean {
+  // Négation dans les deux mots qui précèdent (« sans antécédent d'hystérectomie ») ou réponse « non » juste après.
+  const NEG = /(?:^|[\s(,;.])(?:pas\s+d['’]\s*|sans\s+|aucune?\s+|ni\s+|non\s+)(?:\S+\s+){0,2}\S*$/i;
+  for (const m of texte.matchAll(/hyst[ée]rectomie/gi)) {
+    const avant = texte.slice(Math.max(0, m.index! - 40), m.index);
+    const apres = texte.slice(m.index! + m[0].length, m.index! + m[0].length + 12);
+    if (NEG.test(avant) || /^\s*[:=]?\s*(?:non|0)(?![\p{L}\d])/iu.test(apres)) continue;
+    return true;
+  }
+  return false;
+}
+
 export function reperesMenopause(d: PatientSnapshot, age: number | null): RepereMeno[] {
-  const hysterectomie = /hyst[ée]rectomie/i.test(`${d.chir ?? ""} ${d.atcdMed ?? ""}`);
+  const hysterectomie = hysterectomieMentionnee(`${d.chir ?? ""} ${d.atcdMed ?? ""}`);
   const imc = String(d.imc ?? "").trim();
   const id = (s: string) => `IMS-MENOPAUSE-2025-${s}`;
   return [

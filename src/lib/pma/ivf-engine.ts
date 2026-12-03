@@ -48,7 +48,8 @@ export function classifyBologna(p: IvfPatientProfile): BolognaResult {
     amhNgml: p.amh,
     cfa: p.afc,
   });
-  return { ...r, extremePor: r.positive && p.amh !== null && p.amh < 0.5 };
+  // « Mauvaise réponse extrême » (AMH < 0,5 ng/mL) retirée le 04/12/2026 : seuil sans source, affiché nulle part.
+  return r;
 }
 
 export function classifyOvarianResponse(p: IvfPatientProfile): OvarianResponseResult {

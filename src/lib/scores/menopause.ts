@@ -46,10 +46,14 @@ export const GREENE_CAT_LABELS: Record<GreeneCat, string> = {
   sexuel: "Sexuel (item 21)",
 };
 
-export type GreeneInput = Record<string, 0 | 1 | 2 | 3>;
+/** -1 = item non renseigné : aucun résultat tant qu'un item manque (audit du 04/12/2026). */
+export type Cotation = -1 | 0 | 1 | 2 | 3;
+const complet = (input: Record<string, Cotation>, ids: string[]) => ids.every((id) => (input[id] ?? -1) >= 0);
+
+export type GreeneInput = Record<string, Cotation>;
 
 export function greeneDefault(): GreeneInput {
-  return Object.fromEntries(GREENE_ITEMS.map((i) => [i.id, 0])) as GreeneInput;
+  return Object.fromEntries(GREENE_ITEMS.map((i) => [i.id, -1])) as GreeneInput;
 }
 
 function greeneSub(input: GreeneInput, cat: GreeneCat): number {
@@ -59,7 +63,8 @@ function greeneSub(input: GreeneInput, cat: GreeneCat): number {
   );
 }
 
-export function calcGreene(input: GreeneInput): ScoreResult {
+export function calcGreene(input: GreeneInput): ScoreResult | null {
+  if (!complet(input, GREENE_ITEMS.map((i) => i.id))) return null;
   const anxiete = greeneSub(input, "anxiete");
   const depression = greeneSub(input, "depression");
   const somatique = greeneSub(input, "somatique");
@@ -119,15 +124,16 @@ export const KUPPERMAN_ITEMS: KuppermanItem[] = [
   { id: "kp-11", label: "Fourmillements", coef: 1 },
 ];
 
-export type KuppermanInput = Record<string, 0 | 1 | 2 | 3>;
+export type KuppermanInput = Record<string, Cotation>;
 
 export function kuppermanDefault(): KuppermanInput {
   return Object.fromEntries(
-    KUPPERMAN_ITEMS.map((i) => [i.id, 0]),
+    KUPPERMAN_ITEMS.map((i) => [i.id, -1]),
   ) as KuppermanInput;
 }
 
-export function calcKupperman(input: KuppermanInput): ScoreResult {
+export function calcKupperman(input: KuppermanInput): ScoreResult | null {
+  if (!complet(input, KUPPERMAN_ITEMS.map((i) => i.id))) return null;
   const total = KUPPERMAN_ITEMS.reduce(
     (s, i) => s + (input[i.id] ?? 0) * i.coef,
     0,
@@ -137,7 +143,7 @@ export function calcKupperman(input: KuppermanInput): ScoreResult {
   let label: string;
   if (total < 15) {
     level = "low";
-    label = "Léger (< 15)";
+    label = "Non significatif (< 15)";
   } else if (total < 35) {
     level = "medium";
     label = "Modéré (15–34)";

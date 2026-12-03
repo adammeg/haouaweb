@@ -35,30 +35,36 @@ export type SeinHisto =
   | "autre";
 export type SeinMeno = "post" | "pre";
 
+/** "" = non renseigné : aucun stade ni plan n'est affiché tant que le TNM et le profil ne sont pas saisis (audit du 04/12/2026). */
 export interface SeinInput {
-  T: SeinT;
-  N: SeinN;
-  M: SeinM;
-  re: TriState;
-  rp: TriState;
-  her2: SeinHer2;
-  ki67: SeinKi67;
-  grade: SeinGrade;
-  histo: SeinHisto;
-  meno: SeinMeno;
+  T: SeinT | "";
+  N: SeinN | "";
+  M: SeinM | "";
+  re: TriState | "";
+  rp: TriState | "";
+  her2: SeinHer2 | "";
+  ki67: SeinKi67 | "";
+  grade: SeinGrade | "";
+  histo: SeinHisto | "";
+  meno: SeinMeno | "";
 }
 
 export const SEIN_DEFAULT: SeinInput = {
-  T: "T1c",
-  N: "N0",
-  M: "M0",
-  re: "pos",
-  rp: "pos",
-  her2: "neg",
-  ki67: "low",
-  grade: "2",
-  histo: "canalaire",
-  meno: "post",
+  T: "",
+  N: "",
+  M: "",
+  re: "",
+  rp: "",
+  her2: "",
+  ki67: "",
+  grade: "",
+  histo: "",
+  meno: "",
+};
+
+/** Saisie complète pour le calcul (grade et histologie restent facultatifs). */
+type SeinComplet = Omit<SeinInput, "T" | "N" | "M" | "re" | "rp" | "her2" | "ki67" | "meno"> & {
+  T: SeinT; N: SeinN; M: SeinM; re: TriState; rp: TriState; her2: SeinHer2; ki67: SeinKi67; meno: SeinMeno;
 };
 
 export interface SeinTherapeuticPlan {
@@ -93,23 +99,25 @@ function stadeTNM(T: SeinT, N: SeinN, M: SeinM): string {
   return "IIA";
 }
 
-function molecularSubtype(input: SeinInput): {
+function molecularSubtype(input: SeinComplet): {
   name: string;
   desc: string;
   level: ScoreLevel;
 } {
-  const { re, rp, her2, ki67, grade } = input;
+  const { re, rp, her2, ki67 } = input;
+  // Classification de substitution de Saint-Gall : Luminal A-like = RE+, RP+ (élevé), HER2−, Ki-67 faible ; un RP
+  // négatif ou un Ki-67 non faible classe en Luminal B-like (le grade seul ne suffit pas).
   if (re === "pos" && her2 === "neg") {
-    if (ki67 === "low" && grade === "1") {
+    if (ki67 === "low" && rp === "pos") {
       return {
         name: "Luminal A",
-        desc: "RE+, RP+, HER2−, Ki-67 faible, Grade I. Pronostic favorable.",
+        desc: "RE+, RP+, HER2−, Ki-67 faible. Pronostic favorable. Un RP faible (< 20 %) classe plutôt en Luminal B.",
         level: "ok",
       };
     }
     return {
       name: "Luminal B (HER2−)",
-      desc: "RE+, HER2−, Ki-67 élevé ou Grade II–III. Plus agressif que Luminal A.",
+      desc: `RE+, HER2−, ${rp === "neg" ? "RP−" : "Ki-67 non faible"}. Plus agressif que Luminal A.${ki67 === "inter" ? " Ki-67 intermédiaire : classement à confirmer (grade, signature génomique)." : ""}`,
       level: "medium",
     };
   }
@@ -147,9 +155,13 @@ function molecularSubtype(input: SeinInput): {
 function therapeuticPlan(
   stade: string,
   soustype: string,
-  input: SeinInput,
+  input: SeinComplet,
 ): SeinTherapeuticPlan {
   const { re, her2, meno } = input;
+  // Triple négatif ou HER2+ dès T2 ou N+ : traitement néoadjuvant avant la chirurgie (même séquence que la ligne chimiothérapie).
+  const neoadjuvant =
+    (soustype.includes("Triple négatif") || her2 === "pos") &&
+    (!["Tis", "T1mi", "T1a", "T1b", "T1c"].includes(input.T) || input.N !== "N0");
   let chir = "";
   let chemo = "";
   let hormono = "";
@@ -160,8 +172,9 @@ function therapeuticPlan(
     chir =
       "Tumorectomie en berges saines ; mastectomie si lésion étendue ou multifocale. Ganglion sentinelle non systématique (indiqué en cas de mastectomie ou de suspicion de micro-invasion).";
   } else if (["IA", "IB", "IIA", "IIB"].includes(stade)) {
-    chir =
-      "Chirurgie conservatrice (tumorectomie + GS) si possible. Mastectomie si contre-indication à la conservation.";
+    chir = neoadjuvant
+      ? "Traitement néoadjuvant d'abord (voir chimiothérapie), puis chirurgie conservatrice si possible après réévaluation de la réponse."
+      : "Chirurgie conservatrice (tumorectomie + GS) si possible. Mastectomie si contre-indication à la conservation.";
   } else if (["IIIA", "IIIB", "IIIC"].includes(stade)) {
     chir =
       "Chimiothérapie néoadjuvante en premier. Réévaluation chirurgicale après réponse.";
@@ -189,7 +202,10 @@ function therapeuticPlan(
       "Décision selon RCP — évaluation du risque génomique (Oncotype DX si disponible).";
   }
 
-  if (re === "pos") {
+  if (re === "pos" && stade === "0") {
+    hormono =
+      "Carcinome in situ RE+ : hormonothérapie optionnelle, pour réduire le risque de récidive et de cancer controlatéral (tamoxifène ou, après la ménopause, inhibiteur de l'aromatase), à discuter avec la patiente.";
+  } else if (re === "pos") {
     hormono =
       meno === "post"
         ? "Inhibiteurs de l'aromatase (létrozole, anastrozole, exémestane) 5–10 ans."
@@ -231,7 +247,10 @@ function stadeLevel(stade: string): ScoreLevel {
   return "critical";
 }
 
-export function calcSein(input: SeinInput): SeinFullResult {
+export function calcSein(saisie: SeinInput): SeinFullResult | null {
+  const { T, N, M, re, rp, her2, ki67, meno } = saisie;
+  if (!T || !N || !M || !re || !rp || !her2 || !ki67 || !meno) return null;
+  const input: SeinComplet = { ...saisie, T, N, M, re, rp, her2, ki67, meno };
   const stade = stadeTNM(input.T, input.N, input.M);
   const mol = molecularSubtype(input);
   const therapeutic = therapeuticPlan(stade, mol.name, input);

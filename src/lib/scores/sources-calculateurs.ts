@@ -80,10 +80,10 @@ export const SOURCES_CALCULATEURS = {
   },
   figo: {
     statut: "aucune",
-    note: "Stades FIGO 2018 (col) et 2014 (ovaire) absents du RAG ; FIGO 2023 (endomètre) cité par l'ESGO 2025 sans la table des stades ; survies à 5 ans sans source.",
+    note: "Stades FIGO 2018 (col) et 2014 (ovaire) absents du RAG ; FIGO 2023 (endomètre) cité par l'ESGO 2025 sans la table des stades. Audit du 04/12/2026 : bornes du col alignées sur FIGO 2018, stades moléculaires de l'endomètre (IAm POLEmut, IICm p53abn) ajoutés, survies à 5 ans retirées faute de source.",
   },
-  sein: { statut: "aucune", note: "Classification TNM du sein (AJCC / UICC) absente du RAG." },
-  menopause: { statut: "aucune", note: "Échelles de symptômes de la ménopause (Greene 1998 et autres) absentes du RAG." },
+  sein: { statut: "aucune", note: "Classification TNM du sein (AJCC / UICC) absente du RAG. Audit du 04/12/2026 : sous-type selon la classification de substitution de Saint-Gall (RP pris en compte), séquence néoadjuvante cohérente, hormonothérapie optionnelle pour le CCIS ; non sourcés dans le RAG." },
+  menopause: { statut: "aucune", note: "Échelles de symptômes de la ménopause (Greene 1998, Kupperman 1953) absentes du RAG ; classes de Kupperman d'usage courant, sans validation." },
 } satisfies Record<string, EtatSourceCalculateur>;
 
 export type IdCalculateur = keyof typeof SOURCES_CALCULATEURS;

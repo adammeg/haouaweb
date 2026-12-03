@@ -8,7 +8,7 @@ export type FigoType = "col" | "endo" | "ovaire";
 
 export interface FigoStageInfo {
   desc: string;
-  /** Ordre de grandeur indicatif, non sourcé ; absent quand aucune valeur fiable n'est disponible. */
+  /** Survie à 5 ans : retirée le 04/12/2026 (aucune source) ; à renseigner seulement avec une source du RAG. */
   surv5?: string;
   pec: string;
 }
@@ -16,73 +16,59 @@ export interface FigoStageInfo {
 export const FIGO_DATA: Record<FigoType, Record<string, FigoStageInfo>> = {
   col: {
     IA1: {
-      desc: "Invasion stromale ≤ 3 mm",
-      surv5: "> 98%",
+      desc: "Invasion stromale en profondeur < 3 mm",
       pec: "Conisation ± lymphadénectomie sentinelle",
     },
     IA2: {
-      desc: "Invasion stromale > 3 mm et ≤ 5 mm",
-      surv5: "> 95%",
+      desc: "Invasion stromale en profondeur ≥ 3 mm et < 5 mm",
       pec: "Trachélectomie ou hystérectomie simple + sentinelle",
     },
     IB1: {
-      desc: "Tumeur ≤ 2 cm, limitée au col",
-      surv5: "90–95%",
+      desc: "Invasion ≥ 5 mm, tumeur < 2 cm, limitée au col",
       pec: "Chirurgie radicale ou radio-chimiothérapie",
     },
     IB2: {
-      desc: "Tumeur > 2 cm et ≤ 4 cm, limitée au col",
-      surv5: "80–85%",
+      desc: "Tumeur ≥ 2 cm et < 4 cm, limitée au col",
       pec: "Radio-chimiothérapie concomitante ou chirurgie",
     },
     IB3: {
-      desc: "Tumeur > 4 cm, limitée au col",
-      surv5: "70–75%",
+      desc: "Tumeur ≥ 4 cm, limitée au col",
       pec: "Radio-chimiothérapie concomitante (cisplatine)",
     },
     IIA1: {
-      desc: "Extension vaginale sup., tumeur ≤ 4 cm",
-      surv5: "75–80%",
+      desc: "Extension aux deux tiers supérieurs du vagin, sans paramètre, tumeur < 4 cm",
       pec: "Chirurgie ou radio-chimiothérapie",
     },
     IIA2: {
-      desc: "Extension vaginale sup., tumeur > 4 cm",
-      surv5: "65–70%",
+      desc: "Extension aux deux tiers supérieurs du vagin, sans paramètre, tumeur ≥ 4 cm",
       pec: "Radio-chimiothérapie concomitante",
     },
     IIB: {
       desc: "Extension paramétriale sans atteinte paroi",
-      surv5: "60–65%",
       pec: "Radio-chimiothérapie concomitante",
     },
     IIIA: {
       desc: "Extension au tiers inférieur du vagin",
-      surv5: "40–50%",
       pec: "Radio-chimiothérapie + curiethérapie",
     },
     IIIB: {
       desc: "Extension à la paroi pelvienne et/ou hydronéphrose",
-      surv5: "30–40%",
       pec: "Radio-chimiothérapie + curiethérapie",
     },
     IIIC1: {
       desc: "Métastases ganglionnaires pelviennes",
-      surv5: "40–50%",
       pec: "Radio-chimiothérapie étendue",
     },
     IIIC2: {
       desc: "Métastases ganglionnaires para-aortiques",
-      surv5: "25–35%",
       pec: "Radiothérapie étendue + chimiothérapie",
     },
     IVA: {
       desc: "Envahissement vessie ou rectum",
-      surv5: "15–20%",
-      pec: "Radio-chimiothérapie palliative ± chirurgie exentération",
+      pec: "Radio-chimiothérapie concomitante à visée curative ; exentération pelvienne dans des cas sélectionnés. RCP.",
     },
     IVB: {
       desc: "Métastases à distance",
-      surv5: "< 10%",
       pec: "Chimiothérapie palliative (cisplatine + paclitaxel ± bévacizumab)",
     },
   },
@@ -120,6 +106,14 @@ export const FIGO_DATA: Record<FigoType, Record<string, FigoStageInfo>> = {
     IIC: {
       desc: "Type agressif avec atteinte myométriale, quelle qu'en soit la profondeur",
       pec: "Chirurgie avec stadification complète. Traitement adjuvant (chimiothérapie ± radiothérapie) en RCP.",
+    },
+    "IAm POLEmut": {
+      desc: "Stades I–II avec mutation pathogène de POLE (classification moléculaire FIGO 2023) : reclassé IAm POLEmut, quel que soit le type histologique ou l'invasion",
+      pec: "Pronostic très favorable ; désescalade du traitement adjuvant à discuter en RCP.",
+    },
+    "IICm p53abn": {
+      desc: "Stades I–II avec p53 anormale (classification moléculaire FIGO 2023) et invasion myométriale : reclassé IICm p53abn",
+      pec: "Pronostic défavorable ; traitement adjuvant (chimiothérapie ± radiothérapie) en RCP.",
     },
     IIIA1: {
       desc: "Extension à l'ovaire ou à la trompe (hors critères du stade IA3)",
@@ -161,67 +155,54 @@ export const FIGO_DATA: Record<FigoType, Record<string, FigoStageInfo>> = {
   ovaire: {
     IA: {
       desc: "Tumeur limitée à un ovaire, capsule intacte, pas d'ascite",
-      surv5: "> 90%",
       pec: "Chirurgie de stadification ± chimiothérapie selon grade",
     },
     IB: {
       desc: "Tumeur limitée aux deux ovaires, capsule intacte",
-      surv5: "85–90%",
       pec: "Chirurgie de stadification ± chimiothérapie",
     },
     IC1: {
       desc: "Rupture chirurgicale per-opératoire",
-      surv5: "80–85%",
       pec: "Chirurgie + chimiothérapie adjuvante",
     },
     IC2: {
       desc: "Rupture pré-opératoire ou végétations",
-      surv5: "75–80%",
       pec: "Chirurgie + chimiothérapie (carboplatine + paclitaxel)",
     },
     IC3: {
       desc: "Cellules malignes dans le liquide d'ascite",
-      surv5: "70–75%",
       pec: "Chirurgie + chimiothérapie",
     },
     IIA: {
       desc: "Extension et/ou implants sur utérus et/ou trompes",
-      surv5: "70–75%",
       pec: "Chirurgie cytoreductrice + chimiothérapie",
     },
     IIB: {
       desc: "Extension autres organes pelviens",
-      surv5: "60–65%",
       pec: "Chirurgie cytoreductrice + chimiothérapie",
     },
     IIIA1: {
       desc: "Ganglions rétropéritonéaux positifs seuls",
-      surv5: "55–65%",
       pec: "Chirurgie + chimiothérapie à base de platine",
     },
     IIIA2: {
-      desc: "Implants microscopiques extra-pelviens",
-      surv5: "40–50%",
-      pec: "Chirurgie d'intervalle + chimiothérapie",
+      desc: "Atteinte péritonéale extra-pelvienne microscopique, avec ou sans ganglions rétropéritonéaux",
+      pec: "Chirurgie de cytoréduction complète d'emblée si elle est réalisable, sinon chimiothérapie néoadjuvante et chirurgie d'intervalle ; chimiothérapie à base de platine. RCP.",
     },
     IIIB: {
       desc: "Métastases péritonéales ≤ 2 cm",
-      surv5: "35–45%",
       pec: "Chirurgie cytoreductrice maximale + chimiothérapie",
     },
     IIIC: {
       desc: "Métastases péritonéales > 2 cm",
-      surv5: "25–35%",
       pec: "Chirurgie ± chimiothérapie néoadjuvante",
     },
     IVA: {
       desc: "Épanchement pleural avec cytologie positive",
-      surv5: "15–25%",
       pec: "Chimiothérapie néoadjuvante + chirurgie d'intervalle",
     },
     IVB: {
       desc: "Métastases parenchymateuses ou extra-abdominales",
-      surv5: "< 15%",
       pec: "Chimiothérapie palliative ± chirurgie de réduction",
     },
   },

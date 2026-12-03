@@ -12,9 +12,11 @@ import {
   type GreeneInput,
   type KuppermanInput,
 } from "@/lib/scores";
+import type { Cotation } from "@/lib/scores/menopause";
 import { ScoreShell, ScoreSelect } from "./score-shell";
 
 const LEVEL_OPTS = [
+  { value: -1, label: "— Non renseigné —" },
   { value: 0, label: "0 — Absent" },
   { value: 1, label: "1 — Léger" },
   { value: 2, label: "2 — Modéré" },
@@ -26,7 +28,7 @@ export function GreeneScore() {
   const result = useMemo(() => calcGreene(input), [input]);
 
   function patch(id: string, val: number) {
-    setInput((s) => ({ ...s, [id]: val as 0 | 1 | 2 | 3 }));
+    setInput((s) => ({ ...s, [id]: val as Cotation }));
   }
 
   let lastCat = "";
@@ -53,7 +55,7 @@ export function GreeneScore() {
                 {item.label}
               </span>
               <ScoreSelect
-                value={input[item.id] ?? 0}
+                value={input[item.id] ?? -1}
                 onChange={(v) => patch(item.id, v)}
                 options={LEVEL_OPTS}
               />
@@ -70,7 +72,7 @@ export function KuppermanScore() {
   const result = useMemo(() => calcKupperman(input), [input]);
 
   function patch(id: string, val: number) {
-    setInput((s) => ({ ...s, [id]: val as 0 | 1 | 2 | 3 }));
+    setInput((s) => ({ ...s, [id]: val as Cotation }));
   }
 
   return (
@@ -93,7 +95,7 @@ export function KuppermanScore() {
             </span>
           </span>
           <ScoreSelect
-            value={input[item.id] ?? 0}
+            value={input[item.id] ?? -1}
             onChange={(v) => patch(item.id, v)}
             options={LEVEL_OPTS}
           />

@@ -16,16 +16,17 @@ function StrSelect<T extends string>({
   onChange,
   options,
 }: {
-  value: T;
-  onChange: (v: T) => void;
+  value: T | "";
+  onChange: (v: T | "") => void;
   options: { value: T; label: string }[];
 }) {
   return (
     <select
       value={value}
-      onChange={(e) => onChange(e.target.value as T)}
+      onChange={(e) => onChange(e.target.value as T | "")}
       className="w-full rounded-lg border border-[var(--border)] bg-white px-2.5 py-1.5 text-sm text-[var(--ink)] outline-none focus:border-[var(--teal)] sm:w-auto sm:min-w-[220px]"
     >
+      <option value="">— Non renseigné —</option>
       {options.map((o) => (
         <option key={o.value} value={o.value}>
           {o.label}

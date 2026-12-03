@@ -66,7 +66,6 @@ export interface BolognaResult {
   positive: boolean;
   criteria: number;
   details: string[];
-  extremePor: boolean;
 }
 
 export interface OvarianResponseResult {
