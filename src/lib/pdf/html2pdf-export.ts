@@ -28,18 +28,33 @@ export async function exportElementToPdf(
     .save();
 }
 
+/**
+ * Bloc à exporter, caché hors de l'écran par un hôte. Le bloc lui-même ne porte aucune position (vérification du
+ * 03/12/2026) : html2pdf.js 0.14 recopie le style du bloc ; quand il portait « position: fixed; left: -9999px », la
+ * copie restait hors champ, le conteneur photographié faisait 0 px de haut et le PDF sortait blanc.
+ */
 export function createHiddenPrintRoot(id: string): HTMLDivElement {
   let el = document.getElementById(id) as HTMLDivElement | null;
   if (el) {
     el.innerHTML = "";
     return el;
   }
+  const hoteId = id + "-hote";
+  let hote = document.getElementById(hoteId);
+  if (!hote) {
+    hote = document.createElement("div");
+    hote.id = hoteId;
+    hote.setAttribute("aria-hidden", "true");
+    // Largeur de la zone imprimable A4 portrait (210 mm moins 2 × 10 mm de marge), pour la mise en page hors écran.
+    hote.style.cssText = "position:fixed;left:-9999px;top:0;width:190mm;z-index:-1;pointer-events:none";
+    document.body.appendChild(hote);
+  }
   el = document.createElement("div");
   el.id = id;
   el.setAttribute("data-pdf-root", "1");
-  el.style.cssText =
-    "position:fixed;left:-9999px;top:0;width:210mm;background:#fff;z-index:-1";
-  document.body.appendChild(el);
+  // Sans largeur fixe : dans le PDF, le bloc prend la largeur imprimable de la page (texte coupé à droite sinon).
+  el.style.cssText = "background:#fff;color:#1a2e2e";
+  hote.appendChild(el);
   return el;
 }
 

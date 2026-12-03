@@ -20,11 +20,18 @@ function colorV(val: string, k: SalomonKey, agNum: number): string {
   return res ? res.col : "#16a34a";
 }
 
+/**
+ * Échappe un texte inséré dans le SVG (vérification des documents du 03/12/2026) : un « < » non échappé
+ * (« < 5e », « Col court (< 25 mm) ») rendait le SVG invalide, et le schéma disparaissait du compte rendu.
+ */
+const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
 function badgeT(val: string, k: SalomonKey, agNum: number, u: string): string {
   if (!val) return "ND";
   const ref = interpSalomon(SALOMON_TABLES[k], agNum);
   const res = ref ? getPercentile(parseFloat(val), ref) : null;
-  return val + u + (res ? " (" + res.txt + "e)" : "");
+  // res.txt porte déjà le « e » (« 50e », « < 5e ») : ne pas le doubler.
+  return val + u + (res ? " (" + res.txt + ")" : "");
 }
 
 export function buildFetusSvgString(
@@ -63,7 +70,7 @@ export function buildFetusSvgString(
     '<text x="385" y="89" text-anchor="middle" font-size="11" font-family="Arial" fill="#0a5c5c" font-weight="bold">PLACENTA</text>';
   S +=
     '<text x="385" y="103" text-anchor="middle" font-size="9" font-family="Arial" fill="#6b7280">' +
-    d.placenta_loc +
+    esc(d.placenta_loc) +
     "</text>";
   S +=
     '<path d="M 268 252 Q 312 205 368 122" fill="none" stroke="#4ab5b5" stroke-width="2" stroke-dasharray="4,3" opacity=".7"/>';
@@ -88,7 +95,7 @@ export function buildFetusSvgString(
     '<text x="254" y="229" text-anchor="middle" font-size="12" font-family="Arial" fill="#dc2626">&#9829;</text>';
   S +=
     '<text x="350" y="192" font-size="9" font-family="Arial" fill="#dc2626" font-weight="bold">FCF:' +
-    (d.fcf || "—") +
+    esc(d.fcf || "—") +
     "bpm</text>";
   S +=
     '<ellipse cx="244" cy="176" rx="47" ry="41" fill="none" stroke="' +
@@ -102,7 +109,7 @@ export function buildFetusSvgString(
     '" stroke-width="1.5" stroke-dasharray="5,4" opacity=".65"/>';
   S +=
     '<text x="260" y="17" text-anchor="middle" font-size="11" font-family="Arial" font-weight="bold" fill="#0a5c5c">Morphologie T2 — ' +
-    d.ag_sa +
+    esc(d.ag_sa) +
     "</text>";
 
   function callout(
@@ -146,7 +153,7 @@ export function buildFetusSvgString(
       '" text-anchor="middle" font-size="10" font-family="Arial" font-weight="bold" fill="' +
       col +
       '">' +
-      title +
+      esc(title) +
       "</text>";
     S +=
       '<text x="' +
@@ -154,7 +161,7 @@ export function buildFetusSvgString(
       '" y="' +
       (by + 27) +
       '" text-anchor="middle" font-size="8.5" font-family="Arial" fill="#374151">' +
-      badge +
+      esc(badge) +
       "</text>";
   }
 
@@ -170,13 +177,13 @@ export function buildFetusSvgString(
       '<rect x="178" y="383" width="164" height="30" rx="6" fill="white" stroke="#9ca3af" stroke-width="1"/>';
     S +=
       '<text x="260" y="395" text-anchor="middle" font-size="9" font-family="Arial" fill="#6b7280" font-weight="bold">Col : ' +
-      d.col +
+      esc(d.col) +
       " mm</text>";
     S +=
       '<text x="260" y="408" text-anchor="middle" font-size="8" font-family="Arial" fill="' +
       (colN < 25 ? "#dc2626" : "#16a34a") +
       '">' +
-      (colN < 25 ? "Col court (< 25 mm)" : "Cervicométrie normale") +
+      esc(colN < 25 ? "Col court (< 25 mm)" : "Cervicométrie normale") +
       "</text>";
   }
 
