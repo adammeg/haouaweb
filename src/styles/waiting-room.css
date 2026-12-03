@@ -200,7 +200,8 @@
 }
 
 .wr-action-btn.primary:hover {
-  background: var(--teal-light);
+  /* --teal-light ne donnait que 3,4:1 avec le texte blanc ; --teal-mid garde l'AA (audit du 03/12/2026). */
+  background: var(--teal-mid);
 }
 
 .wr-action-btn.sec {

@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import type { IvfAnalysis, IvfProtocolOption } from "@/lib/pma/ivf-types";
+import { Info } from "lucide-react";
 import { IconeEmoji } from "@/components/ui/icone-emoji";
 
 export function PmaProtocolGrid({
@@ -108,7 +109,8 @@ function ProtocolCard({
         <strong>Stratégie :</strong> {proto.strategy}
       </div>
       <p className="mt-2 rounded-md bg-[var(--teal-pale)] px-2 py-1.5 text-[0.65rem] font-semibold leading-snug text-[var(--accent-texte-fort)]">
-        ℹ️ {proto.indication}
+        <Info aria-hidden className="mr-1 inline h-3 w-3 align-[-1px]" />
+        {proto.indication}
       </p>
       {(proto.sources ?? []).length ? (
         <p className="mt-1 text-[0.6rem] leading-snug text-[var(--ink-mid)]">

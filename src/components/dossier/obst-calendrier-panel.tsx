@@ -13,7 +13,7 @@ import {
 } from "@/lib/obst/obst-calendar-config";
 import { printObstCalendarPdf } from "@/lib/obst/obst-calendar-pdf";
 import { AnaCard } from "@/components/dossier/anamnese-shared";
-import { Baby, CalendarDays } from "lucide-react";
+import { Baby, CalendarDays, Info } from "lucide-react";
 import { IconeEmoji } from "@/components/ui/icone-emoji";
 import { usePractitionerStore } from "@/stores/practitioner-store";
 
@@ -97,7 +97,12 @@ function TimelineEventCard({ item }: { item: CalTimelineEvent }) {
           ))}
         </div>
       )}
-      {item.note && <p className="obst-cal-note">ℹ️ {item.note}</p>}
+      {item.note && (
+        <p className="obst-cal-note">
+          <Info aria-hidden className="mr-1 inline h-3.5 w-3.5 align-[-2px]" />
+          {item.note}
+        </p>
+      )}
     </article>
   );
 }
@@ -114,9 +119,10 @@ export function ObstCalendrierPanel({ draft, onDdrChange }: Props) {
 
   const { summary, events } = useMemo(() => buildObstCalendar(ddr), [ddr]);
 
+  const saCourant = summary?.saCurrent;
   useEffect(() => {
-    if (summary) setSaInput(String(summary.saCurrent));
-  }, [summary?.saCurrent]);
+    if (saCourant != null) setSaInput(String(saCourant));
+  }, [saCourant]);
 
   const grouped = useMemo(() => {
     const groups: { trim: 1 | 2 | 3; items: CalTimelineEvent[] }[] = [];

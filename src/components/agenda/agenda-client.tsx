@@ -110,36 +110,39 @@ export function AgendaClient() {
             de la patiente.
           </p>
         </div>
-        <div className="flex w-full flex-wrap gap-2 sm:w-auto sm:justify-end">
-          <button
-            type="button"
-            onClick={() => navWeek(-1)}
-            className="hawae-btn hawae-btn-ghost"
-            aria-label="Semaine précédente"
-          >
-            ← Préc.
-          </button>
-          <button
-            type="button"
-            onClick={() => navWeek(0)}
-            className="hawae-btn hawae-btn-ghost"
-          >
-            Aujourd&apos;hui
-          </button>
-          <button
-            type="button"
-            onClick={() => navWeek(1)}
-            className="hawae-btn hawae-btn-ghost"
-            aria-label="Semaine suivante"
-          >
-            Suiv. →
-          </button>
+        <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:flex-nowrap sm:justify-end">
+          {/* Précédente, aujourd'hui et suivante restent groupées : elles ne se séparent plus sur deux lignes. */}
+          <div className="inline-flex shrink-0 items-center gap-1" role="group" aria-label="Changer de semaine">
+            <button
+              type="button"
+              onClick={() => navWeek(-1)}
+              className="hawae-btn hawae-btn-ghost"
+              aria-label="Semaine précédente"
+            >
+              ←
+            </button>
+            <button
+              type="button"
+              onClick={() => navWeek(0)}
+              className="hawae-btn hawae-btn-ghost"
+            >
+              Aujourd&apos;hui
+            </button>
+            <button
+              type="button"
+              onClick={() => navWeek(1)}
+              className="hawae-btn hawae-btn-ghost"
+              aria-label="Semaine suivante"
+            >
+              →
+            </button>
+          </div>
           <button
             type="button"
             onClick={() =>
               setCreatePrefill({ date: isoDate(new Date()), heure: "09:00" })
             }
-            className="hawae-btn hawae-btn-primary"
+            className="hawae-btn hawae-btn-primary shrink-0"
           >
             + Nouveau RDV
           </button>

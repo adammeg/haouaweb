@@ -2,15 +2,14 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { dossierStages, knownAllergies } from "../src/lib/dossier/dossier-nav.ts";
 
-test("every dossier section stays reachable exactly once, PMA only for infertility, partogram only for obstetrics", () => {
+test("every dossier section stays reachable exactly once, PMA only for infertility, no partogram stage tab", () => {
   const ids = (spec) => dossierStages(spec).flatMap((s) => s.tabs.map((t) => t.id));
   assert.equal(new Set(ids("inf")).size, 13);
   assert.equal(ids("inf").length, 13);
-  assert.equal(new Set(ids("obst")).size, 13);
+  assert.equal(new Set(ids("obst")).size, 12);
   assert.ok(!ids("gyn").includes("pma"));
-  assert.ok(ids("obst").includes("partogramme"));
-  assert.ok(!ids("gyn").includes("partogramme"));
-  assert.ok(!ids("inf").includes("partogramme"));
+  // Le partogramme vit dans le sous-onglet de l'anamnèse obstétrique, pas dans les étapes du dossier.
+  for (const spec of ["obst", "gyn", "inf"]) assert.ok(!ids(spec).includes("partogramme"), spec);
 });
 
 test("archived allergies remain visible, dated, when the current field is empty", () => {

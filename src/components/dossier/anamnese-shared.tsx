@@ -1,6 +1,7 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
+import { revelerOnglet } from "@/lib/ui/reveler-onglet";
 import { sansEmoji } from "@/lib/ui/sans-emoji";
 import { Baby, CalendarRange, ChartLine, Check, CircleDot, Dna, Droplet, FlaskConical, Flower2, Heart, Mars, MessageSquare, Microscope, Milk, Pill, Radar, ScanHeart, Stethoscope, type LucideIcon } from "lucide-react";
 import type { PatientSnapshot, Specialty } from "@/types/domain";
@@ -69,9 +70,15 @@ export function AnaSubTabs({
   onChange: (id: string) => void;
 }) {
   const scrollable = tabs.length > 6;
+  const rangee = useRef<HTMLDivElement>(null);
+  // L'onglet actif est ramené dans la rangée visible, seulement quand il change.
+  useEffect(() => {
+    revelerOnglet(rangee.current?.querySelector<HTMLElement>(`[data-onglet="${active}"]`) ?? null);
+  }, [active]);
 
   return (
     <div
+      ref={rangee}
       className={`ana-sub-tabs${scrollable ? " ana-sub-tabs--scroll" : ""}`}
       role="tablist"
       aria-label="Sections de l'anamnèse"
@@ -82,6 +89,7 @@ export function AnaSubTabs({
           type="button"
           role="tab"
           aria-selected={active === t.id}
+          data-onglet={t.id}
           title={sansEmoji(t.label)}
           className={`ana-sub-tab ${active === t.id ? "active" : ""}`}
           onClick={() => onChange(t.id)}

@@ -250,7 +250,8 @@ export function AppChrome({
             <span className="ds-collapse-label">{rail ? "Déplier" : "Replier"}</span>
           </button>
           <UserSwitcher
-            triggerClassName="flex w-full cursor-pointer items-center gap-3 rounded-[10px] px-2 py-2 text-left hover:bg-white/[0.06]"
+            // Sur ordinateur, l'utilisateur du cabinet se choisit dans la barre du haut : le pied ne garde que le compte connecté.
+            triggerClassName="flex w-full cursor-pointer items-center gap-3 rounded-[10px] px-2 py-2 text-left hover:bg-white/[0.06] sm:hidden"
             avatar={
               <div
                 className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white shadow-sm"
@@ -262,7 +263,7 @@ export function AppChrome({
             nameLine={
               <div className="ds-user-name min-w-0 flex-1">
                 <div className="truncate text-[13px] font-semibold text-[var(--cream)]">{currentUser?.name ?? "Utilisateur"}</div>
-                <div className="text-[11.5px] text-white/55">Changer d&apos;utilisateur</div>
+                <div className="text-[11.5px] text-white/55">Utilisateur du cabinet</div>
               </div>
             }
           />
@@ -313,6 +314,7 @@ export function AppChrome({
             <div className="topbar-actions flex shrink-0 items-center gap-1.5 sm:gap-2">
               <UserSwitcher
                 triggerClassName="hidden items-center gap-2 rounded-lg border border-[var(--border)] bg-white px-2 py-1.5 text-left hover:bg-[var(--cream)] sm:inline-flex"
+                title="Utilisateur du cabinet : les dossiers sont rangés par utilisateur"
                 avatar={
                   <div
                     className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"

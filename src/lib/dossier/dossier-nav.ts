@@ -13,8 +13,7 @@ export type DossierTabId =
   | "docs"
   | "certificat"
   | "protocoles"
-  | "rappels"
-  | "partogramme";
+  | "rappels";
 
 type DossierTab = { id: DossierTabId; label: string };
 export type DossierStage = { id: string; label: string; tabs: DossierTab[] };
@@ -26,9 +25,9 @@ export function dossierStages(specialite: string | undefined): DossierStage[] {
     { id: "hawae", label: "Hawae" },
     { id: "protocoles", label: "Protocoles" },
   ];
-  // L'onglet PMA n'est utilisable que pour un dossier d'infertilité, le partogramme que pour un dossier d'obstétrique.
+  // L'onglet PMA n'est utilisable que pour un dossier d'infertilité. Le partogramme n'a qu'une entrée dans le dossier :
+  // le sous-onglet de l'anamnèse obstétrique, à sa place dans le déroulé de la grossesse (audit du 03/12/2026).
   if (specialite === "inf") decision.unshift({ id: "pma", label: "PMA / FIV" });
-  if (specialite === "obst") decision.push({ id: "partogramme", label: "Partogramme" });
   return [
     {
       id: "consultation",

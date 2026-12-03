@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
+import { revelerOnglet } from "@/lib/ui/reveler-onglet";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useHawaeStore } from "@/stores/hawae-store";
 import { EVENEMENT_DOSSIER } from "@/lib/raccourcis";
@@ -10,8 +11,6 @@ import { EMPTY_PATIENTS_MAP } from "@/lib/empty-stable";
 import { addPatientToWaitingQueue } from "@/lib/waiting-room/register-arrival";
 import { todayIso } from "@/lib/waiting-room/utils";
 import type { ConsultationEntry, PatientSnapshot } from "@/types/domain";
-import { patientAgeYears } from "@/lib/patient-utils";
-import { dossierDisplayName } from "@/lib/dossier/patient-meta";
 import { dossierStages, type DossierTabId } from "@/lib/dossier/dossier-nav";
 import { PatientBanner } from "@/components/dossier/patient-banner";
 import { DossierAlertsBar } from "@/components/dossier/dossier-alerts-bar";
@@ -35,7 +34,6 @@ const ExamensBilansTab = dynamic(() => import("@/components/dossier/examens-bila
 const PmaClient = dynamic(() => import("@/components/pma/pma-client").then((m) => m.PmaClient), { loading: Chargement });
 const ProtocolesClient = dynamic(() => import("@/components/protocoles/protocoles-client").then((m) => m.ProtocolesClient), { loading: Chargement });
 const RappelsClient = dynamic(() => import("@/components/rappels/rappels-client").then((m) => m.RappelsClient), { loading: Chargement });
-const PartogramPanel = dynamic(() => import("@/components/partogram/partogram-panel").then((m) => m.PartogramPanel), { loading: Chargement });
 const DocumentsHub = dynamic(() => import("@/components/documents/documents-hub").then((m) => m.DocumentsHub), { loading: Chargement });
 const DocumentsClient = dynamic(() => import("@/components/documents/documents-client").then((m) => m.DocumentsClient), { loading: Chargement });
 const DossierScoresTab = dynamic(() => import("@/components/scores/dossier-scores-tab").then((m) => m.DossierScoresTab), { loading: Chargement });
@@ -103,6 +101,11 @@ export function DossierFormView({
   useEffect(() => {
     lastTabs.current[stage.id] = tab;
   }, [stage.id, tab]);
+
+  // Sur mobile, l'onglet actif est ramené dans la rangée visible (sinon il peut rester caché hors de l'écran).
+  useEffect(() => {
+    revelerOnglet(document.getElementById(`dossier-tab-${tab}`));
+  }, [tab]);
 
   function openStage(id: string) {
     const target = stages.find((s) => s.id === id)!;
@@ -287,16 +290,6 @@ export function DossierFormView({
             )}
             {tab === "protocoles" && <ProtocolesClient />}
             {tab === "rappels" && <RappelsClient />}
-            {tab === "partogramme" && draft.specialite === "obst" && (
-              <PartogramPanel
-                embedded
-                patientId={draft.id}
-                initialName={dossierDisplayName(draft)}
-                initialTerme={draft.o_terme ?? ""}
-                initialAge={patientAgeYears(draft.ddn)?.toString() ?? ""}
-                initialParite={draft.o_par ?? ""}
-              />
-            )}
             {nextTab && stage.id === "consultation" ? (
               <div className="stage-next">
                 <button

@@ -342,7 +342,8 @@ body {
 
 @media (max-width: 639px) {
   .hawae-page {
-    padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 1rem);
+    /* + la hauteur de la pastille Assist flottante, pour que le bas du contenu ne reste pas caché dessous. */
+    padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 4.5rem);
   }
 }
 
@@ -1401,7 +1402,7 @@ video {
     padding-left: 0.75rem;
     padding-right: 0.75rem;
     padding-top: 1rem;
-    padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 1.25rem);
+    padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 4.5rem);
   }
 
   input:not([type="checkbox"]):not([type="radio"]),

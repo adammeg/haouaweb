@@ -7,10 +7,12 @@ import { saisir } from "@/components/ui/dialogue";
 
 export function UserSwitcher({
   triggerClassName,
+  title,
   avatar,
   nameLine,
 }: {
   triggerClassName?: string;
+  title?: string;
   avatar: ReactNode;
   nameLine: ReactNode;
 }) {
@@ -43,7 +45,7 @@ export function UserSwitcher({
 
   return (
     <>
-      <button type="button" className={triggerClassName} onClick={openModal}>
+      <button type="button" className={triggerClassName} onClick={openModal} title={title}>
         {avatar}
         {nameLine}
         <span className="ml-auto shrink-0 text-[var(--muted)]" aria-hidden>
@@ -72,8 +74,8 @@ export function UserSwitcher({
               Utilisateurs du cabinet
             </h2>
             <p className="mt-1 text-xs text-[var(--muted)]">
-              Les dossiers sont isolés par utilisateur (même logique que le template
-              HTML).
+              Personnes qui travaillent sur ce compte. Les dossiers sont rangés par utilisateur ; le compte connecté
+              reste celui affiché en bas de la barre latérale.
             </p>
 
             <ul className="mt-4 space-y-2">
