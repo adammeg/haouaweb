@@ -607,3 +607,104 @@
 .pma-wrap--embedded .pma-header-title {
   font-size: 1.125rem;
 }
+
+/* Calendrier de stimulation daté (03/12/2026) */
+.pmc { --pmc-inj: #0f9488; --pmc-echo: #7c3aed; --pmc-trig: #ea580c; --pmc-pon: #b7791f; --pmc-tra: #db2777; --pmc-labo: #2563eb; --pmc-sout: #16a34a; --pmc-reg: #be123c; }
+.pmc-entete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+.pmc-sous-titre { margin: 4px 0 0; font-size: 0.75rem; color: var(--ink-mid); }
+.pmc-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.pmc-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-raised, #fff); color: var(--ink); font-size: 0.8rem; font-weight: 700; }
+.pmc-btn.primaire { background: var(--teal); border-color: var(--teal); color: #fff; }
+.pmc-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.pmc-btn:focus-visible, .pmc-vues button:focus-visible { outline: 2px solid var(--teal-light); outline-offset: 2px; }
+.pmc-alerte { margin: 0 0 12px; padding: 8px 12px; border-radius: 10px; border-left: 3px solid #c2410c; background: #fff7ed; color: #7c2d12; font-size: 0.8rem; }
+.pmc-alerte a { font-weight: 700; text-decoration: underline; }
+.pmc-depart { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; margin: 0 0 14px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; }
+.pmc-depart legend { padding: 0 6px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-mid); }
+.pmc-segment { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.pmc-segment label { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; font-size: 0.8rem; font-weight: 600; cursor: pointer; color: var(--ink-mid); }
+.pmc-segment label + label { border-left: 1px solid var(--border); }
+.pmc-segment label.actif { background: var(--teal); color: #fff; }
+.pmc-segment input { accent-color: #fff; }
+.pmc-segment label:focus-within { outline: 2px solid var(--teal-light); outline-offset: -2px; }
+.pmc-champ { display: grid; gap: 4px; font-size: 0.7rem; font-weight: 700; color: var(--ink-mid); }
+.pmc-champ input, .pmc-champ select { min-height: 36px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-raised, #fff); color: var(--ink); font-size: 0.85rem; font-weight: 500; }
+.pmc-note { margin: 10px 0 0; font-size: 0.75rem; line-height: 1.5; color: var(--ink-mid); }
+.pmc-depart .pmc-note { flex-basis: 100%; margin: 0; }
+.pmc-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-bottom: 14px; }
+.pmc-kpi { display: grid; gap: 4px; align-content: start; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-raised, #fff); }
+.pmc-kpi.estime { border-style: dashed; }
+.pmc-kpi-titre { font-size: 0.72rem; font-weight: 800; color: var(--ink-mid); }
+.pmc-kpi strong { font-size: 0.95rem; color: var(--ink); }
+.pmc-kpi .pmc-statut { justify-self: start; }
+.pmc-kpi-vide { color: var(--muted) !important; }
+.pmc-statut { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; font-size: 0.65rem; font-weight: 800; vertical-align: middle; }
+.pmc-statut.reel { background: #dcfce7; color: #166534; }
+.pmc-statut.prevu { background: #e0f2fe; color: #075985; }
+.pmc-statut.estime { background: #fff7ed; color: #9a3412; }
+.pmc-vues { display: inline-flex; gap: 4px; margin-bottom: 10px; padding: 3px; border-radius: 10px; background: var(--teal-pale, #eef7f7); }
+.pmc-vues button { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; color: var(--ink-mid); }
+.pmc-vues button.actif { background: var(--surface-raised, #fff); color: var(--ink); box-shadow: var(--shadow-xs); }
+.pmc-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.pmc-evt { display: grid; grid-template-columns: 118px 1fr; gap: 12px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); border-left: 4px solid var(--pmc-inj); background: var(--surface-raised, #fff); }
+.pmc-evt.echo { border-left-color: var(--pmc-echo); }
+.pmc-evt.declenchement { border-left-color: var(--pmc-trig); }
+.pmc-evt.ponction { border-left-color: var(--pmc-pon); }
+.pmc-evt.transfert { border-left-color: var(--pmc-tra); }
+.pmc-evt.labo { border-left-color: var(--pmc-labo); }
+.pmc-evt.soutien { border-left-color: var(--pmc-sout); }
+.pmc-evt.regles { border-left-color: var(--pmc-reg); }
+.pmc-evt.passe { opacity: 0.6; }
+.pmc-evt.aujourdhui { box-shadow: 0 0 0 2px var(--teal); }
+.pmc-evt-date { display: grid; gap: 2px; align-content: start; font-size: 0.75rem; color: var(--ink-mid); }
+.pmc-evt-date strong { font-size: 0.85rem; color: var(--ink); }
+.pmc-j { font-weight: 700; color: var(--accent-texte); }
+.pmc-evt-titre { font-size: 0.85rem; font-weight: 800; color: var(--ink); }
+.pmc-evt-fin { margin: 2px 0 0; font-size: 0.75rem; font-weight: 600; color: var(--ink-mid); }
+.pmc-evt-detail { margin: 4px 0 0; font-size: 0.72rem; line-height: 1.5; color: var(--ink-mid); }
+.pmc-origs { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.pmc-orig { padding: 1px 7px; border-radius: 6px; font-size: 0.65rem; font-weight: 700; border: 1px solid var(--border); color: var(--ink-mid); }
+.pmc-orig.centre { border-color: #fdba74; color: #9a3412; }
+.pmc-orig.eshre { border-color: #93c5fd; color: #1e40af; cursor: help; }
+.pmc-orig.saisi { border-color: #86efac; color: #166534; }
+.pmc-mois-liste { display: grid; gap: 16px; }
+.pmc-mois h4 { margin: 0 0 6px; font-size: 0.85rem; font-weight: 800; color: var(--ink); }
+.pmc-grille { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.pmc-grille-entete { padding: 4px; font-size: 0.65rem; font-weight: 800; text-transform: uppercase; color: var(--ink-mid); text-align: center; }
+.pmc-case { position: relative; display: flex; flex-direction: column; gap: 2px; min-height: 74px; padding: 4px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-raised, #fff); overflow: hidden; }
+.pmc-case.vide { border: 0; background: transparent; }
+.pmc-case.passe { opacity: 0.55; }
+.pmc-case.aujourdhui { box-shadow: inset 0 0 0 2px var(--teal); }
+.pmc-case-num { font-size: 0.7rem; font-weight: 800; color: var(--ink-mid); }
+.pmc-pastille { --c: var(--pmc-inj); display: block; padding: 1px 4px; border: 1.5px solid var(--c); border-radius: 4px; font-size: 0.62rem; font-weight: 700; line-height: 1.3; color: #fff; background: var(--c); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pmc-pastille.echo { --c: var(--pmc-echo); }
+.pmc-pastille.declenchement { --c: var(--pmc-trig); }
+.pmc-pastille.ponction { --c: var(--pmc-pon); }
+.pmc-pastille.transfert { --c: var(--pmc-tra); }
+.pmc-pastille.labo { --c: var(--pmc-labo); }
+.pmc-pastille.soutien { --c: var(--pmc-sout); }
+.pmc-pastille.regles { --c: var(--pmc-reg); }
+.pmc-pastille.estime { background: var(--surface-raised, #fff); color: var(--c); border-style: dashed; }
+.pmc-traits { display: flex; gap: 2px; margin-top: auto; }
+.pmc-trait { display: inline-block; flex: 1; min-width: 10px; height: 4px; border-radius: 2px; background: var(--pmc-inj); }
+.pmc-trait.echo { background: var(--pmc-echo); }
+.pmc-trait.declenchement { background: var(--pmc-trig); }
+.pmc-trait.ponction { background: var(--pmc-pon); }
+.pmc-trait.transfert { background: var(--pmc-tra); }
+.pmc-trait.labo { background: var(--pmc-labo); }
+.pmc-trait.soutien { background: var(--pmc-sout); }
+.pmc-legende { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; font-size: 0.72rem; color: var(--ink-mid); }
+.pmc-legende > span { display: inline-flex; align-items: center; gap: 6px; }
+.pmc-legende .pmc-trait { flex: none; width: 16px; }
+@media (max-width: 639px) {
+  .pmc-evt { grid-template-columns: 1fr; gap: 4px; }
+  .pmc-case { min-height: 52px; }
+  .pmc-pastille { font-size: 0; padding: 0; height: 6px; }
+}
+[data-theme="dark"] .pmc-alerte { background: rgb(234 88 12 / 0.14); color: #fdba74; }
+[data-theme="dark"] .pmc-statut.reel { background: rgb(22 163 74 / 0.2); color: #86efac; }
+[data-theme="dark"] .pmc-statut.prevu { background: rgb(2 132 199 / 0.2); color: #7dd3fc; }
+[data-theme="dark"] .pmc-statut.estime { background: rgb(234 88 12 / 0.2); color: #fdba74; }
+[data-theme="dark"] .pmc-orig.centre { color: #fdba74; }
+[data-theme="dark"] .pmc-orig.eshre { color: #93c5fd; }
+[data-theme="dark"] .pmc-orig.saisi { color: #86efac; }

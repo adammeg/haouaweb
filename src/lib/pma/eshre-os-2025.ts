@@ -75,4 +75,16 @@ export const DECLENCHEMENT = {
   hcg: { ragId: r("R096"), texte: "hCG recombinante ou urinaire, également recommandées", force: FORTE },
 } as const;
 
-export const SOUTIEN_LUTEAL: RepereEshre = { ragId: r("R103"), texte: "Progestérone pour le soutien lutéal après FIV/ICSI", force: FORTE };
+/** Début et durée du soutien lutéal (calendrier daté, 03/12/2026). */
+export const SOUTIEN_LUTEAL_DEBUT: RepereEshre = {
+  ragId: r("R106"),
+  texte: "Progestérone à débuter entre le soir de la ponction et J3 après la ponction",
+  force: GPP,
+};
+export const SOUTIEN_LUTEAL_DUREE: RepereEshre = {
+  ragId: r("R107"),
+  texte: "Progestérone au moins jusqu'au jour du test de grossesse",
+  force: GPP,
+};
+
+export const SOUTIEN_LUTEAL: RepereEshre ={ ragId: r("R103"), texte: "Progestérone pour le soutien lutéal après FIV/ICSI", force: FORTE };

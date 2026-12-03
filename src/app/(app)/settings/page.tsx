@@ -3,6 +3,7 @@ import { getSession } from "@/lib/auth/session";
 import { AiTrainingConsentPanel } from "@/components/settings/ai-training-consent-panel";
 import { PreferencesPanel } from "@/components/settings/preferences-panel";
 import { PractitionerPanel } from "@/components/settings/practitioner-panel";
+import { DelaisPmaPanel } from "@/components/settings/delais-pma-panel";
 import { SecretaryPanel } from "@/components/settings/secretary-panel";
 
 export const metadata = {
@@ -71,6 +72,8 @@ export default async function SettingsPage() {
         {session.role !== "secretary" ? <PreferencesPanel /> : null}
 
         {session.role !== "secretary" ? <PractitionerPanel /> : null}
+
+        {session.role !== "secretary" ? <DelaisPmaPanel /> : null}
 
         {session.role === "doctor" || session.role === "clinic_admin" ? (
           <SecretaryPanel />

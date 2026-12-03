@@ -1,4 +1,5 @@
 /** Profil praticien — entête persistante pour tous les documents */
+import type { DelaisCentrePma } from "@/lib/pma/delais-centre";
 
 export type PractitionerTitle = "Dr" | "Pr" | "Médecin Spécialiste";
 
@@ -19,6 +20,10 @@ export type PractitionerProfile = {
   logoBase64: string;
   signatureBase64: string;
   tamponTexte: string;
+  /** Délais PMA du centre (calendrier de stimulation daté) ; absents = valeurs par défaut non encore validées. */
+  delaisPma?: Partial<DelaisCentrePma>;
+  /** Date de validation des délais PMA par le médecin. */
+  delaisPmaValidesLe?: string;
 };
 
 export const DEFAULT_PRACTITIONER: PractitionerProfile = {

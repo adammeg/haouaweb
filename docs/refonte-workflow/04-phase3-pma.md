@@ -412,3 +412,52 @@ une endométriose III-IV n'a plus ce critère tant que le médecin n'a pas coch�
 - Navigateur (dossier fictif ; session de démonstration locale, contrôle d'accès restauré) : case et rappel affichés dans
   « Antécédents pertinents », cochée puis décochée.
 - Non vérifié : le panneau d'analyse (calculé côté serveur, MongoDB absente en démonstration) ; couvert par les tests.
+
+## Calendrier de stimulation daté (03/12/2026)
+
+**Décision du médecin du 03/12/2026** : en attendant des sources dans le RAG, les délais nécessaires aux dates sont
+ceux du centre. Valeurs usuelles proposées par défaut, à valider dans Paramètres (« Délais PMA du centre ») ; toute
+modification retire la validation. Chaque date qui en dépend porte la mention « délai du centre », à part des repères
+ESHRE sourcés. Point de départ au choix du médecin (premier jour des règles, ou premier jour d'injection) ; recalcul
+automatique à partir des faits saisis dans le cycle ouvert.
+
+| Délai du centre (défaut) | Valeur |
+|---|---|
+| Gonadotrophines | J2 du cycle |
+| Antagoniste (protocole fixe, R023) | J6 de stimulation |
+| Protocole long : agoniste, désensibilisation | J21 du cycle précédent, 14 j |
+| Échographies de monitorage | à partir de J6 de stimulation, tous les 2 j |
+| Déclenchement estimé | J11 de stimulation, 21 h (remplacé par l'heure réelle saisie) |
+| Ponction | 36 h après le déclenchement |
+| Transfert frais | J5 (J2, J3 ou J5 au choix) |
+| β-hCG | 14 j après la ponction |
+| Début de la progestérone | soir de la ponction (borné à la fenêtre ESHRE 2025 R106 : 0 à 3 j) |
+| Cycle naturel modifié | première écho J8, déclenchement estimé J13 du cycle |
+| DuoStim | deuxième stimulation 5 j après la première ponction |
+
+Sources ajoutées : ESHRE 2025 R106 (début du soutien lutéal entre le soir de la ponction et J3) et R107 (au moins
+jusqu'au test de grossesse), confrontées au RAG avec leur force. Restent sans source, affichés comme délais du centre :
+intervalle déclenchement-ponction, délai de la β-hCG, jours de début des traitements.
+
+| Fichier | Rôle |
+|---|---|
+| `src/lib/pma/delais-centre.ts` | Délais par défaut, bornes de saisie, délais effectifs |
+| `src/lib/pma/calendrier-stimulation.ts` | Calcul daté par protocole (antagoniste, PPOS, long, DuoStim, naturel modifié) ; statut saisi, prévu ou estimé ; origine de chaque date |
+| `src/lib/pma/calendrier-agenda.ts` | Rendez-vous d'agenda (échographies, contrôle de désensibilisation, ponction, transfert, β-hCG), étiquette stable : un nouvel envoi met à jour au lieu de dupliquer |
+| `src/lib/pma/calendrier-impression.ts` | Plan imprimable pour la patiente, sans référence technique ni posologie ; dates estimées « à confirmer » |
+| `src/components/pma/pma-calendar-panel.tsx` | Point de départ, résumé, vue liste, vue mois, plan patiente, agenda |
+| `src/components/settings/delais-pma-panel.tsx` | Section « Délais PMA du centre » de Paramètres |
+| `src/types/domain.ts`, `src/types/practitioner.ts` | Additifs : `CyclePma.calendrier` (point de départ, stade du transfert) ; `delaisPma`, `delaisPmaValidesLe` du profil praticien |
+| `tests/pma-calendrier.test.mjs` | Dates par protocole, recalcul depuis les faits saisis, freeze-all, origine de chaque date, bornes, agenda sans doublon, plan patiente |
+
+### Vérifié
+
+- 414 tests, types, lint.
+- Navigateur (dossier fictif ; session de démonstration locale, API PMA simulée dans la page faute de base ;
+  contrôle d'accès restauré ensuite) : règles le 01/12/2026, protocole antagoniste → stimulation le 02/12, déclenchement
+  estimé le 12/12 à 21 h, ponction le 14/12 à 9 h, transfert J5 le 19/12, β-hCG le 28/12 ; déclenchement réel saisi
+  le 13/12 à 22 h → ponction 15/12 à 10 h, transfert 20/12, β-hCG 29/12 ; point de départ enregistré dans le cycle ;
+  6 rendez-vous ajoutés à l'agenda ; plan patiente rendu ; vue mois et section Paramètres affichées.
+- Non vérifié : impression réelle sur papier ; écriture dans MongoDB (absente en démonstration).
+- Le service worker de l'application garde en cache les anciens fichiers en développement : le désinscrire pour voir
+  une modification.

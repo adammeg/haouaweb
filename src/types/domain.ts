@@ -626,6 +626,16 @@ export type ComplicationPma = {
 };
 
 /** Cycle PMA = un épisode `pma`, de l'ouverture à la clôture avec issue. */
+/**
+ * Point de départ du calendrier de stimulation : premier jour des règles (J1 ; pour le protocole long, règles du cycle
+ * précédent) ou premier jour d'injection, au choix du médecin.
+ */
+export type CalendrierCyclePma = {
+  depart: "regles" | "stimulation";
+  date: string;
+  transfertJour?: 2 | 3 | 5;
+};
+
 export type CyclePma = {
   id: string;
   ouvertLe: string;
@@ -635,6 +645,8 @@ export type CyclePma = {
   /** Date de signature des consentements ; exigée avant le premier jour de stimulation. */
   consentementsSignesLe?: string;
   protocole?: string;
+  /** Calendrier daté (03/12/2026) : point de départ choisi par le médecin et stade du transfert prévu. */
+  calendrier?: CalendrierCyclePma;
   jours?: JourStimulation[];
   monitorages?: MonitoragePma[];
   declenchement?: DeclenchementPma;

@@ -13,6 +13,8 @@ import {
   type IvfPatientProfile,
 } from "@/lib/pma/ivf-types";
 import type { IvfProfile, IvfCycleDay } from "@/types/modules";
+import type { CalendrierCyclePma } from "@/types/domain";
+import { cycleOuvert } from "@/lib/workflow/pma-cycle";
 import { usePmaApi } from "@/components/pma/use-pma-api";
 import { PmaProfileForm } from "@/components/pma/pma-profile-form";
 import { PmaAnalysisPanel } from "@/components/pma/pma-analysis-panel";
@@ -73,10 +75,11 @@ export function PmaClient({ patientId: boundPatientId, embedded = false }: PmaCl
   const [profile, setProfile] = useState<IvfPatientProfile>(EMPTY_IVF_PROFILE);
   const [analysis, setAnalysis] = useState<IvfAnalysis | null>(null);
   const [analyzing, setAnalyzing] = useState(false);
-  const [startDate, setStartDate] = useState(
-    () => new Date().toISOString().slice(0, 10),
-  );
   const [cycles, setCycles] = useState<IvfProfile[]>([]);
+  const draft = useHawaeStore((s) => s.draft);
+  const patchDraft = useHawaeStore((s) => s.patchDraft);
+  // Point de départ du calendrier quand aucun cycle n'est ouvert (non enregistré).
+  const [departLocal, setDepartLocal] = useState<CalendrierCyclePma | null>(null);
 
   useEffect(() => {
     if (boundPatientId) setPatientId(boundPatientId);
@@ -84,6 +87,25 @@ export function PmaClient({ patientId: boundPatientId, embedded = false }: PmaCl
 
   const patient = patientId ? patientsMap[patientId] : null;
   const patientName = patient ? getPatientDisplayName(patient) : "";
+  // Dossier ouvert : le brouillon est la version la plus récente (faits du cycle saisis à l'instant).
+  const dossierOuvert = draft && draft.id === patientId ? draft : null;
+  const cyclePma = useMemo(() => {
+    const snap = dossierOuvert ?? patient;
+    return snap ? (cycleOuvert(snap) ?? null) : null;
+  }, [dossierOuvert, patient]);
+  const departCalendrier = cyclePma?.calendrier ?? departLocal;
+  const departPersistant = Boolean(cyclePma && dossierOuvert);
+
+  const changerDepart = useCallback(
+    (c: CalendrierCyclePma) => {
+      if (cyclePma && dossierOuvert) {
+        patchDraft({ pma_cycles: (dossierOuvert.pma_cycles ?? []).map((x) => (x.id === cyclePma.id ? { ...x, calendrier: c } : x)) });
+      } else {
+        setDepartLocal(c);
+      }
+    },
+    [cyclePma, dossierOuvert, patchDraft],
+  );
 
   const visibleCycles = useMemo(() => {
     if (!embedded || !patientId) return cycles;
@@ -189,7 +211,7 @@ export function PmaClient({ patientId: boundPatientId, embedded = false }: PmaCl
       patientId,
       patientName: getPatientDisplayName(patient),
       protocol: selectedProto.name,
-      startDate,
+      startDate: departCalendrier?.date || new Date().toISOString().slice(0, 10),
       poseidonGroup: analysis.poseidon.group == null ? undefined : "G" + analysis.poseidon.group,
       bolognaPor: analysis.bologna.positive,
       days: calendarToCycleDays(analysis),
@@ -357,7 +379,17 @@ export function PmaClient({ patientId: boundPatientId, embedded = false }: PmaCl
       {section === "calendrier" ? (
         <div className="pma-section active space-y-4">
           {analysis ? (
-            <PmaCalendarPanel analysis={analysis} selectedProto={selectedProto} />
+            <PmaCalendarPanel
+              analysis={analysis}
+              selectedProto={selectedProto}
+              patientName={patientName}
+              patientId={patientId}
+              patientTel={patient?.tel}
+              cycle={cyclePma}
+              depart={departCalendrier}
+              onDepart={changerDepart}
+              persistant={departPersistant}
+            />
           ) : (
             <div className="pma-card pma-empty">
               <p className="text-sm text-[var(--muted)]">
@@ -366,20 +398,12 @@ export function PmaClient({ patientId: boundPatientId, embedded = false }: PmaCl
             </div>
           )}
           {analysis && selectedProto ? (
-            <div className="flex flex-wrap items-end gap-4 rounded-2xl border bg-white p-4">
-              <label className="text-sm">
-                <span className="mb-1 block font-semibold">Début cycle</span>
-                <input
-                  type="date"
-                  className="rounded-xl border px-3 py-2"
-                  value={startDate}
-                  onChange={(e) => setStartDate(e.target.value)}
-                />
-              </label>
+            <div className="flex flex-wrap items-center justify-end gap-3 text-sm">
+              <span className="text-[var(--muted)]">Archiver ce protocole dans la liste des cycles :</span>
               <button
                 type="button"
                 onClick={saveCycle}
-                className="rounded-xl bg-[var(--teal)] px-4 py-2 text-sm font-semibold text-white"
+                className="rounded-xl border border-[var(--border)] px-4 py-2 font-semibold"
               >
                 Enregistrer le cycle
               </button>
