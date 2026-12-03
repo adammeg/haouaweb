@@ -88,6 +88,14 @@ test("unsupported FMF approximations never emit a numerical risk and obey eligib
   assert.equal(scoreFMFT21(profile({ o_terme: "12" })).risk_level, "unknown");
 });
 
+test("FMF stays hidden without a first-trimester term or FMF data", () => {
+  assert.equal(scoreFMFT21(profile({ o_terme: "" })), null);
+  assert.equal(scoreFMFPE(profile({ o_terme: "" })), null);
+  assert.equal(scoreFMFT21(profile({ specialite: "gyn", o_nt: "2.1" })), null);
+  assert.notEqual(scoreFMFT21(profile({ o_terme: "", o_nt: "2.1" })), null);
+  assert.notEqual(scoreFMFPE(profile({ o_terme: "", o_uta_ip_g: "1.6" })), null);
+});
+
 test("miniPIERS uses the published log equation and requires symptoms rather than assuming negatives", () => {
   const p = profile({ o_terme: "32", o_par: "1", ec_ta: "150/95", o_bandelette: "3+", o_cephalees: "oui", o_thorax_dyspnee: "non", o_saignement_douleur: "non" });
   // Independent precomputed reference from Payne 2014 coefficients.

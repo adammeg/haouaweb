@@ -9,13 +9,16 @@ import {
 import { PosteScores } from "./poste/poste-scores";
 import { getPatientDisplayName } from "@/lib/patient-utils";
 
+/** Objet vide stable : un `{}` neuf à chaque lecture du store relancerait le rendu sans fin. */
+const AUCUN_PATIENT: Record<string, never> = {};
+
 export function AssistClient() {
   const currentPatientId = useHawaeStore((s) => s.currentPatientId);
   const draft = useHawaeStore((s) => s.draft);
   const patientsMap = useHawaeStore((s) => {
     const id = s.currentUserId;
-    if (!id) return {};
-    return s.patientsByUser[id] ?? {};
+    if (!id) return AUCUN_PATIENT;
+    return s.patientsByUser[id] ?? AUCUN_PATIENT;
   });
   const openPatient = useHawaeStore((s) => s.openPatient);
   const patchDraft = useHawaeStore((s) => s.patchDraft);

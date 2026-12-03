@@ -4,8 +4,19 @@ import type { AssistProfile, RiskLevel } from "./types";
 import { DOMAIN, RISK } from "./types";
 import { FACTEURS_PE, SEUILS_ASPIRINE } from "@/lib/workflow/facteurs-aspirine";
 
+/**
+ * Les rappels FMF ne s'affichent qu'en obstétrique : au terme 11–13+6 SA, ou, terme inconnu, dès qu'une donnée propre
+ * au dépistage est saisie. Sans terme ni donnée FMF, rien n'apparaît.
+ */
+function fmfPertinent(p: AssistProfile, donnees: (keyof AssistProfile)[]): boolean {
+  if (!p.is_pregnant) return false;
+  const sa = p.gestational_age_weeks;
+  if (sa != null) return sa >= 11 && sa < 14;
+  return donnees.some((f) => p[f] != null);
+}
+
 export function scoreFMFT21(p: AssistProfile) {
-  if (!p.is_pregnant || (p.gestational_age_weeks != null && (p.gestational_age_weeks < 11 || p.gestational_age_weeks >= 14))) return null;
+  if (!fmfPertinent(p, ["nt_mm", "papp_a_mom", "free_bhcg_mom", "nasal_bone", "ductus_venosus"])) return null;
   const missing = (["age", "nt_mm", "gestational_age_weeks", "papp_a_mom", "free_bhcg_mom"] as const).filter((f) => p[f] == null);
   return scoreOut("FMF_T21_Combined", DOMAIN.OBS, null, RISK.UNKNOWN,
     "Calcul FMF T21 non disponible : utiliser le resultat du laboratoire ou un calculateur FMF verifie", "low", [], [...missing], { validation_status: "unavailable" },
@@ -13,7 +24,7 @@ export function scoreFMFT21(p: AssistProfile) {
 }
 
 export function scoreFMFPE(p: AssistProfile) {
-  if (!p.is_pregnant || (p.gestational_age_weeks != null && (p.gestational_age_weeks < 11 || p.gestational_age_weeks >= 14))) return null;
+  if (!fmfPertinent(p, ["uterine_artery_pi_left", "uterine_artery_pi_right", "plgf_mom", "papp_a_mom", "map_mmhg"])) return null;
   const missing = (["age", "weight_kg", "gestational_age_weeks", "sbp_mmhg", "dbp_mmhg", "uterine_artery_pi_left", "uterine_artery_pi_right"] as const).filter((f) => p[f] == null);
   return scoreOut("FMF_PE_FirstTrimester", DOMAIN.OBS, null, RISK.UNKNOWN,
     "Risque FMF non calculé : utiliser un calculateur FMF vérifié", "low", ["Évaluer les facteurs maternels et utiliser le calculateur FMF officiel"], [...missing],
