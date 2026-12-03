@@ -1,8 +1,10 @@
 import type { ScoreResult } from "./types";
 
 /**
- * Score d'Apgar (1 et 5 minutes).
- * Port fidèle de v50 (`APGAR_PARAMS` et `calcApgar`, lignes 13291–13331).
+ * Score d'Apgar, enregistré à 1 et 5 minutes pour toutes les naissances (NICE NG235, 1.11.1). Corrigé le 03/12/2026 :
+ * aucune conduite de réanimation n'est déduite du score, la réanimation se décidant sur la respiration, la fréquence
+ * cardiaque et le tonus (fiche « Réanimation du nouveau-né » de la base de connaissances) ; paliers 7, 4 et 0 descriptifs,
+ * absents du RAG ; aucun résultat tant qu'un critère manque.
  */
 
 export const APGAR_PARAMS = [
@@ -43,72 +45,50 @@ export const APGAR_PARAMS = [
 
 export type ApgarParamKey = (typeof APGAR_PARAMS)[number]["key"];
 
+/** -1 = critère non renseigné. */
+export type ApgarCote = -1 | 0 | 1 | 2;
+
 export interface ApgarInput {
-  /** Valeurs 0..2 par paramètre, à 1 et 5 minutes. */
-  one: Record<ApgarParamKey, 0 | 1 | 2>;
-  five: Record<ApgarParamKey, 0 | 1 | 2>;
+  /** Valeurs 0..2 par paramètre (-1 = non renseigné), à 1 et 5 minutes. */
+  one: Record<ApgarParamKey, ApgarCote>;
+  five: Record<ApgarParamKey, ApgarCote>;
 }
 
-export const APGAR_DEFAULT: ApgarInput = {
-  one: { rcf: 2, resp: 2, tonus: 2, react: 2, color: 2 },
-  five: { rcf: 2, resp: 2, tonus: 2, react: 2, color: 2 },
-};
+const VIDE: Record<ApgarParamKey, ApgarCote> = { rcf: -1, resp: -1, tonus: -1, react: -1, color: -1 };
 
-function sumApgar(map: Record<ApgarParamKey, 0 | 1 | 2>): number {
-  return APGAR_PARAMS.reduce((s, p) => s + (map[p.key] ?? 0), 0);
+export const APGAR_DEFAULT: ApgarInput = { one: { ...VIDE }, five: { ...VIDE } };
+
+/** Somme des cinq critères, ou null si l'un manque. */
+function sumApgar(map: Record<ApgarParamKey, ApgarCote>): number | null {
+  const v = APGAR_PARAMS.map((p) => map[p.key] ?? -1);
+  return v.some((x) => x < 0) ? null : v.reduce<number>((s, x) => s + x, 0);
 }
 
-function levelFor(score: number): {
-  level: ScoreResult["level"];
-  text: string;
-} {
-  if (score >= 7) return { level: "low", text: "Normal" };
-  if (score >= 4)
-    return { level: "medium", text: "Dépression modérée" };
-  return { level: "high", text: "Dépression sévère" };
+function palier(score: number): string {
+  return score >= 7 ? "7 à 10" : score >= 4 ? "4 à 6" : "0 à 3";
 }
 
-export function calcApgar(input: ApgarInput): ScoreResult {
+const RAPPEL =
+  "Enregistrer le score à 1 et à 5 minutes (NICE NG235, 1.11.1). Le score ne décide pas de la réanimation : elle se fonde sur la respiration, la fréquence cardiaque et le tonus, et commence sans attendre la cotation.";
+
+export function calcApgar(input: ApgarInput): ScoreResult | null {
   const s1 = sumApgar(input.one);
+  if (s1 == null) return null;
   const s5 = sumApgar(input.five);
-  const l1 = levelFor(s1);
-  const l5 = levelFor(s5);
+  const retenu = s5 ?? s1;
 
-  let level: ScoreResult["level"];
-  let label: string;
-  let interpretation: string;
-  if (s1 >= 7 && s5 >= 7) {
-    level = "low";
-    label = "Adaptation normale";
-    interpretation =
-      "<strong>Nouveau-né en bonne adaptation</strong><br>Soins de routine. Surveillance standard.";
-  } else if (s5 >= 7) {
-    level = "medium";
-    label = "Récupération satisfaisante";
-    interpretation =
-      "<strong>Récupération satisfaisante</strong><br>Dépression initiale mais récupération à 5 min. Surveillance rapprochée recommandée.";
-  } else if (s5 >= 4) {
-    level = "high";
-    label = "Dépression persistante";
-    interpretation =
-      "<strong>Dépression persistante</strong><br>Réanimation néonatale nécessaire. Transfert en néonatologie à envisager.";
-  } else {
-    level = "critical";
-    label = "Dépression sévère";
-    interpretation =
-      "<strong>Dépression sévère</strong><br>Réanimation néonatale urgente. Pédiatre / néonatologiste en urgence.";
-  }
+  const level: ScoreResult["level"] = retenu >= 7 ? "low" : retenu >= 4 ? "medium" : "high";
+  const label = s5 == null ? `Apgar ${s1} à 1 min` : `Apgar ${s1} puis ${s5}`;
+  const details = [{ label: `1 min — palier ${palier(s1)}`, value: `${s1}/10` }];
+  if (s5 != null) details.push({ label: `5 min — palier ${palier(s5)}`, value: `${s5}/10` });
 
   return {
-    value: `${s1}/10 (1min) — ${s5}/10 (5min)`,
-    raw: s5,
+    value: s5 == null ? `${s1}/10 (1 min) — 5 min à coter` : `${s1}/10 (1 min) — ${s5}/10 (5 min)`,
+    raw: retenu,
     max: 10,
     level,
     label,
-    interpretation,
-    details: [
-      { label: `1 min — ${l1.text}`, value: `${s1}/10` },
-      { label: `5 min — ${l5.text}`, value: `${s5}/10` },
-    ],
+    interpretation: `<strong>${label}</strong><br>${s5 == null ? "Coter aussi à 5 minutes. " : ""}${RAPPEL}`,
+    details,
   };
 }

@@ -94,21 +94,18 @@ export function scoreGDM(p: AssistProfile) {
       retenir("dg_hgpo_2h");
       criteria.push(`H2 ${p.ogtt_2h} ≥ ${s.dg_hgpo_2h.valeur}`);
     }
-  let riskScore = 0;
-  const riskFactors: string[] = [];
+  // Dépistage ciblé : un seul facteur suffit (CNGOF-SFD 2010, comme le calendrier biologique `calendrier-bio.ts`) ;
+  // évaluer les facteurs dès la 1re consultation (NICE NG201, 1.2.21), HGPO entre 24+0 et 28+0 SA s'il y en a (1.2.22).
+  // L'antécédent d'enfant macrosome n'est pas encore recueilli par le dossier.
   const bmi = p.bmi_computed ?? p.bmi;
-  if (bmi && bmi >= 30) {
-    riskScore += 2;
-    riskFactors.push(`IMC ${bmi}`);
-  }
-  if (p.age && p.age >= 35) {
-    riskScore += 1;
-    riskFactors.push(`Âge ${p.age}a`);
-  }
-  if (p.previous_cs && p.previous_cs > 0) {
-    riskScore += 1;
-    riskFactors.push("ATCD césarienne");
-  }
+  const facteurs: [boolean | null, string][] = [
+    [p.age == null ? null : p.age >= 35, `âge ${p.age} ans`],
+    [bmi == null ? null : bmi >= 25, `IMC ${bmi}`],
+    [p.previous_gdm ?? null, "antécédent de diabète gestationnel"],
+    [p.family_diabetes ?? null, "diabète chez un apparenté du 1er degré"],
+  ];
+  const riskFactors = facteurs.filter(([v]) => v === true).map(([, l]) => l);
+  const facteursInconnus = facteurs.some(([v]) => v == null);
 
   if (criteria.length)
     return scoreOut(
@@ -126,28 +123,45 @@ export function scoreGDM(p: AssistProfile) {
       { seuils: used },
     );
 
-  if (riskScore >= 3 && p.ogtt_fasting == null)
+  const missing = (["ogtt_fasting", "ogtt_1h", "ogtt_2h"] as const).filter((f) => p[f] == null);
+  if (missing.length && riskFactors.length)
     return scoreOut(
       "GDM_IADPSG",
       DOMAIN.CROSS,
       "HGPO requise",
       RISK.INTERMEDIATE,
-      `Facteurs de risque DG (${riskFactors.join(", ")})`,
-      "low",
-      ["HGPO 75g si non faite", "HGPO à 24–28 SA"],
+      `Facteur de risque de diabète gestationnel : ${riskFactors.join(", ")}. HGPO incomplète, aucune conclusion négative possible.`,
+      "moderate",
+      ["HGPO 75 g entre 24+0 et 28+0 SA (NICE NG201, 1.2.22)"],
+      [...missing],
     );
 
-  const missing = (["ogtt_fasting", "ogtt_1h", "ogtt_2h"] as const).filter((f) => p[f] == null);
-  if (missing.length)
+  if (missing.length && facteursInconnus)
     return scoreOut(
       "GDM_IADPSG",
       DOMAIN.CROSS,
       "Non testé",
       RISK.UNKNOWN,
-      "HGPO incomplète — aucune conclusion négative possible",
+      "Facteurs de risque de diabète gestationnel à compléter (âge, IMC, antécédent de diabète gestationnel, diabète familial) ; HGPO non faite.",
       "low",
-      ["Prescrire HGPO 75g à 24–28 SA"],
-      [...missing],
+      ["Évaluer les facteurs de risque de diabète gestationnel (NICE NG201, 1.2.21)"],
+      [
+        ...(p.age == null ? ["age"] : []),
+        ...(bmi == null ? ["bmi"] : []),
+        ...(p.previous_gdm == null ? ["previous_gdm"] : []),
+        ...(p.family_diabetes == null ? ["family_diabetes"] : []),
+      ],
+    );
+
+  if (missing.length)
+    return scoreOut(
+      "GDM_IADPSG",
+      DOMAIN.CROSS,
+      "Non indiquée",
+      RISK.UNKNOWN,
+      "Aucun facteur de risque de diabète gestationnel : HGPO non indiquée en dépistage ciblé.",
+      "moderate",
+      [],
     );
 
   return scoreOut(

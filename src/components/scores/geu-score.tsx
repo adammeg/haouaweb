@@ -75,6 +75,7 @@ export function GEUScore() {
           value={input.hemody}
           onChange={(e) => patch("hemody", e.target.value as GeuHemody)}
         >
+          <option value="">— Non renseigné —</option>
           <option value="stable">Stable</option>
           <option value="instable">Instable</option>
           <option value="choc">Choc</option>

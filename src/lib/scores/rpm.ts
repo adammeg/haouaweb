@@ -1,33 +1,43 @@
 import type { ScoreResult } from "./types";
 
-/** Rupture prématurée des membranes — CNGOF 2018 (avant terme), ACOG CO 712 (infection intra-amniotique). */
+/**
+ * Rupture prématurée des membranes. Diagnostic aligné le 03/12/2026 sur NICE NG25 : écoulement de liquide vu au spéculum
+ * = RPM sans autre test (1.3.1) ; sinon test IGFBP-1 ou PAMG-1 (1.3.1 à 1.3.3) ; jamais la nitrazine (1.3.4).
+ * Infection intra-utérine : association de la clinique et des examens, aucun isolément (NG25 1.5.1, 1.5.2) ; critères
+ * de suspicion de l'ACOG CO 712 repris de la fiche « Streptocoque B et infection intra-utérine » de la base de
+ * connaissances. Conduite selon le terme : CNGOF 2018 (décision du médecin du 30/11/2026).
+ */
 
 export type RpmTest = "positif" | "negatif" | "nonfait";
+/** Écoulement de liquide amniotique au spéculum : vu, non vu, ou examen non fait. */
+export type RpmSpeculum = "vu" | "nonvu" | "nonfait";
 /** Quantité de liquide amniotique à l'échographie ; "absent" = non évaluée. */
 export type RpmLa = "absent" | "normal" | "oligo" | "anhydr";
 
 export interface RPMInput {
   sa: number;
-  nitrazine: RpmTest;
-  fern: RpmTest;
+  speculum: RpmSpeculum;
+  /** Test biochimique IGFBP-1 ou PAMG-1. */
+  testBio: RpmTest;
   la: RpmLa;
+  /** Température maternelle ; 0 = non saisie. */
   temp: number;
-  tachyMaternal: boolean;
   tachyFetal: boolean;
-  uterusTender: boolean;
-  laOdor: boolean;
+  hyperleucocytose: boolean;
+  liquidePurulent: boolean;
+  crpElevee: boolean;
 }
 
 export const RPM_DEFAULT: RPMInput = {
   sa: 0,
-  nitrazine: "nonfait",
-  fern: "nonfait",
+  speculum: "nonfait",
+  testBio: "nonfait",
   la: "absent",
-  temp: 37,
-  tachyMaternal: false,
+  temp: 0,
   tachyFetal: false,
-  uterusTender: false,
-  laOdor: false,
+  hyperleucocytose: false,
+  liquidePurulent: false,
+  crpElevee: false,
 };
 
 function conduite(sa: number): string {
@@ -47,67 +57,71 @@ export function calcRPM(input: RPMInput): ScoreResult | null {
   const { sa } = input;
   if (!sa || sa < 1) return null;
 
-  const testPositif = input.nitrazine === "positif" || input.fern === "positif";
   const laDiminue = input.la === "oligo" || input.la === "anhydr";
-  const statut: "confirmee" | "suspectee" | "non" = testPositif
-    ? "confirmee"
-    : laDiminue
-      ? "suspectee"
-      : "non";
+  const statut: "confirmee" | "probable" | "peu_probable" | "a_confirmer" =
+    input.speculum === "vu"
+      ? "confirmee"
+      : input.testBio === "positif"
+        ? "probable"
+        : input.speculum === "nonvu" && input.testBio === "negatif"
+          ? "peu_probable"
+          : "a_confirmer";
 
-  const fievre = input.temp >= 38;
-  const autresSignes = [
-    input.tachyMaternal,
-    input.tachyFetal,
-    input.uterusTender,
-    input.laOdor,
-  ].filter(Boolean).length;
-  const infection = fievre && autresSignes >= 1;
+  // ACOG CO 712 : fièvre ≥ 39 °C, ou 38 à 38,9 °C avec tachycardie fœtale, hyperleucocytose ou liquide purulent.
+  const temp = input.temp > 0 ? input.temp : null;
+  const signesAssocies = [
+    input.tachyFetal && "tachycardie fœtale",
+    input.hyperleucocytose && "hyperleucocytose maternelle",
+    input.liquidePurulent && "liquide purulent",
+  ].filter((s): s is string => !!s);
+  const infection = temp != null && (temp >= 39 || (temp >= 38 && signesAssocies.length > 0));
+  const fievreIsolee = temp != null && temp >= 38 && !infection;
+  const elementsIsoles = !infection && (signesAssocies.length > 0 || input.crpElevee);
 
   let interpretation: string;
   if (statut === "confirmee") {
-    interpretation = conduite(sa);
-  } else if (statut === "suspectee") {
+    interpretation = `Écoulement de liquide vu au spéculum : prise en charge d'une RPM, sans autre test diagnostique (NICE NG25, 1.3.1). ${conduite(sa)}`;
+  } else if (statut === "probable") {
+    interpretation = `Test IGFBP-1 ou PAMG-1 positif : ne pas décider sur ce seul résultat ; selon la clinique, les antécédents et le terme, prendre en charge comme une RPM ou réévaluer plus tard (NICE NG25, 1.3.2). ${conduite(sa)}`;
+  } else if (statut === "peu_probable") {
     interpretation =
-      "Oligoamnios ou anamnios sans test positif : RPM possible mais non confirmée. Compléter par un examen au spéculum et un test biochimique (IGFBP-1 ou PAMG-1) ; rechercher les autres causes d'oligoamnios.";
+      "Pas de liquide au spéculum et test IGFBP-1 ou PAMG-1 négatif : RPM peu probable, pas d'antibioprophylaxie ; revoir la patiente si les symptômes réapparaissent (NICE NG25, 1.3.3).";
   } else {
-    interpretation =
-      "Aucun argument pour une RPM avec les éléments saisis. En cas de doute clinique persistant : examen au spéculum et test biochimique (IGFBP-1 ou PAMG-1).";
+    interpretation = `${laDiminue ? "Liquide amniotique diminué : RPM possible mais non établie. " : ""}Examen au spéculum à la recherche d'un écoulement de liquide ; s'il n'est pas vu, test IGFBP-1 ou PAMG-1. Ne pas utiliser la nitrazine (NICE NG25, 1.3.1 et 1.3.4).`;
   }
 
   if (infection) {
-    interpretation = `Infection intra-utérine suspectée (fièvre ≥ 38 °C + ${autresSignes} signe(s) associé(s)) : antibiothérapie intraveineuse et naissance sans délai, quelle que soit la voie adaptée. ${statut === "confirmee" ? "" : interpretation}`.trim();
-  } else if (fievre) {
-    interpretation = `Fièvre maternelle isolée : rechercher une infection intra-utérine et les autres causes. ${interpretation}`;
+    const motif = temp! >= 39 ? `fièvre ${temp} °C` : `fièvre ${temp} °C + ${signesAssocies.join(", ")}`;
+    interpretation = `Infection intra-utérine suspectée (${motif}, critères ACOG CO 712) : antibiothérapie IV à large spectre sans délai et naissance ; l'infection n'est pas à elle seule une indication de césarienne. Confirmer par l'association de la clinique et des examens : CRP, leucocytes, RCF (NICE NG25, 1.5.1). ${interpretation}`;
+  } else if (fievreIsolee) {
+    interpretation = `Fièvre ${temp} °C sans autre signe : rechercher une infection intra-utérine en associant clinique et examens (CRP, leucocytes, RCF ; NICE NG25, 1.5.1). ${interpretation}`;
+  } else if (elementsIsoles) {
+    interpretation = `Aucun élément ne confirme ni n'exclut à lui seul une infection intra-utérine (NICE NG25, 1.5.2) : associer clinique et examens, les répéter si discordants (1.5.3). ${interpretation}`;
   }
 
   const level: ScoreResult["level"] = infection
     ? "critical"
-    : statut === "confirmee"
+    : statut === "confirmee" || statut === "probable"
       ? sa < 34
         ? "high"
         : "medium"
-      : statut === "suspectee" || fievre
+      : statut === "a_confirmer" && (laDiminue || fievreIsolee)
         ? "medium"
         : "low";
 
-  const value =
-    statut === "confirmee"
-      ? "RPM confirmée"
-      : statut === "suspectee"
-        ? "RPM suspectée"
-        : "RPM non confirmée";
+  const value = { confirmee: "RPM confirmée", probable: "RPM probable", peu_probable: "RPM peu probable", a_confirmer: "RPM à confirmer" }[statut];
 
   return {
     value,
-    raw: (fievre ? 1 : 0) + autresSignes,
-    max: 5,
+    raw: (temp != null && temp >= 38 ? 1 : 0) + signesAssocies.length,
+    max: 4,
     level,
     label: infection ? "Infection intra-utérine suspectée" : value,
     interpretation,
     details: [
-      { label: "Diagnostic RPM", value: statut === "confirmee" ? "Test positif" : statut === "suspectee" ? "À confirmer" : "Non" },
-      { label: "Signes infectieux", value: `${fievre ? "fièvre + " : ""}${autresSignes} signe(s)` },
+      { label: "Spéculum", value: { vu: "Liquide vu", nonvu: "Pas de liquide vu", nonfait: "Non fait" }[input.speculum] },
+      { label: "IGFBP-1 / PAMG-1", value: { positif: "Positif", negatif: "Négatif", nonfait: "Non fait" }[input.testBio] },
+      { label: "Signes infectieux", value: temp != null ? `${temp} °C${signesAssocies.length ? ` + ${signesAssocies.join(", ")}` : ""}` : "Température non saisie" },
     ],
   };
 }

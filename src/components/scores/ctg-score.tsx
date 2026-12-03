@@ -73,7 +73,7 @@ function CtgFigo({ onRef }: { onRef: (v: Referentiel) => void }) {
           <option value="sinusoidal">Sinusoïdal</option>
         </select>
       </ScoreCriterion>
-      {input.varia === "lt5" || input.varia === "gt25" ? (
+      {input.varia !== "5_25" ? (
         <ScoreCriterion label="Durée de l'anomalie de variabilité (min)">
           <ScoreInput
             value={input.dureeVariaLt5}
@@ -100,12 +100,22 @@ function CtgFigo({ onRef }: { onRef: (v: Referentiel) => void }) {
           onChange={(e) => patch("decel", e.target.value as CtgDecel)}
         >
           <option value="aucune">Aucune</option>
-          <option value="variables_legeres">Variables typiques</option>
-          <option value="variables_severes">Variables sévères répétées</option>
-          <option value="tardives">Tardives répétées</option>
-          <option value="prolongees">Prolongée (&gt; 3 min)</option>
+          <option value="non_repetees">Non répétées</option>
+          <option value="repetees">Répétées (&gt; 50 % des contractions), ni tardives ni prolongées</option>
+          <option value="tardives_prolongees">Tardives ou prolongées répétées</option>
+          <option value="prolongee_unique">Une décélération prolongée</option>
         </select>
       </ScoreCriterion>
+      {input.decel === "tardives_prolongees" || input.decel === "prolongee_unique" ? (
+        <ScoreCriterion label={input.decel === "prolongee_unique" ? "Durée de la décélération (min)" : "Durée des décélérations répétées (min)"}>
+          <ScoreInput value={input.dureeDecel} onChange={(v) => patch("dureeDecel", v)} min={0} max={180} />
+        </ScoreCriterion>
+      ) : null}
+      {input.decel !== "aucune" ? (
+        <ScoreCriterion label="Variabilité réduite > 3 min pendant les décélérations">
+          <input type="checkbox" checked={input.variaReduiteDecel} onChange={(e) => patch("variaReduiteDecel", e.target.checked)} />
+        </ScoreCriterion>
+      ) : null}
     </ScoreShell>
   );
 }

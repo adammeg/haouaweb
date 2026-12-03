@@ -142,6 +142,10 @@ export interface AssistProfile {
   /** Prééclampsie ou HTA gravidique lors d'une grossesse précédente (o_atcd_pe, o_atcd_hta_gross). */
   previous_hypertensive_pregnancy?: boolean | null;
   family_pe?: boolean | null;
+  /** Antécédent de diabète gestationnel (o_atcd_dg). */
+  previous_gdm?: boolean | null;
+  /** Diabète chez un apparenté du 1er degré (fam_diabete). */
+  family_diabetes?: boolean | null;
   /** IMC en début de grossesse (champ « IMC pré-grossesse »). */
   bmi_booking?: number | null;
   /** Années entre le dernier accouchement et le début de la grossesse en cours. */

@@ -13,7 +13,8 @@ export const ROMA_THRESHOLDS: Record<RomaAssay, { label: string; pre: number; po
 export interface ROMAInput {
   ca125: number;
   he4: number;
-  postmenopause: boolean;
+  /** Statut ménopausique ; null tant qu'il n'est pas renseigné (aucun résultat). */
+  postmenopause: boolean | null;
   /** Technique de dosage ; Roche Elecsys par défaut. */
   assay?: RomaAssay;
 }
@@ -21,13 +22,13 @@ export interface ROMAInput {
 export const ROMA_DEFAULT: ROMAInput = {
   ca125: 0,
   he4: 0,
-  postmenopause: true,
+  postmenopause: null,
   assay: "roche",
 };
 
 export function calcROMA(input: ROMAInput): ScoreResult | null {
   const { ca125, he4, postmenopause } = input;
-  if (!ca125 || !he4 || ca125 <= 0 || he4 <= 0) return null;
+  if (!ca125 || !he4 || ca125 <= 0 || he4 <= 0 || postmenopause == null) return null;
 
   const pi = postmenopause
     ? -8.09 + 1.04 * Math.log(he4) + 0.732 * Math.log(ca125)

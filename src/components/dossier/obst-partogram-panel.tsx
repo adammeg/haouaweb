@@ -15,7 +15,7 @@ export function ObstPartogramPanel({ draft }: { draft: PatientSnapshot }) {
       initialName={dossierDisplayName(draft)}
       initialTerme={draft.o_terme ?? ""}
       initialAge={age != null ? String(age) : ""}
-      initialParite={draft.o_par ?? "0"}
+      initialParite={draft.o_par ?? ""}
     />
   );
 }

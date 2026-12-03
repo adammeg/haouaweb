@@ -80,6 +80,8 @@ export function profileFromSnapshot(d: PatientSnapshot): AssistProfile {
     current_ohss: radio(d.o_sho_actuel),
     previous_hypertensive_pregnancy: anyYes(radio(d.o_atcd_pe), radio(d.o_atcd_hta_gross)),
     family_pe: radio(d.fam_pe),
+    previous_gdm: radio(d.o_atcd_dg),
+    family_diabetes: radio(d.fam_diabete),
     bmi_booking: num(d.imc),
     pregnancy_interval_years: yearsBetween(d.o_date_dernier_acc, d.o_ddr),
     postnatal_vte_factors: facteursPostnatalsVte(d),

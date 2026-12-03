@@ -69,7 +69,7 @@ export function PartogramPanel({
   initialName = "",
   initialTerme = "",
   initialAge = "",
-  initialParite = "0",
+  initialParite = "",
 }: PartogramPanelProps) {
   const ws = useModulesWorkspace();
   const savePartogram = useModulesStore((s) => s.savePartogram);
@@ -300,7 +300,7 @@ export function PartogramPanel({
       prenom: parts[0] ?? "",
       nom: parts.slice(1).join(" "),
       age: s.patientAge ?? "",
-      parite: s.parite ?? "0",
+      parite: s.parite ?? "",
       terme: s.termeSa ?? "",
       debut: s.admissionAt.slice(0, 16),
       praticien: s.praticien ?? "",
@@ -493,7 +493,8 @@ export function PartogramPanel({
               value={patient.parite}
               onChange={(e) => patchPatient("parite", e.target.value)}
             >
-              <option value="0">P0 — Primipare</option>
+              <option value="">— Non renseignée —</option>
+              <option value="0">P0 — Nullipare</option>
               <option value="1">P1</option>
               <option value="2">P2</option>
               <option value="3">P3+</option>

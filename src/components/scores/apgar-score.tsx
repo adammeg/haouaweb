@@ -21,7 +21,7 @@ export function ApgarScore() {
   ) {
     setInput((s) => ({
       ...s,
-      [when]: { ...s[when], [key]: val as 0 | 1 | 2 },
+      [when]: { ...s[when], [key]: val as -1 | 0 | 1 | 2 },
     }));
   }
 
@@ -39,7 +39,7 @@ export function ApgarScore() {
         <span className="px-2 text-center">5 min</span>
       </div>
       {APGAR_PARAMS.map((p) => {
-        const opts = p.opts.map((label, value) => ({ value, label }));
+        const opts = [{ value: -1, label: "—" }, ...p.opts.map((label, value) => ({ value, label }))];
         return (
           <ScoreCriterion key={p.key} label={p.label}>
             <span className="flex gap-2">

@@ -6,6 +6,7 @@ import {
   RPM_DEFAULT,
   type RPMInput,
   type RpmLa,
+  type RpmSpeculum,
   type RpmTest,
 } from "@/lib/scores/rpm";
 import { ScoreCriterion, ScoreInput, ScoreShell } from "./score-shell";
@@ -30,7 +31,7 @@ export function RPMScore() {
   return (
     <ScoreShell sourceId="rpm"
       title="RPM"
-      tag="CNGOF 2018"
+      tag="NICE NG25 · CNGOF 2018"
       description="Rupture prématurée des membranes — conduite selon terme."
       result={result}
     >
@@ -38,22 +39,22 @@ export function RPMScore() {
       <ScoreCriterion label="Âge gestationnel (SA)">
         <ScoreInput value={input.sa} onChange={(v) => patch("sa", v)} min={0} max={42} />
       </ScoreCriterion>
-      <ScoreCriterion label="Test nitrazine">
+      <ScoreCriterion label="Écoulement de liquide au spéculum">
         <select
           className={SELECT_CLS}
-          value={input.nitrazine}
-          onChange={(e) => patch("nitrazine", e.target.value as RpmTest)}
+          value={input.speculum}
+          onChange={(e) => patch("speculum", e.target.value as RpmSpeculum)}
         >
-          <option value="nonfait">Non fait</option>
-          <option value="positif">Positif</option>
-          <option value="negatif">Négatif</option>
+          <option value="nonfait">Examen non fait</option>
+          <option value="vu">Liquide vu</option>
+          <option value="nonvu">Pas de liquide vu</option>
         </select>
       </ScoreCriterion>
-      <ScoreCriterion label="Test de Fougère">
+      <ScoreCriterion label="Test IGFBP-1 ou PAMG-1">
         <select
           className={SELECT_CLS}
-          value={input.fern}
-          onChange={(e) => patch("fern", e.target.value as RpmTest)}
+          value={input.testBio}
+          onChange={(e) => patch("testBio", e.target.value as RpmTest)}
         >
           <option value="nonfait">Non fait</option>
           <option value="positif">Positif</option>
@@ -75,16 +76,8 @@ export function RPMScore() {
       <ScoreCriterion label="Température (°C)">
         <ScoreInput value={input.temp} onChange={(v) => patch("temp", v)} min={35} max={42} step={0.1} />
       </ScoreCriterion>
-      <ScoreCriterion label="Signes cliniques">
+      <ScoreCriterion label="Signes d'infection">
         <div className="flex flex-col gap-1.5 text-sm">
-          <label className="flex items-center gap-2">
-            <input
-              type="checkbox"
-              checked={input.tachyMaternal}
-              onChange={(e) => patch("tachyMaternal", e.target.checked)}
-            />
-            Tachycardie maternelle
-          </label>
           <label className="flex items-center gap-2">
             <input
               type="checkbox"
@@ -96,18 +89,26 @@ export function RPMScore() {
           <label className="flex items-center gap-2">
             <input
               type="checkbox"
-              checked={input.uterusTender}
-              onChange={(e) => patch("uterusTender", e.target.checked)}
+              checked={input.hyperleucocytose}
+              onChange={(e) => patch("hyperleucocytose", e.target.checked)}
             />
-            Utérus sensible
+            Hyperleucocytose maternelle
           </label>
           <label className="flex items-center gap-2">
             <input
               type="checkbox"
-              checked={input.laOdor}
-              onChange={(e) => patch("laOdor", e.target.checked)}
+              checked={input.liquidePurulent}
+              onChange={(e) => patch("liquidePurulent", e.target.checked)}
             />
-            Odeur LA suspecte
+            Liquide purulent
+          </label>
+          <label className="flex items-center gap-2">
+            <input
+              type="checkbox"
+              checked={input.crpElevee}
+              onChange={(e) => patch("crpElevee", e.target.checked)}
+            />
+            CRP élevée
           </label>
         </div>
       </ScoreCriterion>

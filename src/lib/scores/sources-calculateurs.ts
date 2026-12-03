@@ -11,7 +11,7 @@ export type EtatSourceCalculateur = { statut: StatutSource; note: string; ragIds
 export const SOURCES_CALCULATEURS = {
   apgar: {
     statut: "aucune",
-    note: "Grille de cotation et paliers d'interprétation absents du RAG. Seul l'enregistrement du score à 1 et 5 minutes est recommandé (NICE NG235, 1.11.1).",
+    note: "Grille de cotation et paliers d'interprétation absents du RAG. Seul l'enregistrement du score à 1 et 5 minutes est recommandé (NICE NG235, 1.11.1). Depuis le 03/12/2026, aucune conduite de réanimation n'est déduite du score (fiche « Réanimation du nouveau-né »).",
     ragIds: ["NICE-NG235-2026-1.11.1"],
   },
   bishop: {
@@ -21,11 +21,12 @@ export const SOURCES_CALCULATEURS = {
   },
   manning: {
     statut: "aucune",
-    note: "Score de Manning absent du RAG (FIGO 2021 cite le profil biophysique sans le définir).",
+    note: "Score de Manning absent du RAG (FIGO 2021 cite le profil biophysique sans le définir ; le CNGOF 2024 ne l'exige pas devant une diminution des mouvements fœtaux, P3.2.2). Conduites selon le score non sourcées.",
+    ragIds: ["CNGOF-MORT-FOETALE-2024-P3.2.2"],
   },
   ctg_figo: {
     statut: "aucune",
-    note: "Classification FIGO 2015 absente du RAG. La classification NICE NG229, présente dans le RAG, est disponible au choix (décision du médecin du 30/11/2026).",
+    note: "Classification FIGO 2015 absente des extraits sourcés du RAG. Critères de durée alignés le 03/12/2026 sur la fiche de synthèse « CTG pendant le travail — FIGO 2015 ». La classification NICE NG229, présente dans le RAG, est disponible au choix (décision du médecin du 30/11/2026).",
   },
   ctg_nice: {
     statut: "source_verifiee",
@@ -54,10 +55,13 @@ export const SOURCES_CALCULATEURS = {
   },
   rpm: {
     statut: "ecart",
-    note: "CNGOF 2018 absent du RAG. NICE NG25 diffère : érythromycine pendant 10 jours au plus (1.4.1) au lieu de 7 jours ; pas d'amoxicilline-acide clavulanique (concordant, 1.4.3) ; corticoïdes de 24+0 à 33+6 SA (1.9.2). Sulfate de magnésium : le calculateur dit « avant 32 SA », NICE l'offre de 24+0 à 29+6 SA et l'envisage de 30+0 à 33+6 SA (1.10.2, 1.10.3). Expectative jusqu'à 37 SA : rien dans NICE NG25. Décision du médecin du 30/11/2026 : CNGOF 2018 conservé comme référence (à ajouter au RAG quand le PDF sera fourni).",
-    ragIds: ["NICE-NG25-2022-1.4.1", "NICE-NG25-2022-1.4.3", "NICE-NG25-2022-1.9.2", "NICE-NG25-2022-1.10.2", "NICE-NG25-2022-1.10.3"],
+    note: "CNGOF 2018 absent du RAG. NICE NG25 diffère : érythromycine pendant 10 jours au plus (1.4.1) au lieu de 7 jours ; pas d'amoxicilline-acide clavulanique (concordant, 1.4.3) ; corticoïdes de 24+0 à 33+6 SA (1.9.2). Sulfate de magnésium : le calculateur dit « avant 32 SA », NICE l'offre de 24+0 à 29+6 SA et l'envisage de 30+0 à 33+6 SA (1.10.2, 1.10.3). Expectative jusqu'à 37 SA : rien dans NICE NG25. Décision du médecin du 30/11/2026 : CNGOF 2018 conservé comme référence (à ajouter au RAG quand le PDF sera fourni). Diagnostic aligné le 03/12/2026 sur NICE NG25 : spéculum, puis IGFBP-1 ou PAMG-1, jamais la nitrazine (1.3.1 à 1.3.4) ; infection : clinique et examens associés (1.5.1 à 1.5.3). Critères de suspicion de l'ACOG CO 712 tirés de la fiche de synthèse, absents des extraits.",
+    ragIds: ["NICE-NG25-2022-1.3.1", "NICE-NG25-2022-1.3.2", "NICE-NG25-2022-1.3.3", "NICE-NG25-2022-1.3.4", "NICE-NG25-2022-1.5.1", "NICE-NG25-2022-1.5.2", "NICE-NG25-2022-1.5.3", "NICE-NG25-2022-1.4.1", "NICE-NG25-2022-1.4.3", "NICE-NG25-2022-1.9.2", "NICE-NG25-2022-1.10.2", "NICE-NG25-2022-1.10.3"],
   },
-  hrp: { statut: "aucune", note: "Grades de Sher (1985) absents du RAG." },
+  hrp: {
+    statut: "aucune",
+    note: "Grades de Sher absents des extraits sourcés du RAG. Grades et conduite alignés le 03/12/2026 sur la fiche de synthèse « Hématome rétroplacentaire » de la base de connaissances (grade 2 = fœtus vivant, quel que soit le RCF). Seuils de plaquettes et de TP non sourcés.",
+  },
   lus: { statut: "aucune", note: "Aucun seuil dans le RAG (CNGOF 2012 et Rozenberg 1996 absents) : repère informatif." },
   flamm: { statut: "aucune", note: "Score de Flamm et Geiger (1997) absent du RAG." },
   mfmu: { statut: "aucune", note: "Modèle MFMU (Grobman 2007) absent du RAG." },

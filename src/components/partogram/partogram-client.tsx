@@ -19,7 +19,7 @@ export function PartogramClient(props: PartogramPanelProps = {}) {
           initialName={dossierDisplayName(dossier)}
           initialTerme={dossier.o_terme ?? ""}
           initialAge={patientAgeYears(dossier.ddn)?.toString() ?? ""}
-          initialParite={dossier.o_par ?? "0"}
+          initialParite={dossier.o_par ?? ""}
         />
       ) : (
         <PartogramPanel key="hors-dossier" {...props} />

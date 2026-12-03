@@ -17,7 +17,7 @@ export function CourbesClient() {
           patientId={dossier.id}
           initialName={dossierDisplayName(dossier)}
           initialTerme={dossier.o_terme ?? ""}
-          initialParite={dossier.o_par ?? "0"}
+          initialParite={dossier.o_par ?? ""}
         />
       ) : (
         <GrowthCurvesPanel key="hors-dossier" />

@@ -5,23 +5,27 @@ import type { ScoreResult } from "./types";
  * Port fidèle de v50 `calcManning` (lignes 13272–13287).
  */
 
+/** -1 = critère non renseigné : aucun résultat tant qu'un critère manque (audit du 03/12/2026). */
+export type ManningCote = -1 | 0 | 2;
+
 export interface ManningInput {
-  rcf: 0 | 2;
-  resp: 0 | 2;
-  mov: 0 | 2;
-  tonus: 0 | 2;
-  la: 0 | 2;
+  rcf: ManningCote;
+  resp: ManningCote;
+  mov: ManningCote;
+  tonus: ManningCote;
+  la: ManningCote;
 }
 
 export const MANNING_DEFAULT: ManningInput = {
-  rcf: 2,
-  resp: 2,
-  mov: 2,
-  tonus: 2,
-  la: 2,
+  rcf: -1,
+  resp: -1,
+  mov: -1,
+  tonus: -1,
+  la: -1,
 };
 
-export function calcManning(input: ManningInput): ScoreResult {
+export function calcManning(input: ManningInput): ScoreResult | null {
+  if (Object.values(input).some((v) => v < 0)) return null;
   const score = input.rcf + input.resp + input.mov + input.tonus + input.la;
   let level: ScoreResult["level"];
   let label: string;

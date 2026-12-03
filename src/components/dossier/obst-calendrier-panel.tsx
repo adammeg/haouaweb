@@ -159,8 +159,8 @@ export function ObstCalendrierPanel({ draft, onDdrChange }: Props) {
   return (
     <AnaCard title="Calendrier obstétrical" ar="التقويم الطبي">
       <p className="ana-hint">
-        Calendrier indicatif repris de la version précédente, sans source. La biologie sourcée (HAS 2016, CNGOF-SFD 2010)
-        est dans la carte « Biologie attendue » du sous-onglet Consultation.
+        Calendrier fondé sur la HAS 2016 (suivi de grossesse), NICE NG201 et NG207 et le CNGOF 2024 : chaque étape cite sa
+        source. Le suivi des examens faits ou en retard est dans la carte « Biologie attendue » du sous-onglet Consultation.
       </p>
       {!draft.o_ddr && !ddr && (
         <p className="obst-cal-hint">

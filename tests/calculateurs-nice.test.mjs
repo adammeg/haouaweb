@@ -28,7 +28,8 @@ test("GEU: NICE NG126 thresholds are those of the RAG", () => {
 });
 
 test("GEU: decision follows NICE NG126", () => {
-  const tubaire = { ...GEU_DEFAULT, masse: "visible", diamMm: 20, suiviPossible: true };
+  assert.equal(calcGEU({ ...GEU_DEFAULT, masse: "visible", bhcg: 800 }), null, "no orientation without the haemodynamic state");
+  const tubaire = { ...GEU_DEFAULT, hemody: "stable", masse: "visible", diamMm: 20, suiviPossible: true };
   assert.match(calcGEU({ ...tubaire, bhcg: 800 }).interpretation, /méthotrexate proposé[\s\S]*Expectative proposée comme option[\s\S]*1\.14\.1/);
   assert.match(calcGEU({ ...tubaire, bhcg: 1200 }).interpretation, /Expectative à envisager[\s\S]*1\.14\.2/);
   assert.match(calcGEU({ ...tubaire, bhcg: 1200, douleur: "non_significative" }).interpretation, /Expectative non proposée/);
@@ -39,7 +40,7 @@ test("GEU: decision follows NICE NG126", () => {
   assert.equal(calcGEU({ ...tubaire, bhcg: 800, douleur: "significative" }).label, "Chirurgie en première intention");
   assert.match(calcGEU({ ...tubaire, bhcg: 800 }).interpretation, /Posologie non sourcée dans le RAG/);
   assert.match(calcGEU({ ...GEU_DEFAULT, bhcg: 800, hemody: "instable" }).interpretation, /1\.4\.1/);
-  const gli = { ...GEU_DEFAULT, bhcg: 1000 };
+  const gli = { ...GEU_DEFAULT, hemody: "stable", bhcg: 1000 };
   assert.match(calcGEU({ ...gli, bhcgJ2: 1700 }).interpretation, /1\.8\.7/);
   assert.match(calcGEU({ ...gli, bhcgJ2: 400 }).interpretation, /1\.8\.8/);
   assert.match(calcGEU({ ...gli, bhcgJ2: 1300 }).interpretation, /1\.8\.9/);

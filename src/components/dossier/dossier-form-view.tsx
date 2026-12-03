@@ -294,7 +294,7 @@ export function DossierFormView({
                 initialName={dossierDisplayName(draft)}
                 initialTerme={draft.o_terme ?? ""}
                 initialAge={patientAgeYears(draft.ddn)?.toString() ?? ""}
-                initialParite={draft.o_par ?? "0"}
+                initialParite={draft.o_par ?? ""}
               />
             )}
             {nextTab && stage.id === "consultation" ? (

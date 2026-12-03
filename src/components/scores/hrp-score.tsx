@@ -5,7 +5,7 @@ import {
   calcHRP,
   HRP_DEFAULT,
   type HRPInput,
-  type HrpFoetal,
+  type HrpTableau,
 } from "@/lib/scores/hrp";
 import { ScoreCriterion, ScoreInput, ScoreShell } from "./score-shell";
 
@@ -23,21 +23,27 @@ export function HRPScore() {
   return (
     <ScoreShell sourceId="hrp"
       title="HRP"
-      tag="Grades Sher 1985"
+      tag="Classification de Sher"
       description="Hématome rétroplacentaire — classification et urgence."
       result={result}
     >
-      <ScoreCriterion label="État fœtal">
+      <ScoreCriterion label="Tableau clinique">
         <select
           className={SELECT_CLS}
-          value={input.foetal}
-          onChange={(e) => patch("foetal", e.target.value as HrpFoetal)}
+          value={input.tableau}
+          onChange={(e) => patch("tableau", e.target.value as HrpTableau)}
         >
-          <option value="normal">Normal</option>
-          <option value="bradycardie">Bradycardie / SFA</option>
-          <option value="mfiu">MFIU</option>
+          <option value="">— Non renseigné —</option>
+          <option value="retrospectif">Forme légère ou découverte rétrospective</option>
+          <option value="vivant">HRP symptomatique, fœtus vivant</option>
+          <option value="mfiu">Mort fœtale</option>
         </select>
       </ScoreCriterion>
+      {input.tableau === "vivant" ? (
+        <ScoreCriterion label="Anomalies du RCF">
+          <input type="checkbox" checked={input.rcfAnormal} onChange={(e) => patch("rcfAnormal", e.target.checked)} />
+        </ScoreCriterion>
+      ) : null}
       <ScoreCriterion label="Fibrinogène (g/L)">
         <ScoreInput value={input.fibrinogen} onChange={(v) => patch("fibrinogen", v)} min={0} max={10} step={0.1} />
       </ScoreCriterion>

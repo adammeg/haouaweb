@@ -13,6 +13,7 @@ import {
 } from "./score-shell";
 
 const BIN_OPTS = (zero: string, two: string) => [
+  { value: -1, label: "— Non renseigné —" },
   { value: 0, label: zero + " (0)" },
   { value: 2, label: two + " (2)" },
 ];

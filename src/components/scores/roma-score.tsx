@@ -34,10 +34,11 @@ export function ROMAScore() {
       </ScoreCriterion>
       <ScoreCriterion label="Statut ménopausique">
         <select
-          value={input.postmenopause ? "post" : "pre"}
-          onChange={(e) => patch("postmenopause", e.target.value === "post")}
+          value={input.postmenopause == null ? "" : input.postmenopause ? "post" : "pre"}
+          onChange={(e) => patch("postmenopause", e.target.value === "" ? null : e.target.value === "post")}
           className="rounded-lg border border-[var(--border)] bg-white px-2.5 py-1.5 text-sm sm:min-w-[200px]"
         >
+          <option value="">— Non renseigné —</option>
           <option value="post">Post-ménopause</option>
           <option value="pre">Pré-ménopause</option>
         </select>

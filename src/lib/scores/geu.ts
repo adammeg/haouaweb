@@ -7,7 +7,8 @@ import type { ScoreResult } from "./types";
  * La posologie du méthotrexate n'est pas dans le RAG : elle est affichée comme non sourcée.
  */
 
-export type GeuHemody = "stable" | "instable" | "choc";
+/** "" = non renseigné : aucune orientation sans l'état hémodynamique (audit du 03/12/2026). */
+export type GeuHemody = "" | "stable" | "instable" | "choc";
 export type GeuSiu = "non_visible" | "visible";
 export type GeuMasse = "non_visible" | "visible";
 export type GeuDouleur = "aucune" | "non_significative" | "significative";
@@ -34,7 +35,7 @@ export const GEU_DEFAULT: GEUInput = {
   masse: "non_visible",
   diamMm: 0,
   cardiacActivity: false,
-  hemody: "stable",
+  hemody: "",
   douleur: "aucune",
   suiviPossible: false,
   bodySurface: 1.7,
@@ -47,6 +48,7 @@ const fr = (n: number) => n.toLocaleString("fr-FR");
 
 export function calcGEU(input: GEUInput): ScoreResult | null {
   const { bhcg, bhcgJ2, hemody } = input;
+  if (!hemody) return null;
   const bhcgDetail = bhcg > 0 ? [{ label: "βhCG J0", value: `${bhcg} UI/L` }] : undefined;
 
   if (hemody === "instable" || hemody === "choc") {

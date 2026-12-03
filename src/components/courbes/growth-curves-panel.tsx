@@ -113,7 +113,7 @@ export function GrowthCurvesPanel({
   embedded = false,
   initialName = "",
   initialTerme = "",
-  initialParite = "0",
+  initialParite = "",
 }: GrowthCurvesPanelProps) {
   const parts = initialName.trim().split(/\s+/);
   const [patient, setPatient] = useState<PatientForm>(() => ({
