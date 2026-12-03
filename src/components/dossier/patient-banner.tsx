@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { prochaineAction, progressionEpisode } from "@/lib/workflow/progression";
 import type { ConsultationEntry, PatientSnapshot } from "@/types/domain";
-import { computeCompleteness } from "@/lib/patient-utils";
+import { computeCompleteness, patientAgeYears } from "@/lib/patient-utils";
+import { ChevronDown, ChevronLeft, TriangleExclamationPoint } from "lucide-react";
 import { buildPatientSubtitle, dossierDisplayName } from "@/lib/dossier/patient-meta";
 import { knownAllergies } from "@/lib/dossier/dossier-nav";
 import { useSyncStatus } from "@/stores/sync-status";
@@ -103,11 +104,37 @@ function SaveState({ saving }: { saving: boolean }) {
   );
 }
 
+/** Alerte de synchronisation seule, gardée visible sur la ligne fine : un dossier non envoyé au serveur se signale. */
+function AlerteSynchro({ saving }: { saving: boolean }) {
+  const sync = useSyncStatus((s) => s.state);
+  if (saving || sync !== "error") return null;
+  return (
+    <span className="pb-save error" role="alert">
+      Non synchronisé
+    </span>
+  );
+}
+
+const CLE_DEPLIE = "hawae:bandeau-deplie";
+
 export function PatientBanner(p: Props) {
   const { draft } = p;
   const menu = useRef<HTMLDetailsElement>(null);
-  // Téléphone : bandeau compact par défaut (nom, allergies, terme, alertes), déplié au toucher (audit UX du 02/12/2026).
+  // Bandeau sur une ligne par défaut (demande du 03/12/2026) : nom, âge, terme, allergies connues, boutons ; le reste
+  // (parcours, dernière conclusion, traitements, sauvegarde) derrière « Détails ». Choix mémorisé sur le poste.
   const [deplie, setDeplie] = useState(false);
+  useEffect(() => {
+    try {
+      if (localStorage.getItem(CLE_DEPLIE) === "1") setDeplie(true);
+    } catch {}
+  }, []);
+  const basculer = () => {
+    const v = !deplie;
+    setDeplie(v);
+    try {
+      localStorage.setItem(CLE_DEPLIE, v ? "1" : "0");
+    } catch {}
+  };
   const allergies = knownAllergies(draft, p.history);
   // Tant que deux groupes contradictoires n'ont pas été tranchés, aucun des deux n'est affiché seul.
   const groupConflict = draft.socleMigrated
@@ -143,8 +170,73 @@ export function PatientBanner(p: Props) {
     fn?.();
   };
 
+  const actions = (ligne: boolean) => (
+    <div className="pb-actions">
+      <button
+        type="button"
+        className="pb-btn"
+        onClick={p.onTerminer}
+        aria-label={ligne ? "Terminer la consultation" : undefined}
+        title={ligne ? "Terminer la consultation" : undefined}
+      >
+        {ligne ? "Terminer" : "Terminer la consultation"}
+      </button>
+      {p.onOrdonnance ? (
+        <button type="button" className="pb-btn primary" onClick={p.onOrdonnance}>
+          Ordonnance
+        </button>
+      ) : null}
+      <details ref={menu} className="pb-menu">
+        <summary className="pb-btn">Actions</summary>
+        <div>
+          <button type="button" onClick={run(p.onNewConsultation)}>Nouvelle consultation</button>
+          <button type="button" onClick={run(p.onWaiting)}>Envoyer en salle d&apos;attente</button>
+          {p.onCrOp ? (
+            <button type="button" onClick={run(p.onCrOp)}>Compte rendu opératoire</button>
+          ) : null}
+          <button type="button" onClick={run(p.onEcho)}>Lire une image d&apos;écho</button>
+          <button type="button" disabled={p.pdfBusy} onClick={run(p.onPdf)}>
+            {p.pdfBusy ? "Création du PDF…" : "Exporter le dossier en PDF"}
+          </button>
+          <Link href="/bridge">Ouvrir le bridge écho</Link>
+        </div>
+      </details>
+    </div>
+  );
+
+  const age = patientAgeYears(draft.ddn);
+  const meta = [age != null ? `${age} ans` : null, draft.specialite === "obst" && draft.o_terme ? draft.o_terme : null]
+    .filter(Boolean)
+    .join(" · ");
+
+  if (!deplie) {
+    return (
+      <section className="patient-banner pb-ligne" aria-label="Patiente">
+        <button type="button" className="pb-back" onClick={p.onClose} aria-label="Retour à la liste des patientes" title="Patientes">
+          <ChevronLeft className="ds-ico" aria-hidden />
+        </button>
+        <h1 className="pb-ligne-nom">{dossierDisplayName(draft)}</h1>
+        {meta ? <span className="pb-ligne-meta">{meta}</span> : null}
+        {allergies ? (
+          <span className="pb-ligne-alerte" title={allergies.from ? "Allergies d'une consultation précédente, à confirmer" : "Allergies"}>
+            <TriangleExclamationPoint className="ds-ico" aria-hidden />
+            <span className="sr-only">Allergies : </span>
+            {allergies.text}
+            {allergies.from ? " (à confirmer)" : null}
+          </span>
+        ) : null}
+        {group?.disputed ? <span className="pb-ligne-alerte">Groupe à vérifier</span> : null}
+        <AlerteSynchro saving={p.saving} />
+        {actions(true)}
+        <button type="button" className="pb-ligne-details" aria-expanded={false} onClick={basculer}>
+          Détails <ChevronDown className="ds-ico" aria-hidden />
+        </button>
+      </section>
+    );
+  }
+
   return (
-    <section className="patient-banner" aria-label="Patiente" data-compact={deplie ? "false" : "true"}>
+    <section className="patient-banner" aria-label="Patiente">
       <button type="button" className="pb-back" onClick={p.onClose}>
         <span aria-hidden>‹</span> Patientes
       </button>
@@ -182,34 +274,10 @@ export function PatientBanner(p: Props) {
             </div>
           ) : null}
         </dl>
-        <div className="pb-actions">
-          <button type="button" className="pb-btn" onClick={p.onTerminer}>
-            Terminer la consultation
-          </button>
-          {p.onOrdonnance ? (
-            <button type="button" className="pb-btn primary" onClick={p.onOrdonnance}>
-              Ordonnance
-            </button>
-          ) : null}
-          <details ref={menu} className="pb-menu">
-            <summary className="pb-btn">Actions</summary>
-            <div>
-              <button type="button" onClick={run(p.onNewConsultation)}>Nouvelle consultation</button>
-              <button type="button" onClick={run(p.onWaiting)}>Envoyer en salle d&apos;attente</button>
-              {p.onCrOp ? (
-                <button type="button" onClick={run(p.onCrOp)}>Compte rendu opératoire</button>
-              ) : null}
-              <button type="button" onClick={run(p.onEcho)}>Lire une image d&apos;écho</button>
-              <button type="button" disabled={p.pdfBusy} onClick={run(p.onPdf)}>
-                {p.pdfBusy ? "Création du PDF…" : "Exporter le dossier en PDF"}
-              </button>
-              <Link href="/bridge">Ouvrir le bridge écho</Link>
-            </div>
-          </details>
-        </div>
+        {actions(false)}
       </div>
-      <button type="button" className="pb-deplier" aria-expanded={deplie} onClick={() => setDeplie(!deplie)}>
-        {deplie ? "Moins de détails" : "Plus de détails (parcours, traitements, sauvegarde)"}
+      <button type="button" className="pb-deplier" aria-expanded onClick={basculer}>
+        Réduire le bandeau
       </button>
       <DerniereConclusion history={p.history} />
       <EpisodeEnCours draft={draft} history={p.history} />

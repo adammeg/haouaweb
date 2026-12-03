@@ -375,6 +375,14 @@ input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 4px var(--ds-focus
   .dossier-poste .pb-episode { flex-direction: column; gap: 10px; }
   .dossier-poste .pb-progress, .dossier-poste .pb-next { flex: none; }
   .dossier-poste .pb-foot { flex-direction: column; gap: 2px; }
+  /* Bandeau fin dans la colonne patiente : nom et « Détails », puis alertes, puis boutons pleine largeur. */
+  .dossier-poste .patient-banner.pb-ligne { padding: 10px 12px; row-gap: 8px; }
+  .dossier-poste .pb-ligne-nom { flex: 0 1 auto; min-width: 0; }
+  .dossier-poste .pb-ligne-details { order: 3; margin-left: auto; }
+  .dossier-poste .pb-ligne-alerte, .dossier-poste .pb-ligne .pb-save { order: 4; max-width: 100%; }
+  .dossier-poste .pb-ligne .pb-actions { order: 5; flex: 1 1 100%; margin-left: 0; }
+  .dossier-poste .pb-ligne .pb-actions > * { flex: 1; }
+  .dossier-poste .pb-ligne .pb-btn { justify-content: center; }
 }
 
 /* Sous-onglets d'anamnèse : icône Lucide et soulignement animé. */
@@ -501,12 +509,28 @@ input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 4px var(--ds-focus
 .lien-dossier button { min-height: 32px; padding: 0 12px; border-radius: var(--ds-r-s); border: 1px solid var(--ds-hairline-strong); background: var(--surface-raised); font-size: 12.5px; font-weight: 600; color: var(--accent-texte); }
 .lien-dossier button:hover { border-color: var(--teal-light); background: var(--teal-pale); }
 
-/* Bandeau patiente compact sur téléphone (audit UX du 02/12/2026, lot 3) : allergies, terme et alertes restent visibles. */
-.pb-deplier { display: none; }
+/* Bandeau patiente sur une ligne (demande du 03/12/2026) : nom, âge, terme, allergies connues, synchronisation en
+   échec et boutons ; « Détails » déplie le bandeau complet, « Réduire le bandeau » le replie. */
+.pb-deplier { display: block; width: 100%; margin-top: 8px; padding: 8px 0 0; border-top: 1px solid var(--ds-hairline); color: var(--accent-texte); font-size: 13px; font-weight: 600; text-align: left; }
+.patient-banner.pb-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 6px 10px 6px 6px; }
+.pb-ligne .pb-back { display: inline-grid; place-items: center; width: 32px; min-height: 32px; border-radius: var(--ds-r-s); }
+.pb-ligne .pb-back:hover { background: var(--teal-pale); text-decoration: none; }
+.pb-ligne-nom { font-family: var(--font-display); font-size: 16px; font-weight: 700; line-height: 1.2; color: var(--ink); }
+.pb-ligne-meta { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.pb-ligne-alerte { display: inline-flex; align-items: center; gap: 5px; max-width: 32ch; padding: 2px 8px; border-radius: 999px; background: var(--danger-fond); border: 1px solid var(--danger-bord); color: var(--danger-texte-fort); font-size: 12.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pb-ligne-alerte .ds-ico { flex: none; width: 14px; height: 14px; }
+.pb-ligne .pb-actions { margin-left: auto; gap: 6px; }
+.pb-ligne .pb-btn { min-height: 32px; padding: 0 10px; font-size: 13px; }
+.pb-ligne-details { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0 6px; border-radius: var(--ds-r-s); color: var(--accent-texte); font-size: 13px; font-weight: 600; }
+.pb-ligne-details:hover { background: var(--teal-pale); }
+.pb-ligne-details .ds-ico { width: 14px; height: 14px; }
 @media (max-width: 639px) {
-  .pb-deplier { display: block; width: 100%; margin-top: 8px; padding: 8px 0 0; border-top: 1px solid var(--ds-hairline); color: var(--accent-texte); font-size: 13px; font-weight: 600; text-align: left; }
-  .patient-banner[data-compact="true"] :is(.pb-episode, .pb-foot, .pb-id > p) { display: none; }
-  .patient-banner[data-compact="true"] .pb-facts > div:not(.pb-fact-cle):not(.alert) { display: none; }
+  .pb-ligne .pb-actions { flex: 1 1 100%; margin-left: 0; }
+  .pb-ligne .pb-actions > * { flex: 1; }
+  .pb-ligne .pb-btn { justify-content: center; min-height: 40px; }
+  .pb-ligne-details { order: 3; margin-left: auto; }
+  .pb-ligne-alerte, .pb-ligne .pb-save { order: 4; max-width: 100%; }
+  .pb-ligne .pb-actions { order: 5; }
 }
 
 /* Boîte de dialogue de l'application (remplace alert / confirm / prompt ; audit UX du 02/12/2026). */
