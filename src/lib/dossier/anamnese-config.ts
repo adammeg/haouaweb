@@ -225,19 +225,3 @@ export function calcImc(poids?: string, taille?: string): string {
   return Number.isFinite(imc) ? imc.toFixed(1) : "";
 }
 
-/** Terme SA + DPA à partir de la DDR (logique v50 calcTerme). */
-export function calcTermeFromDdr(
-  ddr: string,
-): { terme: string; dpa: string } | null {
-  if (!ddr) return null;
-  const start = new Date(ddr);
-  if (Number.isNaN(start.getTime())) return null;
-  const diff = Math.floor((Date.now() - start.getTime()) / 86400000);
-  const sa = Math.floor(diff / 7);
-  const j = diff % 7;
-  const dpa = new Date(start.getTime() + 280 * 86400000);
-  return {
-    terme: `${sa} SA + ${j}j`,
-    dpa: dpa.toISOString().split("T")[0] ?? "",
-  };
-}

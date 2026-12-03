@@ -142,36 +142,14 @@ export const IG_LF: Record<number, IgPercentiles> = Object.fromEntries([
   r(40, 66.1, 68.0, 72.1, 76.2, 78.2),
 ]);
 
-/** PFE — poids fœtal estimé (g) — standards INTERGROWTH EFW */
-export const IG_PFE: Record<number, IgPercentiles> = Object.fromEntries([
-  r(14, 81, 92, 98, 104, 115),
-  r(15, 93, 104, 110, 116, 128),
-  r(16, 104, 117, 123, 129, 142),
-  r(17, 116, 129, 135, 142, 155),
-  r(18, 127, 141, 148, 155, 169),
-  r(19, 139, 153, 160, 167, 182),
-  r(20, 150, 165, 173, 180, 195),
-  r(21, 162, 177, 185, 192, 208),
-  r(22, 173, 188, 196, 204, 220),
-  r(23, 184, 200, 208, 216, 232),
-  r(24, 194, 211, 219, 228, 244),
-  r(25, 205, 222, 230, 238, 255),
-  r(26, 215, 232, 241, 249, 266),
-  r(27, 224, 242, 251, 259, 277),
-  r(28, 234, 251, 260, 269, 287),
-  r(29, 242, 261, 270, 279, 297),
-  r(30, 251, 269, 278, 288, 306),
-  r(31, 258, 277, 287, 296, 315),
-  r(32, 266, 285, 294, 304, 323),
-  r(33, 272, 292, 302, 311, 331),
-  r(34, 278, 298, 308, 318, 338),
-  r(35, 283, 304, 314, 325, 345),
-  r(36, 287, 309, 319, 330, 352),
-  r(37, 291, 313, 324, 335, 358),
-  r(38, 293, 316, 328, 340, 363),
-  r(39, 295, 319, 331, 344, 368),
-  r(40, 295, 321, 334, 347, 373),
-]);
+/**
+ * PFE — poids fœtal estimé (g) : AUCUNE TABLE. L'ancienne table reprenait les valeurs du périmètre crânien (mm) : un vrai
+ * poids en grammes sortait toujours au-delà du 97e percentile (audit du 03/12/2026). Laissée vide tant que la table
+ * officielle INTERGROWTH-21st (Stirnemann et al., UOG 2017) n'est pas fournie et vérifiée : pas de courbe ni de
+ * percentile pour le PFE.
+ */
+export const IG_PFE: Record<number, IgPercentiles> = {};
+
 
 /** Regroupe toutes les tables biométriques INTERGROWTH */
 export const INTERGROWTH_TABLES = {

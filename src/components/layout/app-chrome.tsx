@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import type { NavItem } from "@/components/layout/nav-types";
 import { ToolsNavGroups } from "@/components/layout/tools-nav-groups";
+import { ServerStatusBanner } from "@/components/layout/server-status-banner";
 import {
   Armchair,
   BellRing,
@@ -350,6 +351,7 @@ export function AppChrome({
           key={pathname}
           className="hawae-page hawae-page-enter mx-auto min-h-[calc(100vh-var(--topbar-h))] max-w-[var(--content-max)] px-4 pt-6 sm:px-8 sm:pt-7"
         >
+          <ServerStatusBanner />
           {children}
         </main>
       </div>

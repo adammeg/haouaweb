@@ -36,7 +36,8 @@ export function buildPatientDocContext(
     };
   }
   const age = patientAgeYears(draft.ddn);
-  const ddr = draft.g_ddr || draft.o_ddr || "";
+  // En obstétrique, o_ddr porte la date d'origine RETENUE (redatation comprise) : elle passe avant la DDR gynécologique.
+  const ddr = (draft.specialite === "obst" ? draft.o_ddr || draft.g_ddr : draft.g_ddr || draft.o_ddr) || "";
   const spec = draft.specialite === "obst" ? "obs" : "gyn";
   return {
     nom: draft.nom ?? "",

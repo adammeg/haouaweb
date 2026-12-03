@@ -1,23 +1,18 @@
 /**
  * Champs intelligents — calculs automatiques pour les documents.
  */
+import { JOURS_DPA, ajouterJours } from "@/lib/workflow/terme";
 
-/** Règle de Naegele : DDR + 280 jours */
+const dateValide = (iso: string) => /^\d{4}-\d{2}-\d{2}/.test(iso) && !Number.isNaN(Date.parse(iso.slice(0, 10)));
+
+/** DPA = DDR + JOURS_DPA, même convention que le terme du dossier (`workflow/terme.ts`). */
 export function computeDpaFromDdr(ddr: string): string {
-  if (!ddr) return "";
-  const d = new Date(ddr);
-  if (Number.isNaN(d.getTime())) return "";
-  d.setDate(d.getDate() + 280);
-  return d.toISOString().slice(0, 10);
+  return ddr && dateValide(ddr) ? ajouterJours(ddr, JOURS_DPA) : "";
 }
 
-/** DDR depuis DPA (inverse Naegele) */
+/** DDR depuis la DPA (calcul inverse). */
 export function computeDdrFromDpa(dpa: string): string {
-  if (!dpa) return "";
-  const d = new Date(dpa);
-  if (Number.isNaN(d.getTime())) return "";
-  d.setDate(d.getDate() - 280);
-  return d.toISOString().slice(0, 10);
+  return dpa && dateValide(dpa) ? ajouterJours(dpa, -JOURS_DPA) : "";
 }
 
 /** Date fin = date début + N jours */

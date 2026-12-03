@@ -78,7 +78,7 @@ export const PARAM_META: Record<GrowthParamKey, ParamMeta> = {
     unit: "g",
     gaMin: 14,
     gaMax: 40,
-    source: "INTERGROWTH-21st / Hadlock 1985",
+    source: "Calcul Hadlock 1985 ; pas de courbe de référence (table INTERGROWTH-21st du PFE à fournir)",
   },
   ila: {
     key: "ila",

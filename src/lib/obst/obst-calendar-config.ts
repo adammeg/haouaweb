@@ -4,6 +4,8 @@
  * une ligne sans extrait porte « non sourcé ». Les identifiants de `ragIds` sont vérifiés par les tests.
  */
 
+import { JOURS_DPA, ajouterJours, joursEntre } from "@/lib/workflow/terme";
+
 export type CalEventType = "consult" | "echo" | "alerte";
 
 export type CalPlanningItem = {
@@ -224,15 +226,20 @@ export function buildObstCalendar(ddrIso: string): {
 } {
   if (!ddrIso) return { summary: null, events: [] };
 
-  const ddr = new Date(ddrIso + "T00:00:00");
+  const origine = ddrIso.slice(0, 10);
+  const ddr = new Date(origine + "T00:00:00");
   if (Number.isNaN(ddr.getTime())) return { summary: null, events: [] };
 
   const today = new Date();
   today.setHours(0, 0, 0, 0);
+  const aujourdhui = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
 
-  const dpa = new Date(ddr.getTime() + 280 * 86400000);
-  const saCurrent = Math.floor((today.getTime() - ddr.getTime()) / (7 * 86400000));
-  const daysUntilDpa = Math.ceil((dpa.getTime() - today.getTime()) / 86400000);
+  // Même convention et même calcul en jours entiers que le terme du dossier (`workflow/terme.ts`) : pas de décalage
+  // d'un jour au changement d'heure.
+  const dpaIso = ajouterJours(origine, JOURS_DPA);
+  const dpa = new Date(dpaIso + "T00:00:00");
+  const saCurrent = Math.floor(joursEntre(origine, aujourdhui) / 7);
+  const daysUntilDpa = joursEntre(aujourdhui, dpaIso);
 
   const trimLabel =
     saCurrent <= 14
@@ -251,8 +258,8 @@ export function buildObstCalendar(ddrIso: string): {
 
   const events: CalTimelineEvent[] = CAL_PLANNING.map((item) => {
     const saCible = item.sa[0];
-    const dateEvt = new Date(ddr.getTime() + saCible * 7 * 86400000);
-    const dateLimite = new Date(ddr.getTime() + item.sa[1] * 7 * 86400000);
+    const dateEvt = new Date(ajouterJours(origine, saCible * 7) + "T00:00:00");
+    const dateLimite = new Date(ajouterJours(origine, item.sa[1] * 7) + "T00:00:00");
     const isPast = dateEvt < today && saCurrent > item.sa[1];
     const isCurrent = saCurrent >= item.sa[0] && saCurrent <= item.sa[1];
     const status: CalEventStatus = isPast ? "past" : isCurrent ? "current" : "future";

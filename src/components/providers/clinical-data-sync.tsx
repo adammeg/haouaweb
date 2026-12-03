@@ -7,24 +7,10 @@ import { useRdvStore } from "@/stores/rdv-store";
 import { useRappelsStore } from "@/stores/rappels-store";
 import type { DoctorClinicalBundle } from "@/types/clinical-bundle";
 import { markAssistantData } from "@/stores/assistant-data-status";
+import { markClinicalSync } from "@/stores/sync-status";
+import { pushClinicalBundleNow, snapshotClinicalBundle as snapshotBundle } from "@/lib/storage/clinical-sync-client";
 
 const DEBOUNCE_MS = 2500;
-
-function snapshotBundle(): string {
-  const modules = useModulesStore.getState().workspaceByUser;
-  const rdv = useRdvStore.getState();
-  const rap = useRappelsStore.getState();
-  const body: DoctorClinicalBundle = {
-    modulesByUser: modules,
-    agenda: { rdvList: rdv.list, weekOffset: rdv.weekOffset },
-    rappels: {
-      list: rap.list,
-      contacts: rap.contacts,
-      readNotifs: rap.readNotifs,
-    },
-  };
-  return JSON.stringify(body);
-}
 
 /**
  * Synchronise modules, agenda et rappels vers MongoDB (`doctor_clinical_bundles`).
@@ -40,6 +26,7 @@ export function ClinicalDataSync({ doctorId: requestedDoctorId }: { doctorId?: s
     const doctorId = requestedDoctorId ?? window.__HAWAE_DOCTOR_ID__;
     initialDone.current = false; applyingRemote.current = false; lastPushed.current = "";
     markAssistantData(doctorId, "clinical", "loading");
+    markClinicalSync("idle");
     let pushInFlight = false;
     let pushRequested = false;
 
@@ -47,22 +34,17 @@ export function ClinicalDataSync({ doctorId: requestedDoctorId }: { doctorId?: s
       if (cancelled || applyingRemote.current) return;
       if (pushInFlight) { pushRequested = true; return; }
       pushInFlight = true;
-      const bundle: DoctorClinicalBundle = JSON.parse(snapshotBundle());
-      const pushedSnapshot = JSON.stringify(bundle);
+      let pushedSnapshot = "";
       let pushed = false;
       try {
-        const res = await fetch("/api/clinical/bundle", {
-          method: "PUT",
-          credentials: "same-origin",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ bundle }),
-        });
-        if (!res.ok || cancelled) return;
+        pushedSnapshot = await pushClinicalBundleNow();
+        if (cancelled) return;
         lastPushed.current = pushedSnapshot;
         markAssistantData(doctorId, "clinical", "ready");
+        markClinicalSync(snapshotBundle() === pushedSnapshot ? "saved" : "pending");
         pushed = true;
       } catch {
-        /* hors-ligne */
+        if (!cancelled) markClinicalSync("error");
       } finally {
         pushInFlight = false;
         if (!cancelled && (pushRequested || (pushed && snapshotBundle() !== pushedSnapshot))) {
@@ -90,7 +72,6 @@ export function ClinicalDataSync({ doctorId: requestedDoctorId }: { doctorId?: s
           if (data.empty === true) verified = true;
           await push();
           initialDone.current = true;
-          lastPushed.current = snapshotBundle();
           return;
         }
         applyingRemote.current = true;
@@ -116,10 +97,14 @@ export function ClinicalDataSync({ doctorId: requestedDoctorId }: { doctorId?: s
         applyingRemote.current = false;
         lastPushed.current = snapshotBundle();
         initialDone.current = true;
+        markClinicalSync("saved");
       } catch {
         initialDone.current = true;
       } finally {
-        if (!cancelled) markAssistantData(doctorId, "clinical", verified ? "ready" : "error");
+        if (!cancelled) {
+          markAssistantData(doctorId, "clinical", verified ? "ready" : "error");
+          if (!verified) markClinicalSync("error");
+        }
       }
     }
 
@@ -135,6 +120,7 @@ export function ClinicalDataSync({ doctorId: requestedDoctorId }: { doctorId?: s
       if (!initialDone.current || applyingRemote.current) return;
       const snap = snapshotBundle();
       if (snap === lastPushed.current) return;
+      markClinicalSync("pending");
       if (debounceRef.current) clearTimeout(debounceRef.current);
       debounceRef.current = setTimeout(() => {
         debounceRef.current = null;
