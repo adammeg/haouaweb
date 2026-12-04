@@ -1,19 +1,19 @@
 {
  "version": {
-  "generatedAt": "2026-11-30T17:15:01Z",
-  "ragCommit": "4449190",
+  "generatedAt": "2026-12-04T19:46:30Z",
+  "ragCommit": "dc11ed4",
   "inputs": {
-   "recommendations.jsonl": "82d9c0717d671f16f97843b0e3006f392d6457fa3fa2ca09625c2cfe1be6511b",
-   "clinical_chunks.jsonl": "8a77167c153487b281f131a00bd5e74ab61110097983278a107034725ad4fad1",
-   "source_documents.jsonl": "c1ae9416ac2a39e0a55ab4ec6ebdb856520b8f85c8eb8b825b4a6b5aaccc2107",
+   "recommendations.jsonl": "3dd40a3218789952b6f21f82b5db1f9b8deaed8c9f7a74f069c15ae90b24e348",
+   "clinical_chunks.jsonl": "48f1b6de957fec4263cd7b66bcf3df432fb1e68253bd33c910fe0f42fcc5f16b",
+   "source_documents.jsonl": "9603255b8ef6d4dc7a0a9b8834cd89f45d94567f2c104e9fa048b6fa0f09462c",
    "clinical_review.json": "cf2fbc726149b05310d93b66679e217c329fa44362b171c650df71c6e4abeebd"
   },
-  "lexicon": "57f69a5506fd3cd18206db85fd70252c7270720c14dbadb244efa0b765ff451d",
+  "lexicon": "061bbd3ecc33bb0eb687a3fa523617cdf6a89aaeb1e2c0b20d54d00d98751b8b",
   "counts": {
-   "units": 9077,
-   "recommendations": 8016,
-   "information": 1061,
-   "documents": 162
+   "units": 9828,
+   "recommendations": 8746,
+   "information": 1082,
+   "documents": 178
   }
  },
  "answers": [
@@ -21,11 +21,10 @@
    "q": "Quelle dose d'aspirine pour prévenir la prééclampsie ?",
    "status": "ok",
    "items": [
-    "TURNER-2024-R4.35",
+    "TIF-TDT-2025-R025",
     "WHO-PE-ECLAMPSIA-2011-R02",
     "WHO-PE-ECLAMPSIA-2011-R03",
     "ESC-CVD-PREG-2025-RT13-03",
-    "ACOG-OCC11-2022-R02",
     "CNGOF-RCIU-2013-S122"
    ],
    "expected": [
@@ -266,10 +265,11 @@
    "status": "ok",
    "items": [
     "ESC-CVD-PREG-2025-T11",
+    "ESGO-INCIP-PREG-POCKET-2025-R061",
     "ESHRE-RPL-2022-R45",
     "ESC-CVD-PREG-2025-RT11-01",
+    "ESGO-INCIP-PREG-POCKET-2025-R062",
     "RCOG-GTG37A-2015-R037",
-    "RCOG-GTG37A-2015-R036",
     "RCOG-GTG37A-2015-R031"
    ],
    "expected": [
@@ -586,6 +586,7 @@
     "NICE-NG25-2022-1.10.3",
     "NICE-NG25-2022-1.10.2",
     "NICE-NG25-2022-1.10.1",
+    "ESGO-INCIP-PREG-POCKET-2025-R076",
     "NICE-NG25-2022-1.1.2"
    ],
    "expected": [
@@ -1188,8 +1189,8 @@
    "items": [
     "CDC-STI-2021-K098",
     "CDC-STI-2021-K045",
-    "CDC-STI-2021-RG016",
     "WHO-SYPHILIS-2016-R7",
+    "CDC-STI-2021-RG016",
     "WHO-SYPHILIS-2016-R3",
     "WHO-SYPHILIS-2016-R8",
     "WHO-SYPHILIS-2016-R8b",
@@ -1340,11 +1341,11 @@
    "status": "ok",
    "items": [
     "CDC-STI-2021-K246",
+    "WHO-STI-SYMPTOMATIC-2021-S4-16",
     "RCOG-GTG41-2012-R018",
     "WHO-STI-SYMPTOMATIC-2021-S3-11",
     "CDC-STI-2021-K233",
     "WHO-STI-SYMPTOMATIC-2021-S3-13",
-    "WHO-STI-SYMPTOMATIC-2021-S4-16",
     "CNGOF-SPILF-IGH-2018-S003"
    ],
    "expected": [
@@ -1538,12 +1539,12 @@
    "items": [
     "ESHRE-FP-2020-T12.1",
     "ESHRE-FP-2020-T12.4",
+    "TIF-TDT-2025-R018",
     "NICE-NG257-2026-1.53.7",
     "ESHRE-LAB-2026-T28-02",
     "ESHRE-FP-2020-T12.8",
     "ESHRE-FP-2020-T12.7",
-    "ESHRE-FP-2020-T12.3",
-    "ESHRE-FP-2020-T12.6"
+    "ESHRE-FP-2020-T12.3"
    ],
    "expected": [
     "ESHRE-FP-2020-T12.1"
@@ -1632,8 +1633,7 @@
    "q": "Pourquoi les patients arrêtent-ils le traitement de FIV ?",
    "status": "ok",
    "items": [
-    "ESHRE-PSY-2015-R067",
-    "NICE-NG257-2026-1.39.8"
+    "ESHRE-PSY-2015-R067"
    ],
    "expected": [
     "ESHRE-PSY-2015-R066",
@@ -1859,7 +1859,10 @@
     "WHO-HPV-VACCINE-PP-2022-P13",
     "WHO-HPV-VACCINE-PP-2022-P17",
     "WHO-HPV-VACCINE-PP-2022-P12",
-    "WHO-HPV-VACCINE-PP-2022-P04"
+    "WHO-HPV-VACCINE-PP-2022-P04",
+    "WHO-HPV-VACCINE-PP-2022-P02",
+    "WHO-HPV-VACCINE-PP-2022-P15",
+    "WHO-HPV-VACCINE-PP-2022-P19"
    ],
    "expected": [
     "WHO-HPV-VACCINE-PP-2022-P18"
@@ -2051,13 +2054,13 @@
    "status": "ok",
    "items": [
     "WHO-HIV-CONSOLIDATED-2021-G014",
-    "CDC-STI-2021-K133",
     "WHO-HIV-CONSOLIDATED-2021-S010",
     "WHO-HIV-CONSOLIDATED-2021-S014",
     "WHO-HIV-CONSOLIDATED-2021-G017",
     "WHO-HIV-CONSOLIDATED-2021-S030",
     "WHO-HIV-CONSOLIDATED-2021-G011",
-    "WHO-HIV-CONSOLIDATED-2021-G013"
+    "WHO-HIV-CONSOLIDATED-2021-G013",
+    "CDC-STI-2021-K065"
    ],
    "expected": [
     "WHO-HIV-CONSOLIDATED-2021-S014",
@@ -2320,7 +2323,8 @@
     "TURNER-2024-R2.4",
     "TURNER-2024-R2.5",
     "TURNER-2024-R3.3",
-    "TURNER-2024-R3.10"
+    "TURNER-2024-R3.10",
+    "TURNER-2024-R3.9"
    ],
    "expected": [
     "TURNER-2024-R2.1",
@@ -2405,7 +2409,8 @@
    "q": "Valaciclovir pendant la grossesse : précautions rénales",
    "status": "ok",
    "items": [
-    "HAS-CMV-2025-R15"
+    "HAS-CMV-2025-R15",
+    "CDC-STI-2021-K022"
    ],
    "expected": [
     "HAS-CMV-2025-R15"
@@ -2589,7 +2594,8 @@
    "q": "Vasa praevia : examen ciblé par voie vaginale ?",
    "status": "ok",
    "items": [
-    "ISUOG-T3-2024-R10"
+    "ISUOG-T3-2024-R10",
+    "RCOG-GTG27B-2018-R005"
    ],
    "expected": [
     "ISUOG-T3-2024-R10",
@@ -2612,10 +2618,10 @@
    "q": "Échographie cardiaque de dépistage : à quel terme la réaliser ?",
    "status": "ok",
    "items": [
-    "ISUOG-TWIN-2025-S08-02",
     "ISUOG-T3-2024-R13",
     "ISUOG-T3-2024-R15",
     "ISUOG-TWIN-2025-S08-01",
+    "ISUOG-TWIN-2025-S08-02",
     "ISUOG-CARDIAC-2023-R01"
    ],
    "expected": [
@@ -3084,7 +3090,7 @@
     "LS-GUIDELINE-2026-R051",
     "LS-GUIDELINE-2026-R030",
     "LS-GUIDELINE-2026-R031",
-    "LS-GUIDELINE-2026-R029"
+    "LS-GUIDELINE-2026-R024"
    ],
    "expected": [
     "LS-GUIDELINE-2026-R009"
@@ -3156,8 +3162,7 @@
    "q": "Après une chirurgie bariatrique, combien de temps maintenir la contraception avant une grossesse ?",
    "status": "ok",
    "items": [
-    "HAS-OBESITE-FEMME-2025-R075",
-    "HAS-OBESITE-FEMME-2025-R001"
+    "HAS-OBESITE-FEMME-2025-R075"
    ],
    "expected": [
     "HAS-OBESITE-FEMME-2025-R075"
@@ -3459,6 +3464,261 @@
     "ACOG-PB-216-2020-R06"
    ],
    "doc": "ACOG-PB-216-2020"
+  },
+  {
+   "q": "Placenta praevia : jusqu’à quel terme proposer une corticothérapie anténatale ?",
+   "status": "ok",
+   "items": [
+    "RCOG-GTG27A-2026-R010",
+    "RCOG-GTG27A-2026-R033",
+    "RCOG-GTG27B-2018-R014",
+    "ISUOG-1114-2023-R9"
+   ],
+   "expected": [
+    "RCOG-GTG27A-2026-R010",
+    "RCOG-GTG27A-2026-R033"
+   ],
+   "doc": "RCOG-GTG27A-2026"
+  },
+  {
+   "q": "Vasa praevia confirmé : quand programmer la césarienne ?",
+   "status": "ok",
+   "items": [
+    "RCOG-GTG27B-2018-R009",
+    "RCOG-GTG27B-2018-R012",
+    "RCOG-GTG27B-2018-R013"
+   ],
+   "expected": [
+    "RCOG-GTG27B-2018-R013"
+   ],
+   "doc": "RCOG-GTG27B-2018"
+  },
+  {
+   "q": "Cholestase gravidique : faut-il donner de l'acide ursodésoxycholique ?",
+   "status": "ok",
+   "items": [
+    "RCOG-GTG43-2022-R023",
+    "RCOG-GTG43-2022-R001",
+    "RCOG-GTG43-2022-R004",
+    "RCOG-GTG43-2022-R034",
+    "RCOG-GTG43-2022-R039",
+    "RCOG-GTG43-2022-R003",
+    "RCOG-GTG43-2022-R007",
+    "RCOG-GTG43-2022-R017"
+   ],
+   "expected": [
+    "RCOG-GTG43-2022-R023"
+   ],
+   "doc": "RCOG-GTG43-2022"
+  },
+  {
+   "q": "Cholestase gravidique : seuil d'acides biliaires pour le diagnostic ?",
+   "status": "ok",
+   "items": [
+    "RCOG-GTG43-2022-R001",
+    "RCOG-GTG43-2022-R004",
+    "RCOG-GTG43-2022-R003",
+    "RCOG-GTG43-2022-R007",
+    "WHO-IRON-FOLIC-PREG-2012-T1",
+    "RCOG-GTG43-2022-R034",
+    "RCOG-GTG43-2022-R039",
+    "RCOG-GTG43-2022-R017"
+   ],
+   "expected": [
+    "RCOG-GTG43-2022-R001"
+   ],
+   "doc": "RCOG-GTG43-2022"
+  },
+  {
+   "q": "Syndrome prémenstruel sévère : place des ISRS ?",
+   "status": "ok",
+   "items": [
+    "RCOG-GTG48-2016-R032"
+   ],
+   "expected": [
+    "RCOG-GTG48-2016-R032"
+   ],
+   "doc": "RCOG-GTG48-2016"
+  },
+  {
+   "q": "Phéochromocytome : quel blocage préopératoire en premier choix ?",
+   "status": "ok",
+   "items": [
+    "ATA-THYROID-PREG-2026-BOX6",
+    "ENDO-PPGL-2014-R014",
+    "ENDO-PPGL-2014-R024",
+    "ENDO-PPGL-2014-R016",
+    "ESGO-SIOPE-AYA-POCKET-R007"
+   ],
+   "expected": [
+    "ENDO-PPGL-2014-R014",
+    "ENDO-PPGL-2014-R015"
+   ],
+   "doc": "ENDO-PPGL-2014"
+  },
+  {
+   "q": "Prolactinome et grossesse : faut-il arrêter l'agoniste dopaminergique ?",
+   "status": "ok",
+   "items": [
+    "ENDO-HYPERPRL-2011-R019",
+    "PITUITARY-PRL-2023-R071"
+   ],
+   "expected": [
+    "ENDO-HYPERPRL-2011-R019"
+   ],
+   "doc": "ENDO-HYPERPRL-2011"
+  },
+  {
+   "q": "Galactorrhée : faut-il rechercher une hyperprolactinémie ?",
+   "status": "ok",
+   "items": [
+    "PITUITARY-PRL-2023-R007",
+    "PITUITARY-PRL-2023-R006",
+    "PITUITARY-PRL-2023-R092",
+    "PITUITARY-PRL-2023-R037",
+    "PITUITARY-PRL-2023-R129",
+    "PITUITARY-PRL-2023-R150",
+    "PITUITARY-PRL-2023-R027"
+   ],
+   "expected": [
+    "PITUITARY-PRL-2023-R006"
+   ],
+   "doc": "PITUITARY-PRL-2023"
+  },
+  {
+   "q": "Baisse du désir sexuel chez la femme non ménopausée : place de la flibansérine ?",
+   "status": "ok",
+   "items": [
+    "ACOG-PB-213-2019-R13"
+   ],
+   "expected": [
+    "ACOG-PB-213-2019-R13"
+   ],
+   "doc": "ACOG-PB-213-2019"
+  },
+  {
+   "q": "Placenta accreta : à quel terme programmer la césarienne-hystérectomie ?",
+   "status": "ok",
+   "items": [
+    "ACOG-SMFM-OCC7-2018-R05",
+    "NICE-NG192-2025-1.2.10",
+    "NICE-NG192-2025-1.2.7",
+    "RCOG-GTG27A-2026-R037",
+    "RCOG-GTG27A-2026-R013",
+    "RCOG-GTG27A-2026-R024",
+    "RCOG-GTG27A-2026-R014",
+    "RCOG-GTG27A-2026-R034"
+   ],
+   "expected": [
+    "ACOG-SMFM-OCC7-2018-R05"
+   ],
+   "doc": "ACOG-SMFM-OCC7-2018"
+  },
+  {
+   "q": "À quel âge la première consultation de santé reproductive de l'adolescente ?",
+   "status": "ok",
+   "items": [
+    "ACOG-CO-811-2020-R04",
+    "WHO-POSTNATAL-2022-16a",
+    "WHO-POSTNATAL-2022-15",
+    "PCOS-INTL-2023-5.1.3",
+    "ACOG-CO-811-2020-R06",
+    "ACOG-CO-811-2020-R01",
+    "ACOG-CO-811-2020-R05",
+    "ACOG-CO-811-2020-R07"
+   ],
+   "expected": [
+    "ACOG-CO-811-2020-R01"
+   ],
+   "doc": "ACOG-CO-811-2020"
+  },
+  {
+   "q": "Placenta accreta : quel examen d'imagerie en première intention ?",
+   "status": "ok",
+   "items": [
+    "FIGO-PAS-DIAG-2018-R01",
+    "RCOG-GTG27A-2026-R028",
+    "RCOG-GTG27A-2026-R026",
+    "FIGO-PAS-DIAG-2018-R02"
+   ],
+   "expected": [
+    "FIGO-PAS-DIAG-2018-R01"
+   ],
+   "doc": "FIGO-PAS-DIAG-2018"
+  },
+  {
+   "q": "Cancer du col pendant la grossesse : comment évaluer la réponse à la chimiothérapie néoadjuvante ?",
+   "status": "ok",
+   "items": [
+    "ESGO-INCIP-PREG-POCKET-2025-R018",
+    "CNGOF-COL-2025-PICO092-1",
+    "CNGOF-COL-2025-PICO095-1",
+    "CNGOF-COL-2025-PICO093-1",
+    "CNGOF-COL-2025-PICO094-1",
+    "CNGOF-COL-2025-PICO096-1"
+   ],
+   "expected": [
+    "ESGO-INCIP-PREG-POCKET-2025-R018"
+   ],
+   "doc": "ESGO-INCIP-PREG-POCKET-2025"
+  },
+  {
+   "q": "Tumeur germinale de l'ovaire chez l'adolescente : chirurgie conservatrice de la fertilité ?",
+   "status": "ok",
+   "items": [
+    "ESGO-SIOPE-AYA-POCKET-R014",
+    "ESGO-SIOPE-AYA-POCKET-R088",
+    "ESGO-SIOPE-AYA-POCKET-R035",
+    "ESGO-SIOPE-AYA-POCKET-R050",
+    "ESGO-SIOPE-AYA-POCKET-R031",
+    "ESGO-SIOPE-AYA-POCKET-R039",
+    "ESGO-SIOPE-AYA-POCKET-R058",
+    "ESGO-SIOPE-AYA-POCKET-R051"
+   ],
+   "expected": [
+    "ESGO-SIOPE-AYA-POCKET-R014"
+   ],
+   "doc": "ESGO-SIOPE-AYA-POCKET"
+  },
+  {
+   "q": "Prématuré : clampage retardé du cordon ?",
+   "status": "ok",
+   "items": [
+    "ILCOR-NLS-COSTR-2025-R006",
+    "ILCOR-NLS-COSTR-2025-R005",
+    "ILCOR-NLS-COSTR-2025-R002",
+    "ILCOR-NLS-COSTR-2025-R003",
+    "NICE-NG25-2022-1.14.1",
+    "NICE-NG25-2022-1.14.2",
+    "ILCOR-NLS-COSTR-2025-R004",
+    "ILCOR-NLS-COSTR-2025-R007"
+   ],
+   "expected": [
+    "ILCOR-NLS-COSTR-2025-R005"
+   ],
+   "doc": "ILCOR-NLS-COSTR-2025"
+  },
+  {
+   "q": "Thalassémie et grossesse : aspirine pour prévenir la prééclampsie ?",
+   "status": "ok",
+   "items": [
+    "TIF-TDT-2025-R025"
+   ],
+   "expected": [
+    "TIF-TDT-2025-R025"
+   ],
+   "doc": "TIF-TDT-2025"
+  },
+  {
+   "q": "Placenta accreta : faut-il une IRM systématique en plus de l’échographie ?",
+   "status": "ok",
+   "items": [
+    "RCOG-GTG27A-2026-R031"
+   ],
+   "expected": [
+    "RCOG-GTG27A-2026-R031"
+   ],
+   "doc": "RCOG-GTG27A-2026"
   }
  ]
 }
