@@ -79,7 +79,9 @@ export function PmaAnalysisPanel({ analysis }: { analysis: IvfAnalysis }) {
               }
             >
               {a.bologna.positive
-                ? "POR confirmée (Bologne +)"
+                ? a.bologna.attendue
+                  ? "POR attendue (Bologne +, sans cycle stimulé)"
+                  : "POR confirmée (Bologne +)"
                 : "Non-POR (Bologne négatif)"}
             </div>
             {a.bologna.details.length > 0 ? (
@@ -88,9 +90,9 @@ export function PmaAnalysisPanel({ analysis }: { analysis: IvfAnalysis }) {
               </p>
             ) : null}
             <p className="mt-2 text-[0.65rem] opacity-65 leading-relaxed">
-              Au moins 2 des 3 critères. Seuils de la source en fourchette (CFA &lt; {BOLOGNE.fourchetteCfa.join(" à ")}, AMH &lt;{" "}
-              {BOLOGNE.fourchetteAmh.map((x) => String(x).replace(".", ",")).join(" à ")} ng/mL) : bornes hautes appliquées. Source : critères de
-              Bologne (ESHRE 2011) cités par Younis et al., J Ovarian Res 2015 (source secondaire).
+              Au moins 2 des 3 critères, ou deux mauvaises réponses après stimulation maximale. Seuils de la source en fourchette (CFA &lt; {BOLOGNE.fourchetteCfa.join(" à ")}, AMH &lt;{" "}
+              {BOLOGNE.fourchetteAmh.map((x) => String(x).replace(".", ",")).join(" à ")} ng/mL) : bornes hautes appliquées. Source : consensus ESHRE de
+              Bologne (Ferraretti et al., Hum Reprod 2011) et Younis et al., J Ovarian Res 2015.
             </p>
           </div>
 

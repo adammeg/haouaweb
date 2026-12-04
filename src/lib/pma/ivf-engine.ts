@@ -32,7 +32,7 @@ import {
 } from "./eshre-os-2025";
 
 /** Version du moteur inscrite dans chaque analyse : une analyse plus ancienne est recalculée à l'affichage. */
-export const VERSION_MOTEUR_PMA = "eshre-os-2025-bologne";
+export const VERSION_MOTEUR_PMA = "eshre-os-2025-bologne-2011";
 
 export function classifyPoseidon(p: IvfPatientProfile): PoseidonResult {
   const result = poseidonClassification({ age: p.age, amhNgml: p.amh, afc: p.afc, previousOocytes: p.prevCycles > 0 ? p.prevOocytes : null, previousPoorResponse: p.previousPoorResponse });
@@ -45,6 +45,7 @@ export function classifyBologna(p: IvfPatientProfile): BolognaResult {
     age: p.age,
     facteurRisque: p.facteurRisquePor,
     ovocytesAnterieurs: p.prevCycles > 0 ? p.prevOocytes : null,
+    mauvaisesReponsesMaximales: p.porStimMaximale ?? null,
     amhNgml: p.amh,
     cfa: p.afc,
   });

@@ -220,6 +220,15 @@ export function PmaProfileForm({
                 Présent
               </label>
             </FieldWrap>
+            <NumField
+              label="Mauvaises réponses après stimulation maximale"
+              value={profile.porStimMaximale ?? null}
+              onChange={(v) => p("porStimMaximale", v)}
+              min={0}
+              max={10}
+              step={1}
+              hint="Nombre d'épisodes. Deux épisodes suffisent à définir une mauvaise répondeuse (Bologne, Ferraretti 2011)."
+            />
           </div>
         </div>
       </>

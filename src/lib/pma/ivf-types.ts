@@ -44,6 +44,8 @@ export interface IvfPatientProfile {
   previousPoorResponse?: boolean | null;
   /** Autre facteur de risque de mauvaise réponse (critère 1 de Bologne), coché par le médecin (décision du 30/11/2026). */
   facteurRisquePor?: boolean;
+  /** Épisodes de mauvaise réponse après stimulation maximale (Bologne, Ferraretti 2011), saisis par le médecin. */
+  porStimMaximale?: number | null;
   prevEmbryons: number | null;
   embryoQual: string;
   implFail: number;
@@ -64,6 +66,8 @@ export interface PoseidonResult {
 
 export interface BolognaResult {
   positive: boolean;
+  /** Mauvaise réponse « attendue » : critères réunis sans cycle stimulé (Ferraretti 2011). */
+  attendue?: boolean;
   criteria: number;
   details: string[];
 }

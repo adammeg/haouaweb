@@ -56,3 +56,15 @@ test("an analysis from the previous engine is recomputed with the new criteria, 
   assert.equal(vue.bologna.positive, false);
   assert.equal(ancienne.bologna.positive, true, "stored analysis untouched");
 });
+
+test("Bologna consensus (Ferraretti 2011): two POR after maximal stimulation suffice; no stimulated cycle = expected POR", () => {
+  const base = { age: 32, facteurRisquePor: false, prevCycles: 0, prevOocytes: null, amh: 2, afc: 12 };
+  assert.equal(classifyBologna({ ...base, porStimMaximale: 1 }).positive, false);
+  const deux = classifyBologna({ ...base, prevCycles: 2, prevOocytes: 3, porStimMaximale: 2 });
+  assert.equal(deux.positive, true);
+  assert.equal(deux.attendue, false);
+  const attendue = classifyBologna({ ...base, age: 41, amh: 0.4, afc: 4 });
+  assert.equal(attendue.positive, true, "age ≥ 40 and abnormal ovarian reserve test");
+  assert.equal(attendue.attendue, true, "no stimulated cycle: expected POR");
+  assert.equal(classifyBologna({ ...base, age: 41, amh: 0.4, prevCycles: 1, prevOocytes: 2 }).attendue, false);
+});

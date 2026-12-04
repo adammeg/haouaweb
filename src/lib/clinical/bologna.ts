@@ -1,7 +1,12 @@
 /**
- * Critères de Bologne (ESHRE 2011), cités par Younis et al., J Ovarian Res 2015;8:76 (RAG BOLOGNA-YOUNIS-2015-*), source
- * secondaire acceptée par le médecin le 30/11/2026 (le consensus original n'est pas disponible). Mauvaise réponse
- * ovarienne si au moins 2 des 3 critères. Décisions du médecin du 30/11/2026 :
+ * Critères de Bologne : consensus ESHRE (Ferraretti et al., Hum Reprod 2011;26(7):1616-24, PDF fourni par le médecin le
+ * 04/12/2026, hors RAG) et revue de Younis et al., J Ovarian Res 2015;8:76 (RAG BOLOGNA-YOUNIS-2015-*). Mauvaise réponse
+ * ovarienne si au moins 2 des 3 critères ; d'après le consensus (p. 1621) :
+ *  - deux épisodes de mauvaise réponse après stimulation maximale suffisent, sans âge avancé ni test de réserve anormal ;
+ *  - un cycle stimulé est nécessaire au diagnostic : sans cycle, une patiente de 40 ans ou plus avec un test de réserve
+ *    anormal est une mauvaise réponse « attendue » (expected POR) ;
+ *  - âge avancé = ≥ 40 ans (ce qui tranche l'écart « >40 » / « ≥40 » de la revue).
+ * Décisions du médecin du 30/11/2026 :
  *  - âge ≥ 40 ans (la revue écrit « >40 » p. 1 et « ≥40 » p. 4) ;
  *  - test de réserve : bornes hautes des fourchettes de la source (CFA < 5 à 7, AMH < 0,5 à 1,1 ng/mL) ;
  *  - « autre facteur de risque » : coché par le médecin, jamais déduit ; la liste de la revue sert de rappel.
@@ -40,6 +45,8 @@ export type BologneEntree = {
   facteurRisque?: boolean | null;
   /** Ovocytes du cycle conventionnel antérieur (null si aucun cycle). */
   ovocytesAnterieurs: number | null;
+  /** Nombre d'épisodes de mauvaise réponse après stimulation maximale, saisi par le médecin (Ferraretti 2011). */
+  mauvaisesReponsesMaximales?: number | null;
   amhNgml: number | null;
   cfa: number | null;
 };
@@ -58,5 +65,10 @@ export function bologneClassification(e: BologneEntree) {
   if (cfaBas) details.push(`CFA < ${BOLOGNE.cfaSeuil}`);
   const c3 = amhBas || cfaBas;
   const criteria = [c1, c2, c3].filter(Boolean).length;
-  return { positive: criteria >= 2, criteria, details };
+  const deuxMaximales = (e.mauvaisesReponsesMaximales ?? 0) >= 2;
+  if (deuxMaximales) details.push("Deux mauvaises réponses après stimulation maximale (suffisant à elles seules)");
+  const positive = criteria >= 2 || deuxMaximales;
+  // Sans cycle stimulé, le diagnostic est une mauvaise réponse attendue (le consensus exige un cycle pour la confirmer).
+  const attendue = positive && !deuxMaximales && e.ovocytesAnterieurs == null;
+  return { positive, attendue, criteria, details };
 }
