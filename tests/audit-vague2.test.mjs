@@ -8,9 +8,10 @@ import { buildObstCalendar } from "../src/lib/obst/obst-calendar-config.ts";
 import { clesSante, effacerCopiesLocales, toutEnregistrer } from "../src/lib/storage/logout-cleanup.ts";
 import { useSyncStatus } from "../src/stores/sync-status.ts";
 
-test("no estimated-fetal-weight reference until the official INTERGROWTH table is supplied", () => {
-  assert.deepEqual(IG_PFE, {}, "the old table was a copy of head circumference (mm)");
-  assert.equal(estimatePercentile("pfe", 36, 2800), null);
+test("estimated fetal weight reference is the INTERGROWTH table, never the head-circumference copy", () => {
+  assert.notEqual(IG_PFE[30].p50, IG_PC[30].p50, "the old table was a copy of head circumference (mm)");
+  assert.equal(estimatePercentile("pfe", 20, 300), null, "no reference before 22 weeks");
+  assert.ok(estimatePercentile("pfe", 36, 2800));
   // Les autres tables ne sont pas des copies l'une de l'autre.
   const p50 = (t) => t[30]?.p50;
   const valeurs = Object.values(INTERGROWTH_TABLES).map(p50).filter((v) => v != null);

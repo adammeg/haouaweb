@@ -1,53 +1,29 @@
 import type { ScoreLevel, ScoreResult } from "./types";
 
-/** Poids médian (50e percentile) par SA — grammes (Hadlock 1991). */
-export const HADLOCK_P50: Record<number, number> = {
-  20: 331,
-  21: 399,
-  22: 478,
-  23: 568,
-  24: 670,
-  25: 785,
-  26: 913,
-  27: 1055,
-  28: 1210,
-  29: 1379,
-  30: 1559,
-  31: 1751,
-  32: 1953,
-  33: 2162,
-  34: 2377,
-  35: 2595,
-  36: 2813,
-  37: 3028,
-  38: 3236,
-  39: 3435,
-  40: 3619,
-  41: 3787,
-  42: 3932,
-};
+import { IG_PFE, IG_PFE_P5_P95 } from "@/lib/growth-curves/intergrowth-data";
+import { interpPercentiles } from "@/lib/growth-curves/interpolate";
 
-/** Hadlock 1991 : écart-type ≈ 12,7 % du poids médian (P10 = P50 − 1,28 ET, P3 = P50 − 1,88 ET…). */
-const HADLOCK_RATIOS = {
-  p3: 0.76,
-  p5: 0.79,
-  p10: 0.84,
-  p25: 0.91,
-  p50: 1.0,
-  p75: 1.09,
-  p90: 1.16,
-  p95: 1.21,
-  p97: 1.24,
-};
+/**
+ * Référence du poids fœtal estimé : INTERGROWTH-21st (Stirnemann et al., UOG 2016), 22 à 40 SA, décision du médecin du
+ * 04/12/2026 (une seule référence de croissance dans l'application, comme la page Courbes). Remplace la table
+ * Hadlock 1991 et son écart-type de 12,7 %, sans source dans le RAG.
+ */
+export const RCIU_SA_MIN = 22;
+export const RCIU_SA_MAX = 40;
 
-/** P50 interpolé linéairement entre deux semaines entières. */
-function hadlockP50(sa: number): number | null {
-  if (!Number.isFinite(sa) || sa < 20 || sa > 42) return null;
+type CentilesPfe = { p3: number; p5: number; p10: number; p50: number; p90: number; p95: number; p97: number };
+
+/** Centiles du PFE interpolés linéairement entre deux semaines exactes ; null hors de la table. */
+function centilesPfe(sa: number): CentilesPfe | null {
+  if (!Number.isFinite(sa) || sa < RCIU_SA_MIN || sa > RCIU_SA_MAX) return null;
+  const ref = interpPercentiles(IG_PFE, sa);
   const lo = Math.floor(sa);
-  const hi = Math.min(42, lo + 1);
-  const a = HADLOCK_P50[lo]!;
-  const b = HADLOCK_P50[hi]!;
-  return Math.round(a + (b - a) * (sa - lo));
+  const hi = Math.min(RCIU_SA_MAX, lo + 1);
+  const a = IG_PFE_P5_P95[lo];
+  const b = IG_PFE_P5_P95[hi];
+  if (!ref || !a || !b) return null;
+  const t = sa - lo;
+  return { ...ref, p5: a.p5 + (b.p5 - a.p5) * t, p95: a.p95 + (b.p95 - a.p95) * t };
 }
 
 export type DopOmb = "normal" | "eleve" | "absent" | "reverse";
@@ -82,29 +58,15 @@ export interface PercentileInfo {
   severity: number;
 }
 
-export function hadlockPercentile(sa: number, pfe: number): PercentileInfo | null {
-  const p50 = hadlockP50(sa);
-  if (!p50) return null;
-  const ratio = pfe / p50;
-  if (ratio <= HADLOCK_RATIOS.p3) {
-    return { pc: "<3e", label: "< 3e percentile", severity: 4 };
-  }
-  if (ratio <= HADLOCK_RATIOS.p5) {
-    return { pc: "3–5e", label: "3e–5e percentile", severity: 3 };
-  }
-  if (ratio <= HADLOCK_RATIOS.p10) {
-    return { pc: "5–10e", label: "5e–10e percentile", severity: 2 };
-  }
-  if (ratio <= HADLOCK_RATIOS.p25) {
-    return { pc: "10–25e", label: "10e–25e percentile", severity: 1 };
-  }
-  if (ratio <= HADLOCK_RATIOS.p75) {
-    return { pc: "25–75e", label: "25e–75e percentile — Normal", severity: 0 };
-  }
-  if (ratio <= HADLOCK_RATIOS.p90) {
-    return { pc: "75–90e", label: "75e–90e percentile", severity: 0 };
-  }
-  return { pc: ">90e", label: "> 90e percentile", severity: 0 };
+export function pfePercentile(sa: number, pfe: number): PercentileInfo | null {
+  const c = centilesPfe(sa);
+  if (!c) return null;
+  if (pfe < c.p3) return { pc: "<3e", label: "< 3e percentile", severity: 4 };
+  if (pfe < c.p5) return { pc: "3–5e", label: "3e–5e percentile", severity: 3 };
+  if (pfe < c.p10) return { pc: "5–10e", label: "5e–10e percentile", severity: 2 };
+  if (pfe <= c.p90) return { pc: "10–90e", label: "10e–90e percentile — Normal", severity: 0 };
+  if (pfe <= c.p97) return { pc: ">90e", label: "90e–97e percentile", severity: 0 };
+  return { pc: ">90e", label: "> 97e percentile", severity: 0 };
 }
 
 export interface RCIUFullResult extends ScoreResult {
@@ -123,11 +85,12 @@ export interface RCIUFullResult extends ScoreResult {
 
 export function calcRCIU(input: RCIUInput): RCIUFullResult | null {
   const { sa, pfe, dopOmb, dopAcm, rcp, dopDv, la } = input;
-  if (!sa || !pfe || sa < 20 || sa > 42 || pfe < 100) return null;
+  if (!sa || !pfe || pfe < 100) return null;
 
-  const p50 = hadlockP50(sa);
-  const perc = hadlockPercentile(sa, pfe);
-  if (!p50 || !perc) return null;
+  const centiles = centilesPfe(sa);
+  const perc = pfePercentile(sa, pfe);
+  if (!centiles || !perc) return null;
+  const p50 = Math.round(centiles.p50);
 
   const dopSev =
     dopOmb === "reverse"
@@ -192,15 +155,6 @@ export function calcRCIU(input: RCIUInput): RCIUFullResult | null {
       urgence = "surveillance";
       level = "ok";
     }
-  } else if (perc.severity === 1) {
-    diagnosis = "PFE entre le 10e et le 25e percentile";
-    diagnosisDesc = "Au-dessus du seuil de PAG ; à interpréter avec la dynamique de croissance.";
-    conduite =
-      dopSev > 0 || laAnormal
-        ? "Doppler ou liquide anormal : contrôle sous 1 semaine (biométrie à 2 semaines d'intervalle), surveillance rapprochée."
-        : "Doppler normaux : contrôle biométrique à 2–3 semaines pour vérifier l'absence de cassure de la courbe.";
-    urgence = "planifie";
-    level = "medium";
   } else if (perc.severity === 2 || perc.severity === 3) {
     const tranche = perc.severity === 2 ? "5e–10e" : "3e–5e";
     if (dopSev >= 1 || laAnormal) {
@@ -229,11 +183,11 @@ export function calcRCIU(input: RCIUInput): RCIUFullResult | null {
   }
 
   const growthBars = [
-    { label: "3e", poids: Math.round(p50 * HADLOCK_RATIOS.p3) },
-    { label: "10e", poids: Math.round(p50 * HADLOCK_RATIOS.p10) },
+    { label: "3e", poids: Math.round(centiles.p3) },
+    { label: "10e", poids: Math.round(centiles.p10) },
     { label: "50e", poids: p50 },
-    { label: "90e", poids: Math.round(p50 * HADLOCK_RATIOS.p90) },
-    { label: "97e", poids: Math.round(p50 * HADLOCK_RATIOS.p97) },
+    { label: "90e", poids: Math.round(centiles.p90) },
+    { label: "97e", poids: Math.round(centiles.p97) },
   ];
   const maxPoids = growthBars[growthBars.length - 1]!.poids;
   const pfeMarkerPct = Math.min(100, Math.round((pfe / maxPoids) * 100));
@@ -284,7 +238,7 @@ export function calcRCIU(input: RCIUInput): RCIUFullResult | null {
     details: [
       { label: "SA", value: `${sa}` },
       { label: "PFE", value: `${pfe} g` },
-      { label: "P50 attendu", value: `${p50} g` },
+      { label: "P50 attendu (INTERGROWTH-21st)", value: `${p50} g` },
     ],
     sa,
     pfe,

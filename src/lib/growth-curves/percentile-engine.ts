@@ -2,7 +2,7 @@
  * Estimation de percentile et statut clinique à partir des références.
  */
 
-import { COLORS } from "./constants";
+import { COLORS, PARAM_META } from "./constants";
 import { interpPercentiles } from "./interpolate";
 import { INTERGROWTH_TABLES } from "./intergrowth-data";
 import { MOORE_ILA, MOORE_ILA_PERCENTILES } from "./ila-moore";
@@ -23,7 +23,8 @@ export function estimatePercentile(
   gaWeeks: number,
   value: number,
 ): PercentileEstimate | null {
-  const meta = { gaMin: key === "ila" ? 16 : 14, gaMax: key === "ila" ? 42 : 40 };
+  // Bornes de la table du paramètre (le PFE INTERGROWTH commence à 22 SA) : pas d'extrapolation hors table.
+  const meta = PARAM_META[key];
   if (!value || gaWeeks < meta.gaMin || gaWeeks > meta.gaMax) return null;
 
   const ref = interpPercentiles(getTable(key), gaWeeks);

@@ -103,7 +103,7 @@ function RciuGrowthChart({ result }: { result: RCIUFullResult }) {
         </p>
       </div>
       <p className="text-xs text-[var(--muted)]">
-        Référence : courbes Hadlock 1991. Décision en RCP selon contexte clinique.
+        Référence : INTERGROWTH-21st, poids fœtal estimé (Stirnemann 2016), de 22 à 40 SA. Décision en RCP selon contexte clinique.
       </p>
     </div>
   );
@@ -126,20 +126,25 @@ export function RCIUScore() {
     <div>
       <ScoreShell sourceId="rciu"
         title="Croissance fœtale — RCIU"
-        tag="Hadlock 1991"
+        tag="INTERGROWTH-21st"
         description="Évaluation du percentile de poids fœtal estimé (PFE) et conduite selon Doppler et liquide amniotique."
         result={result}
         resultIdSuffix="rciu"
       >
         <ReprisDuDossier champs={repris} />
-        <ScoreCriterion label="Âge gestationnel (SA)">
+        <ScoreCriterion label="Âge gestationnel (SA, 22 à 40)">
           <ScoreInput
             value={input.sa}
             onChange={(v) => patch("sa", v)}
-            min={0}
-            max={42}
+            min={22}
+            max={40}
           />
         </ScoreCriterion>
+        {input.sa > 0 && (input.sa < 22 || input.sa > 40) ? (
+          <p className="text-xs text-[var(--alerte-texte)]">
+            La table INTERGROWTH-21st du poids fœtal estimé couvre 22 à 40 SA : pas de percentile en dehors.
+          </p>
+        ) : null}
         <ScoreCriterion label="PFE (g)">
           <ScoreInput
             value={input.pfe}

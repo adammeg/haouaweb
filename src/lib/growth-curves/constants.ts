@@ -76,9 +76,9 @@ export const PARAM_META: Record<GrowthParamKey, ParamMeta> = {
     label: "PFE — Poids fœtal estimé",
     shortLabel: "PFE",
     unit: "g",
-    gaMin: 14,
+    gaMin: 22,
     gaMax: 40,
-    source: "Calcul Hadlock 1985 ; pas de courbe de référence (table INTERGROWTH-21st du PFE à fournir)",
+    source: "Calcul Hadlock 1985 ; référence INTERGROWTH-21st (Stirnemann 2016)",
   },
   ila: {
     key: "ila",

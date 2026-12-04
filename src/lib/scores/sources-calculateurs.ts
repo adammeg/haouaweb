@@ -21,7 +21,7 @@ export const SOURCES_CALCULATEURS = {
   },
   manning: {
     statut: "aucune",
-    note: "Score de Manning absent du RAG (FIGO 2021 cite le profil biophysique sans le définir ; le CNGOF 2024 ne l'exige pas devant une diminution des mouvements fœtaux, P3.2.2). Conduites selon le score non sourcées.",
+    note: "Score de Manning absent du RAG (FIGO 2021 cite le profil biophysique sans le définir ; le CNGOF 2024 ne l'exige pas devant une diminution des mouvements fœtaux, P3.2.2). Décision du médecin du 04/12/2026 : score sans conduite, les conduites chiffrées sans source sont retirées.",
     ragIds: ["CNGOF-MORT-FOETALE-2024-P3.2.2"],
   },
   ctg_figo: {
@@ -68,7 +68,7 @@ export const SOURCES_CALCULATEURS = {
   rasrm: { statut: "aucune", note: "Barème rASRM (1997) absent du RAG ; l'ESHRE 2022 utilise les stades sans en donner le barème." },
   rciu: {
     statut: "aucune",
-    note: "Le CNGOF 2013 recommande la formule de Hadlock à 3 paramètres pour l'EPF (grade B) ; la table de poids par SA et l'écart-type de 12,7 % n'ont pas de source dans le RAG.",
+    note: "Le CNGOF 2013 recommande la formule de Hadlock à 3 paramètres pour l'EPF (grade B). Référence du poids par SA : table officielle INTERGROWTH-21st (Stirnemann et al., UOG 2016), fournie par le médecin le 04/12/2026, hors RAG ; décision du médecin : référence unique de croissance.",
     ragIds: ["CNGOF-RCIU-2013-S039"],
   },
   roma: { statut: "aucune", note: "Équation de Moore 2009 et seuils par technique absents du RAG." },

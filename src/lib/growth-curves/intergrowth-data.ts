@@ -143,12 +143,55 @@ export const IG_LF: Record<number, IgPercentiles> = Object.fromEntries([
 ]);
 
 /**
- * PFE — poids fœtal estimé (g) : AUCUNE TABLE. L'ancienne table reprenait les valeurs du périmètre crânien (mm) : un vrai
- * poids en grammes sortait toujours au-delà du 97e percentile (audit du 03/12/2026). Laissée vide tant que la table
- * officielle INTERGROWTH-21st (Stirnemann et al., UOG 2017) n'est pas fournie et vérifiée : pas de courbe ni de
- * percentile pour le PFE.
+ * PFE — poids fœtal estimé (g) : table officielle INTERGROWTH-21st « Estimated Fetal Weight » (Stirnemann et al.,
+ * Ultrasound Obstet Gynecol 2016, © University of Oxford), 22 à 40 SA, fournie par le médecin le 04/12/2026 (décision :
+ * INTERGROWTH-21st comme référence unique du poids). Remplace l'ancienne table, qui reprenait par erreur les valeurs du
+ * périmètre crânien. Valeurs recopiées à l'identique et figées par tests/audit-intergrowth.test.mjs.
  */
-export const IG_PFE: Record<number, IgPercentiles> = {};
+export const IG_PFE: Record<number, IgPercentiles> = Object.fromEntries([
+  r(22, 463, 481, 525, 578, 607),
+  r(23, 516, 538, 592, 658, 694),
+  r(24, 575, 602, 668, 751, 796),
+  r(25, 642, 675, 756, 857, 913),
+  r(26, 716, 757, 856, 980, 1048),
+  r(27, 800, 848, 969, 1119, 1202),
+  r(28, 892, 951, 1097, 1277, 1376),
+  r(29, 994, 1064, 1239, 1453, 1570),
+  r(30, 1105, 1189, 1396, 1648, 1784),
+  r(31, 1226, 1325, 1568, 1861, 2017),
+  r(32, 1356, 1472, 1755, 2090, 2267),
+  r(33, 1495, 1630, 1954, 2332, 2529),
+  r(34, 1641, 1796, 2162, 2582, 2798),
+  r(35, 1794, 1969, 2378, 2836, 3069),
+  r(36, 1951, 2146, 2594, 3086, 3331),
+  r(37, 2109, 2323, 2806, 3324, 3578),
+  r(38, 2266, 2496, 3006, 3540, 3798),
+  r(39, 2416, 2658, 3186, 3726, 3982),
+  r(40, 2554, 2805, 3338, 3871, 4121),
+]);
+
+/** 5e et 95e centiles de la même table (utilisés par le score de croissance fœtale). */
+export const IG_PFE_P5_P95: Record<number, { p5: number; p95: number }> = Object.fromEntries([
+  [22, { p5: 470, p95: 596 }],
+  [23, { p5: 524, p95: 680 }],
+  [24, { p5: 585, p95: 778 }],
+  [25, { p5: 654, p95: 891 }],
+  [26, { p5: 732, p95: 1020 }],
+  [27, { p5: 818, p95: 1168 }],
+  [28, { p5: 915, p95: 1335 }],
+  [29, { p5: 1021, p95: 1521 }],
+  [30, { p5: 1138, p95: 1728 }],
+  [31, { p5: 1265, p95: 1953 }],
+  [32, { p5: 1401, p95: 2195 }],
+  [33, { p5: 1547, p95: 2450 }],
+  [34, { p5: 1700, p95: 2713 }],
+  [35, { p5: 1860, p95: 2978 }],
+  [36, { p5: 2024, p95: 3237 }],
+  [37, { p5: 2190, p95: 3480 }],
+  [38, { p5: 2355, p95: 3697 }],
+  [39, { p5: 2516, p95: 3876 }],
+  [40, { p5: 2670, p95: 4006 }],
+]);
 
 
 /** Regroupe toutes les tables biométriques INTERGROWTH */

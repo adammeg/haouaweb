@@ -24,47 +24,45 @@ export const MANNING_DEFAULT: ManningInput = {
   la: -1,
 };
 
+/** Rappel sourcé commun à toutes les interprétations : le CNGOF 2024 n'exige pas le score devant une diminution des MAF. */
+const RAPPEL =
+  "Le score décrit le bien-être fœtal ; il ne fixe pas à lui seul la conduite, qui dépend du terme, du liquide amniotique, du Doppler et du contexte. Devant une diminution des mouvements fœtaux, le CNGOF 2024 propose RCF et/ou échographie (mouvements, liquide) sans nécessité de score de Manning (P3.2.2).";
+
+/**
+ * Décision du médecin du 04/12/2026 : score sans conduite. Les conduites chiffrées (délai de contrôle, terme de
+ * déclenchement) n'ont aucune source dans le RAG et sont retirées ; seule l'interprétation descriptive reste.
+ */
 export function calcManning(input: ManningInput): ScoreResult | null {
   if (Object.values(input).some((v) => v < 0)) return null;
   const score = input.rcf + input.resp + input.mov + input.tonus + input.la;
+  const oligo = input.la === 0;
   let level: ScoreResult["level"];
   let label: string;
-  let interpretation: string;
   if (score === 10) {
     level = "low";
-    label = "Bien-être excellent";
-    interpretation =
-      "<strong>Bien-être fœtal excellent (10/10)</strong><br>Risque d'asphyxie inférieur à 1/1000. Surveillance standard.";
-  } else if (score >= 8 && input.la === 0) {
-    level = "medium";
-    label = "8/10 avec oligoamnios";
-    interpretation =
-      "<strong>8/10 avec liquide amniotique diminué</strong><br>L'oligoamnios est un marqueur d'atteinte chronique : rechercher une rupture des membranes et une insuffisance placentaire (Doppler, biométrie). À terme, envisager la naissance ; avant terme, surveillance rapprochée.";
-  } else if (score >= 8) {
+    label = "Score normal (10/10)";
+  } else if (score === 8 && !oligo) {
     level = "low";
-    label = "Bien-être satisfaisant";
-    interpretation = `<strong>Bien-être fœtal satisfaisant (${score}/10)</strong><br>Risque d'asphyxie faible (<1%). Réévaluation dans 1 semaine ou selon contexte.`;
+    label = "Score normal (8/10, liquide normal)";
+  } else if (score === 8) {
+    level = "medium";
+    label = "8/10 avec liquide amniotique diminué";
   } else if (score === 6) {
     level = "medium";
-    label = "Équivoque";
-    interpretation =
-      "<strong>Équivoque (6/10)</strong><br>Zone suspecte. Réévaluation dans 24h. Envisager déclenchement si terme ≥36 SA.";
-  } else if (score === 4) {
-    level = "high";
-    label = "Suspicion de souffrance fœtale";
-    interpretation =
-      "<strong>Suspicion de souffrance fœtale (4/10)</strong><br>Prise en charge active recommandée. Extraction selon terme et contexte clinique.";
+    label = `Score équivoque (6/10${oligo ? ", liquide diminué" : ""})`;
   } else {
-    level = "critical";
-    label = "Souffrance fœtale probable";
-    interpretation = `<strong>Souffrance fœtale probable (${score}/10)</strong><br>Indication d'extraction fœtale urgente. Ne pas différer.`;
+    level = score === 4 ? "high" : "critical";
+    label = `Score anormal (${score}/10)`;
   }
+  const liquide = oligo
+    ? " Liquide amniotique diminué : rechercher une rupture des membranes et une insuffisance placentaire."
+    : "";
   return {
     value: `${score} / 10`,
     raw: score,
     max: 10,
     level,
     label,
-    interpretation,
+    interpretation: `<strong>${label}</strong><br>${liquide ? liquide.trim() + "<br>" : ""}${RAPPEL}`,
   };
 }
