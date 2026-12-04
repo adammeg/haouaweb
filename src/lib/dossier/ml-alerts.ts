@@ -1,5 +1,6 @@
 import type { PatientSnapshot } from "@/types/domain";
 import { patientAgeYears } from "@/lib/patient-utils";
+import { buildFactSnapshot, evaluateRules, getRuleRegistry, type Finding, type Severity } from "@/lib/rules";
 
 export type MlAlert = {
   level: "danger" | "warn" | "info";
@@ -8,20 +9,8 @@ export type MlAlert = {
   sub: string;
 };
 
-/** Lit « 140/90 », « 140-90 », « 14/9 » ou « 16/11 » (cmHg, convertis en mmHg). */
-export function parseBloodPressure(raw: string): { sys: number; dia: number } | null {
-  const m = raw.replace(",", ".").match(/(\d+(?:\.\d+)?)\s*[/\-\s]\s*(\d+(?:\.\d+)?)/);
-  if (!m) return null;
-  let sys = parseFloat(m[1]!);
-  let dia = parseFloat(m[2]!);
-  if (sys < 30) sys *= 10;
-  if (dia < 20) dia *= 10;
-  if (sys < 50 || sys > 300 || dia < 20 || dia > 200 || dia >= sys) return null;
-  return { sys: Math.round(sys), dia: Math.round(dia) };
-}
-
 export function computeMLAlerts(d: PatientSnapshot): MlAlert[] {
-  const alerts: MlAlert[] = [];
+  const alerts: MlAlert[] = [...alertesDesRegles(d)];
   const spec = d.specialite || "";
 
   if (!d.motif) {
@@ -42,33 +31,6 @@ export function computeMLAlerts(d: PatientSnapshot): MlAlert[] {
   }
 
   if (spec === "obst") {
-    if (d.ec_ta) {
-      const bp = parseBloodPressure(d.ec_ta);
-      const sys = bp?.sys ?? 0;
-      const dia = bp?.dia ?? 0;
-      if (!bp) {
-        alerts.push({
-          level: "warn",
-          icon: "❓",
-          title: `TA illisible : « ${d.ec_ta} »`,
-          sub: "Saisir au format systolique/diastolique en mmHg (ex. 140/90) — aucune alerte tensionnelle n'a pu être calculée",
-        });
-      } else if (sys >= 160 || dia >= 110) {
-        alerts.push({
-          level: "danger",
-          icon: "🔴",
-          title: `TA ${d.ec_ta} — Critère de sévérité HTA`,
-          sub: "Pré-éclampsie sévère à éliminer — voir fiche protocole",
-        });
-      } else if (sys >= 140 || dia >= 90) {
-        alerts.push({
-          level: "warn",
-          icon: "⚠️",
-          title: `TA ${d.ec_ta} — HTA (≥ 140/90)`,
-          sub: "Confirmer la mesure ; bilan : protéinurie, NFS-plaquettes, transaminases, créatinine",
-        });
-      }
-    }
     if ((d.o_grp ?? "").includes("-") && !d.o_rai) {
       alerts.push({
         level: "danger",
@@ -77,43 +39,12 @@ export function computeMLAlerts(d: PatientSnapshot): MlAlert[] {
         sub: "Immunisation Rh : risque fœtal grave — RAI obligatoire",
       });
     }
-    if (d.o_bcf === "abs") {
-      alerts.push({
-        level: "danger",
-        icon: "🚨",
-        title: "BCF absents",
-        sub: "MFIU à éliminer en urgence — échographie immédiate",
-      });
-    }
     if (d.o_maf === "dim") {
       alerts.push({
         level: "warn",
         icon: "👶",
         title: "MAF diminués",
         sub: "Monitoring RCF + échographie de vitalité fœtale",
-      });
-    }
-    const hb = parseFloat(d.o_hb ?? "0");
-    if (hb > 0 && hb < 7) {
-      alerts.push({
-        level: "danger",
-        icon: "🔴",
-        title: `Anémie sévère — Hb ${hb} g/dL`,
-        sub: "Prise en charge urgente — bilan étiologique, avis spécialisé (seuil OMS < 7 g/dL)",
-      });
-    } else if (hb > 0 && hb < 10) {
-      alerts.push({
-        level: "warn",
-        icon: "🩸",
-        title: `Anémie modérée — Hb ${hb} g/dL`,
-        sub: "Ferritine, traitement martial ; fer IV à discuter si intolérance, échec du fer oral ou terme avancé",
-      });
-    } else if (hb > 0 && hb < 11) {
-      alerts.push({
-        level: "warn",
-        icon: "🩸",
-        title: `Anémie légère — Hb ${hb} g/dL`,
-        sub: "Ferritine, supplémentation en fer orale et contrôle de la NFS (seuil 10,5 g/dL au 2e trimestre)",
       });
     }
   }
@@ -189,4 +120,46 @@ export function computeMLAlerts(d: PatientSnapshot): MlAlert[] {
   }
 
   return alerts;
+}
+
+const NIVEAU: Record<Severity, MlAlert["level"]> = { CRITICAL: "danger", HIGH: "danger", MODERATE: "warn", LOW: "info", INFORMATIONAL: "info" };
+const source = (f: Finding | undefined) => (f?.references.length ? ` (source : ${f.references.map((r) => r.ragId).join(", ")})` : "");
+
+/**
+ * Alertes issues du moteur de règles cliniques (`lib/rules`), qui remplacent depuis le 04/12/2026 les alertes codées en
+ * dur pour la tension artérielle, l'hémoglobine et les BCF : seuils sourcés, population vérifiée, données manquantes
+ * jamais lues comme normales, PA en cmHg signalée au lieu d'être convertie. Seules les règles ACTIVE produisent des
+ * recommandations ; les alertes critiques des règles non validées restent affichées comme telles.
+ */
+export function alertesDesRegles(d: PatientSnapshot): MlAlert[] {
+  let res;
+  try {
+    res = evaluateRules(buildFactSnapshot(d), getRuleRegistry());
+  } catch (e) {
+    console.error("[alertes] moteur de règles indisponible", e);
+    return [{ level: "danger", icon: "", title: "Moteur de règles indisponible", sub: "Alertes de tension, d'hémoglobine, de glycémie et de BCF non calculées : vérifier ces données manuellement." }];
+  }
+  const parRegle = new Map([...res.findings, ...res.underReview].map((f) => [f.ruleId, f]));
+  const out: MlAlert[] = [];
+  const vues = new Set<string>();
+  for (const a of res.safety.alerts) {
+    const f = a.ruleId ? parRegle.get(a.ruleId) : undefined;
+    if (a.ruleId) vues.add(a.ruleId);
+    out.push({ level: NIVEAU[a.severity], icon: "", title: `${a.title}${a.unvalidatedRule ? " (règle non validée)" : ""}`, sub: `${a.explanation}${source(f)}` });
+  }
+  for (const f of [...res.findings, ...res.underReview]) {
+    if (vues.has(f.ruleId)) continue;
+    const aConfirmer = f.outcome !== "triggered";
+    out.push({
+      level: NIVEAU[f.severity],
+      icon: "",
+      title: `${f.title}${aConfirmer ? " (à confirmer)" : ""}${f.ruleStatus !== "ACTIVE" ? " (règle non validée)" : ""}`,
+      sub: `${f.recommendation}${aConfirmer && f.missingFacts.length ? ` Données à préciser : ${f.missingFacts.join(", ")}.` : ""}${source(f)}`,
+    });
+  }
+  for (const i of res.dataIssues) {
+    if (i.severity === "CRITICAL" || i.severity === "HIGH") continue; // déjà dans les alertes de sécurité
+    out.push({ level: NIVEAU[i.severity], icon: "", title: "Donnée à vérifier", sub: `${i.message}${i.proposedCorrection ? ` Lecture proposée : ${i.proposedCorrection}.` : ""}` });
+  }
+  return out;
 }

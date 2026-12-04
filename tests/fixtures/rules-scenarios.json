@@ -1,0 +1,62 @@
+{
+  "_note": "Scénarios cliniques SYNTHÉTIQUES (aucune donnée réelle). Attendus écrits par l'auteur du moteur ; relecture médicale à consigner dans revue_medicale (null = non relu). Un scénario non relu vérifie le logiciel, pas la justesse clinique.",
+  "revue_medicale": null,
+  "scenarios": [
+    {
+      "id": "SC-01",
+      "titre": "Grossesse à 33 SA, PA 168/114, Hb 10,2 g/dL",
+      "asOf": "2026-12-04",
+      "dossier": { "id": "sc01", "specialite": "obst", "o_terme_obst": { "ddrCertitude": "certaine", "conception": "spontanee", "retenu": "ddr", "ddr": "2026-04-17", "dateOrigineSA": "2026-04-17", "dpa": "2027-01-22", "convention": "40SA", "historique": [] }, "o_ta": "168/114", "examens": [{ "id": "b1", "date": "2026-12-03", "kind": "bio", "values": { "hb": "10.2" }, "origin": "saisie" }] },
+      "attendu": { "OBS-HTA-001": "triggered", "OBS-HTA-002": "indeterminate", "OBS-ANE-002": "triggered", "OBS-ANE-001": "not_triggered" },
+      "plusHauteSeverite": "CRITICAL"
+    },
+    {
+      "id": "SC-02",
+      "titre": "Grossesse à 26 SA, HGPO 0,90 / 1,82 / 1,40 g/L",
+      "asOf": "2026-12-04",
+      "dossier": { "id": "sc02", "specialite": "obst", "o_terme_obst": { "ddrCertitude": "certaine", "conception": "spontanee", "retenu": "ddr", "ddr": "2026-06-05", "dateOrigineSA": "2026-06-05", "dpa": "2027-03-12", "convention": "40SA", "historique": [] }, "o_ta": "118/72", "examens": [{ "id": "g1", "date": "2026-12-02", "kind": "bio", "values": { "hgpo0": "0.90", "hgpo1": "1.82", "hgpo2": "1.40" }, "origin": "saisie" }] },
+      "attendu": { "OBS-DG-001": "triggered", "OBS-DG-002": "not_triggered", "OBS-HTA-001": "not_triggered" },
+      "plusHauteSeverite": null
+    },
+    {
+      "id": "SC-03",
+      "titre": "Grossesse à 26 SA, glycémie à jeun 1,32 g/L (diabète avéré)",
+      "asOf": "2026-12-04",
+      "dossier": { "id": "sc03", "specialite": "obst", "o_terme_obst": { "ddrCertitude": "certaine", "conception": "spontanee", "retenu": "ddr", "ddr": "2026-06-05", "dateOrigineSA": "2026-06-05", "dpa": "2027-03-12", "convention": "40SA", "historique": [] }, "examens": [{ "id": "g1", "date": "2026-12-02", "kind": "bio", "values": { "hgpo0": "1.32" }, "origin": "saisie" }] },
+      "attendu": { "OBS-DG-002": "triggered", "OBS-DG-001": "not_applicable" },
+      "plusHauteSeverite": "HIGH"
+    },
+    {
+      "id": "SC-04",
+      "titre": "Grossesse à 20 SA, col 19 mm mesuré à 20 SA",
+      "asOf": "2026-12-04",
+      "dossier": { "id": "sc04", "specialite": "obst", "o_terme_obst": { "ddrCertitude": "certaine", "conception": "spontanee", "retenu": "ddr", "ddr": "2026-07-17", "dateOrigineSA": "2026-07-17", "dpa": "2027-04-23", "convention": "40SA", "historique": [] }, "examens": [{ "id": "e1", "date": "2026-12-04", "kind": "echo", "values": { "col": "19" }, "origin": "saisie" }] },
+      "attendu": { "OBS-COL-001": "triggered" },
+      "plusHauteSeverite": null
+    },
+    {
+      "id": "SC-05",
+      "titre": "Consultation de gynécologie, aucune donnée obstétricale",
+      "asOf": "2026-12-04",
+      "dossier": { "id": "sc05", "specialite": "gyn", "ec_ta": "124/78" },
+      "attendu": { "OBS-HTA-001": "not_triggered", "OBS-ANE-001": "indeterminate", "OBS-COL-001": "indeterminate" },
+      "plusHauteSeverite": null
+    },
+    {
+      "id": "SC-06",
+      "titre": "Grossesse clôturée (post-partum), PA 150/95",
+      "asOf": "2026-12-04",
+      "dossier": { "id": "sc06", "specialite": "obst", "o_episode_cloture": { "date": "2026-11-30", "le": "2026-11-30T12:00:00Z", "issue": "accouchement" }, "o_ta": "150/95" },
+      "attendu": { "OBS-HTA-001": "not_applicable", "OBS-HTA-002": "not_applicable" },
+      "plusHauteSeverite": null
+    },
+    {
+      "id": "SC-07",
+      "titre": "Grossesse, PA saisie « 17/11 » (cmHg probable)",
+      "asOf": "2026-12-04",
+      "dossier": { "id": "sc07", "specialite": "obst", "o_terme_obst": { "ddrCertitude": "certaine", "conception": "spontanee", "retenu": "ddr", "ddr": "2026-05-01", "dateOrigineSA": "2026-05-01", "dpa": "2027-02-05", "convention": "40SA", "historique": [] }, "o_ta": "17/11" },
+      "attendu": { "OBS-HTA-001": "indeterminate" },
+      "plusHauteSeverite": "CRITICAL"
+    }
+  ]
+}

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { PatientSnapshot } from "@/types/domain";
 import { PosteScores } from "@/components/assist/poste/poste-scores";
+import { ReglesCliniques } from "@/components/assist/poste/regles-cliniques";
 import {
   profileFromSnapshot,
   runAssist,
@@ -82,6 +83,7 @@ export function DossierAssistDrawer({
             {loading ? "Analyse en cours…" : "Relancer l'analyse"}
           </button>
           <PosteScores profil={profil} result={result} vide="Analyse en cours — calcul des scores cliniques…" />
+          {open ? <ReglesCliniques draft={draft} /> : null}
         </div>
       </div>
     </>
