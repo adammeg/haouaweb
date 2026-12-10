@@ -69,11 +69,12 @@ test("chat context: the engine block replaces the TypeScript block under the sam
   assert.match(buildDossierContextForIa({ id: "s", specialite: "obst", o_ta: "120/80" }), /Règles cliniques HawaeMD \(moteur déterministe/, "sans bloc fourni : moteur TypeScript");
 });
 
-test("switch: off by default, on only with HAWAEMD_ENGINE_DISPLAY=on and a configured engine", () => {
+test("switch (phase 5): the Python engine is the display source as soon as it is configured; =off goes back to TypeScript", () => {
   const cfg = { HAWAEMD_ENGINE_URL: "http://127.0.0.1:8766", HAWAEMD_ENGINE_TOKEN: "t".repeat(40) };
-  assert.equal(affichageActif({}), false);
-  assert.equal(affichageActif(cfg), false);
-  assert.equal(affichageActif({ ...cfg, HAWAEMD_ENGINE_DISPLAY: "on" }), true);
+  assert.equal(affichageActif({}), false, "moteur non configuré : moteur TypeScript");
+  assert.equal(affichageActif(cfg), true, "moteur configuré : moteur Python par défaut");
+  assert.equal(affichageActif({ ...cfg, HAWAEMD_ENGINE_DISPLAY: "off" }), false);
+  assert.equal(affichageActif({ ...cfg, HAWAEMD_ENGINE_DISPLAY: " OFF " }), false);
   assert.equal(affichageActif({ HAWAEMD_ENGINE_DISPLAY: "on" }), false, "affichage demandé mais moteur non configuré");
 });
 

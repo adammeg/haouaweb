@@ -1,5 +1,10 @@
 # Moteur de règles cliniques : architecture, gouvernance, API, exploitation (04/12/2026)
 
+> **Depuis le 10/12/2026, ce moteur TypeScript est le moteur de SECOURS.** La source des règles affichées est le moteur
+> clinique Python (`moteur/`, `src/lib/moteur/`) dès qu'il est configuré ; ce moteur-ci ne sert que s'il n'est pas
+> configuré, s'il ne répond pas, ou avec `HAWAEMD_ENGINE_DISPLAY=off`. Voir `02-plan-branchement-moteur-python.md`
+> (phase 5). Le tiroir Hawae décrit plus bas n'existe plus : sa section s'affiche dans l'onglet Hawae du dossier.
+
 Audit préalable : `00-audit.md`. Code : `src/lib/rules/`. Tests : `tests/rules-*.test.mjs`.
 
 ## 1. Vue d'ensemble

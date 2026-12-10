@@ -86,7 +86,11 @@ function BoutonAccuse({ patientId, alerte }: { patientId: string; alerte: Safety
  * Règles cliniques (moteur déterministe, `lib/rules`) évaluées sur le dossier en cours. Les règles non actives sont
  * affichées comme telles : elles ne constituent pas des recommandations tant que le relecteur ne les a pas validées.
  */
-export function ReglesCliniques({ draft, repli = false }: { draft: PatientSnapshot; repli?: boolean }) {
+/**
+ * `secours` : le moteur clinique Python ne répond pas, ces règles le remplacent provisoirement (titre explicite).
+ * Sans `secours` : moteur Python non configuré ou affichage coupé, ces règles sont la source normale.
+ */
+export function ReglesCliniques({ draft, secours = false }: { draft: PatientSnapshot; secours?: boolean }) {
   const [academique, setAcademique] = useState(false);
   const res = useMemo(() => {
     try {
@@ -99,8 +103,7 @@ export function ReglesCliniques({ draft, repli = false }: { draft: PatientSnapsh
   if (!res) return <p className="text-xs">Le moteur de règles n’a pas pu évaluer ce dossier.</p>;
   const nbRevue = res.underReview.length;
   return (
-    <Section id="regles-cliniques" titre={repli ? "Règles cliniques (moteur de secours)" : "Règles cliniques"} icone={ScrollText} meta={`${res.findings.length} validée(s) · ${nbRevue} en revue`}
-      ouverte={!repli} discret={repli}
+    <Section id="regles-cliniques" titre={secours ? "Règles cliniques (moteur de secours)" : "Règles cliniques"} icone={ScrollText} meta={`${res.findings.length} validée(s) · ${nbRevue} en revue`}
       bulle="Règles déterministes, chacune adossée à une recommandation vérifiée du RAG. Une donnée absente n'est jamais considérée comme normale.">
       <label className="mb-2 flex items-center gap-2 text-[11px]">
         <input type="checkbox" checked={academique} onChange={(e) => setAcademique(e.target.checked)} /> Mode académique (preuves et extraits)

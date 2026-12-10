@@ -18,7 +18,7 @@ export function OPTIONS(req: Request) {
 }
 
 /**
- * POST /api/moteur/evaluate — phase 4, derrière HAWAEMD_ENGINE_DISPLAY=on.
+ * POST /api/moteur/evaluate — affichage du moteur clinique Python (actif dès que le moteur est configuré ; HAWAEMD_ENGINE_DISPLAY=off le coupe).
  * Body : { patientId: string, brouillon?: PatientSnapshot, poste?: {...} }
  * Le dossier doit appartenir à l'espace du médecin (relu côté serveur). Si un brouillon est fourni (même identifiant),
  * c'est lui qui est évalué, pour un affichage en direct comme le moteur TypeScript ; un accusé de lecture, lui, ne

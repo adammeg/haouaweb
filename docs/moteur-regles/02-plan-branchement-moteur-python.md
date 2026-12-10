@@ -141,7 +141,7 @@ Spécification initiale :
 - Critère de sortie : aucun désaccord inexpliqué sur les règles CRITICAL / HIGH ; les règles manquantes du § 3 écrites
   et signées.
 
-### Phase 4 : l'affichage — PRÊTE le 10/12/2026, DÉSACTIVÉE par défaut (`HAWAEMD_ENGINE_DISPLAY=on` pour l'activer)
+### Phase 4 : l'affichage — FAITE le 10/12/2026 (active par défaut depuis la phase 5)
 
 Réalisé : `POST /api/moteur/evaluate` (brouillon en cours ou dossier enregistré, dans l'espace du médecin) et
 `POST /api/moteur/acknowledge` (accusé accepté seulement si l'alerte figure dans le dossier ENREGISTRÉ ; journal
@@ -173,7 +173,25 @@ Spécification initiale :
 - Contexte du chat IA : `buildRulesContextBlock` lit l'évaluation Python (même format de bloc, même consigne au prompt).
 - Vérification dans un navigateur, avec une base et une session.
 
-### Phase 5 : retrait du moteur TypeScript
+### Phase 5 : moteur Python par défaut, TypeScript en secours — FAITE le 10/12/2026 (retrait complet : plus tard)
+
+Choix de l'utilisateur (10/12/2026) : ne pas supprimer le moteur TypeScript tant que le mode fantôme n'a pas tourné
+sur des dossiers réels. Réalisé :
+- le moteur Python est la source des règles affichées dès qu'il est configuré (`affichageActif`) ;
+  `HAWAEMD_ENGINE_DISPLAY=off` revient au moteur TypeScript ;
+- moteur TypeScript = secours : bande d'alertes, onglet Hawae (section « Règles cliniques (moteur de secours) », de
+  nouveau visible : elle ne l'était plus depuis la refonte) et contexte du chat, quand le moteur Python n'est pas
+  configuré ou ne répond pas ; la panne est toujours annoncée ;
+- code mort retiré : `DossierAssistDrawer` et son CSS ; déclenchement du mode fantôme retiré de
+  `/api/rules/evaluate` (il passe par `/api/moteur/evaluate`, une fois par version enregistrée).
+
+Retrait complet (à faire après quelques semaines de mode fantôme réel sans désaccord inexpliqué sur les règles
+CRITICAL / HIGH) : supprimer `src/lib/rules/catalog/*`, `engine.ts`, `registry.ts`, `governance*.ts`, `facts.ts`
+(sauf ce que l'adaptateur réutilise : lecture des mesures), `/api/rules/*`, `regles-cliniques.tsx`,
+`alertesDesRegles`, `context-block.ts` et leurs tests ; le secours devient alors la seule alerte « moteur
+indisponible ».
+
+Spécification initiale :
 - Retirer `src/lib/rules/catalog/*`, `engine.ts`, `registry.ts`, `governance*.ts` et leurs tests, règle par règle,
   une fois l'équivalent Python signé et vérifié en mode fantôme. Garder `rag-link.ts` s'il sert encore à afficher les
   preuves.

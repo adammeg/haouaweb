@@ -24,6 +24,7 @@ import { VueAcademique } from "@/components/assist/poste/vue-academique";
 import { useExtraits } from "@/components/assist/poste/references";
 import { SelecteurMode, useModeAssist } from "@/components/assist/poste/mode-switch";
 import { MoteurClinique } from "@/components/assist/poste/moteur-clinique";
+import { ReglesCliniques } from "@/components/assist/poste/regles-cliniques";
 import { useEvaluationMoteur } from "@/components/assist/poste/use-evaluation-moteur";
 
 /* ── Progression déterministe ── */
@@ -511,8 +512,11 @@ export function HawaeUnifiedPanel({
         <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed text-[var(--ink)]">{diagnosticText}</pre>
       ) : null}
 
-      {/* Phase 4 : moteur clinique Python (HAWAEMD_ENGINE_DISPLAY) ; rien n'est affiché quand l'interrupteur est coupé. */}
+      {/* Moteur clinique Python (source par défaut) ; moteur TypeScript de secours s'il n'est pas configuré ou ne répond pas. */}
       {draft ? <MoteurClinique draft={draft} etat={moteurClinique} /> : null}
+      {draft && (moteurClinique.statut === "inactif" || moteurClinique.statut === "indisponible") ? (
+        <ReglesCliniques draft={draft} secours={moteurClinique.statut === "indisponible"} />
+      ) : null}
 
       {mode === "clinique" ? (
         <VueClinique
