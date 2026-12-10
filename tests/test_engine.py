@@ -2753,6 +2753,54 @@ class TestRemindersAndImplications(unittest.TestCase):
         self.assertTrue(check_implications({"implies": [{"if": "a", "then": ["zz"]}]}, vars_))
 
 
+class TestTrimesterFromGa(unittest.TestCase):
+    """D6 (10/12/2026) : trimestre déduit du terme si non saisi (convention 14+0 / 28+0 SA validée le 04/12/2026)."""
+    def ctx(self, *obs):
+        o = [{"var": v, "value": x, "observed_at": "2026-12-10"} for v, x in obs]
+        return PatientContext({"reference_date": "2026-12-10", "observations": o}, engine().vd)
+
+    def test_bounds(self):
+        for ga, tri in [("13+6", "1"), ("14+0", "2"), ("27+6", "2"), ("28+0", "3")]:
+            t = self.ctx(("pregnant", True), ("ga_days", ga)).get("pregnancy_trimester")
+            self.assertEqual((t.value, t.derived_from), (tri, ["ga_days"]), ga)
+
+    def test_entered_trimester_wins(self):
+        t = self.ctx(("pregnant", True), ("ga_days", "19+0"), ("pregnancy_trimester", "3")).get("pregnancy_trimester")
+        self.assertEqual((t.value, t.derived_from), ("3", []))
+
+    def test_not_derived_without_pregnancy(self):
+        self.assertFalse(self.ctx(("ga_days", "19+0")).get("pregnancy_trimester").known)
+        self.assertFalse(self.ctx(("pregnant", False), ("ga_days", "19+0")).get("pregnancy_trimester").known)
+
+    def test_anaemia_score_computed(self):
+        out = engine().assess({"reference_date": "2026-12-10", "observations": [
+            {"var": "pregnant", "value": True, "observed_at": "2026-12-10"},
+            {"var": "ga_days", "value": "19+0", "observed_at": "2026-12-10"},
+            {"var": "haemoglobin", "value": 8.9, "unit": "g/dL", "observed_at": "2026-12-10"}]})
+        s = [x for x in out["scores"] if x["score_id"] == "who_anaemia_2024"][0]
+        self.assertEqual((s["status"], s["population"], s["classification"]), ("computed", "Pregnancy – Second trimester", "anémie modérée"))
+        self.assertTrue(any(x.startswith("Trimestre déduit du terme") for x in s["limitations"]))
+        self.assertEqual(s["validation_status"], "validated")
+
+
+class TestApproximateDate(unittest.TestCase):
+    """D8 (10/12/2026) : date de mesure non recueillie, signalée dans le contexte et les limites, jamais corrigée."""
+    def test_flag_reported(self):
+        out = engine().assess({"reference_date": "2026-12-10", "observations": [
+            {"var": "pregnant", "value": True, "observed_at": "2026-12-10"},
+            {"var": "sbp", "value": 150, "unit": "mmHg", "observed_at": "2026-12-10", "date_approximate": True}]})
+        sbp = [v for v in out["patient_context"] if v["var"] == "sbp"][0]
+        self.assertTrue(sbp["date_approximate"])
+        self.assertTrue(any(x.startswith("Date approximative") and "sbp" in x for x in out["limitations"]))
+
+    def test_no_flag_no_mention(self):
+        out = engine().assess({"reference_date": "2026-12-10", "observations": [
+            {"var": "pregnant", "value": True, "observed_at": "2026-12-10"},
+            {"var": "sbp", "value": 150, "unit": "mmHg", "observed_at": "2026-12-10"}]})
+        self.assertFalse(any(x.startswith("Date approximative") for x in out["limitations"]))
+        self.assertNotIn("date_approximate", [v for v in out["patient_context"] if v["var"] == "sbp"][0])
+
+
 class TestDifferential(unittest.TestCase):
     PID = "DDX-DOUL-PELV-HCG-001"
 

@@ -41,6 +41,7 @@ class Value:
     source: Optional[str] = None
     derived_from: List[str] = field(default_factory=list)
     note: Optional[str] = None
+    date_approximate: bool = False
 
     @property
     def known(self) -> bool:
@@ -53,6 +54,8 @@ class Value:
             d["derived_from"] = self.derived_from
         if self.note:
             d["note"] = self.note
+        if self.date_approximate:
+            d["date_approximate"] = True
         return d
 
 
@@ -184,7 +187,8 @@ class PatientContext:
             return None
         n = {"var": var, "status": status, "observed_at": obs_at, "source": o.get("source"),
              "provenance": o.get("provenance", "manual"),
-             "dating_reference": bool(o.get("dating_reference")), "value": None, "unit": None}
+             "dating_reference": bool(o.get("dating_reference")), "date_approximate": bool(o.get("date_approximate")),
+             "value": None, "unit": None}
         if status != RECORDED:
             return n
         v, unit = o.get("value"), o.get("unit") or spec.get("unit")
@@ -289,8 +293,9 @@ class PatientContext:
             age = (self.reference_date - o["observed_at"]).days
             if age > vd_days:
                 return Value(var, OUTDATED, o["value"], o["unit"], obs_at, o["source"],
-                             note="valeur de %d j, au-delà de la durée de validité configurée (%d j)" % (age, vd_days))
-        return Value(var, o["status"], o["value"], o["unit"], obs_at, o["source"])
+                             note="valeur de %d j, au-delà de la durée de validité configurée (%d j)" % (age, vd_days), date_approximate=o["date_approximate"])
+        # D8 (10/12/2026) : date de mesure non recueillie (date de sauvegarde du dossier) : signalée, jamais corrigée.
+        return Value(var, o["status"], o["value"], o["unit"], obs_at, o["source"], date_approximate=o["date_approximate"])
 
     def _derive(self):
         V = self.values
@@ -312,6 +317,14 @@ class PatientContext:
             V["ga_weeks"] = Value("ga_weeks", RECORDED, round(ga.value / 7.0, 4), "weeks", ga.observed_at, "dérivé", ["ga_days"])
             V["ga_completed_weeks"] = Value("ga_completed_weeks", RECORDED, ga.value // 7, "weeks", ga.observed_at, "dérivé",
                                             ["ga_days"])
+            tri, preg = V.get("pregnancy_trimester"), V.get("pregnant")
+            if (tri is None or not tri.known) and preg is not None and preg.known and preg.value is True and ga.value >= 0:
+                # D6 (10/12/2026) : convention sans source dans la base, validée par le relecteur le 04/12/2026
+                # (1er trimestre jusqu'à 13+6 SA, 2e de 14+0 à 27+6, 3e à partir de 28+0) ; un trimestre saisi reste prioritaire.
+                t = "1" if ga.value < 98 else ("2" if ga.value < 196 else "3")
+                V["pregnancy_trimester"] = Value("pregnancy_trimester", RECORDED, t, None, ga.observed_at,
+                                                 "dérivé du terme (convention 14+0 / 28+0 SA)", ["ga_days"],
+                                                 note="convention validée par le relecteur le 04/12/2026 (aucune définition sourcée)")
         p = V.get("parity")
         if p and p.known and "multiparous" not in V:
             V["multiparous"] = Value("multiparous", RECORDED, p.value >= 1, None, p.observed_at, "dérivé (parité ≥ 1)", ["parity"])

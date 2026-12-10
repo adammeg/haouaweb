@@ -1292,7 +1292,7 @@
         "2",
         "3"
       ],
-      "label": "Trimestre de grossesse (saisi par le médecin ; non déduit du terme : aucune définition sourcée dans la base)",
+      "label": "Trimestre de grossesse (saisi par le médecin, sinon déduit du terme : convention 14+0 / 28+0 SA validée le 04/12/2026, sans source dans la base)",
       "validity_days": 30
     },
     {

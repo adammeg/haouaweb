@@ -157,6 +157,12 @@ class ClinicalEngine:
                     s = {"score_id": s["score_id"], "name": s["name"], "status": "abstention",
                          "reason": "rejeté par le validateur indépendant",
                          "checks": [c for c in v["checks"] if c["status"] == "fail"], "source_refs": s["source_refs"]}
+                tri = ctx.get("pregnancy_trimester")
+                if s["score_id"] == "who_anaemia_2024" and s.get("status") == "computed" and tri.known and tri.derived_from:
+                    # D6 : hors du code signé du score (la phrase de limite du score parle du trimestre saisi).
+                    s["limitations"] = [x for x in s.get("limitations", []) if not x.startswith("Trimestre saisi")] + [
+                        "Trimestre déduit du terme (convention 14+0 / 28+0 SA validée par le relecteur le 04/12/2026, "
+                        "sans définition sourcée dans la base) ; un trimestre saisi par le médecin est prioritaire."]
                 if s.get("status") in ("abstention", "indeterminate"):
                     abstentions.append({"item": s["score_id"], "reason": s.get("reason")})
                 score_results.append(s)
@@ -260,7 +266,11 @@ class ClinicalEngine:
             "validation": validation,
             "evidence": evidence,
             "limitations": ["Couverture partielle : seules les règles et scores listés sont encodés (voir docs/clinical_engine).",
-                            "Règles et scores en attente de validation clinique tant qu'ils ne sont pas signés."],
+                            "Règles et scores en attente de validation clinique tant qu'ils ne sont pas signés."]
+                           + (["Date approximative (date de mesure non recueillie, par exemple date de sauvegarde du dossier) : "
+                               + ", ".join(sorted(v.var for v in ctx.values.values() if v.date_approximate and v.known))
+                               + " ; vérifier que ces valeurs sont récentes."]
+                              if any(v.date_approximate and v.known for v in ctx.values.values()) else []),
             "disclaimer": DISCLAIMER,
         }
         result["assessment_sha256"] = _sha(result)

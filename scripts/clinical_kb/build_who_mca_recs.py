@@ -219,6 +219,24 @@ for did, rs in by_doc.items():
                        "source_url": items[0]["source_url"], "source_page": ", ".join(dict.fromkeys(x["source_page"].split(" (")[0] for x in items)),
                        "domain": "Obstétrique", "specialty": d["spec"], "pathology_id": d["pid"], "pathology_name": d["pname"],
                        "recommendation_ids": [x["recommendation_id"] for x in items], "clinical_question": q, "language": "en", "extraction_status": "VERIFIED"})
+# Définition de la période postnatale (10/12/2026, décision D7 du plan de branchement de l'application : durée du
+# post-partum) : phrase du résumé d'orientation (p. 8 du PDF), retrouvée dans pdftotext -raw et dans pdfplumber ; témoin négatif.
+DEF_PN = ("The postnatal period, defined here as the period beginning immediately after the birth of the baby and extending "
+          "up to six weeks (42 days), is a critical time for women, newborns, partners, parents, caregivers and families.")
+with pdfplumber.open(os.path.join(batch, "POSTNATAL2022.pdf")) as _pdf:
+    _pl = norm(_pdf.pages[7].extract_text() or "")
+_raw8 = norm(open(os.path.join(batch, "POSTNATAL2022.raw.txt"), encoding="utf-8").read().split("\f")[7])
+_ok = norm(DEF_PN) in _pl and norm(DEF_PN) in _raw8
+assert norm(DEF_PN.replace("42 days", "40 days")) not in _pl, "témoin négatif non rejeté"
+print("définition période postnatale retrouvée :", _ok)
+_d = DOCS["POSTNATAL2022"]
+chunks.append({"chunk_id": "WHO-POSTNATAL-2022-DEF01", "chunk_type": "context_paragraph",
+               "text": f"OMS {_d['date'][:4]} - {_d['title']} - Executive summary, Introduction (définition de la période postnatale).\n{DEF_PN}",
+               "source_society": "OMS (WHO)", "source_document_id": _d["id"], "document_title": _d["title"], "document_version": _d["ver"],
+               "publication_date": _d["date"], "source_url": URLS["POSTNATAL2022"], "source_page": "p. 8 (page du PDF, résumé d'orientation)",
+               "domain": "Obstétrique", "specialty": _d["spec"], "pathology_id": _d["pid"], "pathology_name": _d["pname"], "recommendation_ids": [],
+               "clinical_question": "Définition de la période postnatale", "language": "en",
+               "extraction_status": "VERIFIED" if _ok else "PARTIALLY_VERIFIED"})
 print("chunks", len(chunks), "max", max(len(c["text"]) for c in chunks), "| sans section :", sum(1 for r in recs if not r["guideline_part"]))
 ids_ = Counter(r["recommendation_id"] for r in recs)
 assert all(n == 1 for n in ids_.values()), [i for i, n in ids_.items() if n > 1]
