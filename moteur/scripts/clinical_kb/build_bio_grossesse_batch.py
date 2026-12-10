@@ -235,12 +235,17 @@ DG = [
     ("7", "Critères diagnostiques", "critères diagnostiques entre 24 et 28 SA : glycémie à jeun ≥ 0,92 g/l (5,1 mmol/l) et/ou glycémie 1 heure après une charge orale "
      "de 75 g de glucose ≥ 1,80 g/l (10,0 mmol/l) et/ou glycémie 2 heures après la charge ≥ 1,53 g/l (8,5 mmol/l). Nous recommandons d’appliquer ces critères",
      "Accord professionnel"),
+    # Ajouté le 10/12/2026 (R08, à la suite pour garder les identifiants R01-R07) : seuil du DT2 en début de grossesse,
+    # en g/l, utilisé par la règle OB-DG-AVERE-001 (glycémies saisies en g/l dans le dossier).
+    ("7", "Critères diagnostiques", "En début de grossesse, il est admis de porter le diagnostic de DT2 sur une glycémie à jeun ≥ 1,26 g/l (7 mmol/l)",
+     "Accord professionnel"),
 ]
 ok = check([t for _, _, t, _ in DG], NR)
 for i, (sec, q, t, g) in enumerate(DG, 1):
     recs.append(mkrec(d, f"CNGOF-SFD-DG-2010-R{i:02d}", sec, q, t if t.endswith(".") else t + ".", ok, "p. 5-8", grade=g,
                       remark="« ≥ » imprimé en police Symbol (lu « ! » par l'extraction), vérifié sur le rendu de la page 8." if "≥" in t else None))
 neg.append(norm(DG[0][2].replace("35 ans", "30 ans")) not in NR)
+neg.append(norm(DG[7][2].replace("1,26", "1,25")) not in NR)
 failed.append({"source_document_id": d["id"], "element": "Sections 1-3 et 8-12 (définition, complications, traitement, accouchement, post-partum)", "source_page": None,
                "status": "PARTIALLY_VERIFIED", "reason": "Seuls le dépistage et le diagnostic sont extraits.", "source_url": d["url"]})
 source(d, PDF, None, {"records": len(DG), "not_verified": int(not ok) * len(DG)}, "publié (2010) ; pas de mise à jour connue du CNGOF sur le dépistage")

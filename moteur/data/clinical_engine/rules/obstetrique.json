@@ -460,7 +460,7 @@
     },
     {
       "rule_id": "OB-DG-AVERE-001",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "title": "Diabète pendant la grossesse : critères OMS 2006 repris par l'OMS 2013 (glycémie à jeun ≥ 7,0 mmol/l ou 2 h ≥ 11,1 mmol/l après 75 g)",
       "domain": "obstetrique",
       "subdomain": "diabète gestationnel",
@@ -486,6 +486,10 @@
             "var": "plasma_glucose_fasting",
             "op": ">=",
             "by_unit": {
+              "g/L": {
+                "value": 1.26,
+                "anchor": "glycémie à jeun ≥ 1,26 g/l"
+              },
               "mmol/L": {
                 "value": 7.0,
                 "anchor": "fasting plasma glucose ≥ 7.0 mmol/l"
@@ -500,6 +504,10 @@
             "var": "ogtt_75g_fasting",
             "op": ">=",
             "by_unit": {
+              "g/L": {
+                "value": 1.26,
+                "anchor": "glycémie à jeun ≥ 1,26 g/l"
+              },
               "mmol/L": {
                 "value": 7.0,
                 "anchor": "fasting plasma glucose ≥ 7.0 mmol/l"
@@ -539,18 +547,23 @@
         "type": "diagnostic_criterion_met",
         "message": "Critère de diabète pendant la grossesse de la source atteint (une valeur suffit) : à distinguer du diabète gestationnel. Ce n'est pas un diagnostic posé : décision du médecin.",
         "quote_refs": [
-          "WHO-GDM-DIAG-2013-R2"
+          "WHO-GDM-DIAG-2013-R2",
+          "CNGOF-SFD-DG-2010-R08"
         ]
       },
       "evidence": [
         {
           "ref": "WHO-GDM-DIAG-2013-R2",
           "role": "seuils"
+        },
+        {
+          "ref": "CNGOF-SFD-DG-2010-R08",
+          "role": "seuil de la glycémie à jeun en g/l (DT2 en début de grossesse, même valeur que 7 mmol/l)"
         }
       ],
       "divergences": null,
-      "interpretation_notes": "Seuils comparés dans l'unité saisie, avec la valeur imprimée par la source pour cette unité (mmol/l ou mg/dl ; aucune conversion). La source ne donne pas de seuil en g/l : une glycémie saisie en g/l laisse la règle indéterminée (décision D9 du plan de branchement). Portage de la règle OBS-DG-002 du moteur TypeScript de l'application.",
-      "limitations": "Le troisième critère de la source (glycémie au hasard ≥ 11,1 mmol/l avec symptômes de diabète) n'est pas évalué : pas de variable de glycémie plasmatique au hasard ni de symptômes. Source de 2013 reprenant les critères OMS 2006.",
+      "interpretation_notes": "Seuils comparés dans l'unité saisie, avec la valeur imprimée par une source pour cette unité, sans conversion : mmol/l et mg/dl (OMS 2013) ; g/l pour la glycémie à jeun (CNGOF/SFD 2010 : « glycémie à jeun ≥ 1,26 g/l (7 mmol/l) », énoncé formulé pour le début de grossesse, même valeur que le seuil OMS). Aucune source de la base n'imprime le seuil de 2 heures en g/l : une glycémie à 2 heures saisie en g/l laisse ce critère indéterminé (le critère de diabète gestationnel à 1,53 g/l reste évalué). Portage de la règle OBS-DG-002 du moteur TypeScript de l'application.",
+      "limitations": "Le troisième critère de la source (glycémie au hasard ≥ 11,1 mmol/l avec symptômes de diabète) n'est pas évalué : pas de champ de glycémie au hasard ni de symptômes dans le dossier. Source de 2013 reprenant les critères OMS 2006.",
       "conflicts_with": [],
       "depends_on": [],
       "supersedes": null,
@@ -633,7 +646,7 @@
           "expect": "not_met"
         },
         {
-          "name": "glycémie en g/L : pas de seuil imprimé",
+          "name": "glycémie à jeun 1,30 g/L (seuil CNGOF 1,26 g/l)",
           "observations": [
             {
               "var": "pregnant",
@@ -645,7 +658,7 @@
               "unit": "g/L"
             }
           ],
-          "expect": "indeterminate"
+          "expect": "met"
         },
         {
           "name": "hors grossesse",
@@ -661,6 +674,36 @@
             }
           ],
           "expect": "not_applicable"
+        },
+        {
+          "name": "glycémie à jeun 1,20 g/L, autres valeurs inconnues",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "plasma_glucose_fasting",
+              "value": 1.2,
+              "unit": "g/L"
+            }
+          ],
+          "expect": "indeterminate"
+        },
+        {
+          "name": "glycémie à 2 heures en g/L : pas de seuil imprimé",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "ogtt_75g_2h",
+              "value": 2.1,
+              "unit": "g/L"
+            }
+          ],
+          "expect": "indeterminate"
         }
       ]
     },
