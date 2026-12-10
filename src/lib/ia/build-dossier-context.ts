@@ -6,6 +6,7 @@ import {
 import { buildAssistContextBlock } from "@/lib/assist/context-block";
 import { profileFromSnapshot } from "@/lib/assist/profile";
 import { runAssist } from "@/lib/assist/run";
+import { buildRulesContextBlock } from "@/lib/rules/context-block";
 import { ageYears as parsedAge } from "@/lib/clinical/parse";
 import { clinicalProjection } from "./clinical-revision";
 import { contexteDepuisDossier, VERSION_CONTEXTE } from "@/lib/workflow/contexte";
@@ -210,6 +211,7 @@ export function buildDossierContextForIa(d: PatientSnapshot | null): string {
   // Never trust persisted/client-generated score JSON for inference.
   const profile = profileFromSnapshot(d);
   const assistBlock = buildAssistContextBlock(runAssist(profile));
+  const rulesBlock = buildRulesContextBlock(d);
 
   const clinical = lines.join("\n");
   const ordo = formatOrdonnanceBlock(d);
@@ -236,7 +238,7 @@ ${ctx.length > 8000 ? ctx.slice(0, 8000) + " [contexte tronqué]" : ctx}`;
   }
   // Reserve independent budgets: a long narrative cannot remove scores/allergies/medications.
   const safety = `Allergies: ${(d.allergies ?? "inconnues").slice(0, 1000)}\nTraitements: ${(d.traitements ?? "inconnus").slice(0, 1500)}`;
-  let text = [safety, structure, normalized, assistBlock, ordo.length > 3000 ? ordo.slice(0, 3000) + " [ordonnance tronquée]" : ordo, clinical.length > 7000 ? clinical.slice(0, 7000) + " [export descriptif tronqué]" : clinical, `--- Autres données saisies ---\n${raw.join("\n")}`].filter(Boolean).join("\n\n");
+  let text = [safety, rulesBlock, structure, normalized, assistBlock, ordo.length > 3000 ? ordo.slice(0, 3000) + " [ordonnance tronquée]" : ordo, clinical.length > 7000 ? clinical.slice(0, 7000) + " [export descriptif tronqué]" : clinical, `--- Autres données saisies ---\n${raw.join("\n")}`].filter(Boolean).join("\n\n");
   // Remove known identity strings even if they were pasted into narrative fields.
   for (const identifier of [d.nom, d.prenom, d.cin, d.tel, d.ddn]) {
     if (identifier && identifier.trim().length >= 3) text = text.replace(new RegExp(identifier.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), "[identité retirée]");
