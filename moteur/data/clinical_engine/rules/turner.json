@@ -120,7 +120,7 @@
       "depends_on": [],
       "supersedes": null,
       "effective_date": "2026-12-10",
-      "status": "pending_validation",
+      "status": "validated",
       "tests": [
         {
           "name": "ASI 2.6",
@@ -229,7 +229,11 @@
             "TURNER-2024-R4.36"
           ]
         }
-      ]
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "560bc4da8902e03dda9cf8320c579d7b855a7f9b01d07ab47a9d77ecc3e23eba",
+      "review_note": "Corrections de la relecture des règles critiques et élevées, validées le 10/12/2026"
     },
     {
       "rule_id": "GY-TURNER-FERT-001",

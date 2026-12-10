@@ -369,7 +369,7 @@ H.append(f"**{len(sel)} règles**, dont **{len(nflag)}** avec au moins un point 
 H.append("")
 todo = [(i, r) for i, r, _ in summary if AVIS.get(r["rule_id"], {}).get("proposition", "").startswith(("à corriger", "à discuter", "corrigé"))]
 if todo:
-    H.append("## Corrections (à signer en premier)")
+    H.append("## Corrections issues de la relecture")
     H.append("")
     for i, r in todo:
         H.append(f"- **{i}. `{r['rule_id']}`** ({AVIS[r['rule_id']]['proposition']}) : {AVIS[r['rule_id']]['texte']}")

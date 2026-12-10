@@ -1036,7 +1036,7 @@
       "depends_on": [],
       "supersedes": null,
       "effective_date": "2026-12-10",
-      "status": "pending_validation",
+      "status": "validated",
       "rule_id": "OB-HTA-SEV-PP-001",
       "version": "1.1.0",
       "title": "Post-partum : PA répondant à la définition NICE NG133 de l'HTA sévère (> 160 ou > 110 mmHg)",
@@ -1224,7 +1224,11 @@
           ],
           "expect": "met"
         }
-      ]
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "6d0331e28e3124344d33c7d23b2d63c02a817ede2ea82800ab6f0ed0c9d0c9b0",
+      "review_note": "Corrections de la relecture des règles critiques et élevées, validées le 10/12/2026"
     },
     {
       "trigger": "saisie clinique",

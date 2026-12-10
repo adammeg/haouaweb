@@ -11,12 +11,12 @@ Pour chaque règle : cocher **OK**, ou noter la correction voulue. Toute correct
 
 **100 règles**, dont **11** avec au moins un point à vérifier repéré automatiquement. Couverture par le dossier de l'application calculée depuis l'adaptateur.
 
-## Corrections (à signer en premier)
+## Corrections issues de la relecture
 
-- **6. `OB-PE-SEV-001`** (corrigé, à signer) : Corrigé en version 1.1.0 (10/12/2026, en attente de signature) : branche « œdème aigu du poumon » retirée (la trinitrine IV figure déjà dans le message général), conduite selon le terme toujours affichée ; type « urgence ». Constat initial : (1) Le moteur n'affiche que la première branche vraie. La branche « œdème aigu du poumon » est en tête : en cas d'OAP, la conduite selon le terme (avant 34 SA, 34 à 36+6, à terme) n'est plus affichée, alors que c'est précisément la situation où la décision de naissance compte le plus. Proposition : mettre les branches du terme en premier et faire figurer l'OAP dans le message général (« si œdème aigu du poumon associé : trinitrine IV »), ou faire de l'OAP une règle séparée. (2) Type « alerte » alors que le message commence par « URGENCE » : proposition de passer le type en « urgence » (gravité déjà critique), pour que l'affichage soit cohérent avec OB-HTA-SEV-001.
-- **11. `GY-HYSTERO-FLUID-001`** (corrigé, à signer) : Corrigé en version 1.1.0 (10/12/2026, en attente de signature) : alerte critique au seuil seulement ; surveillance déplacée dans la nouvelle règle GY-HYSTERO-FLUID-SURV-001 (information, gravité modérée). Constat initial : La règle se déclenche avec la gravité « critique » dès que le déficit et le milieu sont saisis, même pour un déficit de 200 mL : le message de surveillance s'affiche comme une alerte critique. Proposition : réserver la gravité critique au seuil atteint, en séparant (a) une information de surveillance (déficit et milieu renseignés) et (b) l'alerte critique « arrêt immédiat » quand le seuil est atteint (1 000 / 2 500 mL, ou 750 / 1 500 mL si patiente âgée ou comorbide). Seuils et ancres inchangés ; la valeur exactement au maximum déclenche l'arrêt, ce qui est la bonne lecture de « maximum fluid deficit ».
-- **14. `OB-HTA-SEV-PP-001`** (corrigé, à signer) : Corrigé en version 1.1.0 (10/12/2026, en attente de signature) : seuils ≥ 160 / ≥ 110, gravité critique. Constat initial : La source (NICE NG133) écrit « over 160 mmHg systolic or over 110 mmHg diastolic », donc la règle exige > 160 / > 110. Conséquence : en post-partum, une PA d'exactement 160/110 ne déclenche pas cette règle, et OB-HTA-001 ne s'applique que pendant la grossesse : aucune alerte. Pendant la grossesse, la même valeur est une urgence critique (≥ 160 / ≥ 110, ESC). Proposition, par prudence et par cohérence : seuils inclusifs (≥ 160 / ≥ 110) avec l'écart consigné, comme pour les seuils d'hCG, et gravité critique comme en grossesse (l'HTA sévère du post-partum expose au même risque d'AVC).
-- **20. `GY-TURNER-PREG-001`** (corrigé, à signer) : Corrigé en version 1.1.0 (10/12/2026, en attente de signature) : ASI ≥ 2,0 → suivi péripartum en centre expert ; < 2,0 → faible risque. Constat initial : La source écrit « ASI < 2.0 » pour le groupe à moindre risque ; la règle range 2,0 exactement dans ce groupe (≤ 2,0). Proposition, par prudence : ranger 2,0 exactement dans le groupe le plus surveillé (suivi péripartum en centre expert), c'est-à-dire utiliser « < 2,0 » comme la source.
+- **6. `OB-PE-SEV-001`** (corrigé et signé) : Corrigé en version 1.1.0 (signée le 10/12/2026) : branche « œdème aigu du poumon » retirée (la trinitrine IV figure déjà dans le message général), conduite selon le terme toujours affichée ; type « urgence ». Constat initial : (1) Le moteur n'affiche que la première branche vraie. La branche « œdème aigu du poumon » est en tête : en cas d'OAP, la conduite selon le terme (avant 34 SA, 34 à 36+6, à terme) n'est plus affichée, alors que c'est précisément la situation où la décision de naissance compte le plus. Proposition : mettre les branches du terme en premier et faire figurer l'OAP dans le message général (« si œdème aigu du poumon associé : trinitrine IV »), ou faire de l'OAP une règle séparée. (2) Type « alerte » alors que le message commence par « URGENCE » : proposition de passer le type en « urgence » (gravité déjà critique), pour que l'affichage soit cohérent avec OB-HTA-SEV-001.
+- **11. `GY-HYSTERO-FLUID-001`** (corrigé et signé) : Corrigé en version 1.1.0 (signée le 10/12/2026) : alerte critique au seuil seulement ; surveillance déplacée dans la nouvelle règle GY-HYSTERO-FLUID-SURV-001 (information, gravité modérée). Constat initial : La règle se déclenche avec la gravité « critique » dès que le déficit et le milieu sont saisis, même pour un déficit de 200 mL : le message de surveillance s'affiche comme une alerte critique. Proposition : réserver la gravité critique au seuil atteint, en séparant (a) une information de surveillance (déficit et milieu renseignés) et (b) l'alerte critique « arrêt immédiat » quand le seuil est atteint (1 000 / 2 500 mL, ou 750 / 1 500 mL si patiente âgée ou comorbide). Seuils et ancres inchangés ; la valeur exactement au maximum déclenche l'arrêt, ce qui est la bonne lecture de « maximum fluid deficit ».
+- **14. `OB-HTA-SEV-PP-001`** (corrigé et signé) : Corrigé en version 1.1.0 (signée le 10/12/2026) : seuils ≥ 160 / ≥ 110, gravité critique. Constat initial : La source (NICE NG133) écrit « over 160 mmHg systolic or over 110 mmHg diastolic », donc la règle exige > 160 / > 110. Conséquence : en post-partum, une PA d'exactement 160/110 ne déclenche pas cette règle, et OB-HTA-001 ne s'applique que pendant la grossesse : aucune alerte. Pendant la grossesse, la même valeur est une urgence critique (≥ 160 / ≥ 110, ESC). Proposition, par prudence et par cohérence : seuils inclusifs (≥ 160 / ≥ 110) avec l'écart consigné, comme pour les seuils d'hCG, et gravité critique comme en grossesse (l'HTA sévère du post-partum expose au même risque d'AVC).
+- **20. `GY-TURNER-PREG-001`** (corrigé et signé) : Corrigé en version 1.1.0 (signée le 10/12/2026) : ASI ≥ 2,0 → suivi péripartum en centre expert ; < 2,0 → faible risque. Constat initial : La source écrit « ASI < 2.0 » pour le groupe à moindre risque ; la règle range 2,0 exactement dans ce groupe (≤ 2,0). Proposition, par prudence : ranger 2,0 exactement dans le groupe le plus surveillé (suivi péripartum en centre expert), c'est-à-dire utiliser « < 2,0 » comme la source.
 
 Les autres avis proposés (« OK ») figurent dans chaque fiche. Les règles sans avis n'ont pas été commentées individuellement : relecture du relecteur seulement.
 
@@ -29,21 +29,21 @@ Les autres avis proposés (« OK ») figurent dans chaque fiche. Les règles san
 | 3 | `OB-HAN-COMP-001` Hémorragie anténatale avec retentissement maternel et/ou fœtal (RCOG G | urgence | critique | — | OK |
 | 4 | `OB-HPP-001` Hémorragie du post-partum (NICE NG235, OMS 2023) | urgence | critique | — | OK (corrigé dans l'application) |
 | 5 | `OB-HTA-SEV-001` Hypertension sévère pendant la grossesse (PAS ≥ 160 ou PAD ≥ 110 mmHg) | urgence | critique | — | OK |
-| 6 | `OB-PE-SEV-001` Prééclampsie sévère : sulfate de magnésium pour prévenir l'éclampsie,  | urgence | critique | — | corrigé, à signer |
+| 6 | `OB-PE-SEV-001` Prééclampsie sévère : sulfate de magnésium pour prévenir l'éclampsie,  | urgence | critique | — | corrigé et signé |
 | 7 | `OB-PROCID-001` Procidence du cordon (RCOG GTG 50) | urgence | critique | — | OK |
 | 8 | `OB-SEPSIS-001` Sepsis maternel : infection avec dysfonction d'organe (définition OMS  | urgence | critique | — | OK |
 | 9 | `PM-SHO-CRIT-001` SHO critique : au moins un critère « critical » du tableau 3 RCOG GTG  | urgence | critique | Urgence ou alerte critique qu'aucune donnée du dossier de l'application ne peut déclencher aujourd'hui | OK |
 | 10 | `GY-AGRSEX-001` Agression sexuelle : soutien, examen complet ; contraception d'urgence | alerte | critique | Urgence ou alerte critique qu'aucune donnée du dossier de l'application ne peut déclencher aujourd'hui | OK |
-| 11 | `GY-HYSTERO-FLUID-001` Hystéroscopie opératoire : arrêt immédiat si déficit liquidien ≥ 1 000 | alerte | critique | Urgence ou alerte critique qu'aucune donnée du dossier de l'application ne peut déclencher aujourd'hui | corrigé, à signer |
+| 11 | `GY-HYSTERO-FLUID-001` Hystéroscopie opératoire : arrêt immédiat si déficit liquidien ≥ 1 000 | alerte | critique | Urgence ou alerte critique qu'aucune donnée du dossier de l'application ne peut déclencher aujourd'hui | corrigé et signé |
 | 12 | `OB-ACR-001` Arrêt cardiaque pendant la grossesse : réanimation standard (compressi | alerte | critique | Urgence ou alerte critique qu'aucune donnée du dossier de l'application ne peut déclencher aujourd'hui | OK |
 | 13 | `OB-DE-ACC-001` Dystocie des épaules : prévenir l'obstétricien, McRoberts avec ou sans | alerte | critique | Urgence ou alerte critique qu'aucune donnée du dossier de l'application ne peut déclencher aujourd'hui | OK |
-| 14 | `OB-HTA-SEV-PP-001` Post-partum : PA répondant à la définition NICE NG133 de l'HTA sévère  | alerte | critique | Seuil inclusif; Seuil inclusif; Les notes mentionnent « choix clinique » | corrigé, à signer |
+| 14 | `OB-HTA-SEV-PP-001` Post-partum : PA répondant à la définition NICE NG133 de l'HTA sévère  | alerte | critique | Seuil inclusif; Seuil inclusif; Les notes mentionnent « choix clinique » | corrigé et signé |
 | 15 | `OB-PALU-001` Paludisme pendant la grossesse : grave, artésunate IV ou IM à tous les | alerte | critique | Urgence ou alerte critique qu'aucune donnée du dossier de l'application ne peut déclencher aujourd'hui | OK |
 | 16 | `GY-TORSION-001` Torsion d'annexe suspectée (ACOG CO 783) | urgence | élevée | Type « urgence » avec une gravité « élevée » | OK |
 | 17 | `GY-IGH-GRAV-001` IGH compliquée avec signes de gravité : prise en charge chirurgicale à | alerte | élevée | — | — |
 | 18 | `GY-IST-DAB-ORIENT-001` Douleur abdominale basse chez une femme sexuellement active : situatio | alerte | élevée | — | — |
 | 19 | `GY-THM-SAIGN-001` Saignement non programmé sous THM systémique au-delà des délais attend | alerte | élevée | — | — |
-| 20 | `GY-TURNER-PREG-001` Syndrome de Turner et projet de grossesse ou d'AMP : imagerie cardiova | alerte | élevée | Seuil inclusif; Les notes mentionnent « choix clinique » | corrigé, à signer |
+| 20 | `GY-TURNER-PREG-001` Syndrome de Turner et projet de grossesse ou d'AMP : imagerie cardiova | alerte | élevée | Seuil inclusif; Les notes mentionnent « choix clinique » | corrigé et signé |
 | 21 | `GY-VIOL-001` Violences conjugales révélées : soutien de première ligne (écoute sans | alerte | élevée | — | — |
 | 22 | `EC-PRAEVIA-001` Placenta prævia : prævia majeur ou utérus cicatriciel, échographie ver | alerte | élevée | — | — |
 | 23 | `OB-CARDIO-AORTE-001` Aortopathie et grossesse : voie vaginale si aorte < 40 mm ; 40-45 mm,  | alerte | élevée | — | — |
@@ -324,7 +324,7 @@ Urgence · gravité **critique** · priorité 100 · version 1.1.0 · signée le
 
 ### 6. `OB-PE-SEV-001` — Prééclampsie sévère : sulfate de magnésium pour prévenir l'éclampsie, antihypertenseur, naissance selon le terme (avant 34 SA, expectative si surveillable ; 34 à 36+6 SA, expectative possible ; à terme, naissance rapide) (OMS 2011, ESC 2025)
 
-Urgence · gravité **critique** · priorité 95 · version 1.1.0 · **statut : pending_validation** · domaine obstetrique (hypertension et grossesse) · fichier `hta_preeclampsie.json`
+Urgence · gravité **critique** · priorité 95 · version 1.1.0 · signée le 2026-12-10 · domaine obstetrique (hypertension et grossesse) · fichier `hta_preeclampsie.json`
 
 **S'applique si :**
 - Grossesse en cours (`pregnant`) = oui
@@ -373,7 +373,7 @@ Urgence · gravité **critique** · priorité 95 · version 1.1.0 · **statut : 
 
 **Points à vérifier :** aucun repéré automatiquement.
 
-**Avis proposé (expert, à confirmer par le relecteur) : corrigé, à signer.** Corrigé en version 1.1.0 (10/12/2026, en attente de signature) : branche « œdème aigu du poumon » retirée (la trinitrine IV figure déjà dans le message général), conduite selon le terme toujours affichée ; type « urgence ». Constat initial : (1) Le moteur n'affiche que la première branche vraie. La branche « œdème aigu du poumon » est en tête : en cas d'OAP, la conduite selon le terme (avant 34 SA, 34 à 36+6, à terme) n'est plus affichée, alors que c'est précisément la situation où la décision de naissance compte le plus. Proposition : mettre les branches du terme en premier et faire figurer l'OAP dans le message général (« si œdème aigu du poumon associé : trinitrine IV »), ou faire de l'OAP une règle séparée. (2) Type « alerte » alors que le message commence par « URGENCE » : proposition de passer le type en « urgence » (gravité déjà critique), pour que l'affichage soit cohérent avec OB-HTA-SEV-001.
+**Avis proposé (expert, à confirmer par le relecteur) : corrigé et signé.** Corrigé en version 1.1.0 (signée le 10/12/2026) : branche « œdème aigu du poumon » retirée (la trinitrine IV figure déjà dans le message général), conduite selon le terme toujours affichée ; type « urgence ». Constat initial : (1) Le moteur n'affiche que la première branche vraie. La branche « œdème aigu du poumon » est en tête : en cas d'OAP, la conduite selon le terme (avant 34 SA, 34 à 36+6, à terme) n'est plus affichée, alors que c'est précisément la situation où la décision de naissance compte le plus. Proposition : mettre les branches du terme en premier et faire figurer l'OAP dans le message général (« si œdème aigu du poumon associé : trinitrine IV »), ou faire de l'OAP une règle séparée. (2) Type « alerte » alors que le message commence par « URGENCE » : proposition de passer le type en « urgence » (gravité déjà critique), pour que l'affichage soit cohérent avec OB-HTA-SEV-001.
 
 **Décision du relecteur :** ☐ OK  ☐ À corriger : ……………………………………………………
 
@@ -553,7 +553,7 @@ Alerte · gravité **critique** · priorité 90 · version 1.0.0 · signée le 2
 
 ### 11. `GY-HYSTERO-FLUID-001` — Hystéroscopie opératoire : arrêt immédiat si déficit liquidien ≥ 1 000 mL (milieu hypotonique) ou ≥ 2 500 mL (isotonique) ; seuils plus bas (750 et 1 500 mL) si patiente âgée ou comorbide (BSGE/ESGE 2016)
 
-Alerte · gravité **critique** · priorité 90 · version 1.1.0 · **statut : pending_validation** · domaine gynecologie (hystéroscopie) · fichier `hysteroscopie.json`
+Alerte · gravité **critique** · priorité 90 · version 1.1.0 · signée le 2026-12-10 · domaine gynecologie (hystéroscopie) · fichier `hysteroscopie.json`
 
 **S'applique si :**
 - toujours
@@ -607,7 +607,7 @@ Alerte · gravité **critique** · priorité 90 · version 1.1.0 · **statut : p
 **Points à vérifier :** 
 - ⚠ Urgence ou alerte critique qu'aucune donnée du dossier de l'application ne peut déclencher aujourd'hui.
 
-**Avis proposé (expert, à confirmer par le relecteur) : corrigé, à signer.** Corrigé en version 1.1.0 (10/12/2026, en attente de signature) : alerte critique au seuil seulement ; surveillance déplacée dans la nouvelle règle GY-HYSTERO-FLUID-SURV-001 (information, gravité modérée). Constat initial : La règle se déclenche avec la gravité « critique » dès que le déficit et le milieu sont saisis, même pour un déficit de 200 mL : le message de surveillance s'affiche comme une alerte critique. Proposition : réserver la gravité critique au seuil atteint, en séparant (a) une information de surveillance (déficit et milieu renseignés) et (b) l'alerte critique « arrêt immédiat » quand le seuil est atteint (1 000 / 2 500 mL, ou 750 / 1 500 mL si patiente âgée ou comorbide). Seuils et ancres inchangés ; la valeur exactement au maximum déclenche l'arrêt, ce qui est la bonne lecture de « maximum fluid deficit ».
+**Avis proposé (expert, à confirmer par le relecteur) : corrigé et signé.** Corrigé en version 1.1.0 (signée le 10/12/2026) : alerte critique au seuil seulement ; surveillance déplacée dans la nouvelle règle GY-HYSTERO-FLUID-SURV-001 (information, gravité modérée). Constat initial : La règle se déclenche avec la gravité « critique » dès que le déficit et le milieu sont saisis, même pour un déficit de 200 mL : le message de surveillance s'affiche comme une alerte critique. Proposition : réserver la gravité critique au seuil atteint, en séparant (a) une information de surveillance (déficit et milieu renseignés) et (b) l'alerte critique « arrêt immédiat » quand le seuil est atteint (1 000 / 2 500 mL, ou 750 / 1 500 mL si patiente âgée ou comorbide). Seuils et ancres inchangés ; la valeur exactement au maximum déclenche l'arrêt, ce qui est la bonne lecture de « maximum fluid deficit ».
 
 **Décision du relecteur :** ☐ OK  ☐ À corriger : ……………………………………………………
 
@@ -713,7 +713,7 @@ Alerte · gravité **critique** · priorité 95 · version 1.0.0 · signée le 2
 
 ### 14. `OB-HTA-SEV-PP-001` — Post-partum : PA répondant à la définition NICE NG133 de l'HTA sévère (> 160 ou > 110 mmHg)
 
-Alerte · gravité **critique** · priorité 90 · version 1.1.0 · **statut : pending_validation** · domaine obstetrique (troubles hypertensifs) · fichier `obstetrique.json`
+Alerte · gravité **critique** · priorité 90 · version 1.1.0 · signée le 2026-12-10 · domaine obstetrique (troubles hypertensifs) · fichier `obstetrique.json`
 
 **S'applique si :**
 - `phase` (variable inconnue) = postnatal
@@ -749,7 +749,7 @@ Alerte · gravité **critique** · priorité 90 · version 1.1.0 · **statut : p
 - ⚠ Seuil inclusif (≥ 110) alors que l'ancre est stricte : « over 110 mmHg diastolic ».
 - ⚠ Les notes mentionnent « choix clinique » : choix non tiré de la source, à confirmer.
 
-**Avis proposé (expert, à confirmer par le relecteur) : corrigé, à signer.** Corrigé en version 1.1.0 (10/12/2026, en attente de signature) : seuils ≥ 160 / ≥ 110, gravité critique. Constat initial : La source (NICE NG133) écrit « over 160 mmHg systolic or over 110 mmHg diastolic », donc la règle exige > 160 / > 110. Conséquence : en post-partum, une PA d'exactement 160/110 ne déclenche pas cette règle, et OB-HTA-001 ne s'applique que pendant la grossesse : aucune alerte. Pendant la grossesse, la même valeur est une urgence critique (≥ 160 / ≥ 110, ESC). Proposition, par prudence et par cohérence : seuils inclusifs (≥ 160 / ≥ 110) avec l'écart consigné, comme pour les seuils d'hCG, et gravité critique comme en grossesse (l'HTA sévère du post-partum expose au même risque d'AVC).
+**Avis proposé (expert, à confirmer par le relecteur) : corrigé et signé.** Corrigé en version 1.1.0 (signée le 10/12/2026) : seuils ≥ 160 / ≥ 110, gravité critique. Constat initial : La source (NICE NG133) écrit « over 160 mmHg systolic or over 110 mmHg diastolic », donc la règle exige > 160 / > 110. Conséquence : en post-partum, une PA d'exactement 160/110 ne déclenche pas cette règle, et OB-HTA-001 ne s'applique que pendant la grossesse : aucune alerte. Pendant la grossesse, la même valeur est une urgence critique (≥ 160 / ≥ 110, ESC). Proposition, par prudence et par cohérence : seuils inclusifs (≥ 160 / ≥ 110) avec l'écart consigné, comme pour les seuils d'hCG, et gravité critique comme en grossesse (l'HTA sévère du post-partum expose au même risque d'AVC).
 
 **Décision du relecteur :** ☐ OK  ☐ À corriger : ……………………………………………………
 
@@ -955,7 +955,7 @@ Alerte · gravité **élevée** · priorité 70 · version 1.0.0 · signée le 2
 
 ### 20. `GY-TURNER-PREG-001` — Syndrome de Turner et projet de grossesse ou d'AMP : imagerie cardiovasculaire dans les 2 ans, avis cardiologue et médecine fœtale ; ASI > 2,5 cm/m2 : grossesse à éviter ; ASI > 2,0 ou autre facteur de risque : suivi péripartum en centre expert ; pression artérielle < 130/80 (Turner 2024)
 
-Alerte · gravité **élevée** · priorité 65 · version 1.1.0 · **statut : pending_validation** · domaine gynecologie (syndrome de Turner) · fichier `turner.json`
+Alerte · gravité **élevée** · priorité 65 · version 1.1.0 · signée le 2026-12-10 · domaine gynecologie (syndrome de Turner) · fichier `turner.json`
 
 **S'applique si :**
 - toujours
@@ -1009,7 +1009,7 @@ Alerte · gravité **élevée** · priorité 65 · version 1.1.0 · **statut : p
 - ⚠ Seuil inclusif (≥ 2.0) alors que l'ancre est stricte : « ASI > 2.0 cm m−2 ».
 - ⚠ Les notes mentionnent « choix clinique » : choix non tiré de la source, à confirmer.
 
-**Avis proposé (expert, à confirmer par le relecteur) : corrigé, à signer.** Corrigé en version 1.1.0 (10/12/2026, en attente de signature) : ASI ≥ 2,0 → suivi péripartum en centre expert ; < 2,0 → faible risque. Constat initial : La source écrit « ASI < 2.0 » pour le groupe à moindre risque ; la règle range 2,0 exactement dans ce groupe (≤ 2,0). Proposition, par prudence : ranger 2,0 exactement dans le groupe le plus surveillé (suivi péripartum en centre expert), c'est-à-dire utiliser « < 2,0 » comme la source.
+**Avis proposé (expert, à confirmer par le relecteur) : corrigé et signé.** Corrigé en version 1.1.0 (signée le 10/12/2026) : ASI ≥ 2,0 → suivi péripartum en centre expert ; < 2,0 → faible risque. Constat initial : La source écrit « ASI < 2.0 » pour le groupe à moindre risque ; la règle range 2,0 exactement dans ce groupe (≤ 2,0). Proposition, par prudence : ranger 2,0 exactement dans le groupe le plus surveillé (suivi péripartum en centre expert), c'est-à-dire utiliser « < 2,0 » comme la source.
 
 **Décision du relecteur :** ☐ OK  ☐ À corriger : ……………………………………………………
 
