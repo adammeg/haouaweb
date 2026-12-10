@@ -59,7 +59,11 @@ function ageYears(ddn?: string): string | undefined {
 /**
  * Export structuré du dossier pour l’IA : données cliniques, ordonnance, historique Hawae.
  */
-export function buildDossierContextForIa(d: PatientSnapshot | null): string {
+/**
+ * `opts.blocRegles` (phase 4) : bloc des règles déjà calculé par le moteur clinique Python côté serveur ; à défaut,
+ * règles du moteur TypeScript.
+ */
+export function buildDossierContextForIa(d: PatientSnapshot | null, opts: { blocRegles?: string } = {}): string {
   if (!d) return "";
 
   const spec = d.specialite
@@ -211,7 +215,7 @@ export function buildDossierContextForIa(d: PatientSnapshot | null): string {
   // Never trust persisted/client-generated score JSON for inference.
   const profile = profileFromSnapshot(d);
   const assistBlock = buildAssistContextBlock(runAssist(profile));
-  const rulesBlock = buildRulesContextBlock(d);
+  const rulesBlock = opts.blocRegles ?? buildRulesContextBlock(d);
 
   const clinical = lines.join("\n");
   const ordo = formatOrdonnanceBlock(d);

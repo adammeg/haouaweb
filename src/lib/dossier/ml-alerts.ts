@@ -9,8 +9,12 @@ export type MlAlert = {
   sub: string;
 };
 
-export function computeMLAlerts(d: PatientSnapshot): MlAlert[] {
-  const alerts: MlAlert[] = [...alertesDesRegles(d)];
+/**
+ * `alertesMoteur` (phase 4) : alertes du moteur clinique Python, qui remplacent alors celles du moteur TypeScript
+ * (`alertesDesRegles`). Sans elles (affichage désactivé ou moteur indisponible), le moteur TypeScript reste la source.
+ */
+export function computeMLAlerts(d: PatientSnapshot, alertesMoteur?: MlAlert[]): MlAlert[] {
+  const alerts: MlAlert[] = [...(alertesMoteur ?? alertesDesRegles(d))];
   const spec = d.specialite || "";
 
   if (!d.motif) {

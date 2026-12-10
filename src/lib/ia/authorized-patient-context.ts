@@ -2,6 +2,9 @@ import { getWorkspaceByDoctorId } from "@/lib/db/workspace-repository";
 import { buildDossierContextForIa } from "@/lib/ia/build-dossier-context";
 import { retrieveRagEvidence, type RagHit } from "@/lib/rag/rag-engine";
 import { clinicalRevision } from "./clinical-revision";
+import { affichageActif, evaluerPourAffichage } from "@/lib/moteur/affichage-serveur";
+import { blocContexteMoteur } from "@/lib/moteur/affichage";
+import { buildRulesContextBlock } from "@/lib/rules/context-block";
 import type { PatientSnapshot } from "@/types/domain";
 
 export class AiPatientContextError extends Error {
@@ -74,7 +77,15 @@ export async function buildAuthorizedAiContext(input: {
   if (!input.expectedRevision || input.expectedRevision !== revision) {
     throw new AiPatientContextError("Le dossier enregistré a changé. Sauvegardez et relancez l'analyse.", 409);
   }
-  const clinicalContext = buildDossierContextForIa(patient);
+  // Phase 4 : règles du moteur clinique Python si l'affichage est activé (mêmes alertes que le dossier) ; en cas de
+  // panne, règles du moteur TypeScript, avec la panne signalée au modèle.
+  let blocRegles: string | undefined;
+  if (affichageActif()) {
+    const r = await evaluerPourAffichage(patient);
+    blocRegles = r.ok ? blocContexteMoteur(r.vue, r.anomalies)
+      : `${buildRulesContextBlock(patient)}\nMoteur clinique indisponible (${r.erreur}) : règles ci-dessus issues du moteur de secours.`;
+  }
+  const clinicalContext = buildDossierContextForIa(patient, { blocRegles });
   const evidence = retrieveRagEvidence(input.question ?? "", ragQueryFor(patient, ""));
   return {
     patient,

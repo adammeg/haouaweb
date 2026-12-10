@@ -23,6 +23,8 @@ import { VueClinique } from "@/components/assist/poste/vue-clinique";
 import { VueAcademique } from "@/components/assist/poste/vue-academique";
 import { useExtraits } from "@/components/assist/poste/references";
 import { SelecteurMode, useModeAssist } from "@/components/assist/poste/mode-switch";
+import { MoteurClinique } from "@/components/assist/poste/moteur-clinique";
+import { useEvaluationMoteur } from "@/components/assist/poste/use-evaluation-moteur";
 
 /* ── Progression déterministe ── */
 const PROGRESS: Record<string, number> = {
@@ -171,6 +173,7 @@ export function HawaeUnifiedPanel({
 
   /* ── Scores engine (client-side) ── */
   const profil = useMemo(() => (draft ? profileFromSnapshot(draft) : null), [draft]);
+  const moteurClinique = useEvaluationMoteur(draft);
   const scoresResult = useMemo<AssistRunResult | null>(() => (profil ? runAssist(profil) : null), [profil]);
 
   /* ── Mode d'affichage : préférence du profil utilisateur, synchronisée (champ additif modeAssist) ── */
@@ -507,6 +510,9 @@ export function HawaeUnifiedPanel({
       {diagnosticText && !structuredAnalysis ? (
         <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed text-[var(--ink)]">{diagnosticText}</pre>
       ) : null}
+
+      {/* Phase 4 : moteur clinique Python (HAWAEMD_ENGINE_DISPLAY) ; rien n'est affiché quand l'interrupteur est coupé. */}
+      {draft ? <MoteurClinique draft={draft} etat={moteurClinique} /> : null}
 
       {mode === "clinique" ? (
         <VueClinique

@@ -4,6 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 import type { PatientSnapshot } from "@/types/domain";
 import { PosteScores } from "@/components/assist/poste/poste-scores";
 import { ReglesCliniques } from "@/components/assist/poste/regles-cliniques";
+import { MoteurClinique } from "@/components/assist/poste/moteur-clinique";
+import { useEvaluationMoteur } from "@/components/assist/poste/use-evaluation-moteur";
 import {
   profileFromSnapshot,
   runAssist,
@@ -24,6 +26,7 @@ export function DossierAssistDrawer({
   const [loading, setLoading] = useState(false);
   const profil = useMemo(() => (open ? profileFromSnapshot(draft) : null), [open, draft]);
   const result = useMemo(() => (profil ? runAssist(profil) : null), [profil]);
+  const moteur = useEvaluationMoteur(open ? draft : null);
 
   useEffect(() => {
     if (!open) return;
@@ -83,7 +86,8 @@ export function DossierAssistDrawer({
             {loading ? "Analyse en cours…" : "Relancer l'analyse"}
           </button>
           <PosteScores profil={profil} result={result} vide="Analyse en cours — calcul des scores cliniques…" />
-          {open ? <ReglesCliniques draft={draft} /> : null}
+          {open ? <MoteurClinique draft={draft} etat={moteur} /> : null}
+          {open ? <ReglesCliniques draft={draft} repli={moteur.statut === "ok"} /> : null}
         </div>
       </div>
     </>

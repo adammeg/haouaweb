@@ -4,6 +4,8 @@ import { useState } from "react";
 import { ChevronDown, Info, OctagonExclamationPoint, TriangleExclamationPoint } from "lucide-react";
 import type { PatientSnapshot } from "@/types/domain";
 import { computeMLAlerts, type MlAlert } from "@/lib/dossier/ml-alerts";
+import { alertesBande } from "@/lib/moteur/affichage";
+import { useEvaluationMoteur } from "@/components/assist/poste/use-evaluation-moteur";
 
 const ICONES = { danger: OctagonExclamationPoint, warn: TriangleExclamationPoint, info: Info } as const;
 
@@ -26,7 +28,13 @@ function Ligne({ a }: { a: MlAlert }) {
  */
 export function DossierAlertsBar({ draft }: { draft: PatientSnapshot }) {
   const [ouvert, setOuvert] = useState(false);
-  const alerts = computeMLAlerts(draft);
+  // Phase 4 : alertes du moteur clinique Python quand l'affichage est activé ; panne annoncée, moteur TypeScript en repli.
+  const moteur = useEvaluationMoteur(draft);
+  const alerts = moteur.statut === "ok"
+    ? computeMLAlerts(draft, alertesBande(moteur.vue, moteur.anomalies))
+    : moteur.statut === "indisponible"
+      ? [{ level: "danger" as const, icon: "", title: "Moteur clinique indisponible", sub: "Alertes affichées par le moteur de règles de secours ; vérifier les signes d'urgence manuellement." }, ...computeMLAlerts(draft)]
+      : computeMLAlerts(draft);
   if (alerts.length === 0) return null;
   const dangers = alerts.filter((a) => a.level === "danger");
   const autres = alerts.filter((a) => a.level !== "danger");

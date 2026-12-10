@@ -141,7 +141,30 @@ Spécification initiale :
 - Critère de sortie : aucun désaccord inexpliqué sur les règles CRITICAL / HIGH ; les règles manquantes du § 3 écrites
   et signées.
 
-### Phase 4 : l'affichage (2 à 3 jours)
+### Phase 4 : l'affichage — PRÊTE le 10/12/2026, DÉSACTIVÉE par défaut (`HAWAEMD_ENGINE_DISPLAY=on` pour l'activer)
+
+Réalisé : `POST /api/moteur/evaluate` (brouillon en cours ou dossier enregistré, dans l'espace du médecin) et
+`POST /api/moteur/acknowledge` (accusé accepté seulement si l'alerte figure dans le dossier ENREGISTRÉ ; journal
+`moteur_acknowledgments` + audit du moteur) ; vue affichable `src/lib/moteur/affichage.ts` ; section « Moteur clinique »
+de l'onglet Hawae du dossier (urgences d'abord, citations, mode académique, données à vérifier dont la PA en cmHg,
+contradictions, données obligatoires manquantes, différentiel, accusé de lecture) ; bande d'alertes : alertes du
+moteur Python à la place de celles du moteur TypeScript (les autres alertes du dossier restent) ; contexte du chat :
+bloc du moteur Python sous le même titre (la consigne du prompt s'applique). Moteur injoignable : alerte « Moteur
+clinique indisponible » et moteur TypeScript en repli, jamais de silence. Tests : `tests/moteur-affichage.test.mjs` (5).
+Vérifié dans le navigateur (base jetable, moteur `--strict`) : alerte d'HTA sévère du moteur Python au bandeau sans
+doublon, section affichée, accusé enregistré, accusé refusé (409) pour une alerte absente du dossier enregistré.
+
+Deux constats faits pendant cette phase :
+- le tiroir `DossierAssistDrawer` (section « Règles cliniques » du moteur TypeScript) n'est plus monté nulle part depuis
+  la refonte de l'interface : la section « Moteur clinique » est donc placée dans l'onglet Hawae du dossier ;
+- le mode fantôme n'enregistrait rien en usage réel : il dépendait de `/api/rules/evaluate`, que plus aucun écran
+  n'appelle. Corrigé : le dossier envoie `{ patientId, fantome: true }` une fois par version enregistrée de chaque
+  dossier ouvert (vérifié : un relevé à l'ouverture).
+
+Limite connue : les réponses du chat déjà en cache, calculées avant l'activation de l'affichage, restent servies tant
+que le dossier ne change pas (la clé de cache est partagée avec le navigateur et ne dépend pas de l'interrupteur).
+
+Spécification initiale :
 - Tiroir Hawae : section « Moteur clinique » (urgences, alertes, recommandations avec citations et posologies citées,
   différentiel, contradictions, données manquantes), en remplacement de « Règles cliniques ».
 - Bande d'alertes (`ml-alerts.ts`) : alertes issues de l'évaluation Python.
