@@ -18,6 +18,8 @@ export function fantomeActif(env: Record<string, string | undefined> = process.e
 export async function executerFantome(input: {
   patient: PatientSnapshot;
   ts: EvaluationResult;
+  /** Données saisies au poste pour cette évaluation (transmises quand le moteur a la même variable). */
+  poste?: Record<string, { value: boolean }>;
   at?: Date;
   env?: Record<string, string | undefined>;
   enregistrer: (r: ReleveFantome) => Promise<void>;
@@ -27,7 +29,7 @@ export async function executerFantome(input: {
   let r: ReleveFantome;
   let ecarts: string[] = [];
   try {
-    const { cas, ecarts: e } = casDepuisDossier(input.patient, { now: at, asOf: input.ts.asOf });
+    const { cas, ecarts: e } = casDepuisDossier(input.patient, { now: at, asOf: input.ts.asOf, poste: input.poste });
     ecarts = e.map((x) => x.var);
     const t0 = Date.now();
     const py = await evaluerCas(cas, input.env);

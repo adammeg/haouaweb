@@ -33,6 +33,7 @@ au dossier (`requireDoctor`, lecture dans l'espace du médecin). Le navigateur n
 | D6 | Trimestre de grossesse (`pregnancy_trimester`) | le moteur exige qu'il soit **saisi** (la base ne définit pas les trimestres en semaines) ; le moteur TypeScript le déduit du terme (14+0 / 28+0 SA, convention validée le 04/12/2026) | à trancher par le relecteur : sans lui, le score d'anémie OMS 2024 s'abstient pendant la grossesse (constaté : Hb 8,9 g/dL à 19 SA → abstention), alors que le TypeScript alerte |
 | D7 | Durée du post-partum et de l'après-avortement | aucune donnée du dossier ; l'adaptateur retient 42 jours (`POSTPARTUM_JOURS`) | convention à valider (non sourcée) |
 | D8 | Date d'une mesure saisie dans un champ de consultation (PA, poids, symptômes) | la date de mesure n'est pas recueillie ; l'adaptateur prend la date de dernière sauvegarde du dossier | à valider ; à terme, dater la consultation |
+| D9 | Glycémies saisies en g/L, sources en mmol/L et mg/dL (OMS 2013 R2) | sans décision, `OB-DG-AVERE-001` reste indéterminée pour les dossiers de l'application | passage exact g/L → mg/dL (× 100) dans l'adaptateur, ou source française en g/L : au relecteur |
 
 ## 3. Écarts de couverture entre les deux moteurs (mesurés le 10/12/2026)
 
@@ -45,11 +46,13 @@ au dossier (`requireDoctor`, lecture dans l'espace du médecin). Le navigateur n
 | OBS-COL-001 col ≤ 25 mm | NICE NG25 1.2.2 | OB-MAP-PREV-001 |
 | OBS-ANE-001 / 002 anémie | OMS 2024 T2/T3 | score `who_anaemia_2024` (pas une règle : vérifier qu'il produit une alerte) |
 | OBS-DG-001 diabète gestationnel | OMS 2013 R3 | OB-DG-HGPO-001, **autre source** (CNGOF 2010) : D4 |
-| OBS-DG-002 diabète avéré | OMS 2013 R2 | **aucun** |
-| EP-PUL-001 / 002 / 003 hCG à 48 h | NICE NG126 1.8.5-1.8.9 | **aucun** (les opérateurs `rising` / `falling` existent, la règle est à écrire) |
+| OBS-DG-002 diabète avéré | OMS 2013 R2 | **OB-DG-AVERE-001**, écrite le 10/12/2026, en attente de signature (D9) |
+| EP-PUL-001 / 002 / 003 hCG à 48 h | NICE NG126 1.8.5-1.8.9 | **OB-PLI-HCG-001 / 002 / 003**, écrites le 10/12/2026, en attente de signature (questions dans `moteur/docs/clinical_engine/VALIDATION_ET_FEUILLE_DE_ROUTE.md`) |
 
-À écrire et faire signer côté Python avant de retirer le TypeScript : diabète avéré, hCG à 48 h (3 règles), et une
-alerte d'anémie si le score ne suffit pas. Ce sont des règles déjà sourcées dans la base : seulement à porter.
+Écrites le 10/12/2026, à faire signer avant de retirer le TypeScript : diabète avéré, hCG à 48 h (3 règles). Reste à
+décider : une alerte d'anémie si le score ne suffit pas (D6). L'adaptateur transmet les dosages d'hCG datés et, depuis
+le poste, la grossesse de localisation indéterminée et l'instabilité hémodynamique ; le mode fantôme compare ces
+4 règles (absentes du moteur en `--strict` tant qu'elles ne sont pas signées : « écart de population »).
 
 Doublons Assist / moteur Python (phase 6) : IMC, MTEV (RCOG), miniPIERS, O-RADS, POSEIDON, Bologne existent des deux côtés.
 

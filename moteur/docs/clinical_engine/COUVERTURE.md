@@ -19,12 +19,12 @@ Généré par `python -m hawaemd_rag.engine coverage` le 2026-12-10. Recommandat
 | OB-13 | Interruption médicale de grossesse (IMG) et soins palliatifs périnataux | Obstétrique | 13 | 3 | 1 | 0 | règles/scores validés |
 | OB-14 | Fausse couche spontanée du premier trimestre | Obstétrique | 81 | 19 | 2 | 0 | règles/scores validés |
 | OB-15 | Fausses couches à répétition | Obstétrique | 81 | 21 | 4 | 0 | règles/scores validés |
-| OB-16 | Grossesse extra-utérine et grossesse de localisation indéterminée | Obstétrique | 72 | 49 | 2 | 0 | règles/scores validés |
+| OB-16 | Grossesse extra-utérine et grossesse de localisation indéterminée | Obstétrique | 72 | 49 | 5 | 0 | règles/scores en attente de validation |
 | OB-17 | Môle hydatiforme et néoplasie trophoblastique gestationnelle | Obstétrique | 0 | 0 | 0 | 0 | MISSING (aucune source) |
 | OB-18 | Nausées et vomissements de la grossesse, hyperémèse gravidique | Obstétrique | 9 | 1 | 1 | 0 | règles/scores validés |
 | OB-19 | HTA chronique et HTA gestationnelle | Obstétrique | 26 | 9 | 4 | 0 | règles/scores validés |
 | OB-20 | Prééclampsie, éclampsie et HELLP syndrome | Obstétrique | 42 | 10 | 8 | 1 | règles/scores validés |
-| OB-21 | Diabète gestationnel | Obstétrique | 17 | 3 | 1 | 0 | règles/scores validés |
+| OB-21 | Diabète gestationnel | Obstétrique | 17 | 3 | 2 | 0 | règles/scores en attente de validation |
 | OB-22 | Diabète prégestationnel (type 1 et type 2) | Obstétrique | 25 | 9 | 11 | 0 | règles/scores validés |
 | OB-23 | Dysthyroïdies et grossesse | Obstétrique | 96 | 32 | 9 | 0 | règles/scores validés |
 | OB-24 | Autres endocrinopathies maternelles | Obstétrique | 24 | 6 | 1 | 0 | règles/scores validés |
@@ -174,4 +174,4 @@ Généré par `python -m hawaemd_rag.engine coverage` le 2026-12-10. Recommandat
 | EC-07 | Échographie gynécologique | Échographie et imagerie | 0 | 0 | 0 | 0 | MISSING (aucune source) |
 | EC-08 | Imagerie pelvienne (IRM, scanner) en gynécologie-obstétrique | Échographie et imagerie | 72 | 0 | 1 | 0 | règles/scores validés |
 
-Synthèse : MISSING (aucune source) : 3 ; MISSING (sources disponibles, aucune règle) : 14 ; règles/scores validés : 152
+Synthèse : MISSING (aucune source) : 3 ; MISSING (sources disponibles, aucune règle) : 14 ; règles/scores en attente de validation : 2 ; règles/scores validés : 150

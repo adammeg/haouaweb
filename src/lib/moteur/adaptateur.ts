@@ -36,7 +36,7 @@ type Ctx = {
 type Lecture = Omit<MoteurObservation, "var"> | null;
 
 /** Une correspondance : variable du moteur ← champ(s) du dossier. `champs` sert aussi à la matrice de couverture. */
-export type Correspondance = { var: string; champs: string[]; note?: string; lire: (c: Ctx) => Lecture };
+export type Correspondance = { var: string; champs: string[]; note?: string; lire: (c: Ctx) => Lecture | Lecture[] };
 
 const vide = (v: unknown) => v == null || (typeof v === "string" && !v.trim());
 const txt = (v: unknown) => (vide(v) ? "" : String(v).trim());
@@ -237,7 +237,27 @@ export const CORRESPONDANCES: Correspondance[] = [
   { var: "hiv_positive", champs: ["examens.vih", "o_vih"], lire: (c) => serologie(c, "vih", "o_vih", "hiv_positive") },
   { var: "hbsag_positive", champs: ["examens.hbs", "o_hbv"], lire: (c) => serologie(c, "hbs", "o_hbv", "hbsag_positive") },
   { var: "syphilis_serology_positive", champs: ["examens.syphilis", "bio_syphilis"], lire: (c) => serologie(c, "syphilis", "bio_syphilis", "syphilis_serology_positive") },
+  { var: "serum_hcg", champs: ["examens.bhcg"], note: "tous les dosages datés validés (le moteur calcule la variation à 48 h)",
+    lire: (c) => {
+      const out: Lecture[] = [];
+      for (const e of ((c.d.examens ?? []) as ExamEntry[]).filter((x) => !vide(x.values?.bhcg) && x.date <= c.asOf).sort((a, b) => a.date.localeCompare(b.date))) {
+        if (e.origin === "import" && !e.valideLe) { c.ecarts.push({ var: "serum_hcg", champ: `examen ${e.id}`, raison: "examen importé non validé : non transmis" }); continue; }
+        const n = clinicalNumber(String(e.values.bhcg).replace(/\s/g, "").replace(",", "."), 0, 1e7);
+        if (n == null) { c.ecarts.push({ var: "serum_hcg", champ: `examen ${e.id}`, raison: `valeur « ${e.values.bhcg} » illisible ou hors bornes` }); continue; }
+        out.push({ value: n, unit: "IU/L", observed_at: e.date, source: `examen ${e.id}` });
+      }
+      return out;
+    } },
 ];
+
+/**
+ * Données saisies au poste (liste fermée de /api/rules/evaluate) → variables du moteur, seulement quand le sens est le
+ * même. « Travail établi » et « HTA gravidique » n'ont pas d'équivalent exact dans le moteur : non transmises.
+ */
+export const POSTE_VERS_MOTEUR: Record<string, string> = {
+  pregnancy_unknown_location: "pregnancy_unknown_location",
+  haemodynamic_instability: "haemodynamically_unstable",
+};
 
 function nombreBrut(c: Ctx, varId: string, e: { e: ExamEntry; raw: string }, unit: string): Lecture {
   const n = clinicalNumber(e.raw.replace(",", "."), 0.1, 10);
@@ -253,7 +273,10 @@ function serologie(c: Ctx, cle: string, champ: keyof PatientSnapshot & string, v
 }
 
 /** Cas du moteur à partir du dossier. Fonction pure : n'écrit rien, n'envoie rien. */
-export function casDepuisDossier(d: PatientSnapshot, opts: { asOf?: string; now?: Date } = {}): { cas: MoteurCase; ecarts: EcartAdaptateur[]; anomalies: string[] } {
+export function casDepuisDossier(
+  d: PatientSnapshot,
+  opts: { asOf?: string; now?: Date; poste?: Record<string, { value: boolean }> } = {},
+): { cas: MoteurCase; ecarts: EcartAdaptateur[]; anomalies: string[] } {
   const asOf = (opts.asOf ?? (opts.now ?? new Date()).toISOString()).slice(0, 10);
   const saisieBrute = (d.updatedAt ?? d.lastSaved ?? "").slice(0, 10);
   const saisie = /^\d{4}-\d{2}-\d{2}$/.test(saisieBrute) && saisieBrute <= asOf ? saisieBrute : asOf;
@@ -261,14 +284,20 @@ export function casDepuisDossier(d: PatientSnapshot, opts: { asOf?: string; now?
   const ctx: Ctx = { d, asOf, saisie, facts: snap.facts, ecarts: [] };
   const observations: MoteurObservation[] = [];
   for (const m of CORRESPONDANCES) {
-    let l: Lecture;
+    let lus: Lecture | Lecture[];
     try {
-      l = m.lire(ctx);
+      lus = m.lire(ctx);
     } catch {
       ctx.ecarts.push({ var: m.var, champ: m.champs.join("/"), raison: "lecture impossible" });
       continue;
     }
-    if (l && l.value !== undefined && l.value !== null) observations.push({ var: m.var, ...l });
+    for (const l of Array.isArray(lus) ? lus : [lus]) {
+      if (l && l.value !== undefined && l.value !== null) observations.push({ var: m.var, ...l });
+    }
+  }
+  for (const [fait, saisie] of Object.entries(opts.poste ?? {})) {
+    const v = POSTE_VERS_MOTEUR[fait];
+    if (v && typeof saisie?.value === "boolean") observations.push({ var: v, value: saisie.value, observed_at: asOf, source: "saisie au poste" });
   }
   return {
     cas: { patient_ref: d.id, reference_date: asOf, observations },

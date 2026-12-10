@@ -6,17 +6,17 @@ ses conditions d'applicabilité et de ses critères) peuvent venir du dossier
 (directement ou par une variable que le moteur dérive), « partielle » quand une partie seulement, « aucune » sinon.
 Complète ne veut pas dire déclenchable : le moteur reste indéterminé si la donnée n'est pas saisie pour la patiente.
 
-Variables du moteur : 636 · alimentées par le dossier : 53 directement, 6 de plus par dérivation.
+Variables du moteur : 640 · alimentées par le dossier : 54 directement, 8 de plus par dérivation.
 
 ## Règles
 
 | Périmètre | Règles | Complètes | Partielles | Aucune |
 |---|---|---|---|---|
-| Toutes | 318 | 26 (8 %) | 177 | 115 |
+| Toutes | 322 | 27 (8 %) | 180 | 115 |
 | Urgences (`emergency`) | 9 | 1 (11 %) | 5 | 3 |
-| Alertes (`alert`) | 39 | 1 (3 %) | 21 | 17 |
+| Alertes (`alert`) | 40 | 1 (3 %) | 22 | 17 |
 | Domaine gynecologie | 101 | 1 (1 %) | 25 | 75 |
-| Domaine obstetrique | 178 | 25 (14 %) | 138 | 15 |
+| Domaine obstetrique | 182 | 26 (14 %) | 141 | 15 |
 | Domaine oncologie | 12 | 0 (0 %) | 3 | 9 |
 | Domaine pma | 16 | 0 (0 %) | 6 | 10 |
 | Domaine senologie | 11 | 0 (0 %) | 5 | 6 |
@@ -45,6 +45,7 @@ Variables du moteur : 636 · alimentées par le dossier : 53 directement, 6 de p
 | OB-PALU-001 Paludisme pendant la grossesse : grave, artésunate IV ou IM à tous les | alert | critical | partielle | `malaria_pregnancy` |
 | OB-PE-SEV-001 Prééclampsie sévère : sulfate de magnésium pour prévenir l'éclampsie,  | alert | critical | partielle | `preeclampsia_severe` |
 | OB-PER-LOSA-REP-001 Lésion du sphincter anal (3e ou 4e degré) : réparation par un opérateu | alert | high | partielle | `perineal_tear_degree` |
+| OB-PLI-HCG-003 Grossesse de localisation indéterminée : hCG en baisse de moins de 50  | alert | high | partielle | `pregnancy_unknown_location` |
 | OB-PP-ALERTE-001 Signe d'alerte du post-partum : avis médical sans délai (saignement, i | alert | high | partielle | `pp_warning_sign` |
 | OB-PP-NN-001 Nouveau-né : signe de gravité, évaluation immédiate en urgence ; absen | alert | high | partielle | `newborn_concern` |
 | OB-PROCID-001 Procidence du cordon (RCOG GTG 50) | emergency | critical | partielle | `cord_prolapse` |
@@ -82,6 +83,7 @@ Classement : nombre de règles qu'une variable rendrait complètes à elle seule
 |---|---|---|---|---|
 | `abortion_method` | Interruption volontaire de grossesse envisagée : méthode choisie | 4 | 0 | 4 |
 | `perineal_tear_degree` | Lésion périnéale après l'accouchement (classification NICE/RCOG : 1 = peau ; 2 = muscles du périnée ; 3a = moins de 50 % du sphincter externe ; 3b = plus de 50 % ; 3c = sphincter interne ; 4 = muqueuse anale ; épisiotomie suturée comme un 2e degré) | 3 | 1 | 4 |
+| `pregnancy_unknown_location` | Grossesse de localisation indéterminée (diagnostic posé par le médecin) | 3 | 1 | 3 |
 | `pprom` | Rupture prématurée des membranes avant terme (P-PROM) retenue | 3 | 0 | 6 |
 | `fgr_diagnosed` | RCIU retenu par le médecin | 2 | 2 | 6 |
 | `preeclampsia_severe` | Prééclampsie sévère (définition NICE NG133 : HTA sévère résistante au traitement ou associée à céphalées, scotomes, nausées ou vomissements, douleur épigastrique, oligurie, aggravation biologique, retentissement fœtal) | 2 | 2 | 2 |
@@ -119,7 +121,6 @@ Classement : nombre de règles qu'une variable rendrait complètes à elle seule
 | `eclampsia` | Éclampsie (crise convulsive, diagnostic clinique) | 1 | 1 | 1 |
 | `adnexal_torsion_suspected` | Torsion d'annexe suspectée | 1 | 1 | 1 |
 | `intimate_partner_violence_disclosed` | Violences conjugales ou intrafamiliales révélées | 1 | 1 | 1 |
-| `sexual_assault` | Agression sexuelle | 1 | 1 | 1 |
 
 ## Correspondances actuelles
 
@@ -178,3 +179,4 @@ Classement : nombre de règles qu'une variable rendrait complètes à elle seule
 | `hiv_positive` | `examens.vih`, `o_vih` |  |
 | `hbsag_positive` | `examens.hbs`, `o_hbv` |  |
 | `syphilis_serology_positive` | `examens.syphilis`, `bio_syphilis` |  |
+| `serum_hcg` | `examens.bhcg` | tous les dosages datés validés (le moteur calcule la variation à 48 h) |

@@ -1,0 +1,592 @@
+{
+  "_comment": "Grossesse de localisation indéterminée : variation de l'hCG sérique à 48 heures (NICE NG126 1.8.5 à 1.8.9). Mêmes principes que obstetrique.json (ancrage, pending_validation, signature du relecteur). Portage des règles EP-PUL-001 à 003 du moteur TypeScript de l'application.",
+  "rules": [
+    {
+      "domain": "obstetrique",
+      "subdomain": "début de grossesse : grossesse de localisation indéterminée",
+      "pathology_ids": [
+        "OB-16"
+      ],
+      "trigger": "deux dosages d'hCG sérique datés",
+      "trigger_variables": [
+        "serum_hcg"
+      ],
+      "exclusions": [],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "divergences": null,
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "pending_validation",
+      "rule_id": "OB-PLI-HCG-001",
+      "version": "1.0.0",
+      "title": "Grossesse de localisation indéterminée : hCG en hausse de plus de 63 % à 48 heures (NICE NG126 1.8.7)",
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 60,
+      "applicability": {
+        "var": "pregnancy_unknown_location",
+        "op": "is_true"
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "serum_hcg_change_48h_direction",
+            "op": "in",
+            "values": [
+              "increase"
+            ]
+          },
+          {
+            "var": "serum_hcg_change_48h_magnitude_pct",
+            "op": ">",
+            "value": 63,
+            "unit": "%",
+            "anchor": "an increase in serum hCG levels greater than 63% after 48 hours"
+          }
+        ]
+      },
+      "required_variables": [
+        "pregnancy_unknown_location",
+        "serum_hcg_change_48h_direction",
+        "serum_hcg_change_48h_magnitude_pct"
+      ],
+      "action": {
+        "type": "recommendation",
+        "message": "Hausse de l'hCG au-delà du seuil de la source à 48 heures : grossesse intra-utérine évolutive probable, grossesse extra-utérine non exclue ; échographie endovaginale dans les délais de la recommandation citée. Décision du médecin.",
+        "quote_refs": [
+          "NICE-NG126-2026-1.8.7"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG126-2026-1.8.7",
+          "role": "seuil et conduite"
+        },
+        {
+          "ref": "NICE-NG126-2026-1.8.5",
+          "role": "deux dosages à 48 heures d'intervalle, jamais moins"
+        }
+      ],
+      "interpretation_notes": "Variation calculée par le moteur entre les deux derniers dosages datés, seulement s'ils sont espacés d'exactement 2 jours (les dates ne portent pas l'heure ; NICE NG126 1.8.5 : « as near as possible to 48 hours apart (but no earlier) »). Autre intervalle, ou plusieurs dosages le même jour : variation inconnue, règle indéterminée.",
+      "limitations": "Variation exactement à +63 % ou −50 % : non couverte par la source (inégalités strictes) ; aucune des trois règles ne conclut. Le seuil d'hCG pour une échographie plus précoce (même recommandation) n'est pas évalué par cette règle.",
+      "tests": [
+        {
+          "name": "hausse de 70 %",
+          "observations": [
+            {
+              "var": "pregnancy_unknown_location",
+              "value": true
+            },
+            {
+              "var": "serum_hcg",
+              "value": 1000,
+              "unit": "IU/L",
+              "observed_at": "2026-12-03"
+            },
+            {
+              "var": "serum_hcg",
+              "value": 1700,
+              "unit": "IU/L",
+              "observed_at": "2026-12-05"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "hausse de 40 % (règle 003)",
+          "observations": [
+            {
+              "var": "pregnancy_unknown_location",
+              "value": true
+            },
+            {
+              "var": "serum_hcg",
+              "value": 1000,
+              "unit": "IU/L",
+              "observed_at": "2026-12-03"
+            },
+            {
+              "var": "serum_hcg",
+              "value": 1400,
+              "unit": "IU/L",
+              "observed_at": "2026-12-05"
+            }
+          ],
+          "expect": "not_met"
+        },
+        {
+          "name": "baisse",
+          "observations": [
+            {
+              "var": "pregnancy_unknown_location",
+              "value": true
+            },
+            {
+              "var": "serum_hcg",
+              "value": 1000,
+              "unit": "IU/L",
+              "observed_at": "2026-12-03"
+            },
+            {
+              "var": "serum_hcg",
+              "value": 400,
+              "unit": "IU/L",
+              "observed_at": "2026-12-05"
+            }
+          ],
+          "expect": "not_met"
+        },
+        {
+          "name": "dosages espacés de 3 jours",
+          "observations": [
+            {
+              "var": "pregnancy_unknown_location",
+              "value": true
+            },
+            {
+              "var": "serum_hcg",
+              "value": 1000,
+              "unit": "IU/L",
+              "observed_at": "2026-12-02"
+            },
+            {
+              "var": "serum_hcg",
+              "value": 1700,
+              "unit": "IU/L",
+              "observed_at": "2026-12-05"
+            }
+          ],
+          "expect": "indeterminate"
+        },
+        {
+          "name": "localisation connue",
+          "observations": [
+            {
+              "var": "pregnancy_unknown_location",
+              "value": false
+            },
+            {
+              "var": "serum_hcg",
+              "value": 1000,
+              "unit": "IU/L",
+              "observed_at": "2026-12-03"
+            },
+            {
+              "var": "serum_hcg",
+              "value": 1700,
+              "unit": "IU/L",
+              "observed_at": "2026-12-05"
+            }
+          ],
+          "expect": "not_applicable"
+        }
+      ]
+    },
+    {
+      "domain": "obstetrique",
+      "subdomain": "début de grossesse : grossesse de localisation indéterminée",
+      "pathology_ids": [
+        "OB-16"
+      ],
+      "trigger": "deux dosages d'hCG sérique datés",
+      "trigger_variables": [
+        "serum_hcg"
+      ],
+      "exclusions": [],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "divergences": null,
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "pending_validation",
+      "rule_id": "OB-PLI-HCG-002",
+      "version": "1.0.0",
+      "title": "Grossesse de localisation indéterminée : hCG en baisse de plus de 50 % à 48 heures (NICE NG126 1.8.8)",
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 40,
+      "applicability": {
+        "var": "pregnancy_unknown_location",
+        "op": "is_true"
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "serum_hcg_change_48h_direction",
+            "op": "in",
+            "values": [
+              "decrease"
+            ]
+          },
+          {
+            "var": "serum_hcg_change_48h_magnitude_pct",
+            "op": ">",
+            "value": 50,
+            "unit": "%",
+            "anchor": "a decrease in serum hCG levels greater than 50% after 48 hours"
+          }
+        ]
+      },
+      "required_variables": [
+        "pregnancy_unknown_location",
+        "serum_hcg_change_48h_direction",
+        "serum_hcg_change_48h_magnitude_pct"
+      ],
+      "action": {
+        "type": "recommendation",
+        "message": "Baisse de l'hCG au-delà du seuil de la source à 48 heures : grossesse peu susceptible de se poursuivre (non confirmé) ; information, soutien et test urinaire de grossesse selon la recommandation citée. Décision du médecin.",
+        "quote_refs": [
+          "NICE-NG126-2026-1.8.8"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG126-2026-1.8.8",
+          "role": "seuil et conduite"
+        },
+        {
+          "ref": "NICE-NG126-2026-1.8.5",
+          "role": "deux dosages à 48 heures d'intervalle, jamais moins"
+        }
+      ],
+      "interpretation_notes": "Variation calculée par le moteur entre les deux derniers dosages datés, seulement s'ils sont espacés d'exactement 2 jours (les dates ne portent pas l'heure ; NICE NG126 1.8.5 : « as near as possible to 48 hours apart (but no earlier) »). Autre intervalle, ou plusieurs dosages le même jour : variation inconnue, règle indéterminée.",
+      "limitations": "Variation exactement à +63 % ou −50 % : non couverte par la source (inégalités strictes) ; aucune des trois règles ne conclut.",
+      "tests": [
+        {
+          "name": "baisse de 60 %",
+          "observations": [
+            {
+              "var": "pregnancy_unknown_location",
+              "value": true
+            },
+            {
+              "var": "serum_hcg",
+              "value": 1000,
+              "unit": "IU/L",
+              "observed_at": "2026-12-03"
+            },
+            {
+              "var": "serum_hcg",
+              "value": 400,
+              "unit": "IU/L",
+              "observed_at": "2026-12-05"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "baisse de 30 % (règle 003)",
+          "observations": [
+            {
+              "var": "pregnancy_unknown_location",
+              "value": true
+            },
+            {
+              "var": "serum_hcg",
+              "value": 1000,
+              "unit": "IU/L",
+              "observed_at": "2026-12-03"
+            },
+            {
+              "var": "serum_hcg",
+              "value": 700,
+              "unit": "IU/L",
+              "observed_at": "2026-12-05"
+            }
+          ],
+          "expect": "not_met"
+        },
+        {
+          "name": "hausse",
+          "observations": [
+            {
+              "var": "pregnancy_unknown_location",
+              "value": true
+            },
+            {
+              "var": "serum_hcg",
+              "value": 1000,
+              "unit": "IU/L",
+              "observed_at": "2026-12-03"
+            },
+            {
+              "var": "serum_hcg",
+              "value": 1700,
+              "unit": "IU/L",
+              "observed_at": "2026-12-05"
+            }
+          ],
+          "expect": "not_met"
+        },
+        {
+          "name": "un seul dosage",
+          "observations": [
+            {
+              "var": "pregnancy_unknown_location",
+              "value": true
+            },
+            {
+              "var": "serum_hcg",
+              "value": 1000,
+              "unit": "IU/L",
+              "observed_at": "2026-12-05"
+            }
+          ],
+          "expect": "indeterminate"
+        }
+      ]
+    },
+    {
+      "domain": "obstetrique",
+      "subdomain": "début de grossesse : grossesse de localisation indéterminée",
+      "pathology_ids": [
+        "OB-16"
+      ],
+      "trigger": "deux dosages d'hCG sérique datés",
+      "trigger_variables": [
+        "serum_hcg"
+      ],
+      "exclusions": [],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "divergences": null,
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "pending_validation",
+      "rule_id": "OB-PLI-HCG-003",
+      "version": "1.0.0",
+      "title": "Grossesse de localisation indéterminée : hCG en baisse de moins de 50 % ou en hausse de moins de 63 % à 48 heures, revue sous 24 heures (NICE NG126 1.8.9)",
+      "kind": "alert",
+      "severity": "high",
+      "priority": 80,
+      "applicability": {
+        "var": "pregnancy_unknown_location",
+        "op": "is_true"
+      },
+      "criteria": {
+        "any": [
+          {
+            "all": [
+              {
+                "var": "serum_hcg_change_48h_direction",
+                "op": "in",
+                "values": [
+                  "decrease"
+                ]
+              },
+              {
+                "var": "serum_hcg_change_48h_magnitude_pct",
+                "op": "<",
+                "value": 50,
+                "unit": "%",
+                "anchor": "a decrease in serum hCG levels less than 50%"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "var": "serum_hcg_change_48h_direction",
+                "op": "in",
+                "values": [
+                  "increase",
+                  "unchanged"
+                ]
+              },
+              {
+                "var": "serum_hcg_change_48h_magnitude_pct",
+                "op": "<",
+                "value": 63,
+                "unit": "%",
+                "anchor": "an increase less than 63%"
+              }
+            ]
+          }
+        ]
+      },
+      "required_variables": [
+        "pregnancy_unknown_location",
+        "serum_hcg_change_48h_direction",
+        "serum_hcg_change_48h_magnitude_pct"
+      ],
+      "action": {
+        "type": "recommendation",
+        "message": "Variation de l'hCG à 48 heures entre les deux seuils de la source : revue clinique dans le service d'urgences gynécologiques du début de grossesse dans le délai de la recommandation citée. Décision du médecin.",
+        "quote_refs": [
+          "NICE-NG126-2026-1.8.9"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG126-2026-1.8.9",
+          "role": "seuils et délai de revue"
+        },
+        {
+          "ref": "NICE-NG126-2026-1.8.5",
+          "role": "deux dosages à 48 heures d'intervalle, jamais moins"
+        }
+      ],
+      "interpretation_notes": "Variation calculée par le moteur entre les deux derniers dosages datés, seulement s'ils sont espacés d'exactement 2 jours (les dates ne portent pas l'heure ; NICE NG126 1.8.5 : « as near as possible to 48 hours apart (but no earlier) »). Autre intervalle, ou plusieurs dosages le même jour : variation inconnue, règle indéterminée. Valeur inchangée (0 %) rangée avec « une hausse de moins de 63 % » : INTERPRÉTATION À VALIDER par le relecteur (la source ne cite pas le plateau).",
+      "limitations": "Variation exactement à +63 % ou −50 % : non couverte par la source (inégalités strictes) ; aucune des trois règles ne conclut.",
+      "tests": [
+        {
+          "name": "hausse de 40 %",
+          "observations": [
+            {
+              "var": "pregnancy_unknown_location",
+              "value": true
+            },
+            {
+              "var": "serum_hcg",
+              "value": 1000,
+              "unit": "IU/L",
+              "observed_at": "2026-12-03"
+            },
+            {
+              "var": "serum_hcg",
+              "value": 1400,
+              "unit": "IU/L",
+              "observed_at": "2026-12-05"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "baisse de 30 %",
+          "observations": [
+            {
+              "var": "pregnancy_unknown_location",
+              "value": true
+            },
+            {
+              "var": "serum_hcg",
+              "value": 1000,
+              "unit": "IU/L",
+              "observed_at": "2026-12-03"
+            },
+            {
+              "var": "serum_hcg",
+              "value": 700,
+              "unit": "IU/L",
+              "observed_at": "2026-12-05"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "plateau",
+          "observations": [
+            {
+              "var": "pregnancy_unknown_location",
+              "value": true
+            },
+            {
+              "var": "serum_hcg",
+              "value": 1000,
+              "unit": "IU/L",
+              "observed_at": "2026-12-03"
+            },
+            {
+              "var": "serum_hcg",
+              "value": 1000,
+              "unit": "IU/L",
+              "observed_at": "2026-12-05"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "hausse de 70 % (règle 001)",
+          "observations": [
+            {
+              "var": "pregnancy_unknown_location",
+              "value": true
+            },
+            {
+              "var": "serum_hcg",
+              "value": 1000,
+              "unit": "IU/L",
+              "observed_at": "2026-12-03"
+            },
+            {
+              "var": "serum_hcg",
+              "value": 1700,
+              "unit": "IU/L",
+              "observed_at": "2026-12-05"
+            }
+          ],
+          "expect": "not_met"
+        },
+        {
+          "name": "baisse de 60 % (règle 002)",
+          "observations": [
+            {
+              "var": "pregnancy_unknown_location",
+              "value": true
+            },
+            {
+              "var": "serum_hcg",
+              "value": 1000,
+              "unit": "IU/L",
+              "observed_at": "2026-12-03"
+            },
+            {
+              "var": "serum_hcg",
+              "value": 400,
+              "unit": "IU/L",
+              "observed_at": "2026-12-05"
+            }
+          ],
+          "expect": "not_met"
+        },
+        {
+          "name": "hausse de exactement 63 %",
+          "observations": [
+            {
+              "var": "pregnancy_unknown_location",
+              "value": true
+            },
+            {
+              "var": "serum_hcg",
+              "value": 1000,
+              "unit": "IU/L",
+              "observed_at": "2026-12-03"
+            },
+            {
+              "var": "serum_hcg",
+              "value": 1630,
+              "unit": "IU/L",
+              "observed_at": "2026-12-05"
+            }
+          ],
+          "expect": "not_met"
+        },
+        {
+          "name": "statut de localisation non documenté",
+          "observations": [
+            {
+              "var": "serum_hcg",
+              "value": 1000,
+              "unit": "IU/L",
+              "observed_at": "2026-12-03"
+            },
+            {
+              "var": "serum_hcg",
+              "value": 1400,
+              "unit": "IU/L",
+              "observed_at": "2026-12-05"
+            }
+          ],
+          "expect": "indeterminate"
+        }
+      ]
+    }
+  ]
+}

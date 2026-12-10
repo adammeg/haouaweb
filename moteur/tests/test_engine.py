@@ -2938,6 +2938,41 @@ class TestVersioningAndRegression(unittest.TestCase):
         self.assertEqual([x["rule_id"] for x in e.assess(case(pregnant=True, sbp=170))["alerts"]], ["OB-HTA-SEV-001"])
 
 
+class TestHcgChange(unittest.TestCase):
+    """Variation de l'hCG à 48 h dérivée par le contexte (NICE NG126 1.8.5) : jamais extrapolée."""
+    def ctx(self, *pts):
+        obs = [{"var": "serum_hcg", "value": v, "unit": u, "observed_at": d} for v, d, u in pts]
+        return PatientContext({"reference_date": "2026-12-05", "observations": obs}, engine().vd)
+
+    def test_two_days_apart(self):
+        c = self.ctx((1000, "2026-12-03", "IU/L"), (1700, "2026-12-05", "IU/L"))
+        self.assertEqual(c.get("serum_hcg_change_48h_direction").value, "increase")
+        self.assertEqual(c.get("serum_hcg_change_48h_magnitude_pct").value, 70.0)
+        self.assertEqual(c.get("serum_hcg_change_48h_magnitude_pct").derived_from, ["serum_hcg"])
+        d = self.ctx((1000, "2026-12-03", "IU/L"), (400, "2026-12-05", "IU/L"))
+        self.assertEqual((d.get("serum_hcg_change_48h_direction").value, d.get("serum_hcg_change_48h_magnitude_pct").value), ("decrease", 60.0))
+        e = self.ctx((1000, "2026-12-03", "IU/L"), (1000, "2026-12-05", "IU/L"))
+        self.assertEqual(e.get("serum_hcg_change_48h_direction").value, "unchanged")
+
+    def test_last_two_dates_only(self):
+        c = self.ctx((200, "2026-11-20", "IU/L"), (1000, "2026-12-03", "IU/L"), (1500, "2026-12-05", "IU/L"))
+        self.assertEqual(c.get("serum_hcg_change_48h_magnitude_pct").value, 50.0)
+
+    def test_never_extrapolated(self):
+        for pts in [((1000, "2026-12-02", "IU/L"), (1700, "2026-12-05", "IU/L")),        # 3 jours
+                    ((1000, "2026-12-04", "IU/L"), (1700, "2026-12-05", "IU/L")),        # 1 jour : « no earlier »
+                    ((1000, "2026-12-03", "IU/L"), (1700, "2026-12-05", "IU/L"), (1650, "2026-12-05", "IU/L"))]:
+            c = self.ctx(*pts)
+            for var in ("serum_hcg_change_48h_direction", "serum_hcg_change_48h_magnitude_pct"):
+                self.assertEqual(c.get(var).status, "unknown", pts)
+        self.assertEqual(self.ctx((1000, "2026-12-05", "IU/L")).get("serum_hcg_change_48h_direction").status, "not_documented")
+
+    def test_derived_variable_cannot_be_entered(self):
+        c = PatientContext({"reference_date": "2026-12-05", "observations": [
+            {"var": "serum_hcg_change_48h_magnitude_pct", "value": 80, "unit": "%", "observed_at": "2026-12-05"}]}, engine().vd)
+        self.assertTrue(c.input_errors)
+
+
 class TestHttp(unittest.TestCase):
     def test_engine_routes(self):
         import threading

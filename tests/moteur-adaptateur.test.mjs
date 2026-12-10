@@ -88,3 +88,14 @@ test("delivery and closure: pregnancy ends, post-partum window is the documented
   assert.equal(obs(fc, "post_abortion").value, true);
   assert.equal(obs(fc, "pregnant").value, false);
 });
+
+test("every dated hCG level is sent (the engine derives the 48-hour change); workstation inputs with the same meaning only", () => {
+  const ex = (id, date, v, origin = "saisie") => ({ id, date, kind: "bio", values: { bhcg: v }, origin });
+  const r = casDepuisDossier(obst({ examens: [ex("a", "2026-12-06", "1 000"), ex("b", "2026-12-08", "1100"), ex("c", "2026-12-09", "1500", "import")] }),
+    { ...ASOF, poste: { pregnancy_unknown_location: { value: true }, in_labour: { value: true }, haemodynamic_instability: { value: false } } });
+  assert.deepEqual(r.cas.observations.filter((o) => o.var === "serum_hcg").map((o) => [o.value, o.observed_at]), [[1000, "2026-12-06"], [1100, "2026-12-08"]]);
+  assert.ok(r.ecarts.some((e) => e.var === "serum_hcg" && /non validé/.test(e.raison)));
+  assert.equal(obs(r, "pregnancy_unknown_location").value, true);
+  assert.equal(obs(r, "haemodynamically_unstable").value, false);
+  assert.equal(r.cas.observations.some((o) => /labour/.test(o.var)), false, "« travail établi » n'a pas d'équivalent exact : non transmis");
+});

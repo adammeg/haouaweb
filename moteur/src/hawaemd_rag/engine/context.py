@@ -315,7 +315,48 @@ class PatientContext:
         p = V.get("parity")
         if p and p.known and "multiparous" not in V:
             V["multiparous"] = Value("multiparous", RECORDED, p.value >= 1, None, p.observed_at, "dérivé (parité ≥ 1)", ["parity"])
+        self._derive_hcg_change()
         self._apply_implications()
+
+    def _derive_hcg_change(self):
+        """Variation de l'hCG sérique entre les deux derniers dosages datés (NICE NG126 1.8.5 : deux dosages « as near
+        as possible to 48 hours apart (but no earlier) »). Les dates ne portent pas l'heure : seul un écart d'exactement
+        2 jours est interprété ; sinon la variation reste inconnue, avec la raison (aucune extrapolation à 48 h).
+        Sens et amplitude sont deux variables, pour que les seuils de la source (63 %, 50 %) s'écrivent tels qu'imprimés."""
+        V = self.values
+        if "serum_hcg_change_48h_direction" in V or "serum_hcg_change_48h_magnitude_pct" in V:
+            return
+        pts = [o for o in self.history.get("serum_hcg", []) if o["status"] == RECORDED and o["observed_at"]]
+        if len(pts) < 2:
+            return
+        by_day = {}
+        for o in pts:
+            by_day.setdefault(o["observed_at"], []).append(o)
+        days = sorted(by_day)
+        if len(days) < 2:
+            return
+        d1, d2 = days[-2], days[-1]
+        if len(by_day[d1]) > 1 or len(by_day[d2]) > 1:
+            note = "plusieurs dosages d'hCG le même jour : variation non calculée"
+            for var in ("serum_hcg_change_48h_direction", "serum_hcg_change_48h_magnitude_pct"):
+                V[var] = Value(var, UNKNOWN, derived_from=["serum_hcg"], note=note)
+            return
+        a, b = by_day[d1][0], by_day[d2][0]
+        gap = (d2 - d1).days
+        src = "dérivé (hCG du %s et du %s)" % (d1.isoformat(), d2.isoformat())
+        if gap != 2 or a["unit"] != b["unit"] or not a["value"]:
+            note = ("dosages espacés de %d jour(s) : la variation à 48 heures n'est pas calculée (NICE NG126 1.8.5)" % gap
+                    if gap != 2 else "unités différentes ou premier dosage nul : variation non calculée")
+            for var in ("serum_hcg_change_48h_direction", "serum_hcg_change_48h_magnitude_pct"):
+                V[var] = Value(var, UNKNOWN, observed_at=d2.isoformat(), source=src, derived_from=["serum_hcg"], note=note)
+            return
+        pct = round((b["value"] - a["value"]) / a["value"] * 100.0, 1)
+        direction = "increase" if pct > 0 else "decrease" if pct < 0 else "unchanged"
+        V["serum_hcg_change_48h_direction"] = Value("serum_hcg_change_48h_direction", RECORDED, direction, None,
+                                                    d2.isoformat(), src, ["serum_hcg"])
+        V["serum_hcg_change_48h_magnitude_pct"] = Value("serum_hcg_change_48h_magnitude_pct", RECORDED, abs(pct), "%",
+                                                        d2.isoformat(), src, ["serum_hcg"],
+                                                        note="(hCG2 − hCG1) / hCG1, valeur absolue arrondie au dixième de %")
 
     def _apply_implications(self):
         """Implications sûres (implications.json, défaut D5) : une donnée précise vraie rend vraie la donnée générale

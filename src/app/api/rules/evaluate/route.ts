@@ -47,7 +47,7 @@ export async function POST(req: Request) {
     payload = runClinicalRules({ doctorId, patient, historique, poste, mode, detail, observer: (full) => { complet = full; } });
     if (complet && fantomeActif()) {
       const ts: EvaluationResult = complet;
-      after(() => executerFantome({ patient, ts, enregistrer: saveReleveFantome }).then(() => undefined));
+      after(() => executerFantome({ patient, ts, poste, enregistrer: saveReleveFantome }).then(() => undefined));
     }
   } catch (e) {
     if (e instanceof RulesInputError) return withCors(jsonError(e.message, e.status), req);

@@ -50,15 +50,20 @@ test("the record holds rule ids and outcomes only: no identity, no clinical valu
   assert.equal(s.parPaire["hta-severe"].accord, 1);
 });
 
-test("TS rules without a Python equivalent are counted when they trigger", () => {
+test("ported hCG rules are compared with their Python equivalents (no TS-only rule left)", () => {
   const d = obst({ examens: [
     { id: "h1", date: "2026-12-06", kind: "bio", values: { bhcg: "1000" }, origin: "saisie" },
     { id: "h2", date: "2026-12-08", kind: "bio", values: { bhcg: "1100" }, origin: "saisie" },
   ] });
   // Grossesse de localisation indéterminée : donnée saisie au poste (liste fermée de la route).
   const ts = evaluateRules(buildFactSnapshot(d, { now: at, extra: { pregnancy_unknown_location: { value: true } } }), reg, { at });
-  const r = releve({ ts, py: py([]), at });
-  assert.ok(r.tsSansEquivalent.some((id) => id.startsWith("EP-PUL-")), JSON.stringify(r.tsSansEquivalent));
+  const met = py([{ rule_id: "OB-PLI-HCG-003", version: "1", outcome: "met", missing: [], used: [] }, { rule_id: "OB-PLI-HCG-001", version: "1", outcome: "not_met", missing: [], used: [] }]);
+  const r = releve({ ts, py: met, at });
+  assert.deepEqual(r.tsSansEquivalent, []);
+  assert.equal(verdictDe(r.comparaisons, "hcg-intermediaire"), "accord");
+  assert.equal(verdictDe(r.comparaisons, "hcg-hausse"), "accord");
+  // Moteur Python en mode strict : règle non signée absente → écart de population, jamais un faux accord.
+  assert.equal(verdictDe(releve({ ts, py: py([]), at }).comparaisons, "hcg-intermediaire"), "ecart_population");
 });
 
 test("shadow run: off without configuration; engine down = error record; engine up = comparisons, case without identity", async () => {

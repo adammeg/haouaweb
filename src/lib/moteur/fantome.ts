@@ -37,10 +37,15 @@ export const PAIRES: { id: string; ts: string[]; py: string[]; score?: "who_anae
   { id: "col-court", ts: ["OBS-COL-001"], py: ["OB-MAP-PREV-001"], proximite: "meme", note: "col ≤ 25 mm entre 16+0 et 24+0 SA (NICE NG25 1.2.2)" },
   { id: "anemie", ts: ["OBS-ANE-001", "OBS-ANE-002"], py: [], score: "who_anaemia_2024", proximite: "meme", note: "OMS 2024 ; Python exige le trimestre saisi (décision D6)" },
   { id: "diabete-gestationnel", ts: ["OBS-DG-001"], py: ["OB-DG-HGPO-001"], proximite: "voisin", note: "OMS 2013 (TS) contre CNGOF-SFD 2010 (Python) : décision D4" },
+  // Portages du 10/12/2026 (en attente de signature : absents du moteur Python en mode --strict tant qu'ils ne sont pas signés).
+  { id: "diabete-avere", ts: ["OBS-DG-002"], py: ["OB-DG-AVERE-001"], proximite: "meme", note: "OMS 2013 R2 ; Python sans seuil en g/L (décision D9)" },
+  { id: "hcg-hausse", ts: ["EP-PUL-001"], py: ["OB-PLI-HCG-001"], proximite: "meme", note: "hausse > 63 % à 48 h (NICE NG126 1.8.7)" },
+  { id: "hcg-baisse", ts: ["EP-PUL-002"], py: ["OB-PLI-HCG-002"], proximite: "meme", note: "baisse > 50 % à 48 h (NICE NG126 1.8.8)" },
+  { id: "hcg-intermediaire", ts: ["EP-PUL-003"], py: ["OB-PLI-HCG-003"], proximite: "meme", note: "ni l'un ni l'autre, revue sous 24 h (NICE NG126 1.8.9) ; plateau à valider" },
 ];
 
-/** Règles TypeScript sans équivalent Python (à écrire avant le retrait, plan § 3). */
-export const SANS_EQUIVALENT = ["OBS-DG-002", "EP-PUL-001", "EP-PUL-002", "EP-PUL-003"];
+/** Règles TypeScript sans équivalent Python : toutes portées le 10/12/2026 (liste gardée pour un futur ajout côté TS). */
+export const SANS_EQUIVALENT: string[] = [];
 
 const ts1 = (f: Finding | undefined): Issue => {
   if (!f) return "absent";
