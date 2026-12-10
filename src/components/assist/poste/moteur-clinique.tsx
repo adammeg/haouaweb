@@ -125,6 +125,23 @@ export function MoteurClinique({ draft, etat }: { draft: PatientSnapshot; etat: 
       {vue.criteres.length ? <><h4 className="mb-1 text-xs font-bold">Critères diagnostiques atteints</h4><ul className="mb-3 space-y-2">{vue.criteres.map((r) => <Reco key={r.regle} r={r} academique={academique} />)}</ul></> : null}
       {vue.recommandations.length ? <ul className="space-y-2">{vue.recommandations.map((r) => <Reco key={r.regle} r={r} academique={academique} />)}</ul>
         : <p className="text-xs text-[var(--muted)]">Aucune recommandation déclenchée sur les données disponibles.</p>}
+      {vue.scores.length ? (
+        <div className="mt-3 text-xs">
+          <h4 className="mb-1 font-bold">Scores</h4>
+          <ul className="space-y-1">
+            {vue.scores.map((s) => (
+              <li key={s.id} className="rounded-lg border p-2">
+                <b>{s.nom}</b> <span className="text-[10px] text-[var(--muted)]">({s.statut})</span>
+                <p className="mt-0.5">{s.resultat}</p>
+                {academique && s.sources.length ? <p className="mt-0.5 text-[10px] text-[var(--muted)]">Sources : {s.sources.join(" ; ")}</p> : null}
+              </li>
+            ))}
+          </ul>
+          {vue.scores.some((s) => s.doublonAssist) ? (
+            <p className="mt-1 text-[10px] text-[var(--muted)]">Ces scores remplacent ceux d&apos;Hawae Assist portant le même nom (une seule version affichée).</p>
+          ) : null}
+        </div>
+      ) : null}
       {vue.differentiel.length ? (
         <div className="mt-3 text-xs">
           <h4 className="mb-1 font-bold">Diagnostic différentiel</h4>

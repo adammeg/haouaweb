@@ -60,7 +60,7 @@ function enrichProfile(p: AssistProfile): AssistProfile {
   return ep;
 }
 
-function computeMetaRisk(scores: ScoreOutput[]): MetaRisk {
+export function computeMetaRisk(scores: ScoreOutput[]): MetaRisk {
   if (!scores.length) {
     return {
       overall: RISK.UNKNOWN,
@@ -95,7 +95,7 @@ function computeMetaRisk(scores: ScoreOutput[]): MetaRisk {
   };
 }
 
-function buildReport(
+export function buildReport(
   scores: ScoreOutput[],
   alerts: ScoreOutput[],
   contras: { message: string; severity: string }[],

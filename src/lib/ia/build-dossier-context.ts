@@ -6,6 +6,7 @@ import {
 import { buildAssistContextBlock } from "@/lib/assist/context-block";
 import { profileFromSnapshot } from "@/lib/assist/profile";
 import { runAssist } from "@/lib/assist/run";
+import { retirerDoublonsMoteur } from "@/lib/assist/sans-doublons";
 import { buildRulesContextBlock } from "@/lib/rules/context-block";
 import { ageYears as parsedAge } from "@/lib/clinical/parse";
 import { clinicalProjection } from "./clinical-revision";
@@ -63,7 +64,7 @@ function ageYears(ddn?: string): string | undefined {
  * `opts.blocRegles` (phase 4) : bloc des règles déjà calculé par le moteur clinique Python côté serveur ; à défaut,
  * règles du moteur TypeScript.
  */
-export function buildDossierContextForIa(d: PatientSnapshot | null, opts: { blocRegles?: string } = {}): string {
+export function buildDossierContextForIa(d: PatientSnapshot | null, opts: { blocRegles?: string; scoresAssistCouverts?: string[] } = {}): string {
   if (!d) return "";
 
   const spec = d.specialite
@@ -214,7 +215,8 @@ export function buildDossierContextForIa(d: PatientSnapshot | null, opts: { bloc
 
   // Never trust persisted/client-generated score JSON for inference.
   const profile = profileFromSnapshot(d);
-  const assistBlock = buildAssistContextBlock(runAssist(profile));
+  // Phase 6 : les scores déjà donnés par le moteur clinique Python (opts.scoresAssistCouverts) ne sont pas répétés par Assist.
+  const assistBlock = buildAssistContextBlock(retirerDoublonsMoteur(runAssist(profile), opts.scoresAssistCouverts ?? []));
   const rulesBlock = opts.blocRegles ?? buildRulesContextBlock(d);
 
   const clinical = lines.join("\n");

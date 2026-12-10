@@ -25,6 +25,7 @@ import { useExtraits } from "@/components/assist/poste/references";
 import { SelecteurMode, useModeAssist } from "@/components/assist/poste/mode-switch";
 import { MoteurClinique } from "@/components/assist/poste/moteur-clinique";
 import { ReglesCliniques } from "@/components/assist/poste/regles-cliniques";
+import { retirerDoublonsMoteur } from "@/lib/assist/sans-doublons";
 import { useEvaluationMoteur } from "@/components/assist/poste/use-evaluation-moteur";
 
 /* ── Progression déterministe ── */
@@ -176,6 +177,11 @@ export function HawaeUnifiedPanel({
   const profil = useMemo(() => (draft ? profileFromSnapshot(draft) : null), [draft]);
   const moteurClinique = useEvaluationMoteur(draft);
   const scoresResult = useMemo<AssistRunResult | null>(() => (profil ? runAssist(profil) : null), [profil]);
+  // Phase 6 : un score évalué par le moteur clinique Python n'est plus affiché une seconde fois par Assist.
+  const scoresAffiches = useMemo(
+    () => (moteurClinique.statut === "ok" ? retirerDoublonsMoteur(scoresResult, moteurClinique.vue.scores.flatMap((s) => (s.doublonAssist ? [s.doublonAssist] : []))) : scoresResult),
+    [scoresResult, moteurClinique],
+  );
 
   /* ── Mode d'affichage : préférence du profil utilisateur, synchronisée (champ additif modeAssist) ── */
   const [mode, changerMode] = useModeAssist();
@@ -379,8 +385,8 @@ export function HawaeUnifiedPanel({
 
   /* Modèle de présentation unique : les deux modes le lisent ; changer de mode ne le recalcule pas. */
   const presentation = useMemo(
-    () => construirePresentation({ profil, scores: scoresResult, analyse: analyseAffichee, cleDossier: dataKey }),
-    [profil, scoresResult, analyseAffichee, dataKey],
+    () => construirePresentation({ profil, scores: scoresAffiches, analyse: analyseAffichee, cleDossier: dataKey }),
+    [profil, scoresAffiches, analyseAffichee, dataKey],
   );
   const refs = useExtraits(presentation.citationIds, mode === "academique");
   const texteExport = useMemo(

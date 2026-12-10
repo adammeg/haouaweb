@@ -80,12 +80,14 @@ export async function buildAuthorizedAiContext(input: {
   // Phase 4 : règles du moteur clinique Python si l'affichage est activé (mêmes alertes que le dossier) ; en cas de
   // panne, règles du moteur TypeScript, avec la panne signalée au modèle.
   let blocRegles: string | undefined;
+  let scoresAssistCouverts: string[] = [];
   if (affichageActif()) {
     const r = await evaluerPourAffichage(patient);
+    if (r.ok) scoresAssistCouverts = r.vue.scores.flatMap((s) => (s.doublonAssist ? [s.doublonAssist] : []));
     blocRegles = r.ok ? blocContexteMoteur(r.vue, r.anomalies)
       : `${buildRulesContextBlock(patient)}\nMoteur clinique indisponible (${r.erreur}) : règles ci-dessus issues du moteur de secours.`;
   }
-  const clinicalContext = buildDossierContextForIa(patient, { blocRegles });
+  const clinicalContext = buildDossierContextForIa(patient, { blocRegles, scoresAssistCouverts });
   const evidence = retrieveRagEvidence(input.question ?? "", ragQueryFor(patient, ""));
   return {
     patient,

@@ -197,7 +197,24 @@ Spécification initiale :
   preuves.
 - Mettre à jour `docs/moteur-regles/01-architecture.md`.
 
-### Phase 6 : Assist
+### Phase 6 : scores en double — FAITE le 10/12/2026
+
+Réalisé : les 5 scores calculés à la fois par Assist et par le moteur Python (`DOUBLONS_ASSIST` dans
+`src/lib/moteur/affichage.ts` : IMC, MTEV RCOG, miniPIERS, O-RADS, POSEIDON) ne sont plus affichés deux fois. Quand le
+moteur a évalué le score (calculé, indéterminé ou abstention motivée), sa version est affichée dans la section
+« Moteur clinique » (résumé tiré des champs publiés par le moteur, aucun calcul refait) et celle d'Assist est retirée
+de la vue clinique et du contexte du chat (`src/lib/assist/sans-doublons.ts`, rapport et risque global recalculés).
+Si le moteur n'a pas déclenché le score (donnée non transmise) ou ne répond pas, la version d'Assist reste : rien
+n'est perdu. Bologne n'existe que dans le moteur (et dans `lib/clinical/bologna.ts` du module PMA, non concerné).
+Tests : `tests/moteur-scores-doublons.test.mjs` (4). Vérifié dans le navigateur (moteur `--strict`).
+
+Reste dans Assist, faute d'équivalent dans le moteur : FMF T21 et prééclampsie, CPR, RCIU, col court, aspirine, ROMA,
+ADNEX, POP-Q, PFDI-20, SHO, diabète gestationnel (IADPSG), pronostic FIV. À rapatrier dans le moteur quand leur
+source est dans la base (même méthode que les 4 règles portées le 10/12/2026). La page autonome `/assist` (sans
+dossier) garde Assist entier.
+
+Spécification initiale :
+#### Assist
 - Scores en double (§ 3) : garder ceux du moteur Python (contrôlés contre le texte des sources au démarrage), retirer
   les versions TypeScript d'Assist ; Assist garde ce que le moteur n'a pas (FMF, ROMA, ADNEX, POP-Q…), à rapatrier
   ensuite dans le moteur quand leur source est dans la base.
