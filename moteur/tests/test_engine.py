@@ -2514,15 +2514,20 @@ class TestLots72To75(unittest.TestCase):
         def br(asi, rf=False):
             return self._rec("GY-TURNER-PREG-001", turner_syndrome=True, pregnancy_or_art_planned=True,
                              aortic_size_index=self._u(asi, "cm/m2"), turner_dissection_risk_factor=rf)["branch"]
-        self.assertEqual([br(2.6), br(2.5), br(2.1), br(2.0), br(1.8, True)], [0, 1, 1, 2, 1])
+        # 1.1.0 (10/12/2026) : ASI exactement 2,0 rangée dans le groupe le plus surveillé (branche 1)
+        self.assertEqual([br(2.6), br(2.5), br(2.1), br(2.0), br(1.9), br(1.8, True)], [0, 1, 1, 1, 2, 1])
 
     def test_hysteroscopy_fluid(self):
-        def br(medium, ml, hr=False):
-            return self._rec("GY-HYSTERO-FLUID-001", hysteroscopy_distension_medium=medium,
-                             hysteroscopy_fluid_deficit_ml=self._u(ml, "mL"), hysteroscopy_high_risk_patient=hr)["branch"]
-        self.assertEqual([br("hypotonique", 999), br("hypotonique", 1000), br("isotonique", 2499),
-                          br("isotonique", 1500, True)], [1, 0, br("isotonique", 2499), 0])
-        self.assertNotEqual(br("isotonique", 2499), 0)
+        # 1.1.0 (10/12/2026) : alerte critique au seuil seulement ; surveillance dans GY-HYSTERO-FLUID-SURV-001
+        def run(medium, ml, hr=False):
+            a = engine().assess(case(hysteroscopy_distension_medium=medium, hysteroscopy_fluid_deficit_ml=self._u(ml, "mL"),
+                                     hysteroscopy_high_risk_patient=hr))
+            crit = [x for x in a["alerts"] if x["rule_id"] == "GY-HYSTERO-FLUID-001"]
+            surv = next(x for x in a["recommendations"] + a["alerts"] if x["rule_id"] == "GY-HYSTERO-FLUID-SURV-001")
+            return bool(crit), surv["branch"]
+        self.assertEqual([run("hypotonique", 999), run("hypotonique", 1000), run("isotonique", 2499),
+                          run("isotonique", 1500, True), run("isotonique", 200)],
+                         [(False, 0), (True, 1), (False, 1), (True, 1), (False, 1)])
 
 
 class TestLots76To79(unittest.TestCase):
@@ -2698,7 +2703,8 @@ class TestHtaPreeclampsie(unittest.TestCase):
         def br(ga, **kw):
             return self._out("OB-PE-SEV-001", pregnant=True, preeclampsia_severe=True, ga_days=ga, **kw)[1]["branch"]
         self.assertEqual([br("31+0", fetus_viable=True), br("34+0", fetus_viable=True), br("36+6", fetus_viable=True),
-                          br("37+0", fetus_viable=True), br("31+0", fetus_viable=True, pulmonary_oedema=True)], [2, 3, 3, 4, 0])
+                          br("37+0", fetus_viable=True), br("31+0", fetus_viable=True, pulmonary_oedema=True)], [1, 2, 2, 3, 1])
+        # 1.1.0 (10/12/2026) : l'OAP ne masque plus la conduite selon le terme (trinitrine citée dans le message général)
 
     def test_pph_tranexamic_acid_cited(self):
         a = engine().assess(case(postpartum_haemorrhage=True))

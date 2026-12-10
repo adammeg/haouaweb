@@ -3,7 +3,7 @@
   "rules": [
     {
       "rule_id": "GY-TURNER-PREG-001",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "title": "Syndrome de Turner et projet de grossesse ou d'AMP : imagerie cardiovasculaire dans les 2 ans, avis cardiologue et médecine fœtale ; ASI > 2,5 cm/m2 : grossesse à éviter ; ASI > 2,0 ou autre facteur de risque : suivi péripartum en centre expert ; pression artérielle < 130/80 (Turner 2024)",
       "domain": "gynecologie",
       "subdomain": "syndrome de Turner",
@@ -114,13 +114,13 @@
         }
       ],
       "divergences": null,
-      "interpretation_notes": "ASI en cm/m2 ; seuils stricts (> 2,0 et > 2,5) ; la source ne classe pas une valeur exactement égale à 2,0, rangée ici avec le faible risque.",
+      "interpretation_notes": "ASI en cm/m2 ; seuils stricts (> 2,0 et > 2,5) ; la source ne classe pas une valeur exactement égale à 2,0, rangée ici avec le faible risque. ASI exactement 2,0 cm/m2 rangée dans le groupe « suivi péripartum en centre expert » (≥ 2,0 ; source : « > 2.0 » et « < 2.0 », valeur égale non classée) : choix clinique du relecteur par prudence (10/12/2026).",
       "limitations": "Guideline internationale du syndrome de Turner 2024 ; prise en charge par une équipe experte ; aucune dose.",
       "conflicts_with": [],
       "depends_on": [],
       "supersedes": null,
       "effective_date": "2026-12-10",
-      "status": "validated",
+      "status": "pending_validation",
       "tests": [
         {
           "name": "ASI 2.6",
@@ -190,7 +190,7 @@
                   },
                   {
                     "var": "aortic_size_index",
-                    "op": ">",
+                    "op": ">=",
                     "value": 2.0,
                     "unit": "cm/m2",
                     "anchor": "ASI > 2.0 cm m−2"
@@ -213,7 +213,7 @@
               },
               {
                 "var": "aortic_size_index",
-                "op": "<=",
+                "op": "<",
                 "value": 2.0,
                 "unit": "cm/m2",
                 "anchor": "ASI <2.0 cm m−2"
@@ -229,11 +229,7 @@
             "TURNER-2024-R4.36"
           ]
         }
-      ],
-      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
-      "reviewed_at": "2026-12-10",
-      "validated_sha256": "352802ff1300c90fea52d2c7924c0a27091c5b990eee8d47506a4210c078358e",
-      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 72 à 75)"
+      ]
     },
     {
       "rule_id": "GY-TURNER-FERT-001",

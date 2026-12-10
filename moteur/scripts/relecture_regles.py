@@ -203,8 +203,8 @@ def flags(r):
     for b in r.get("action_branches") or []:
         bm = norm(b["message"])
         if bm == gen:
-            f.append("Message de branche identique au message général : affiché deux fois (« général — branche »).")
-        elif gen and (gen in bm or bm in gen):
+            continue                                   # message identique : le moteur ne l'affiche qu'une fois
+        if gen and (gen in bm or bm in gen):
             f.append("Message de branche qui reprend le message général : redondance à l'affichage.")
     for l, op, val, unit, anc in anchored(r["applicability"]) + anchored(r["criteria"]) + \
             [x for b in r.get("action_branches") or [] for x in anchored(b["when"])]:
@@ -367,9 +367,9 @@ H.append(f"**{len(sel)} règles**, dont **{len(nflag)}** avec au moins un point 
          + ("Couverture par le dossier de l'application calculée depuis l'adaptateur." if FED is not None else
             "Couverture par le dossier non calculée (option --app absente)."))
 H.append("")
-todo = [(i, r) for i, r, _ in summary if AVIS.get(r["rule_id"], {}).get("proposition", "").startswith(("à corriger", "à discuter"))]
+todo = [(i, r) for i, r, _ in summary if AVIS.get(r["rule_id"], {}).get("proposition", "").startswith(("à corriger", "à discuter", "corrigé"))]
 if todo:
-    H.append("## Propositions de correction (à décider en premier)")
+    H.append("## Corrections (à signer en premier)")
     H.append("")
     for i, r in todo:
         H.append(f"- **{i}. `{r['rule_id']}`** ({AVIS[r['rule_id']]['proposition']}) : {AVIS[r['rule_id']]['texte']}")

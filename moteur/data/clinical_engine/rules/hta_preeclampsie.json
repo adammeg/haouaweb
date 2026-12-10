@@ -380,7 +380,7 @@
     },
     {
       "rule_id": "OB-PE-SEV-001",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "title": "Prééclampsie sévère : sulfate de magnésium pour prévenir l'éclampsie, antihypertenseur, naissance selon le terme (avant 34 SA, expectative si surveillable ; 34 à 36+6 SA, expectative possible ; à terme, naissance rapide) (OMS 2011, ESC 2025)",
       "domain": "obstetrique",
       "subdomain": "hypertension et grossesse",
@@ -391,7 +391,7 @@
       "trigger_variables": [
         "preeclampsia_severe"
       ],
-      "kind": "alert",
+      "kind": "emergency",
       "severity": "critical",
       "priority": 95,
       "applicability": {
@@ -422,7 +422,7 @@
       ],
       "contraindication_checks": [],
       "action": {
-        "type": "alert",
+        "type": "emergency_escalation",
         "message": "URGENCE : prééclampsie sévère : sulfate de magnésium en prévention de l'éclampsie, de préférence aux autres anticonvulsivants, selon le schéma complet IV ou IM (dose de charge puis transfert si le schéma complet est impossible) ; traitement antihypertenseur de l'HTA sévère (labétalol IV, urapidil, nicardipine, nifédipine orale d'action courte ou méthyldopa ; hydralazine IV en deuxième intention), molécule selon l'expérience et la disponibilité ; HELLP : pas de corticoïdes dans le seul but de le traiter ; œdème aigu du poumon : trinitrine IV ; après l'accouchement, poursuivre l'antihypertenseur.",
         "quote_refs": [
           "WHO-PE-ECLAMPSIA-2011-R06",
@@ -491,13 +491,13 @@
         }
       ],
       "divergences": null,
-      "interpretation_notes": "Prééclampsie sévère saisie par le médecin (définition NICE NG133) ; terme calculé ; seuils de terme : « before 34 weeks » (strict) et « between 34 and 36 (plus 6 days) » (34 SA révolues à 36 SA révolues) ; aucune dose (la source n'en imprime pas).",
+      "interpretation_notes": "Prééclampsie sévère saisie par le médecin (définition NICE NG133) ; terme calculé ; seuils de terme : « before 34 weeks » (strict) et « between 34 and 36 (plus 6 days) » (34 SA révolues à 36 SA révolues) ; aucune dose (la source n'en imprime pas). Version 1.1.0 (10/12/2026) : la branche « œdème aigu du poumon » est retirée (le message général cite déjà la trinitrine IV ; placée en tête, elle masquait la conduite selon le terme) ; type « urgence », cohérent avec le message.",
       "limitations": "NICE NG133 (2023) et NG201 (2021), ESC 2025 (RT13), OMS 2011 ; aucune RPC française sur l'HTA de la grossesse dans la base ; molécules citées sans dose ; l'HTA sévère relève de OB-HTA-SEV-001.",
       "conflicts_with": [],
       "depends_on": [],
       "supersedes": null,
       "effective_date": "2026-12-10",
-      "status": "validated",
+      "status": "pending_validation",
       "tests": [
         {
           "name": "31 SA",
@@ -520,27 +520,49 @@
             }
           ],
           "expect": "met"
+        },
+        {
+          "name": "œdème aigu du poumon à 31 SA : conduite selon le terme conservée",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "preeclampsia_severe",
+              "value": true
+            },
+            {
+              "var": "pulmonary_oedema",
+              "value": true
+            },
+            {
+              "var": "fetus_viable",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": "31+0"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas de prééclampsie sévère",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "preeclampsia_severe",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
         }
       ],
       "action_branches": [
-        {
-          "when": {
-            "all": [
-              {
-                "var": "pulmonary_oedema",
-                "op": "known"
-              },
-              {
-                "var": "pulmonary_oedema",
-                "op": "is_true"
-              }
-            ]
-          },
-          "message": "Œdème aigu du poumon associé : trinitrine en perfusion IV.",
-          "quote_refs": [
-            "ESC-CVD-PREG-2025-RT13-08"
-          ]
-        },
         {
           "when": {
             "all": [
@@ -622,11 +644,7 @@
             "WHO-PE-ECLAMPSIA-2011-R13"
           ]
         }
-      ],
-      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
-      "reviewed_at": "2026-12-10",
-      "validated_sha256": "a721c227a3a07a66c757987f3f4e7a7d6f86d35e3f88e74fd0aedc4c1af0de7c",
-      "review_note": "Lot 102 validé le 10/12/2026 (« Oui, je valide »)"
+      ]
     },
     {
       "rule_id": "OB-PE-ASP-001",

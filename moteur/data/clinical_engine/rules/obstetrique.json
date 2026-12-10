@@ -1035,13 +1035,10 @@
       "conflicts_with": [],
       "depends_on": [],
       "supersedes": null,
-      "effective_date": "2026-12-05",
-      "status": "validated",
-      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
-      "reviewed_at": "2026-12-05",
-      "validated_sha256": "bfc63930d8df0de92db81bf6105d308c2895bbf54475f7a4d52ef019b9e20a1f",
+      "effective_date": "2026-12-10",
+      "status": "pending_validation",
       "rule_id": "OB-HTA-SEV-PP-001",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "title": "Post-partum : PA répondant à la définition NICE NG133 de l'HTA sévère (> 160 ou > 110 mmHg)",
       "domain": "obstetrique",
       "subdomain": "troubles hypertensifs",
@@ -1054,7 +1051,7 @@
         "dbp"
       ],
       "kind": "alert",
-      "severity": "high",
+      "severity": "critical",
       "priority": 90,
       "applicability": {
         "var": "phase",
@@ -1065,14 +1062,14 @@
         "any": [
           {
             "var": "sbp",
-            "op": ">",
+            "op": ">=",
             "value": 160,
             "unit": "mmHg",
             "anchor": "Blood pressure over 160 mmHg systolic"
           },
           {
             "var": "dbp",
-            "op": ">",
+            "op": ">=",
             "value": 110,
             "unit": "mmHg",
             "anchor": "over 110 mmHg diastolic"
@@ -1103,7 +1100,7 @@
         }
       ],
       "divergences": "Seuil strict « over » (NICE NG133) ; l'ESC (« ≥ ») ne vise que la grossesse.",
-      "interpretation_notes": "Définition générale de NICE NG133 appliquée au post-partum ; « over » lu comme strictement supérieur (160 et 110 exclus).",
+      "interpretation_notes": "Définition générale de NICE NG133 appliquée au post-partum. La source écrit « over » (strictement supérieur) ; seuils inclus (≥ 160 / ≥ 110) par prudence et par cohérence avec la règle anténatale OB-HTA-SEV-001 (ESC 2025 : ≥ 160 / ≥ 110), choix clinique du relecteur (10/12/2026) : sans cela, une PA d'exactement 160/110 en post-partum ne déclenchait aucune alerte.",
       "limitations": "Définition, pas une conduite à tenir : aucune source vérifiée de la base ne fixe de conduite d'urgence propre au post-partum pour ce seuil.",
       "tests": [
         {
@@ -1122,7 +1119,7 @@
           "expect": "met"
         },
         {
-          "name": "PAS 160 exactement (non incluse)",
+          "name": "PAS 160 exactement (incluse par prudence)",
           "observations": [
             {
               "var": "postpartum",
@@ -1139,7 +1136,7 @@
               "var": "dbp"
             }
           ],
-          "expect": "not_met"
+          "expect": "met"
         },
         {
           "name": "PAD 111",
@@ -1190,9 +1187,44 @@
             }
           ],
           "expect": "indeterminate"
+        },
+        {
+          "name": "PAS 159 et PAD 109",
+          "observations": [
+            {
+              "var": "postpartum",
+              "value": true
+            },
+            {
+              "var": "sbp",
+              "value": 159
+            },
+            {
+              "var": "dbp",
+              "value": 109
+            }
+          ],
+          "expect": "not_met"
+        },
+        {
+          "name": "PAD 110 exactement (incluse par prudence)",
+          "observations": [
+            {
+              "var": "postpartum",
+              "value": true
+            },
+            {
+              "var": "sbp",
+              "value": 140
+            },
+            {
+              "var": "dbp",
+              "value": 110
+            }
+          ],
+          "expect": "met"
         }
-      ],
-      "review_note": "Validation du 05/12/2026 (lacunes comblées : NICE NG133, CNGOF HPP 2014, CNGOF pertes de grossesse 2014)"
+      ]
     },
     {
       "trigger": "saisie clinique",
