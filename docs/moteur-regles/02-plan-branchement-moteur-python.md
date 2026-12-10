@@ -30,6 +30,9 @@ au dossier (`requireDoctor`, lecture dans l'espace du médecin). Le navigateur n
 | D3 | Sort des 12 règles TypeScript | supprimer d'emblée ; garder en filet de sécurité ; garder pour toujours | les garder en **mode fantôme** pendant la phase 3, puis les retirer règle par règle quand l'équivalent Python est signé |
 | D4 | Diabète gestationnel : quelle source | TS : OMS 2013 (mmol/L) ; Python : CNGOF-SFD 2010 R07 (g/L, fenêtre 24-28 SA) | décision du relecteur (la politique de preuves met HAS/CNGOF en premier) |
 | D5 | Règles en attente affichées ? | `--strict` (signées seulement) ou mode développement | `--strict` en production ; les 318 sont signées aujourd'hui |
+| D6 | Trimestre de grossesse (`pregnancy_trimester`) | le moteur exige qu'il soit **saisi** (la base ne définit pas les trimestres en semaines) ; le moteur TypeScript le déduit du terme (14+0 / 28+0 SA, convention validée le 04/12/2026) | à trancher par le relecteur : sans lui, le score d'anémie OMS 2024 s'abstient pendant la grossesse (constaté : Hb 8,9 g/dL à 19 SA → abstention), alors que le TypeScript alerte |
+| D7 | Durée du post-partum et de l'après-avortement | aucune donnée du dossier ; l'adaptateur retient 42 jours (`POSTPARTUM_JOURS`) | convention à valider (non sourcée) |
+| D8 | Date d'une mesure saisie dans un champ de consultation (PA, poids, symptômes) | la date de mesure n'est pas recueillie ; l'adaptateur prend la date de dernière sauvegarde du dossier | à valider ; à terme, dater la consultation |
 
 ## 3. Écarts de couverture entre les deux moteurs (mesurés le 10/12/2026)
 
@@ -75,7 +78,22 @@ Spécification initiale :
   alerte « danger » explicite (« moteur clinique indisponible »), jamais de silence (même principe que `alertesDesRegles`).
 - Variables : `HAWAEMD_ENGINE_URL`, `HAWAEMD_ENGINE_TOKEN` dans `.env.example`.
 
-### Phase 2 : l'adaptateur dossier → cas (2 à 4 jours, le cœur du travail)
+### Phase 2 : l'adaptateur dossier → cas — PREMIÈRE VERSION FAITE le 10/12/2026
+
+Réalisé : `src/lib/moteur/adaptateur.ts` (`casDepuisDossier`, 57 correspondances déclaratives `CORRESPONDANCES`),
+`tests/moteur-adaptateur.test.mjs` (7), matrice générée `docs/moteur-regles/03-couverture-adaptateur.md`
+(`scripts/moteur-couverture.mjs`). Couverture : 58 variables sur 636 alimentées ; **22 règles sur 318 complètes,
+162 partielles, 134 sans aucune donnée du dossier** (une règle partielle peut quand même conclure quand ses critères
+sont en « ou »). Essai sur le vrai moteur (mode strict, 7 dossiers synthétiques) : aucun cas refusé ; HTA sévère →
+OB-HTA-SEV-001 critique ; 150/95 → OB-HTA-001 ; HGPO 0,95 g/L → OB-DG-HGPO-001 ; post-partum 170/105 →
+OB-HTA-SEV-PP-001 ; anémie → abstention (D6). Choix de l'adaptateur : âge transmis par une date reconstruite (la
+date de naissance ne sort pas du dossier) ; glycémie à jeun isolée ≠ HGPO à jeun (seul l'examen daté « HGPO à jeun »
+alimente `ogtt_75g_fasting`) ; examens importés non validés jamais transmis.
+
+Reste : recueillir au dossier les variables classées en tête de la matrice (urgences d'abord : instabilité
+hémodynamique, hémorragie anténatale, procidence, éclampsie, sepsis, torsion) ; décisions D6 à D8.
+
+Spécification initiale :
 - `src/lib/moteur/adaptateur.ts` : `PatientSnapshot` + consultations + examens datés → `{ reference_date, observations[] }`
   conforme à `moteur/docs/clinical_engine/schemas/case.schema.json`.
 - Règles de l'adaptateur, alignées sur les invariants du moteur :
