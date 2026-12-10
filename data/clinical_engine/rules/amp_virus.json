@@ -1,0 +1,314 @@
+{
+  "_comment": "Règles de l'AMP en contexte d'infection virale (ESHRE 2021) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "PM-VIRAL-001",
+      "version": "1.0.0",
+      "title": "AMP et infection virale (VHB, VHC, VIH, HPV, HTLV) : avis infectiologue ou hépatologue et décision commune ; technique selon la cause d'infertilité ; préparation du sperme adaptée ; pas de césarienne pour le seul statut viral sauf VIH avec charge virale détectable (ESHRE 2021)",
+      "domain": "pma",
+      "subdomain": "AMP et virus",
+      "pathology_ids": [
+        "PM-17"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "mar_viral_infection"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 45,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "mar_viral_infection",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "mar_viral_infection"
+      ],
+      "optional_variables": [
+        "mar_infected_partner"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "AMP et infection virale : la technique (IIU, FIV, ICSI) dépend de la cause d'infertilité ; l'AMP n'élimine pas le risque de transmission verticale.",
+        "quote_refs": [
+          "ESHRE-VIRAL-2021-T2.1",
+          "ESHRE-VIRAL-2021-T2.2"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ESHRE-VIRAL-2021-T2.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-VIRAL-2021-T2.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-VIRAL-2021-T1.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-VIRAL-2021-T1.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-VIRAL-2021-T1.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-VIRAL-2021-T1.5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-VIRAL-2021-T1.6",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-VIRAL-2021-T3.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-VIRAL-2021-T4.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-VIRAL-2021-T4.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-VIRAL-2021-T4.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-VIRAL-2021-T4.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-VIRAL-2021-T5.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-VIRAL-2021-T5.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-VIRAL-2021-T5.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-VIRAL-2021-T7.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-VIRAL-2021-T7.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-VIRAL-2021-T8.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-VIRAL-2021-T8.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-VIRAL-2021-T10.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-VIRAL-2021-T9.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-VIRAL-2021-T9.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-VIRAL-2021-T10.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-VIRAL-2021-T11.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-VIRAL-2021-T11.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-VIRAL-2021-T12.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-VIRAL-2021-T12.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-VIRAL-2021-T12.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-VIRAL-2021-T13.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-VIRAL-2021-T14.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-VIRAL-2021-T16.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-VIRAL-2021-T16.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-VIRAL-2021-T17.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-VIRAL-2021-T19.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-VIRAL-2021-T19.2",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": "VIH et allaitement : l'ESHRE 2021 recommande d'éviter l'allaitement si une alternative sûre existe ; l'OMS 2021 (OB-VIH-NN-001) le recommande sous traitement dans les contextes à forte prévalence.",
+      "interpretation_notes": "Virus et partenaire porteur saisis par le médecin.",
+      "limitations": "ESHRE 2021 (AMP et infections virales) ; cadre réglementaire français de l'AMP en contexte viral non encodé ; aucune dose.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "VIH homme",
+          "observations": [
+            {
+              "var": "mar_viral_infection",
+              "value": "vih"
+            },
+            {
+              "var": "mar_infected_partner",
+              "value": "homme"
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "mar_viral_infection",
+            "op": "in",
+            "values": [
+              "vhb"
+            ]
+          },
+          "message": "VHB : vaccination du partenaire, préservatif jusqu'à la fin de la vaccination ; avis spécialisé et décision commune avant l'AMP ; pas de recherche d'ADN viral dans le sperme ; pas de césarienne pour ce seul motif ; allaitement possible ; vaccination de tous les nouveau-nés, immunoglobulines si mère porteuse.",
+          "quote_refs": [
+            "ESHRE-VIRAL-2021-T1.1",
+            "ESHRE-VIRAL-2021-T1.2",
+            "ESHRE-VIRAL-2021-T1.4",
+            "ESHRE-VIRAL-2021-T1.5",
+            "ESHRE-VIRAL-2021-T1.6",
+            "ESHRE-VIRAL-2021-T3.3",
+            "ESHRE-VIRAL-2021-T4.1",
+            "ESHRE-VIRAL-2021-T4.2",
+            "ESHRE-VIRAL-2021-T4.3",
+            "ESHRE-VIRAL-2021-T4.4"
+          ]
+        },
+        {
+          "when": {
+            "var": "mar_viral_infection",
+            "op": "in",
+            "values": [
+              "vhc"
+            ]
+          },
+          "message": "VHC : avis spécialisé et décision commune ; homme porteur : gradient de densité, swim-up et lavage, pas de PCR ensuite ; pas de césarienne pour ce seul motif ; allaitement possible.",
+          "quote_refs": [
+            "ESHRE-VIRAL-2021-T5.2",
+            "ESHRE-VIRAL-2021-T5.3",
+            "ESHRE-VIRAL-2021-T5.4",
+            "ESHRE-VIRAL-2021-T7.2",
+            "ESHRE-VIRAL-2021-T7.3",
+            "ESHRE-VIRAL-2021-T8.1",
+            "ESHRE-VIRAL-2021-T8.2"
+          ]
+        },
+        {
+          "when": {
+            "var": "mar_viral_infection",
+            "op": "in",
+            "values": [
+              "vih"
+            ]
+          },
+          "message": "VIH : le statut n'est pas un motif de refus d'AMP ; traitement antirétroviral avec charge virale indétectable ; décision commune ; homme porteur : préparation avancée du sperme et échantillon testé négatif en PCR ; césarienne si charge virale maternelle détectable ; allaitement à éviter si alternative sûre ; prophylaxie néonatale combinée.",
+          "quote_refs": [
+            "ESHRE-VIRAL-2021-T10.1",
+            "ESHRE-VIRAL-2021-T9.2",
+            "ESHRE-VIRAL-2021-T9.3",
+            "ESHRE-VIRAL-2021-T10.3",
+            "ESHRE-VIRAL-2021-T11.2",
+            "ESHRE-VIRAL-2021-T11.3",
+            "ESHRE-VIRAL-2021-T12.1",
+            "ESHRE-VIRAL-2021-T12.2",
+            "ESHRE-VIRAL-2021-T12.3"
+          ]
+        },
+        {
+          "when": {
+            "var": "mar_viral_infection",
+            "op": "in",
+            "values": [
+              "hpv"
+            ]
+          },
+          "message": "HPV : dépistage des lésions du col avant l'AMP ; infection transitoire, report possible ; pas de césarienne pour ce seul motif ; allaitement possible.",
+          "quote_refs": [
+            "ESHRE-VIRAL-2021-T13.2",
+            "ESHRE-VIRAL-2021-T14.4",
+            "ESHRE-VIRAL-2021-T16.1",
+            "ESHRE-VIRAL-2021-T16.2"
+          ]
+        },
+        {
+          "when": {
+            "var": "mar_viral_infection",
+            "op": "in",
+            "values": [
+              "htlv"
+            ]
+          },
+          "message": "HTLV : information sur la transmission sexuelle ; pas de césarienne pour ce seul motif ; allaitement à éviter si alternative sûre.",
+          "quote_refs": [
+            "ESHRE-VIRAL-2021-T17.1",
+            "ESHRE-VIRAL-2021-T19.1",
+            "ESHRE-VIRAL-2021-T19.2"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "38cff3da51d9833e0abefb8d21f0ed46bf9709d148b15f544fea3460cf01eda8",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 69 à 71)"
+    }
+  ]
+}

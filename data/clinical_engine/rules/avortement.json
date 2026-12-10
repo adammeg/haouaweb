@@ -1,0 +1,920 @@
+{
+  "_comment": "Règles de l'avortement (OMS 2022) ; mêmes principes (ancrage, signature).",
+  "rules": [
+    {
+      "rule_id": "GY-IVG-MED-T1-001",
+      "version": "1.0.0",
+      "title": "IVG médicamenteuse avant 12 semaines : mifépristone puis misoprostol 1 à 2 jours plus tard (ou misoprostol seul, ou létrozole puis misoprostol) ; antalgie ; pas d'antibioprophylaxie (OMS 2022)",
+      "domain": "gynecologie",
+      "subdomain": "avortement",
+      "pathology_ids": [
+        "GY-29"
+      ],
+      "trigger": "consultation d'orthogénie",
+      "trigger_variables": [
+        "abortion_method"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 50,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "abortion_method",
+            "op": "in",
+            "values": [
+              "medicamenteuse"
+            ]
+          },
+          {
+            "var": "ga_weeks",
+            "op": "<",
+            "value": 12,
+            "unit": "weeks",
+            "anchor": "For medical abortion at < 12 weeks"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "abortion_method",
+        "ga_days"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "IVG médicamenteuse avant 12 semaines : association mifépristone puis misoprostol (plus efficace que le misoprostol seul), intervalle minimal de 24 heures ; antalgiques (AINS) proposés systématiquement ; pas d'antibioprophylaxie ; pas de visite de contrôle systématique si l'évolution est simple, mais information sur les signes qui doivent faire consulter (saignement abondant prolongé, absence de saignement, douleur non calmée, fièvre, signes de grossesse persistante) ; contraception hormonale possible dès la première prise, DIU posé quand le succès est confirmé. Autogestion possible avec information et accès aux soins.",
+        "quote_refs": [
+          "WHO-ABORTION-CARE-2022-R27",
+          "WHO-ABORTION-CARE-2022-R15-16",
+          "WHO-ABORTION-CARE-2022-R9",
+          "WHO-ABORTION-CARE-2022-R34",
+          "WHO-ABORTION-CARE-2022-R43",
+          "WHO-ABORTION-CARE-2022-R50",
+          "WHO-ABORTION-CARE-2022-R8"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "WHO-ABORTION-CARE-2022-R27",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-ABORTION-CARE-2022-R15-16",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-ABORTION-CARE-2022-R9",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-ABORTION-CARE-2022-R34",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-ABORTION-CARE-2022-R43",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-ABORTION-CARE-2022-R50",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-ABORTION-CARE-2022-R8",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Terme saisi en jours (ga_days) ; pas d'immunoglobulines anti-D avant 12 semaines (règle OB-RH-T1-001).",
+      "limitations": "OMS 2022 (abortion care guideline) ; aucune recommandation française (HAS, CNGOF) sur l'IVG dans la base ; le cadre légal national (délais, procédure) s'applique et n'est pas évalué par le moteur. Posologies : seulement celles que la source imprime, citées mot pour mot.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "8 SA",
+          "observations": [
+            {
+              "var": "ga_days",
+              "value": "8+0"
+            },
+            {
+              "var": "abortion_method",
+              "value": "medicamenteuse"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "13 SA",
+          "observations": [
+            {
+              "var": "ga_days",
+              "value": "13+0"
+            },
+            {
+              "var": "abortion_method",
+              "value": "medicamenteuse"
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "565bd12004c8838a65dfdd5f8ff6d2a99921716820ebf3f91d356d5b612c207c",
+      "review_note": "Validation du 09/12/2026 (IVG et soins liés à l'avortement, OMS 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-IVG-MED-T2-001",
+      "version": "1.0.0",
+      "title": "IVG médicamenteuse à partir de 12 semaines : mifépristone puis misoprostol répété toutes les 3 heures ; prudence en cas d'utérus cicatriciel ; antalgie renforcée (OMS 2022)",
+      "domain": "gynecologie",
+      "subdomain": "avortement",
+      "pathology_ids": [
+        "GY-29"
+      ],
+      "trigger": "consultation d'orthogénie",
+      "trigger_variables": [
+        "abortion_method"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 55,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "abortion_method",
+            "op": "in",
+            "values": [
+              "medicamenteuse"
+            ]
+          },
+          {
+            "var": "ga_weeks",
+            "op": ">=",
+            "value": 12,
+            "unit": "weeks",
+            "anchor": "For medical abortion at ≥ 12 weeks"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "abortion_method",
+        "ga_days"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "IVG médicamenteuse à partir de 12 semaines : par des médecins généralistes ou spécialistes, avec accès à une reprise chirurgicale ; association mifépristone puis misoprostol répété (plus efficace que le misoprostol seul), intervalle minimal de 24 heures ; antalgie systématique, avec des moyens supplémentaires (antiémétiques, péridurale si disponible) ; utérus cicatriciel : nombre maximal de doses de misoprostol décidé avec prudence (rupture utérine rare) ; au-delà de 24 semaines, dose de misoprostol réduite. antalgiques (AINS) proposés systématiquement ; pas d'antibioprophylaxie ; pas de visite de contrôle systématique si l'évolution est simple, mais information sur les signes qui doivent faire consulter (saignement abondant prolongé, absence de saignement, douleur non calmée, fièvre, signes de grossesse persistante) ; contraception hormonale possible dès la première prise, DIU posé quand le succès est confirmé.",
+        "quote_refs": [
+          "WHO-ABORTION-CARE-2022-R29",
+          "WHO-ABORTION-CARE-2022-R30",
+          "WHO-ABORTION-CARE-2022-R15-16",
+          "WHO-ABORTION-CARE-2022-R9",
+          "WHO-ABORTION-CARE-2022-R34",
+          "WHO-ABORTION-CARE-2022-R43"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "WHO-ABORTION-CARE-2022-R29",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-ABORTION-CARE-2022-R30",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-ABORTION-CARE-2022-R15-16",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-ABORTION-CARE-2022-R9",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-ABORTION-CARE-2022-R34",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-ABORTION-CARE-2022-R43",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Anti-D à partir de 12 semaines : selon les règles de l'allo-immunisation (OB-RH-*).",
+      "limitations": "OMS 2022 (abortion care guideline) ; aucune recommandation française (HAS, CNGOF) sur l'IVG dans la base ; le cadre légal national (délais, procédure) s'applique et n'est pas évalué par le moteur. Posologies : seulement celles que la source imprime, citées mot pour mot.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "16 SA",
+          "observations": [
+            {
+              "var": "ga_days",
+              "value": "16+0"
+            },
+            {
+              "var": "abortion_method",
+              "value": "medicamenteuse"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "10 SA",
+          "observations": [
+            {
+              "var": "ga_days",
+              "value": "10+0"
+            },
+            {
+              "var": "abortion_method",
+              "value": "medicamenteuse"
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "86888a49798c5f9d30893669fbb29862ec6ab6a42582fdc9cdabdf19617e8a41",
+      "review_note": "Validation du 09/12/2026 (IVG et soins liés à l'avortement, OMS 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-IVG-CHIR-T1-001",
+      "version": "1.0.0",
+      "title": "IVG chirurgicale avant 12 semaines : aspiration (pas de curetage) ; préparation du col facultative par mifépristone ou misoprostol, sans dilatateur osmotique ; antibioprophylaxie ; bloc paracervical (OMS 2022)",
+      "domain": "gynecologie",
+      "subdomain": "avortement",
+      "pathology_ids": [
+        "GY-29"
+      ],
+      "trigger": "consultation d'orthogénie",
+      "trigger_variables": [
+        "abortion_method"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 50,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "abortion_method",
+            "op": "in",
+            "values": [
+              "chirurgicale"
+            ]
+          },
+          {
+            "var": "ga_weeks",
+            "op": "<",
+            "value": 12,
+            "unit": "weeks",
+            "anchor": "Prior to surgical abortion at < 12 weeks"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "abortion_method",
+        "ga_days"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "IVG chirurgicale avant 12 semaines : aspiration ; pas de dilatation-curetage ni de contrôle à la curette ; si une préparation du col est utilisée : médicamenteuse, pas de dilatateur osmotique ; bloc paracervical, éventuellement associé à une sédation consciente ; antibioprophylaxie pré- ou peropératoire quel que soit le risque infectieux ; antalgiques (AINS) proposés, pas d'anesthésie générale systématique ; contraception possible dès le geste (DIU compris, sauf avortement septique) ; pas de visite de contrôle systématique si l'évolution est simple.",
+        "quote_refs": [
+          "WHO-ABORTION-CARE-2022-R23",
+          "WHO-ABORTION-CARE-2022-R17",
+          "WHO-ABORTION-CARE-2022-R11-14",
+          "WHO-ABORTION-CARE-2022-R9",
+          "WHO-ABORTION-CARE-2022-R42",
+          "WHO-ABORTION-CARE-2022-R41",
+          "WHO-ABORTION-CARE-2022-R34"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "WHO-ABORTION-CARE-2022-R23",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-ABORTION-CARE-2022-R17",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-ABORTION-CARE-2022-R11-14",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-ABORTION-CARE-2022-R9",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-ABORTION-CARE-2022-R42",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-ABORTION-CARE-2022-R41",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-ABORTION-CARE-2022-R34",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Préparation du col : la voie sublinguale du misoprostol est la plus efficace (remarque de la source).",
+      "limitations": "OMS 2022 (abortion care guideline) ; aucune recommandation française (HAS, CNGOF) sur l'IVG dans la base ; le cadre légal national (délais, procédure) s'applique et n'est pas évalué par le moteur. Posologies : seulement celles que la source imprime, citées mot pour mot.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "9 SA",
+          "observations": [
+            {
+              "var": "ga_days",
+              "value": "9+0"
+            },
+            {
+              "var": "abortion_method",
+              "value": "chirurgicale"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "médicamenteuse",
+          "observations": [
+            {
+              "var": "ga_days",
+              "value": "9+0"
+            },
+            {
+              "var": "abortion_method",
+              "value": "medicamenteuse"
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "6b93c523c8dc91df8f82046d51e6763f0e853dc4dbb1551bb38dd27f5d2cb086",
+      "review_note": "Validation du 09/12/2026 (IVG et soins liés à l'avortement, OMS 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-IVG-CHIR-T2-001",
+      "version": "1.0.0",
+      "title": "IVG chirurgicale à partir de 12 semaines : préparation du col ; aspiration avant 14 semaines, dilatation-évacuation à partir de 14 ; dilatateur osmotique et médicament à partir de 19 semaines (OMS 2022)",
+      "domain": "gynecologie",
+      "subdomain": "avortement",
+      "pathology_ids": [
+        "GY-29"
+      ],
+      "trigger": "consultation d'orthogénie",
+      "trigger_variables": [
+        "abortion_method"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 55,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "abortion_method",
+            "op": "in",
+            "values": [
+              "chirurgicale"
+            ]
+          },
+          {
+            "var": "ga_weeks",
+            "op": ">=",
+            "value": 12,
+            "unit": "weeks",
+            "anchor": "For surgical abortion at ≥ 12 weeks"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "abortion_method",
+        "ga_days"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "IVG chirurgicale à partir de 12 semaines : préparation du col proposée ; bloc paracervical, éventuellement associé à une sédation consciente ; antibioprophylaxie pré- ou peropératoire quel que soit le risque infectieux ; antalgiques (AINS) proposés, pas d'anesthésie générale systématique ; contraception possible dès le geste (DIU compris, sauf avortement septique) ; pas de visite de contrôle systématique si l'évolution est simple.",
+        "quote_refs": [
+          "WHO-ABORTION-CARE-2022-R18",
+          "WHO-ABORTION-CARE-2022-R11-14",
+          "WHO-ABORTION-CARE-2022-R9",
+          "WHO-ABORTION-CARE-2022-R42",
+          "WHO-ABORTION-CARE-2022-R41",
+          "WHO-ABORTION-CARE-2022-R34"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "WHO-ABORTION-CARE-2022-R18",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-ABORTION-CARE-2022-R11-14",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-ABORTION-CARE-2022-R9",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-ABORTION-CARE-2022-R42",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-ABORTION-CARE-2022-R41",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-ABORTION-CARE-2022-R34",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-ABORTION-CARE-2022-R23",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-ABORTION-CARE-2022-R25",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "La source ne donne pas de dose pour la préparation du col après 12 semaines.",
+      "limitations": "OMS 2022 (abortion care guideline) ; aucune recommandation française (HAS, CNGOF) sur l'IVG dans la base ; le cadre légal national (délais, procédure) s'applique et n'est pas évalué par le moteur. Posologies : seulement celles que la source imprime, citées mot pour mot.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "15 SA",
+          "observations": [
+            {
+              "var": "ga_days",
+              "value": "15+0"
+            },
+            {
+              "var": "abortion_method",
+              "value": "chirurgicale"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "10 SA",
+          "observations": [
+            {
+              "var": "ga_days",
+              "value": "10+0"
+            },
+            {
+              "var": "abortion_method",
+              "value": "chirurgicale"
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "ga_weeks",
+            "op": "<",
+            "value": 14,
+            "unit": "weeks",
+            "anchor": "For surgical abortion at < 14 weeks"
+          },
+          "message": "12 à 13 semaines : aspiration ; préparation du col par médicament seul (mifépristone et misoprostol de préférence) ou dilatateur osmotique et médicament (dilatateur posé au plus deux jours avant).",
+          "quote_refs": [
+            "WHO-ABORTION-CARE-2022-R23",
+            "WHO-ABORTION-CARE-2022-R18"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "ga_weeks",
+                "op": ">=",
+                "value": 14,
+                "unit": "weeks",
+                "anchor": "For surgical abortion at ≥ 14 weeks"
+              },
+              {
+                "var": "ga_weeks",
+                "op": "<",
+                "value": 19,
+                "unit": "weeks",
+                "anchor": "For surgical abortion at ≥ 19 weeks"
+              }
+            ]
+          },
+          "message": "14 à 18 semaines : dilatation et évacuation ; préparation du col par médicament seul ou dilatateur osmotique et médicament.",
+          "quote_refs": [
+            "WHO-ABORTION-CARE-2022-R25",
+            "WHO-ABORTION-CARE-2022-R18"
+          ]
+        },
+        {
+          "when": {
+            "var": "ga_weeks",
+            "op": ">=",
+            "value": 19,
+            "unit": "weeks",
+            "anchor": "For surgical abortion at ≥ 19 weeks"
+          },
+          "message": "À partir de 19 semaines : dilatation et évacuation ; préparation du col par dilatateur osmotique et médicament (mifépristone, misoprostol ou les deux).",
+          "quote_refs": [
+            "WHO-ABORTION-CARE-2022-R25",
+            "WHO-ABORTION-CARE-2022-R18"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "fc01ddc16982f79d7776d1d1f058fa7470f8594f5a253621fee890a4f5fa471f",
+      "review_note": "Validation du 09/12/2026 (IVG et soins liés à l'avortement, OMS 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-IVG-INCOMP-001",
+      "version": "1.0.0",
+      "title": "Avortement incomplet : aspiration ou traitement médical par misoprostol (taille utérine < 14 semaines) ; misoprostol répété au-delà ; expectative possible (OMS 2022)",
+      "domain": "gynecologie",
+      "subdomain": "avortement",
+      "pathology_ids": [
+        "GY-29",
+        "OB-15"
+      ],
+      "trigger": "consultation d'orthogénie",
+      "trigger_variables": [
+        "incomplete_abortion"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 52,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "incomplete_abortion",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "incomplete_abortion"
+      ],
+      "optional_variables": [
+        "uterine_size_lt_14_weeks"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Avortement incomplet : mode de prise en charge selon l'état clinique et la préférence de la femme ; expectative possible après information (expulsion plus longue, risque de vacuité incomplète).",
+        "quote_refs": [
+          "WHO-ABORTION-CARE-2022-R35-36"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "WHO-ABORTION-CARE-2022-R35-36",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-ABORTION-CARE-2022-R37",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-ABORTION-CARE-2022-R38",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Taille utérine saisie par le médecin (oui/non : < 14 semaines).",
+      "limitations": "OMS 2022 (abortion care guideline) ; aucune recommandation française (HAS, CNGOF) sur l'IVG dans la base ; le cadre légal national (délais, procédure) s'applique et n'est pas évalué par le moteur. Posologies : seulement celles que la source imprime, citées mot pour mot.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "utérus < 14 SA",
+          "observations": [
+            {
+              "var": "incomplete_abortion",
+              "value": true
+            },
+            {
+              "var": "uterine_size_lt_14_weeks",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas d'avortement incomplet",
+          "observations": [
+            {
+              "var": "incomplete_abortion",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "uterine_size_lt_14_weeks",
+            "op": "is_true"
+          },
+          "message": "Taille utérine < 14 semaines : aspiration ou traitement médical par misoprostol.",
+          "quote_refs": [
+            "WHO-ABORTION-CARE-2022-R35-36",
+            "WHO-ABORTION-CARE-2022-R37",
+            "WHO-ABORTION-CARE-2022-R38"
+          ]
+        },
+        {
+          "when": {
+            "var": "uterine_size_lt_14_weeks",
+            "op": "is_false"
+          },
+          "message": "Taille utérine ≥ 14 semaines : misoprostol en doses répétées ; prudence en cas d'utérus cicatriciel.",
+          "quote_refs": [
+            "WHO-ABORTION-CARE-2022-R35-36"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "0f444e210cc02339788821b83230a9dcb38a3d3209ae5e09291111de6b25a334",
+      "review_note": "Validation du 09/12/2026 (IVG et soins liés à l'avortement, OMS 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-IVG-RETENTION-001",
+      "version": "1.0.0",
+      "title": "Grossesse arrêtée avant 14 semaines, traitement médical choisi : mifépristone puis misoprostol plutôt que misoprostol seul ; expectative ou aspiration selon la préférence (OMS 2022)",
+      "domain": "gynecologie",
+      "subdomain": "avortement",
+      "pathology_ids": [
+        "GY-29",
+        "OB-15"
+      ],
+      "trigger": "consultation d'orthogénie",
+      "trigger_variables": [
+        "missed_abortion"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 50,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "missed_abortion",
+            "op": "is_true"
+          },
+          {
+            "var": "ga_weeks",
+            "op": "<",
+            "value": 14,
+            "unit": "weeks",
+            "anchor": "For missed abortion at < 14 weeks"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "missed_abortion",
+        "ga_days"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Grossesse arrêtée avant 14 semaines : prise en charge expectative, médicamenteuse ou chirurgicale selon l'état clinique et la préférence ; traitement médical : association mifépristone et misoprostol plutôt que misoprostol seul (intervalle minimal de 24 heures) ; avec le misoprostol seul, doses répétées plus efficaces à partir de 9 semaines.",
+        "quote_refs": [
+          "WHO-ABORTION-CARE-2022-R31"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "WHO-ABORTION-CARE-2022-R31",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Pas d'immunoglobulines anti-D avant 12 SA (règle OB-RH-T1-001).",
+      "limitations": "OMS 2022 (abortion care guideline) ; aucune recommandation française (HAS, CNGOF) sur l'IVG dans la base ; le cadre légal national (délais, procédure) s'applique et n'est pas évalué par le moteur. Posologies : seulement celles que la source imprime, citées mot pour mot.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "8 SA",
+          "observations": [
+            {
+              "var": "ga_days",
+              "value": "8+0"
+            },
+            {
+              "var": "missed_abortion",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "15 SA",
+          "observations": [
+            {
+              "var": "ga_days",
+              "value": "15+0"
+            },
+            {
+              "var": "missed_abortion",
+              "value": true
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "fe79a368df232ea21c8df713350f093565c6c5cc300060034a1afa413b84b001",
+      "review_note": "Validation du 09/12/2026 (IVG et soins liés à l'avortement, OMS 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-IVG-POST-001",
+      "version": "1.0.0",
+      "title": "Après un avortement : contraception à débuter immédiatement si souhaitée (DIU non posé après un avortement septique) ; pas de visite systématique, information sur les signes d'alerte (OMS 2022)",
+      "domain": "gynecologie",
+      "subdomain": "avortement",
+      "pathology_ids": [
+        "GY-29"
+      ],
+      "trigger": "consultation d'orthogénie",
+      "trigger_variables": [
+        "post_abortion"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 30,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "post_abortion",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "post_abortion"
+      ],
+      "optional_variables": [
+        "septic_abortion"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Après un avortement : contraception hormonale et méthodes barrières utilisables immédiatement (catégorie MEC 1) ; DIU possible immédiatement après le premier trimestre (catégorie 1) ou le deuxième (catégorie 2) ; diaphragme et cape après 6 semaines si deuxième trimestre ; méthodes fondées sur le calendrier différées ; pas de visite de contrôle systématique si l'évolution est simple, mais information sur les signes qui doivent faire consulter.",
+        "quote_refs": [
+          "WHO-ABORTION-CARE-2022-R41",
+          "WHO-ABORTION-CARE-2022-R34"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "WHO-ABORTION-CARE-2022-R41",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-ABORTION-CARE-2022-R34",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-ABORTION-CARE-2022-R42",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-ABORTION-CARE-2022-R43",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Règle commune aux avortements provoqués et spontanés (variable « période suivant un avortement »).",
+      "limitations": "OMS 2022 (abortion care guideline) ; aucune recommandation française (HAS, CNGOF) sur l'IVG dans la base ; le cadre légal national (délais, procédure) s'applique et n'est pas évalué par le moteur. Posologies : seulement celles que la source imprime, citées mot pour mot.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "avortement septique",
+          "observations": [
+            {
+              "var": "post_abortion",
+              "value": true
+            },
+            {
+              "var": "septic_abortion",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "hors période",
+          "observations": [
+            {
+              "var": "post_abortion",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "septic_abortion",
+            "op": "is_true"
+          },
+          "message": "Avortement septique : ne pas poser de DIU immédiatement (catégorie MEC 4).",
+          "quote_refs": [
+            "WHO-ABORTION-CARE-2022-R41"
+          ]
+        },
+        {
+          "when": {
+            "var": "septic_abortion",
+            "op": "is_false"
+          },
+          "message": "Sans infection : toutes les méthodes peuvent être débutées immédiatement, DIU compris.",
+          "quote_refs": [
+            "WHO-ABORTION-CARE-2022-R41",
+            "WHO-ABORTION-CARE-2022-R42",
+            "WHO-ABORTION-CARE-2022-R43"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "ddb924ce2887d5cc7487bc7812147e4e5f4eaa2b3e1ada3ff65520aab377805f",
+      "review_note": "Validation du 09/12/2026 (IVG et soins liés à l'avortement, OMS 2022 ; points signalés acceptés tels qu'implémentés)"
+    }
+  ]
+}

@@ -1,0 +1,787 @@
+{
+  "_comment": "Règles des suites de couches (NICE NG194) ; mêmes principes (ancrage, signature).",
+  "rules": [
+    {
+      "rule_id": "OB-PP-SORTIE-001",
+      "version": "1.0.0",
+      "title": "Avant la sortie de maternité : évaluer la mère (dont la première miction) et le bébé, plan d'alimentation avec au moins une tétée ou un repas efficace observé, informations et signes d'alerte ; première visite dans les 36 heures (NICE NG194)",
+      "domain": "obstetrique",
+      "subdomain": "post-partum",
+      "pathology_ids": [
+        "OB-77"
+      ],
+      "trigger": "suites de couches",
+      "trigger_variables": [
+        "maternity_discharge_planned"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "all": [
+          {
+            "var": "phase",
+            "op": "==",
+            "value": "postnatal"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "maternity_discharge_planned",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "maternity_discharge_planned"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Avant la sortie : évaluer la santé physique et psychique de la mère (infection, douleur, saignements, mictions et transit, seins, thrombose, anémie, pré-éclampsie, cicatrisation périnéale ou de césarienne) et la fonction vésicale par le volume de la première miction ; examiner le bébé (méconium : consulter s'il n'est pas émis dans les 24 heures) ; plan d'alimentation avec au moins une tétée ou un repas efficace observé ; moment de la sortie décidé avec la femme ; informer sur les suites de couches, la rééducation du périnée, les aides disponibles, les contacts et les signes d'alerte qui imposent de consulter sans délai ; première visite postnatale dans les 36 heures, en face à face, de préférence à domicile.",
+        "quote_refs": [
+          "NICE-NG194-2026-1.1.10",
+          "NICE-NG194-2026-1.1.11",
+          "NICE-NG194-2026-1.1.12",
+          "NICE-NG194-2026-1.2.3",
+          "NICE-NG194-2026-1.1.13",
+          "NICE-NG194-2026-1.2.4",
+          "NICE-NG194-2026-1.1.14"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG194-2026-1.1.10",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG194-2026-1.1.11",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG194-2026-1.1.12",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG194-2026-1.2.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG194-2026-1.1.13",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG194-2026-1.2.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG194-2026-1.1.14",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Rappel organisationnel ; les règles spécifiques (HTA, diabète, MTEV, sepsis) restent applicables.",
+      "limitations": "NICE NG194 (2026, soins postnatals) ; organisation britannique (sage-femme, visiteuse de santé) adaptée au contexte local ; les recommandations OMS post-partum 2022 de la base ne sont pas encodées dans ce lot.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "sortie",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "postpartum",
+              "value": true
+            },
+            {
+              "var": "maternity_discharge_planned",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pendant la grossesse",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "maternity_discharge_planned",
+              "value": true
+            }
+          ],
+          "expect": "not_applicable"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "7698de03d8210be587d6e00edc7c378d634722009885f1faa1e45cf6421db816",
+      "review_note": "Validation du 09/12/2026 (lots 27 à 30 : incontinence urinaire et prolapsus NICE NG123, suites de couches NICE NG194, santé mentale périnatale NICE CG192, hyperprolactinémie Pituitary Society 2023 / Endocrine Society 2011 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-PP-ALERTE-001",
+      "version": "1.0.0",
+      "title": "Signe d'alerte du post-partum : avis médical sans délai (saignement, infection, thrombose, douleur thoracique, céphalée, mastite) (NICE NG194)",
+      "domain": "obstetrique",
+      "subdomain": "post-partum",
+      "pathology_ids": [
+        "OB-77"
+      ],
+      "trigger": "suites de couches",
+      "trigger_variables": [
+        "pp_warning_sign"
+      ],
+      "kind": "alert",
+      "severity": "high",
+      "priority": 80,
+      "applicability": {
+        "all": [
+          {
+            "var": "phase",
+            "op": "==",
+            "value": "postnatal"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "pp_warning_sign",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pp_warning_sign"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "alert",
+        "message": "Signe d'alerte du post-partum : avis médical sans délai ; orienter selon la cause suspectée.",
+        "quote_refs": [
+          "NICE-NG194-2026-1.2.4",
+          "NICE-NG194-2026-1.2.6"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG194-2026-1.2.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG194-2026-1.2.6",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG194-2026-1.2.13",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG194-2026-1.2.14",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG194-2026-1.2.8",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG194-2026-1.2.9",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Alerte non masquable ; les règles d'urgence (HPP, sepsis, HTA du post-partum, MTEV) restent prioritaires.",
+      "limitations": "NICE NG194 (2026, soins postnatals) ; organisation britannique (sage-femme, visiteuse de santé) adaptée au contexte local ; les recommandations OMS post-partum 2022 de la base ne sont pas encodées dans ce lot.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "céphalée",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "postpartum",
+              "value": true
+            },
+            {
+              "var": "pp_warning_sign",
+              "value": "cephalee"
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "pp_warning_sign",
+            "op": "in",
+            "values": [
+              "saignement"
+            ]
+          },
+          "message": "Saignement brutal, très abondant, persistant ou qui augmente, caillots ou débris : rétention placentaire ou endométrite possibles ; évaluer la sévérité et les facteurs de risque d'hémorragie du post-partum ; l'anémie et un poids inférieur à 50 kg en début de grossesse aggravent les conséquences d'une hémorragie secondaire.",
+          "quote_refs": [
+            "NICE-NG194-2026-1.2.4",
+            "NICE-NG194-2026-1.2.13",
+            "NICE-NG194-2026-1.2.14"
+          ]
+        },
+        {
+          "when": {
+            "var": "pp_warning_sign",
+            "op": "in",
+            "values": [
+              "infection"
+            ]
+          },
+          "message": "Douleur abdominale, pelvienne ou périnéale, fièvre, frissons ou pertes malodorantes : infection possible ; sepsis puerpéral suspecté ou confirmé : examiner aussi le bébé.",
+          "quote_refs": [
+            "NICE-NG194-2026-1.2.4",
+            "NICE-NG194-2026-1.2.8"
+          ]
+        },
+        {
+          "when": {
+            "var": "pp_warning_sign",
+            "op": "in",
+            "values": [
+              "jambe_ou_dyspnee",
+              "douleur_thoracique"
+            ]
+          },
+          "message": "Jambe gonflée et douloureuse, essoufflement ou douleur thoracique : thromboembolie veineuse ou problème cardiaque possibles.",
+          "quote_refs": [
+            "NICE-NG194-2026-1.2.4"
+          ]
+        },
+        {
+          "when": {
+            "var": "pp_warning_sign",
+            "op": "in",
+            "values": [
+              "cephalee"
+            ]
+          },
+          "message": "Céphalée persistante ou sévère : hypertension, pré-éclampsie, brèche dure-mérienne, migraine, pathologie intracrânienne ou infection possibles.",
+          "quote_refs": [
+            "NICE-NG194-2026-1.2.4",
+            "NICE-NG194-2026-1.2.9"
+          ]
+        },
+        {
+          "when": {
+            "var": "pp_warning_sign",
+            "op": "in",
+            "values": [
+              "sein_rouge_24h"
+            ]
+          },
+          "message": "Sein rouge et gonflé depuis plus de 24 heures malgré les mesures simples : mastite possible.",
+          "quote_refs": [
+            "NICE-NG194-2026-1.2.4"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "9473242e1be909d698676164db911319fd9c93289856f99a93f8ec55be3bc470",
+      "review_note": "Validation du 09/12/2026 (lots 27 à 30 : incontinence urinaire et prolapsus NICE NG123, suites de couches NICE NG194, santé mentale périnatale NICE CG192, hyperprolactinémie Pituitary Society 2023 / Endocrine Society 2011 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-PP-PERINEE-001",
+      "version": "1.0.0",
+      "title": "Cicatrisation périnéale du post-partum : questionner à chaque contact, hygiène, examen si inquiétude ; désunion de la plaie : avis spécialisé le jour même (NICE NG194)",
+      "domain": "obstetrique",
+      "subdomain": "post-partum",
+      "pathology_ids": [
+        "OB-77"
+      ],
+      "trigger": "suites de couches",
+      "trigger_variables": [
+        "perineal_wound_breakdown"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 60,
+      "applicability": {
+        "all": [
+          {
+            "var": "phase",
+            "op": "==",
+            "value": "postnatal"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "perineal_wound_breakdown",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "perineal_wound_breakdown"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Désunion de la plaie périnéale ou problème de cicatrisation persistant : orientation urgente vers les services de maternité spécialisés, le jour même en cas de désunion ; hygiène périnéale (douche quotidienne, changes fréquents, lavage des mains) ; antalgie compatible avec l'allaitement ; une douleur périnéale qui persiste ou s'aggrave peut s'associer à une dépression et à des difficultés psychosexuelles (facteurs de risque : épisiotomie ou déchirure, extraction instrumentale, infection ou désunion, accouchement vécu comme traumatique).",
+        "quote_refs": [
+          "NICE-NG194-2026-1.2.20",
+          "NICE-NG194-2026-1.2.15",
+          "NICE-NG194-2026-1.2.16",
+          "NICE-NG194-2026-1.2.18",
+          "NICE-NG194-2026-1.2.19",
+          "NICE-NG194-2026-1.2.21",
+          "NICE-NG194-2026-1.2.22"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG194-2026-1.2.20",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG194-2026-1.2.15",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG194-2026-1.2.16",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG194-2026-1.2.18",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG194-2026-1.2.19",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG194-2026-1.2.21",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG194-2026-1.2.22",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Les lésions du sphincter anal ont leurs règles (OB-PER-LOSA-*).",
+      "limitations": "NICE NG194 (2026, soins postnatals) ; organisation britannique (sage-femme, visiteuse de santé) adaptée au contexte local ; les recommandations OMS post-partum 2022 de la base ne sont pas encodées dans ce lot.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "désunion",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "postpartum",
+              "value": true
+            },
+            {
+              "var": "perineal_wound_breakdown",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "cicatrisation normale",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "postpartum",
+              "value": true
+            },
+            {
+              "var": "perineal_wound_breakdown",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "d1c174533de6396f19ad672b00d656a5c193bba3516061c594670a222d9ba50c",
+      "review_note": "Validation du 09/12/2026 (lots 27 à 30 : incontinence urinaire et prolapsus NICE NG123, suites de couches NICE NG194, santé mentale périnatale NICE CG192, hyperprolactinémie Pituitary Society 2023 / Endocrine Society 2011 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-PP-6SEM-001",
+      "version": "1.0.0",
+      "title": "Consultation postnatale de 6 à 8 semaines : santé générale, psychique et physique, contraception, périnée, alimentation, tabac et alcool, violences ; orientation si besoin (NICE NG194)",
+      "domain": "obstetrique",
+      "subdomain": "post-partum",
+      "pathology_ids": [
+        "OB-77"
+      ],
+      "trigger": "suites de couches",
+      "trigger_variables": [
+        "postnatal_review_6_8_weeks"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 25,
+      "applicability": {
+        "all": [
+          {
+            "var": "phase",
+            "op": "==",
+            "value": "postnatal"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "postnatal_review_6_8_weeks",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "postnatal_review_6_8_weeks"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Consultation de 6 à 8 semaines : santé générale et inquiétudes ; bien-être psychique (repérage des troubles psychiques du post-partum) ; santé physique (saignements, cicatrisation, mictions et transit, seins) ; rééducation du plancher pelvien ; fatigue ; nutrition, activité physique, tabac, alcool et drogues ; contraception ; sexualité ; violences et sécurité ; possibilité de parler de l'accouchement ; orientation vers des services spécialisés (dont kinésithérapie) si besoin ; suivi propre en cas d'hypertension, de pré-éclampsie ou de diabète pendant la grossesse.",
+        "quote_refs": [
+          "NICE-NG194-2026-1.2.7",
+          "NICE-NG194-2026-1.2.1",
+          "NICE-NG194-2026-1.2.2",
+          "NICE-NG194-2026-1.2.3",
+          "NICE-NG194-2026-1.2.5",
+          "NICE-NG194-2026-1.2.9",
+          "NICE-NG194-2026-1.2.10",
+          "NICE-NG194-2026-1.2.12"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG194-2026-1.2.7",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG194-2026-1.2.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG194-2026-1.2.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG194-2026-1.2.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG194-2026-1.2.5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG194-2026-1.2.9",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG194-2026-1.2.10",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG194-2026-1.2.12",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Rappel sans seuil.",
+      "limitations": "NICE NG194 (2026, soins postnatals) ; organisation britannique (sage-femme, visiteuse de santé) adaptée au contexte local ; les recommandations OMS post-partum 2022 de la base ne sont pas encodées dans ce lot.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "consultation",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "postpartum",
+              "value": true
+            },
+            {
+              "var": "postnatal_review_6_8_weeks",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "9fa3dd5cc6e0165027f613c82f632bfdb792218e4613e4f408c2f0cd6c3c7641",
+      "review_note": "Validation du 09/12/2026 (lots 27 à 30 : incontinence urinaire et prolapsus NICE NG123, suites de couches NICE NG194, santé mentale périnatale NICE CG192, hyperprolactinémie Pituitary Society 2023 / Endocrine Society 2011 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-PP-NN-001",
+      "version": "1.0.0",
+      "title": "Nouveau-né : signe de gravité, évaluation immédiate en urgence ; absence de méconium à 24 heures, avis médical (NICE NG194)",
+      "domain": "obstetrique",
+      "subdomain": "post-partum",
+      "pathology_ids": [
+        "OB-77",
+        "OB-81"
+      ],
+      "trigger": "suites de couches",
+      "trigger_variables": [
+        "newborn_concern"
+      ],
+      "kind": "alert",
+      "severity": "high",
+      "priority": 85,
+      "applicability": {
+        "all": [
+          {
+            "var": "phase",
+            "op": "==",
+            "value": "postnatal"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "newborn_concern",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "newborn_concern"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "alert",
+        "message": "Inquiétude des parents : indicateur important d'une maladie grave du bébé ; la fièvre peut manquer chez le jeune nourrisson infecté.",
+        "quote_refs": [
+          "NICE-NG194-2026-1.4.1",
+          "NICE-NG194-2026-1.4.4"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG194-2026-1.4.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG194-2026-1.4.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG194-2026-1.4.9",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG194-2026-1.4.10",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG194-2026-1.3.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG194-2026-1.1.10",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Alerte non masquable ; l'évaluation du nouveau-né relève du pédiatre.",
+      "limitations": "NICE NG194 (2026, soins postnatals) ; organisation britannique (sage-femme, visiteuse de santé) adaptée au contexte local ; les recommandations OMS post-partum 2022 de la base ne sont pas encodées dans ce lot.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "signe de gravité",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "postpartum",
+              "value": true
+            },
+            {
+              "var": "newborn_concern",
+              "value": "signe_de_gravite"
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "newborn_concern",
+            "op": "in",
+            "values": [
+              "signe_de_gravite"
+            ]
+          },
+          "message": "Signe de gravité (aspect malade, pâleur, marbrures ou cyanose, absence de réaction, cri faible ou aigu, geignement, polypnée > 60/min, tirage, température ≥ 38 °C ou < 36 °C, purpura, fontanelle bombée, raideur de nuque, convulsions, déshydratation, vomissements en jet ou bilieux) : évaluation immédiate par un service d'urgence.",
+          "quote_refs": [
+            "NICE-NG194-2026-1.4.9",
+            "NICE-NG194-2026-1.4.10"
+          ]
+        },
+        {
+          "when": {
+            "var": "newborn_concern",
+            "op": "in",
+            "values": [
+              "absence_meconium_24h"
+            ]
+          },
+          "message": "Méconium non émis dans les 24 heures : possible affection grave, avis médical.",
+          "quote_refs": [
+            "NICE-NG194-2026-1.3.2",
+            "NICE-NG194-2026-1.1.10"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "a3895a6c53bea53ff07b6d7f62590152344b0d57f19ead054785bb6e98079e63",
+      "review_note": "Validation du 09/12/2026 (lots 27 à 30 : incontinence urinaire et prolapsus NICE NG123, suites de couches NICE NG194, santé mentale périnatale NICE CG192, hyperprolactinémie Pituitary Society 2023 / Endocrine Society 2011 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-PP-LACT-001",
+      "version": "1.0.0",
+      "title": "Allaitement non débuté, arrêté ou contre-indiqué, ou décès du bébé : discuter l'inhibition de la lactation (mesures simples, médicaments, don de lait) (NICE NG194)",
+      "domain": "obstetrique",
+      "subdomain": "post-partum",
+      "pathology_ids": [
+        "OB-77"
+      ],
+      "trigger": "suites de couches",
+      "trigger_variables": [
+        "lactation_suppression_needed"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 30,
+      "applicability": {
+        "all": [
+          {
+            "var": "phase",
+            "op": "==",
+            "value": "postnatal"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "lactation_suppression_needed",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "lactation_suppression_needed"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Inhibition de la lactation : expliquer la production de lait et le délai d'arrêt ; mesures simples (éviter de stimuler les seins, soutien-gorge adapté, poches de glace, antalgiques en vente libre, expression limitée pour soulager l'engorgement) ; quand consulter ; médicaments possibles, avantages et inconvénients des méthodes ; possibilité de don de lait.",
+        "quote_refs": [
+          "NICE-NG194-2026-1.5.21"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG194-2026-1.5.21",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Mort fœtale : la cabergoline est proposée par la règle OB-MFIU-PP-001 (CNGOF 2024) ; la source NICE ne donne aucune dose.",
+      "limitations": "NICE NG194 (2026, soins postnatals) ; organisation britannique (sage-femme, visiteuse de santé) adaptée au contexte local ; les recommandations OMS post-partum 2022 de la base ne sont pas encodées dans ce lot.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "allaitement non débuté",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "postpartum",
+              "value": true
+            },
+            {
+              "var": "lactation_suppression_needed",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "28cd5bcdda4ee4b04fb10de472c98d144c2112608126b47b50ad4cc28c20ef6f",
+      "review_note": "Validation du 09/12/2026 (lots 27 à 30 : incontinence urinaire et prolapsus NICE NG123, suites de couches NICE NG194, santé mentale périnatale NICE CG192, hyperprolactinémie Pituitary Society 2023 / Endocrine Society 2011 ; points signalés acceptés tels qu'implémentés)"
+    }
+  ]
+}

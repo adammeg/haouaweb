@@ -1,0 +1,154 @@
+{
+  "_comment": "Règle du dépistage cardiaque fœtal (ISUOG 2023) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "EC-COEUR-001",
+      "version": "1.0.0",
+      "title": "Dépistage cardiaque fœtal : idéalement entre 18 et 22 SA, situs, coupe des quatre cavités, voies d'éjection et gros vaisseaux ; anomalie suspectée ou risque élevé de cardiopathie : échocardiographie fœtale (ISUOG 2023)",
+      "domain": "obstetrique",
+      "subdomain": "échographie",
+      "pathology_ids": [
+        "EC-05",
+        "OB-11"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "fetal_cardiac_screening_planned",
+        "fetal_cardiac_anomaly_suspected"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 25,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "any": [
+          {
+            "all": [
+              {
+                "var": "fetal_cardiac_screening_planned",
+                "op": "known"
+              },
+              {
+                "var": "fetal_cardiac_screening_planned",
+                "op": "is_true"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "var": "fetal_cardiac_anomaly_suspected",
+                "op": "known"
+              },
+              {
+                "var": "fetal_cardiac_anomaly_suspected",
+                "op": "is_true"
+              }
+            ]
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant"
+      ],
+      "optional_variables": [
+        "fetal_cardiac_screening_planned",
+        "fetal_cardiac_anomaly_suspected"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Dépistage cardiaque fœtal : réalisé de façon optimale entre 18 et 22 SA ; situs, quatre cavités, voies d'éjection gauche et droite et vue des gros vaisseaux (meilleure détection que les quatre cavités seules) ; image agrandie (cœur occupant un tiers à la moitié de l'écran), ciné-boucle ; archivage des images et clips.",
+        "quote_refs": [
+          "ISUOG-CARDIAC-2023-R01",
+          "ISUOG-CARDIAC-2023-R06",
+          "ISUOG-CARDIAC-2023-R07",
+          "ISUOG-CARDIAC-2023-R04",
+          "ISUOG-CARDIAC-2023-R05"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ISUOG-CARDIAC-2023-R01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-CARDIAC-2023-R06",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-CARDIAC-2023-R07",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-CARDIAC-2023-R04",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-CARDIAC-2023-R05",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-CARDIAC-2023-R08",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Situation saisie par le médecin.",
+      "limitations": "ISUOG 2023 (dépistage cardiaque fœtal) ; aucune dose.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "suspicion",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "fetal_cardiac_anomaly_suspected",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "fetal_cardiac_anomaly_suspected",
+                "op": "known"
+              },
+              {
+                "var": "fetal_cardiac_anomaly_suspected",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Anomalie suspectée ou risque élevé de cardiopathie congénitale : échocardiographie fœtale.",
+          "quote_refs": [
+            "ISUOG-CARDIAC-2023-R08"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "12a68ba13a59272d07b07fa54186bccace223f8d2fa85efbad4a1bb47ebdfefb",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 96 à 98)"
+    }
+  ]
+}

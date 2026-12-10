@@ -1,0 +1,302 @@
+{
+  "_comment": "Règle du premier stade du travail (NICE NG235) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "OB-T1-001",
+      "version": "1.0.0",
+      "title": "Premier stade du travail : phase de latence jusqu'à 4 cm, phase active ensuite ; durée moyenne 8 h (1er travail) ou 5 h ; stagnation suspectée si la dilatation progresse de moins de 2 cm en 4 h : toucher 2 h plus tard, amniotomie, avis obstétrical, ocytocine discutée (NICE NG235)",
+      "domain": "obstetrique",
+      "subdomain": "travail",
+      "pathology_ids": [
+        "OB-61",
+        "OB-62"
+      ],
+      "trigger": "travail",
+      "trigger_variables": [
+        "labour_first_stage"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 50,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "labour_first_stage",
+            "op": "is_true"
+          },
+          {
+            "var": "cervical_dilatation_cm",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "labour_first_stage",
+        "cervical_dilatation_cm"
+      ],
+      "optional_variables": [
+        "dilatation_gain_4h_cm"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Premier stade : écoute et soutien ; toucher vaginal seulement s'il est utile ; auscultation du RCF à chaque évaluation ; contractions toutes les 30 minutes, pouls chaque heure, température, tension et fréquence respiratoire toutes les 4 h ; évaluation du risque chaque heure ; partogramme en phase active ; vessie au moins toutes les 4 h ; boire selon la soif, alimentation légère possible ; pas d'intervention si le travail progresse normalement (pas d'amniotomie ni d'ocytocine systématiques) ; méconium : évaluation et transfert discuté ; durée moyenne 8 h (premier travail, rarement plus de 18 h) et 5 h ensuite (rarement plus de 12 h).",
+        "quote_refs": [
+          "NICE-NG235-2026-1.8.7",
+          "NICE-NG235-2026-1.8.9",
+          "NICE-NG235-2026-1.8.13",
+          "NICE-NG235-2026-1.8.19",
+          "NICE-NG235-2026-1.8.20",
+          "NICE-NG235-2026-1.8.22",
+          "NICE-NG235-2026-1.8.25",
+          "NICE-NG235-2026-1.8.17",
+          "NICE-NG235-2026-1.8.18",
+          "NICE-NG235-2026-1.8.37",
+          "NICE-NG235-2026-1.8.39",
+          "NICE-NG235-2026-1.8.40",
+          "NICE-NG235-2026-1.8.33",
+          "NICE-NG235-2026-1.8.36"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG235-2026-1.8.7",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.8.9",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.8.13",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.8.19",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.8.20",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.8.22",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.8.25",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.8.17",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.8.18",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.8.37",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.8.39",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.8.40",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.8.33",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.8.36",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.8.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.8.6",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.8.42",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.8.43",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.8.44",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.8.45",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.8.46",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.8.48",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.8.49",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.8.50",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.8.51",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.8.52",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.8.54",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.8.55",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.8.56",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.8.58",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Dilatation et progression sur 4 h en cm ; seuils de 4 cm (phase active à partir de 4 cm) et de 2 cm (stagnation si strictement inférieure) ; ne remplace pas l'évaluation complète (descente, rotation, contractions).",
+      "limitations": "NICE NG235 (2026) ; organisation britannique ; aucune dose d'ocytocine (la source fixe l'intervalle des paliers, sans posologie).",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "stagnation",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "labour_first_stage",
+              "value": true
+            },
+            {
+              "var": "cervical_dilatation_cm",
+              "value": 6
+            },
+            {
+              "var": "dilatation_gain_4h_cm",
+              "value": 1
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "cervical_dilatation_cm",
+            "op": "<",
+            "value": 4,
+            "unit": "cm",
+            "anchor": "dilatation up to 4 cm"
+          },
+          "message": "Phase de latence (moins de 4 cm) : contractions douloureuses possibles sans travail établi, soutien, conseils et réévaluation.",
+          "quote_refs": [
+            "NICE-NG235-2026-1.8.1",
+            "NICE-NG235-2026-1.8.6"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "dilatation_gain_4h_cm",
+                "op": "known"
+              },
+              {
+                "var": "dilatation_gain_4h_cm",
+                "op": "<",
+                "value": 2,
+                "unit": "cm",
+                "anchor": "less than 2 cm in 4 hours"
+              }
+            ]
+          },
+          "message": "Stagnation suspectée (moins de 2 cm en 4 h) : évaluer descente, rotation et contractions ; discuter avec la femme, analgésie efficace ; toucher 2 h plus tard, stagnation si moins de 1 cm ; amniotomie si membranes intactes, nouveau toucher 2 h après ; sans progrès : transfert et avis obstétrical ; ocytocine discutée (péridurale proposée avant, paliers espacés d'au moins 30 minutes jusqu'à 3 à 4 contractions par 10 minutes, arrêt si RCF pathologique) ; toucher 4 h après le début de l'ocytocine, avis obstétrical si progression de moins de 2 cm.",
+          "quote_refs": [
+            "NICE-NG235-2026-1.8.42",
+            "NICE-NG235-2026-1.8.43",
+            "NICE-NG235-2026-1.8.44",
+            "NICE-NG235-2026-1.8.45",
+            "NICE-NG235-2026-1.8.46",
+            "NICE-NG235-2026-1.8.48",
+            "NICE-NG235-2026-1.8.49",
+            "NICE-NG235-2026-1.8.50",
+            "NICE-NG235-2026-1.8.51",
+            "NICE-NG235-2026-1.8.52",
+            "NICE-NG235-2026-1.8.54",
+            "NICE-NG235-2026-1.8.55",
+            "NICE-NG235-2026-1.8.56",
+            "NICE-NG235-2026-1.8.58"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "dilatation_gain_4h_cm",
+                "op": "known"
+              },
+              {
+                "var": "dilatation_gain_4h_cm",
+                "op": ">=",
+                "value": 2,
+                "unit": "cm",
+                "anchor": "less than 2 cm in 4 hours"
+              }
+            ]
+          },
+          "message": "Phase active, progression d'au moins 2 cm en 4 h : poursuite de la surveillance sans intervention.",
+          "quote_refs": [
+            "NICE-NG235-2026-1.8.37"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "b1a584603feae7a84fc67e729a93f7287f87ea5e7d57661db1effdd6059ba043",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 86 à 88)"
+    }
+  ]
+}

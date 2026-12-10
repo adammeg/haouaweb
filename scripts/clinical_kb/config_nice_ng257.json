@@ -1,0 +1,458 @@
+{
+  "doc_id": "NICE-NG257-2026",
+  "code": "NG257",
+  "source_society": "NICE",
+  "document_title": "Fertility problems: assessment and treatment (NICE guideline NG257)",
+  "document_version": "NG257, publiée le 31 mars 2026 (PDF NICE, 91 p.)",
+  "publication_date": "2026-03-31",
+  "pages_total": 91,
+  "grade_override": {
+    "1.49.6": "Mixte - « use » (transfert d'un embryon unique, force non qualifiée par la convention offer/consider) et « consider » (transfert de 2 embryons selon l'âge et le rang du cycle, bénéfice moins certain)"
+  },
+  "specialty": "PMA / médecine de la reproduction",
+  "domain": "PMA",
+  "source_url": "https://www.nice.org.uk/guidance/ng257/resources/fertility-problems-assessment-and-treatment-pdf-66144022104517",
+  "landing_url": "https://www.nice.org.uk/guidance/ng257/chapter/Recommendations",
+  "supersedes": "NICE CG156 - Fertility problems: assessment and treatment (2013)",
+  "referential_annex_a_entry": "Infertilité (Royaume-Uni) - NICE NG257 (31 mars 2026) remplace CG156 (Vérifié)",
+  "licence_note": "© NICE 2026, droits réservés (Notice of rights) ; réutilisation commerciale soumise à la licence NICE (annexe D).",
+  "pathology_names": {
+    "PM-01": "Infertilité du couple : définitions, bilan initial et orientation",
+    "PM-02": "Bilan d'infertilité féminine",
+    "PM-03": "Infertilité inexpliquée",
+    "PM-04": "Anovulation et induction de l'ovulation",
+    "PM-05": "Insémination intra-utérine (IIU)",
+    "PM-06": "FIV/ICSI et stimulation ovarienne",
+    "PM-08": "Transfert embryonnaire, préparation endométriale et soutien lutéal",
+    "PM-09": "Complications de l'AMP",
+    "PM-10": "Échecs d'implantation répétés et add-ons",
+    "PM-11": "Facteur tubaire et hydrosalpinx",
+    "PM-12": "Facteur utérin et chirurgie de la fertilité",
+    "PM-13": "Infertilité masculine",
+    "PM-14": "Préservation de la fertilité non oncologique et autoconservation ovocytaire",
+    "PM-15": "Don de gamètes et d'embryons",
+    "PM-16": "Diagnostic génétique préimplantatoire (PGT)",
+    "PM-17": "AMP et infections virales (VIH, VHB, VHC)",
+    "PM-18": "Psychologie, éthique et droit de la PMA",
+    "ON-14": "Préservation de la fertilité en oncologie (onco-fertilité)",
+    "GY-05": "Syndrome des ovaires polykystiques (SOPK)"
+  },
+  "section_pathology": {
+    "1.1": [
+      "PM-18",
+      [
+        "PM-01"
+      ]
+    ],
+    "1.2": [
+      "PM-18",
+      []
+    ],
+    "1.3": [
+      "PM-01",
+      []
+    ],
+    "1.4": [
+      "PM-01",
+      []
+    ],
+    "1.5": [
+      "PM-01",
+      []
+    ],
+    "1.6": [
+      "PM-01",
+      []
+    ],
+    "1.7": [
+      "PM-01",
+      []
+    ],
+    "1.8": [
+      "PM-01",
+      []
+    ],
+    "1.9": [
+      "PM-01",
+      []
+    ],
+    "1.10": [
+      "PM-01",
+      []
+    ],
+    "1.11": [
+      "PM-01",
+      [
+        "PM-13"
+      ]
+    ],
+    "1.12": [
+      "PM-01",
+      []
+    ],
+    "1.13": [
+      "PM-01",
+      []
+    ],
+    "1.14": [
+      "PM-01",
+      []
+    ],
+    "1.15": [
+      "PM-01",
+      []
+    ],
+    "1.16": [
+      "PM-01",
+      []
+    ],
+    "1.17": [
+      "PM-13",
+      []
+    ],
+    "1.18": [
+      "PM-02",
+      []
+    ],
+    "1.19": [
+      "PM-17",
+      []
+    ],
+    "1.20": [
+      "PM-02",
+      []
+    ],
+    "1.21": [
+      "PM-02",
+      []
+    ],
+    "1.22": [
+      "PM-02",
+      []
+    ],
+    "1.23": [
+      "PM-02",
+      []
+    ],
+    "1.24": [
+      "PM-13",
+      []
+    ],
+    "1.25": [
+      "PM-13",
+      []
+    ],
+    "1.26": [
+      "PM-13",
+      []
+    ],
+    "1.27": [
+      "PM-13",
+      []
+    ],
+    "1.28": [
+      "PM-13",
+      []
+    ],
+    "1.29": [
+      "PM-13",
+      []
+    ],
+    "1.30": [
+      "PM-04",
+      []
+    ],
+    "1.31": [
+      "GY-05",
+      [
+        "PM-04"
+      ]
+    ],
+    "1.32": [
+      "PM-04",
+      []
+    ],
+    "1.33": [
+      "PM-04",
+      []
+    ],
+    "1.34": [
+      "PM-11",
+      []
+    ],
+    "1.35": [
+      "PM-12",
+      []
+    ],
+    "1.36": [
+      "PM-12",
+      []
+    ],
+    "1.37": [
+      "PM-05",
+      []
+    ],
+    "1.38": [
+      "PM-03",
+      []
+    ],
+    "1.39": [
+      "PM-06",
+      [
+        "PM-01"
+      ]
+    ],
+    "1.40": [
+      "PM-06",
+      [
+        "PM-10"
+      ]
+    ],
+    "1.41": [
+      "PM-10",
+      []
+    ],
+    "1.42": [
+      "PM-10",
+      []
+    ],
+    "1.43": [
+      "PM-06",
+      []
+    ],
+    "1.44": [
+      "PM-06",
+      []
+    ],
+    "1.45": [
+      "PM-08",
+      [
+        "PM-06"
+      ]
+    ],
+    "1.46": [
+      "PM-09",
+      [
+        "PM-06"
+      ]
+    ],
+    "1.47": [
+      "PM-06",
+      []
+    ],
+    "1.48": [
+      "PM-16",
+      [
+        "PM-10"
+      ]
+    ],
+    "1.49": [
+      "PM-08",
+      []
+    ],
+    "1.50": [
+      "PM-06",
+      [
+        "PM-13"
+      ]
+    ],
+    "1.51": [
+      "PM-15",
+      []
+    ],
+    "1.52": [
+      "PM-15",
+      []
+    ],
+    "1.53": [
+      "ON-14",
+      [
+        "PM-14"
+      ]
+    ],
+    "1.54": [
+      "PM-09",
+      []
+    ],
+    "1.55": [
+      "PM-09",
+      []
+    ]
+  },
+  "struct": {
+    "1.9.1": {
+      "population_concerned": "Femmes / personnes avec organes reproducteurs féminins, IMC ≥30 kg/m2"
+    },
+    "1.9.3": {
+      "population_concerned": "Hommes / personnes avec organes reproducteurs masculins, IMC ≥30 kg/m2"
+    },
+    "1.10.1": {
+      "population_concerned": "Femmes / personnes avec organes reproducteurs féminins, IMC <18,5 kg/m2 avec cycles irréguliers ou aménorrhée"
+    },
+    "1.16.5": {
+      "diagnostic_criteria": "Absence de grossesse après 1 an de rapports vaginaux réguliers non protégés, sans cause connue ou suspectée d'infertilité : bilan clinique et examens des deux partenaires."
+    },
+    "1.16.6": {
+      "diagnostic_criteria": "Insémination artificielle : bilan si absence de grossesse après 6 cycles d'insémination, sans cause connue ou suspectée."
+    },
+    "1.16.7": {
+      "follow_up": "Une fausse couche ou une GEU pendant ces délais ne remet pas le compteur à zéro (1 an de rapports, attente pour infertilité inexpliquée, 12 cycles d'insémination)."
+    },
+    "1.16.8": {
+      "inclusion_criteria": "Orientation spécialisée dès la présentation si âge ≥36 ans, ou cause d'infertilité connue/suspectée ou facteurs prédisposants chez l'un des partenaires."
+    },
+    "1.17.1": {
+      "biological_thresholds": "Valeurs de référence OMS du spermogramme : volume ≥1,4 ml (IC95 % 1,3-1,5) ; pH ≥7,2 ; concentration ≥16 millions/ml (IC95 % 15-18) ; nombre total ≥39 millions/éjaculat (IC95 % 35-40) ; mobilité totale ≥42 % (IC95 % 40-43) ; mobilité progressive ≥30 % (IC95 % 29-31) ; vitalité ≥54 % (IC95 % 50-56) ; formes normales ≥4 % (IC95 % 3,9-4,0)."
+    },
+    "1.17.4": {
+      "follow_up": "Spermogramme de contrôle idéalement 3 mois après l'analyse initiale ; dès que possible si azoospermie ou oligozoospermie sévère."
+    },
+    "1.17.7": {
+      "biological_thresholds": "Recherche de microdélétions du chromosome Y si azoospermie idiopathique ou concentration <1 million/ml."
+    },
+    "1.17.10": {
+      "biological_thresholds": "Envisager un caryotype si concentration spermatique persistante <5 millions/ml."
+    },
+    "1.18.3": {
+      "diagnostic_criteria": "AMH non utilisable comme facteur prédictif de grossesse clinique par conception spontanée."
+    },
+    "1.18.4": {
+      "diagnostic_criteria": "AMH ou compte des follicules antraux (CFA) comme prédicteurs de la réponse ovarienne, pour la décision clinique et le conseil sur la probabilité de naissance vivante après AMP."
+    },
+    "1.18.5": {
+      "diagnostic_criteria": "FSH non utilisable pour prédire la réponse ovarienne ni le résultat de l'AMP."
+    },
+    "1.18.7": {
+      "biological_thresholds": "Progestéronémie en milieu de phase lutéale (J21 d'un cycle de 28 jours) pour confirmer l'ovulation, même si cycles réguliers.",
+      "monitoring": "Dosage unique de progestérone en phase lutéale moyenne."
+    },
+    "1.18.8": {
+      "monitoring": "Cycles longs irréguliers : progestéronémie plus tardive (ex. J28 d'un cycle de 35 jours), répétée chaque semaine jusqu'aux règles suivantes."
+    },
+    "1.19.4": {
+      "biological_thresholds": "Partenaire masculin VIH+ : risque de transmission négligeable si observance HAART, charge virale plasmatique <50 copies/ml depuis >6 mois, pas d'autre infection et rapports non protégés limités à l'ovulation."
+    },
+    "1.19.5": {
+      "biological_thresholds": "Partenaire masculin VIH+ non observant ou charge virale ≥50 copies/ml : proposer un lavage du sperme.",
+      "treatment_indications": "Lavage du sperme."
+    },
+    "1.20.2": {
+      "follow_up": "Éviter une grossesse pendant au moins 1 mois après la vaccination contre la rubéole."
+    },
+    "1.30.1": {
+      "population_concerned": "Hypogonadisme hypogonadotrope avec infertilité anovulatoire ; IMC <18,5 kg/m2 et/ou exercice intense"
+    },
+    "1.30.2": {
+      "medication": [
+        "gonadotrophines avec activité LH",
+        "GnRH"
+      ],
+      "treatment_indications": "Induction de l'ovulation dans l'hypogonadisme hypogonadotrope."
+    },
+    "1.36.1": {
+      "treatment_duration": "Expectative jusqu'à 2 ans (incluant le temps déjà passé à essayer de concevoir)."
+    },
+    "1.36.2": {
+      "treatment_indications": "Endométriose sans grossesse après 2 ans d'expectative ou après chirurgie : envisager jusqu'à 4 cycles d'IIU avec stimulation par gonadotrophines avant la FIV, ou proposer la FIV.",
+      "medication": [
+        "gonadotrophines"
+      ]
+    },
+    "1.37.1": {
+      "treatment_indications": "12 cycles d'IIU non stimulée avant d'envisager la FIV (incapacité de rapports vaginaux pour handicap physique ou trouble psychosexuel ; azoospermie avec don de sperme si prélèvement chirurgical impossible ou échec)."
+    },
+    "1.37.2": {
+      "treatment_indications": "Insémination avec donneur sans grossesse après 6 cycles : proposer 6 cycles d'IIU non stimulée avec donneur avant la FIV."
+    },
+    "1.38.1": {
+      "treatment_duration": "Infertilité inexpliquée : essayer de concevoir pendant 2 ans au total avant traitement."
+    },
+    "1.38.3": {
+      "treatment_indications": "Après 2 ans d'infertilité inexpliquée : envisager jusqu'à 4 cycles d'IIU avec stimulation par gonadotrophines avant la FIV, ou proposer la FIV.",
+      "medication": [
+        "gonadotrophines"
+      ]
+    },
+    "1.39.3": {
+      "inclusion_criteria": "Proposer la FIV avant le 42e anniversaire si : cause diagnostiquée sans autre traitement adapté ou en échec ; ou infertilité inexpliquée sans grossesse après 2 ans de rapports (avec ou sans IIU) ; ou absence de grossesse après 12 cycles d'insémination (dont ≥6 IIU)."
+    },
+    "1.39.6": {
+      "inclusion_criteria": "Moins de 40 ans et critères de 1.39.3 remplis : 3 cycles complets de FIV ; au 40e anniversaire, terminer le cycle en cours sans en proposer d'autres."
+    },
+    "1.39.7": {
+      "inclusion_criteria": "Moins de 40 ans sans grossesse après 3 cycles complets : envisager jusqu'à 3 cycles complets supplémentaires."
+    },
+    "1.39.9": {
+      "inclusion_criteria": "40 ou 41 ans, critères de 1.39.3 remplis, sans FIV antérieure : 1 cycle complet de FIV."
+    },
+    "1.49.3": {
+      "imaging_criteria": "Transfert non recommandé si endomètre <5 mm (grossesse peu probable)."
+    },
+    "1.49.6": {
+      "treatment_indications": "Nombre d'embryons transférés selon l'âge : <37 ans : SET au 1er cycle ; SET au 2e cycle si ≥1 embryon de top qualité, sinon envisager 2 ; au plus 2 au 3e cycle. 37-39 ans : SET aux 1er et 2e cycles si ≥1 embryon de top qualité, sinon envisager DET ; au plus 2 au 3e cycle. 40-41 ans : envisager DET."
+    },
+    "1.49.8": {
+      "contraindications": "Ne jamais transférer plus de 2 embryons au cours d'un cycle de FIV."
+    },
+    "1.53.8": {
+      "follow_up": "Suivi au moins tous les 5 ans des personnes ayant du matériel conservé pour décider de la poursuite de la conservation financée par le NHS."
+    }
+  },
+  "divergences": {
+    "1.18.4": "ESHRE OS 2025 R3 (Strong, ⊕○○○) : AFC, AMH, FSH, LH, oestradiol, progestérone basaux et inhibine B non recommandés pour prédire grossesse et naissance vivante. NICE 1.18.4 : AMH ou CFA comme prédicteurs de la réponse ovarienne, utilisés pour informer la décision et le conseil sur la probabilité de naissance vivante après AMP. Concordance sur la prédiction de la réponse (ESHRE R1), nuance sur l'usage pour le pronostic de naissance vivante.",
+    "1.18.5": "Concordant : ESHRE OS 2025 R2 (FSH basale non recommandée pour prédire la réponse) et R3 (ni la grossesse / naissance vivante). | Divergence avec OMS Infertilité 2025 (n° 13) : l'OMS admet la FSH à J2-J3, au même titre que CFA et AMH, si un test de réserve ovarienne est réalisé (diagnostic de réserve basse, fondé d'abord sur l'âge).",
+    "1.53.6": "Renvoi explicite de NICE à la partie D de l'ESHRE OS 2025 (préservation de la fertilité et don d'ovocytes, R62-R78).",
+    "1.7.1": "Complémentaire : OMS Infertilité 2025 (n° 09, forte, certitude modérée) - conseil bref d'arrêt du tabac (30 s à 3 min, 5A) à chaque consultation.",
+    "1.17.4": "Proche : OMS Infertilité 2025 (n° 19) - répéter le spermogramme anormal après au moins 11 semaines (NICE : idéalement 3 mois).",
+    "1.18.7": "Concordant : OMS Infertilité 2025 (n° 11) - confirmation présomptive de l'ovulation par progestéronémie en milieu de phase lutéale plutôt que par échographie.",
+    "1.18.13": "Concordant : OMS Infertilité 2025 (n° 14) - HSG ou HyCoSy pour la perméabilité tubaire.",
+    "1.18.14": "Concordant : OMS Infertilité 2025 (n° 14) - HSG ou HyCoSy pour la perméabilité tubaire.",
+    "1.28.1": "Proche : OMS Infertilité 2025 (n° 35) - traitement chirurgical ou radiologique plutôt qu'expectative en cas de varicocèle clinique (hors AMP).",
+    "1.32.1": "Concordant : OMS Infertilité 2025 (n° 27) - cabergoline plutôt que bromocriptine.",
+    "1.34.1": "Concordant sur le principe : OMS Infertilité 2025 (n° 28-30) - chirurgie si < 35 ans et atteinte légère à modérée (Hull-Rutherford I-II) ; FIV si atteinte sévère ou ≥ 35 ans.",
+    "1.34.3": "Concordant : OMS Infertilité 2025 (n° 31) - salpingectomie ou occlusion tubaire avant FIV en cas d'hydrosalpinx.",
+    "1.34.4": "Concordant : OMS Infertilité 2025 (n° 32) - salpingectomie ou occlusion plutôt qu'aspiration ; aspiration si les deux premières sont indisponibles.",
+    "1.38.1": "Différence de délai : OMS Infertilité 2025 (n° 21) - diagnostic d'infertilité inexpliquée après 12 mois ; expectative suggérée plutôt qu'IIU non stimulée ou stimulation avec rapports programmés (n° 39-40).",
+    "1.38.2": "Concordant : OMS Infertilité 2025 (n° 40) - expectative plutôt que stimulation ovarienne avec rapports programmés.",
+    "1.38.3": "Divergence : OMS Infertilité 2025 (n° 41-42) - après échec de l'expectative, IIU stimulée par citrate de clomifène ou létrozole plutôt que par gonadotrophines ; NICE envisage jusqu'à 4 cycles d'IIU stimulée par gonadotrophines. Concordance sur la FIV après échec (OMS n° 43).",
+    "1.50.3": "Concordant : OMS Infertilité 2025 (n° 44, forte, certitude faible) - FIV seule plutôt que FIV-ICSI dans l'infertilité inexpliquée.",
+    "1.18.12": "Divergence : ATA 2026 (Recommendations Table 4, GPS) - TSH chez toutes les femmes non enceintes consultant pour infertilité ou fausses couches à répétition ; NICE : seulement en cas de symptômes.",
+    "1.42.1": "Concordant : ATA 2026 (Tables 7 et 11) - pas de prednisolone/glucocorticoïdes ni d'immunoglobulines IV chez les femmes TPOAb+."
+  },
+  "cross_reference_sections": {
+    "1.40": [
+      "ESHRE-OS-2025",
+      "Partie B (prétraitements), R5-R11"
+    ],
+    "1.43": [
+      "ESHRE-OS-2025",
+      "Partie C (freinage hypophysaire et stimulation), R12-R61"
+    ],
+    "1.44": [
+      "ESHRE-OS-2025",
+      "Partie E (surveillance), R79-R95"
+    ],
+    "1.45": [
+      "ESHRE-OS-2025",
+      "Partie F (déclenchement et soutien lutéal), R96-R113"
+    ],
+    "1.46": [
+      "ESHRE-OS-2025",
+      "Partie G (prévention du SHO), R114-R121"
+    ]
+  },
+  "removed_sections": {
+    "1.31": "Recommandations retirées : NICE élabore une recommandation dédiée au SOPK (cf. référentiel GY-05, publication attendue)."
+  },
+  "short_name": "NICE NG257 (2026)",
+  "table_rec_numbers": {
+    "1": [
+      "1.4.1",
+      "1.4.4"
+    ],
+    "2": [
+      "1.4.2",
+      "1.4.4"
+    ]
+  }
+}

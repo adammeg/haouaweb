@@ -1,0 +1,253 @@
+{
+  "_comment": "Règle de l'interruption de grossesse pour anomalie fœtale (RCOG 2010) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "OB-IMG-001",
+      "version": "1.0.0",
+      "title": "Anomalie fœtale : information non directive, médecine fœtale, parcours pluridisciplinaire ; refus de l'interruption pleinement soutenu ; interruption décidée à partir de 22 SA : fœticide proposé (RCOG 2010)",
+      "domain": "obstetrique",
+      "subdomain": "médecine fœtale",
+      "pathology_ids": [
+        "OB-13",
+        "OB-11"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "fetal_anomaly_diagnosed"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 55,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "fetal_anomaly_diagnosed",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "fetal_anomaly_diagnosed"
+      ],
+      "optional_variables": [
+        "termination_for_fetal_anomaly_decided",
+        "fetal_anomaly_lethal"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Anomalie fœtale diagnostiquée : orientation vers un médecin expert en médecine fœtale ; annonce par un professionnel formé avec soutien immédiat ; parcours pluridisciplinaire ; attitude non directive, sans jugement ; ne pas présumer du choix, même pour une anomalie létale, et soutenir pleinement la poursuite de la grossesse ; suivi organisé après une interruption.",
+        "quote_refs": [
+          "RCOG-TOPFA-2010-R02",
+          "RCOG-TOPFA-2010-R03",
+          "RCOG-TOPFA-2010-R04",
+          "RCOG-TOPFA-2010-R05",
+          "RCOG-TOPFA-2010-R06",
+          "RCOG-TOPFA-2010-R10"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "RCOG-TOPFA-2010-R02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-TOPFA-2010-R03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-TOPFA-2010-R04",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-TOPFA-2010-R05",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-TOPFA-2010-R06",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-TOPFA-2010-R10",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-TOPFA-2010-R08",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-TOPFA-2010-R09",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-TOPFA-2010-R07",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Terme en semaines révolues ; décision d'interruption saisie par le médecin.",
+      "limitations": "RCOG 2010 (interruption de grossesse pour anomalie fœtale, cadre britannique) ; en France, l'IMG relève d'un CPDPN et du cadre légal français, non encodés ; aucune dose.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "23 SA décidée",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "fetal_anomaly_diagnosed",
+              "value": true
+            },
+            {
+              "var": "termination_for_fetal_anomaly_decided",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": "23+0"
+            },
+            {
+              "var": "fetal_anomaly_lethal",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "all": [
+                  {
+                    "var": "termination_for_fetal_anomaly_decided",
+                    "op": "known"
+                  },
+                  {
+                    "var": "termination_for_fetal_anomaly_decided",
+                    "op": "is_true"
+                  }
+                ]
+              },
+              {
+                "var": "ga_completed_weeks",
+                "op": "known"
+              },
+              {
+                "var": "ga_completed_weeks",
+                "op": ">=",
+                "value": 22,
+                "unit": "weeks",
+                "anchor": "Live birth becomes increasingly common after 22 weeks"
+              },
+              {
+                "all": [
+                  {
+                    "var": "fetal_anomaly_lethal",
+                    "op": "known"
+                  },
+                  {
+                    "var": "fetal_anomaly_lethal",
+                    "op": "is_true"
+                  }
+                ]
+              }
+            ]
+          },
+          "message": "Interruption à partir de 22 SA, anomalie incompatible avec la survie : fœticide proposé, une interruption sans fœticide peut être préférée ; plan d'accouchement discuté.",
+          "quote_refs": [
+            "RCOG-TOPFA-2010-R08"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "all": [
+                  {
+                    "var": "termination_for_fetal_anomaly_decided",
+                    "op": "known"
+                  },
+                  {
+                    "var": "termination_for_fetal_anomaly_decided",
+                    "op": "is_true"
+                  }
+                ]
+              },
+              {
+                "var": "ga_completed_weeks",
+                "op": "known"
+              },
+              {
+                "var": "ga_completed_weeks",
+                "op": ">=",
+                "value": 22,
+                "unit": "weeks",
+                "anchor": "Live birth becomes increasingly common after 22 weeks"
+              }
+            ]
+          },
+          "message": "Interruption à partir de 22 SA : fœticide proposé systématiquement ; sans fœticide, une naissance vivante est possible et l'enfant doit recevoir les soins adaptés.",
+          "quote_refs": [
+            "RCOG-TOPFA-2010-R08",
+            "RCOG-TOPFA-2010-R09"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "all": [
+                  {
+                    "var": "termination_for_fetal_anomaly_decided",
+                    "op": "known"
+                  },
+                  {
+                    "var": "termination_for_fetal_anomaly_decided",
+                    "op": "is_true"
+                  }
+                ]
+              },
+              {
+                "var": "ga_completed_weeks",
+                "op": "known"
+              },
+              {
+                "var": "ga_completed_weeks",
+                "op": "<",
+                "value": 22,
+                "unit": "weeks",
+                "anchor": "Live birth becomes increasingly common after 22 weeks"
+              }
+            ]
+          },
+          "message": "Interruption avant 22 SA : naissance vivante très rare mais possible, à expliquer au couple ; équipe formée.",
+          "quote_refs": [
+            "RCOG-TOPFA-2010-R07"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "03f88535380878e071fa7564f9010d5f64b67fa3561cbdab49395782ca121d64",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 83 à 85)"
+    }
+  ]
+}

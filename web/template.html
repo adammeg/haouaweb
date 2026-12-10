@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>HawaeMD — Référentiel des pathologies et des sociétés savantes</title>
+<meta name="description" content="Quelle société savante, quels documents, pour quelle pathologie : le référentiel HawaeMD, avec la page et la section pour chaque entrée.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Spectral:ital,wght@0,300;0,400;0,600;1,400&display=swap">
+<style>
+  /* ---------- jetons ---------- */
+  :root{
+    --souche:#E4E7E1;
+    --feuille:#FDFDFB;
+    --encre:#1A2430;
+    --verdigris:#2C6B5F;
+    --ocre:#7A5A2C;
+    --grise:#58605C;
+    --filet:rgba(26,36,48,.16);
+    --filet-fort:rgba(26,36,48,.28);
+    --serif:"Spectral","Iowan Old Style",Georgia,"Times New Roman",serif;
+    --grot:"Archivo","Helvetica Neue",Arial,sans-serif;
+    --s1:.78rem; --s2:.88rem; --s3:1rem; --s4:1.22rem;
+    --s5:1.5rem; --s6:1.9rem; --s7:2.4rem; --s8:3rem;
+  }
+
+  /* ---------- base ---------- */
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--souche);
+    color:var(--encre);
+    font-family:var(--serif);
+    font-size:var(--s3);
+    line-height:1.62;
+    font-weight:400;
+    -webkit-font-smoothing:antialiased;
+  }
+  :focus-visible{outline:2px solid var(--verdigris); outline-offset:3px; border-radius:1px}
+  .sr-only{
+    position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+    overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;
+  }
+  .saut{
+    position:absolute; left:-9999px; top:0; z-index:9;
+    background:var(--feuille); color:var(--encre);
+    padding:.6rem 1rem; font-family:var(--grot); font-size:var(--s2);
+  }
+  .saut:focus{left:1rem; top:.6rem}
+
+  /* ---------- bandeau ---------- */
+  .bandeau{
+    display:flex; align-items:baseline; justify-content:space-between; gap:1.5rem;
+    padding:.95rem clamp(1rem,4vw,2.6rem);
+    border-bottom:1px solid var(--filet);
+    font-family:var(--grot);
+    font-size:var(--s1);
+    color:var(--grise);
+  }
+  .marque{
+    font-weight:600; font-size:var(--s4); letter-spacing:-.015em;
+    color:var(--encre);
+  }
+  .bandeau-droite{display:flex; gap:1.1rem; font-variant-numeric:tabular-nums}
+
+  /* ---------- codex ---------- */
+  .codex{
+    display:grid;
+    grid-template-columns:22rem minmax(0,1fr);
+    align-items:start;
+  }
+
+  /* ---------- index ---------- */
+  .index{
+    position:sticky; top:0;
+    height:100vh;
+    overflow-y:auto;
+    padding:1.5rem 1.25rem 4rem 1.6rem;
+    border-right:1px solid var(--filet);
+    font-family:var(--grot);
+  }
+  .index-tete{
+    margin:0 0 1.35rem;
+    font-size:var(--s1);
+    color:var(--grise);
+    font-variant-numeric:tabular-nums;
+  }
+  .index-pli > summary{list-style:none; cursor:default; display:block}
+  .index-pli > summary::-webkit-details-marker{display:none}
+  .index-pli:not([open]) > #index-groupes{display:block}
+  .index-section{
+    margin:1.35rem 0 .4rem;
+    font-size:var(--s1);
+    font-weight:500;
+    color:var(--grise);
+    display:flex; gap:.5rem; align-items:baseline;
+  }
+  .index-section-code{
+    color:var(--encre);
+    font-weight:600;
+    font-variant-numeric:tabular-nums;
+    letter-spacing:.03em;
+    flex:0 0 auto;
+    white-space:nowrap;
+  }
+  .index-liste{margin:0; padding:0; list-style:none}
+  .entree{
+    display:grid;
+    grid-template-columns:3.6rem minmax(0,1fr);
+    gap:.4rem;
+    width:100%;
+    padding:.24rem 0;
+    text-align:left;
+    background:none; border:0; cursor:pointer;
+    font-family:var(--serif);
+    font-size:var(--s2);
+    line-height:1.38;
+    color:var(--encre);
+  }
+  .entree-code{
+    font-family:var(--grot);
+    font-size:var(--s1);
+    color:var(--grise);
+    font-variant-numeric:tabular-nums;
+    letter-spacing:.02em;
+    padding-top:.15rem;
+  }
+  .entree-titre{text-decoration:underline; text-decoration-color:transparent; text-underline-offset:.16em}
+  .entree:hover .entree-titre{text-decoration-color:var(--filet-fort)}
+  .entree[aria-current="true"] .entree-code{color:var(--verdigris)}
+  .entree[aria-current="true"] .entree-titre{font-weight:600; text-decoration-color:var(--verdigris)}
+
+  /* ---------- feuille de question ---------- */
+  .feuille{
+    max-width:60rem;
+    padding:clamp(2.5rem,7vh,5.5rem) clamp(1.25rem,5vw,4rem) 6rem;
+  }
+  .demande{margin:0}
+  .phrase{
+    margin:0;
+    font-size:clamp(1.7rem,3.5vw,2.85rem);
+    line-height:1.2;
+    letter-spacing:-.014em;
+    font-weight:400;
+    max-width:30ch;
+  }
+  .phrase-trou{white-space:nowrap}
+  .phrase-point{margin-left:.1em}
+  .mesureur{
+    position:absolute; left:-9999px; top:0;
+    white-space:pre; visibility:hidden; pointer-events:none;
+  }
+  .phrase-champ{
+    font:inherit;
+    color:var(--encre);
+    background:transparent;
+    border:0;
+    border-bottom:2px solid var(--filet-fort);
+    padding:0 .02em .04em;
+    margin:0;
+    width:auto;
+    min-width:4ch;
+    max-width:100%;
+    transition:border-color .18s ease;
+  }
+  .phrase-champ::-webkit-search-cancel-button,
+  .phrase-champ::-webkit-search-decoration{-webkit-appearance:none; appearance:none; display:none}
+  .phrase-champ::placeholder{color:var(--grise); font-style:italic; opacity:1}
+  .phrase-champ:focus{border-bottom-color:var(--verdigris); outline:none}
+  .phrase-champ::-webkit-search-cancel-button{cursor:pointer}
+
+  .compte{
+    margin:1.15rem 0 0;
+    font-family:var(--grot);
+    font-size:var(--s1);
+    color:var(--grise);
+    font-variant-numeric:tabular-nums;
+    min-height:1.2em;
+  }
+  .pistes{margin:.35rem 0 0; font-size:var(--s2); color:var(--grise); max-width:52ch}
+  .piste{
+    font:inherit; color:var(--encre);
+    background:none; border:0; padding:0; cursor:pointer;
+    text-decoration:underline; text-decoration-color:var(--filet-fort); text-underline-offset:.2em;
+  }
+  .piste:hover{color:var(--verdigris); text-decoration-color:var(--verdigris)}
+
+  /* ---------- fiche ---------- */
+  .fiche{
+    margin-top:clamp(2rem,5vh,3.25rem);
+    background:var(--feuille);
+    border:1px solid var(--filet);
+    padding:clamp(1.25rem,2.6vw,2.35rem);
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 9.5rem;
+    grid-template-areas:"tete tete" "corps marge";
+    column-gap:clamp(1.25rem,3vw,2.5rem);
+  }
+  .fiche-tete{grid-area:tete; margin-bottom:1.5rem}
+  .fiche-titre{
+    margin:0 0 .45rem;
+    font-size:clamp(1.3rem,2.2vw,1.8rem);
+    line-height:1.24;
+    font-weight:600;
+    letter-spacing:-.012em;
+    max-width:38ch;
+  }
+  .fiche-repere{display:flex; flex-wrap:wrap; align-items:baseline; gap:.85rem}
+  .fiche-code{
+    font-family:var(--grot); font-size:var(--s2); font-weight:600;
+    letter-spacing:.04em; font-variant-numeric:tabular-nums;
+  }
+  .fiche-section{font-size:var(--s2); color:var(--grise); font-style:italic}
+
+  .fiche-corps{grid-area:corps; margin:0}
+  .fiche-corps dt{
+    font-family:var(--grot); font-size:var(--s1); font-weight:500;
+    color:var(--grise); margin-bottom:.15rem;
+  }
+  .fiche-corps dd{margin:0 0 1.25rem; max-width:62ch}
+  .fiche-corps dd:last-child{margin-bottom:0}
+
+  .docs{margin:.15rem 0 0; padding-left:1.55rem}
+  .docs li{padding-left:.35rem; margin-bottom:.3rem}
+  .docs li::marker{color:var(--grise); font-family:var(--grot); font-size:var(--s1)}
+  .gl{display:inline-block; width:1.05em; font-size:.82em; vertical-align:.05em}
+  .gl--verifie{color:var(--verdigris)}
+  .gl--classique{color:var(--ocre)}
+
+  .legende{
+    margin:1.15rem 0 0;
+    font-family:var(--grot); font-size:var(--s1);
+    line-height:1.55; color:var(--grise);
+    max-width:58ch;
+  }
+  .legende p{margin:0 0 .2rem}
+
+  /* ---------- marge ---------- */
+  .fiche-marge{
+    grid-area:marge;
+    position:relative;
+    padding-left:1.1rem;
+    font-family:var(--grot);
+    font-size:var(--s1);
+    line-height:1.5;
+    color:var(--grise);
+  }
+  .fiche-marge::before{
+    content:""; position:absolute; left:0; top:0; bottom:0; width:1px;
+    background:var(--filet);
+    transform-origin:top;
+  }
+  .fiche-marge p{margin:0 0 .55rem; font-variant-numeric:tabular-nums}
+  .fiche-marge p:last-child{margin-bottom:0}
+  .marge-glose{font-size:var(--s1); font-style:normal}
+
+  /* ---------- dénominations ---------- */
+  .denoms{margin-top:1.5rem; border-top:1px solid var(--filet); padding-top:.85rem}
+  .denoms summary{
+    cursor:pointer; font-family:var(--grot); font-size:var(--s1);
+    color:var(--grise); list-style-position:outside;
+  }
+  .denoms summary:hover{color:var(--encre)}
+  .denoms-liste{
+    margin:.9rem 0 0;
+    display:grid;
+    grid-template-columns:5.5rem minmax(0,1fr);
+    gap:.2rem .9rem;
+    font-size:var(--s2);
+  }
+  .denoms-liste dt{font-family:var(--grot); font-size:var(--s1); font-weight:600; padding-top:.2rem}
+  .denoms-liste dd{margin:0}
+  .denoms-liste .portee{color:var(--grise); font-size:var(--s1); font-family:var(--grot)}
+
+  /* ---------- abstention ---------- */
+  .fiche--vide{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"tete" "corps";
+  }
+  .vide-titre{
+    margin:0 0 .9rem;
+    font-size:clamp(1.15rem,1.9vw,1.45rem);
+    line-height:1.35;
+    max-width:46ch;
+  }
+  .vide-suite{margin:0 0 .55rem; color:var(--grise); max-width:58ch}
+  .vide-pistes{margin:0; font-size:var(--s2); color:var(--grise); max-width:58ch}
+
+  /* ---------- autres résultats ---------- */
+  .autres{margin-top:2rem}
+  .autres-tete{
+    font-family:var(--grot); font-size:var(--s1); color:var(--grise);
+    margin:0 0 .5rem; font-variant-numeric:tabular-nums;
+  }
+  .autres-liste{margin:0; padding:0; list-style:none}
+  .autres-liste .entree{padding:.2rem 0}
+
+  /* ---------- pied ---------- */
+  .mentions{
+    margin:clamp(3rem,7vh,4.5rem) 0 0;
+    padding-top:1rem;
+    border-top:1px solid var(--filet);
+    font-family:var(--grot); font-size:var(--s1);
+    line-height:1.6; color:var(--grise);
+    max-width:62ch;
+  }
+  .mentions p{margin:0 0 .35rem}
+
+  /* ---------- mouvement ---------- */
+  @keyframes tirer{from{transform:scaleY(0)} to{transform:scaleY(1)}}
+  .fiche--nouvelle .fiche-marge::before{animation:tirer .34s cubic-bezier(.2,.7,.3,1) both}
+  @media (prefers-reduced-motion:reduce){
+    .fiche--nouvelle .fiche-marge::before{animation:none}
+    *{transition-duration:.01ms !important}
+  }
+
+  /* ---------- étroit ---------- */
+  @media (max-width:900px){
+    .codex{grid-template-columns:1fr}
+    .index{
+      position:static; height:auto; max-height:none; overflow:visible;
+      border-right:0; border-bottom:1px solid var(--filet);
+      padding:1.1rem 1.25rem 1.4rem;
+    }
+    .index-tete{margin-bottom:0}
+    .index-pli > summary{
+      cursor:pointer; display:flex; justify-content:space-between; align-items:center;
+    }
+    .index-pli > summary::after{
+      content:""; width:.5rem; height:.5rem; margin-right:.35rem;
+      border-right:1.5px solid var(--grise); border-bottom:1.5px solid var(--grise);
+      transform:rotate(45deg);
+      transition:transform .18s ease;
+    }
+    .index-pli[open] > summary::after{transform:rotate(-135deg)}
+    .index-pli[open] > summary{margin-bottom:1.2rem}
+    .index-pli:not([open]) > #index-groupes{display:none}
+    .feuille{padding-top:2.25rem}
+    .fiche{
+      grid-template-columns:minmax(0,1fr);
+      grid-template-areas:"tete" "corps" "marge";
+    }
+    .fiche-marge{
+      margin-top:1.35rem; padding:0; padding-top:.75rem;
+      display:flex; flex-wrap:wrap; gap:.4rem 1.4rem;
+      border-top:1px solid var(--filet);
+    }
+    .fiche-marge::before{display:none}
+    .denoms-liste{grid-template-columns:4.5rem minmax(0,1fr)}
+  }
+
+  /* ---------- impression ---------- */
+  @media print{
+    body{background:#fff}
+    .bandeau,.index,.compte,.pistes,.autres{display:none}
+    .codex{grid-template-columns:1fr}
+    .feuille{max-width:none; padding:0}
+    .fiche{border:0; padding:0; margin-top:1.5rem}
+    .phrase{font-size:1.4rem}
+    .phrase-champ{border-bottom:1px solid #000}
+  }
+</style>
+</head>
+<body>
+<a class="saut" href="#question">Aller à la question</a>
+
+<header class="bandeau">
+  <span class="marque">HawaeMD</span>
+  <span class="bandeau-droite">
+    <span>version __VERSION__</span>
+    <span>__DATE__</span>
+  </span>
+</header>
+
+<div class="codex">
+  <nav class="index" aria-label="Index des entrées du référentiel">
+    <details class="index-pli" id="index-pli" open>
+      <summary class="index-tete" id="index-tete">169 entrées</summary>
+      <div id="index-groupes"></div>
+    </details>
+  </nav>
+
+  <main class="feuille" id="question">
+    <h1 class="sr-only">Référentiel des pathologies et des sociétés savantes</h1>
+
+    <form class="demande" id="demande" role="search">
+      <label class="sr-only" for="q">Pathologie, sigle ou identifiant</label>
+      <p class="phrase">
+        <span class="phrase-avant">Quelle société savante pour</span>
+        <span class="phrase-trou"><input class="phrase-champ" id="q" name="q" type="search" autocomplete="off"
+               spellcheck="false" placeholder="la prééclampsie" size="16"><span class="phrase-point">?</span></span>
+      </p>
+    </form>
+
+    <p class="compte" id="compte" role="status" aria-live="polite"></p>
+    <p class="pistes" id="pistes" hidden>
+      Le référentiel couvre 169 pathologies. Essayez
+      <button class="piste" type="button" data-q="prééclampsie">prééclampsie</button>,
+      <button class="piste" type="button" data-q="SOPK">SOPK</button> ou
+      <button class="piste" type="button" data-q="OB-20">OB-20</button>.
+    </p>
+
+    <div id="resultat"></div>
+
+    <footer class="mentions">
+      <p>Ce référentiel ne contient aucune recommandation clinique. Il indique la société savante
+      source et les documents à consulter pour chaque pathologie.</p>
+      <p>Réponses extractives : chaque ligne provient du document, avec sa page et sa section.
+      Aucune dose, aucun critère, aucune conduite à tenir.</p>
+    </footer>
+  </main>
+</div>
+
+<script>const KB = /*__KB_DATA__*/;</script>
+<script>
+(function(){
+  "use strict";
+
+  var qEl      = document.getElementById("q");
+  var formEl   = document.getElementById("demande");
+  var compteEl = document.getElementById("compte");
+  var pistesEl = document.getElementById("pistes");
+  var outEl    = document.getElementById("resultat");
+  var indexEl  = document.getElementById("index-groupes");
+  var teteEl   = document.getElementById("index-tete");
+
+  var ENTRIES  = KB.entries;
+  var SOCIETES = KB.societies;
+  var derniereId = null;
+
+  /* ---------- utilitaires ---------- */
+  function esc(s){
+    return String(s == null ? "" : s)
+      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+      .replace(/"/g,"&quot;");
+  }
+  function norm(s){
+    return String(s == null ? "" : s).normalize("NFD")
+      .replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  }
+
+  var VIDES = new Set(["quelle","quel","quels","quelles","societe","societes","savante","savantes",
+    "document","documents","pour","la","le","les","de","du","des","est","priorite","quoi","au","aux",
+    "dans","sur","qui","que","un","une","et","ou","a"]);
+
+  var HAY = Object.create(null);
+  ENTRIES.forEach(function(e){
+    HAY[e.id] = norm([e.id, e.title, e.section, e.section_title, e.part,
+      e.scope || "", (e.primary||[]).join(" "), (e.complementary||[]).join(" ")].join(" "));
+  });
+
+  function chercher(saisie){
+    var nq = norm(saisie).trim();
+    if (!nq) return [];
+    for (var i = 0; i < ENTRIES.length; i++){
+      if (norm(ENTRIES[i].id) === nq) return [ENTRIES[i]];
+    }
+    var mots = nq.split(/[^a-z0-9]+/).filter(function(t){ return t && !VIDES.has(t); });
+    if (!mots.length) return [];
+
+    var scores = [];
+    ENTRIES.forEach(function(e){
+      var foin = HAY[e.id], s = 0;
+      for (var j = 0; j < mots.length; j++){
+        if (foin.indexOf(mots[j]) === -1) return;
+        s += 1;
+      }
+      var titre = norm(e.title);
+      if (titre === nq) s += 10;
+      else if (titre.indexOf(nq) === 0) s += 6;
+      else if (titre.indexOf(nq) !== -1) s += 4;
+      scores.push([s, e]);
+    });
+    scores.sort(function(a, b){
+      return b[0] - a[0] || a[1].id.localeCompare(b[1].id);
+    });
+    return scores.map(function(x){ return x[1]; });
+  }
+
+  /* ---------- glyphes de statut ---------- */
+  function glyphe(d){
+    if (d.verified){
+      return '<span class="gl gl--verifie" role="img" aria-label="Document publié ou mis à jour entre 2024 et 2026, existence vérifiée">\u25B2</span>';
+    }
+    return '<span class="gl gl--classique" role="img" aria-label="Référence classique, à reconfirmer">\u25CF</span>';
+  }
+
+  /* ---------- rendu d'une fiche ---------- */
+  function fiche(e){
+    var nouvelle = e.id !== derniereId;
+    derniereId = e.id;
+
+    var docs = (e.documents || []).map(function(d){
+      return "<li>" + glyphe(d) + esc(d.text) + "</li>";
+    }).join("");
+
+    var soc = (e.primary && e.primary.length) ? e.primary.join(", ") : "Aucune indiquée";
+    var comp = (e.complementary && e.complementary.length) ? e.complementary.join(", ") : "Aucune indiquée";
+
+    var lignes = [];
+    lignes.push("<dt>Sources principales</dt><dd>" + esc(soc) + "</dd>");
+    if (comp) lignes.push("<dt>Sources complémentaires</dt><dd>" + esc(comp) + "</dd>");
+    if (e.scope) lignes.push("<dt>Périmètre indiqué</dt><dd>" + esc(e.scope) + "</dd>");
+    if (docs) lignes.push("<dt>Documents de référence indiqués</dt><dd><ol class=\"docs\">" + docs + "</ol>" +
+      "<div class=\"legende\">" +
+      "<p>\u25B2 Document publié ou mis à jour entre 2024 et 2026, existence vérifiée lors de la rédaction : 96 documents.</p>" +
+      "<p>\u25CF Référence classique : titre et année à reconfirmer.</p>" +
+      "</div></dd>");
+
+    var marge = [
+      "page " + e.page,
+      "section " + e.section,
+      "priorité " + e.priority + (e.priority === 1 ? '<br><span class="marge-glose">cœur de base</span>' : "")
+    ].map(function(l){ return "<p>" + l + "</p>"; }).join("");
+
+    var denoms = denominations(e);
+
+    return '<article class="fiche' + (nouvelle ? " fiche--nouvelle" : "") + '">' +
+      '<div class="fiche-tete">' +
+        '<h2 class="fiche-titre">' + esc(e.title) + "</h2>" +
+        '<p class="fiche-repere"><span class="fiche-code">' + esc(e.id) + "</span>" +
+        '<span class="fiche-section">' + esc(e.part) + ", section " + esc(e.section) + "</span></p>" +
+      "</div>" +
+      '<dl class="fiche-corps">' + lignes.join("") + denoms + "</dl>" +
+      '<div class="fiche-marge">' + marge + "</div>" +
+      "</article>";
+  }
+
+  function denominations(e){
+    var vus = [], cles = [];
+    (e.primary || []).concat(e.complementary || []).forEach(function(a){
+      if (vus.indexOf(a) === -1 && SOCIETES[a]){ vus.push(a); cles.push(a); }
+    });
+    if (!cles.length) return "";
+
+    var dl = cles.map(function(a){
+      var s = SOCIETES[a];
+      return "<dt>" + esc(a) + "</dt><dd>" + esc(s.name) +
+        (s.scope ? ' <span class="portee">' + esc(s.scope) + "</span>" : "") + "</dd>";
+    }).join("");
+
+    return '<dt>Dénominations</dt><dd>' +
+      '<details class="denoms"><summary>Le nom complet des ' + cles.length + " sociétés citées</summary>" +
+      '<dl class="denoms-liste">' + dl + "</dl></details></dd>";
+  }
+
+  /* ---------- abstention ---------- */
+  function abstention(saisie){
+    derniereId = null;
+    return '<article class="fiche fiche--vide">' +
+      '<div class="fiche-tete">' +
+        '<h2 class="vide-titre">Le référentiel ne contient aucune entrée pour « ' + esc(saisie) + " ».</h2>" +
+      "</div>" +
+      '<div class="fiche-corps">' +
+        "<p class=\"vide-suite\">Le document ne couvre ni cette pathologie ni cette formulation. " +
+        "Aucune réponse n'est proposée à partir d'une autre source.</p>" +
+        '<p class="vide-pistes">Essayez le sigle (SOPK, RCIU, GEU), un mot du titre, ou l\'identifiant de la fiche (OB-20, GY-16).</p>' +
+      "</div>" +
+    "</article>";
+  }
+
+  /* ---------- rendu global ---------- */
+  function rendre(saisie){
+    var res = chercher(saisie);
+    var net = saisie.trim();
+
+    pistesEl.hidden = net.length > 0;
+
+    if (!net){
+      outEl.innerHTML = "";
+      compteEl.textContent = "";
+      return;
+    }
+
+    compteEl.textContent = res.length === 0
+      ? "aucune entrée"
+      : (res.length === 1 ? "1 entrée sur " + ENTRIES.length : res.length + " entrées sur " + ENTRIES.length);
+
+    if (!res.length){
+      outEl.innerHTML = abstention(net);
+      marquerIndex(null);
+      return;
+    }
+
+    var html = fiche(res[0]);
+    if (res.length > 1){
+      var autres = res.slice(1, 7).map(function(e){
+        return '<li><button class="entree" type="button" data-id="' + esc(e.id) + '">' +
+          '<span class="entree-code">' + esc(e.id) + "</span>" +
+          '<span class="entree-titre">' + esc(e.title) + "</span></button></li>";
+      }).join("");
+      html += '<div class="autres"><p class="autres-tete">Autres entrées correspondantes</p>' +
+        '<ul class="autres-liste">' + autres + "</ul></div>";
+    }
+    outEl.innerHTML = html;
+    marquerIndex(res[0].id);
+  }
+
+  function marquerIndex(id){
+    var boutons = document.querySelectorAll(".entree[data-id]");
+    for (var i = 0; i < boutons.length; i++){
+      var b = boutons[i];
+      if (b.getAttribute("data-id") === id) b.setAttribute("aria-current", "true");
+      else b.removeAttribute("aria-current");
+    }
+  }
+
+  /* ---------- index ---------- */
+  function construireIndex(){
+    var groupes = [], parcle = Object.create(null);
+    ENTRIES.forEach(function(e){
+      var cle = e.part + "|" + e.section;
+      if (!parcle[cle]){
+        parcle[cle] = {part: e.part, code: e.section, titre: e.section_title, items: []};
+        groupes.push(parcle[cle]);
+      }
+      parcle[cle].items.push(e);
+    });
+
+    var html = groupes.map(function(g){
+      var items = g.items.map(function(e){
+        return '<li><button class="entree" type="button" data-id="' + esc(e.id) + '">' +
+          '<span class="entree-code">' + esc(e.id) + "</span>" +
+          '<span class="entree-titre">' + esc(e.title) + "</span></button></li>";
+      }).join("");
+      return '<div class="index-groupe">' +
+        '<p class="index-section"><span class="index-section-code">' + esc(g.code) + "</span>" +
+        "<span>" + esc(g.titre) + "</span></p>" +
+        '<ul class="index-liste">' + items + "</ul></div>";
+    }).join("");
+
+    indexEl.innerHTML = html;
+    teteEl.textContent = ENTRIES.length + " entrées, " + KB.meta.pages + " pages";
+  }
+
+  /* ---------- dimension du champ ---------- */
+  var phraseEl = document.querySelector(".phrase");
+  var mesureur = document.createElement("span");
+  mesureur.className = "mesureur";
+  mesureur.setAttribute("aria-hidden", "true");
+  phraseEl.appendChild(mesureur);
+
+  function ajuster(){
+    var t = qEl.value || qEl.placeholder || "";
+    mesureur.textContent = t;
+    var largeur = mesureur.getBoundingClientRect().width + 7;
+    var dispo = phraseEl.clientWidth - 34;
+    qEl.style.width = Math.round(Math.max(70, Math.min(largeur, dispo))) + "px";
+  }
+
+  /* ---------- interactions ---------- */
+  var minuteur = null;
+  function planifier(){
+    if (minuteur) clearTimeout(minuteur);
+    minuteur = setTimeout(function(){ rendre(qEl.value); }, 160);
+  }
+
+  qEl.addEventListener("input", function(){ ajuster(); planifier(); });
+
+  formEl.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    if (minuteur) clearTimeout(minuteur);
+    rendre(qEl.value);
+  });
+
+  document.addEventListener("click", function(ev){
+    var piste = ev.target.closest("[data-q]");
+    if (piste){
+      qEl.value = piste.getAttribute("data-q");
+      ajuster();
+      rendre(qEl.value);
+      qEl.focus();
+      return;
+    }
+    var entree = ev.target.closest(".entree[data-id]");
+    if (entree){
+      var id = entree.getAttribute("data-id");
+      var e = null;
+      for (var i = 0; i < ENTRIES.length; i++){ if (ENTRIES[i].id === id){ e = ENTRIES[i]; break; } }
+      if (!e) return;
+      qEl.value = e.id;
+      ajuster();
+      outEl.innerHTML = fiche(e);
+      compteEl.textContent = "1 entrée sur " + ENTRIES.length;
+      pistesEl.hidden = true;
+      marquerIndex(id);
+      try { history.replaceState(null, "", "#" + encodeURIComponent(id)); } catch (err) {}
+      if (window.matchMedia("(max-width:900px)").matches){
+        document.getElementById("question").scrollIntoView({behavior:"smooth", block:"start"});
+      }
+      qEl.focus({preventScroll:true});
+    }
+  });
+
+  /* ---------- départ ---------- */
+  var pliEl = document.getElementById("index-pli");
+  function etroit(){ return window.matchMedia("(max-width:900px)").matches; }
+  if (etroit()) pliEl.removeAttribute("open");
+  window.addEventListener("resize", function(){
+    if (!etroit()) pliEl.setAttribute("open", "");
+  });
+
+  function depuisAdresse(){
+    var brut = "";
+    try { brut = decodeURIComponent((location.hash || "").replace(/^#/, "")).trim(); }
+    catch (err) { brut = ""; }
+    if (!brut) return;
+    qEl.value = brut;
+    ajuster();
+    rendre(brut);
+  }
+
+  window.addEventListener("hashchange", depuisAdresse);
+  window.addEventListener("resize", ajuster);
+  construireIndex();
+  ajuster();
+  depuisAdresse();
+})();
+</script>
+</body>
+</html>

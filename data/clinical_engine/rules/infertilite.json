@@ -1,0 +1,983 @@
+{
+  "_comment": "Règles de l'infertilité du couple (NICE NG257 2026, OMS 2025) ; mêmes principes (ancrage, signature).",
+  "rules": [
+    {
+      "rule_id": "PM-INF-ORIENT-001",
+      "version": "1.0.0",
+      "title": "Difficulté à concevoir : bilan des deux partenaires après 1 an de rapports non protégés ; avis spécialisé d'emblée à partir de 36 ans ou si une cause est connue ou suspectée (NICE NG257)",
+      "domain": "pma",
+      "subdomain": "infertilité",
+      "pathology_ids": [
+        "PM-01"
+      ],
+      "trigger": "consultation d'infertilité",
+      "trigger_variables": [
+        "fertility_concern",
+        "ttc_duration_years"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "fertility_concern",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "fertility_concern"
+      ],
+      "optional_variables": [
+        "ttc_duration_years",
+        "infertility_known_cause",
+        "age_years"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Difficulté à concevoir : recevoir le couple ensemble ; évaluation initiale (mode de vie, histoire sexuelle) ; plus de 80 % des couples conçoivent en 1 an (femme de moins de 40 ans, rapports réguliers), la moitié des autres la deuxième année ; la fertilité baisse avec l'âge ; rapports tous les 2 à 3 jours ; arrêt du tabac, alcool limité, IMC (≥ 30 : délai plus long ; < 18,5 avec troubles du cycle : prise de poids) ; médicaments et toxiques (agonistes du GLP-1, testostérone, cannabis, stéroïdes anabolisants) ; exposition professionnelle ; information sur les IST ; acide folique.",
+        "quote_refs": [
+          "NICE-NG257-2026-1.1.1",
+          "NICE-NG257-2026-1.16.1",
+          "NICE-NG257-2026-1.4.1",
+          "NICE-NG257-2026-1.4.3",
+          "NICE-NG257-2026-1.5.1",
+          "NICE-NG257-2026-1.7.1",
+          "NICE-NG257-2026-1.6.1",
+          "NICE-NG257-2026-1.9.1",
+          "NICE-NG257-2026-1.10.1",
+          "NICE-NG257-2026-1.13.1",
+          "NICE-NG257-2026-1.12.1",
+          "WHO-INF-2025-10",
+          "NICE-NG257-2026-1.15.1"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG257-2026-1.1.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.16.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.4.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.4.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.5.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.7.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.6.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.9.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.10.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.13.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.12.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-INF-2025-10",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.15.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.16.8",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.16.9",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.16.5",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Âge en années et durée en années saisis par le médecin.",
+      "limitations": "NICE NG257 (2026, fertilité) et OMS 2025 (infertilité) ; organisation britannique (NHS, HFEA) ; la prise en charge de l'AMP en France relève de son propre cadre réglementaire ; décision partagée avec le couple.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "38 ans",
+          "observations": [
+            {
+              "var": "fertility_concern",
+              "value": true
+            },
+            {
+              "var": "age_years",
+              "value": 38
+            },
+            {
+              "var": "ttc_duration_years",
+              "value": 0.5
+            },
+            {
+              "var": "infertility_known_cause",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "any": [
+              {
+                "var": "age_years",
+                "op": ">=",
+                "value": 36,
+                "unit": "years",
+                "anchor": "aged 36 years or over"
+              },
+              {
+                "var": "infertility_known_cause",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "36 ans ou plus, ou cause connue ou suspectée chez l'un des partenaires : orientation d'emblée vers une consultation spécialisée ; traitement à venir pouvant altérer la fertilité (cancer) : orientation accélérée.",
+          "quote_refs": [
+            "NICE-NG257-2026-1.16.8",
+            "NICE-NG257-2026-1.16.9"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "ttc_duration_years",
+                "op": "known"
+              },
+              {
+                "var": "ttc_duration_years",
+                "op": ">=",
+                "value": 1,
+                "unit": "years",
+                "anchor": "not conceived after 1 year of unprotected vaginal sexual intercourse"
+              }
+            ]
+          },
+          "message": "Pas de grossesse après 1 an de rapports non protégés : bilan clinique et examens pour les deux partenaires.",
+          "quote_refs": [
+            "NICE-NG257-2026-1.16.5"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "ttc_duration_years",
+                "op": "known"
+              },
+              {
+                "var": "ttc_duration_years",
+                "op": "<",
+                "value": 1,
+                "unit": "years",
+                "anchor": "not conceived after 1 year of unprotected vaginal sexual intercourse"
+              }
+            ]
+          },
+          "message": "Moins d'un an sans facteur de risque : information et conseils ; bilan si pas de grossesse après 1 an.",
+          "quote_refs": [
+            "NICE-NG257-2026-1.4.1",
+            "NICE-NG257-2026-1.16.5"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "ab9b33cf3342bf103f5ea9eeee84b59b46250780faee71c22b59cdda7d40a792",
+      "review_note": "Validé en conversation le 09/12/2026 (« Oui, je valide », lots 35 à 38)"
+    },
+    {
+      "rule_id": "PM-INF-FEMME-001",
+      "version": "1.0.0",
+      "title": "Bilan féminin d'infertilité : progestérone en milieu de phase lutéale ; FSH et LH si cycles irréguliers ; perméabilité tubaire par hystérosalpingographie ou HyCoSy (cœlioscopie si comorbidité pelvienne) ; ni prolactine, ni TSH, ni hystéroscopie systématiques (NICE NG257, OMS 2025)",
+      "domain": "pma",
+      "subdomain": "infertilité",
+      "pathology_ids": [
+        "PM-02"
+      ],
+      "trigger": "consultation d'infertilité",
+      "trigger_variables": [
+        "fertility_concern",
+        "irregular_cycles"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 42,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "fertility_concern",
+            "op": "is_true"
+          },
+          {
+            "var": "pelvic_comorbidity_known",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "fertility_concern",
+        "pelvic_comorbidity_known"
+      ],
+      "optional_variables": [
+        "irregular_cycles"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Bilan féminin : progestérone en milieu de phase lutéale pour confirmer l'ovulation même si les cycles sont réguliers (contrôle si elle n'indique pas d'ovulation) ; pas de courbe de température ; prolactine seulement si trouble ovulatoire, galactorrhée ou adénome hypophysaire ; TSH seulement si signes de dysthyroïdie ; AMH ou compte des follicules antraux pour prédire la réponse ovarienne en AMP, pas la grossesse spontanée ; pas d'hystéroscopie sans suspicion d'anomalie utérine (hystérosonographie si suspicion) ; statut rubéole (vaccination si non immune, pas de grossesse pendant 1 mois) ; frottis à jour ; Chlamydia avant tout geste endo-utérin ; maladie cœliaque à rechercher si infertilité inexpliquée ; pas de test post-coïtal.",
+        "quote_refs": [
+          "NICE-NG257-2026-1.18.7",
+          "WHO-INF-2025-11",
+          "NICE-NG257-2026-1.18.9",
+          "NICE-NG257-2026-1.18.11",
+          "NICE-NG257-2026-1.18.12",
+          "NICE-NG257-2026-1.18.4",
+          "NICE-NG257-2026-1.18.3",
+          "NICE-NG257-2026-1.18.16",
+          "WHO-INF-2025-17",
+          "NICE-NG257-2026-1.20.1",
+          "NICE-NG257-2026-1.20.2",
+          "NICE-NG257-2026-1.21.1",
+          "NICE-NG257-2026-1.22.1",
+          "NICE-NG257-2026-1.23.1",
+          "NICE-NG257-2026-1.18.1"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG257-2026-1.18.7",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-INF-2025-11",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.18.9",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.18.11",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.18.12",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.18.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.18.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.18.16",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-INF-2025-17",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.20.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.20.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.21.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.22.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.23.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.18.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.18.10",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.18.8",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-INF-2025-12",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.18.15",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.18.13",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.18.14",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-INF-2025-14",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Comorbidité pelvienne saisie par le médecin.",
+      "limitations": "NICE NG257 (2026, fertilité) et OMS 2025 (infertilité) ; organisation britannique (NHS, HFEA) ; la prise en charge de l'AMP en France relève de son propre cadre réglementaire ; décision partagée avec le couple.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "sans comorbidité",
+          "observations": [
+            {
+              "var": "fertility_concern",
+              "value": true
+            },
+            {
+              "var": "pelvic_comorbidity_known",
+              "value": false
+            },
+            {
+              "var": "irregular_cycles",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "irregular_cycles",
+            "op": "is_true"
+          },
+          "message": "Cycles irréguliers : FSH et LH ; progestérone plus tard dans le cycle, répétée chaque semaine jusqu'aux règles ; suspicion d'anovulation : hormones de l'axe hypothalamo-hypophyso-ovarien.",
+          "quote_refs": [
+            "NICE-NG257-2026-1.18.10",
+            "NICE-NG257-2026-1.18.8",
+            "WHO-INF-2025-12"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "irregular_cycles",
+                "op": "is_false"
+              },
+              {
+                "var": "pelvic_comorbidity_known",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Comorbidité pelvienne (infection, GEU, endométriose) : cœlioscopie avec épreuve au bleu pour évaluer les trompes et le pelvis.",
+          "quote_refs": [
+            "NICE-NG257-2026-1.18.15"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "irregular_cycles",
+                "op": "is_false"
+              },
+              {
+                "var": "pelvic_comorbidity_known",
+                "op": "is_false"
+              }
+            ]
+          },
+          "message": "Sans comorbidité pelvienne : hystérosalpingographie (ou HyCoSy selon l'expertise) pour la perméabilité tubaire.",
+          "quote_refs": [
+            "NICE-NG257-2026-1.18.13",
+            "NICE-NG257-2026-1.18.14",
+            "WHO-INF-2025-14"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "2ed985d9ba8f3c8107ff5412e514dc2ff858e96d8e8087b7e2a10dbf7faba0db",
+      "review_note": "Validé en conversation le 09/12/2026 (« Oui, je valide », lots 35 à 38)"
+    },
+    {
+      "rule_id": "PM-INF-SPERME-001",
+      "version": "1.0.0",
+      "title": "Spermogramme : comparaison aux valeurs de référence de l'OMS ; anomalie : contrôle (environ 3 mois) ; deux anomalies : examen et hormones ; azoospermie ou concentration < 1 M/mL : génétique (NICE NG257, OMS 2025)",
+      "domain": "pma",
+      "subdomain": "infertilité",
+      "pathology_ids": [
+        "PM-13"
+      ],
+      "trigger": "consultation d'infertilité",
+      "trigger_variables": [
+        "semen_analysis_done",
+        "sperm_concentration_m_ml",
+        "azoospermia"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 42,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "semen_analysis_done",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "semen_analysis_done"
+      ],
+      "optional_variables": [
+        "azoospermia",
+        "sperm_concentration_m_ml",
+        "semen_volume_ml",
+        "progressive_motility_pct",
+        "normal_forms_pct"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Spermogramme : valeurs de référence de l'OMS (volume ≥ 1,4 mL, concentration ≥ 16 millions/mL, nombre total ≥ 39 millions, mobilité totale ≥ 42 %, progressive ≥ 30 %, vitalité ≥ 54 %, formes typiques ≥ 4 %) ; pas de recherche systématique d'anticorps anti-spermatozoïdes ni de fragmentation de l'ADN ; pas d'androgènes ni d'antioxydants pour améliorer le sperme ; varicocèle clinique avec anomalies : traitement chirurgical ou radiologique à envisager.",
+        "quote_refs": [
+          "NICE-NG257-2026-1.17.1",
+          "NICE-NG257-2026-1.17.2",
+          "NICE-NG257-2026-1.17.6",
+          "NICE-NG257-2026-1.24.3",
+          "NICE-NG257-2026-1.24.6",
+          "NICE-NG257-2026-1.28.1",
+          "WHO-INF-2025-35"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG257-2026-1.17.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.17.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.17.6",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.24.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.24.6",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.28.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-INF-2025-35",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.17.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.17.9",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.17.7",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.17.8",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.17.11",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.25.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.25.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.25.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.26.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.17.10",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.17.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.17.5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-INF-2025-19",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-INF-2025-20",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Paramètres saisis par le médecin ; le nombre total, la mobilité totale et la vitalité ne sont pas évalués par le moteur.",
+      "limitations": "NICE NG257 (2026, fertilité) et OMS 2025 (infertilité) ; organisation britannique (NHS, HFEA) ; la prise en charge de l'AMP en France relève de son propre cadre réglementaire ; décision partagée avec le couple.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "concentration 10",
+          "observations": [
+            {
+              "var": "semen_analysis_done",
+              "value": true
+            },
+            {
+              "var": "azoospermia",
+              "value": false
+            },
+            {
+              "var": "sperm_concentration_m_ml",
+              "value": 10
+            },
+            {
+              "var": "semen_volume_ml",
+              "value": 2
+            },
+            {
+              "var": "progressive_motility_pct",
+              "value": 35
+            },
+            {
+              "var": "normal_forms_pct",
+              "value": 5
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "azoospermia",
+            "op": "is_true"
+          },
+          "message": "Azoospermie : contrôle dès que possible ; idiopathique : caryotype et microdélétions du chromosome Y ; obstructive suspectée ou anomalie des déférents : mutations CFTR ; conseil génétique ; obstructive : correction chirurgicale ou prélèvement chirurgical ; non obstructive : prélèvement chirurgical (micro-TESE), pas en cas de microdélétion AZFa ou AZFb.",
+          "quote_refs": [
+            "NICE-NG257-2026-1.17.4",
+            "NICE-NG257-2026-1.17.9",
+            "NICE-NG257-2026-1.17.7",
+            "NICE-NG257-2026-1.17.8",
+            "NICE-NG257-2026-1.17.11",
+            "NICE-NG257-2026-1.25.1",
+            "NICE-NG257-2026-1.25.2",
+            "NICE-NG257-2026-1.25.3",
+            "NICE-NG257-2026-1.26.1"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "azoospermia",
+                "op": "is_false"
+              },
+              {
+                "var": "sperm_concentration_m_ml",
+                "op": "<",
+                "value": 1,
+                "unit": "M/mL",
+                "anchor": "less than 1 million per ml"
+              }
+            ]
+          },
+          "message": "Concentration < 1 million/mL (idiopathique) : microdélétions du chromosome Y et caryotype ; contrôle rapide.",
+          "quote_refs": [
+            "NICE-NG257-2026-1.17.7",
+            "NICE-NG257-2026-1.17.10",
+            "NICE-NG257-2026-1.17.4"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "azoospermia",
+                "op": "is_false"
+              },
+              {
+                "var": "sperm_concentration_m_ml",
+                "op": "<",
+                "value": 5,
+                "unit": "M/mL",
+                "anchor": "less than 5 million per ml"
+              }
+            ]
+          },
+          "message": "Concentration persistante < 5 millions/mL : caryotype à envisager ; contrôle, puis examen des bourses et dosages de testostérone et gonadotrophines si deux spermogrammes sont anormaux.",
+          "quote_refs": [
+            "NICE-NG257-2026-1.17.10",
+            "NICE-NG257-2026-1.17.3",
+            "NICE-NG257-2026-1.17.5"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "azoospermia",
+                "op": "is_false"
+              },
+              {
+                "any": [
+                  {
+                    "var": "sperm_concentration_m_ml",
+                    "op": "<",
+                    "value": 16,
+                    "unit": "M/mL",
+                    "anchor": "sperm concentration: 16 million spermatozoa per ml or more"
+                  },
+                  {
+                    "var": "semen_volume_ml",
+                    "op": "<",
+                    "value": 1.4,
+                    "unit": "mL",
+                    "anchor": "semen volume: 1.4 ml or more"
+                  },
+                  {
+                    "var": "progressive_motility_pct",
+                    "op": "<",
+                    "value": 30,
+                    "unit": "%",
+                    "anchor": "progressive motility: 30% or more"
+                  },
+                  {
+                    "var": "normal_forms_pct",
+                    "op": "<",
+                    "value": 4,
+                    "unit": "%",
+                    "anchor": "percentage of normal forms): 4% or more"
+                  }
+                ]
+              }
+            ]
+          },
+          "message": "Paramètre hors des valeurs de référence : spermogramme de contrôle (environ 3 mois selon NICE, au moins 11 semaines selon l'OMS) ; deux spermogrammes anormaux : examen des bourses et des testicules, testostérone et gonadotrophines à envisager.",
+          "quote_refs": [
+            "NICE-NG257-2026-1.17.3",
+            "NICE-NG257-2026-1.17.4",
+            "WHO-INF-2025-19",
+            "NICE-NG257-2026-1.17.5"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "azoospermia",
+                "op": "is_false"
+              },
+              {
+                "all": [
+                  {
+                    "var": "sperm_concentration_m_ml",
+                    "op": ">=",
+                    "value": 16,
+                    "unit": "M/mL",
+                    "anchor": "sperm concentration: 16 million spermatozoa per ml or more"
+                  },
+                  {
+                    "var": "semen_volume_ml",
+                    "op": ">=",
+                    "value": 1.4,
+                    "unit": "mL",
+                    "anchor": "semen volume: 1.4 ml or more"
+                  },
+                  {
+                    "var": "progressive_motility_pct",
+                    "op": ">=",
+                    "value": 30,
+                    "unit": "%",
+                    "anchor": "progressive motility: 30% or more"
+                  },
+                  {
+                    "var": "normal_forms_pct",
+                    "op": ">=",
+                    "value": 4,
+                    "unit": "%",
+                    "anchor": "percentage of normal forms): 4% or more"
+                  }
+                ]
+              }
+            ]
+          },
+          "message": "Paramètres dans les valeurs de référence : pas de nouveau spermogramme.",
+          "quote_refs": [
+            "WHO-INF-2025-20"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "a70c05af58d63f9c7521d02cbc5c9719ba9fe874172aa2e60d5bd531306bd8ce",
+      "review_note": "Validé en conversation le 09/12/2026 (« Oui, je valide », lots 35 à 38)"
+    },
+    {
+      "rule_id": "PM-INF-FIV-001",
+      "version": "1.0.0",
+      "title": "FIV et ICSI (NICE NG257) : FIV si cause diagnostiquée sans autre traitement adapté, ou infertilité inexpliquée après 2 ans ; ICSI si anomalies du sperme ou échec de fécondation, pas pour une infertilité non masculine (NICE NG257)",
+      "domain": "pma",
+      "subdomain": "infertilité",
+      "pathology_ids": [
+        "PM-01",
+        "PM-03"
+      ],
+      "trigger": "consultation d'infertilité",
+      "trigger_variables": [
+        "unexplained_infertility",
+        "ttc_duration_years"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 30,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "unexplained_infertility",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "unexplained_infertility"
+      ],
+      "optional_variables": [
+        "ttc_duration_years"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "FIV : discuter les risques et bénéfices et la réserve ovarienne ; indication si une cause diagnostiquée ne relève pas d'un autre traitement, ou après 2 ans de rapports réguliers sans grossesse en cas d'infertilité inexpliquée (avant 42 ans, nombre de cycles pris en charge selon l'âge dans le système britannique) ; ICSI si anomalies du sperme, échec ou très faible taux de fécondation antérieur, spermatozoïdes prélevés chirurgicalement ou ovocytes vitrifiés ; pas d'ICSI si le sperme est normal, ni IMSI, ni PICSI.",
+        "quote_refs": [
+          "NICE-NG257-2026-1.39.1",
+          "NICE-NG257-2026-1.39.2",
+          "NICE-NG257-2026-1.39.3",
+          "NICE-NG257-2026-1.39.6",
+          "NICE-NG257-2026-1.39.9",
+          "NICE-NG257-2026-1.50.1",
+          "NICE-NG257-2026-1.50.2",
+          "NICE-NG257-2026-1.50.3",
+          "NICE-NG257-2026-1.50.4",
+          "NICE-NG257-2026-1.50.5"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG257-2026-1.39.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.39.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.39.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.39.6",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.39.9",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.50.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.50.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.50.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.50.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.50.5",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Seuils d'âge et de nombre de cycles propres au financement britannique : cités dans le message, non évalués.",
+      "limitations": "NICE NG257 (2026, fertilité) et OMS 2025 (infertilité) ; organisation britannique (NHS, HFEA) ; la prise en charge de l'AMP en France relève de son propre cadre réglementaire ; décision partagée avec le couple.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "inexpliquée 3 ans",
+          "observations": [
+            {
+              "var": "unexplained_infertility",
+              "value": true
+            },
+            {
+              "var": "ttc_duration_years",
+              "value": 3
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "ttc_duration_years",
+                "op": "known"
+              },
+              {
+                "var": "ttc_duration_years",
+                "op": ">=",
+                "value": 2,
+                "unit": "years",
+                "anchor": "not conceived after 2 years"
+              }
+            ]
+          },
+          "message": "Infertilité inexpliquée depuis 2 ans ou plus : FIV à proposer.",
+          "quote_refs": [
+            "NICE-NG257-2026-1.39.3"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "ttc_duration_years",
+                "op": "known"
+              },
+              {
+                "var": "ttc_duration_years",
+                "op": "<",
+                "value": 2,
+                "unit": "years",
+                "anchor": "not conceived after 2 years"
+              }
+            ]
+          },
+          "message": "Infertilité inexpliquée depuis moins de 2 ans : critère de durée de la FIV non encore atteint.",
+          "quote_refs": [
+            "NICE-NG257-2026-1.39.3"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "802602e5eb94297a627761502221d5ac1ea5638746e136169f1ddf31ba26fc28",
+      "review_note": "Validé en conversation le 09/12/2026 (« Oui, je valide », lots 35 à 38)"
+    }
+  ]
+}

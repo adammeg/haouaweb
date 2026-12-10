@@ -1,0 +1,3999 @@
+{
+  "_comment": "Règles de gynécologie ; mêmes principes (ancrage, signature).",
+  "rules": [
+    {
+      "rule_id": "GY-MENO-DIAG-001",
+      "version": "1.0.0",
+      "title": "Ménopause ou périménopause identifiée sans examen biologique dès 45 ans (NICE NG23 1.3.1)",
+      "domain": "gynecologie",
+      "subdomain": "ménopause",
+      "pathology_ids": [
+        "GY-32"
+      ],
+      "trigger": "consultation ménopause",
+      "trigger_variables": [
+        "menopausal_symptoms"
+      ],
+      "kind": "diagnostic_criterion",
+      "severity": "low",
+      "priority": 30,
+      "applicability": {
+        "all": [
+          {
+            "var": "menopause_context",
+            "op": "is_true"
+          },
+          {
+            "var": "otherwise_healthy",
+            "op": "is_true"
+          },
+          {
+            "var": "menopausal_symptoms",
+            "op": "is_true"
+          },
+          {
+            "var": "age_years",
+            "op": ">=",
+            "value": 45,
+            "unit": "years",
+            "anchor": "aged 45 or over"
+          }
+        ]
+      },
+      "criteria": {
+        "any": [
+          {
+            "all": [
+              {
+                "var": "months_since_last_period",
+                "op": ">=",
+                "value": 12,
+                "unit": "months",
+                "anchor": "at least 12 months"
+              },
+              {
+                "var": "hormonal_contraception_current",
+                "op": "is_false"
+              }
+            ]
+          },
+          {
+            "var": "hysterectomy",
+            "op": "is_true"
+          },
+          {
+            "all": [
+              {
+                "var": "vasomotor_symptoms_recent",
+                "op": "is_true"
+              },
+              {
+                "var": "menstrual_cycle_change",
+                "op": "is_true"
+              }
+            ]
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "menopause_context",
+        "otherwise_healthy",
+        "menopausal_symptoms",
+        "age_years"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "diagnostic_criterion_met",
+        "message": "Critère NICE de la (péri)ménopause rempli sans examen biologique (ce n'est pas un diagnostic posé par le moteur) ; les dosages hormonaux et l'imagerie ne sont pas recommandés à partir de 45 ans.",
+        "quote_refs": [
+          "NICE-NG23-2026-1.3.1",
+          "NICE-NG23-2026-1.3.4"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG23-2026-1.3.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG23-2026-1.3.4",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "« aged 45 or over » : 45 ans inclus ; « at least 12 months » : 12 mois inclus. Contraception hormonale en cours : le critère des 12 mois ne s'applique pas.",
+      "limitations": "NICE NG23 (Royaume-Uni, mise à jour 2026) ; décision du médecin. Aucune molécule ni dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "e11d0161a22cd91c9beac38365ac815cfe371635d1f7bf166508aff73902afcb",
+      "tests": [
+        {
+          "name": "53 ans, 14 mois sans règles",
+          "observations": [
+            {
+              "var": "menopause_context",
+              "value": true
+            },
+            {
+              "var": "otherwise_healthy",
+              "value": true
+            },
+            {
+              "var": "menopausal_symptoms",
+              "value": true
+            },
+            {
+              "value": 53,
+              "unit": "years",
+              "var": "age_years"
+            },
+            {
+              "value": 14,
+              "unit": "months",
+              "var": "months_since_last_period"
+            },
+            {
+              "var": "hormonal_contraception_current",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "42 ans : hors champ",
+          "observations": [
+            {
+              "var": "menopause_context",
+              "value": true
+            },
+            {
+              "var": "otherwise_healthy",
+              "value": true
+            },
+            {
+              "var": "menopausal_symptoms",
+              "value": true
+            },
+            {
+              "value": 42,
+              "unit": "years",
+              "var": "age_years"
+            }
+          ],
+          "expect": "not_applicable"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "months_since_last_period",
+                "op": ">=",
+                "value": 12,
+                "unit": "months",
+                "anchor": "at least 12 months"
+              },
+              {
+                "var": "hormonal_contraception_current",
+                "op": "is_false"
+              }
+            ]
+          },
+          "message": "Ménopause : pas de règles depuis au moins 12 mois, sans contraception hormonale (critère NICE).",
+          "quote_refs": [
+            "NICE-NG23-2026-1.3.1",
+            "NICE-NG23-2026-1.3.4"
+          ]
+        },
+        {
+          "when": {
+            "var": "hysterectomy",
+            "op": "is_true"
+          },
+          "message": "Ménopause après hystérectomie : identifiée sur le type et l'association des symptômes (critère NICE).",
+          "quote_refs": [
+            "NICE-NG23-2026-1.3.1",
+            "NICE-NG23-2026-1.3.4"
+          ]
+        },
+        {
+          "when": {
+            "always": true
+          },
+          "message": "Périménopause : symptômes vasomoteurs récents et modification du cycle (critère NICE).",
+          "quote_refs": [
+            "NICE-NG23-2026-1.3.1",
+            "NICE-NG23-2026-1.3.4"
+          ]
+        }
+      ],
+      "review_note": "Validation du 06/12/2026 (ménopause et THM, NICE NG23 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-MENO-FSH-001",
+      "version": "1.0.0",
+      "title": "FSH : à envisager seulement entre 40 et 45 ans ou avant 40 ans ; pas sous contraception œstroprogestative (NICE NG23)",
+      "domain": "gynecologie",
+      "subdomain": "ménopause",
+      "pathology_ids": [
+        "GY-32",
+        "GY-07"
+      ],
+      "trigger": "consultation ménopause",
+      "trigger_variables": [
+        "menopausal_symptoms"
+      ],
+      "kind": "information",
+      "severity": "low",
+      "priority": 25,
+      "applicability": {
+        "all": [
+          {
+            "var": "menopause_context",
+            "op": "is_true"
+          },
+          {
+            "var": "menopausal_symptoms",
+            "op": "is_true"
+          },
+          {
+            "var": "age_years",
+            "op": "<",
+            "value": 45,
+            "unit": "years",
+            "anchor": "aged 45 or over"
+          }
+        ]
+      },
+      "criteria": {
+        "always": true
+      },
+      "exclusions": [],
+      "required_variables": [
+        "menopause_context",
+        "menopausal_symptoms",
+        "age_years"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "information",
+        "message": "Avant 45 ans : place du dosage de FSH selon NICE.",
+        "quote_refs": [
+          "NICE-NG23-2026-1.3.6",
+          "NICE-NG23-2026-1.3.5"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG23-2026-1.3.6",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG23-2026-1.3.5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG23-2026-1.3.1",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Bornes « aged 40 to 45 » et « aged 45 or over » : 45 ans relève du diagnostic clinique (GY-MENO-DIAG-001).",
+      "limitations": "NICE NG23 (Royaume-Uni, mise à jour 2026) ; décision du médecin. Aucune molécule ni dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "2771b6d669ed2960c2ff34e49dfe0548775addfde9bb510612092efa0ce6faba",
+      "tests": [
+        {
+          "name": "43 ans",
+          "observations": [
+            {
+              "var": "menopause_context",
+              "value": true
+            },
+            {
+              "var": "menopausal_symptoms",
+              "value": true
+            },
+            {
+              "value": 43,
+              "unit": "years",
+              "var": "age_years"
+            },
+            {
+              "var": "menstrual_cycle_change",
+              "value": true
+            },
+            {
+              "var": "combined_or_high_dose_progestogen_contraception",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "combined_or_high_dose_progestogen_contraception",
+            "op": "is_true"
+          },
+          "message": "Contraception œstroprogestative ou progestatif à forte dose : ne pas utiliser la FSH pour identifier la ménopause.",
+          "quote_refs": [
+            "NICE-NG23-2026-1.3.5"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "age_years",
+                "op": ">=",
+                "value": 40,
+                "unit": "years",
+                "anchor": "aged 40 to 45"
+              },
+              {
+                "var": "menstrual_cycle_change",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "40 à 44 ans avec modification du cycle : la FSH peut être envisagée pour confirmer la ménopause.",
+          "quote_refs": [
+            "NICE-NG23-2026-1.3.6"
+          ]
+        },
+        {
+          "when": {
+            "var": "age_years",
+            "op": "<",
+            "value": 40,
+            "unit": "years",
+            "anchor": "in people under 40"
+          },
+          "message": "Avant 40 ans, ménopause suspectée : FSH envisageable ; voir le diagnostic d'insuffisance ovarienne prématurée.",
+          "quote_refs": [
+            "NICE-NG23-2026-1.3.6"
+          ]
+        }
+      ],
+      "review_note": "Validation du 06/12/2026 (ménopause et THM, NICE NG23 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-POI-DIAG-001",
+      "version": "1.0.0",
+      "title": "Insuffisance ovarienne prématurée : critère NICE (avant 40 ans, FSH élevée sur 2 prélèvements à 4-6 semaines)",
+      "domain": "gynecologie",
+      "subdomain": "ménopause",
+      "pathology_ids": [
+        "GY-07"
+      ],
+      "trigger": "consultation ménopause",
+      "trigger_variables": [
+        "fsh_elevated_two_samples",
+        "fsh_elevated_single_sample",
+        "oligo_amenorrhoea"
+      ],
+      "kind": "diagnostic_criterion",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "all": [
+          {
+            "var": "menopause_context",
+            "op": "is_true"
+          },
+          {
+            "var": "age_years",
+            "op": "<",
+            "value": 40,
+            "unit": "years",
+            "anchor": "who are under 40"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "menopausal_symptoms",
+            "op": "is_true"
+          },
+          {
+            "var": "oligo_amenorrhoea",
+            "op": "is_true"
+          },
+          {
+            "var": "fsh_elevated_two_samples",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "menopause_context",
+        "age_years",
+        "menopausal_symptoms",
+        "oligo_amenorrhoea",
+        "fsh_elevated_two_samples"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "diagnostic_criterion_met",
+        "message": "Critère NICE de l'insuffisance ovarienne prématurée rempli (ce n'est pas un diagnostic posé par le moteur) ; jamais sur un seul dosage.",
+        "quote_refs": [
+          "NICE-NG23-2026-1.7.2",
+          "NICE-NG23-2026-1.7.3",
+          "NICE-NG23-2026-1.7.4"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG23-2026-1.7.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG23-2026-1.7.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG23-2026-1.7.4",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Le seuil d'« élévation » de la FSH n'est pas chiffré par la source : il est apprécié par le laboratoire et le médecin.",
+      "limitations": "NICE NG23 (Royaume-Uni, mise à jour 2026) ; décision du médecin. Aucune molécule ni dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "0a2c9d7cfeb8a0ec3006d9d6bd12516a7a15ce4eed763cd0deb6b1eb1858172e",
+      "tests": [
+        {
+          "name": "35 ans, critères remplis",
+          "observations": [
+            {
+              "var": "menopause_context",
+              "value": true
+            },
+            {
+              "value": 35,
+              "unit": "years",
+              "var": "age_years"
+            },
+            {
+              "var": "menopausal_symptoms",
+              "value": true
+            },
+            {
+              "var": "oligo_amenorrhoea",
+              "value": true
+            },
+            {
+              "var": "fsh_elevated_two_samples",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "un seul dosage",
+          "observations": [
+            {
+              "var": "menopause_context",
+              "value": true
+            },
+            {
+              "value": 35,
+              "unit": "years",
+              "var": "age_years"
+            },
+            {
+              "var": "menopausal_symptoms",
+              "value": true
+            },
+            {
+              "var": "oligo_amenorrhoea",
+              "value": true
+            },
+            {
+              "var": "fsh_elevated_two_samples",
+              "value": false
+            },
+            {
+              "var": "fsh_elevated_single_sample",
+              "value": true
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "review_note": "Validation du 06/12/2026 (ménopause et THM, NICE NG23 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-POI-TTT-001",
+      "version": "1.0.0",
+      "title": "Insuffisance ovarienne prématurée : proposer un traitement hormonal (THM ou contraception hormonale combinée) sauf contre-indication (NICE NG23 1.7.6)",
+      "domain": "gynecologie",
+      "subdomain": "ménopause",
+      "pathology_ids": [
+        "GY-07"
+      ],
+      "trigger": "consultation ménopause",
+      "trigger_variables": [
+        "poi_diagnosed"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "var": "menopause_context",
+        "op": "is_true"
+      },
+      "criteria": {
+        "var": "poi_diagnosed",
+        "op": "is_true"
+      },
+      "exclusions": [],
+      "required_variables": [
+        "menopause_context",
+        "poi_diagnosed"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [
+        "hormone_sensitive_cancer_history"
+      ],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Recommandation de la source : traitement hormonal substitutif ou contraception hormonale combinée, poursuivi au moins jusqu'à l'âge de la ménopause naturelle, sauf contre-indication. Vérification des contre-indications obligatoire ; aucune molécule ni dose proposée.",
+        "quote_refs": [
+          "NICE-NG23-2026-1.7.6",
+          "NICE-NG23-2026-1.7.7"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG23-2026-1.7.6",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG23-2026-1.7.7",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": null,
+      "limitations": "NICE NG23 (Royaume-Uni, mise à jour 2026) ; décision du médecin. Aucune molécule ni dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "39278b59b3a832aa81975308d40b9a51cf278b59b1f39c406959921cca7023b9",
+      "tests": [
+        {
+          "name": "IOP",
+          "observations": [
+            {
+              "var": "menopause_context",
+              "value": true
+            },
+            {
+              "var": "poi_diagnosed",
+              "value": true
+            },
+            {
+              "var": "hormone_sensitive_cancer_history",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "review_note": "Validation du 06/12/2026 (ménopause et THM, NICE NG23 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-THM-TYPE-001",
+      "version": "1.0.0",
+      "title": "Choix du type de THM : combiné si utérus, œstrogène seul après hystérectomie totale (NICE NG23 1.8.1)",
+      "domain": "gynecologie",
+      "subdomain": "ménopause",
+      "pathology_ids": [
+        "GY-32"
+      ],
+      "trigger": "consultation ménopause",
+      "trigger_variables": [
+        "hrt_wished"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 30,
+      "applicability": {
+        "var": "menopause_context",
+        "op": "is_true"
+      },
+      "criteria": {
+        "var": "hrt_wished",
+        "op": "is_true"
+      },
+      "exclusions": [],
+      "required_variables": [
+        "menopause_context",
+        "hrt_wished",
+        "total_hysterectomy"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [
+        "breast_cancer_history_or_high_risk"
+      ],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Type de THM selon la présence de l'utérus (recommandation de la source) ; aucune molécule ni dose proposée.",
+        "quote_refs": [
+          "NICE-NG23-2026-1.8.1"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG23-2026-1.8.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG23-2026-1.5.31",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": null,
+      "limitations": "NICE NG23 (Royaume-Uni, mise à jour 2026) ; décision du médecin. Aucune molécule ni dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "58c7d0c23127b08835a811c14b1b2b21a8908fa646720ffc5807bdcf5bc42699",
+      "tests": [
+        {
+          "name": "utérus présent",
+          "observations": [
+            {
+              "var": "menopause_context",
+              "value": true
+            },
+            {
+              "var": "hrt_wished",
+              "value": true
+            },
+            {
+              "var": "total_hysterectomy",
+              "value": false
+            },
+            {
+              "var": "breast_cancer_history_or_high_risk",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "total_hysterectomy",
+            "op": "is_false"
+          },
+          "message": "Utérus présent : THM combiné (œstrogène et progestatif).",
+          "quote_refs": [
+            "NICE-NG23-2026-1.8.1"
+          ]
+        },
+        {
+          "when": {
+            "var": "total_hysterectomy",
+            "op": "is_true"
+          },
+          "message": "Hystérectomie totale : THM par œstrogène seul.",
+          "quote_refs": [
+            "NICE-NG23-2026-1.8.1"
+          ]
+        }
+      ],
+      "review_note": "Validation du 06/12/2026 (ménopause et THM, NICE NG23 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-THM-SEIN-001",
+      "version": "1.0.0",
+      "title": "Symptômes de ménopause et antécédent ou risque élevé de cancer du sein : information complète et avis d'un expert (NICE NG23 1.5.31)",
+      "domain": "gynecologie",
+      "subdomain": "ménopause",
+      "pathology_ids": [
+        "GY-32",
+        "ON-15"
+      ],
+      "trigger": "consultation ménopause",
+      "trigger_variables": [
+        "breast_cancer_history_or_high_risk"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 45,
+      "applicability": {
+        "var": "menopause_context",
+        "op": "is_true"
+      },
+      "criteria": {
+        "var": "breast_cancer_history_or_high_risk",
+        "op": "is_true"
+      },
+      "exclusions": [],
+      "required_variables": [
+        "menopause_context",
+        "breast_cancer_history_or_high_risk"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Recommandation de la source : information sur toutes les options et orientation vers un professionnel expert de la ménopause.",
+        "quote_refs": [
+          "NICE-NG23-2026-1.5.31"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG23-2026-1.5.31",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": null,
+      "limitations": "NICE NG23 (Royaume-Uni, mise à jour 2026) ; décision du médecin. Aucune molécule ni dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "60525951ec8c2f9d8696064f6b576447f7e391124f82f6db89e100b8ea8709f4",
+      "tests": [
+        {
+          "name": "antécédent",
+          "observations": [
+            {
+              "var": "menopause_context",
+              "value": true
+            },
+            {
+              "var": "breast_cancer_history_or_high_risk",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "review_note": "Validation du 06/12/2026 (ménopause et THM, NICE NG23 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-THM-VTE-001",
+      "version": "1.0.0",
+      "title": "THM et risque thromboembolique augmenté (dont IMC > 30) : envisager la voie transdermale (NICE NG23 1.5.28)",
+      "domain": "gynecologie",
+      "subdomain": "ménopause",
+      "pathology_ids": [
+        "GY-32"
+      ],
+      "trigger": "consultation ménopause",
+      "trigger_variables": [
+        "hrt_wished"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "all": [
+          {
+            "var": "menopause_context",
+            "op": "is_true"
+          },
+          {
+            "var": "hrt_wished",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "any": [
+          {
+            "var": "vte_increased_risk",
+            "op": "is_true"
+          },
+          {
+            "var": "bmi",
+            "op": ">",
+            "value": 30,
+            "unit": "kg/m2",
+            "anchor": "over 30 kg/m2"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "menopause_context",
+        "hrt_wished",
+        "vte_increased_risk",
+        "bmi"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Recommandation de la source : préférer la voie transdermale à la voie orale.",
+        "quote_refs": [
+          "NICE-NG23-2026-1.5.28"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG23-2026-1.5.28",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "« over 30 kg/m2 » : IMC strictement supérieur à 30.",
+      "limitations": "NICE NG23 (Royaume-Uni, mise à jour 2026) ; décision du médecin. Aucune molécule ni dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "dac78f5c0f0ebf3a48994f9289a33e1c7bb7badd8225994587607fb51a6fc8fd",
+      "tests": [
+        {
+          "name": "IMC 32",
+          "observations": [
+            {
+              "var": "menopause_context",
+              "value": true
+            },
+            {
+              "var": "hrt_wished",
+              "value": true
+            },
+            {
+              "value": 32,
+              "unit": "kg/m2",
+              "var": "bmi"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "IMC 30 exactement, sans autre risque",
+          "observations": [
+            {
+              "var": "menopause_context",
+              "value": true
+            },
+            {
+              "var": "hrt_wished",
+              "value": true
+            },
+            {
+              "value": 30,
+              "unit": "kg/m2",
+              "var": "bmi"
+            },
+            {
+              "var": "vte_increased_risk",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "review_note": "Validation du 06/12/2026 (ménopause et THM, NICE NG23 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-THM-CV-001",
+      "version": "1.0.0",
+      "title": "THM et antécédent de coronaropathie ou d'AVC : discussion et prescription par un expert (NICE NG23 1.5.30)",
+      "domain": "gynecologie",
+      "subdomain": "ménopause",
+      "pathology_ids": [
+        "GY-32"
+      ],
+      "trigger": "consultation ménopause",
+      "trigger_variables": [
+        "hrt_wished",
+        "history_chd_or_stroke"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 45,
+      "applicability": {
+        "all": [
+          {
+            "var": "menopause_context",
+            "op": "is_true"
+          },
+          {
+            "var": "hrt_wished",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "var": "history_chd_or_stroke",
+        "op": "is_true"
+      },
+      "exclusions": [],
+      "required_variables": [
+        "menopause_context",
+        "hrt_wished",
+        "history_chd_or_stroke"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Recommandation de la source : THM discuté et, si approprié, proposé par un professionnel expert de la ménopause.",
+        "quote_refs": [
+          "NICE-NG23-2026-1.5.30",
+          "NICE-NG23-2026-1.6.4"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG23-2026-1.5.30",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG23-2026-1.6.4",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": null,
+      "limitations": "NICE NG23 (Royaume-Uni, mise à jour 2026) ; décision du médecin. Aucune molécule ni dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "523ecfd1beebc8e715eeb046dcdfcc7bccc4db0cd5e3869b671c54336a1d3428",
+      "tests": [
+        {
+          "name": "antécédent d'AVC",
+          "observations": [
+            {
+              "var": "menopause_context",
+              "value": true
+            },
+            {
+              "var": "hrt_wished",
+              "value": true
+            },
+            {
+              "var": "history_chd_or_stroke",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "review_note": "Validation du 06/12/2026 (ménopause et THM, NICE NG23 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-THM-SAIGN-001",
+      "version": "1.0.0",
+      "title": "Saignement non programmé sous THM systémique au-delà des délais attendus (NICE NG23 1.8.4)",
+      "domain": "gynecologie",
+      "subdomain": "ménopause",
+      "pathology_ids": [
+        "GY-32",
+        "ON-04"
+      ],
+      "trigger": "consultation ménopause",
+      "trigger_variables": [
+        "unscheduled_vaginal_bleeding"
+      ],
+      "kind": "alert",
+      "severity": "high",
+      "priority": 70,
+      "applicability": {
+        "all": [
+          {
+            "var": "menopause_context",
+            "op": "is_true"
+          },
+          {
+            "var": "systemic_hrt_current",
+            "op": "is_true"
+          },
+          {
+            "var": "total_hysterectomy",
+            "op": "is_false"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "unscheduled_vaginal_bleeding",
+            "op": "is_true"
+          },
+          {
+            "var": "systemic_hrt_months",
+            "op": ">",
+            "value": 6,
+            "unit": "months",
+            "anchor": "first 6 months"
+          },
+          {
+            "var": "months_since_hrt_change",
+            "op": ">",
+            "value": 3,
+            "unit": "months",
+            "anchor": "within any 3 months"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "menopause_context",
+        "systemic_hrt_current",
+        "total_hysterectomy",
+        "unscheduled_vaginal_bleeding",
+        "systemic_hrt_months",
+        "months_since_hrt_change"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "alert",
+        "message": "ALERTE : saignement non programmé au-delà des délais où il est attendu sous THM ; la source demande un avis médical rapide et renvoie aux recommandations sur le cancer de l'endomètre.",
+        "quote_refs": [
+          "NICE-NG23-2026-1.8.4"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG23-2026-1.8.4",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "« beyond these timeframes » : plus de 6 mois de THM ET plus de 3 mois depuis le dernier changement (6 et 3 mois exclus).",
+      "limitations": "NICE NG23 (Royaume-Uni, mise à jour 2026) ; décision du médecin. Aucune molécule ni dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "3d82e09bb14f5f7cc65382b5c7f61b425b9f6baa725a105c47085545c61ca2d3",
+      "tests": [
+        {
+          "name": "saignement à 9 mois, sans changement récent",
+          "observations": [
+            {
+              "var": "menopause_context",
+              "value": true
+            },
+            {
+              "var": "systemic_hrt_current",
+              "value": true
+            },
+            {
+              "var": "total_hysterectomy",
+              "value": false
+            },
+            {
+              "var": "unscheduled_vaginal_bleeding",
+              "value": true
+            },
+            {
+              "value": 9,
+              "unit": "months",
+              "var": "systemic_hrt_months"
+            },
+            {
+              "value": 9,
+              "unit": "months",
+              "var": "months_since_hrt_change"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "saignement à 4 mois",
+          "observations": [
+            {
+              "var": "menopause_context",
+              "value": true
+            },
+            {
+              "var": "systemic_hrt_current",
+              "value": true
+            },
+            {
+              "var": "total_hysterectomy",
+              "value": false
+            },
+            {
+              "var": "unscheduled_vaginal_bleeding",
+              "value": true
+            },
+            {
+              "value": 4,
+              "unit": "months",
+              "var": "systemic_hrt_months"
+            },
+            {
+              "value": 4,
+              "unit": "months",
+              "var": "months_since_hrt_change"
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "review_note": "Validation du 06/12/2026 (ménopause et THM, NICE NG23 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-SOPK-CYCLE-001",
+      "version": "1.0.0",
+      "title": "Cycles menstruels irréguliers selon la définition de la guideline SOPK 2023 (1.1.1)",
+      "domain": "gynecologie",
+      "subdomain": "SOPK",
+      "pathology_ids": [
+        "GY-05"
+      ],
+      "trigger": "consultation de gynécologie",
+      "trigger_variables": [
+        "cycle_shortest_days",
+        "cycle_longest_days",
+        "cycles_per_year",
+        "menarche_occurred"
+      ],
+      "kind": "diagnostic_criterion",
+      "severity": "low",
+      "priority": 30,
+      "applicability": {
+        "all": [
+          {
+            "var": "pcos_context",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "any": [
+          {
+            "all": [
+              {
+                "var": "years_since_menarche",
+                "op": ">=",
+                "value": 1,
+                "unit": "years",
+                "anchor": "1 year post menarche >90 days for any 1 cycle"
+              },
+              {
+                "var": "cycle_longest_days",
+                "op": ">",
+                "value": 90,
+                "unit": "days",
+                "anchor": "1 year post menarche >90 days for any 1 cycle"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "var": "years_since_menarche",
+                "op": ">=",
+                "value": 1,
+                "unit": "years",
+                "anchor": "1 to <3 years post menarche: <21 or >45 days"
+              },
+              {
+                "var": "years_since_menarche",
+                "op": "<",
+                "value": 3,
+                "unit": "years",
+                "anchor": "1 to <3 years post menarche: <21 or >45 days"
+              },
+              {
+                "any": [
+                  {
+                    "var": "cycle_shortest_days",
+                    "op": "<",
+                    "value": 21,
+                    "unit": "days",
+                    "anchor": "1 to <3 years post menarche: <21 or >45 days"
+                  },
+                  {
+                    "var": "cycle_longest_days",
+                    "op": ">",
+                    "value": 45,
+                    "unit": "days",
+                    "anchor": "1 to <3 years post menarche: <21 or >45 days"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "var": "years_since_menarche",
+                "op": ">=",
+                "value": 3,
+                "unit": "years",
+                "anchor": "3 years post menarche to perimenopause: <21 or >35 days or <8 cycles per year"
+              },
+              {
+                "any": [
+                  {
+                    "var": "cycle_shortest_days",
+                    "op": "<",
+                    "value": 21,
+                    "unit": "days",
+                    "anchor": "3 years post menarche to perimenopause: <21 or >35 days or <8 cycles per year"
+                  },
+                  {
+                    "var": "cycle_longest_days",
+                    "op": ">",
+                    "value": 35,
+                    "unit": "days",
+                    "anchor": "3 years post menarche to perimenopause: <21 or >35 days or <8 cycles per year"
+                  },
+                  {
+                    "var": "cycles_per_year",
+                    "op": "<",
+                    "value": 8,
+                    "unit": "count",
+                    "anchor": "3 years post menarche to perimenopause: <21 or >35 days or <8 cycles per year"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "var": "years_since_menarche",
+                  "op": "known"
+                }
+              },
+              {
+                "var": "menarche_occurred",
+                "op": "is_false"
+              },
+              {
+                "any": [
+                  {
+                    "var": "age_years",
+                    "op": ">=",
+                    "value": 15,
+                    "unit": "years",
+                    "anchor": "Primary amenorrhoea by age 15"
+                  },
+                  {
+                    "var": "years_since_thelarche",
+                    "op": ">",
+                    "value": 3,
+                    "unit": "years",
+                    "anchor": ">3 years post thelarche"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pcos_context"
+      ],
+      "optional_variables": [
+        "years_since_menarche",
+        "cycle_shortest_days",
+        "cycle_longest_days",
+        "cycles_per_year",
+        "menarche_occurred",
+        "age_years",
+        "years_since_thelarche"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "diagnostic_criterion_met",
+        "message": "Cycles irréguliers selon la définition de la guideline SOPK 2023 : le diagnostic de SOPK est à envisager et à évaluer (ce n'est pas un diagnostic posé par le moteur).",
+        "quote_refs": [
+          "PCOS-INTL-2023-1.1.1",
+          "PCOS-INTL-2023-1.1.2",
+          "PCOS-INTL-2023-1.1.3"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "PCOS-INTL-2023-1.1.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-1.1.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-1.1.3",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Une durée depuis la ménarche saisie écarte la branche « aménorrhée primaire » (incohérence signalée si la ménarche est notée absente). Première année après la ménarche : cycles considérés comme normaux (aucune branche ne s'applique avant 1 an). « by age 15 » est lu comme une aménorrhée primaire à 15 ans révolus ou plus. Cycle le plus court / le plus long : valeurs saisies par le médecin sur l'historique des cycles.",
+      "limitations": "Guideline internationale SOPK 2023 (Monash/ESHRE/ASRM/Endocrine Society) ; décision du médecin. Aucune molécule ni dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "2 ans après la ménarche, cycle de 50 jours",
+          "observations": [
+            {
+              "var": "pcos_context",
+              "value": true
+            },
+            {
+              "var": "years_since_menarche",
+              "value": 2,
+              "unit": "years"
+            },
+            {
+              "var": "cycle_shortest_days",
+              "value": 28,
+              "unit": "days"
+            },
+            {
+              "var": "cycle_longest_days",
+              "value": 50,
+              "unit": "days"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "5 ans après la ménarche, cycles de 26 à 34 jours, 11 par an",
+          "observations": [
+            {
+              "var": "pcos_context",
+              "value": true
+            },
+            {
+              "var": "years_since_menarche",
+              "value": 5,
+              "unit": "years"
+            },
+            {
+              "var": "cycle_shortest_days",
+              "value": 26,
+              "unit": "days"
+            },
+            {
+              "var": "cycle_longest_days",
+              "value": 34,
+              "unit": "days"
+            },
+            {
+              "var": "cycles_per_year",
+              "value": 11,
+              "unit": "count"
+            }
+          ],
+          "expect": "not_met"
+        },
+        {
+          "name": "5 ans après la ménarche, cycle de 36 jours",
+          "observations": [
+            {
+              "var": "pcos_context",
+              "value": true
+            },
+            {
+              "var": "years_since_menarche",
+              "value": 5,
+              "unit": "years"
+            },
+            {
+              "var": "cycle_shortest_days",
+              "value": 30,
+              "unit": "days"
+            },
+            {
+              "var": "cycle_longest_days",
+              "value": 36,
+              "unit": "days"
+            },
+            {
+              "var": "cycles_per_year",
+              "value": 10,
+              "unit": "count"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "aménorrhée primaire à 15 ans",
+          "observations": [
+            {
+              "var": "pcos_context",
+              "value": true
+            },
+            {
+              "var": "menarche_occurred",
+              "value": false
+            },
+            {
+              "var": "age_years",
+              "value": 15,
+              "unit": "years"
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "years_since_menarche",
+                "op": ">=",
+                "value": 1,
+                "unit": "years",
+                "anchor": "1 year post menarche >90 days for any 1 cycle"
+              },
+              {
+                "var": "cycle_longest_days",
+                "op": ">",
+                "value": 90,
+                "unit": "days",
+                "anchor": "1 year post menarche >90 days for any 1 cycle"
+              }
+            ]
+          },
+          "message": "Au moins un cycle de plus de 90 jours, plus d'un an après la ménarche.",
+          "quote_refs": [
+            "PCOS-INTL-2023-1.1.1"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "years_since_menarche",
+                "op": ">=",
+                "value": 1,
+                "unit": "years",
+                "anchor": "1 to <3 years post menarche: <21 or >45 days"
+              },
+              {
+                "var": "years_since_menarche",
+                "op": "<",
+                "value": 3,
+                "unit": "years",
+                "anchor": "1 to <3 years post menarche: <21 or >45 days"
+              },
+              {
+                "any": [
+                  {
+                    "var": "cycle_shortest_days",
+                    "op": "<",
+                    "value": 21,
+                    "unit": "days",
+                    "anchor": "1 to <3 years post menarche: <21 or >45 days"
+                  },
+                  {
+                    "var": "cycle_longest_days",
+                    "op": ">",
+                    "value": 45,
+                    "unit": "days",
+                    "anchor": "1 to <3 years post menarche: <21 or >45 days"
+                  }
+                ]
+              }
+            ]
+          },
+          "message": "1 à moins de 3 ans après la ménarche : cycle de moins de 21 ou de plus de 45 jours.",
+          "quote_refs": [
+            "PCOS-INTL-2023-1.1.1",
+            "PCOS-INTL-2023-1.1.3"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "years_since_menarche",
+                "op": ">=",
+                "value": 3,
+                "unit": "years",
+                "anchor": "3 years post menarche to perimenopause: <21 or >35 days or <8 cycles per year"
+              },
+              {
+                "any": [
+                  {
+                    "var": "cycle_shortest_days",
+                    "op": "<",
+                    "value": 21,
+                    "unit": "days",
+                    "anchor": "3 years post menarche to perimenopause: <21 or >35 days or <8 cycles per year"
+                  },
+                  {
+                    "var": "cycle_longest_days",
+                    "op": ">",
+                    "value": 35,
+                    "unit": "days",
+                    "anchor": "3 years post menarche to perimenopause: <21 or >35 days or <8 cycles per year"
+                  },
+                  {
+                    "var": "cycles_per_year",
+                    "op": "<",
+                    "value": 8,
+                    "unit": "count",
+                    "anchor": "3 years post menarche to perimenopause: <21 or >35 days or <8 cycles per year"
+                  }
+                ]
+              }
+            ]
+          },
+          "message": "3 ans ou plus après la ménarche : cycle de moins de 21 ou de plus de 35 jours, ou moins de 8 cycles par an.",
+          "quote_refs": [
+            "PCOS-INTL-2023-1.1.1"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "not": {
+                  "var": "years_since_menarche",
+                  "op": "known"
+                }
+              },
+              {
+                "var": "menarche_occurred",
+                "op": "is_false"
+              },
+              {
+                "any": [
+                  {
+                    "var": "age_years",
+                    "op": ">=",
+                    "value": 15,
+                    "unit": "years",
+                    "anchor": "Primary amenorrhoea by age 15"
+                  },
+                  {
+                    "var": "years_since_thelarche",
+                    "op": ">",
+                    "value": 3,
+                    "unit": "years",
+                    "anchor": ">3 years post thelarche"
+                  }
+                ]
+              }
+            ]
+          },
+          "message": "Aménorrhée primaire (à 15 ans, ou plus de 3 ans après la thélarche).",
+          "quote_refs": [
+            "PCOS-INTL-2023-1.1.1"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "abea5ee64dab64c8f407be7e37f4bba5c51ba8da0ecaf0b313ea1b078dae2a42",
+      "review_note": "Validation du 06/12/2026 (SOPK 2023 et endométriose ESHRE 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-SOPK-PCOM-001",
+      "version": "1.0.0",
+      "title": "Morphologie d'ovaires polykystiques : seuils échographiques de l'adulte (SOPK 2023, 1.4.4-1.4.6)",
+      "domain": "gynecologie",
+      "subdomain": "SOPK",
+      "pathology_ids": [
+        "GY-05"
+      ],
+      "trigger": "consultation de gynécologie",
+      "trigger_variables": [
+        "fnpo_max",
+        "fnps_max",
+        "ovarian_volume_max_ml"
+      ],
+      "kind": "diagnostic_criterion",
+      "severity": "low",
+      "priority": 25,
+      "applicability": {
+        "all": [
+          {
+            "var": "pcos_context",
+            "op": "is_true"
+          },
+          {
+            "var": "adolescent",
+            "op": "is_false"
+          }
+        ]
+      },
+      "criteria": {
+        "any": [
+          {
+            "var": "fnpo_max",
+            "op": ">=",
+            "value": 20,
+            "unit": "count",
+            "anchor": "Follicle number per ovary (FNPO) ≥ 20 in at least 1 ovary"
+          },
+          {
+            "all": [
+              {
+                "var": "us_full_follicle_count_not_possible",
+                "op": "is_true"
+              },
+              {
+                "any": [
+                  {
+                    "var": "ovarian_volume_max_ml",
+                    "op": ">=",
+                    "value": 10,
+                    "unit": "mL",
+                    "anchor": "Ovarian volume (OV) ≥ 10 mL"
+                  },
+                  {
+                    "var": "fnps_max",
+                    "op": ">=",
+                    "value": 10,
+                    "unit": "count",
+                    "anchor": "follicle number per section (FNPS) ≥ 10"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pcos_context",
+        "adolescent"
+      ],
+      "optional_variables": [
+        "fnpo_max",
+        "fnps_max",
+        "ovarian_volume_max_ml",
+        "us_full_follicle_count_not_possible"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "diagnostic_criterion_met",
+        "message": "Seuil échographique de morphologie d'ovaires polykystiques atteint chez l'adulte (aide à la conclusion « morphologie polykystique », qui reste celle du médecin).",
+        "quote_refs": [
+          "PCOS-INTL-2023-1.4.4",
+          "PCOS-INTL-2023-1.4.5",
+          "PCOS-INTL-2023-1.4.6"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "PCOS-INTL-2023-1.4.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-1.4.5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-1.4.6",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Valeur de l'ovaire le plus fourni (« in at least 1 ovary »). Le volume ovarien et le FNPS ne servent que si le décompte de tout l'ovaire est impossible (« older technology or image quality is insufficient »). Non applicable chez l'adolescente (1.4.6 : pas de critère échographique).",
+      "limitations": "Guideline internationale SOPK 2023 (Monash/ESHRE/ASRM/Endocrine Society) ; décision du médecin. Aucune molécule ni dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "FNPO 22",
+          "observations": [
+            {
+              "var": "pcos_context",
+              "value": true
+            },
+            {
+              "var": "adolescent",
+              "value": false
+            },
+            {
+              "var": "fnpo_max",
+              "value": 22,
+              "unit": "count"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "FNPO 19, décompte complet possible",
+          "observations": [
+            {
+              "var": "pcos_context",
+              "value": true
+            },
+            {
+              "var": "adolescent",
+              "value": false
+            },
+            {
+              "var": "fnpo_max",
+              "value": 19,
+              "unit": "count"
+            },
+            {
+              "var": "us_full_follicle_count_not_possible",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        },
+        {
+          "name": "image insuffisante, volume 10 mL",
+          "observations": [
+            {
+              "var": "pcos_context",
+              "value": true
+            },
+            {
+              "var": "adolescent",
+              "value": false
+            },
+            {
+              "var": "us_full_follicle_count_not_possible",
+              "value": true
+            },
+            {
+              "var": "ovarian_volume_max_ml",
+              "value": 10,
+              "unit": "mL"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "adolescente",
+          "observations": [
+            {
+              "var": "pcos_context",
+              "value": true
+            },
+            {
+              "var": "adolescent",
+              "value": true
+            },
+            {
+              "var": "fnpo_max",
+              "value": 25,
+              "unit": "count"
+            }
+          ],
+          "expect": "not_applicable"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "fnpo_max",
+            "op": ">=",
+            "value": 20,
+            "unit": "count",
+            "anchor": "Follicle number per ovary (FNPO) ≥ 20 in at least 1 ovary"
+          },
+          "message": "FNPO ≥ 20 dans au moins un ovaire.",
+          "quote_refs": [
+            "PCOS-INTL-2023-1.4.4"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "us_full_follicle_count_not_possible",
+                "op": "is_true"
+              },
+              {
+                "any": [
+                  {
+                    "var": "ovarian_volume_max_ml",
+                    "op": ">=",
+                    "value": 10,
+                    "unit": "mL",
+                    "anchor": "Ovarian volume (OV) ≥ 10 mL"
+                  },
+                  {
+                    "var": "fnps_max",
+                    "op": ">=",
+                    "value": 10,
+                    "unit": "count",
+                    "anchor": "follicle number per section (FNPS) ≥ 10"
+                  }
+                ]
+              }
+            ]
+          },
+          "message": "Décompte complet impossible : volume ovarien ≥ 10 mL ou FNPS ≥ 10 dans au moins un ovaire.",
+          "quote_refs": [
+            "PCOS-INTL-2023-1.4.5"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "44161a0ff543670676686e1e9761b91242feb891a22ac95ebd1fe3adcb98ea35",
+      "review_note": "Validation du 06/12/2026 (SOPK 2023 et endométriose ESHRE 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-SOPK-DIAG-001",
+      "version": "1.0.0",
+      "title": "SOPK : critères diagnostiques (2 sur 3 chez l'adulte ; hyperandrogénie et dysfonction ovulatoire chez l'adolescente ; autres étiologies exclues)",
+      "domain": "gynecologie",
+      "subdomain": "SOPK",
+      "pathology_ids": [
+        "GY-05"
+      ],
+      "trigger": "consultation de gynécologie",
+      "trigger_variables": [
+        "hyperandrogenism",
+        "ovulatory_dysfunction",
+        "pcom_ultrasound",
+        "amh_pcom"
+      ],
+      "kind": "diagnostic_criterion",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "all": [
+          {
+            "var": "pcos_context",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "other_aetiologies_excluded",
+            "op": "is_true"
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "var": "hyperandrogenism",
+                    "op": "is_true"
+                  },
+                  {
+                    "var": "ovulatory_dysfunction",
+                    "op": "is_true"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "var": "adolescent",
+                    "op": "is_false"
+                  },
+                  {
+                    "any": [
+                      {
+                        "all": [
+                          {
+                            "var": "hyperandrogenism",
+                            "op": "is_true"
+                          },
+                          {
+                            "any": [
+                              {
+                                "var": "pcom_ultrasound",
+                                "op": "is_true"
+                              },
+                              {
+                                "var": "amh_pcom",
+                                "op": "is_true"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "all": [
+                          {
+                            "var": "ovulatory_dysfunction",
+                            "op": "is_true"
+                          },
+                          {
+                            "any": [
+                              {
+                                "var": "pcom_ultrasound",
+                                "op": "is_true"
+                              },
+                              {
+                                "var": "amh_pcom",
+                                "op": "is_true"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pcos_context",
+        "other_aetiologies_excluded",
+        "hyperandrogenism",
+        "ovulatory_dysfunction"
+      ],
+      "optional_variables": [
+        "adolescent",
+        "pcom_ultrasound",
+        "amh_pcom"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "diagnostic_criterion_met",
+        "message": "Critères diagnostiques du SOPK (guideline internationale 2023) remplis : ce n'est pas un diagnostic posé par le moteur. L'AMH n'est jamais un test diagnostique isolé.",
+        "quote_refs": [
+          "PCOS-INTL-2023-DISC-DX-CRITERIA",
+          "PCOS-INTL-2023-DISC-DX-SIMPLIFIED",
+          "PCOS-INTL-2023-DISC-DX-ADOLESCENTS",
+          "PCOS-INTL-2023-1.4.9",
+          "PCOS-INTL-2023-1.5.2",
+          "PCOS-INTL-2023-1.5.3",
+          "PCOS-INTL-2023-1.5.4",
+          "PCOS-INTL-2023-1.4.6"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "PCOS-INTL-2023-DISC-DX-CRITERIA",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-DISC-DX-SIMPLIFIED",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-DISC-DX-ADOLESCENTS",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-1.4.9",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-1.5.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-1.5.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-1.5.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-1.4.6",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Chaque critère (hyperandrogénie, dysfonction ovulatoire, morphologie polykystique, exclusion des autres étiologies) est une conclusion du médecin : le moteur ne les déduit pas des règles GY-SOPK-CYCLE-001 et GY-SOPK-PCOM-001, qui en donnent seulement les définitions sourcées. Hyperandrogénie + dysfonction ovulatoire suffisent à tout âge ; la morphologie polykystique (échographie ou AMH) ne compte que chez l'adulte. Les causes à exclure listées sous la figure 1 de l'article ne sont pas reprises (contenu hors licence Creative Commons).",
+      "limitations": "Guideline internationale SOPK 2023 (Monash/ESHRE/ASRM/Endocrine Society) ; décision du médecin. Aucune molécule ni dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "adulte : dysfonction ovulatoire + PCOM",
+          "observations": [
+            {
+              "var": "pcos_context",
+              "value": true
+            },
+            {
+              "var": "other_aetiologies_excluded",
+              "value": true
+            },
+            {
+              "var": "adolescent",
+              "value": false
+            },
+            {
+              "var": "hyperandrogenism",
+              "value": false
+            },
+            {
+              "var": "ovulatory_dysfunction",
+              "value": true
+            },
+            {
+              "var": "pcom_ultrasound",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "adolescente : dysfonction ovulatoire + PCOM",
+          "observations": [
+            {
+              "var": "pcos_context",
+              "value": true
+            },
+            {
+              "var": "other_aetiologies_excluded",
+              "value": true
+            },
+            {
+              "var": "adolescent",
+              "value": true
+            },
+            {
+              "var": "hyperandrogenism",
+              "value": false
+            },
+            {
+              "var": "ovulatory_dysfunction",
+              "value": true
+            },
+            {
+              "var": "pcom_ultrasound",
+              "value": true
+            }
+          ],
+          "expect": "not_met"
+        },
+        {
+          "name": "adolescente : HA + DO",
+          "observations": [
+            {
+              "var": "pcos_context",
+              "value": true
+            },
+            {
+              "var": "other_aetiologies_excluded",
+              "value": true
+            },
+            {
+              "var": "adolescent",
+              "value": true
+            },
+            {
+              "var": "hyperandrogenism",
+              "value": true
+            },
+            {
+              "var": "ovulatory_dysfunction",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "autres étiologies non exclues",
+          "observations": [
+            {
+              "var": "pcos_context",
+              "value": true
+            },
+            {
+              "var": "adolescent",
+              "value": false
+            },
+            {
+              "var": "hyperandrogenism",
+              "value": true
+            },
+            {
+              "var": "ovulatory_dysfunction",
+              "value": true
+            }
+          ],
+          "expect": "indeterminate"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "hyperandrogenism",
+                "op": "is_true"
+              },
+              {
+                "var": "ovulatory_dysfunction",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Hyperandrogénie et dysfonction ovulatoire : diagnostic simplifié, échographie et AMH non nécessaires (chez l'adolescente, ces deux critères sont exigés).",
+          "quote_refs": [
+            "PCOS-INTL-2023-DISC-DX-SIMPLIFIED",
+            "PCOS-INTL-2023-1.4.9",
+            "PCOS-INTL-2023-1.5.2",
+            "PCOS-INTL-2023-DISC-DX-ADOLESCENTS"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "adolescent",
+                "op": "is_false"
+              },
+              {
+                "any": [
+                  {
+                    "var": "pcom_ultrasound",
+                    "op": "is_true"
+                  },
+                  {
+                    "var": "amh_pcom",
+                    "op": "is_true"
+                  }
+                ]
+              }
+            ]
+          },
+          "message": "Adulte : deux critères sur trois, dont la morphologie polykystique (échographie ou AMH).",
+          "quote_refs": [
+            "PCOS-INTL-2023-DISC-DX-CRITERIA",
+            "PCOS-INTL-2023-1.5.3"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "4af597cf619482a6e2a6568ddc7a2aa4af3497f50e7cfdf27b2f7f8075164575",
+      "review_note": "Validation du 06/12/2026 (SOPK 2023 et endométriose ESHRE 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-SOPK-ADO-001",
+      "version": "1.0.0",
+      "title": "SOPK chez l'adolescente : échographie et AMH non recommandées pour le diagnostic",
+      "domain": "gynecologie",
+      "subdomain": "SOPK",
+      "pathology_ids": [
+        "GY-05"
+      ],
+      "trigger": "consultation de gynécologie",
+      "trigger_variables": [
+        "pcom_ultrasound",
+        "amh_pcom",
+        "fnpo_max"
+      ],
+      "kind": "information",
+      "severity": "low",
+      "priority": 20,
+      "applicability": {
+        "all": [
+          {
+            "var": "pcos_context",
+            "op": "is_true"
+          },
+          {
+            "var": "adolescent",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "any": [
+          {
+            "var": "pcom_ultrasound",
+            "op": "known"
+          },
+          {
+            "var": "amh_pcom",
+            "op": "known"
+          },
+          {
+            "var": "fnpo_max",
+            "op": "known"
+          },
+          {
+            "var": "amh",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pcos_context",
+        "adolescent"
+      ],
+      "optional_variables": [
+        "pcom_ultrasound",
+        "amh_pcom",
+        "fnpo_max",
+        "amh"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "information",
+        "message": "Adolescente : l'échographie (morphologie polykystique) et l'AMH ne sont pas recommandées pour le diagnostic de SOPK ; ces données ne sont pas prises en compte par la règle diagnostique.",
+        "quote_refs": [
+          "PCOS-INTL-2023-DISC-DX-ADOLESCENTS",
+          "PCOS-INTL-2023-1.4.6",
+          "PCOS-INTL-2023-1.5.4"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "PCOS-INTL-2023-DISC-DX-ADOLESCENTS",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-1.4.6",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-1.5.4",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Information affichée dès qu'une donnée échographique ou d'AMH est saisie chez une adolescente évaluée pour un SOPK ; la valeur brute de l'AMH ne déclenche pas la règle à elle seule (elle sert aussi en AMP).",
+      "limitations": "Guideline internationale SOPK 2023 (Monash/ESHRE/ASRM/Endocrine Society) ; décision du médecin. Aucune molécule ni dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "adolescente avec AMH saisie",
+          "observations": [
+            {
+              "var": "pcos_context",
+              "value": true
+            },
+            {
+              "var": "adolescent",
+              "value": true
+            },
+            {
+              "var": "amh_pcom",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "adulte",
+          "observations": [
+            {
+              "var": "pcos_context",
+              "value": true
+            },
+            {
+              "var": "adolescent",
+              "value": false
+            },
+            {
+              "var": "amh_pcom",
+              "value": true
+            }
+          ],
+          "expect": "not_applicable"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "f10d21d614d791b8b15644d48e9db36974af87b0e9e10f8c02bf30a71f4f6b95",
+      "review_note": "Validation du 06/12/2026 (SOPK 2023 et endométriose ESHRE 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-SOPK-BILAN-001",
+      "version": "1.0.0",
+      "title": "SOPK diagnostiqué : bilan lipidique et glycémique au diagnostic, pression artérielle annuelle (SOPK 2023)",
+      "domain": "gynecologie",
+      "subdomain": "SOPK",
+      "pathology_ids": [
+        "GY-05"
+      ],
+      "trigger": "consultation de gynécologie",
+      "trigger_variables": [
+        "pcos_diagnosed"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 20,
+      "applicability": {
+        "all": [
+          {
+            "var": "pcos_diagnosed",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "always": true
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pcos_diagnosed"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "SOPK : profil lipidique et statut glycémique au diagnostic (HGPO 75 g = test le plus précis, quel que soit l'IMC), statut glycémique réévalué tous les 1 à 3 ans selon les facteurs de risque, pression artérielle chaque année et en projet de grossesse ou de traitement de l'infertilité.",
+        "quote_refs": [
+          "PCOS-INTL-2023-1.8.3",
+          "PCOS-INTL-2023-1.9.2",
+          "PCOS-INTL-2023-1.9.9",
+          "PCOS-INTL-2023-1.9.3",
+          "PCOS-INTL-2023-1.8.4"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "PCOS-INTL-2023-1.8.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-1.9.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-1.9.9",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-1.9.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-1.8.4",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Rappel de dépistage, sans seuil ; s'applique aussi à l'adolescente pour le statut glycémique (1.9.2 : « adults and adolescents »).",
+      "limitations": "Guideline internationale SOPK 2023 (Monash/ESHRE/ASRM/Endocrine Society) ; décision du médecin. Aucune molécule ni dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "SOPK diagnostiqué",
+          "observations": [
+            {
+              "var": "pcos_diagnosed",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas de SOPK",
+          "observations": [
+            {
+              "var": "pcos_diagnosed",
+              "value": false
+            }
+          ],
+          "expect": "not_applicable"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "73d93e0cf512de2c4c4d73acdd3b49300ca2905caf3769d9ec535ae94acd4694",
+      "review_note": "Validation du 06/12/2026 (SOPK 2023 et endométriose ESHRE 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-ENDO-SUSP-001",
+      "version": "1.0.0",
+      "title": "Endométriose : signes et symptômes qui doivent faire envisager le diagnostic (ESHRE 2022, T1.1)",
+      "domain": "gynecologie",
+      "subdomain": "endométriose",
+      "pathology_ids": [
+        "GY-16"
+      ],
+      "trigger": "consultation de gynécologie",
+      "trigger_variables": [
+        "dysmenorrhoea",
+        "deep_dyspareunia",
+        "dysuria",
+        "dyschezia",
+        "painful_rectal_bleeding_or_haematuria",
+        "endometriosis_shoulder_tip_pain",
+        "catamenial_pneumothorax",
+        "cyclical_cough_haemoptysis_chest_pain",
+        "cyclical_scar_swelling_pain",
+        "fatigue",
+        "infertility"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 20,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "any": [
+          {
+            "var": "dysmenorrhoea",
+            "op": "is_true"
+          },
+          {
+            "var": "deep_dyspareunia",
+            "op": "is_true"
+          },
+          {
+            "var": "dysuria",
+            "op": "is_true"
+          },
+          {
+            "var": "dyschezia",
+            "op": "is_true"
+          },
+          {
+            "var": "painful_rectal_bleeding_or_haematuria",
+            "op": "is_true"
+          },
+          {
+            "var": "endometriosis_shoulder_tip_pain",
+            "op": "is_true"
+          },
+          {
+            "var": "catamenial_pneumothorax",
+            "op": "is_true"
+          },
+          {
+            "var": "cyclical_cough_haemoptysis_chest_pain",
+            "op": "is_true"
+          },
+          {
+            "var": "cyclical_scar_swelling_pain",
+            "op": "is_true"
+          },
+          {
+            "var": "fatigue",
+            "op": "is_true"
+          },
+          {
+            "var": "infertility",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [],
+      "optional_variables": [
+        "dysmenorrhoea",
+        "deep_dyspareunia",
+        "dysuria",
+        "dyschezia",
+        "painful_rectal_bleeding_or_haematuria",
+        "endometriosis_shoulder_tip_pain",
+        "catamenial_pneumothorax",
+        "cyclical_cough_haemoptysis_chest_pain",
+        "cyclical_scar_swelling_pain",
+        "fatigue",
+        "infertility"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Au moins un signe ou symptôme listé par l'ESHRE : envisager le diagnostic d'endométriose.",
+        "quote_refs": [
+          "ESHRE-ENDO-2022-T1.1"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ESHRE-ENDO-2022-T1.1",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Liste reprise telle quelle (signes cycliques et non cycliques) ; un seul élément suffit selon la source, y compris la fatigue ou l'infertilité isolées. La douleur de la pointe de l'épaule a sa propre variable pour ne pas se mêler au tableau de grossesse extra-utérine.",
+      "limitations": "ESHRE endométriose 2022 ; décision du médecin. Aucune molécule ni dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "dyschésie",
+          "observations": [
+            {
+              "var": "dyschezia",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "aucun symptôme",
+          "observations": [
+            {
+              "var": "dysmenorrhoea",
+              "value": false
+            },
+            {
+              "var": "deep_dyspareunia",
+              "value": false
+            },
+            {
+              "var": "dysuria",
+              "value": false
+            },
+            {
+              "var": "dyschezia",
+              "value": false
+            },
+            {
+              "var": "painful_rectal_bleeding_or_haematuria",
+              "value": false
+            },
+            {
+              "var": "endometriosis_shoulder_tip_pain",
+              "value": false
+            },
+            {
+              "var": "catamenial_pneumothorax",
+              "value": false
+            },
+            {
+              "var": "cyclical_cough_haemoptysis_chest_pain",
+              "value": false
+            },
+            {
+              "var": "cyclical_scar_swelling_pain",
+              "value": false
+            },
+            {
+              "var": "fatigue",
+              "value": false
+            },
+            {
+              "var": "infertility",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "a8404283e51fb7bc5196b665607b837c1e5ca50df76569694de94ff3a4075159",
+      "review_note": "Validation du 06/12/2026 (SOPK 2023 et endométriose ESHRE 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-ENDO-BILAN-001",
+      "version": "1.0.0",
+      "title": "Endométriose suspectée : examen clinique, imagerie même si l'examen est normal, pas de biomarqueurs (ESHRE 2022)",
+      "domain": "gynecologie",
+      "subdomain": "endométriose",
+      "pathology_ids": [
+        "GY-16"
+      ],
+      "trigger": "consultation de gynécologie",
+      "trigger_variables": [
+        "endometriosis_suspected"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 25,
+      "applicability": {
+        "all": [
+          {
+            "var": "endometriosis_suspected",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "always": true
+      },
+      "exclusions": [],
+      "required_variables": [
+        "endometriosis_suspected"
+      ],
+      "optional_variables": [
+        "adolescent"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Endométriose suspectée : imagerie (échographie ou IRM) même si l'examen clinique est normal ; une imagerie négative n'exclut pas l'endométriose, en particulier superficielle ; pas de biomarqueurs (tissu, sang, sang menstruel ou liquide utérin) pour le diagnostic.",
+        "quote_refs": [
+          "ESHRE-ENDO-2022-T2.1",
+          "ESHRE-ENDO-2022-T2.2",
+          "ESHRE-ENDO-2022-T3.2",
+          "ESHRE-ENDO-2022-T3.1"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ESHRE-ENDO-2022-T2.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T2.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T3.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T3.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T24.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T24.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T24.3",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Les branches précisent l'adulte et l'adolescente ; si l'âge (adolescente ou non) n'est pas renseigné, la branche reste indéterminée et le message principal s'affiche.",
+      "limitations": "ESHRE endométriose 2022 ; décision du médecin. Aucune molécule ni dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "adulte",
+          "observations": [
+            {
+              "var": "endometriosis_suspected",
+              "value": true
+            },
+            {
+              "var": "adolescent",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "non suspectée",
+          "observations": [
+            {
+              "var": "endometriosis_suspected",
+              "value": false
+            }
+          ],
+          "expect": "not_applicable"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "adolescent",
+            "op": "is_true"
+          },
+          "message": "Adolescente : discuter l'acceptabilité de l'examen vaginal ou rectal avec elle et son représentant ; échographie endovaginale si elle est appropriée, sinon IRM ou échographie abdominale, périnéale ou endorectale ; pas de CA-125 ni d'autre biomarqueur sérique.",
+          "quote_refs": [
+            "ESHRE-ENDO-2022-T24.1",
+            "ESHRE-ENDO-2022-T24.2",
+            "ESHRE-ENDO-2022-T24.3"
+          ]
+        },
+        {
+          "when": {
+            "var": "adolescent",
+            "op": "is_false"
+          },
+          "message": "Adulte : examen clinique, y compris vaginal si approprié, pour rechercher nodules profonds ou endométriomes (précision diagnostique faible) ; imagerie même si l'examen est normal.",
+          "quote_refs": [
+            "ESHRE-ENDO-2022-T2.1",
+            "ESHRE-ENDO-2022-T2.2",
+            "ESHRE-ENDO-2022-T3.2"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "65e6cf932a1a022112e45769c7dc4467d9a1f95f65e032415682dcc782ead283",
+      "review_note": "Validation du 06/12/2026 (SOPK 2023 et endométriose ESHRE 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-ENDO-LAP-001",
+      "version": "1.0.0",
+      "title": "Endométriose suspectée : cœlioscopie diagnostique à envisager (ESHRE 2022, T3.3 et T24.4) et confirmation histologique",
+      "domain": "gynecologie",
+      "subdomain": "endométriose",
+      "pathology_ids": [
+        "GY-16"
+      ],
+      "trigger": "consultation de gynécologie",
+      "trigger_variables": [
+        "imaging_negative_endometriosis",
+        "empirical_treatment_unsuccessful",
+        "empirical_treatment_inappropriate"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 30,
+      "applicability": {
+        "all": [
+          {
+            "var": "endometriosis_suspected",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "any": [
+          {
+            "all": [
+              {
+                "var": "adolescent",
+                "op": "is_false"
+              },
+              {
+                "any": [
+                  {
+                    "var": "imaging_negative_endometriosis",
+                    "op": "is_true"
+                  },
+                  {
+                    "var": "empirical_treatment_unsuccessful",
+                    "op": "is_true"
+                  },
+                  {
+                    "var": "empirical_treatment_inappropriate",
+                    "op": "is_true"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "var": "adolescent",
+                "op": "is_true"
+              },
+              {
+                "var": "imaging_negative_endometriosis",
+                "op": "is_true"
+              },
+              {
+                "var": "empirical_treatment_unsuccessful",
+                "op": "is_true"
+              }
+            ]
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "endometriosis_suspected",
+        "adolescent"
+      ],
+      "optional_variables": [
+        "imaging_negative_endometriosis",
+        "empirical_treatment_unsuccessful",
+        "empirical_treatment_inappropriate"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Cœlioscopie à envisager pour le diagnostic (et le traitement) de l'endométriose suspectée ; en cas de cœlioscopie, confirmation histologique des lésions (biopsies), une histologie négative n'excluant pas entièrement la maladie.",
+        "quote_refs": [
+          "ESHRE-ENDO-2022-T3.3",
+          "ESHRE-ENDO-2022-T24.4",
+          "ESHRE-ENDO-2022-T3.4",
+          "ESHRE-ENDO-2022-T25.1"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ESHRE-ENDO-2022-T3.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T24.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T3.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T25.1",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Adulte : imagerie négative OU traitement empirique sans succès OU inapproprié (T3.3). Adolescente : imagerie négative ET échec du traitement médical (AINS et/ou contraceptifs hormonaux) (T24.4).",
+      "limitations": "ESHRE endométriose 2022 ; décision du médecin. Aucune molécule ni dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "adulte, imagerie négative",
+          "observations": [
+            {
+              "var": "endometriosis_suspected",
+              "value": true
+            },
+            {
+              "var": "adolescent",
+              "value": false
+            },
+            {
+              "var": "imaging_negative_endometriosis",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "adolescente, imagerie négative sans échec du traitement",
+          "observations": [
+            {
+              "var": "endometriosis_suspected",
+              "value": true
+            },
+            {
+              "var": "adolescent",
+              "value": true
+            },
+            {
+              "var": "imaging_negative_endometriosis",
+              "value": true
+            },
+            {
+              "var": "empirical_treatment_unsuccessful",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        },
+        {
+          "name": "adolescente, imagerie négative et échec du traitement",
+          "observations": [
+            {
+              "var": "endometriosis_suspected",
+              "value": true
+            },
+            {
+              "var": "adolescent",
+              "value": true
+            },
+            {
+              "var": "imaging_negative_endometriosis",
+              "value": true
+            },
+            {
+              "var": "empirical_treatment_unsuccessful",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "adolescent",
+            "op": "is_true"
+          },
+          "message": "Adolescente : imagerie négative et échec du traitement médical.",
+          "quote_refs": [
+            "ESHRE-ENDO-2022-T24.4"
+          ]
+        },
+        {
+          "when": {
+            "var": "adolescent",
+            "op": "is_false"
+          },
+          "message": "Adulte : imagerie négative, ou traitement empirique sans succès ou inapproprié.",
+          "quote_refs": [
+            "ESHRE-ENDO-2022-T3.3"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "250b8f3172472385bf87ee70f5a5e1a528953965fcb3a3c449ed4e006b8f000c",
+      "review_note": "Validation du 06/12/2026 (SOPK 2023 et endométriose ESHRE 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-ENDO-TTT-001",
+      "version": "1.0.0",
+      "title": "Douleurs de l'endométriose (adulte) : antalgiques, traitement hormonal de première intention, chirurgie comme option, décision partagée (ESHRE 2022)",
+      "domain": "gynecologie",
+      "subdomain": "endométriose",
+      "pathology_ids": [
+        "GY-16"
+      ],
+      "trigger": "consultation de gynécologie",
+      "trigger_variables": [
+        "endometriosis_associated_pain"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 35,
+      "applicability": {
+        "all": [
+          {
+            "any": [
+              {
+                "var": "endometriosis_suspected",
+                "op": "is_true"
+              },
+              {
+                "var": "endometriosis_confirmed",
+                "op": "is_true"
+              }
+            ]
+          },
+          {
+            "var": "adolescent",
+            "op": "is_false"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "endometriosis_associated_pain",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "endometriosis_associated_pain",
+        "adolescent"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [
+        "hormonal_treatment_contraindication"
+      ],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Douleurs de l'endométriose : AINS ou autres antalgiques possibles ; traitement hormonal parmi les options : contraceptif hormonal combiné (oral, anneau ou patch ; pilule en continu possible pour la dysménorrhée), progestatifs, DIU au lévonorgestrel ou implant à l'étonogestrel ; chirurgie parmi les options ; choix partagé selon les préférences, les effets indésirables, l'efficacité individuelle, le coût et la disponibilité. Contre-indications à vérifier ; aucune molécule ni dose proposée par le moteur.",
+        "quote_refs": [
+          "ESHRE-ENDO-2022-T5.1",
+          "ESHRE-ENDO-2022-T6.1",
+          "ESHRE-ENDO-2022-T6.2",
+          "ESHRE-ENDO-2022-T6.3",
+          "ESHRE-ENDO-2022-T6.4",
+          "ESHRE-ENDO-2022-T6.5",
+          "ESHRE-ENDO-2022-T6.6",
+          "ESHRE-ENDO-2022-T6.7",
+          "ESHRE-ENDO-2022-T7.1",
+          "ESHRE-ENDO-2022-T11.1"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ESHRE-ENDO-2022-T5.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T6.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T6.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T6.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T6.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T6.5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T6.6",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T6.7",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T7.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T11.1",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Recommandation médicamenteuse : suspendue tant que la contre-indication au traitement hormonal n'est pas documentée ; une contre-indication notée affiche une précaution (antalgiques et chirurgie restent des options). Endométriose suspectée ou confirmée : la source envisage aussi le traitement empirique (T3.3).",
+      "limitations": "ESHRE endométriose 2022 (aucune RPC française sur le traitement dans la base) ; décision partagée avec la patiente et décision du médecin. Classes thérapeutiques seulement : aucune molécule ni dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "douleurs, sans contre-indication",
+          "observations": [
+            {
+              "var": "endometriosis_suspected",
+              "value": true
+            },
+            {
+              "var": "adolescent",
+              "value": false
+            },
+            {
+              "var": "endometriosis_associated_pain",
+              "value": true
+            },
+            {
+              "var": "hormonal_treatment_contraindication",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "adolescente",
+          "observations": [
+            {
+              "var": "endometriosis_suspected",
+              "value": true
+            },
+            {
+              "var": "adolescent",
+              "value": true
+            },
+            {
+              "var": "endometriosis_associated_pain",
+              "value": true
+            }
+          ],
+          "expect": "not_applicable"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "c521765342a5c70b5f298b5dcb0f39632350f2db52e4f31bc2bc7c6380cf7d42",
+      "review_note": "Validation du 06/12/2026 (traitement de l'endométriose, ESHRE 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-ENDO-TTT-L2-001",
+      "version": "1.0.0",
+      "title": "Douleurs de l'endométriose après échec des contraceptifs hormonaux ou progestatifs : agonistes ou antagonistes de la GnRH en deuxième intention, add-back ; inhibiteurs de l'aromatase si douleurs réfractaires (ESHRE 2022)",
+      "domain": "gynecologie",
+      "subdomain": "endométriose",
+      "pathology_ids": [
+        "GY-16"
+      ],
+      "trigger": "consultation de gynécologie",
+      "trigger_variables": [
+        "first_line_hormonal_failed",
+        "pain_refractory_medical_surgical"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 36,
+      "applicability": {
+        "all": [
+          {
+            "any": [
+              {
+                "var": "endometriosis_suspected",
+                "op": "is_true"
+              },
+              {
+                "var": "endometriosis_confirmed",
+                "op": "is_true"
+              }
+            ]
+          },
+          {
+            "var": "adolescent",
+            "op": "is_false"
+          },
+          {
+            "var": "endometriosis_associated_pain",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "any": [
+          {
+            "var": "first_line_hormonal_failed",
+            "op": "is_true"
+          },
+          {
+            "var": "pain_refractory_medical_surgical",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "endometriosis_associated_pain",
+        "adolescent",
+        "first_line_hormonal_failed"
+      ],
+      "optional_variables": [
+        "pain_refractory_medical_surgical"
+      ],
+      "contraindication_checks": [
+        "hormonal_treatment_contraindication"
+      ],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Deuxième intention (contraceptifs hormonaux ou progestatifs inefficaces) : agonistes de la GnRH, avec traitement « add-back » hormonal combiné pour prévenir la perte osseuse et les symptômes d'hypo-œstrogénie, ou antagonistes de la GnRH ; données limitées sur la dose et la durée. Aucune molécule ni dose proposée par le moteur.",
+        "quote_refs": [
+          "ESHRE-ENDO-2022-T6.8",
+          "ESHRE-ENDO-2022-T6.9",
+          "ESHRE-ENDO-2022-T6.10",
+          "ESHRE-ENDO-2022-T6.11",
+          "ESHRE-ENDO-2022-T6.12"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ESHRE-ENDO-2022-T6.8",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T6.9",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T6.10",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T6.11",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T6.12",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T6.13",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Recommandation médicamenteuse : suspendue tant que la contre-indication au traitement hormonal n'est pas documentée.",
+      "limitations": "ESHRE endométriose 2022 (aucune RPC française sur le traitement dans la base) ; décision partagée avec la patiente et décision du médecin. Classes thérapeutiques seulement : aucune molécule ni dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "échec de la première intention",
+          "observations": [
+            {
+              "var": "endometriosis_confirmed",
+              "value": true
+            },
+            {
+              "var": "adolescent",
+              "value": false
+            },
+            {
+              "var": "endometriosis_associated_pain",
+              "value": true
+            },
+            {
+              "var": "first_line_hormonal_failed",
+              "value": true
+            },
+            {
+              "var": "pain_refractory_medical_surgical",
+              "value": false
+            },
+            {
+              "var": "hormonal_treatment_contraindication",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "première intention efficace",
+          "observations": [
+            {
+              "var": "endometriosis_confirmed",
+              "value": true
+            },
+            {
+              "var": "adolescent",
+              "value": false
+            },
+            {
+              "var": "endometriosis_associated_pain",
+              "value": true
+            },
+            {
+              "var": "first_line_hormonal_failed",
+              "value": false
+            },
+            {
+              "var": "pain_refractory_medical_surgical",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "pain_refractory_medical_surgical",
+            "op": "is_true"
+          },
+          "message": "Douleurs réfractaires aux autres traitements médicaux ou chirurgicaux : inhibiteurs de l'aromatase, éventuellement associés à une contraception orale, un progestatif ou un agoniste ou antagoniste de la GnRH.",
+          "quote_refs": [
+            "ESHRE-ENDO-2022-T6.13"
+          ]
+        },
+        {
+          "when": {
+            "var": "pain_refractory_medical_surgical",
+            "op": "is_false"
+          },
+          "message": "Deuxième intention : agoniste (avec add-back) ou antagoniste de la GnRH.",
+          "quote_refs": [
+            "ESHRE-ENDO-2022-T6.9",
+            "ESHRE-ENDO-2022-T6.10",
+            "ESHRE-ENDO-2022-T6.12"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "1d980a938f89f69963792035fda033c83ddf85527d8830a605f9b8dfcf3c5a25",
+      "review_note": "Validation du 06/12/2026 (traitement de l'endométriose, ESHRE 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-ENDO-CHIR-001",
+      "version": "1.0.0",
+      "title": "Chirurgie de l'endométriose envisagée : exérèse plutôt qu'ablation, endométriome (kystectomie, préservation ovarienne), pas de traitement hormonal préopératoire, traitement postopératoire possible (ESHRE 2022)",
+      "domain": "gynecologie",
+      "subdomain": "endométriose",
+      "pathology_ids": [
+        "GY-16"
+      ],
+      "trigger": "consultation de gynécologie",
+      "trigger_variables": [
+        "endometriosis_surgery_planned"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 30,
+      "applicability": {
+        "all": [
+          {
+            "var": "endometriosis_surgery_planned",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "always": true
+      },
+      "exclusions": [],
+      "required_variables": [
+        "endometriosis_surgery_planned"
+      ],
+      "optional_variables": [
+        "ovarian_endometrioma",
+        "immediate_pregnancy_desired"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Chirurgie de l'endométriose : exérèse plutôt qu'ablation envisageable ; pas de traitement hormonal préopératoire pour améliorer le résultat immédiat ; traitement hormonal postopératoire possible en l'absence de désir de grossesse immédiat ; information sur les risques, les bénéfices et l'effet à long terme sur la qualité de vie.",
+        "quote_refs": [
+          "ESHRE-ENDO-2022-T7.2",
+          "ESHRE-ENDO-2022-T10.1",
+          "ESHRE-ENDO-2022-T10.2",
+          "ESHRE-ENDO-2022-T8.6"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ESHRE-ENDO-2022-T7.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T10.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T10.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T8.6",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T8.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T8.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T8.3",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Les branches traitent l'endométriome ; l'orientation de l'endométriose profonde a sa propre règle (GY-ENDO-PROF-001).",
+      "limitations": "ESHRE endométriose 2022 (aucune RPC française sur le traitement dans la base) ; décision partagée avec la patiente et décision du médecin. Classes thérapeutiques seulement : aucune molécule ni dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "endométriome",
+          "observations": [
+            {
+              "var": "endometriosis_surgery_planned",
+              "value": true
+            },
+            {
+              "var": "ovarian_endometrioma",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas de chirurgie",
+          "observations": [
+            {
+              "var": "endometriosis_surgery_planned",
+              "value": false
+            }
+          ],
+          "expect": "not_applicable"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "ovarian_endometrioma",
+            "op": "is_true"
+          },
+          "message": "Endométriome : kystectomie plutôt que drainage et coagulation (vaporisation au laser CO2 envisageable) ; précaution particulière pour limiter l'atteinte ovarienne.",
+          "quote_refs": [
+            "ESHRE-ENDO-2022-T8.1",
+            "ESHRE-ENDO-2022-T8.2",
+            "ESHRE-ENDO-2022-T8.3"
+          ]
+        },
+        {
+          "when": {
+            "var": "ovarian_endometrioma",
+            "op": "is_false"
+          },
+          "message": "Pas d'endométriome noté.",
+          "quote_refs": [
+            "ESHRE-ENDO-2022-T7.2"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "2470256c9d60232d74f904520556d61c4a2e1b0fbe726df850207b367b7c4480",
+      "review_note": "Validation du 06/12/2026 (traitement de l'endométriose, ESHRE 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-ENDO-PROF-001",
+      "version": "1.0.0",
+      "title": "Endométriose profonde : orientation vers un centre expert ; exérèse envisageable ; information avant chirurgie (ESHRE 2022)",
+      "domain": "gynecologie",
+      "subdomain": "endométriose",
+      "pathology_ids": [
+        "GY-16"
+      ],
+      "trigger": "consultation de gynécologie",
+      "trigger_variables": [
+        "deep_endometriosis"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "deep_endometriosis",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "deep_endometriosis"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Endométriose profonde : orienter vers un centre expert ; l'exérèse chirurgicale peut être envisagée (douleur, qualité de vie) ; informer des risques, des bénéfices et de l'effet à long terme sur la qualité de vie.",
+        "quote_refs": [
+          "ESHRE-ENDO-2022-T8.5",
+          "ESHRE-ENDO-2022-T8.4",
+          "ESHRE-ENDO-2022-T8.6"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ESHRE-ENDO-2022-T8.5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T8.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T8.6",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Sans seuil.",
+      "limitations": "ESHRE endométriose 2022 (aucune RPC française sur le traitement dans la base) ; décision partagée avec la patiente et décision du médecin. Classes thérapeutiques seulement : aucune molécule ni dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "profonde",
+          "observations": [
+            {
+              "var": "deep_endometriosis",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "non profonde",
+          "observations": [
+            {
+              "var": "deep_endometriosis",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "449b3b5a6eb644d12f376e0a5a02b8bee2af50aefee485f90eab6098092cc079",
+      "review_note": "Validation du 06/12/2026 (traitement de l'endométriose, ESHRE 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-ENDO-HYST-001",
+      "version": "1.0.0",
+      "title": "Endométriose sans désir de grossesse après échec des traitements conservateurs : hystérectomie envisageable (totale), conséquences d'une ovariectomie (ESHRE 2022)",
+      "domain": "gynecologie",
+      "subdomain": "endométriose",
+      "pathology_ids": [
+        "GY-16"
+      ],
+      "trigger": "consultation de gynécologie",
+      "trigger_variables": [
+        "no_further_pregnancy_wish",
+        "conservative_treatment_failed"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 25,
+      "applicability": {
+        "all": [
+          {
+            "any": [
+              {
+                "var": "endometriosis_suspected",
+                "op": "is_true"
+              },
+              {
+                "var": "endometriosis_confirmed",
+                "op": "is_true"
+              }
+            ]
+          },
+          {
+            "var": "adolescent",
+            "op": "is_false"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "no_further_pregnancy_wish",
+            "op": "is_true"
+          },
+          {
+            "var": "conservative_treatment_failed",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "no_further_pregnancy_wish",
+        "conservative_treatment_failed",
+        "adolescent"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Plus de désir de grossesse et échec des traitements plus conservateurs : hystérectomie envisageable (totale de préférence), avec exérèse de toutes les lésions visibles ; elle ne guérit pas nécessairement les symptômes ni la maladie ; avant une ovariectomie, peser la ménopause précoce et le besoin éventuel d'un traitement hormonal substitutif.",
+        "quote_refs": [
+          "ESHRE-ENDO-2022-T9.1",
+          "ESHRE-ENDO-2022-T9.2",
+          "ESHRE-ENDO-2022-T9.3"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ESHRE-ENDO-2022-T9.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T9.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T9.3",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Sans seuil.",
+      "limitations": "ESHRE endométriose 2022 (aucune RPC française sur le traitement dans la base) ; décision partagée avec la patiente et décision du médecin. Classes thérapeutiques seulement : aucune molécule ni dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "critères remplis",
+          "observations": [
+            {
+              "var": "endometriosis_confirmed",
+              "value": true
+            },
+            {
+              "var": "adolescent",
+              "value": false
+            },
+            {
+              "var": "no_further_pregnancy_wish",
+              "value": true
+            },
+            {
+              "var": "conservative_treatment_failed",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "désir de grossesse",
+          "observations": [
+            {
+              "var": "endometriosis_confirmed",
+              "value": true
+            },
+            {
+              "var": "adolescent",
+              "value": false
+            },
+            {
+              "var": "no_further_pregnancy_wish",
+              "value": false
+            },
+            {
+              "var": "conservative_treatment_failed",
+              "value": true
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "81700c32438e75bfad764c47e00309b8118821d886cbcb14a9a2b28d06d56bea",
+      "review_note": "Validation du 06/12/2026 (traitement de l'endométriose, ESHRE 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-ENDO-ADO-TTT-001",
+      "version": "1.0.0",
+      "title": "Adolescente avec dysménorrhée sévère ou douleurs d'endométriose : contraceptifs hormonaux ou progestatifs en première intention, AINS (ESHRE 2022)",
+      "domain": "gynecologie",
+      "subdomain": "endométriose",
+      "pathology_ids": [
+        "GY-16"
+      ],
+      "trigger": "consultation de gynécologie",
+      "trigger_variables": [
+        "severe_dysmenorrhoea",
+        "endometriosis_associated_pain"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 35,
+      "applicability": {
+        "all": [
+          {
+            "var": "adolescent",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "any": [
+          {
+            "var": "severe_dysmenorrhoea",
+            "op": "is_true"
+          },
+          {
+            "var": "endometriosis_associated_pain",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "adolescent"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [
+        "hormonal_treatment_contraindication"
+      ],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Adolescente : contraceptifs hormonaux ou progestatifs (par voie générale ou DIU au lévonorgestrel) en première intention hormonale ; certains progestatifs peuvent diminuer la densité minérale osseuse ; AINS à envisager, surtout si le traitement hormonal n'est pas possible. Contre-indications à vérifier ; aucune molécule ni dose proposée par le moteur.",
+        "quote_refs": [
+          "ESHRE-ENDO-2022-T26.1",
+          "ESHRE-ENDO-2022-T26.2"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ESHRE-ENDO-2022-T26.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T26.2",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Recommandation médicamenteuse : suspendue tant que la contre-indication au traitement hormonal n'est pas documentée ; une contre-indication notée affiche une précaution (AINS, T26.2). « Adolescente » : donnée saisie par le médecin.",
+      "limitations": "ESHRE endométriose 2022 (aucune RPC française sur le traitement dans la base) ; décision partagée avec la patiente et décision du médecin. Classes thérapeutiques seulement : aucune molécule ni dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "dysménorrhée sévère",
+          "observations": [
+            {
+              "var": "adolescent",
+              "value": true
+            },
+            {
+              "var": "severe_dysmenorrhoea",
+              "value": true
+            },
+            {
+              "var": "hormonal_treatment_contraindication",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "adulte",
+          "observations": [
+            {
+              "var": "adolescent",
+              "value": false
+            },
+            {
+              "var": "severe_dysmenorrhoea",
+              "value": true
+            }
+          ],
+          "expect": "not_applicable"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "96128a9697c2ab971cbad66d9a2047b5184946214d9d9bd5003fa7758a4ce46c",
+      "review_note": "Validation du 06/12/2026 (traitement de l'endométriose, ESHRE 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-ENDO-ADO-L2-001",
+      "version": "1.0.0",
+      "title": "Adolescente, endométriose confirmée par cœlioscopie, échec des contraceptifs hormonaux ou progestatifs : agonistes de la GnRH avec add-back après discussion en secteur spécialisé ; chirurgie et fertilité (ESHRE 2022)",
+      "domain": "gynecologie",
+      "subdomain": "endométriose",
+      "pathology_ids": [
+        "GY-16"
+      ],
+      "trigger": "consultation de gynécologie",
+      "trigger_variables": [
+        "first_line_hormonal_failed",
+        "endometriosis_surgery_planned"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 36,
+      "applicability": {
+        "all": [
+          {
+            "var": "adolescent",
+            "op": "is_true"
+          },
+          {
+            "var": "endometriosis_confirmed",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "any": [
+          {
+            "var": "first_line_hormonal_failed",
+            "op": "is_true"
+          },
+          {
+            "var": "endometriosis_surgery_planned",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "adolescent",
+        "endometriosis_confirmed"
+      ],
+      "optional_variables": [
+        "first_line_hormonal_failed",
+        "endometriosis_surgery_planned"
+      ],
+      "contraindication_checks": [
+        "hormonal_treatment_contraindication"
+      ],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Adolescente avec endométriose confirmée : informer de l'effet possible de l'endométriose ovarienne et de la chirurgie sur la réserve ovarienne et la fertilité, et des options de préservation de la fertilité. Aucune molécule ni dose proposée par le moteur.",
+        "quote_refs": [
+          "ESHRE-ENDO-2022-T27.1",
+          "ESHRE-ENDO-2022-T27.2"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ESHRE-ENDO-2022-T27.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T27.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T26.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T26.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T26.5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T26.6",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T26.7",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Recommandation médicamenteuse (branche GnRH) : suspendue tant que la contre-indication au traitement hormonal n'est pas documentée. « jusqu'à 1 an » : durée citée par la source, non utilisée comme seuil.",
+      "limitations": "ESHRE endométriose 2022 (aucune RPC française sur le traitement dans la base) ; décision partagée avec la patiente et décision du médecin. Classes thérapeutiques seulement : aucune molécule ni dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "échec de la première intention",
+          "observations": [
+            {
+              "var": "adolescent",
+              "value": true
+            },
+            {
+              "var": "endometriosis_confirmed",
+              "value": true
+            },
+            {
+              "var": "first_line_hormonal_failed",
+              "value": true
+            },
+            {
+              "var": "endometriosis_surgery_planned",
+              "value": false
+            },
+            {
+              "var": "hormonal_treatment_contraindication",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "non confirmée",
+          "observations": [
+            {
+              "var": "adolescent",
+              "value": true
+            },
+            {
+              "var": "endometriosis_confirmed",
+              "value": false
+            },
+            {
+              "var": "first_line_hormonal_failed",
+              "value": true
+            }
+          ],
+          "expect": "not_applicable"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "first_line_hormonal_failed",
+            "op": "is_true"
+          },
+          "message": "Échec des contraceptifs hormonaux ou progestatifs : agonistes de la GnRH envisageables jusqu'à 1 an, avec add-back, seulement après discussion des effets indésirables et des risques à long terme avec un praticien de secteur secondaire ou tertiaire.",
+          "quote_refs": [
+            "ESHRE-ENDO-2022-T26.3",
+            "ESHRE-ENDO-2022-T26.4"
+          ]
+        },
+        {
+          "when": {
+            "var": "endometriosis_surgery_planned",
+            "op": "is_true"
+          },
+          "message": "Chirurgie : par cœlioscopie, par un chirurgien expérimenté, exérèse complète si possible ; traitement hormonal postopératoire à envisager (récidive des symptômes).",
+          "quote_refs": [
+            "ESHRE-ENDO-2022-T26.5",
+            "ESHRE-ENDO-2022-T26.6",
+            "ESHRE-ENDO-2022-T26.7"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "825cc3d735b051ae1dd1e2baeac11bc9d4c9cbe9670b40abe74c0f4203221a36",
+      "review_note": "Validation du 06/12/2026 (traitement de l'endométriose, ESHRE 2022 ; points signalés acceptés tels qu'implémentés)"
+    }
+  ]
+}

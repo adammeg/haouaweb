@@ -1,0 +1,5197 @@
+{
+  "_comment": "Dictionnaire des variables du moteur clinique. 'technical_bounds' = bornes de plausibilité technique (rejet des saisies impossibles), PAS des seuils cliniques. 'validity_days' = durée pendant laquelle une observation est considérée comme actuelle (null = sans limite) ; paramètres de configuration à valider par le relecteur clinique. 'loinc' renseigné seulement pour les codes certains (préparation FHIR).",
+  "version": "1.62.0",
+  "variables": [
+    {
+      "id": "pregnant",
+      "type": "boolean",
+      "label": "Grossesse en cours",
+      "validity_days": null
+    },
+    {
+      "id": "postpartum",
+      "type": "boolean",
+      "label": "Post-partum (puerpérium) en cours",
+      "validity_days": null
+    },
+    {
+      "id": "birth_date",
+      "type": "date",
+      "label": "Date de naissance",
+      "validity_days": null
+    },
+    {
+      "id": "age_years",
+      "type": "number",
+      "unit": "years",
+      "label": "Âge (années)",
+      "technical_bounds": {
+        "years": [
+          0,
+          120
+        ]
+      },
+      "validity_days": null,
+      "derived_from": [
+        "birth_date"
+      ]
+    },
+    {
+      "id": "weight_kg",
+      "type": "number",
+      "unit": "kg",
+      "label": "Poids",
+      "technical_bounds": {
+        "kg": [
+          20,
+          400
+        ]
+      },
+      "validity_days": 30,
+      "loinc": "29463-7"
+    },
+    {
+      "id": "height_cm",
+      "type": "number",
+      "unit": "cm",
+      "label": "Taille",
+      "technical_bounds": {
+        "cm": [
+          100,
+          250
+        ]
+      },
+      "validity_days": null,
+      "loinc": "8302-2"
+    },
+    {
+      "id": "bmi",
+      "type": "number",
+      "unit": "kg/m2",
+      "label": "IMC",
+      "technical_bounds": {
+        "kg/m2": [
+          8,
+          150
+        ]
+      },
+      "validity_days": 30,
+      "derived_from": [
+        "weight_kg",
+        "height_cm"
+      ],
+      "loinc": "39156-5"
+    },
+    {
+      "id": "bmi_booking",
+      "type": "number",
+      "unit": "kg/m2",
+      "label": "IMC à la déclaration de grossesse (booking)",
+      "technical_bounds": {
+        "kg/m2": [
+          8,
+          150
+        ]
+      },
+      "validity_days": null
+    },
+    {
+      "id": "sbp",
+      "type": "number",
+      "unit": "mmHg",
+      "label": "Pression artérielle systolique",
+      "technical_bounds": {
+        "mmHg": [
+          40,
+          300
+        ]
+      },
+      "validity_days": 1,
+      "loinc": "8480-6"
+    },
+    {
+      "id": "dbp",
+      "type": "number",
+      "unit": "mmHg",
+      "label": "Pression artérielle diastolique",
+      "technical_bounds": {
+        "mmHg": [
+          20,
+          200
+        ]
+      },
+      "validity_days": 1,
+      "loinc": "8462-4"
+    },
+    {
+      "id": "ga_days",
+      "type": "integer",
+      "unit": "days",
+      "label": "Âge gestationnel (jours, vieilli à la date de référence)",
+      "technical_bounds": {
+        "days": [
+          0,
+          315
+        ]
+      },
+      "validity_days": null,
+      "temporal": "ages_with_time"
+    },
+    {
+      "id": "ga_weeks",
+      "type": "number",
+      "unit": "weeks",
+      "label": "Âge gestationnel (semaines décimales, dérivé)",
+      "validity_days": null,
+      "derived_from": [
+        "ga_days"
+      ]
+    },
+    {
+      "id": "ga_completed_weeks",
+      "type": "integer",
+      "unit": "weeks",
+      "label": "Âge gestationnel (semaines révolues, dérivé)",
+      "validity_days": null,
+      "derived_from": [
+        "ga_days"
+      ]
+    },
+    {
+      "id": "parity",
+      "type": "integer",
+      "unit": "count",
+      "label": "Parité",
+      "technical_bounds": {
+        "count": [
+          0,
+          30
+        ]
+      },
+      "validity_days": null
+    },
+    {
+      "id": "gravidity",
+      "type": "integer",
+      "unit": "count",
+      "label": "Gestité",
+      "technical_bounds": {
+        "count": [
+          0,
+          40
+        ]
+      },
+      "validity_days": null
+    },
+    {
+      "id": "multiparous",
+      "type": "boolean",
+      "label": "Multipare (parité ≥ 1)",
+      "validity_days": null,
+      "derived_from": [
+        "parity"
+      ]
+    },
+    {
+      "id": "ogtt_75g_fasting",
+      "type": "number",
+      "unit": "g/L",
+      "label": "HGPO 75 g : glycémie à jeun",
+      "technical_bounds": {
+        "g/L": [
+          0.1,
+          10
+        ],
+        "mmol/L": [
+          0.5,
+          55
+        ]
+      },
+      "validity_days": null
+    },
+    {
+      "id": "ogtt_75g_1h",
+      "type": "number",
+      "unit": "g/L",
+      "label": "HGPO 75 g : glycémie à 1 h",
+      "technical_bounds": {
+        "g/L": [
+          0.1,
+          10
+        ],
+        "mmol/L": [
+          0.5,
+          55
+        ]
+      },
+      "validity_days": null
+    },
+    {
+      "id": "ogtt_75g_2h",
+      "type": "number",
+      "unit": "g/L",
+      "label": "HGPO 75 g : glycémie à 2 h",
+      "technical_bounds": {
+        "g/L": [
+          0.1,
+          10
+        ],
+        "mmol/L": [
+          0.5,
+          55
+        ]
+      },
+      "validity_days": null
+    },
+    {
+      "id": "ogtt_75g_ga_completed_weeks",
+      "type": "integer",
+      "unit": "weeks",
+      "label": "Âge gestationnel le jour de l'HGPO (semaines révolues)",
+      "technical_bounds": {
+        "weeks": [
+          0,
+          45
+        ]
+      },
+      "validity_days": null
+    },
+    {
+      "id": "urine_dipstick_protein",
+      "type": "enum",
+      "values": [
+        "negative",
+        "trace",
+        "1+",
+        "2+",
+        "3+",
+        "4+"
+      ],
+      "label": "Protéinurie à la bandelette",
+      "validity_days": 1
+    },
+    {
+      "id": "hdp_diagnosis",
+      "type": "boolean",
+      "label": "Trouble hypertensif de la grossesse diagnostiqué (population miniPIERS)",
+      "validity_days": null
+    },
+    {
+      "id": "vaginal_bleeding_with_abdominal_pain",
+      "type": "boolean",
+      "label": "Saignement vaginal avec douleur abdominale",
+      "validity_days": 1
+    },
+    {
+      "id": "headache_or_visual_changes",
+      "type": "boolean",
+      "label": "Céphalées et/ou troubles visuels",
+      "validity_days": 1
+    },
+    {
+      "id": "chest_pain_or_dyspnoea",
+      "type": "boolean",
+      "label": "Douleur thoracique et/ou dyspnée",
+      "validity_days": 1
+    },
+    {
+      "id": "orads_category",
+      "type": "enum",
+      "values": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "label": "Catégorie O-RADS US attribuée par l'échographiste",
+      "validity_days": null
+    },
+    {
+      "id": "vte_previous_non_surgical",
+      "type": "boolean",
+      "label": "Antécédent de MTEV (hors événement unique lié à une chirurgie majeure)",
+      "validity_days": null
+    },
+    {
+      "id": "vte_previous_major_surgery",
+      "type": "boolean",
+      "label": "Antécédent de MTEV provoquée par une chirurgie majeure",
+      "validity_days": null
+    },
+    {
+      "id": "thrombophilia_high_risk",
+      "type": "boolean",
+      "label": "Thrombophilie à haut risque connue",
+      "validity_days": null
+    },
+    {
+      "id": "medical_comorbidity_vte",
+      "type": "boolean",
+      "label": "Comorbidité médicale de la liste RCOG (cancer, insuffisance cardiaque, LES actif…)",
+      "validity_days": null
+    },
+    {
+      "id": "family_history_vte_first_degree",
+      "type": "boolean",
+      "label": "ATCD familial au 1er degré de MTEV non provoquée ou liée aux œstrogènes",
+      "validity_days": null
+    },
+    {
+      "id": "thrombophilia_low_risk",
+      "type": "boolean",
+      "label": "Thrombophilie à bas risque connue (sans MTEV)",
+      "validity_days": null
+    },
+    {
+      "id": "smoker",
+      "type": "boolean",
+      "label": "Tabagisme actif",
+      "validity_days": 180
+    },
+    {
+      "id": "gross_varicose_veins",
+      "type": "boolean",
+      "label": "Varices importantes",
+      "validity_days": null
+    },
+    {
+      "id": "preeclampsia_current",
+      "type": "boolean",
+      "label": "Prééclampsie dans la grossesse actuelle",
+      "validity_days": null
+    },
+    {
+      "id": "art_ivf_current",
+      "type": "boolean",
+      "label": "AMP/FIV pour la grossesse actuelle",
+      "validity_days": null
+    },
+    {
+      "id": "multiple_pregnancy",
+      "type": "boolean",
+      "label": "Grossesse multiple",
+      "validity_days": null
+    },
+    {
+      "id": "cs_in_labour",
+      "type": "boolean",
+      "label": "Césarienne pendant le travail",
+      "validity_days": null,
+      "phase": "birth"
+    },
+    {
+      "id": "elective_cs",
+      "type": "boolean",
+      "label": "Césarienne programmée",
+      "validity_days": null,
+      "phase": "birth"
+    },
+    {
+      "id": "midcavity_rotational_birth",
+      "type": "boolean",
+      "label": "Extraction instrumentale médio-pelvienne ou avec rotation",
+      "validity_days": null,
+      "phase": "birth"
+    },
+    {
+      "id": "prolonged_labour_over_24h",
+      "type": "boolean",
+      "label": "Travail prolongé (> 24 h)",
+      "validity_days": null,
+      "phase": "birth"
+    },
+    {
+      "id": "pph_over_1l_or_transfusion",
+      "type": "boolean",
+      "label": "Hémorragie du post-partum (> 1 L ou transfusion)",
+      "validity_days": null,
+      "phase": "birth"
+    },
+    {
+      "id": "preterm_birth_current",
+      "type": "boolean",
+      "label": "Naissance prématurée < 37+0 SA dans la grossesse actuelle",
+      "validity_days": null,
+      "phase": "birth"
+    },
+    {
+      "id": "stillbirth_current",
+      "type": "boolean",
+      "label": "Mort fœtale dans la grossesse actuelle",
+      "validity_days": null,
+      "phase": "birth"
+    },
+    {
+      "id": "surgery_in_pregnancy_or_puerperium",
+      "type": "boolean",
+      "label": "Chirurgie pendant la grossesse ou le puerpérium (hors réfection immédiate du périnée)",
+      "validity_days": null
+    },
+    {
+      "id": "hyperemesis",
+      "type": "boolean",
+      "label": "Hyperemesis",
+      "validity_days": 7
+    },
+    {
+      "id": "ohss",
+      "type": "boolean",
+      "label": "Syndrome d'hyperstimulation ovarienne",
+      "validity_days": 7
+    },
+    {
+      "id": "systemic_infection_iv_or_admission",
+      "type": "boolean",
+      "label": "Infection systémique actuelle (antibiotiques IV ou hospitalisation)",
+      "validity_days": 7
+    },
+    {
+      "id": "immobility_dehydration",
+      "type": "boolean",
+      "label": "Immobilité, déshydratation",
+      "validity_days": 7
+    },
+    {
+      "id": "admitted_antenatal",
+      "type": "boolean",
+      "label": "Hospitalisation pendant la grossesse (actuelle)",
+      "validity_days": 7
+    },
+    {
+      "id": "readmitted_puerperium",
+      "type": "boolean",
+      "label": "Réhospitalisation pendant le puerpérium",
+      "validity_days": 7
+    },
+    {
+      "id": "bleeding_risk_identified",
+      "type": "boolean",
+      "label": "Risque hémorragique identifié (vérification de contre-indication)",
+      "validity_days": 30
+    },
+    {
+      "id": "post_abortion",
+      "type": "boolean",
+      "label": "Période suivant un avortement (IVG, IMG ou fausse couche)",
+      "validity_days": 42
+    },
+    {
+      "id": "early_pregnancy_consultation",
+      "type": "boolean",
+      "label": "Consultation pour un problème de début de grossesse (champ de la NICE NG126)",
+      "validity_days": null
+    },
+    {
+      "id": "haemodynamically_unstable",
+      "type": "boolean",
+      "label": "Instabilité hémodynamique (évaluation clinique)",
+      "validity_days": 1
+    },
+    {
+      "id": "significant_pain_or_bleeding_concern",
+      "type": "boolean",
+      "label": "Inquiétude importante sur l'intensité de la douleur ou du saignement (évaluation clinique)",
+      "validity_days": 1
+    },
+    {
+      "id": "pregnancy_test_positive",
+      "type": "boolean",
+      "label": "Test de grossesse positif",
+      "validity_days": 30
+    },
+    {
+      "id": "pain_and_abdominal_tenderness",
+      "type": "boolean",
+      "label": "Douleur et sensibilité abdominale à l'examen",
+      "validity_days": 1
+    },
+    {
+      "id": "pelvic_tenderness",
+      "type": "boolean",
+      "label": "Sensibilité pelvienne à l'examen",
+      "validity_days": 1
+    },
+    {
+      "id": "cervical_motion_tenderness",
+      "type": "boolean",
+      "label": "Douleur à la mobilisation cervicale",
+      "validity_days": 1
+    },
+    {
+      "id": "cord_prolapse",
+      "type": "boolean",
+      "label": "Procidence du cordon diagnostiquée",
+      "validity_days": 1
+    },
+    {
+      "id": "antepartum_haemorrhage",
+      "type": "boolean",
+      "label": "Hémorragie anténatale (APH)",
+      "validity_days": 1
+    },
+    {
+      "id": "maternal_compromise",
+      "type": "boolean",
+      "label": "Retentissement maternel (évaluation clinique)",
+      "validity_days": 1
+    },
+    {
+      "id": "fetal_compromise",
+      "type": "boolean",
+      "label": "Retentissement fœtal (évaluation clinique)",
+      "validity_days": 1
+    },
+    {
+      "id": "postpartum_haemorrhage",
+      "type": "boolean",
+      "label": "Hémorragie du post-partum diagnostiquée",
+      "validity_days": 1
+    },
+    {
+      "id": "infection_suspected_or_confirmed",
+      "type": "boolean",
+      "label": "Infection suspectée ou confirmée",
+      "validity_days": 1
+    },
+    {
+      "id": "organ_dysfunction",
+      "type": "boolean",
+      "label": "Dysfonction d'organe (évaluation clinique)",
+      "validity_days": 1
+    },
+    {
+      "id": "adnexal_torsion_suspected",
+      "type": "boolean",
+      "label": "Torsion d'annexe suspectée",
+      "validity_days": 1
+    },
+    {
+      "id": "eclampsia",
+      "type": "boolean",
+      "label": "Éclampsie (crise convulsive, diagnostic clinique)",
+      "validity_days": 1
+    },
+    {
+      "id": "ovarian_stimulation_recent",
+      "type": "boolean",
+      "label": "Stimulation ovarienne récente (contexte du SHO)",
+      "validity_days": 30
+    },
+    {
+      "id": "clinical_ascites",
+      "type": "boolean",
+      "label": "Ascite clinique (± hydrothorax)",
+      "validity_days": 1
+    },
+    {
+      "id": "urine_output_ml_day",
+      "type": "number",
+      "unit": "mL/day",
+      "label": "Diurèse des 24 h",
+      "technical_bounds": {
+        "mL/day": [
+          0,
+          15000
+        ]
+      },
+      "validity_days": 1
+    },
+    {
+      "id": "urine_output_ml_hour",
+      "type": "number",
+      "unit": "mL/hour",
+      "label": "Diurèse horaire",
+      "technical_bounds": {
+        "mL/hour": [
+          0,
+          2000
+        ]
+      },
+      "validity_days": 1
+    },
+    {
+      "id": "haematocrit",
+      "type": "number",
+      "unit": "L/L",
+      "label": "Hématocrite (fraction, L/L)",
+      "technical_bounds": {
+        "L/L": [
+          0.05,
+          0.9
+        ]
+      },
+      "validity_days": 1
+    },
+    {
+      "id": "sodium",
+      "type": "number",
+      "unit": "mmol/L",
+      "label": "Natrémie",
+      "technical_bounds": {
+        "mmol/L": [
+          90,
+          200
+        ]
+      },
+      "validity_days": 1
+    },
+    {
+      "id": "osmolality",
+      "type": "number",
+      "unit": "mOsm/kg",
+      "label": "Osmolalité plasmatique",
+      "technical_bounds": {
+        "mOsm/kg": [
+          200,
+          400
+        ]
+      },
+      "validity_days": 1
+    },
+    {
+      "id": "potassium",
+      "type": "number",
+      "unit": "mmol/L",
+      "label": "Kaliémie",
+      "technical_bounds": {
+        "mmol/L": [
+          1,
+          10
+        ]
+      },
+      "validity_days": 1
+    },
+    {
+      "id": "albumin",
+      "type": "number",
+      "unit": "g/L",
+      "label": "Albuminémie",
+      "technical_bounds": {
+        "g/L": [
+          5,
+          70
+        ]
+      },
+      "validity_days": 1
+    },
+    {
+      "id": "tense_ascites_or_large_hydrothorax",
+      "type": "boolean",
+      "label": "Ascite sous tension ou hydrothorax abondant",
+      "validity_days": 1
+    },
+    {
+      "id": "oliguria_anuria_critical",
+      "type": "boolean",
+      "label": "Oligurie / anurie (critère « critique » du tableau RCOG, sans seuil chiffré)",
+      "validity_days": 1
+    },
+    {
+      "id": "ohss_wcc_critical",
+      "type": "boolean",
+      "label": "Leucocytose « > 25 000/ml » (libellé RCOG tel qu'imprimé ; unité vraisemblablement erronée : appréciation du médecin)",
+      "validity_days": 1
+    },
+    {
+      "id": "thromboembolism_current",
+      "type": "boolean",
+      "label": "Thromboembolie en cours",
+      "validity_days": 1
+    },
+    {
+      "id": "ards",
+      "type": "boolean",
+      "label": "Syndrome de détresse respiratoire aiguë",
+      "validity_days": 1
+    },
+    {
+      "id": "abdominal_or_pelvic_pain",
+      "type": "boolean",
+      "label": "Douleur abdominale ou pelvienne",
+      "validity_days": 1
+    },
+    {
+      "id": "amenorrhoea_or_missed_period",
+      "type": "boolean",
+      "label": "Aménorrhée ou retard de règles",
+      "validity_days": 30
+    },
+    {
+      "id": "vaginal_bleeding",
+      "type": "boolean",
+      "label": "Saignement vaginal (avec ou sans caillots)",
+      "validity_days": 1
+    },
+    {
+      "id": "breast_tenderness",
+      "type": "boolean",
+      "label": "Tension mammaire",
+      "validity_days": 1
+    },
+    {
+      "id": "gastrointestinal_symptoms",
+      "type": "boolean",
+      "label": "Symptômes digestifs",
+      "validity_days": 1
+    },
+    {
+      "id": "dizziness_fainting_syncope",
+      "type": "boolean",
+      "label": "Vertiges, malaise ou syncope",
+      "validity_days": 1
+    },
+    {
+      "id": "shoulder_tip_pain",
+      "type": "boolean",
+      "label": "Douleur de la pointe de l'épaule (scapulalgie)",
+      "validity_days": 1
+    },
+    {
+      "id": "urinary_symptoms",
+      "type": "boolean",
+      "label": "Symptômes urinaires",
+      "validity_days": 1
+    },
+    {
+      "id": "passage_of_tissue",
+      "type": "boolean",
+      "label": "Émission de débris tissulaires",
+      "validity_days": 1
+    },
+    {
+      "id": "rectal_pressure_or_dyschezia",
+      "type": "boolean",
+      "label": "Pesanteur rectale ou douleur à la défécation",
+      "validity_days": 1
+    },
+    {
+      "id": "adnexal_tenderness",
+      "type": "boolean",
+      "label": "Sensibilité annexielle",
+      "validity_days": 1
+    },
+    {
+      "id": "abdominal_tenderness",
+      "type": "boolean",
+      "label": "Sensibilité abdominale",
+      "validity_days": 1
+    },
+    {
+      "id": "rebound_or_peritoneal_signs",
+      "type": "boolean",
+      "label": "Défense, rebond ou signes péritonéaux",
+      "validity_days": 1
+    },
+    {
+      "id": "pallor",
+      "type": "boolean",
+      "label": "Pâleur",
+      "validity_days": 1
+    },
+    {
+      "id": "abdominal_distension",
+      "type": "boolean",
+      "label": "Distension abdominale",
+      "validity_days": 1
+    },
+    {
+      "id": "enlarged_uterus",
+      "type": "boolean",
+      "label": "Utérus augmenté de volume",
+      "validity_days": 1
+    },
+    {
+      "id": "heart_rate",
+      "type": "number",
+      "unit": "bpm",
+      "label": "Fréquence cardiaque",
+      "technical_bounds": {
+        "bpm": [
+          20,
+          250
+        ]
+      },
+      "validity_days": 1,
+      "loinc": "8867-4"
+    },
+    {
+      "id": "shock_or_collapse",
+      "type": "boolean",
+      "label": "Choc ou collapsus",
+      "validity_days": 1
+    },
+    {
+      "id": "orthostatic_hypotension",
+      "type": "boolean",
+      "label": "Hypotension orthostatique",
+      "validity_days": 1
+    },
+    {
+      "id": "sudden_onset_abdominal_pain",
+      "type": "boolean",
+      "label": "Douleur abdominale de début brutal",
+      "validity_days": 1
+    },
+    {
+      "id": "pain_intermittent_nonradiating",
+      "type": "boolean",
+      "label": "Douleur intermittente, sans irradiation",
+      "validity_days": 1
+    },
+    {
+      "id": "nausea_or_vomiting",
+      "type": "boolean",
+      "label": "Nausées ou vomissements",
+      "validity_days": 1
+    },
+    {
+      "id": "amh",
+      "type": "number",
+      "unit": "ng/mL",
+      "label": "AMH (ng/mL ; pmol/L non converti)",
+      "technical_bounds": {
+        "ng/mL": [
+          0,
+          40
+        ]
+      },
+      "validity_days": 365
+    },
+    {
+      "id": "afc",
+      "type": "integer",
+      "unit": "count",
+      "label": "Compte des follicules antraux (CFA)",
+      "technical_bounds": {
+        "count": [
+          0,
+          150
+        ]
+      },
+      "validity_days": 365
+    },
+    {
+      "id": "previous_conventional_stimulation",
+      "type": "boolean",
+      "label": "Stimulation ovarienne conventionnelle (standard) antérieure",
+      "validity_days": null
+    },
+    {
+      "id": "previous_stimulation_oocytes",
+      "type": "integer",
+      "unit": "count",
+      "label": "Ovocytes recueillis lors de cette stimulation conventionnelle (standard) antérieure",
+      "technical_bounds": {
+        "count": [
+          0,
+          100
+        ]
+      },
+      "validity_days": null
+    },
+    {
+      "id": "other_por_risk_factor",
+      "type": "boolean",
+      "label": "Autre facteur de risque de mauvaise réponse ovarienne (coché par le médecin ; Bologne, critère 1)",
+      "validity_days": null
+    },
+    {
+      "id": "antihypertensive_treatment",
+      "type": "boolean",
+      "label": "Traitement antihypertenseur en cours",
+      "validity_days": 1
+    },
+    {
+      "id": "postpartum_blood_loss_ml",
+      "type": "number",
+      "unit": "mL",
+      "label": "Perte sanguine mesurée après l'accouchement",
+      "technical_bounds": {
+        "mL": [
+          0,
+          20000
+        ]
+      },
+      "validity_days": 1
+    },
+    {
+      "id": "gestational_sac_mean_mm",
+      "type": "number",
+      "unit": "mm",
+      "label": "Sac gestationnel : moyenne de 3 mesures orthogonales (échographie endovaginale)",
+      "technical_bounds": {
+        "mm": [
+          0,
+          100
+        ]
+      },
+      "validity_days": 7
+    },
+    {
+      "id": "embryo_visible",
+      "type": "boolean",
+      "label": "Embryon visible à l'échographie",
+      "validity_days": 7
+    },
+    {
+      "id": "yolk_sac_visible",
+      "type": "boolean",
+      "label": "Vésicule vitelline visible à l'échographie",
+      "validity_days": 7
+    },
+    {
+      "id": "embryo_crl_mm",
+      "type": "number",
+      "unit": "mm",
+      "label": "Longueur cranio-caudale de l'embryon (échographie endovaginale)",
+      "technical_bounds": {
+        "mm": [
+          0,
+          100
+        ]
+      },
+      "validity_days": 7
+    },
+    {
+      "id": "fetal_cardiac_activity",
+      "type": "boolean",
+      "label": "Activité cardiaque embryonnaire visible",
+      "validity_days": 7
+    },
+    {
+      "id": "gtn_diagnosed",
+      "type": "boolean",
+      "label": "Néoplasie trophoblastique gestationnelle (GTN) diagnostiquée",
+      "validity_days": null
+    },
+    {
+      "id": "gtn_age_years",
+      "type": "integer",
+      "unit": "years",
+      "label": "Âge au diagnostic de GTN (années)",
+      "technical_bounds": {
+        "years": [
+          10,
+          80
+        ]
+      },
+      "validity_days": null
+    },
+    {
+      "id": "gtn_antecedent_pregnancy",
+      "type": "enum",
+      "values": [
+        "hydatidiform_mole",
+        "abortion_miscarriage_ectopic",
+        "term_pregnancy"
+      ],
+      "label": "Grossesse index antérieure (tableau 5 FIGO)",
+      "validity_days": null
+    },
+    {
+      "id": "gtn_interval_months",
+      "type": "integer",
+      "unit": "months",
+      "label": "Intervalle depuis la grossesse index (mois révolus)",
+      "technical_bounds": {
+        "months": [
+          0,
+          600
+        ]
+      },
+      "validity_days": null
+    },
+    {
+      "id": "gtn_pretreatment_hcg",
+      "type": "number",
+      "unit": "mIU/mL",
+      "label": "hCG avant traitement, au diagnostic de GTN",
+      "technical_bounds": {
+        "mIU/mL": [
+          0,
+          10000000
+        ]
+      },
+      "validity_days": 30
+    },
+    {
+      "id": "gtn_largest_tumor_cm",
+      "type": "number",
+      "unit": "cm",
+      "label": "Plus grande taille tumorale (utérus ou métastase)",
+      "technical_bounds": {
+        "cm": [
+          0,
+          50
+        ]
+      },
+      "validity_days": 30
+    },
+    {
+      "id": "gtn_metastasis_site",
+      "type": "enum",
+      "values": [
+        "none",
+        "lung_vagina",
+        "spleen_kidney",
+        "gastrointestinal",
+        "brain_liver"
+      ],
+      "label": "Site de métastase retenu pour le score (catégorie du tableau 5 ; aucun = pas de métastase)",
+      "validity_days": 30
+    },
+    {
+      "id": "gtn_metastasis_count",
+      "type": "integer",
+      "unit": "count",
+      "label": "Nombre de métastases (tumeur utérine exclue)",
+      "technical_bounds": {
+        "count": [
+          0,
+          500
+        ]
+      },
+      "validity_days": 30
+    },
+    {
+      "id": "cervical_screening_context",
+      "type": "boolean",
+      "label": "Dépistage du cancer du col chez une femme asymptomatique",
+      "validity_days": null
+    },
+    {
+      "id": "hpv_test_positive",
+      "type": "boolean",
+      "label": "Test HPV de dépistage positif",
+      "validity_days": 365
+    },
+    {
+      "id": "reflex_cytology_result",
+      "type": "enum",
+      "values": [
+        "négative",
+        "ASC-US ou anomalie plus sévère"
+      ],
+      "label": "Cytologie réflexe après test HPV positif",
+      "validity_days": 365
+    },
+    {
+      "id": "ec_histologically_confirmed",
+      "type": "boolean",
+      "label": "Cancer de l'endomètre confirmé histologiquement (et non seulement suspecté)",
+      "validity_days": null
+    },
+    {
+      "id": "ec_figo_2023_stage",
+      "type": "enum",
+      "values": [
+        "IA1",
+        "IA2",
+        "IA3",
+        "IB",
+        "IC",
+        "IIA",
+        "IIB",
+        "IIC",
+        "IIIA1",
+        "IIIA2",
+        "IIIB1",
+        "IIIB2",
+        "IIIC1i",
+        "IIIC1ii",
+        "IIIC2i",
+        "IIIC2ii",
+        "IVA",
+        "IVB",
+        "IVC"
+      ],
+      "label": "Stade FIGO 2023 du cancer de l'endomètre (saisi par le médecin, jamais déduit)",
+      "validity_days": null
+    },
+    {
+      "id": "ec_molecular_class",
+      "type": "enum",
+      "values": [
+        "POLEmut",
+        "MMRd",
+        "NSMP-BG/RE+",
+        "NSMP-HG/RE-",
+        "p53abn"
+      ],
+      "label": "Classe moléculaire (figure 3 ESGO 2025 ; NSMP-BG/RE+ = bas grade et RE positif ; NSMP-HG/RE- = haut grade et/ou RE négatif)",
+      "validity_days": null
+    },
+    {
+      "id": "ec_iic_feature",
+      "type": "enum",
+      "values": [
+        "myoinvasion <50%",
+        "myoinvasion ≥50%",
+        "cervical stromal invasion",
+        "substantial lymphovascular space invasion"
+      ],
+      "label": "Stade IIC : élément définissant le stade (lignes IIC de la figure 3)",
+      "validity_days": null
+    },
+    {
+      "id": "ec_residual_disease",
+      "type": "boolean",
+      "label": "Maladie résiduelle (stades III ou IVA)",
+      "validity_days": null
+    },
+    {
+      "id": "breast_pain",
+      "type": "boolean",
+      "label": "Douleur mammaire",
+      "validity_days": 30
+    },
+    {
+      "id": "breast_pain_focal_noncyclical",
+      "type": "boolean",
+      "label": "Douleur mammaire cliniquement significative : focale et non cyclique (sinon diffuse, étendue à plus d'un quadrant ou cyclique)",
+      "validity_days": 30
+    },
+    {
+      "id": "breast_suspicious_clinical_finding",
+      "type": "boolean",
+      "label": "Autre signe clinique mammaire suspect associé",
+      "validity_days": 30
+    },
+    {
+      "id": "breast_screening_context",
+      "type": "boolean",
+      "label": "Consultation de prévention ou de dépistage du cancer du sein",
+      "validity_days": null
+    },
+    {
+      "id": "history_breast_cancer_or_dcis",
+      "type": "boolean",
+      "label": "Antécédent personnel de cancer du sein ou de carcinome canalaire in situ",
+      "validity_days": null
+    },
+    {
+      "id": "history_high_dose_thoracic_irradiation",
+      "type": "boolean",
+      "label": "Antécédent d'irradiation thoracique médicale à haute dose (ex. maladie de Hodgkin)",
+      "validity_days": null
+    },
+    {
+      "id": "years_since_thoracic_irradiation_end",
+      "type": "integer",
+      "unit": "years",
+      "label": "Années écoulées depuis la fin de l'irradiation thoracique",
+      "technical_bounds": {
+        "years": [
+          0,
+          100
+        ]
+      },
+      "validity_days": null
+    },
+    {
+      "id": "history_atypical_hyperplasia_or_lcis",
+      "type": "boolean",
+      "label": "Antécédent d'hyperplasie canalaire ou lobulaire atypique ou de carcinome lobulaire in situ",
+      "validity_days": null
+    },
+    {
+      "id": "eisinger_score",
+      "type": "integer",
+      "unit": "points",
+      "label": "Score d'Eisinger (indication de consultation d'oncogénétique)",
+      "technical_bounds": {
+        "points": [
+          0,
+          100
+        ]
+      },
+      "validity_days": null
+    },
+    {
+      "id": "familial_brca_search",
+      "type": "enum",
+      "values": [
+        "non informative",
+        "non réalisée",
+        "mutation familiale identifiée"
+      ],
+      "label": "Recherche de mutation BRCA1/2 dans la famille",
+      "validity_days": null
+    },
+    {
+      "id": "woman_brca_status",
+      "type": "enum",
+      "values": [
+        "porteuse",
+        "non porteuse",
+        "non testée"
+      ],
+      "label": "Statut BRCA de la patiente (test familial ciblé)",
+      "validity_days": null
+    },
+    {
+      "id": "oncogenetic_risk_level",
+      "type": "enum",
+      "values": [
+        "très élevé",
+        "élevé"
+      ],
+      "label": "Niveau de risque personnel évalué en consultation d'oncogénétique",
+      "validity_days": null
+    },
+    {
+      "id": "breast_density_acr4_postmenopause",
+      "type": "boolean",
+      "label": "Densité mammaire > 75 % (type 4 ACR) après la ménopause",
+      "validity_days": 365
+    },
+    {
+      "id": "mht_current",
+      "type": "boolean",
+      "label": "Traitement hormonal de la ménopause en cours",
+      "validity_days": 180
+    },
+    {
+      "id": "mht_prescribed_before_50",
+      "type": "boolean",
+      "label": "Traitement hormonal de la ménopause prescrit avant 50 ans",
+      "validity_days": null
+    },
+    {
+      "id": "haemoglobin",
+      "type": "number",
+      "unit": "g/L",
+      "label": "Hémoglobine (g/L ; g/dL accepté, conversion exacte × 10)",
+      "technical_bounds": {
+        "g/L": [
+          20,
+          250
+        ],
+        "g/dL": [
+          2,
+          25
+        ]
+      },
+      "validity_days": 30
+    },
+    {
+      "id": "pregnancy_trimester",
+      "type": "enum",
+      "values": [
+        "1",
+        "2",
+        "3"
+      ],
+      "label": "Trimestre de grossesse (saisi par le médecin ; non déduit du terme : aucune définition sourcée dans la base)",
+      "validity_days": 30
+    },
+    {
+      "id": "residence_elevation_m",
+      "type": "integer",
+      "unit": "m",
+      "label": "Altitude du lieu de résidence (mètres)",
+      "technical_bounds": {
+        "m": [
+          -500,
+          6000
+        ]
+      },
+      "validity_days": null
+    },
+    {
+      "id": "cigarettes_per_day",
+      "type": "integer",
+      "unit": "count",
+      "label": "Cigarettes par jour",
+      "technical_bounds": {
+        "count": [
+          0,
+          200
+        ]
+      },
+      "validity_days": 180
+    },
+    {
+      "id": "contraception_context",
+      "type": "boolean",
+      "label": "Consultation de contraception",
+      "validity_days": null
+    },
+    {
+      "id": "mec_conditions",
+      "type": "enum_set",
+      "values": [
+        "grossesse",
+        "age",
+        "nullipare",
+        "multipare",
+        "allait_6s",
+        "allait_6s_6m",
+        "allait_6m",
+        "pp_nonallait_21",
+        "pp_nonallait_21_sans",
+        "pp_nonallait_21_avec",
+        "pp_nonallait_21_42",
+        "pp_nonallait_21_42_sans",
+        "pp_nonallait_21_42_avec",
+        "pp_nonallait_42",
+        "pp_diu_48h",
+        "pp_diu_48h_4s",
+        "pp_diu_4s",
+        "pp_sepsis",
+        "ivg_t1",
+        "ivg_t2",
+        "ivg_septique",
+        "geu_atcd",
+        "chir_pelvienne",
+        "tabac_35",
+        "tabac_35p_15",
+        "tabac_35p_15p",
+        "obesite",
+        "obesite_ado",
+        "ta_inconnue",
+        "fdr_cv_multiples",
+        "hta_non_evaluable",
+        "hta_controlee",
+        "hta_140",
+        "hta_160",
+        "hta_vasculaire",
+        "hta_grossesse_atcd",
+        "tvp_atcd",
+        "tvp_aigue",
+        "tvp_anticoag",
+        "tvp_familiale",
+        "chir_majeure_immob",
+        "chir_majeure",
+        "chir_mineure",
+        "thrombophilie",
+        "varices",
+        "tvs",
+        "cardiopathie_isch",
+        "avc",
+        "dyslipidemie",
+        "valvulopathie",
+        "valvulopathie_comp",
+        "lupus_apl",
+        "lupus_thrombopenie",
+        "lupus_immunosup",
+        "lupus_autre",
+        "cephalees",
+        "migraine_35",
+        "migraine_35p",
+        "migraine_aura",
+        "epilepsie",
+        "depression",
+        "saign_irreguliers",
+        "saign_abondants",
+        "saign_inexpliques",
+        "endometriose",
+        "kyste_ovaire",
+        "dysmenorrhee",
+        "mtg_decroissante",
+        "mtg_persistante",
+        "ectropion",
+        "cin",
+        "cancer_col",
+        "sein_masse",
+        "sein_benin",
+        "sein_atcd_familial",
+        "cancer_sein",
+        "cancer_sein_5ans",
+        "cancer_endometre",
+        "cancer_ovaire",
+        "myome",
+        "myome_cavite",
+        "malformation_cavite",
+        "malformation",
+        "ip_grossesse",
+        "ip_sans_grossesse",
+        "igh_actuelle",
+        "cervicite",
+        "ist_autres",
+        "vaginite",
+        "ist_risque",
+        "vih_risque",
+        "vih_stade12",
+        "vih_stade34",
+        "bilharziose",
+        "bilharziose_fibrose",
+        "tb_extra_pelvienne",
+        "tb_pelvienne",
+        "paludisme",
+        "diabete_gesta_atcd",
+        "diabete_ni",
+        "diabete_id",
+        "diabete_microvasc",
+        "diabete_vasc",
+        "goitre",
+        "hyperthyroidie",
+        "hypothyroidie",
+        "lithiase_cholecystectomie",
+        "lithiase_medicale",
+        "lithiase_actuelle",
+        "lithiase_asympto",
+        "cholestase_grossesse",
+        "cholestase_coc",
+        "hepatite_aigue",
+        "hepatite_porteur",
+        "hepatite_chronique",
+        "cirrhose",
+        "cirrhose_decomp",
+        "hnf",
+        "adenome_hepatique",
+        "hepatocarcinome",
+        "thalassemie",
+        "drepanocytose",
+        "anemie_ferriprive",
+        "anticonvulsivants",
+        "lamotrigine",
+        "antibiotiques",
+        "antifongiques",
+        "antiparasitaires",
+        "rifampicine"
+      ],
+      "label": "Situations du tableau de synthèse OMS MEC 2025 cochées par le médecin (codes WHO-MEC-2025-SUMM-…)",
+      "validity_days": 365
+    },
+    {
+      "id": "menopause_context",
+      "type": "boolean",
+      "label": "Consultation pour symptômes de la (péri)ménopause",
+      "validity_days": null
+    },
+    {
+      "id": "menopausal_symptoms",
+      "type": "boolean",
+      "label": "Symptômes associés à la ménopause",
+      "validity_days": 90
+    },
+    {
+      "id": "vasomotor_symptoms_recent",
+      "type": "boolean",
+      "label": "Symptômes vasomoteurs d'apparition récente",
+      "validity_days": 90
+    },
+    {
+      "id": "menstrual_cycle_change",
+      "type": "boolean",
+      "label": "Modification du cycle menstruel",
+      "validity_days": 90
+    },
+    {
+      "id": "months_since_last_period",
+      "type": "integer",
+      "unit": "months",
+      "label": "Mois écoulés depuis les dernières règles",
+      "technical_bounds": {
+        "months": [
+          0,
+          600
+        ]
+      },
+      "validity_days": 31
+    },
+    {
+      "id": "hormonal_contraception_current",
+      "type": "boolean",
+      "label": "Contraception hormonale en cours",
+      "validity_days": 90
+    },
+    {
+      "id": "combined_or_high_dose_progestogen_contraception",
+      "type": "boolean",
+      "label": "Contraception œstroprogestative ou progestatif à forte dose en cours",
+      "validity_days": 90
+    },
+    {
+      "id": "hysterectomy",
+      "type": "boolean",
+      "label": "Hystérectomie antérieure",
+      "validity_days": null
+    },
+    {
+      "id": "total_hysterectomy",
+      "type": "boolean",
+      "label": "Hystérectomie totale (utérus absent)",
+      "validity_days": null
+    },
+    {
+      "id": "otherwise_healthy",
+      "type": "boolean",
+      "label": "Par ailleurs en bonne santé (appréciation du médecin)",
+      "validity_days": 365
+    },
+    {
+      "id": "oligo_amenorrhoea",
+      "type": "boolean",
+      "label": "Règles absentes ou espacées",
+      "validity_days": 90
+    },
+    {
+      "id": "fsh_elevated_two_samples",
+      "type": "boolean",
+      "label": "FSH élevée sur 2 prélèvements à 4-6 semaines d'intervalle (interprétation du laboratoire et du médecin)",
+      "validity_days": 180
+    },
+    {
+      "id": "fsh_elevated_single_sample",
+      "type": "boolean",
+      "label": "FSH élevée sur un seul prélèvement",
+      "validity_days": 180
+    },
+    {
+      "id": "poi_diagnosed",
+      "type": "boolean",
+      "label": "Insuffisance ovarienne prématurée diagnostiquée",
+      "validity_days": null
+    },
+    {
+      "id": "hormone_sensitive_cancer_history",
+      "type": "boolean",
+      "label": "Antécédent de cancer hormono-dépendant (contre-indication citée par NICE)",
+      "validity_days": null
+    },
+    {
+      "id": "hrt_wished",
+      "type": "boolean",
+      "label": "Souhait d'un traitement hormonal de la ménopause",
+      "validity_days": 180
+    },
+    {
+      "id": "breast_cancer_history_or_high_risk",
+      "type": "boolean",
+      "label": "Antécédent personnel de cancer du sein ou risque élevé de cancer du sein",
+      "validity_days": null
+    },
+    {
+      "id": "vte_increased_risk",
+      "type": "boolean",
+      "label": "Risque thromboembolique veineux augmenté (appréciation du médecin)",
+      "validity_days": 365
+    },
+    {
+      "id": "history_chd_or_stroke",
+      "type": "boolean",
+      "label": "Antécédent de coronaropathie ou d'AVC",
+      "validity_days": null
+    },
+    {
+      "id": "systemic_hrt_current",
+      "type": "boolean",
+      "label": "Traitement hormonal systémique en cours",
+      "validity_days": 90
+    },
+    {
+      "id": "systemic_hrt_months",
+      "type": "integer",
+      "unit": "months",
+      "label": "Mois depuis le début du traitement hormonal systémique",
+      "technical_bounds": {
+        "months": [
+          0,
+          600
+        ]
+      },
+      "validity_days": 31
+    },
+    {
+      "id": "months_since_hrt_change",
+      "type": "integer",
+      "unit": "months",
+      "label": "Mois depuis le dernier changement de dose ou de préparation",
+      "technical_bounds": {
+        "months": [
+          0,
+          600
+        ]
+      },
+      "validity_days": 31
+    },
+    {
+      "id": "unscheduled_vaginal_bleeding",
+      "type": "boolean",
+      "label": "Saignement vaginal non programmé sous traitement hormonal",
+      "validity_days": 30
+    },
+    {
+      "id": "pcos_context",
+      "type": "boolean",
+      "label": "Évaluation d'un SOPK (cycles irréguliers, hyperandrogénie ou bilan demandé)",
+      "validity_days": null
+    },
+    {
+      "id": "adolescent",
+      "type": "boolean",
+      "label": "Adolescente (appréciation du médecin ; aucune borne d'âge sourcée dans la base)",
+      "validity_days": null
+    },
+    {
+      "id": "years_since_menarche",
+      "type": "number",
+      "unit": "years",
+      "label": "Années écoulées depuis la ménarche",
+      "technical_bounds": {
+        "years": [
+          0,
+          60
+        ]
+      },
+      "validity_days": 365
+    },
+    {
+      "id": "menarche_occurred",
+      "type": "boolean",
+      "label": "Ménarche survenue",
+      "validity_days": null
+    },
+    {
+      "id": "years_since_thelarche",
+      "type": "number",
+      "unit": "years",
+      "label": "Années écoulées depuis le début du développement mammaire (thélarche)",
+      "technical_bounds": {
+        "years": [
+          0,
+          60
+        ]
+      },
+      "validity_days": 365
+    },
+    {
+      "id": "cycle_shortest_days",
+      "type": "integer",
+      "unit": "days",
+      "label": "Cycle menstruel le plus court (jours)",
+      "technical_bounds": {
+        "days": [
+          1,
+          400
+        ]
+      },
+      "validity_days": 365
+    },
+    {
+      "id": "cycle_longest_days",
+      "type": "integer",
+      "unit": "days",
+      "label": "Cycle menstruel le plus long (jours)",
+      "technical_bounds": {
+        "days": [
+          1,
+          400
+        ]
+      },
+      "validity_days": 365
+    },
+    {
+      "id": "cycles_per_year",
+      "type": "integer",
+      "unit": "count",
+      "label": "Nombre de cycles par an",
+      "technical_bounds": {
+        "count": [
+          0,
+          30
+        ]
+      },
+      "validity_days": 365
+    },
+    {
+      "id": "hyperandrogenism",
+      "type": "boolean",
+      "label": "Hyperandrogénie clinique ou biologique (appréciation du médecin)",
+      "validity_days": 365
+    },
+    {
+      "id": "ovulatory_dysfunction",
+      "type": "boolean",
+      "label": "Dysfonction ovulatoire (appréciation du médecin)",
+      "validity_days": 365
+    },
+    {
+      "id": "pcom_ultrasound",
+      "type": "boolean",
+      "label": "Morphologie d'ovaires polykystiques à l'échographie (conclusion du médecin)",
+      "validity_days": 365
+    },
+    {
+      "id": "amh_pcom",
+      "type": "boolean",
+      "label": "AMH retenue comme marqueur de morphologie polykystique (interprétation du laboratoire et du médecin)",
+      "validity_days": 365
+    },
+    {
+      "id": "fnpo_max",
+      "type": "integer",
+      "unit": "count",
+      "label": "Nombre de follicules par ovaire (FNPO), ovaire le plus fourni",
+      "technical_bounds": {
+        "count": [
+          0,
+          200
+        ]
+      },
+      "validity_days": 365
+    },
+    {
+      "id": "fnps_max",
+      "type": "integer",
+      "unit": "count",
+      "label": "Nombre de follicules par coupe (FNPS), ovaire le plus fourni",
+      "technical_bounds": {
+        "count": [
+          0,
+          200
+        ]
+      },
+      "validity_days": 365
+    },
+    {
+      "id": "ovarian_volume_max_ml",
+      "type": "number",
+      "unit": "mL",
+      "label": "Volume ovarien (mL), ovaire le plus volumineux",
+      "technical_bounds": {
+        "mL": [
+          0,
+          500
+        ]
+      },
+      "validity_days": 365
+    },
+    {
+      "id": "us_full_follicle_count_not_possible",
+      "type": "boolean",
+      "label": "Décompte folliculaire de tout l'ovaire impossible (appareil ancien ou qualité d'image insuffisante)",
+      "validity_days": 365
+    },
+    {
+      "id": "other_aetiologies_excluded",
+      "type": "boolean",
+      "label": "Autres étiologies exclues (appréciation du médecin)",
+      "validity_days": 365
+    },
+    {
+      "id": "pcos_diagnosed",
+      "type": "boolean",
+      "label": "SOPK diagnostiqué (diagnostic posé par le médecin)",
+      "validity_days": null
+    },
+    {
+      "id": "dysmenorrhoea",
+      "type": "boolean",
+      "label": "Dysménorrhée",
+      "validity_days": 180
+    },
+    {
+      "id": "deep_dyspareunia",
+      "type": "boolean",
+      "label": "Dyspareunie profonde",
+      "validity_days": 180
+    },
+    {
+      "id": "dysuria",
+      "type": "boolean",
+      "label": "Dysurie",
+      "validity_days": 180
+    },
+    {
+      "id": "dyschezia",
+      "type": "boolean",
+      "label": "Dyschésie",
+      "validity_days": 180
+    },
+    {
+      "id": "painful_rectal_bleeding_or_haematuria",
+      "type": "boolean",
+      "label": "Rectorragies douloureuses ou hématurie",
+      "validity_days": 180
+    },
+    {
+      "id": "endometriosis_shoulder_tip_pain",
+      "type": "boolean",
+      "label": "Douleur de la pointe de l'épaule (cyclique ou non), dans l'évaluation d'une endométriose",
+      "validity_days": 180
+    },
+    {
+      "id": "catamenial_pneumothorax",
+      "type": "boolean",
+      "label": "Pneumothorax cataménial",
+      "validity_days": 365
+    },
+    {
+      "id": "cyclical_cough_haemoptysis_chest_pain",
+      "type": "boolean",
+      "label": "Toux, hémoptysie ou douleur thoracique cycliques",
+      "validity_days": 180
+    },
+    {
+      "id": "cyclical_scar_swelling_pain",
+      "type": "boolean",
+      "label": "Tuméfaction et douleur cycliques d'une cicatrice",
+      "validity_days": 180
+    },
+    {
+      "id": "fatigue",
+      "type": "boolean",
+      "label": "Fatigue",
+      "validity_days": 90
+    },
+    {
+      "id": "infertility",
+      "type": "boolean",
+      "label": "Infertilité",
+      "validity_days": 365
+    },
+    {
+      "id": "endometriosis_suspected",
+      "type": "boolean",
+      "label": "Endométriose suspectée (appréciation du médecin)",
+      "validity_days": 365
+    },
+    {
+      "id": "imaging_negative_endometriosis",
+      "type": "boolean",
+      "label": "Imagerie (échographie ou IRM) négative pour l'endométriose",
+      "validity_days": 365
+    },
+    {
+      "id": "empirical_treatment_unsuccessful",
+      "type": "boolean",
+      "label": "Traitement médical empirique sans succès (adolescente : AINS et/ou contraceptifs hormonaux)",
+      "validity_days": 365
+    },
+    {
+      "id": "empirical_treatment_inappropriate",
+      "type": "boolean",
+      "label": "Traitement médical empirique inapproprié",
+      "validity_days": 365
+    },
+    {
+      "id": "fever",
+      "type": "boolean",
+      "label": "Fièvre (appréciation clinique)",
+      "validity_days": 1
+    },
+    {
+      "id": "abnormal_vaginal_discharge",
+      "type": "boolean",
+      "label": "Leucorrhées anormales",
+      "validity_days": 7
+    },
+    {
+      "id": "igh_suspected",
+      "type": "boolean",
+      "label": "Infection génitale haute suspectée (appréciation du médecin)",
+      "validity_days": 30
+    },
+    {
+      "id": "igh_clinically_probable",
+      "type": "boolean",
+      "label": "Diagnostic clinique d'infection génitale haute probable (appréciation du médecin)",
+      "validity_days": 30
+    },
+    {
+      "id": "microbiological_samples_taken",
+      "type": "boolean",
+      "label": "Prélèvements microbiologiques réalisés (endocol ; collections si intervention)",
+      "validity_days": 30
+    },
+    {
+      "id": "leukocytosis",
+      "type": "boolean",
+      "label": "Hyperleucocytose",
+      "validity_days": 3
+    },
+    {
+      "id": "crp_elevated",
+      "type": "boolean",
+      "label": "CRP élevée (selon le laboratoire)",
+      "validity_days": 3
+    },
+    {
+      "id": "rectal_syndrome",
+      "type": "boolean",
+      "label": "Syndrome rectal",
+      "validity_days": 1
+    },
+    {
+      "id": "pelvic_collection_on_imaging",
+      "type": "boolean",
+      "label": "Collection pelvienne à l'imagerie",
+      "validity_days": 7
+    },
+    {
+      "id": "igh_severity_signs",
+      "type": "boolean",
+      "label": "Signes de gravité d'une infection génitale haute (appréciation du médecin)",
+      "validity_days": 1
+    },
+    {
+      "id": "tubo_ovarian_abscess",
+      "type": "boolean",
+      "label": "Abcès tubo-ovarien diagnostiqué",
+      "validity_days": 30
+    },
+    {
+      "id": "tubo_ovarian_abscess_size_cm",
+      "type": "number",
+      "unit": "cm",
+      "label": "Taille de l'abcès tubo-ovarien (cm, plus grande dimension)",
+      "technical_bounds": {
+        "cm": [
+          0,
+          30
+        ]
+      },
+      "validity_days": 30
+    },
+    {
+      "id": "igh_treated_outpatient",
+      "type": "boolean",
+      "label": "Infection génitale haute traitée en externe",
+      "validity_days": 30
+    },
+    {
+      "id": "iud_in_place",
+      "type": "boolean",
+      "label": "Dispositif intra-utérin en place",
+      "validity_days": null
+    },
+    {
+      "id": "igh_complicated",
+      "type": "boolean",
+      "label": "Infection génitale haute compliquée (appréciation du médecin)",
+      "validity_days": 30
+    },
+    {
+      "id": "no_improvement_on_antibiotics",
+      "type": "boolean",
+      "label": "Absence d'amélioration sous antibiothérapie",
+      "validity_days": 3
+    },
+    {
+      "id": "igh_sti_associated",
+      "type": "boolean",
+      "label": "Infection génitale haute associée à une IST identifiée",
+      "validity_days": 365
+    },
+    {
+      "id": "antibiotic_allergy_history",
+      "type": "boolean",
+      "label": "Antécédent d'allergie aux antibiotiques",
+      "validity_days": null
+    },
+    {
+      "id": "foul_lochia",
+      "type": "boolean",
+      "label": "Lochies fétides",
+      "validity_days": 3
+    },
+    {
+      "id": "uterine_tenderness",
+      "type": "boolean",
+      "label": "Douleur utérine provoquée",
+      "validity_days": 1
+    },
+    {
+      "id": "temperature_c",
+      "type": "number",
+      "unit": "°C",
+      "label": "Température (°C)",
+      "technical_bounds": {
+        "°C": [
+          30,
+          45
+        ]
+      },
+      "validity_days": 1
+    },
+    {
+      "id": "postpartum_endometritis",
+      "type": "boolean",
+      "label": "Endométrite du post-partum diagnostiquée (diagnostic du médecin)",
+      "validity_days": 30
+    },
+    {
+      "id": "antibiotic_duration_hours",
+      "type": "number",
+      "unit": "hours",
+      "label": "Durée de l'antibiothérapie adaptée en cours (heures)",
+      "technical_bounds": {
+        "hours": [
+          0,
+          2000
+        ]
+      },
+      "validity_days": 3
+    },
+    {
+      "id": "persistent_fever_on_antibiotics",
+      "type": "boolean",
+      "label": "Fièvre persistante malgré l'antibiothérapie appropriée",
+      "validity_days": 3
+    },
+    {
+      "id": "gyn_procedure",
+      "type": "enum",
+      "values": [
+        "hysterosalpingographie",
+        "hysteroscopie",
+        "pose_diu",
+        "delivrance_artificielle_ou_revision_uterine",
+        "ivg_medicamenteuse",
+        "cesarienne"
+      ],
+      "label": "Geste gynécologique ou obstétrical prévu",
+      "validity_days": 1
+    },
+    {
+      "id": "sti_risk",
+      "type": "boolean",
+      "label": "Femme à risque d'IST (appréciation du médecin)",
+      "validity_days": 365
+    },
+    {
+      "id": "vaginal_discharge_type",
+      "type": "enum",
+      "values": [
+        "tenace_ou_fluide",
+        "grumeleux_avec_prurit",
+        "autre"
+      ],
+      "label": "Aspect des leucorrhées (tenaces ou fluides ; grumeleuses avec prurit vaginal ; autre)",
+      "validity_days": 7
+    },
+    {
+      "id": "naat_same_day_available",
+      "type": "boolean",
+      "label": "Tests moléculaires (TAAN) de qualité avec résultat le jour même disponibles sur le lieu de soins",
+      "validity_days": null
+    },
+    {
+      "id": "cervicitis_on_speculum",
+      "type": "boolean",
+      "label": "Signes de cervicite à l'examen au spéculum",
+      "validity_days": 7
+    },
+    {
+      "id": "discharge_recurrent_or_persistent",
+      "type": "boolean",
+      "label": "Leucorrhées récidivantes ou persistantes",
+      "validity_days": 90
+    },
+    {
+      "id": "anogenital_ulcer",
+      "type": "boolean",
+      "label": "Ulcération anogénitale confirmée à l'examen",
+      "validity_days": 7
+    },
+    {
+      "id": "ulcer_recurrent_or_vesicular",
+      "type": "boolean",
+      "label": "Ulcération récidivante ou vésiculeuse",
+      "validity_days": 7
+    },
+    {
+      "id": "syphilis_treated_last_3_months",
+      "type": "boolean",
+      "label": "Traitement de la syphilis dans les trois derniers mois",
+      "validity_days": 90
+    },
+    {
+      "id": "anorectal_discharge",
+      "type": "boolean",
+      "label": "Écoulement anorectal",
+      "validity_days": 7
+    },
+    {
+      "id": "receptive_anal_sex",
+      "type": "boolean",
+      "label": "Rapports anaux réceptifs rapportés",
+      "validity_days": 365
+    },
+    {
+      "id": "anorectal_pain",
+      "type": "boolean",
+      "label": "Douleur anorectale",
+      "validity_days": 7
+    },
+    {
+      "id": "sexually_active",
+      "type": "boolean",
+      "label": "Femme sexuellement active",
+      "validity_days": 365
+    },
+    {
+      "id": "missed_or_overdue_period",
+      "type": "boolean",
+      "label": "Retard ou absence de règles",
+      "validity_days": 7
+    },
+    {
+      "id": "recent_delivery_abortion_or_miscarriage",
+      "type": "boolean",
+      "label": "Accouchement, avortement ou fausse couche récents",
+      "validity_days": 42
+    },
+    {
+      "id": "abdominal_guarding_or_rebound",
+      "type": "boolean",
+      "label": "Défense et/ou douleur à la décompression abdominale",
+      "validity_days": 1
+    },
+    {
+      "id": "abnormal_bleeding_beyond_spotting",
+      "type": "boolean",
+      "label": "Saignement vaginal anormal au-delà de simples spottings",
+      "validity_days": 7
+    },
+    {
+      "id": "abdominal_mass",
+      "type": "boolean",
+      "label": "Masse abdominale",
+      "validity_days": 30
+    },
+    {
+      "id": "suspected_cervical_lesion",
+      "type": "boolean",
+      "label": "Lésion cervicale suspecte",
+      "validity_days": 30
+    },
+    {
+      "id": "recent_partner_lt_3_months",
+      "type": "boolean",
+      "label": "Nouveau partenaire depuis moins de trois mois",
+      "validity_days": 90
+    },
+    {
+      "id": "multiple_partners_last_year",
+      "type": "boolean",
+      "label": "Partenaires multiples dans la dernière année",
+      "validity_days": 365
+    },
+    {
+      "id": "sti_history",
+      "type": "boolean",
+      "label": "Antécédent d'IST",
+      "validity_days": null
+    },
+    {
+      "id": "unprotected_sex",
+      "type": "boolean",
+      "label": "Rapports sexuels non protégés",
+      "validity_days": 90
+    },
+    {
+      "id": "endometriosis_confirmed",
+      "type": "boolean",
+      "label": "Endométriose confirmée (cœlioscopie, histologie)",
+      "validity_days": null
+    },
+    {
+      "id": "endometriosis_associated_pain",
+      "type": "boolean",
+      "label": "Douleurs associées à l'endométriose (suspectée ou confirmée)",
+      "validity_days": 90
+    },
+    {
+      "id": "severe_dysmenorrhoea",
+      "type": "boolean",
+      "label": "Dysménorrhée sévère",
+      "validity_days": 90
+    },
+    {
+      "id": "hormonal_treatment_contraindication",
+      "type": "boolean",
+      "label": "Contre-indication au traitement hormonal envisagé (vérifiée par le médecin, p. ex. critères OMS MEC pour les contraceptifs)",
+      "validity_days": 90
+    },
+    {
+      "id": "first_line_hormonal_failed",
+      "type": "boolean",
+      "label": "Échec ou intolérance des contraceptifs hormonaux ou des progestatifs",
+      "validity_days": 365
+    },
+    {
+      "id": "pain_refractory_medical_surgical",
+      "type": "boolean",
+      "label": "Douleurs réfractaires aux autres traitements médicaux ou chirurgicaux",
+      "validity_days": 365
+    },
+    {
+      "id": "endometriosis_surgery_planned",
+      "type": "boolean",
+      "label": "Chirurgie de l'endométriose envisagée",
+      "validity_days": 90
+    },
+    {
+      "id": "ovarian_endometrioma",
+      "type": "boolean",
+      "label": "Endométriome ovarien",
+      "validity_days": 365
+    },
+    {
+      "id": "deep_endometriosis",
+      "type": "boolean",
+      "label": "Endométriose profonde",
+      "validity_days": 365
+    },
+    {
+      "id": "immediate_pregnancy_desired",
+      "type": "boolean",
+      "label": "Désir de grossesse immédiat",
+      "validity_days": 90
+    },
+    {
+      "id": "no_further_pregnancy_wish",
+      "type": "boolean",
+      "label": "Plus de désir de grossesse",
+      "validity_days": 365
+    },
+    {
+      "id": "conservative_treatment_failed",
+      "type": "boolean",
+      "label": "Échec des traitements plus conservateurs",
+      "validity_days": 365
+    },
+    {
+      "id": "diabetes_pregestational_type",
+      "type": "enum",
+      "values": [
+        "type_1",
+        "type_2"
+      ],
+      "label": "Diabète antérieur à la grossesse : type (1 ou 2)",
+      "validity_days": null
+    },
+    {
+      "id": "preconception_context",
+      "type": "boolean",
+      "label": "Consultation préconceptionnelle (projet de grossesse)",
+      "validity_days": 180
+    },
+    {
+      "id": "hba1c",
+      "type": "number",
+      "unit": "%",
+      "label": "HbA1c (%)",
+      "technical_bounds": {
+        "%": [
+          3,
+          20
+        ]
+      },
+      "validity_days": 90
+    },
+    {
+      "id": "cgm_tir_70_180_percent",
+      "type": "number",
+      "unit": "%",
+      "label": "Mesure continue du glucose : temps dans la plage 0,70-1,80 g/L (%)",
+      "technical_bounds": {
+        "%": [
+          0,
+          100
+        ]
+      },
+      "validity_days": 30
+    },
+    {
+      "id": "cgm_tir_63_140_percent",
+      "type": "number",
+      "unit": "%",
+      "label": "Mesure continue du glucose : temps dans la plage 0,63-1,40 g/L (%)",
+      "technical_bounds": {
+        "%": [
+          0,
+          100
+        ]
+      },
+      "validity_days": 30
+    },
+    {
+      "id": "plasma_glucose_fasting",
+      "type": "number",
+      "unit": "g/L",
+      "label": "Glycémie à jeun (hors HGPO)",
+      "technical_bounds": {
+        "g/L": [
+          0.1,
+          10
+        ],
+        "mmol/L": [
+          0.5,
+          55
+        ]
+      },
+      "validity_days": 7
+    },
+    {
+      "id": "plasma_glucose_2h_postprandial",
+      "type": "number",
+      "unit": "g/L",
+      "label": "Glycémie postprandiale à 2 heures",
+      "technical_bounds": {
+        "g/L": [
+          0.1,
+          10
+        ],
+        "mmol/L": [
+          0.5,
+          55
+        ]
+      },
+      "validity_days": 7
+    },
+    {
+      "id": "blood_glucose_current",
+      "type": "number",
+      "unit": "g/L",
+      "label": "Glycémie actuelle (capillaire ou plasmatique)",
+      "technical_bounds": {
+        "g/L": [
+          0.1,
+          10
+        ],
+        "mmol/L": [
+          0.5,
+          55
+        ]
+      },
+      "validity_days": 1
+    },
+    {
+      "id": "dka_suggestive_signs",
+      "type": "boolean",
+      "label": "Signes évocateurs d'acidocétose (nausées, vomissements, douleurs abdominales)",
+      "validity_days": 1
+    },
+    {
+      "id": "statin_current",
+      "type": "boolean",
+      "label": "Statine en cours",
+      "validity_days": 30
+    },
+    {
+      "id": "acei_or_arb_current",
+      "type": "boolean",
+      "label": "IEC ou ARA II en cours",
+      "validity_days": 30
+    },
+    {
+      "id": "other_antidiabetic_current",
+      "type": "boolean",
+      "label": "Antidiabétique autre que metformine ou insuline en cours",
+      "validity_days": 30
+    },
+    {
+      "id": "hypertension_known",
+      "type": "boolean",
+      "label": "Hypertension artérielle connue",
+      "validity_days": 365
+    },
+    {
+      "id": "antenatal_corticosteroids_given",
+      "type": "boolean",
+      "label": "Corticothérapie anténatale administrée",
+      "validity_days": 7
+    },
+    {
+      "id": "efw_g",
+      "type": "number",
+      "unit": "g",
+      "label": "Estimation du poids fœtal (g)",
+      "technical_bounds": {
+        "g": [
+          100,
+          7000
+        ]
+      },
+      "validity_days": 14
+    },
+    {
+      "id": "efw_percentile",
+      "type": "number",
+      "unit": "percentile",
+      "label": "Estimation du poids fœtal : percentile (courbe ajustée)",
+      "technical_bounds": {
+        "percentile": [
+          0,
+          100
+        ]
+      },
+      "validity_days": 14
+    },
+    {
+      "id": "ac_percentile",
+      "type": "number",
+      "unit": "percentile",
+      "label": "Périmètre abdominal fœtal : percentile",
+      "technical_bounds": {
+        "percentile": [
+          0,
+          100
+        ]
+      },
+      "validity_days": 14
+    },
+    {
+      "id": "birth_weight_percentile",
+      "type": "number",
+      "unit": "percentile",
+      "label": "Poids de naissance : percentile",
+      "technical_bounds": {
+        "percentile": [
+          0,
+          100
+        ]
+      },
+      "validity_days": null
+    },
+    {
+      "id": "growth_arrest_or_decline",
+      "type": "boolean",
+      "label": "Arrêt ou infléchissement de la croissance fœtale (au moins 2 mesures à 3 semaines d'intervalle)",
+      "validity_days": 21
+    },
+    {
+      "id": "decreased_fetal_movements",
+      "type": "boolean",
+      "label": "Diminution des mouvements fœtaux",
+      "validity_days": 1
+    },
+    {
+      "id": "oligohydramnios",
+      "type": "boolean",
+      "label": "Oligoamnios",
+      "validity_days": 7
+    },
+    {
+      "id": "umbilical_artery_doppler",
+      "type": "enum",
+      "values": [
+        "normal",
+        "anormal_diastole_positive",
+        "diastole_nulle",
+        "reverse_flow"
+      ],
+      "label": "Doppler ombilical (normal ; anormal à diastole positive ; diastole nulle ; reverse flow)",
+      "validity_days": 3
+    },
+    {
+      "id": "umbilical_aredf_persistent",
+      "type": "boolean",
+      "label": "Diastole ombilicale nulle ou reverse flow permanents",
+      "validity_days": 3
+    },
+    {
+      "id": "ductus_venosus_abnormal",
+      "type": "boolean",
+      "label": "Anomalie du Doppler veineux",
+      "validity_days": 3
+    },
+    {
+      "id": "ctg_abnormal_persistent",
+      "type": "boolean",
+      "label": "Anomalie persistante du rythme cardiaque fœtal",
+      "validity_days": 1
+    },
+    {
+      "id": "fetal_dopplers_abnormal_persistent",
+      "type": "boolean",
+      "label": "Anomalie persistante des Doppler fœtaux",
+      "validity_days": 3
+    },
+    {
+      "id": "maternal_vascular_symptoms",
+      "type": "boolean",
+      "label": "Symptomatologie vasculaire maternelle",
+      "validity_days": 1
+    },
+    {
+      "id": "fgr_diagnosed",
+      "type": "boolean",
+      "label": "RCIU retenu par le médecin",
+      "validity_days": 30
+    },
+    {
+      "id": "fetal_pathology_associated",
+      "type": "boolean",
+      "label": "Pathologie fœtale associée",
+      "validity_days": 90
+    },
+    {
+      "id": "extraction_considered_before_34",
+      "type": "boolean",
+      "label": "Extraction fœtale envisagée avant 34 SA",
+      "validity_days": 7
+    },
+    {
+      "id": "antenatal_treatment_contraindication",
+      "type": "boolean",
+      "label": "Contre-indication à la corticothérapie anténatale ou au sulfate de magnésium (vérifiée)",
+      "validity_days": 7
+    },
+    {
+      "id": "prior_fgr_lt3_birth_lt34",
+      "type": "boolean",
+      "label": "Antécédent de RCIU sévère (< 3e percentile) ayant entraîné une naissance avant 34 SA",
+      "validity_days": null
+    },
+    {
+      "id": "prior_pe_lt34_or_fgr_lt5_vascular",
+      "type": "boolean",
+      "label": "Antécédent de prééclampsie < 34 SA et/ou de RCIU < 5e percentile d'origine vasculaire probable",
+      "validity_days": null
+    },
+    {
+      "id": "aspirin_contraindication",
+      "type": "boolean",
+      "label": "Contre-indication à l'aspirine (vérifiée)",
+      "validity_days": 90
+    },
+    {
+      "id": "severe_penicillin_allergy",
+      "type": "boolean",
+      "label": "Allergie grave aux pénicillines",
+      "validity_days": null
+    },
+    {
+      "id": "bacteriuria_significant",
+      "type": "boolean",
+      "label": "Bactériurie significative à l'ECBU (seuil de la source : ≥ 10^5 UFC/mL, imprimé « ≥ 105 UFC/mL »)",
+      "validity_days": 14
+    },
+    {
+      "id": "urine_culture_gbs",
+      "type": "boolean",
+      "label": "Streptocoque B à l'ECBU (quel que soit le titre)",
+      "validity_days": null
+    },
+    {
+      "id": "cystitis_suspected",
+      "type": "boolean",
+      "label": "Cystite suspectée (appréciation du médecin)",
+      "validity_days": 3
+    },
+    {
+      "id": "pyelonephritis_suspected",
+      "type": "boolean",
+      "label": "Pyélonéphrite suspectée (appréciation du médecin)",
+      "validity_days": 3
+    },
+    {
+      "id": "known_uropathy",
+      "type": "boolean",
+      "label": "Uropathie connue",
+      "validity_days": null
+    },
+    {
+      "id": "recurrent_cystitis_history",
+      "type": "boolean",
+      "label": "Antécédent de cystite récidivante",
+      "validity_days": null
+    },
+    {
+      "id": "diabetes_any",
+      "type": "boolean",
+      "label": "Diabète (tout type, y compris gestationnel)",
+      "validity_days": 90
+    },
+    {
+      "id": "urine_dipstick_positive",
+      "type": "boolean",
+      "label": "Bandelette urinaire positive (leucocytes et/ou nitrites)",
+      "validity_days": 7
+    },
+    {
+      "id": "qsofa_score",
+      "type": "integer",
+      "unit": "points",
+      "label": "Score qSOFA",
+      "technical_bounds": {
+        "points": [
+          0,
+          3
+        ]
+      },
+      "validity_days": 1
+    },
+    {
+      "id": "septic_shock",
+      "type": "boolean",
+      "label": "Choc septique",
+      "validity_days": 1
+    },
+    {
+      "id": "syphilis_serology_positive",
+      "type": "boolean",
+      "label": "Sérologie syphilitique réactive pendant la grossesse actuelle (test tréponémique et/ou non tréponémique)",
+      "validity_days": null
+    },
+    {
+      "id": "hbsag_positive",
+      "type": "boolean",
+      "label": "Antigène HBs positif (grossesse actuelle)",
+      "validity_days": null
+    },
+    {
+      "id": "syphilis_stage",
+      "type": "enum",
+      "values": [
+        "precoce",
+        "tardive",
+        "inconnu"
+      ],
+      "label": "Stade de la syphilis (OMS : précoce = primaire, secondaire ou latente de moins de deux ans ; tardive = plus de deux ans ; inconnu = traiter comme tardive)",
+      "validity_days": null
+    },
+    {
+      "id": "syphilis_previously_adequately_treated",
+      "type": "boolean",
+      "label": "Syphilis antérieure dont le traitement adéquat est documenté dans le dossier, avec décroissance des titres, sans signe de réinfection ni d'échec",
+      "validity_days": null
+    },
+    {
+      "id": "syphilis_risk_pregnancy",
+      "type": "boolean",
+      "label": "Risque d'acquisition de la syphilis pendant la grossesse (CDC : partenaires multiples, nouveau partenaire ou partenaire avec IST, IST pendant la grossesse, usage de drogues, sexe transactionnel, suivi tardif ou absent, incarcération, logement instable) ou communauté à forte prévalence",
+      "validity_days": null
+    },
+    {
+      "id": "penicillin_allergy",
+      "type": "boolean",
+      "label": "Allergie à la pénicilline déclarée",
+      "validity_days": null
+    },
+    {
+      "id": "fetal_syphilis_us_signs",
+      "type": "boolean",
+      "label": "Signes échographiques de syphilis fœtale ou placentaire (hépatomégalie, ascite, anasarque, anémie fœtale, placenta épaissi)",
+      "validity_days": 14
+    },
+    {
+      "id": "maternal_syphilis_treatment_adequate",
+      "type": "boolean",
+      "label": "Syphilis maternelle traitée de façon adéquate pendant la grossesse (OMS : non adéquat = non traitée, traitement inadéquat, y compris dans les 30 jours avant l'accouchement, ou sans pénicilline)",
+      "validity_days": null
+    },
+    {
+      "id": "newborn_congenital_syphilis_confirmed",
+      "type": "boolean",
+      "label": "Syphilis congénitale confirmée ou nouveau-né cliniquement anormal",
+      "validity_days": null
+    },
+    {
+      "id": "hbv_dna_log10",
+      "type": "number",
+      "unit": "log10 UI/mL",
+      "label": "ADN du VHB (charge virale, log10 UI/mL)",
+      "technical_bounds": {
+        "log10 UI/mL": [
+          0,
+          12
+        ]
+      },
+      "validity_days": null
+    },
+    {
+      "id": "hbeag_positive",
+      "type": "boolean",
+      "label": "Antigène HBe positif",
+      "validity_days": null
+    },
+    {
+      "id": "preterm_labour_status",
+      "type": "enum",
+      "values": [
+        "aucun",
+        "suspecte",
+        "diagnostique",
+        "etabli"
+      ],
+      "label": "Travail prématuré, terminologie NICE (suspecté : évaluation clinique évocatrice ; diagnostiqué : confirmé par la longueur cervicale ou la fibronectine ; établi) — appréciation du médecin",
+      "validity_days": 1
+    },
+    {
+      "id": "pprom",
+      "type": "boolean",
+      "label": "Rupture prématurée des membranes avant terme (P-PROM) retenue",
+      "validity_days": 7
+    },
+    {
+      "id": "pprom_symptoms",
+      "type": "boolean",
+      "label": "Symptômes évocateurs d'une rupture des membranes",
+      "validity_days": 1
+    },
+    {
+      "id": "amniotic_pooling",
+      "type": "boolean",
+      "label": "Liquide amniotique visible dans le vagin à l'examen au spéculum",
+      "validity_days": 1
+    },
+    {
+      "id": "cervical_length_mm",
+      "type": "number",
+      "unit": "mm",
+      "label": "Longueur cervicale à l'échographie endovaginale (mm)",
+      "technical_bounds": {
+        "mm": [
+          0,
+          80
+        ]
+      },
+      "validity_days": 7
+    },
+    {
+      "id": "fetal_fibronectin_ng_ml",
+      "type": "number",
+      "unit": "ng/mL",
+      "label": "Fibronectine fœtale (ng/mL)",
+      "technical_bounds": {
+        "ng/mL": [
+          0,
+          5000
+        ]
+      },
+      "validity_days": 1
+    },
+    {
+      "id": "previous_spontaneous_preterm_birth_or_loss",
+      "type": "boolean",
+      "label": "Antécédent d'accouchement prématuré spontané (jusqu'à 34+0 SA) ou de perte de grossesse (à partir de 16+0 SA)",
+      "validity_days": null
+    },
+    {
+      "id": "previous_pprom_or_cervical_trauma",
+      "type": "boolean",
+      "label": "Antécédent de rupture prématurée des membranes lors d'une grossesse précédente ou de traumatisme cervical",
+      "validity_days": null
+    },
+    {
+      "id": "dilated_cervix_exposed_membranes",
+      "type": "boolean",
+      "label": "Col dilaté avec membranes exposées non rompues",
+      "validity_days": 1
+    },
+    {
+      "id": "intrauterine_infection_signs",
+      "type": "boolean",
+      "label": "Signes d'infection (appréciation clinique)",
+      "validity_days": 1
+    },
+    {
+      "id": "uterine_contractions",
+      "type": "boolean",
+      "label": "Contractions utérines",
+      "validity_days": 1
+    },
+    {
+      "id": "erythromycin_contraindicated",
+      "type": "boolean",
+      "label": "Érythromycine contre-indiquée ou mal tolérée",
+      "validity_days": null
+    },
+    {
+      "id": "nifedipine_contraindicated",
+      "type": "boolean",
+      "label": "Nifédipine contre-indiquée (vérification du médecin)",
+      "validity_days": null
+    },
+    {
+      "id": "planned_preterm_birth",
+      "type": "boolean",
+      "label": "Naissance prématurée programmée",
+      "validity_days": 7
+    },
+    {
+      "id": "planned_preterm_birth_within_24h",
+      "type": "boolean",
+      "label": "Naissance prématurée programmée dans les 24 heures",
+      "validity_days": 1
+    },
+    {
+      "id": "corticosteroid_courses_count",
+      "type": "integer",
+      "unit": "cures",
+      "label": "Nombre de cures de corticoïdes anténatals déjà reçues pendant cette grossesse",
+      "technical_bounds": {
+        "cures": [
+          0,
+          5
+        ]
+      },
+      "validity_days": null
+    },
+    {
+      "id": "days_since_last_corticosteroid_course",
+      "type": "integer",
+      "unit": "days",
+      "label": "Jours depuis la dernière cure de corticoïdes anténatals",
+      "technical_bounds": {
+        "days": [
+          0,
+          200
+        ]
+      },
+      "validity_days": 1
+    },
+    {
+      "id": "birth_within_48h_very_high_risk",
+      "type": "boolean",
+      "label": "Risque très élevé de naissance dans les 48 heures",
+      "validity_days": 1
+    },
+    {
+      "id": "breech_presentation",
+      "type": "boolean",
+      "label": "Présentation du siège",
+      "validity_days": 7
+    },
+    {
+      "id": "thyroid_dysfunction_risk",
+      "type": "boolean",
+      "label": "Facteur de risque de dysthyroïdie pendant la grossesse (ATA ; la liste du tableau de la guideline n'est pas transcrite dans la base : appréciation du médecin)",
+      "validity_days": null
+    },
+    {
+      "id": "known_thyroid_disease",
+      "type": "boolean",
+      "label": "Pathologie thyroïdienne connue",
+      "validity_days": null
+    },
+    {
+      "id": "levothyroxine_treatment",
+      "type": "boolean",
+      "label": "Traitement par lévothyroxine en cours",
+      "validity_days": 30
+    },
+    {
+      "id": "tsh_mu_l",
+      "type": "number",
+      "unit": "mU/L",
+      "label": "TSH (mU/L), dernier dosage",
+      "technical_bounds": {
+        "mU/L": [
+          0,
+          200
+        ]
+      },
+      "validity_days": 28
+    },
+    {
+      "id": "thyroid_status",
+      "type": "enum",
+      "values": [
+        "euthyroidie",
+        "hypothyroidie_franche",
+        "hypothyroidie_infraclinique",
+        "hypothyroxinemie_isolee",
+        "hyperthyroidie_franche",
+        "hyperthyroidie_infraclinique"
+      ],
+      "label": "Bilan thyroïdien interprété par le médecin selon les intervalles de référence (ATA, encadré 1 : franche = TSH élevée et FT4 basse ; infraclinique = TSH élevée et FT4 normale ; hypothyroxinémie isolée = FT4 basse et TSH normale ; hyperthyroïdie franche = TSH basse et FT4 et/ou (F)T3 élevées ; infraclinique = TSH basse, FT4 et (F)T3 normales)",
+      "validity_days": 28
+    },
+    {
+      "id": "thyroid_dx_first_trimester",
+      "type": "boolean",
+      "label": "Anomalie thyroïdienne diagnostiquée au premier trimestre (limite ajustable de quelques semaines au cas par cas selon l'ATA)",
+      "validity_days": null
+    },
+    {
+      "id": "thyroid_antibodies_positive",
+      "type": "boolean",
+      "label": "Anticorps anti-TPO et/ou anti-thyroglobuline positifs",
+      "validity_days": null
+    },
+    {
+      "id": "hyperthyroidism_cause",
+      "type": "enum",
+      "values": [
+        "basedow",
+        "nodule_autonome",
+        "thyrotoxicose_gestationnelle_transitoire",
+        "inconnue"
+      ],
+      "label": "Cause de l'hyperthyroïdie",
+      "validity_days": null
+    },
+    {
+      "id": "antithyroid_drug",
+      "type": "enum",
+      "values": [
+        "aucun",
+        "methimazole",
+        "ptu"
+      ],
+      "label": "Antithyroïdien de synthèse en cours (méthimazole/thiamazole ou propylthiouracile)",
+      "validity_days": 30
+    },
+    {
+      "id": "graves_history",
+      "type": "boolean",
+      "label": "Antécédent de maladie de Basedow",
+      "validity_days": null
+    },
+    {
+      "id": "trab_x_uln",
+      "type": "number",
+      "unit": "x LSN",
+      "label": "TRAb et/ou TSI, en multiple de la limite supérieure de la normale",
+      "technical_bounds": {
+        "x LSN": [
+          0,
+          100
+        ]
+      },
+      "validity_days": null
+    },
+    {
+      "id": "hyperthyroid_clinical_signs",
+      "type": "boolean",
+      "label": "Signes cliniques d'hyperthyroïdie",
+      "validity_days": 7
+    },
+    {
+      "id": "postpartum_thyroiditis_phase",
+      "type": "enum",
+      "values": [
+        "thyrotoxique",
+        "hypothyroidienne",
+        "normalisee"
+      ],
+      "label": "Thyroïdite du post-partum : phase (diagnostic du médecin)",
+      "validity_days": 30
+    },
+    {
+      "id": "iodine_deficiency_risk",
+      "type": "boolean",
+      "label": "Risque de carence iodée (région, régime restrictif ou malabsorption)",
+      "validity_days": null
+    },
+    {
+      "id": "uncomplicated_pregnancy",
+      "type": "boolean",
+      "label": "Grossesse sans complication (appréciation du médecin)",
+      "validity_days": 7
+    },
+    {
+      "id": "prelabour_rom_term",
+      "type": "boolean",
+      "label": "Rupture des membranes avant le travail à terme (à partir de 37+0 SA)",
+      "validity_days": 1
+    },
+    {
+      "id": "gbs_positive_pregnancy",
+      "type": "boolean",
+      "label": "Test streptocoque B positif à un moment de la grossesse actuelle (prélèvement vaginal ou ECBU)",
+      "validity_days": null
+    },
+    {
+      "id": "induction_planned",
+      "type": "boolean",
+      "label": "Déclenchement du travail envisagé ou décidé",
+      "validity_days": 7
+    },
+    {
+      "id": "bishop_score",
+      "type": "integer",
+      "unit": "points",
+      "label": "Score de Bishop",
+      "technical_bounds": {
+        "points": [
+          0,
+          13
+        ]
+      },
+      "validity_days": 1
+    },
+    {
+      "id": "previous_caesarean",
+      "type": "boolean",
+      "label": "Antécédent de césarienne (utérus cicatriciel)",
+      "validity_days": null
+    },
+    {
+      "id": "membranes_ruptured",
+      "type": "boolean",
+      "label": "Membranes rompues",
+      "validity_days": 1
+    },
+    {
+      "id": "fetal_evaluation_normal",
+      "type": "boolean",
+      "label": "Évaluation fœtale initiale normale (RCF et/ou échographie), sans pathologie sous-jacente suspectée",
+      "validity_days": 1
+    },
+    {
+      "id": "placental_abruption",
+      "type": "boolean",
+      "label": "Hématome rétroplacentaire (suspecté ou confirmé)",
+      "validity_days": 1
+    },
+    {
+      "id": "maternal_sepsis",
+      "type": "boolean",
+      "label": "Sepsis maternel (diagnostic du médecin)",
+      "validity_days": 1
+    },
+    {
+      "id": "maternal_vital_risk",
+      "type": "boolean",
+      "label": "Situation à risque vital maternel",
+      "validity_days": 1
+    },
+    {
+      "id": "stillbirth_history",
+      "type": "boolean",
+      "label": "Antécédent de mort fœtale",
+      "validity_days": null
+    },
+    {
+      "id": "stillbirth_history_cause",
+      "type": "enum",
+      "values": [
+        "inexpliquee",
+        "vasculaire",
+        "sapl",
+        "autre"
+      ],
+      "label": "Cause de la mort fœtale antérieure (inexpliquée, origine vasculaire, syndrome des antiphospholipides, autre)",
+      "validity_days": null
+    },
+    {
+      "id": "twin_single_fetal_death",
+      "type": "boolean",
+      "label": "Grossesse gémellaire : mort fœtale d'un des jumeaux, l'autre vivant",
+      "validity_days": 7
+    },
+    {
+      "id": "twin_chorionicity",
+      "type": "enum",
+      "values": [
+        "bichoriale",
+        "monochoriale_biamniotique",
+        "monochoriale_monoamniotique"
+      ],
+      "label": "Chorionicité de la grossesse gémellaire",
+      "validity_days": null
+    },
+    {
+      "id": "previous_oasis",
+      "type": "boolean",
+      "label": "Antécédent de lésion obstétricale du sphincter anal (LOSA, déchirure du 3e ou 4e degré)",
+      "validity_days": null
+    },
+    {
+      "id": "oasis_sequelae",
+      "type": "boolean",
+      "label": "Antécédent de LOSA symptomatique (incontinence, douleur) ou anomalie à l'échographie endoanale et/ou à la manométrie",
+      "validity_days": null
+    },
+    {
+      "id": "fgm_type3",
+      "type": "boolean",
+      "label": "Mutilation sexuelle féminine de type III (infibulation)",
+      "validity_days": null
+    },
+    {
+      "id": "crohn_disease",
+      "type": "boolean",
+      "label": "Maladie de Crohn",
+      "validity_days": null
+    },
+    {
+      "id": "perianal_lesion",
+      "type": "enum",
+      "values": [
+        "aucune",
+        "symptomatique",
+        "guerie"
+      ],
+      "label": "Lésion périanale (fissure, fistule anorectale ou recto-vaginale) : aucune, symptomatique, guérie (avec ou sans chirurgie)",
+      "validity_days": null
+    },
+    {
+      "id": "instrumental_vaginal_birth",
+      "type": "boolean",
+      "label": "Naissance avec forceps, spatules ou ventouse (envisagée ou réalisée)",
+      "validity_days": 1
+    },
+    {
+      "id": "vaginal_birth_current",
+      "type": "boolean",
+      "label": "Accouchement par voie vaginale (naissance récente)",
+      "validity_days": 2
+    },
+    {
+      "id": "perineal_tear_degree",
+      "type": "enum",
+      "values": [
+        "aucune",
+        "1",
+        "2",
+        "3a",
+        "3b",
+        "3c",
+        "4"
+      ],
+      "label": "Lésion périnéale après l'accouchement (classification NICE/RCOG : 1 = peau ; 2 = muscles du périnée ; 3a = moins de 50 % du sphincter externe ; 3b = plus de 50 % ; 3c = sphincter interne ; 4 = muqueuse anale ; épisiotomie suturée comme un 2e degré)",
+      "validity_days": 2
+    },
+    {
+      "id": "cs_request_perineal_protection",
+      "type": "boolean",
+      "label": "Demande de césarienne programmée pour protéger le périnée (incontinence, prolapsus, sexualité)",
+      "validity_days": 30
+    },
+    {
+      "id": "rhd_negative",
+      "type": "boolean",
+      "label": "Rhésus D (RH1) négatif",
+      "validity_days": null
+    },
+    {
+      "id": "rhd_sensitised",
+      "type": "boolean",
+      "label": "Allo-immunisation anti-D (RH1) connue",
+      "validity_days": null
+    },
+    {
+      "id": "anti_d_28_given",
+      "type": "boolean",
+      "label": "Prophylaxie anti-D systématique de 28 SA réalisée",
+      "validity_days": null
+    },
+    {
+      "id": "rh_sensitising_event",
+      "type": "enum",
+      "values": [
+        "metrorragies",
+        "fausse_couche_ivg_grossesse_arretee",
+        "grossesse_extra_uterine"
+      ],
+      "label": "Situation à risque d'allo-immunisation (métrorragies, dont hémorragie anténatale ; fausse couche, IVG ou grossesse arrêtée ; grossesse extra-utérine)",
+      "validity_days": 3
+    },
+    {
+      "id": "medical_or_surgical_management",
+      "type": "boolean",
+      "label": "Traitement médical ou chirurgical de la fausse couche ou de la grossesse extra-utérine",
+      "validity_days": 3
+    },
+    {
+      "id": "heavy_or_recurrent_bleeding",
+      "type": "boolean",
+      "label": "Saignement abondant ou récidivant",
+      "validity_days": 3
+    },
+    {
+      "id": "rai_positive",
+      "type": "boolean",
+      "label": "Recherche d'agglutinines irrégulières (RAI) positive",
+      "validity_days": 30
+    },
+    {
+      "id": "twin_pregnancy",
+      "type": "boolean",
+      "label": "Grossesse gémellaire",
+      "validity_days": null
+    },
+    {
+      "id": "twin_efw_discordance_pct",
+      "type": "number",
+      "unit": "%",
+      "label": "Discordance d'estimation de poids fœtal entre jumeaux (%)",
+      "technical_bounds": {
+        "%": [
+          0,
+          100
+        ]
+      },
+      "validity_days": 14
+    },
+    {
+      "id": "twin_smaller_efw_percentile",
+      "type": "number",
+      "unit": "percentile",
+      "label": "Percentile d'estimation de poids du plus petit jumeau",
+      "technical_bounds": {
+        "percentile": [
+          0,
+          100
+        ]
+      },
+      "validity_days": 14
+    },
+    {
+      "id": "ttts_quintero_stage",
+      "type": "enum",
+      "values": [
+        "I",
+        "II",
+        "III",
+        "IV",
+        "V"
+      ],
+      "label": "Syndrome transfuseur-transfusé : stade de Quintero (ISUOG, tableau 1)",
+      "validity_days": 7
+    },
+    {
+      "id": "mc_af_discordance",
+      "type": "boolean",
+      "label": "Grossesse monochoriale : discordance de liquide amniotique sans critère de STT",
+      "validity_days": 7
+    },
+    {
+      "id": "taps_suspected",
+      "type": "boolean",
+      "label": "Séquence anémie-polyglobulie (TAPS) suspectée : Doppler de l'artère cérébrale moyenne discordant",
+      "validity_days": 7
+    },
+    {
+      "id": "twin_discordant_anomaly",
+      "type": "boolean",
+      "label": "Grossesse gémellaire discordante pour une anomalie fœtale",
+      "validity_days": null
+    },
+    {
+      "id": "twin_crl_discordance_pct",
+      "type": "number",
+      "unit": "%",
+      "label": "Discordance de longueur cranio-caudale entre jumeaux (%)",
+      "technical_bounds": {
+        "%": [
+          0,
+          100
+        ]
+      },
+      "validity_days": 14
+    },
+    {
+      "id": "twin_nt_discordance_pct",
+      "type": "number",
+      "unit": "%",
+      "label": "Discordance de clarté nucale entre jumeaux (%)",
+      "technical_bounds": {
+        "%": [
+          0,
+          100
+        ]
+      },
+      "validity_days": 14
+    },
+    {
+      "id": "hours_since_unprotected_sex",
+      "type": "integer",
+      "unit": "hours",
+      "label": "Délai depuis le rapport sexuel non protégé ou l'échec de la contraception (heures)",
+      "technical_bounds": {
+        "hours": [
+          0,
+          720
+        ]
+      },
+      "validity_days": 1
+    },
+    {
+      "id": "iud_insertion_planned",
+      "type": "boolean",
+      "label": "Pose d'un DIU envisagée",
+      "validity_days": 30
+    },
+    {
+      "id": "severe_valvular_disease",
+      "type": "boolean",
+      "label": "Valvulopathie sévère",
+      "validity_days": null
+    },
+    {
+      "id": "iud_complication",
+      "type": "enum",
+      "values": [
+        "perforation_suspectee",
+        "grossesse",
+        "metrorragies_persistantes_ou_douleurs",
+        "actinomyces_asymptomatique"
+      ],
+      "label": "Situation sous DIU (perforation suspectée ; grossesse ; métrorragies persistantes ou associées à des douleurs pelviennes ; organismes Actinomyces-like au frottis chez une femme asymptomatique)",
+      "validity_days": 7
+    },
+    {
+      "id": "hormonal_contraception_initiation",
+      "type": "boolean",
+      "label": "Début d'une contraception hormonale envisagé",
+      "validity_days": 30
+    },
+    {
+      "id": "migraine_new_or_worse_on_coc",
+      "type": "boolean",
+      "label": "Migraine apparue ou aggravée sous contraception œstroprogestative",
+      "validity_days": 30
+    },
+    {
+      "id": "menstrual_migraine_pill_free",
+      "type": "boolean",
+      "label": "Migraine menstruelle survenant pendant l'intervalle libre sous œstroprogestatif",
+      "validity_days": 30
+    },
+    {
+      "id": "abortion_method",
+      "type": "enum",
+      "values": [
+        "medicamenteuse",
+        "chirurgicale"
+      ],
+      "label": "Interruption volontaire de grossesse envisagée : méthode choisie",
+      "validity_days": 14
+    },
+    {
+      "id": "incomplete_abortion",
+      "type": "boolean",
+      "label": "Avortement incomplet (spontané ou provoqué)",
+      "validity_days": 3
+    },
+    {
+      "id": "uterine_size_lt_14_weeks",
+      "type": "boolean",
+      "label": "Taille utérine inférieure à 14 semaines",
+      "validity_days": 3
+    },
+    {
+      "id": "missed_abortion",
+      "type": "boolean",
+      "label": "Grossesse arrêtée (rétention) diagnostiquée",
+      "validity_days": 7
+    },
+    {
+      "id": "septic_abortion",
+      "type": "boolean",
+      "label": "Avortement septique",
+      "validity_days": 7
+    },
+    {
+      "id": "heavy_menstrual_bleeding",
+      "type": "boolean",
+      "label": "Règles abondantes (ménorragies) ayant un retentissement pour la femme",
+      "validity_days": 90
+    },
+    {
+      "id": "hmb_related_symptoms",
+      "type": "boolean",
+      "label": "Symptômes associés aux règles abondantes : saignements intermenstruels persistants, douleur pelvienne ou signes de compression",
+      "validity_days": 90
+    },
+    {
+      "id": "hmb_finding",
+      "type": "enum",
+      "values": [
+        "aucune",
+        "myome_moins_3cm",
+        "myome_3cm_ou_plus",
+        "myome_sous_muqueux",
+        "adenomyose"
+      ],
+      "label": "Résultat du bilan des règles abondantes (aucune pathologie ; myome < 3 cm ne déformant pas la cavité ; myome ≥ 3 cm ; myome sous-muqueux ; adénomyose suspectée ou diagnostiquée)",
+      "validity_days": 180
+    },
+    {
+      "id": "fibroid_surgery_uae_not_option",
+      "type": "boolean",
+      "label": "Chirurgie et embolisation des myomes non adaptées, en échec ou refusées",
+      "validity_days": 180
+    },
+    {
+      "id": "liver_injury",
+      "type": "boolean",
+      "label": "Atteinte hépatique sous-jacente",
+      "validity_days": null
+    },
+    {
+      "id": "hmb_surgery_considered",
+      "type": "enum",
+      "values": [
+        "hysterectomie",
+        "ablation_endometre",
+        "myomectomie_ou_embolisation"
+      ],
+      "label": "Traitement chirurgical ou interventionnel envisagé pour des règles abondantes",
+      "validity_days": 90
+    },
+    {
+      "id": "gsm_symptoms",
+      "type": "boolean",
+      "label": "Symptômes génito-urinaires de la ménopause (sécheresse vaginale, dyspareunie, symptômes urinaires)",
+      "validity_days": 90
+    },
+    {
+      "id": "postmenopausal",
+      "type": "boolean",
+      "label": "Femme ménopausée",
+      "validity_days": null
+    },
+    {
+      "id": "breast_cancer_er_status",
+      "type": "enum",
+      "values": [
+        "positif",
+        "negatif"
+      ],
+      "label": "Récepteurs aux œstrogènes du cancer du sein",
+      "validity_days": null
+    },
+    {
+      "id": "aromatase_inhibitor_current",
+      "type": "boolean",
+      "label": "Inhibiteur de l'aromatase en cours (traitement adjuvant du cancer du sein)",
+      "validity_days": 90
+    },
+    {
+      "id": "urinary_incontinence",
+      "type": "boolean",
+      "label": "Incontinence urinaire",
+      "validity_days": 90
+    },
+    {
+      "id": "ui_type",
+      "type": "enum",
+      "values": [
+        "effort",
+        "mixte_effort",
+        "mixte_urgenturie",
+        "urgenturie"
+      ],
+      "label": "Type d'incontinence urinaire (effort ; mixte à prédominance d'effort ; mixte à prédominance d'urgenturie ; urgenturie / hyperactivité vésicale)",
+      "validity_days": 90
+    },
+    {
+      "id": "oab_medicine_considered",
+      "type": "boolean",
+      "label": "Traitement médicamenteux de l'hyperactivité vésicale envisagé",
+      "validity_days": 30
+    },
+    {
+      "id": "oab_refractory_detrusor_overactivity",
+      "type": "boolean",
+      "label": "Hyperactivité vésicale réfractaire (traitement non chirurgical et médicamenteux inefficace) avec hyperactivité détrusorienne à l'urodynamique",
+      "validity_days": 90
+    },
+    {
+      "id": "self_catheterisation_accepted",
+      "type": "boolean",
+      "label": "Accepte l'autosondage intermittent (ou une sonde à demeure temporaire) si une dysurie importante survient",
+      "validity_days": 90
+    },
+    {
+      "id": "sui_surgery_considered",
+      "type": "boolean",
+      "label": "Chirurgie de l'incontinence urinaire d'effort envisagée",
+      "validity_days": 90
+    },
+    {
+      "id": "urodynamics_criteria",
+      "type": "boolean",
+      "label": "Avant chirurgie d'effort : prédominance d'urgenturie ou type incertain, dysurie, prolapsus antérieur ou apical, ou antécédent de chirurgie de l'incontinence",
+      "validity_days": 90
+    },
+    {
+      "id": "pelvic_organ_prolapse",
+      "type": "boolean",
+      "label": "Prolapsus génital",
+      "validity_days": 180
+    },
+    {
+      "id": "pop_q_stage",
+      "type": "enum",
+      "values": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "label": "Stade POP-Q du prolapsus",
+      "validity_days": 180
+    },
+    {
+      "id": "prolapse_surgery_type",
+      "type": "enum",
+      "values": [
+        "uterin",
+        "voute",
+        "anterieur",
+        "posterieur"
+      ],
+      "label": "Chirurgie du prolapsus envisagée : compartiment",
+      "validity_days": 90
+    },
+    {
+      "id": "uterus_preservation_wished",
+      "type": "boolean",
+      "label": "Souhait de conserver l'utérus",
+      "validity_days": 180
+    },
+    {
+      "id": "mesh_complication_suspected",
+      "type": "boolean",
+      "label": "Symptômes évoquant une complication après chirurgie avec bandelette ou prothèse",
+      "validity_days": 30
+    },
+    {
+      "id": "mesh_exposure_small_isolated",
+      "type": "boolean",
+      "label": "Exposition vaginale unique de la prothèse inférieure à 1 cm², sans autre symptôme",
+      "validity_days": 30
+    },
+    {
+      "id": "maternity_discharge_planned",
+      "type": "boolean",
+      "label": "Sortie de maternité (ou départ de la sage-femme après un accouchement à domicile) prévue",
+      "validity_days": 3
+    },
+    {
+      "id": "pp_warning_sign",
+      "type": "enum",
+      "values": [
+        "saignement",
+        "infection",
+        "jambe_ou_dyspnee",
+        "douleur_thoracique",
+        "cephalee",
+        "sein_rouge_24h"
+      ],
+      "label": "Signe d'alerte du post-partum (saignement brutal, abondant ou qui augmente ; douleur, fièvre, frissons, pertes malodorantes ; jambe gonflée et douloureuse ou essoufflement ; douleur thoracique ; céphalée persistante ou sévère ; sein rouge et gonflé depuis plus de 24 h malgré les mesures simples)",
+      "validity_days": 2
+    },
+    {
+      "id": "perineal_wound_breakdown",
+      "type": "boolean",
+      "label": "Désunion de la plaie périnéale ou problème de cicatrisation persistant",
+      "validity_days": 7
+    },
+    {
+      "id": "postnatal_review_6_8_weeks",
+      "type": "boolean",
+      "label": "Consultation postnatale de 6 à 8 semaines",
+      "validity_days": 14
+    },
+    {
+      "id": "newborn_concern",
+      "type": "enum",
+      "values": [
+        "signe_de_gravite",
+        "absence_meconium_24h"
+      ],
+      "label": "Nouveau-né : signe de gravité (« red flag » NICE) ou absence d'émission de méconium à 24 h",
+      "validity_days": 1
+    },
+    {
+      "id": "lactation_suppression_needed",
+      "type": "boolean",
+      "label": "Allaitement non débuté ou arrêté, contre-indiqué, ou décès du bébé",
+      "validity_days": 14
+    },
+    {
+      "id": "whooley_positive",
+      "type": "boolean",
+      "label": "Réponse positive à l'une des deux questions de repérage de la dépression (humeur dépressive ou perte d'intérêt au cours du dernier mois)",
+      "validity_days": 30
+    },
+    {
+      "id": "gad2_score",
+      "type": "integer",
+      "unit": "points",
+      "label": "Score GAD-2 (anxiété)",
+      "technical_bounds": {
+        "points": [
+          0,
+          6
+        ]
+      },
+      "validity_days": 30
+    },
+    {
+      "id": "severe_mental_illness_history",
+      "type": "boolean",
+      "label": "Antécédent ou présence d'une maladie mentale sévère (y compris suivi spécialisé ou hospitalisation psychiatrique)",
+      "validity_days": null
+    },
+    {
+      "id": "family_history_severe_perinatal_mental_illness",
+      "type": "boolean",
+      "label": "Maladie mentale périnatale sévère chez une apparentée du premier degré (mère, sœur, fille)",
+      "validity_days": null
+    },
+    {
+      "id": "perinatal_mh_emergency",
+      "type": "enum",
+      "values": [
+        "psychose_post_partum",
+        "risque_suicidaire"
+      ],
+      "label": "Urgence psychiatrique périnatale : symptômes d'apparition brutale évoquant une psychose du post-partum ; risque d'auto-agression ou suicidaire",
+      "validity_days": 2
+    },
+    {
+      "id": "psychotropic_drug",
+      "type": "enum",
+      "values": [
+        "antidepresseur",
+        "antipsychotique",
+        "lithium",
+        "valproate",
+        "carbamazepine",
+        "lamotrigine",
+        "benzodiazepine"
+      ],
+      "label": "Psychotrope en cours ou envisagé (antidépresseur tricyclique, ISRS ou IRSN ; antipsychotique ; lithium ; valproate ; carbamazépine ; lamotrigine ; benzodiazépine)",
+      "validity_days": 30
+    },
+    {
+      "id": "perinatal_mh_diagnosis",
+      "type": "enum",
+      "values": [
+        "depression_legere_moderee",
+        "depression_moderee_severe",
+        "anxiete",
+        "tspt_accouchement",
+        "trouble_alimentaire",
+        "usage_substances",
+        "trouble_bipolaire_ou_psychose"
+      ],
+      "label": "Trouble psychique périnatal retenu par le médecin",
+      "validity_days": 30
+    },
+    {
+      "id": "hyperprolactinemia",
+      "type": "boolean",
+      "label": "Hyperprolactinémie (prolactine au-dessus de la limite supérieure de la normale)",
+      "validity_days": 90
+    },
+    {
+      "id": "hyperprolactinemia_symptomatic",
+      "type": "boolean",
+      "label": "Hyperprolactinémie symptomatique (galactorrhée, troubles du cycle, aménorrhée, infertilité, baisse de la libido)",
+      "validity_days": 90
+    },
+    {
+      "id": "prolactin_raising_drug",
+      "type": "boolean",
+      "label": "Médicament hyperprolactinémiant en cours (antipsychotique, autre)",
+      "validity_days": 30
+    },
+    {
+      "id": "prolactinoma",
+      "type": "enum",
+      "values": [
+        "micro",
+        "macro"
+      ],
+      "label": "Prolactinome (microadénome ou macroadénome)",
+      "validity_days": null
+    },
+    {
+      "id": "cabergoline_mg_week",
+      "type": "number",
+      "unit": "mg/week",
+      "label": "Dose hebdomadaire de cabergoline (mg)",
+      "technical_bounds": {
+        "mg/week": [
+          0,
+          20
+        ]
+      },
+      "validity_days": 180
+    },
+    {
+      "id": "pruritus_normal_skin",
+      "type": "boolean",
+      "label": "Prurit sur peau d'aspect normal pendant la grossesse",
+      "validity_days": 14
+    },
+    {
+      "id": "bile_acids_peak_umol_l",
+      "type": "number",
+      "unit": "µmol/L",
+      "label": "Acides biliaires totaux, pic (dosage aléatoire, µmol/L)",
+      "technical_bounds": {
+        "µmol/L": [
+          0,
+          1000
+        ]
+      },
+      "validity_days": 30
+    },
+    {
+      "id": "icp_diagnosed",
+      "type": "boolean",
+      "label": "Cholestase intrahépatique gravidique retenue",
+      "validity_days": 90
+    },
+    {
+      "id": "icp_history",
+      "type": "boolean",
+      "label": "Antécédent de cholestase intrahépatique gravidique",
+      "validity_days": null
+    },
+    {
+      "id": "cholestasis_on_combined_contraception",
+      "type": "boolean",
+      "label": "Antécédent de cholestase sous contraception œstroprogestative",
+      "validity_days": null
+    },
+    {
+      "id": "rpl_losses",
+      "type": "enum",
+      "values": [
+        "deux",
+        "trois_ou_plus"
+      ],
+      "label": "Pertes de grossesse répétées (ESHRE : au moins deux pertes de grossesse) : deux, ou trois ou plus",
+      "validity_days": null
+    },
+    {
+      "id": "rpl_finding",
+      "type": "enum",
+      "values": [
+        "sapl",
+        "thrombophilie_hereditaire",
+        "hypothyroidie_franche",
+        "hypothyroidie_infraclinique",
+        "auto_immunite_thyroidienne_euthyroidie",
+        "caryotype_anormal",
+        "malformation_uterine",
+        "insuffisance_cervicale",
+        "inexpliquee"
+      ],
+      "label": "Résultat du bilan des pertes de grossesse répétées (SAPL biologique, thrombophilie héréditaire, hypothyroïdie franche ou infraclinique, auto-immunité thyroïdienne en euthyroïdie, caryotype anormal, malformation utérine, insuffisance cervicale, inexpliquées)",
+      "validity_days": null
+    },
+    {
+      "id": "vaginal_bleeding_current_pregnancy",
+      "type": "boolean",
+      "label": "Saignements vaginaux dans la grossesse en cours",
+      "validity_days": 7
+    },
+    {
+      "id": "cmv_serostatus",
+      "type": "enum",
+      "values": [
+        "negatif",
+        "inconnu",
+        "immunite_ancienne",
+        "primo_infection"
+      ],
+      "label": "Statut sérologique CMV (négatif ; inconnu ; immunité ancienne ; primo-infection maternelle selon le logigramme du CNR)",
+      "validity_days": null
+    },
+    {
+      "id": "vzv_immunity",
+      "type": "enum",
+      "values": [
+        "immune",
+        "non_immune",
+        "incertain"
+      ],
+      "label": "Immunité contre la varicelle (antécédent de varicelle ou de zona, vaccination, ou sérologie IgG)",
+      "validity_days": null
+    },
+    {
+      "id": "vzv_significant_exposure",
+      "type": "boolean",
+      "label": "Contact significatif avec la varicelle ou le zona",
+      "validity_days": 14
+    },
+    {
+      "id": "antiviral_contraindicated",
+      "type": "boolean",
+      "label": "Contre-indication ou effets indésirables des antiviraux",
+      "validity_days": 30
+    },
+    {
+      "id": "chickenpox_current",
+      "type": "boolean",
+      "label": "Varicelle en cours",
+      "validity_days": 14
+    },
+    {
+      "id": "hours_since_rash_onset",
+      "type": "integer",
+      "unit": "hours",
+      "label": "Délai depuis le début de l'éruption (heures)",
+      "technical_bounds": {
+        "hours": [
+          0,
+          720
+        ]
+      },
+      "validity_days": 2
+    },
+    {
+      "id": "chickenpox_severe",
+      "type": "boolean",
+      "label": "Varicelle sévère (signes respiratoires, neurologiques, hémorragiques, éruption profuse, aggravation)",
+      "validity_days": 2
+    },
+    {
+      "id": "hsv_situation",
+      "type": "enum",
+      "values": [
+        "antecedent_herpes_genital",
+        "primo_ou_premier_episode",
+        "recurrence_symptomatique",
+        "forme_severe"
+      ],
+      "label": "Herpès génital pendant la grossesse : antécédent ; primo-infection ou premier épisode ; récurrence symptomatique ; forme sévère ou disséminée",
+      "validity_days": null
+    },
+    {
+      "id": "hsv_lesions_or_prodrome_at_labour",
+      "type": "boolean",
+      "label": "Lésions génitales d'herpès ou prodromes (douleur, brûlure vulvaire) au moment du travail",
+      "validity_days": 1
+    },
+    {
+      "id": "hsv_nongenital_lesions_only",
+      "type": "boolean",
+      "label": "Lésions d'herpès non génitales seulement (dos, cuisse, fesse)",
+      "validity_days": 1
+    },
+    {
+      "id": "fhr_baseline_bpm",
+      "type": "number",
+      "unit": "bpm",
+      "label": "Rythme cardiaque fœtal de base (battements/min)",
+      "technical_bounds": {
+        "bpm": [
+          40,
+          240
+        ]
+      },
+      "validity_days": 1
+    },
+    {
+      "id": "fhr_baseline_rise_20",
+      "type": "boolean",
+      "label": "Augmentation du rythme de base de 20 battements/min ou plus depuis le début du travail ou la revue précédente (il y a une heure)",
+      "validity_days": 1
+    },
+    {
+      "id": "contractions_per_10min",
+      "type": "number",
+      "unit": "/10 min",
+      "label": "Nombre de contractions en 10 minutes",
+      "technical_bounds": {
+        "/10 min": [
+          0,
+          15
+        ]
+      },
+      "validity_days": 1
+    },
+    {
+      "id": "uterine_hypertonus",
+      "type": "boolean",
+      "label": "Hypertonie utérine",
+      "validity_days": 1
+    },
+    {
+      "id": "ctg_variability_category",
+      "type": "enum",
+      "values": [
+        "blanc",
+        "ambre",
+        "rouge"
+      ],
+      "label": "Variabilité du RCF, catégorie NICE (blanc : 5 à 25 bpm ; ambre : < 5 bpm pendant 30 à 50 min ou > 25 bpm jusqu'à 10 min ; rouge : < 5 bpm plus de 50 min, > 25 bpm plus de 10 min, ou sinusoïdal)",
+      "validity_days": 1
+    },
+    {
+      "id": "ctg_deceleration_category",
+      "type": "enum",
+      "values": [
+        "blanc",
+        "ambre",
+        "rouge"
+      ],
+      "label": "Décélérations, catégorie NICE (blanc : absentes, précoces, ou variables sans caractère préoccupant ; ambre ou rouge : selon la durée et les caractères préoccupants des décélérations variables ou tardives)",
+      "validity_days": 1
+    },
+    {
+      "id": "second_stage_active",
+      "type": "boolean",
+      "label": "Phase active du deuxième stade du travail",
+      "validity_days": 1
+    },
+    {
+      "id": "prolonged_deceleration_3min",
+      "type": "boolean",
+      "label": "Bradycardie aiguë ou décélération prolongée unique de 3 minutes ou plus",
+      "validity_days": 1
+    },
+    {
+      "id": "intermittent_auscultation_concern",
+      "type": "boolean",
+      "label": "Auscultation intermittente : rythme augmenté de 20 bpm ou plus depuis le début du travail, ou décélération entendue",
+      "validity_days": 1
+    },
+    {
+      "id": "fertility_concern",
+      "type": "boolean",
+      "label": "Consultation pour difficulté à concevoir",
+      "validity_days": 90
+    },
+    {
+      "id": "ttc_duration_years",
+      "type": "number",
+      "unit": "years",
+      "label": "Durée des rapports réguliers non protégés sans grossesse (années)",
+      "technical_bounds": {
+        "years": [
+          0,
+          20
+        ]
+      },
+      "validity_days": 30
+    },
+    {
+      "id": "infertility_known_cause",
+      "type": "boolean",
+      "label": "Cause connue ou suspectée d'infertilité, ou antécédent favorisant, chez l'un des partenaires",
+      "validity_days": null
+    },
+    {
+      "id": "irregular_cycles",
+      "type": "boolean",
+      "label": "Cycles menstruels irréguliers ou prolongés",
+      "validity_days": 90
+    },
+    {
+      "id": "pelvic_comorbidity_known",
+      "type": "boolean",
+      "label": "Comorbidité pelvienne connue (infection génitale haute, grossesse extra-utérine, endométriose)",
+      "validity_days": null
+    },
+    {
+      "id": "semen_analysis_done",
+      "type": "boolean",
+      "label": "Spermogramme réalisé",
+      "validity_days": 180
+    },
+    {
+      "id": "sperm_concentration_m_ml",
+      "type": "number",
+      "unit": "M/mL",
+      "label": "Concentration des spermatozoïdes (millions/mL)",
+      "technical_bounds": {
+        "M/mL": [
+          0,
+          500
+        ]
+      },
+      "validity_days": 180
+    },
+    {
+      "id": "semen_volume_ml",
+      "type": "number",
+      "unit": "mL",
+      "label": "Volume de l'éjaculat (mL)",
+      "technical_bounds": {
+        "mL": [
+          0,
+          15
+        ]
+      },
+      "validity_days": 180
+    },
+    {
+      "id": "progressive_motility_pct",
+      "type": "number",
+      "unit": "%",
+      "label": "Mobilité progressive (%)",
+      "technical_bounds": {
+        "%": [
+          0,
+          100
+        ]
+      },
+      "validity_days": 180
+    },
+    {
+      "id": "normal_forms_pct",
+      "type": "number",
+      "unit": "%",
+      "label": "Formes typiques (%)",
+      "technical_bounds": {
+        "%": [
+          0,
+          100
+        ]
+      },
+      "validity_days": 180
+    },
+    {
+      "id": "azoospermia",
+      "type": "boolean",
+      "label": "Azoospermie",
+      "validity_days": 180
+    },
+    {
+      "id": "unexplained_infertility",
+      "type": "boolean",
+      "label": "Infertilité inexpliquée après bilan",
+      "validity_days": 180
+    },
+    {
+      "id": "mwho_class",
+      "type": "enum",
+      "values": [
+        "I",
+        "II",
+        "II-III",
+        "III",
+        "IV"
+      ],
+      "label": "Classe de risque mWHO 2.0 de la cardiopathie (ESC 2025)",
+      "validity_days": null
+    },
+    {
+      "id": "mechanical_heart_valve",
+      "type": "boolean",
+      "label": "Valve cardiaque mécanique",
+      "validity_days": null
+    },
+    {
+      "id": "anticoagulant_current",
+      "type": "enum",
+      "values": [
+        "avk",
+        "hbpm_curative",
+        "hnf_iv"
+      ],
+      "label": "Anticoagulation en cours (antivitamine K ; HBPM à dose curative ; héparine non fractionnée IV)",
+      "validity_days": 14
+    },
+    {
+      "id": "aortic_diameter_mm",
+      "type": "number",
+      "unit": "mm",
+      "label": "Diamètre aortique maximal (mm)",
+      "technical_bounds": {
+        "mm": [
+          15,
+          90
+        ]
+      },
+      "validity_days": 180
+    },
+    {
+      "id": "aortopathy",
+      "type": "boolean",
+      "label": "Aortopathie (dilatation aortique, maladie héréditaire de l'aorte, antécédent de dissection)",
+      "validity_days": null
+    },
+    {
+      "id": "aortic_dissection",
+      "type": "boolean",
+      "label": "Dissection aortique (aiguë, subaiguë ou chronique)",
+      "validity_days": null
+    },
+    {
+      "id": "peripartum_cardiomyopathy",
+      "type": "boolean",
+      "label": "Cardiomyopathie du péripartum",
+      "validity_days": null
+    },
+    {
+      "id": "lvef_pct",
+      "type": "number",
+      "unit": "%",
+      "label": "Fraction d'éjection ventriculaire gauche (%)",
+      "technical_bounds": {
+        "%": [
+          5,
+          85
+        ]
+      },
+      "validity_days": 90
+    },
+    {
+      "id": "nausea_vomiting_pregnancy",
+      "type": "boolean",
+      "label": "Nausées et vomissements de la grossesse",
+      "validity_days": 14
+    },
+    {
+      "id": "cannot_tolerate_oral_or_dehydrated",
+      "type": "boolean",
+      "label": "Intolérance prolongée des liquides par voie orale ou signes de déshydratation",
+      "validity_days": 2
+    },
+    {
+      "id": "suspected_macrosomia",
+      "type": "boolean",
+      "label": "Suspicion de macrosomie fœtale",
+      "validity_days": 14
+    },
+    {
+      "id": "shoulder_dystocia_current",
+      "type": "boolean",
+      "label": "Dystocie des épaules en cours ou survenue à l'accouchement",
+      "validity_days": 2
+    },
+    {
+      "id": "shoulder_dystocia_history",
+      "type": "boolean",
+      "label": "Antécédent de dystocie des épaules",
+      "validity_days": null
+    },
+    {
+      "id": "shoulder_dystocia_history_severe",
+      "type": "boolean",
+      "label": "Antécédent de dystocie des épaules avec complications néonatales ou maternelles sévères",
+      "validity_days": null
+    },
+    {
+      "id": "toxoplasma_status",
+      "type": "enum",
+      "values": [
+        "immune",
+        "non_immune",
+        "seroconversion"
+      ],
+      "label": "Statut sérologique vis-à-vis de la toxoplasmose (immunisée, non immunisée, séroconversion ou infection aiguë pendant la grossesse)",
+      "validity_days": 35
+    },
+    {
+      "id": "fetal_toxoplasmosis",
+      "type": "boolean",
+      "label": "Infection fœtale à toxoplasme confirmée",
+      "validity_days": 90
+    },
+    {
+      "id": "hiv_test_done_pregnancy",
+      "type": "boolean",
+      "label": "Dépistage du VIH réalisé pendant cette grossesse",
+      "validity_days": 280
+    },
+    {
+      "id": "hiv_positive",
+      "type": "boolean",
+      "label": "Infection par le VIH",
+      "validity_days": null
+    },
+    {
+      "id": "cd4_count",
+      "type": "number",
+      "unit": "cells/mm3",
+      "label": "Lymphocytes CD4 (cellules/mm3)",
+      "technical_bounds": {
+        "cells/mm3": [
+          0,
+          3000
+        ]
+      },
+      "validity_days": 180
+    },
+    {
+      "id": "infant_hiv_high_risk",
+      "type": "boolean",
+      "label": "Nouveau-né à haut risque d'acquisition du VIH (charge virale maternelle non contrôlée, diagnostic maternel tardif, etc.)",
+      "validity_days": 42
+    },
+    {
+      "id": "active_pushing_hours",
+      "type": "number",
+      "unit": "hours",
+      "label": "Durée des efforts expulsifs (heures)",
+      "technical_bounds": {
+        "hours": [
+          0,
+          10
+        ]
+      },
+      "validity_days": 1
+    },
+    {
+      "id": "epidural_in_place",
+      "type": "boolean",
+      "label": "Analgésie péridurale en place",
+      "validity_days": 1
+    },
+    {
+      "id": "mht_regimen",
+      "type": "enum",
+      "values": [
+        "continu_combine",
+        "sequentiel"
+      ],
+      "label": "Schéma du THM combiné (continu combiné ; séquentiel)",
+      "validity_days": 90
+    },
+    {
+      "id": "endometrial_thickness_mm",
+      "type": "number",
+      "unit": "mm",
+      "label": "Épaisseur de l'endomètre à l'échographie endovaginale (mm)",
+      "technical_bounds": {
+        "mm": [
+          0,
+          50
+        ]
+      },
+      "validity_days": 90
+    },
+    {
+      "id": "endometrial_cancer_risk_high",
+      "type": "boolean",
+      "label": "Un facteur de risque majeur ou deux mineurs de cancer de l'endomètre (IMS 2025)",
+      "validity_days": null
+    },
+    {
+      "id": "lynch_carrier",
+      "type": "boolean",
+      "label": "Porteuse d'une mutation constitutionnelle du syndrome de Lynch",
+      "validity_days": null
+    },
+    {
+      "id": "lynch_gene",
+      "type": "enum",
+      "values": [
+        "MLH1",
+        "MSH2",
+        "MSH6",
+        "PMS2"
+      ],
+      "label": "Gène muté (syndrome de Lynch)",
+      "validity_days": null
+    },
+    {
+      "id": "von_willebrand_disease",
+      "type": "boolean",
+      "label": "Maladie de Willebrand ou taux bas de facteur Willebrand",
+      "validity_days": null
+    },
+    {
+      "id": "vwf_activity_iu_ml",
+      "type": "number",
+      "unit": "IU/mL",
+      "label": "Activité du facteur Willebrand (UI/mL)",
+      "technical_bounds": {
+        "IU/mL": [
+          0,
+          5
+        ]
+      },
+      "validity_days": 7
+    },
+    {
+      "id": "wishes_to_conceive",
+      "type": "boolean",
+      "label": "Projet de grossesse",
+      "validity_days": 180
+    },
+    {
+      "id": "number_of_caesareans",
+      "type": "integer",
+      "unit": "count",
+      "label": "Nombre de césariennes antérieures",
+      "technical_bounds": {
+        "count": [
+          0,
+          10
+        ]
+      },
+      "validity_days": null
+    },
+    {
+      "id": "previous_vaginal_birth",
+      "type": "boolean",
+      "label": "Accouchement par voie vaginale antérieur",
+      "validity_days": null
+    },
+    {
+      "id": "third_stage_management",
+      "type": "enum",
+      "values": [
+        "active",
+        "physiologique"
+      ],
+      "label": "Conduite de la délivrance choisie (dirigée ; physiologique)",
+      "validity_days": 1
+    },
+    {
+      "id": "placenta_delivered",
+      "type": "boolean",
+      "label": "Placenta expulsé",
+      "validity_days": 1
+    },
+    {
+      "id": "minutes_since_birth",
+      "type": "integer",
+      "unit": "min",
+      "label": "Minutes écoulées depuis la naissance de l'enfant",
+      "technical_bounds": {
+        "min": [
+          0,
+          1440
+        ]
+      },
+      "validity_days": 1
+    },
+    {
+      "id": "excessive_bleeding_now",
+      "type": "boolean",
+      "label": "Saignement abondant en cours",
+      "validity_days": 1
+    },
+    {
+      "id": "dxa_category",
+      "type": "enum",
+      "values": [
+        "osteoporose",
+        "osteopenie",
+        "normale"
+      ],
+      "label": "Densitométrie (DXA, col fémoral ou rachis) : ostéoporose (T-score ≤ -2,5), ostéopénie, normale",
+      "validity_days": 730
+    },
+    {
+      "id": "prior_fragility_fracture",
+      "type": "boolean",
+      "label": "Antécédent de fracture de fragilité",
+      "validity_days": null
+    },
+    {
+      "id": "thalassaemia_tdt",
+      "type": "boolean",
+      "label": "Thalassémie dépendante des transfusions",
+      "validity_days": null
+    },
+    {
+      "id": "splenectomy",
+      "type": "boolean",
+      "label": "Splénectomie",
+      "validity_days": null
+    },
+    {
+      "id": "cystitis_complication_risk",
+      "type": "boolean",
+      "label": "Cystite à risque de complication (anomalie de l'arbre urinaire, insuffisance rénale sévère, immunodépression grave, âge ≥ 75 ans ou fragilité, etc.)",
+      "validity_days": 7
+    },
+    {
+      "id": "non_antibiotic_prevention_failed",
+      "type": "boolean",
+      "label": "Échec des mesures préventives non antibiotiques des cystites récidivantes",
+      "validity_days": 365
+    },
+    {
+      "id": "sterilisation_method_requested",
+      "type": "enum",
+      "values": [
+        "feminine",
+        "vasectomie"
+      ],
+      "label": "Stérilisation à visée contraceptive demandée (féminine ; vasectomie)",
+      "validity_days": 365
+    },
+    {
+      "id": "months_since_sterilisation_request",
+      "type": "integer",
+      "unit": "months",
+      "label": "Mois écoulés depuis la demande initiale de stérilisation",
+      "technical_bounds": {
+        "months": [
+          0,
+          120
+        ]
+      },
+      "validity_days": 30
+    },
+    {
+      "id": "sterilisation_written_confirmation",
+      "type": "boolean",
+      "label": "Confirmation écrite de la demande de stérilisation",
+      "validity_days": 365
+    },
+    {
+      "id": "labour_analgesia_requested",
+      "type": "enum",
+      "values": [
+        "peridurale",
+        "remifentanil_pca",
+        "opioide_im_iv",
+        "non_medicamenteuse"
+      ],
+      "label": "Analgésie demandée pendant le travail",
+      "validity_days": 1
+    },
+    {
+      "id": "breastfeeding",
+      "type": "boolean",
+      "label": "Allaitement maternel en cours",
+      "validity_days": 30
+    },
+    {
+      "id": "opioid_use_disorder",
+      "type": "boolean",
+      "label": "Trouble de l'usage des opioïdes",
+      "validity_days": null
+    },
+    {
+      "id": "premenstrual_syndrome",
+      "type": "boolean",
+      "label": "Syndrome prémenstruel (symptômes cycliques de phase lutéale)",
+      "validity_days": 180
+    },
+    {
+      "id": "pms_severe",
+      "type": "boolean",
+      "label": "Syndrome prémenstruel sévère (retentissement important)",
+      "validity_days": 180
+    },
+    {
+      "id": "symptom_diary_two_cycles",
+      "type": "boolean",
+      "label": "Calendrier prospectif des symptômes sur deux cycles réalisé",
+      "validity_days": 180
+    },
+    {
+      "id": "chronic_pelvic_pain",
+      "type": "boolean",
+      "label": "Douleur pelvienne chronique",
+      "validity_days": 180
+    },
+    {
+      "id": "pelvic_pain_cyclical",
+      "type": "boolean",
+      "label": "Douleur pelvienne variant nettement avec le cycle menstruel",
+      "validity_days": 180
+    },
+    {
+      "id": "acute_appendicitis",
+      "type": "boolean",
+      "label": "Appendicite aiguë",
+      "validity_days": 7
+    },
+    {
+      "id": "biliary_disease_type",
+      "type": "enum",
+      "values": [
+        "cholecystite_aigue",
+        "colique_biliaire",
+        "lithiase_voie_biliaire"
+      ],
+      "label": "Pathologie biliaire symptomatique (cholécystite aiguë ; colique biliaire ; lithiase de la voie biliaire principale)",
+      "validity_days": 14
+    },
+    {
+      "id": "uterine_fundus_above_umbilicus",
+      "type": "boolean",
+      "label": "Fond utérin au-dessus de l'ombilic",
+      "validity_days": 14
+    },
+    {
+      "id": "lichen_sclerosus_genital",
+      "type": "boolean",
+      "label": "Lichen scléreux génital",
+      "validity_days": null
+    },
+    {
+      "id": "patient_is_child",
+      "type": "boolean",
+      "label": "Patiente mineure (enfant ou adolescente)",
+      "validity_days": null
+    },
+    {
+      "id": "ls_topical_steroid_failure",
+      "type": "boolean",
+      "label": "Lichen scléreux résistant aux dermocorticoïdes puissants ou très puissants bien conduits",
+      "validity_days": 180
+    },
+    {
+      "id": "ls_introital_stenosis",
+      "type": "boolean",
+      "label": "Sténose introïtale persistante gênant la miction ou les rapports",
+      "validity_days": 180
+    },
+    {
+      "id": "intimate_partner_violence_disclosed",
+      "type": "boolean",
+      "label": "Violences conjugales ou intrafamiliales révélées",
+      "validity_days": 30
+    },
+    {
+      "id": "sexual_assault",
+      "type": "boolean",
+      "label": "Agression sexuelle",
+      "validity_days": 30
+    },
+    {
+      "id": "hpv_vaccinated",
+      "type": "boolean",
+      "label": "Vaccination HPV complète",
+      "validity_days": null
+    },
+    {
+      "id": "immunocompromised",
+      "type": "boolean",
+      "label": "Immunodépression (dont infection par le VIH)",
+      "validity_days": null
+    },
+    {
+      "id": "gonadotoxic_treatment_planned",
+      "type": "boolean",
+      "label": "Traitement gonadotoxique prévu (chimiothérapie, radiothérapie pelvienne, autre)",
+      "validity_days": 90
+    },
+    {
+      "id": "nutrition_counselling",
+      "type": "boolean",
+      "label": "Conseil nutritionnel et d'hygiène de vie demandé pendant la grossesse",
+      "validity_days": 280
+    },
+    {
+      "id": "low_dietary_calcium_intake",
+      "type": "boolean",
+      "label": "Apport calcique alimentaire faible",
+      "validity_days": 180
+    },
+    {
+      "id": "caffeine_mg_day",
+      "type": "number",
+      "unit": "mg/day",
+      "label": "Consommation de caféine (mg par jour)",
+      "technical_bounds": {
+        "mg/day": [
+          0,
+          2000
+        ]
+      },
+      "validity_days": 90
+    },
+    {
+      "id": "ppgl_suspected_or_known",
+      "type": "boolean",
+      "label": "Phéochromocytome ou paragangliome suspecté ou connu",
+      "validity_days": null
+    },
+    {
+      "id": "ppgl_biochemically_confirmed",
+      "type": "boolean",
+      "label": "Phéochromocytome ou paragangliome confirmé biologiquement (métanéphrines)",
+      "validity_days": null
+    },
+    {
+      "id": "pcos_anovulatory_infertility",
+      "type": "boolean",
+      "label": "SOPK avec infertilité par anovulation, sans autre facteur d'infertilité",
+      "validity_days": 180
+    },
+    {
+      "id": "oral_ovulation_induction_failed",
+      "type": "boolean",
+      "label": "Échec de l'induction orale de l'ovulation (létrozole ou citrate de clomifène)",
+      "validity_days": 180
+    },
+    {
+      "id": "hirsutism",
+      "type": "boolean",
+      "label": "Hirsutisme",
+      "validity_days": 180
+    },
+    {
+      "id": "endometrial_hyperplasia",
+      "type": "enum",
+      "values": [
+        "sans_atypie",
+        "atypique"
+      ],
+      "label": "Hyperplasie de l'endomètre (classification OMS 2014)",
+      "validity_days": 365
+    },
+    {
+      "id": "pelvic_exam_context",
+      "type": "enum",
+      "values": [
+        "suivi_asymptomatique",
+        "contraception_hormonale",
+        "pose_diu",
+        "urgence_saignement_douleur",
+        "leucorrhees_symptomes_vulvaires",
+        "incontinence_prolapsus",
+        "douleur_pelvienne_chronique",
+        "suspicion_endometriose",
+        "bilan_infertilite",
+        "masse_pelvienne",
+        "saignements_chroniques",
+        "grossesse_suivi",
+        "grossesse_t1_saignement_douleur",
+        "grossesse_t2t3_douleur",
+        "grossesse_perte_liquide",
+        "post_partum_6_8_semaines"
+      ],
+      "label": "Motif de consultation (pour l'indication de l'examen pelvien, CNGOF 2023)",
+      "validity_days": 1
+    },
+    {
+      "id": "cervical_cancer_figo_stage",
+      "type": "enum",
+      "values": [
+        "IA1",
+        "IA2",
+        "IB1",
+        "IB2",
+        "IB3",
+        "IIA1",
+        "IIA2",
+        "IIB",
+        "IIIA",
+        "IIIB",
+        "IIIC1",
+        "IIIC2",
+        "IVA",
+        "IVB"
+      ],
+      "label": "Cancer du col de l'utérus : stade FIGO 2018",
+      "validity_days": 90
+    },
+    {
+      "id": "cervical_cancer_lvsi",
+      "type": "boolean",
+      "label": "Cancer du col : emboles lymphovasculaires",
+      "validity_days": 90
+    },
+    {
+      "id": "cervical_cancer_low_risk_ib1",
+      "type": "boolean",
+      "label": "Cancer du col IB1 à bas risque (type histologique classique et invasion < 10 mm ou < 50 % du stroma)",
+      "validity_days": 90
+    },
+    {
+      "id": "fertility_sparing_wished",
+      "type": "boolean",
+      "label": "Souhait de préservation de la fertilité",
+      "validity_days": 180
+    },
+    {
+      "id": "mar_viral_infection",
+      "type": "enum",
+      "values": [
+        "vhb",
+        "vhc",
+        "vih",
+        "hpv",
+        "htlv"
+      ],
+      "label": "Infection virale chez au moins un partenaire avant AMP",
+      "validity_days": 365
+    },
+    {
+      "id": "mar_infected_partner",
+      "type": "enum",
+      "values": [
+        "femme",
+        "homme",
+        "les_deux"
+      ],
+      "label": "Partenaire porteur de l'infection virale (AMP)",
+      "validity_days": 365
+    },
+    {
+      "id": "perineal_prevention_counselling",
+      "type": "boolean",
+      "label": "Information prénatale sur la prévention périnéale demandée",
+      "validity_days": 280
+    },
+    {
+      "id": "turner_syndrome",
+      "type": "boolean",
+      "label": "Syndrome de Turner",
+      "validity_days": null
+    },
+    {
+      "id": "aortic_size_index",
+      "type": "number",
+      "unit": "cm/m2",
+      "label": "Index de taille aortique (ASI, cm/m2) – syndrome de Turner (adulte et adolescente ≥ 15 ans)",
+      "technical_bounds": {
+        "cm/m2": [
+          0.5,
+          5
+        ]
+      },
+      "validity_days": 730
+    },
+    {
+      "id": "turner_dissection_risk_factor",
+      "type": "boolean",
+      "label": "Autre facteur de risque de dissection aortique (bicuspidie, coarctation, HTA, croissance aortique rapide, antécédent de chirurgie ou de dissection aortique)",
+      "validity_days": null
+    },
+    {
+      "id": "pregnancy_or_art_planned",
+      "type": "boolean",
+      "label": "Projet de grossesse ou d'AMP",
+      "validity_days": 365
+    },
+    {
+      "id": "recurrent_implantation_failure",
+      "type": "boolean",
+      "label": "Échecs d'implantation répétés (ESHRE)",
+      "validity_days": 365
+    },
+    {
+      "id": "art_cycle_planned",
+      "type": "boolean",
+      "label": "Cycle de FIV/ICSI prévu",
+      "validity_days": 180
+    },
+    {
+      "id": "hysteroscopy_distension_medium",
+      "type": "enum",
+      "values": [
+        "hypotonique",
+        "isotonique"
+      ],
+      "label": "Milieu de distension en hystéroscopie opératoire",
+      "validity_days": 1
+    },
+    {
+      "id": "hysteroscopy_fluid_deficit_ml",
+      "type": "number",
+      "unit": "mL",
+      "label": "Déficit liquidien en cours d'hystéroscopie opératoire (mL)",
+      "technical_bounds": {
+        "mL": [
+          0,
+          10000
+        ]
+      },
+      "validity_days": 1
+    },
+    {
+      "id": "hysteroscopy_high_risk_patient",
+      "type": "boolean",
+      "label": "Patiente âgée ou avec comorbidité cardiovasculaire, rénale ou autre",
+      "validity_days": 1
+    },
+    {
+      "id": "endometriosis_rasrm_stage",
+      "type": "enum",
+      "values": [
+        "I-II",
+        "III-IV"
+      ],
+      "label": "Endométriose : stade rASRM",
+      "validity_days": null
+    },
+    {
+      "id": "surgical_antibioprophylaxis_planned",
+      "type": "boolean",
+      "label": "Antibioprophylaxie chirurgicale prévue (chirurgie gynécologique ou interventionnelle)",
+      "validity_days": 1
+    },
+    {
+      "id": "betalactam_allergy",
+      "type": "boolean",
+      "label": "Allergie aux bêtalactamines",
+      "validity_days": null
+    },
+    {
+      "id": "sexual_dysfunction_type",
+      "type": "enum",
+      "values": [
+        "dyspareunie_sgum",
+        "desir_excitation",
+        "douleur_penetration"
+      ],
+      "label": "Dysfonction sexuelle féminine (dyspareunie liée au SGUM ; trouble du désir ou de l'excitation ; douleur génito-pelvienne ou à la pénétration)",
+      "validity_days": 180
+    },
+    {
+      "id": "vulvodynia",
+      "type": "boolean",
+      "label": "Douleur vulvaire chronique sans cause identifiée (vulvodynie)",
+      "validity_days": 180
+    },
+    {
+      "id": "vulvodynia_localized_vestibule_refractory",
+      "type": "boolean",
+      "label": "Vulvodynie localisée au vestibule après échec des traitements non chirurgicaux",
+      "validity_days": 180
+    },
+    {
+      "id": "fibroid_suspicious_features",
+      "type": "boolean",
+      "label": "Myome d'aspect atypique (imagerie suspecte, croissance rapide) faisant suspecter un sarcome",
+      "validity_days": 90
+    },
+    {
+      "id": "unexpected_uterine_sarcoma",
+      "type": "boolean",
+      "label": "Sarcome utérin découvert de façon inattendue après myomectomie ou morcellement",
+      "validity_days": 90
+    },
+    {
+      "id": "pregnancy_imaging_modality",
+      "type": "enum",
+      "values": [
+        "echographie_irm",
+        "irradiante",
+        "gadolinium"
+      ],
+      "label": "Imagerie envisagée pendant la grossesse (échographie ou IRM ; radiographie, scanner ou médecine nucléaire ; IRM avec gadolinium)",
+      "validity_days": 7
+    },
+    {
+      "id": "nonobstetric_surgery",
+      "type": "enum",
+      "values": [
+        "necessaire",
+        "programmee"
+      ],
+      "label": "Chirurgie non obstétricale pendant la grossesse (médicalement nécessaire ; programmée de convenance)",
+      "validity_days": 14
+    },
+    {
+      "id": "fetus_viable",
+      "type": "boolean",
+      "label": "Fœtus considéré comme viable",
+      "validity_days": 14
+    },
+    {
+      "id": "carrier_screening_context",
+      "type": "boolean",
+      "label": "Projet de grossesse ou grossesse : discussion du dépistage des porteurs",
+      "validity_days": 280
+    },
+    {
+      "id": "carrier_status_found",
+      "type": "boolean",
+      "label": "Porteuse d'une maladie récessive identifiée au dépistage",
+      "validity_days": 365
+    },
+    {
+      "id": "consanguinity",
+      "type": "boolean",
+      "label": "Couple consanguin",
+      "validity_days": null
+    },
+    {
+      "id": "malaria_pregnancy",
+      "type": "enum",
+      "values": [
+        "falciparum_non_complique",
+        "grave",
+        "vivax_ovale"
+      ],
+      "label": "Paludisme pendant la grossesse (P. falciparum non compliqué ; grave ; P. vivax ou ovale)",
+      "validity_days": 14
+    },
+    {
+      "id": "placenta_previa",
+      "type": "enum",
+      "values": [
+        "majeur",
+        "mineur",
+        "posterieur_suspect"
+      ],
+      "label": "Placenta prævia (recouvrant ou marginal majeur ; mineur ; postérieur suspecté)",
+      "validity_days": 60
+    },
+    {
+      "id": "prior_uterine_surgery",
+      "type": "boolean",
+      "label": "Antécédent de chirurgie utérine (myomectomie, autre) en dehors de la césarienne",
+      "validity_days": null
+    },
+    {
+      "id": "vasa_previa_risk",
+      "type": "boolean",
+      "label": "Facteur de risque de vasa prævia ou vasa prævia déjà identifiée",
+      "validity_days": 90
+    },
+    {
+      "id": "third_trimester_scan_planned",
+      "type": "boolean",
+      "label": "Échographie du troisième trimestre prévue",
+      "validity_days": 30
+    },
+    {
+      "id": "fetal_anomaly_diagnosed",
+      "type": "boolean",
+      "label": "Anomalie fœtale diagnostiquée",
+      "validity_days": 90
+    },
+    {
+      "id": "termination_for_fetal_anomaly_decided",
+      "type": "boolean",
+      "label": "Interruption de grossesse pour anomalie fœtale décidée",
+      "validity_days": 30
+    },
+    {
+      "id": "fetal_anomaly_lethal",
+      "type": "boolean",
+      "label": "Anomalie fœtale incompatible avec la survie",
+      "validity_days": 90
+    },
+    {
+      "id": "adolescent_reproductive_visit",
+      "type": "boolean",
+      "label": "Consultation de santé reproductive d'une adolescente",
+      "validity_days": 30
+    },
+    {
+      "id": "prenatal_visit",
+      "type": "enum",
+      "values": [
+        "premiere",
+        "deuxieme",
+        "mois_4",
+        "mois_5",
+        "mois_6",
+        "mois_7",
+        "mois_8",
+        "mois_9"
+      ],
+      "label": "Consultation prénatale (1re, 2e, puis mois de grossesse selon le calendrier HAS)",
+      "validity_days": 7
+    },
+    {
+      "id": "labour_first_stage",
+      "type": "boolean",
+      "label": "Premier stade du travail en cours",
+      "validity_days": 1
+    },
+    {
+      "id": "cervical_dilatation_cm",
+      "type": "number",
+      "unit": "cm",
+      "label": "Dilatation cervicale (cm)",
+      "technical_bounds": {
+        "cm": [
+          0,
+          10
+        ]
+      },
+      "validity_days": 1
+    },
+    {
+      "id": "dilatation_gain_4h_cm",
+      "type": "number",
+      "unit": "cm",
+      "label": "Progression de la dilatation sur les 4 dernières heures (cm)",
+      "technical_bounds": {
+        "cm": [
+          0,
+          10
+        ]
+      },
+      "validity_days": 1
+    },
+    {
+      "id": "gyn_cancer_in_pregnancy",
+      "type": "boolean",
+      "label": "Cancer gynécologique diagnostiqué pendant la grossesse",
+      "validity_days": 280
+    },
+    {
+      "id": "chemotherapy_schedule",
+      "type": "enum",
+      "values": [
+        "aucune",
+        "hebdomadaire",
+        "toutes_3_semaines"
+      ],
+      "label": "Chimiothérapie prévue ou en cours pendant la grossesse (aucune ; hebdomadaire ; toutes les 3 semaines)",
+      "validity_days": 30
+    },
+    {
+      "id": "aya_ovarian_mass_suspicious",
+      "type": "boolean",
+      "label": "Masse ovarienne suspecte (tumeur non épithéliale possible) chez une adolescente ou une jeune adulte",
+      "validity_days": 60
+    },
+    {
+      "id": "ovarian_tumour_bilateral",
+      "type": "boolean",
+      "label": "Tumeur ovarienne bilatérale",
+      "validity_days": 60
+    },
+    {
+      "id": "gamete_donation_role",
+      "type": "enum",
+      "values": [
+        "donneuse_donneur",
+        "receveurs"
+      ],
+      "label": "Don de gamètes ou d'embryons : rôle (donneuse ou donneur ; couple ou personne receveuse)",
+      "validity_days": 365
+    },
+    {
+      "id": "pgt_mosaic_result",
+      "type": "enum",
+      "values": [
+        "bas_niveau",
+        "haut_niveau"
+      ],
+      "label": "Résultat de PGT-A compatible avec une mosaïque (bas niveau ; haut niveau)",
+      "validity_days": 365
+    },
+    {
+      "id": "tubal_disease_grade",
+      "type": "enum",
+      "values": [
+        "leger_modere",
+        "severe"
+      ],
+      "label": "Atteinte tubaire (Hull et Rutherford I-II ; III)",
+      "validity_days": 365
+    },
+    {
+      "id": "hydrosalpinx",
+      "type": "boolean",
+      "label": "Hydrosalpinx",
+      "validity_days": 365
+    },
+    {
+      "id": "proximal_tubal_obstruction",
+      "type": "boolean",
+      "label": "Obstruction tubaire proximale",
+      "validity_days": 365
+    },
+    {
+      "id": "maternal_cardiac_arrest",
+      "type": "boolean",
+      "label": "Arrêt cardiaque maternel",
+      "validity_days": 1
+    },
+    {
+      "id": "ovarian_cancer_history_treated",
+      "type": "boolean",
+      "label": "Antécédent de cancer épithélial de l'ovaire traité",
+      "validity_days": null
+    },
+    {
+      "id": "second_trimester_scan_planned",
+      "type": "boolean",
+      "label": "Échographie morphologique du deuxième trimestre prévue",
+      "validity_days": 30
+    },
+    {
+      "id": "endometriosis_imaging_stage",
+      "type": "enum",
+      "values": [
+        "premiere_intention",
+        "echo_negative_echec_traitement",
+        "bilan_preoperatoire",
+        "discordance_preoperatoire"
+      ],
+      "label": "Endométriose : étape du parcours d'imagerie (première intention ; échographie négative ou douteuse après échec du traitement médical ; bilan préopératoire ; discordance entre échographie, IRM et clinique)",
+      "validity_days": 180
+    },
+    {
+      "id": "fetal_cardiac_screening_planned",
+      "type": "boolean",
+      "label": "Dépistage cardiaque fœtal (échographie de routine) prévu",
+      "validity_days": 30
+    },
+    {
+      "id": "fetal_cardiac_anomaly_suspected",
+      "type": "boolean",
+      "label": "Anomalie cardiaque fœtale suspectée ou risque élevé de cardiopathie congénitale",
+      "validity_days": 60
+    },
+    {
+      "id": "fetal_atrial_width_mm",
+      "type": "number",
+      "unit": "mm",
+      "label": "Largeur de l'atrium du ventricule latéral fœtal (mm)",
+      "technical_bounds": {
+        "mm": [
+          0,
+          40
+        ]
+      },
+      "validity_days": 14
+    },
+    {
+      "id": "fetal_cns_anomaly_suspected",
+      "type": "boolean",
+      "label": "Anomalie cérébrale ou rachidienne fœtale suspectée au dépistage",
+      "validity_days": 30
+    },
+    {
+      "id": "gender_diverse_person",
+      "type": "boolean",
+      "label": "Personne transgenre ou de genre divers",
+      "validity_days": null
+    },
+    {
+      "id": "gender_affirming_testosterone",
+      "type": "boolean",
+      "label": "Traitement par testostérone d'affirmation de genre",
+      "validity_days": 180
+    },
+    {
+      "id": "gender_affirming_estrogen",
+      "type": "boolean",
+      "label": "Traitement par œstrogènes d'affirmation de genre",
+      "validity_days": 180
+    },
+    {
+      "id": "fertility_treatment_ongoing",
+      "type": "boolean",
+      "label": "Prise en charge en AMP ou bilan d'infertilité en cours",
+      "validity_days": 180
+    },
+    {
+      "id": "psychosocial_risk_identified",
+      "type": "boolean",
+      "label": "Risque de difficultés psychosociales identifié (outil de dépistage)",
+      "validity_days": 180
+    },
+    {
+      "id": "obstetric_fistula_repair_done",
+      "type": "boolean",
+      "label": "Réparation chirurgicale d'une fistule obstétricale urinaire simple",
+      "validity_days": 30
+    },
+    {
+      "id": "preeclampsia_severe",
+      "type": "boolean",
+      "label": "Prééclampsie sévère (définition NICE NG133 : HTA sévère résistante au traitement ou associée à céphalées, scotomes, nausées ou vomissements, douleur épigastrique, oligurie, aggravation biologique, retentissement fœtal)",
+      "validity_days": 2
+    },
+    {
+      "id": "preeclampsia_adverse_markers",
+      "type": "boolean",
+      "label": "Prééclampsie avec marqueurs défavorables (troubles de l'hémostase, dysfonction d'organe croissante, HTA non contrôlée, souffrance fœtale)",
+      "validity_days": 2
+    },
+    {
+      "id": "pulmonary_oedema",
+      "type": "boolean",
+      "label": "Œdème aigu du poumon",
+      "validity_days": 1
+    },
+    {
+      "id": "hellp_syndrome",
+      "type": "boolean",
+      "label": "Syndrome HELLP",
+      "validity_days": 7
+    },
+    {
+      "id": "preeclampsia_risk_high",
+      "type": "boolean",
+      "label": "Risque de prééclampsie justifiant l'aspirine (au moins un facteur de risque élevé ou deux modérés)",
+      "validity_days": 280
+    }
+  ]
+}

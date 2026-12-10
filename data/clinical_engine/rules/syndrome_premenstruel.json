@@ -1,0 +1,294 @@
+{
+  "_comment": "Règles du syndrome prémenstruel (RCOG GTG 48) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "GY-SPM-001",
+      "version": "1.0.0",
+      "title": "Syndrome prémenstruel : calendrier prospectif sur deux cycles ; COC à la drospirénone, ISRS ou TCC en première intention ; formes sévères : œstradiol percutané avec progestatif, analogues de la GnRH avec add-back ; chirurgie en dernier recours (RCOG 2016)",
+      "domain": "gynecologie",
+      "subdomain": "troubles du cycle",
+      "pathology_ids": [
+        "GY-03"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "premenstrual_syndrome"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 30,
+      "applicability": {
+        "all": [
+          {
+            "not": {
+              "all": [
+                {
+                  "var": "pregnant",
+                  "op": "known"
+                },
+                {
+                  "var": "pregnant",
+                  "op": "is_true"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "premenstrual_syndrome",
+            "op": "is_true"
+          },
+          {
+            "var": "pms_severe",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "premenstrual_syndrome",
+        "pms_severe"
+      ],
+      "optional_variables": [
+        "symptom_diary_two_cycles"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Syndrome prémenstruel : approche globale ; COC contenant de la drospirénone (en continu de préférence) en première intention ; ISRS en phase lutéale ou en continu (arrêt progressif, effets indésirables) ; TCC ; pas de progestatif seul ; DIU au lévonorgestrel seul inefficace ; spironolactone pour les symptômes physiques ; médecines complémentaires de preuve discordante ; ISRS à arrêter avant et pendant la grossesse.",
+        "quote_refs": [
+          "RCOG-GTG48-2016-R007",
+          "RCOG-GTG48-2016-R010",
+          "RCOG-GTG48-2016-R011",
+          "RCOG-GTG48-2016-R032",
+          "RCOG-GTG48-2016-R033",
+          "RCOG-GTG48-2016-R034",
+          "RCOG-GTG48-2016-R035",
+          "RCOG-GTG48-2016-R009",
+          "RCOG-GTG48-2016-R030",
+          "RCOG-GTG48-2016-R031",
+          "RCOG-GTG48-2016-R040",
+          "RCOG-GTG48-2016-R006",
+          "RCOG-GTG48-2016-R037"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "RCOG-GTG48-2016-R007",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG48-2016-R010",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG48-2016-R011",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG48-2016-R032",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG48-2016-R033",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG48-2016-R034",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG48-2016-R035",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG48-2016-R009",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG48-2016-R030",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG48-2016-R031",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG48-2016-R040",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG48-2016-R006",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG48-2016-R037",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG48-2016-R001",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG48-2016-R002",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG48-2016-R003",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG48-2016-R029",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG48-2016-R012",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG48-2016-R016",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG48-2016-R017",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG48-2016-R013",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG48-2016-R024",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG48-2016-R025",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG48-2016-R028",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG48-2016-R004",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG48-2016-R042",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG48-2016-R043",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG48-2016-R044",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG48-2016-R045",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Sévérité saisie par le médecin.",
+      "limitations": "RCOG Green-top 48 (2016) ; aucune RPC française dans la base ; aucune dose (la dose de danazol de R021 n'est pas reprise).",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "sévère",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "premenstrual_syndrome",
+              "value": true
+            },
+            {
+              "var": "pms_severe",
+              "value": true
+            },
+            {
+              "var": "symptom_diary_two_cycles",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "not": {
+              "all": [
+                {
+                  "var": "symptom_diary_two_cycles",
+                  "op": "known"
+                },
+                {
+                  "var": "symptom_diary_two_cycles",
+                  "op": "is_true"
+                }
+              ]
+            }
+          },
+          "message": "Calendrier prospectif des symptômes sur deux cycles avant tout traitement ; analogue de la GnRH pendant 3 mois pour confirmer le diagnostic si le calendrier est non concluant.",
+          "quote_refs": [
+            "RCOG-GTG48-2016-R001",
+            "RCOG-GTG48-2016-R002",
+            "RCOG-GTG48-2016-R003",
+            "RCOG-GTG48-2016-R029"
+          ]
+        },
+        {
+          "when": {
+            "var": "pms_severe",
+            "op": "is_true"
+          },
+          "message": "Forme sévère : TCC systématiquement envisagée, ISRS en première intention ; œstradiol percutané avec progestatif cyclique (progestérone micronisée) ou DIU au lévonorgestrel, contraception non hormonale ; analogues de la GnRH réservés aux formes les plus sévères, add-back au-delà de 6 mois et densitométrie annuelle ; avis gynécologique après échec ; hystérectomie avec annexectomie après échec médical et test par analogue, puis THM.",
+          "quote_refs": [
+            "RCOG-GTG48-2016-R009",
+            "RCOG-GTG48-2016-R032",
+            "RCOG-GTG48-2016-R012",
+            "RCOG-GTG48-2016-R016",
+            "RCOG-GTG48-2016-R017",
+            "RCOG-GTG48-2016-R013",
+            "RCOG-GTG48-2016-R024",
+            "RCOG-GTG48-2016-R025",
+            "RCOG-GTG48-2016-R028",
+            "RCOG-GTG48-2016-R004",
+            "RCOG-GTG48-2016-R042",
+            "RCOG-GTG48-2016-R043",
+            "RCOG-GTG48-2016-R044",
+            "RCOG-GTG48-2016-R045"
+          ]
+        },
+        {
+          "when": {
+            "var": "pms_severe",
+            "op": "is_false"
+          },
+          "message": "Forme non sévère : mesures simples (COC à la drospirénone, ISRS en phase lutéale, TCC) ; avis gynécologique si échec.",
+          "quote_refs": [
+            "RCOG-GTG48-2016-R010",
+            "RCOG-GTG48-2016-R033",
+            "RCOG-GTG48-2016-R004"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "7cce7144dbf9ca2e4043255f0bc82abd6a120c33cb36436c0e8c162fb62a4b1a",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 53 à 57)"
+    }
+  ]
+}

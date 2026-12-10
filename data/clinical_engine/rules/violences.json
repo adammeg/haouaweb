@@ -1,0 +1,338 @@
+{
+  "_comment": "Règles des violences conjugales et sexuelles (OMS 2013) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "GY-VIOL-001",
+      "version": "1.0.0",
+      "title": "Violences conjugales révélées : soutien de première ligne (écoute sans jugement, sécurité, ressources), consultation en privé et confidentielle ; pas de dépistage universel ; pendant la grossesse, accompagnement renforcé ; pas de signalement obligatoire à la police (OMS 2013)",
+      "domain": "gynecologie",
+      "subdomain": "violences",
+      "pathology_ids": [
+        "OB-38"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "intimate_partner_violence_disclosed"
+      ],
+      "kind": "alert",
+      "severity": "high",
+      "priority": 70,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "intimate_partner_violence_disclosed",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "intimate_partner_violence_disclosed"
+      ],
+      "optional_variables": [
+        "pregnant"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "alert",
+        "message": "Violences révélées : soutien immédiat de première ligne (sans jugement, aide pratique, écoute sans pression, information sur les ressources juridiques et autres, sécurité de la femme et des enfants, soutien social) ; consultation en privé, confidentialité et ses limites expliquées ; troubles psychiques associés : prise en charge ; TCC ou EMDR si besoin ; enfants exposés : intervention psychothérapeutique ; signalement aux autorités proposé si la femme le souhaite ; maltraitance d'enfant ou danger vital : signalement selon la loi.",
+        "quote_refs": [
+          "WHO-IPV-SV-2013-R01",
+          "WHO-IPV-SV-2013-R05",
+          "WHO-IPV-SV-2013-R06",
+          "WHO-IPV-SV-2013-R09",
+          "WHO-IPV-SV-2013-R37",
+          "WHO-IPV-SV-2013-R38",
+          "WHO-IPV-SV-2013-R02",
+          "WHO-IPV-SV-2013-R03"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "WHO-IPV-SV-2013-R01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-IPV-SV-2013-R05",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-IPV-SV-2013-R06",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-IPV-SV-2013-R09",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-IPV-SV-2013-R37",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-IPV-SV-2013-R38",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-IPV-SV-2013-R02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-IPV-SV-2013-R03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-IPV-SV-2013-R08",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Révélation saisie par le médecin ; le cadre légal du signalement relève du droit national.",
+      "limitations": "OMS 2013 (violences conjugales et sexuelles) ; aucune recommandation française dans la base ; cadre légal français du signalement non encodé.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "enceinte",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "intimate_partner_violence_disclosed",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "pregnant",
+                "op": "known"
+              },
+              {
+                "var": "pregnant",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Grossesse : accompagnement d'autonomisation de courte à moyenne durée et soutien, avec un volet sécurité, par des intervenants formés.",
+          "quote_refs": [
+            "WHO-IPV-SV-2013-R08"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "393c768406424304c4d1006a797626c8a22a226aa82937393739cbc38189a30e",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 58 à 60 et leurs posologies)"
+    },
+    {
+      "rule_id": "GY-AGRSEX-001",
+      "version": "1.0.0",
+      "title": "Agression sexuelle : soutien, examen complet ; contraception d'urgence jusqu'à 5 jours ; prophylaxie VIH si dans les 72 h ; prophylaxie des IST ; vaccination contre l'hépatite B ; suivi psychologique (OMS 2013)",
+      "domain": "gynecologie",
+      "subdomain": "violences",
+      "pathology_ids": [
+        "OB-38",
+        "GY-31"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "sexual_assault"
+      ],
+      "kind": "alert",
+      "severity": "critical",
+      "priority": 90,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "sexual_assault",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "sexual_assault"
+      ],
+      "optional_variables": [
+        "hours_since_unprotected_sex"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "alert",
+        "message": "Agression sexuelle : soutien de première ligne ; anamnèse complète (délai, type d'agression) et examen de la tête aux pieds, organes génitaux compris ; contraception d'urgence jusqu'à 5 jours (lévonorgestrel, sinon DIU au cuivre) ; au-delà ou grossesse issue du viol : IVG proposée selon la loi ; prophylaxie de Chlamydia, gonocoque, Trichomonas et syphilis selon les recommandations nationales ; vaccination contre l'hépatite B sans immunoglobulines (sérologie avant) ; informations écrites ; pas de débriefing psychologique ; attente vigilante 1 à 3 mois, TCC ou EMDR si stress post-traumatique ou incapacité.",
+        "quote_refs": [
+          "WHO-IPV-SV-2013-R10",
+          "WHO-IPV-SV-2013-R11",
+          "WHO-IPV-SV-2013-R12",
+          "WHO-IPV-SV-2013-R13",
+          "WHO-IPV-SV-2013-R14",
+          "WHO-IPV-SV-2013-R19",
+          "WHO-IPV-SV-2013-R20",
+          "WHO-IPV-SV-2013-R22",
+          "WHO-IPV-SV-2013-R23",
+          "WHO-IPV-SV-2013-R25",
+          "WHO-IPV-SV-2013-R26",
+          "WHO-IPV-SV-2013-R29"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "WHO-IPV-SV-2013-R10",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-IPV-SV-2013-R11",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-IPV-SV-2013-R12",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-IPV-SV-2013-R13",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-IPV-SV-2013-R14",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-IPV-SV-2013-R19",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-IPV-SV-2013-R20",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-IPV-SV-2013-R22",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-IPV-SV-2013-R23",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-IPV-SV-2013-R25",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-IPV-SV-2013-R26",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-IPV-SV-2013-R29",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-IPV-SV-2013-R15",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-IPV-SV-2013-R16",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-IPV-SV-2013-R17",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-IPV-SV-2013-R18",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Délai en heures depuis l'agression (variable commune avec la contraception d'urgence) ; seuil de 72 h inclus.",
+      "limitations": "OMS 2013 ; schémas de prophylaxie VIH et des IST selon les recommandations nationales (non encodés) ; la contraception d'urgence relève aussi de GY-CU-001.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "48 h",
+          "observations": [
+            {
+              "var": "sexual_assault",
+              "value": true
+            },
+            {
+              "var": "hours_since_unprotected_sex",
+              "value": 48
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "hours_since_unprotected_sex",
+                "op": "known"
+              },
+              {
+                "var": "hours_since_unprotected_sex",
+                "op": "<=",
+                "value": 72,
+                "unit": "hours",
+                "anchor": "within 72 hours of a sexual assault"
+              }
+            ]
+          },
+          "message": "Dans les 72 heures : prophylaxie post-exposition au VIH à discuter (décision partagée, risque, limites) et à débuter le plus tôt possible, dépistage et conseil, suivi, observance.",
+          "quote_refs": [
+            "WHO-IPV-SV-2013-R15",
+            "WHO-IPV-SV-2013-R16",
+            "WHO-IPV-SV-2013-R17",
+            "WHO-IPV-SV-2013-R18"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "hours_since_unprotected_sex",
+                "op": "known"
+              },
+              {
+                "var": "hours_since_unprotected_sex",
+                "op": ">",
+                "value": 72,
+                "unit": "hours",
+                "anchor": "within 72 hours of a sexual assault"
+              }
+            ]
+          },
+          "message": "Au-delà de 72 heures : pas de prophylaxie VIH selon ce délai ; contraception d'urgence encore possible jusqu'à 5 jours.",
+          "quote_refs": [
+            "WHO-IPV-SV-2013-R15",
+            "WHO-IPV-SV-2013-R12"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "171e84fda2cdb9fbadc7c501e6afdd530b255f8fc81bae9c12a19175d490b1c0",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 58 à 60 et leurs posologies)"
+    }
+  ]
+}

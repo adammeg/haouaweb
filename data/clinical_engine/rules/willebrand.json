@@ -1,0 +1,265 @@
+{
+  "_comment": "Règles de la maladie de Willebrand (ASH 2021) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "OB-VWD-001",
+      "version": "1.0.0",
+      "title": "Maladie de Willebrand et accouchement : cible d'activité du facteur Willebrand de 0,50 à 1,50 UI/mL pour l'anesthésie neuraxiale ; acide tranexamique dans le post-partum (ASH 2021)",
+      "domain": "obstetrique",
+      "subdomain": "hémostase",
+      "pathology_ids": [
+        "OB-30"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "von_willebrand_disease",
+        "vwf_activity_iu_ml"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 60,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "von_willebrand_disease",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "von_willebrand_disease"
+      ],
+      "optional_variables": [
+        "vwf_activity_iu_ml"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Maladie de Willebrand pendant la grossesse : plan d'accouchement avec l'équipe d'hémostase ; anesthésie neuraxiale possible si l'activité du facteur Willebrand est dans la cible (0,50 à 1,50 UI/mL plutôt qu'au-delà de 1,50) ; acide tranexamique dans le post-partum (type 1 ou taux bas, possiblement types 2 et 3).",
+        "quote_refs": [
+          "ASH-VWD-2021-R7",
+          "ASH-VWD-2021-R8"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ASH-VWD-2021-R7",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ASH-VWD-2021-R8",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Activité du facteur Willebrand en UI/mL ; cible incluse.",
+      "limitations": "ASH/ISTH/NHF/WFH 2021 ; recommandations conditionnelles à faible niveau de preuve ; prise en charge avec le centre de traitement de l'hémophilie ; aucune dose.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "0,3",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "von_willebrand_disease",
+              "value": true
+            },
+            {
+              "var": "vwf_activity_iu_ml",
+              "value": 0.3
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "vwf_activity_iu_ml",
+                "op": "known"
+              },
+              {
+                "var": "vwf_activity_iu_ml",
+                "op": "<",
+                "value": 0.5,
+                "unit": "IU/mL",
+                "anchor": "0.50 to 1.50 IU/mL"
+              }
+            ]
+          },
+          "message": "Activité < 0,50 UI/mL : sous la cible pour l'anesthésie neuraxiale ; avis du centre d'hémostase.",
+          "quote_refs": [
+            "ASH-VWD-2021-R7"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "vwf_activity_iu_ml",
+                "op": "known"
+              },
+              {
+                "var": "vwf_activity_iu_ml",
+                "op": ">=",
+                "value": 0.5,
+                "unit": "IU/mL",
+                "anchor": "0.50 to 1.50 IU/mL"
+              }
+            ]
+          },
+          "message": "Activité ≥ 0,50 UI/mL : dans la cible (0,50 à 1,50) pour l'anesthésie neuraxiale si elle est jugée adaptée ; pas besoin de viser au-delà de 1,50.",
+          "quote_refs": [
+            "ASH-VWD-2021-R7"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "bc970a4f617c235dbdaa4123670c95b73b894a2af0a25d9c61bbab1841f6741f",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 43 à 45)"
+    },
+    {
+      "rule_id": "GY-VWD-HMB-001",
+      "version": "1.0.0",
+      "title": "Maladie de Willebrand et règles abondantes : contraception hormonale (combinée ou DIU au lévonorgestrel) ou acide tranexamique plutôt que desmopressine ; acide tranexamique si projet de grossesse (ASH 2021)",
+      "domain": "gynecologie",
+      "subdomain": "saignements utérins",
+      "pathology_ids": [
+        "OB-30",
+        "GY-01"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "von_willebrand_disease",
+        "heavy_menstrual_bleeding"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "von_willebrand_disease",
+            "op": "is_true"
+          },
+          {
+            "var": "heavy_menstrual_bleeding",
+            "op": "is_true"
+          },
+          {
+            "var": "wishes_to_conceive",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "von_willebrand_disease",
+        "heavy_menstrual_bleeding",
+        "wishes_to_conceive"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Maladie de Willebrand avec règles abondantes : traitement adapté au projet de grossesse ; desmopressine non préférée ; recherche d'un trouble de la coagulation devant des règles abondantes depuis les premières règles avec antécédents évocateurs.",
+        "quote_refs": [
+          "ASH-VWD-2021-R6a",
+          "ASH-VWD-2021-R6b",
+          "NICE-NG88-2026-1.2.7"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ASH-VWD-2021-R6a",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ASH-VWD-2021-R6b",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.2.7",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Projet de grossesse saisi par le médecin.",
+      "limitations": "ASH/ISTH/NHF/WFH 2021 ; recommandations conditionnelles à faible niveau de preuve ; prise en charge avec le centre de traitement de l'hémophilie ; aucune dose.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "projet",
+          "observations": [
+            {
+              "var": "von_willebrand_disease",
+              "value": true
+            },
+            {
+              "var": "heavy_menstrual_bleeding",
+              "value": true
+            },
+            {
+              "var": "wishes_to_conceive",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "wishes_to_conceive",
+            "op": "is_true"
+          },
+          "message": "Projet de grossesse : acide tranexamique plutôt que desmopressine.",
+          "quote_refs": [
+            "ASH-VWD-2021-R6b"
+          ]
+        },
+        {
+          "when": {
+            "var": "wishes_to_conceive",
+            "op": "is_false"
+          },
+          "message": "Pas de projet de grossesse : contraception hormonale combinée, DIU au lévonorgestrel ou acide tranexamique plutôt que desmopressine.",
+          "quote_refs": [
+            "ASH-VWD-2021-R6a"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "7dab70c4b63c74721a95f993ddc1ba688fa1d9d5e3d4a4872c3c6025197cc9bb",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 43 à 45)"
+    }
+  ]
+}

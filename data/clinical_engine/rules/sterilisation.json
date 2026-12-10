@@ -1,0 +1,245 @@
+{
+  "_comment": "Règles de la stérilisation à visée contraceptive (HAS 2013) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "GY-STERIL-001",
+      "version": "1.0.0",
+      "title": "Stérilisation à visée contraceptive : information complète, délai de réflexion de 4 mois après la demande initiale, confirmation écrite ; vasectomie efficace après 8 à 16 semaines (spermogramme), stérilisation féminine immédiatement (HAS 2013)",
+      "domain": "gynecologie",
+      "subdomain": "contraception",
+      "pathology_ids": [
+        "GY-28"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "sterilisation_method_requested",
+        "months_since_sterilisation_request"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 35,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "sterilisation_method_requested",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "sterilisation_method_requested"
+      ],
+      "optional_variables": [
+        "months_since_sterilisation_request",
+        "sterilisation_written_confirmation"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Demande de stérilisation : discuter les motifs ; volonté libre, motivée et délibérée (seul le consentement de l'intéressé(e) est recueilli) ; informer sur les alternatives, les techniques, l'irréversibilité, les risques et le regret possible ; rechercher les situations à précautions (âge, enfants, IVG, contraceptions antérieures) ; accompagnement si besoin ; remettre le livret d'information et une attestation de consultation ; orienter si le médecin ne pratique pas l'acte ; méthode permanente et irréversible, sans protection contre les IST.",
+        "quote_refs": [
+          "HAS-STERILISATION-2013-R001",
+          "HAS-STERILISATION-2013-R002",
+          "HAS-STERILISATION-2013-R003",
+          "HAS-STERILISATION-2013-R004",
+          "HAS-STERILISATION-2013-R005",
+          "HAS-STERILISATION-2013-R006",
+          "HAS-STERILISATION-2013-R007",
+          "HAS-STERILISATION-2013-R011",
+          "HAS-STERILISATION-2013-R020"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "HAS-STERILISATION-2013-R001",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-STERILISATION-2013-R002",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-STERILISATION-2013-R003",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-STERILISATION-2013-R004",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-STERILISATION-2013-R005",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-STERILISATION-2013-R006",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-STERILISATION-2013-R007",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-STERILISATION-2013-R011",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-STERILISATION-2013-R020",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-STERILISATION-2013-R008",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-STERILISATION-2013-R009",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-STERILISATION-2013-R018",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-STERILISATION-2013-R010",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-STERILISATION-2013-R019",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-STERILISATION-2013-R025",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-STERILISATION-2013-R027",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-STERILISATION-2013-R021",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Délai compté en mois depuis la demande initiale ; seuil inclus.",
+      "limitations": "HAS 2013 (fiche mémo stérilisation à visée contraceptive) ; cadre légal français ; la méthode Essure, retirée du marché, n'est pas évoquée.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "2 mois",
+          "observations": [
+            {
+              "var": "sterilisation_method_requested",
+              "value": "feminine"
+            },
+            {
+              "var": "months_since_sterilisation_request",
+              "value": 2
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "months_since_sterilisation_request",
+                "op": "known"
+              },
+              {
+                "var": "months_since_sterilisation_request",
+                "op": "<",
+                "value": 4,
+                "unit": "months",
+                "anchor": "délai de réflexion de 4 mois"
+              }
+            ]
+          },
+          "message": "Moins de 4 mois depuis la demande initiale : délai de réflexion non écoulé, intervention à différer.",
+          "quote_refs": [
+            "HAS-STERILISATION-2013-R008"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "months_since_sterilisation_request",
+                "op": "known"
+              },
+              {
+                "var": "months_since_sterilisation_request",
+                "op": ">=",
+                "value": 4,
+                "unit": "months",
+                "anchor": "délai de réflexion de 4 mois"
+              },
+              {
+                "not": {
+                  "all": [
+                    {
+                      "var": "sterilisation_written_confirmation",
+                      "op": "known"
+                    },
+                    {
+                      "var": "sterilisation_written_confirmation",
+                      "op": "is_true"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "message": "Délai de 4 mois écoulé : confirmation écrite de la volonté à obtenir avant l'intervention.",
+          "quote_refs": [
+            "HAS-STERILISATION-2013-R008",
+            "HAS-STERILISATION-2013-R009"
+          ]
+        },
+        {
+          "when": {
+            "var": "sterilisation_method_requested",
+            "op": "in",
+            "values": [
+              "vasectomie"
+            ]
+          },
+          "message": "Vasectomie : efficace après 8 à 16 semaines et environ 20 éjaculations ; contraception complémentaire jusqu'au spermogramme confirmant l'azoospermie.",
+          "quote_refs": [
+            "HAS-STERILISATION-2013-R018",
+            "HAS-STERILISATION-2013-R010"
+          ]
+        },
+        {
+          "when": {
+            "var": "sterilisation_method_requested",
+            "op": "in",
+            "values": [
+              "feminine"
+            ]
+          },
+          "message": "Stérilisation féminine (ligature, électrocoagulation, anneaux ou clips, le plus souvent par cœlioscopie) : efficace immédiatement ; tout retard de règles doit faire consulter.",
+          "quote_refs": [
+            "HAS-STERILISATION-2013-R019",
+            "HAS-STERILISATION-2013-R025",
+            "HAS-STERILISATION-2013-R027",
+            "HAS-STERILISATION-2013-R021"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "d21e927ce79bf42c114a0f7ecc192f1bad470aca86239e9ad941b6139332fd5a",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 50 à 52 et leurs posologies)"
+    }
+  ]
+}

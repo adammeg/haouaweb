@@ -1,0 +1,147 @@
+{
+  "_comment": "Règle de la mosaïque chromosomique en PGT-A (ESHRE 2022) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "PM-PGT-MOSA-001",
+      "version": "1.0.0",
+      "title": "Embryon mosaïque au PGT-A : ne pas le considérer comme aneuploïde ; mosaïque de bas niveau, ne pas détruire, transfert possible en tenant compte de la morphologie, pas de nouvelle stimulation ; haut niveau, conseil génétique approfondi ; pas de nouvelle biopsie ; conseil sur le diagnostic prénatal si grossesse (ESHRE 2022)",
+      "domain": "pma",
+      "subdomain": "diagnostic préimplantatoire",
+      "pathology_ids": [
+        "PM-16"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "pgt_mosaic_result"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "pgt_mosaic_result",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pgt_mosaic_result"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Mosaïque au PGT-A : un embryon « mosaïque » n'est pas par définition aneuploïde ; la biopsie du trophectoderme ne reflète pas l'embryon entier ; politique du centre et limites expliquées en conseil génétique ; pas de nouvelle biopsie pour confirmer ; après une grossesse obtenue avec PGT, conseil sur le diagnostic prénatal.",
+        "quote_refs": [
+          "ESHRE-PGT-MOSAIC-2022-R05",
+          "ESHRE-PGT-MOSAIC-2022-R15",
+          "ESHRE-PGT-MOSAIC-2022-R08",
+          "ESHRE-PGT-MOSAIC-2022-R25",
+          "ESHRE-PGT-MOSAIC-2022-R29"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ESHRE-PGT-MOSAIC-2022-R05",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-PGT-MOSAIC-2022-R15",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-PGT-MOSAIC-2022-R08",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-PGT-MOSAIC-2022-R25",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-PGT-MOSAIC-2022-R29",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-PGT-MOSAIC-2022-R24",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-PGT-MOSAIC-2022-R22",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-PGT-MOSAIC-2022-R23",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-PGT-MOSAIC-2022-R26",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-PGT-MOSAIC-2022-R09",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Niveau de mosaïque saisi par le médecin.",
+      "limitations": "ESHRE 2022 (bonnes pratiques sur la mosaïque en PGT) ; cadre français du DPI (PGT-A non autorisé en routine en France) non encodé ; aucune dose.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "bas niveau",
+          "observations": [
+            {
+              "var": "pgt_mosaic_result",
+              "value": "bas_niveau"
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "pgt_mosaic_result",
+            "op": "in",
+            "values": [
+              "bas_niveau"
+            ]
+          },
+          "message": "Mosaïque de bas niveau : ne pas détruire l'embryon ; choix entre euploïdes et mosaïques de bas niveau en tenant compte de la morphologie ; pas de nouvelle stimulation si de tels embryons sont disponibles.",
+          "quote_refs": [
+            "ESHRE-PGT-MOSAIC-2022-R24",
+            "ESHRE-PGT-MOSAIC-2022-R22",
+            "ESHRE-PGT-MOSAIC-2022-R23"
+          ]
+        },
+        {
+          "when": {
+            "var": "pgt_mosaic_result",
+            "op": "in",
+            "values": [
+              "haut_niveau"
+            ]
+          },
+          "message": "Mosaïque de haut niveau : données insuffisantes pour une recommandation sur le transfert ; conseil génétique approfondi.",
+          "quote_refs": [
+            "ESHRE-PGT-MOSAIC-2022-R26",
+            "ESHRE-PGT-MOSAIC-2022-R09"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "76ab883f344e4b167eb5d6a2411f4d0b10fd335ddd7525838a12ebda42099343",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 89 à 91)"
+    }
+  ]
+}

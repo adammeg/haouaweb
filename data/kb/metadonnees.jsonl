@@ -1,0 +1,18 @@
+{"content": "Identifiant stable de la fiche (code de ce référentiel)", "example": "OB-20", "field": "pathology_id", "id": "META-01", "kind": "metadata_field", "page": 34}
+{"content": "Domaine clinique et section", "example": "Obstétrique / OB-D", "field": "domaine / sous_domaine", "id": "META-02", "kind": "metadata_field", "page": 34}
+{"content": "Acronyme normalisé de la société ou de l’organisme (voir glossaire)", "example": "CNGOF", "field": "societe_source", "id": "META-03", "kind": "metadata_field", "page": 34}
+{"content": "FR / TN / EU / INT / UK / US / CA", "example": "FR", "field": "portee", "id": "META-04", "kind": "metadata_field", "page": 34}
+{"content": "Source principale ou complémentaire", "example": "principale", "field": "role_source", "id": "META-05", "kind": "metadata_field", "page": 34}
+{"content": "RPC, RBP, guideline, consensus, position statement, practice bulletin, committee opinion, clinical consensus", "example": "RPC", "field": "type_document", "id": "META-06", "kind": "metadata_field", "page": 34}
+{"content": "Titre complet et exact du document", "example": "Diabète et grossesse", "field": "titre", "id": "META-07", "kind": "metadata_field", "page": 34}
+{"content": "Année de publication et numéro ou date de révision", "example": "2025 / v1", "field": "annee / version", "id": "META-08", "kind": "metadata_field", "page": 34}
+{"content": "en vigueur / remplacé / retiré / en révision", "example": "en vigueur", "field": "statut", "id": "META-09", "kind": "metadata_field", "page": 34}
+{"content": "Grade tel que publié par la société (GRADE, grade HAS A/B/C, ACOG strong/conditional…)", "example": "Grade B", "field": "niveau_de_preuve", "id": "META-10", "kind": "metadata_field", "page": 34}
+{"content": "fr / en", "example": "fr", "field": "langue", "id": "META-11", "kind": "metadata_field", "page": 34}
+{"content": "Lien vers le site officiel et DOI le cas échéant", "example": "https://…", "field": "url_officielle / doi", "id": "META-12", "kind": "metadata_field", "page": 34}
+{"content": "libre / CC / copyright / autorisation écrite obtenue", "example": "autorisation écrite", "field": "licence", "id": "META-13", "kind": "metadata_field", "page": 34}
+{"content": "Date du dernier contrôle de version et initiales du relecteur", "example": "2026-10-27 / SBK", "field": "date_verification / verifie_par", "id": "META-14", "kind": "metadata_field", "page": 34}
+{"content": "Empreinte (SHA-256) du fichier source ingéré", "example": "sha256:…", "field": "empreinte_source", "id": "META-15", "kind": "metadata_field", "page": 34}
+{"content": "Page, section ou numéro de recommandation d’où provient l’énoncé", "example": "p. 14, R7", "field": "localisation", "id": "META-16", "kind": "metadata_field", "page": 34}
+{"content": "Identifiants des sources en désaccord avec cette recommandation", "example": "ACOG PB 222", "field": "divergences", "id": "META-17", "kind": "metadata_field", "page": 34}
+{"content": "Contexte d’application : ressources disponibles, population, pays", "example": "adulte, grossesse, France", "field": "applicabilite", "id": "META-18", "kind": "metadata_field", "page": 34}

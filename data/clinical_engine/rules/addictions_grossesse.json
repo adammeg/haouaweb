@@ -1,0 +1,335 @@
+{
+  "_comment": "Règles du tabac et des opioïdes pendant la grossesse (HAS 2014, ACOG) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "OB-TABAC-001",
+      "version": "1.0.0",
+      "title": "Tabac pendant la grossesse ou l'allaitement : aide au sevrage dès la première consultation et tout au long de la grossesse, substituts nicotiniques (formes orales de préférence) moins nocifs que le tabac, varénicline et bupropion contre-indiqués ; prévention de la rechute après la naissance ; allaitement à maintenir (HAS 2014)",
+      "domain": "obstetrique",
+      "subdomain": "addictions",
+      "pathology_ids": [
+        "OB-06"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "smoker"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 45,
+      "applicability": {
+        "any": [
+          {
+            "all": [
+              {
+                "var": "pregnant",
+                "op": "known"
+              },
+              {
+                "var": "pregnant",
+                "op": "is_true"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "var": "breastfeeding",
+                "op": "known"
+              },
+              {
+                "var": "breastfeeding",
+                "op": "is_true"
+              }
+            ]
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "smoker",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "smoker"
+      ],
+      "optional_variables": [
+        "pregnant",
+        "breastfeeding"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Tabagisme : interroger sur le tabac antérieur à la grossesse, l'entourage puis la consommation actuelle, toutes formes (cigarette électronique comprise), sans culpabiliser ; informer des risques (dont tabagisme passif) ; rechercher les autres consommations (alcool, autres substances) ; arrêt immédiat recommandé, réduction accompagnée sous substituts possible ; CO expiré avec l'accord de la femme pour renforcer la motivation ; anxiété et dépression à prendre en charge.",
+        "quote_refs": [
+          "HAS-TABAC-2014-R070",
+          "HAS-TABAC-2014-R068",
+          "ACOG-CO-807-2020-R01",
+          "ACOG-CO-807-2020-R02",
+          "ACOG-CO-807-2020-R03",
+          "HAS-TABAC-2014-R031",
+          "HAS-TABAC-2014-R050",
+          "HAS-TABAC-2014-R008"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "HAS-TABAC-2014-R070",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-TABAC-2014-R068",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-807-2020-R01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-807-2020-R02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-807-2020-R03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-TABAC-2014-R031",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-TABAC-2014-R050",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-TABAC-2014-R008",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-TABAC-2014-R073",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-TABAC-2014-R074",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-TABAC-2014-R075",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-TABAC-2014-R076",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-TABAC-2014-R079",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-TABAC-2014-R077",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-TABAC-2014-R080",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-807-2020-R04",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-TABAC-2014-R084",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-TABAC-2014-R082",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-TABAC-2014-R083",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-807-2020-R05",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Statut tabagique saisi par le médecin.",
+      "limitations": "HAS 2014 (arrêt de la consommation de tabac) et ACOG CO 807 (2020) ; aucune dose de substitut dans les énoncés retenus (les énoncés de dosage de la HAS sont incomplets dans la base).",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "enceinte",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "smoker",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "pregnant",
+                "op": "known"
+              },
+              {
+                "var": "pregnant",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Grossesse : interventions soutenues d'aide au sevrage dès la première consultation et tout au long de la grossesse, arrêt le plus tôt possible, TCC si besoin ; substituts nicotiniques moins nocifs que le tabac, toutes formes possibles en privilégiant les formes orales, à dose efficace si la consommation persiste ; varénicline et bupropion contre-indiqués ; anticiper la rechute après la naissance.",
+          "quote_refs": [
+            "HAS-TABAC-2014-R073",
+            "HAS-TABAC-2014-R074",
+            "HAS-TABAC-2014-R075",
+            "HAS-TABAC-2014-R076",
+            "HAS-TABAC-2014-R079",
+            "HAS-TABAC-2014-R077",
+            "HAS-TABAC-2014-R080",
+            "ACOG-CO-807-2020-R04"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "breastfeeding",
+                "op": "known"
+              },
+              {
+                "var": "breastfeeding",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Allaitement : ne pas fumer, mais allaiter malgré le tabagisme et prolonger l'allaitement ; substituts nicotiniques possibles ; varénicline et bupropion non recommandés ; soutien du sevrage dans le post-partum.",
+          "quote_refs": [
+            "HAS-TABAC-2014-R084",
+            "HAS-TABAC-2014-R082",
+            "HAS-TABAC-2014-R083",
+            "ACOG-CO-807-2020-R05"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "046dba3e5f5d1ef7d03653e1701fb48a797072708afdd0bff9cbe0deac024c18",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 53 à 57)"
+    },
+    {
+      "rule_id": "OB-OPIOID-001",
+      "version": "1.0.0",
+      "title": "Trouble de l'usage des opioïdes pendant la grossesse : traitement agoniste opioïde plutôt que sevrage ; surveillance du nouveau-né (syndrome de sevrage néonatal) (ACOG 2017)",
+      "domain": "obstetrique",
+      "subdomain": "addictions",
+      "pathology_ids": [
+        "OB-06"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "opioid_use_disorder"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 55,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "opioid_use_disorder",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "opioid_use_disorder"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Trouble de l'usage des opioïdes pendant la grossesse : traitement agoniste opioïde recommandé, préférable au sevrage sous surveillance (rechutes fréquentes) ; suivi du nouveau-né par un pédiatre pour le syndrome de sevrage néonatal ; avant toute prescription d'opioïdes, vérifier l'indication et les antécédents ; la grossesse ne doit pas empêcher de traiter une douleur aiguë.",
+        "quote_refs": [
+          "ACOG-CO-711-2017-R05",
+          "ACOG-CO-711-2017-R06",
+          "ACOG-CO-711-2017-R08",
+          "ACOG-CO-711-2017-R10"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ACOG-CO-711-2017-R05",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-711-2017-R06",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-711-2017-R08",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-711-2017-R10",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Diagnostic saisi par le médecin ; certains énoncés ACOG CO 711 de la base sont mal extraits (colonnes mêlées) et ne sont pas cités.",
+      "limitations": "ACOG CO 711 (2017) ; aucune RPC française dans la base ; prise en charge avec une équipe d'addictologie ; aucune dose.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "TUO",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "opioid_use_disorder",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "cd78e25521b56013eafbaf61a73aa44782cf8d8a8542287c608432a487d12654",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 53 à 57)"
+    }
+  ]
+}

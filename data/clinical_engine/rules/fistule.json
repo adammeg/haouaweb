@@ -1,0 +1,76 @@
+{
+  "_comment": "Règle du sondage après réparation de fistule obstétricale (OMS 2018) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "GY-FISTULE-001",
+      "version": "1.0.0",
+      "title": "Après réparation d'une fistule obstétricale urinaire simple : sondage vésical de courte durée (7 à 10 jours) comme alternative à un sondage prolongé (OMS 2018)",
+      "domain": "gynecologie",
+      "subdomain": "fistules",
+      "pathology_ids": [
+        "GY-38"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "obstetric_fistula_repair_done"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 35,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "obstetric_fistula_repair_done",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "obstetric_fistula_repair_done"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Fistule obstétricale urinaire simple réparée : sondage vésical de courte durée (7 à 10 jours), alternative au sondage prolongé.",
+        "quote_refs": [
+          "WHO-FISTULA-CATHETER-2018-R1"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "WHO-FISTULA-CATHETER-2018-R1",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Durée citée sans être évaluée.",
+      "limitations": "OMS 2018 (durée du sondage après réparation d'une fistule) ; seule recommandation de la base sur ce thème ; aucune dose.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "réparée",
+          "observations": [
+            {
+              "var": "obstetric_fistula_repair_done",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "be87d405db818a357581707e518d9224f10ab3fd01e88e03c1aa51909e504b08",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 99 à 101)"
+    }
+  ]
+}

@@ -1,0 +1,336 @@
+{
+  "_comment": "Règles de l'imagerie et de la chirurgie non obstétricale pendant la grossesse (ACOG) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "OB-IMAG-001",
+      "version": "1.0.0",
+      "title": "Imagerie pendant la grossesse : échographie et IRM en première intention ; radiographie, scanner ou médecine nucléaire à ne pas refuser si nécessaires (doses très inférieures aux seuils de risque fœtal) ; gadolinium seulement si nettement utile ; allaitement poursuivi après gadolinium (ACOG 2017)",
+      "domain": "obstetrique",
+      "subdomain": "imagerie",
+      "pathology_ids": [
+        "OB-07"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "pregnancy_imaging_modality"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 30,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "pregnancy_imaging_modality",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "pregnancy_imaging_modality"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Imagerie pendant la grossesse : utiliser seulement si elle répond à une question clinique ; allaitement non interrompu après gadolinium.",
+        "quote_refs": [
+          "ACOG-CO-723-2017-R01",
+          "ACOG-CO-723-2017-R04"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ACOG-CO-723-2017-R01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-723-2017-R04",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-723-2017-R02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-723-2017-R03",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Modalité saisie par le médecin.",
+      "limitations": "ACOG Committee Opinions 723 (2017) et 775 (2019) ; aucune RPC française dans la base ; aucune dose.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "scanner",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "pregnancy_imaging_modality",
+              "value": "irradiante"
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "pregnancy_imaging_modality",
+            "op": "in",
+            "values": [
+              "echographie_irm"
+            ]
+          },
+          "message": "Échographie ou IRM : pas de risque associé, techniques de choix.",
+          "quote_refs": [
+            "ACOG-CO-723-2017-R01"
+          ]
+        },
+        {
+          "when": {
+            "var": "pregnancy_imaging_modality",
+            "op": "in",
+            "values": [
+              "irradiante"
+            ]
+          },
+          "message": "Radiographie, scanner ou médecine nucléaire : dose généralement très inférieure à celle associée à un risque fœtal ; ne pas refuser si l'examen est nécessaire.",
+          "quote_refs": [
+            "ACOG-CO-723-2017-R02"
+          ]
+        },
+        {
+          "when": {
+            "var": "pregnancy_imaging_modality",
+            "op": "in",
+            "values": [
+              "gadolinium"
+            ]
+          },
+          "message": "Gadolinium : à limiter, seulement s'il améliore nettement le diagnostic et le pronostic maternel ou fœtal.",
+          "quote_refs": [
+            "ACOG-CO-723-2017-R03"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "8339c3d6dbc52e4167b404fef98d005ffd6bcb0d556011ab81ecb801f3a6e550",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 80 à 82)"
+    },
+    {
+      "rule_id": "OB-CHIRNO-001",
+      "version": "1.0.0",
+      "title": "Chirurgie non obstétricale pendant la grossesse : ne jamais refuser ni retarder une chirurgie nécessaire ; chirurgie de convenance après l'accouchement ; prévention thromboembolique ; centre avec néonatologie ; surveillance du rythme cardiaque fœtal selon la viabilité (ACOG 2019)",
+      "domain": "obstetrique",
+      "subdomain": "chirurgie et grossesse",
+      "pathology_ids": [
+        "OB-07",
+        "OB-35"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "nonobstetric_surgery"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 55,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "nonobstetric_surgery",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "nonobstetric_surgery"
+      ],
+      "optional_variables": [
+        "fetus_viable"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Chirurgie non obstétricale pendant la grossesse : évaluation du risque thromboembolique et prophylaxie ; prévenir l'obstétricien référent ; établissement disposant de néonatologie et de pédiatrie ; obstétricien pouvant réaliser une césarienne disponible ; professionnel pouvant interpréter le RCF disponible.",
+        "quote_refs": [
+          "ACOG-CO-775-2019-R04",
+          "ACOG-CO-775-2019-R05",
+          "ACOG-CO-775-2019-R06",
+          "ACOG-CO-775-2019-R07"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ACOG-CO-775-2019-R04",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-775-2019-R05",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-775-2019-R06",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-775-2019-R07",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-775-2019-R02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-775-2019-R01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-775-2019-R03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-775-2019-R09",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-775-2019-R10",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-775-2019-R08",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Viabilité appréciée par le médecin.",
+      "limitations": "ACOG Committee Opinions 723 (2017) et 775 (2019) ; aucune RPC française dans la base ; aucune dose.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "nécessaire viable",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "nonobstetric_surgery",
+              "value": "necessaire"
+            },
+            {
+              "var": "fetus_viable",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "nonobstetric_surgery",
+            "op": "in",
+            "values": [
+              "programmee"
+            ]
+          },
+          "message": "Chirurgie de convenance : à reporter après l'accouchement.",
+          "quote_refs": [
+            "ACOG-CO-775-2019-R02"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "nonobstetric_surgery",
+                "op": "in",
+                "values": [
+                  "necessaire"
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "var": "fetus_viable",
+                    "op": "known"
+                  },
+                  {
+                    "var": "fetus_viable",
+                    "op": "is_true"
+                  }
+                ]
+              }
+            ]
+          },
+          "message": "Chirurgie nécessaire, fœtus viable : ne pas retarder ; corticothérapie anténatale à envisager ; enregistrement du RCF et des contractions avant et après l'intervention (peropératoire selon les conditions) ; surveillance d'une menace d'accouchement prématuré.",
+          "quote_refs": [
+            "ACOG-CO-775-2019-R01",
+            "ACOG-CO-775-2019-R03",
+            "ACOG-CO-775-2019-R09",
+            "ACOG-CO-775-2019-R10"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "nonobstetric_surgery",
+                "op": "in",
+                "values": [
+                  "necessaire"
+                ]
+              },
+              {
+                "var": "fetus_viable",
+                "op": "is_false"
+              }
+            ]
+          },
+          "message": "Chirurgie nécessaire, fœtus non viable : ne pas retarder ; rythme cardiaque fœtal au Doppler avant et après l'intervention.",
+          "quote_refs": [
+            "ACOG-CO-775-2019-R01",
+            "ACOG-CO-775-2019-R08"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "e98db5d0ea30c4d5884313954eef13ca3416470ed32154405367358647af15d1",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 80 à 82)"
+    }
+  ]
+}

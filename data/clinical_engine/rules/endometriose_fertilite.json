@@ -1,0 +1,231 @@
+{
+  "_comment": "Règle de l'endométriose et de l'infertilité (ESHRE 2022) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "PM-ENDO-FERT-001",
+      "version": "1.0.0",
+      "title": "Endométriose et infertilité : pas de suppression ovarienne pour améliorer la fertilité ; stade I-II, cœlioscopie opératoire ou IIU avec stimulation ; stade III-IV, IIU avec stimulation possible si trompes perméables, FIV selon les cas ; pas de chirurgie systématique avant FIV (ESHRE 2022)",
+      "domain": "pma",
+      "subdomain": "endométriose",
+      "pathology_ids": [
+        "PM-12",
+        "GY-16"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "endometriosis_confirmed",
+        "endometriosis_rasrm_stage"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "all": [
+          {
+            "not": {
+              "all": [
+                {
+                  "var": "pregnant",
+                  "op": "known"
+                },
+                {
+                  "var": "pregnant",
+                  "op": "is_true"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "endometriosis_confirmed",
+            "op": "is_true"
+          },
+          {
+            "all": [
+              {
+                "var": "wishes_to_conceive",
+                "op": "known"
+              },
+              {
+                "var": "wishes_to_conceive",
+                "op": "is_true"
+              }
+            ]
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "endometriosis_confirmed",
+        "wishes_to_conceive"
+      ],
+      "optional_variables": [
+        "endometriosis_rasrm_stage"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Endométriose et désir de grossesse : pas de suppression ovarienne, ni de traitement hormonal postopératoire dans le seul but de la fertilité, ni de pentoxifylline, d'anti-inflammatoires ou de létrozole hors induction ; décision chirurgicale selon la douleur, l'âge, les antécédents et la réserve ovarienne ; FIV si trompes altérées, facteur masculin, EFI bas ou échec ; pas d'agoniste prolongé ni de chirurgie systématique de l'endométriome avant FIV (chirurgie pour la douleur ou l'accès aux follicules) ; préservation de la fertilité à discuter si atteinte ovarienne étendue ; grossesse non conseillée dans le but de traiter l'endométriose.",
+        "quote_refs": [
+          "ESHRE-ENDO-2022-T13.1",
+          "ESHRE-ENDO-2022-T13.2",
+          "ESHRE-ENDO-2022-T13.4",
+          "ESHRE-ENDO-2022-T14.4",
+          "ESHRE-ENDO-2022-T15.3",
+          "ESHRE-ENDO-2022-T16.1",
+          "ESHRE-ENDO-2022-T17.2",
+          "ESHRE-ENDO-2022-T17.3",
+          "ESHRE-ENDO-2022-T17.4",
+          "ESHRE-ENDO-2022-T18.1",
+          "ESHRE-ENDO-2022-T19.1"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ESHRE-ENDO-2022-T13.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T13.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T13.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T14.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T15.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T16.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T17.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T17.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T17.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T18.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T19.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T14.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T15.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T17.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T15.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T14.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T14.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ENDO-2022-T21.5",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Stade rASRM saisi par le médecin.",
+      "limitations": "ESHRE 2022 (endométriose) ; complète les règles GY-ENDO-* déjà validées ; aucune dose.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "stade I-II",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "endometriosis_confirmed",
+              "value": true
+            },
+            {
+              "var": "wishes_to_conceive",
+              "value": true
+            },
+            {
+              "var": "endometriosis_rasrm_stage",
+              "value": "I-II"
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "endometriosis_rasrm_stage",
+            "op": "in",
+            "values": [
+              "I-II"
+            ]
+          },
+          "message": "Stade rASRM I-II : cœlioscopie opératoire possible (plus de grossesses évolutives) ; IIU avec stimulation plutôt qu'expectative ; pas de chirurgie systématique avant FIV.",
+          "quote_refs": [
+            "ESHRE-ENDO-2022-T14.1",
+            "ESHRE-ENDO-2022-T15.1",
+            "ESHRE-ENDO-2022-T17.1"
+          ]
+        },
+        {
+          "when": {
+            "var": "endometriosis_rasrm_stage",
+            "op": "in",
+            "values": [
+              "III-IV"
+            ]
+          },
+          "message": "Stade rASRM III-IV : IIU avec stimulation envisageable si trompes perméables (bénéfice incertain) ; endométriome : cœlioscopie possible pour une grossesse spontanée ; endométriose profonde : chirurgie selon les symptômes ; FIV sans augmentation de récidive.",
+          "quote_refs": [
+            "ESHRE-ENDO-2022-T15.2",
+            "ESHRE-ENDO-2022-T14.2",
+            "ESHRE-ENDO-2022-T14.3",
+            "ESHRE-ENDO-2022-T21.5"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "7e7c6481abe654e4d945de59a93f2a6744d9ef0a2c970c9b49d53956bd569a40",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 72 à 75)"
+    }
+  ]
+}

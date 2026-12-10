@@ -1,0 +1,1649 @@
+{
+  "_comment": "Règles thyroïde et grossesse (ATA 2026) ; mêmes principes (ancrage, signature).",
+  "rules": [
+    {
+      "rule_id": "OB-THY-DEP-001",
+      "version": "1.0.0",
+      "title": "Grossesse débutante avec facteur de risque de dysthyroïdie, sans pathologie thyroïdienne connue : TSH dès le test de grossesse positif (ATA 2026)",
+      "domain": "obstetrique",
+      "subdomain": "thyroïde",
+      "pathology_ids": [
+        "OB-23"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "thyroid_dysfunction_risk"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 28,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "thyroid_dysfunction_risk",
+            "op": "is_true"
+          },
+          {
+            "var": "known_thyroid_disease",
+            "op": "is_false"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "thyroid_dysfunction_risk"
+      ],
+      "optional_variables": [
+        "known_thyroid_disease"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Facteur de risque de dysthyroïdie : proposer un dosage de la TSH dès la positivité du test de grossesse ; interpréter selon un intervalle de référence propre au laboratoire et au trimestre (à défaut, 0,1-4,0 mU/L aux 1er et 2e trimestres) ; même technique de dosage pendant toute la grossesse.",
+        "quote_refs": [
+          "ATA-THYROID-PREG-2026-RT02-01",
+          "ATA-THYROID-PREG-2026-RT02-02",
+          "ATA-THYROID-PREG-2026-RT01-02",
+          "ATA-THYROID-PREG-2026-RT01-03",
+          "ATA-THYROID-PREG-2026-RT01-06"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT02-01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT02-02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT01-02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT01-03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT01-06",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Toute femme enceinte doit être évaluée cliniquement pour ces facteurs de risque (RT02-01) ; la liste n'est pas dans la base.",
+      "limitations": "ATA 2026 (thyroïde, préconception, grossesse et post-partum) ; décision du médecin ; aucune source française sur ce thème dans la base. Le moteur n'interprète pas le bilan : le statut thyroïdien est saisi par le médecin selon les intervalles de référence (encadré 1).",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "risque",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "thyroid_dysfunction_risk",
+              "value": true
+            },
+            {
+              "var": "known_thyroid_disease",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas de risque",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "thyroid_dysfunction_risk",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "85cfb9b839fcc8fa6c1ccc0187e2c1a96d612076c18c1a14c9ec842bad7b7ce0",
+      "review_note": "Validation du 09/12/2026 (thyroïde et grossesse, ATA 2026 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-THY-LT4-SUIVI-001",
+      "version": "1.0.0",
+      "title": "Lévothyroxine pendant la grossesse et le post-partum : TSH dès la confirmation, environ toutes les 4 semaines jusqu'à mi-grossesse, au moins une fois au 3e trimestre, 4 à 6 semaines après toute adaptation ; cible < 2,5 mU/L ; contrôle vers 6 semaines après l'accouchement (ATA 2026)",
+      "domain": "obstetrique",
+      "subdomain": "thyroïde",
+      "pathology_ids": [
+        "OB-23"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "levothyroxine_treatment",
+        "tsh_mu_l"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 35,
+      "applicability": {
+        "any": [
+          {
+            "var": "phase",
+            "op": "==",
+            "value": "antenatal"
+          },
+          {
+            "var": "phase",
+            "op": "==",
+            "value": "postnatal"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "levothyroxine_treatment",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "levothyroxine_treatment"
+      ],
+      "optional_variables": [
+        "tsh_mu_l"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Lévothyroxine : en monothérapie (ni LT3 ni extraits thyroïdiens) ; TSH dès la confirmation de la grossesse, environ toutes les 4 semaines pendant la première moitié, au moins une fois au 3e trimestre et 4 à 6 semaines après toute adaptation de dose ; infertilité ou fausses couches à répétition : cible 0,5-2,5 mU/L.",
+        "quote_refs": [
+          "ATA-THYROID-PREG-2026-RT02-03",
+          "ATA-THYROID-PREG-2026-RT09-03",
+          "ATA-THYROID-PREG-2026-RT10-05",
+          "ATA-THYROID-PREG-2026-RT04-03"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT02-03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT09-03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT10-05",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT04-03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT02-04",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT25-05",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Cible conditionnelle de la source (« may be targeted »). La dose de lévothyroxine n'est pas dans la source pour la grossesse : aucune posologie.",
+      "limitations": "ATA 2026 (thyroïde, préconception, grossesse et post-partum) ; décision du médecin ; aucune source française sur ce thème dans la base. Le moteur n'interprète pas le bilan : le statut thyroïdien est saisi par le médecin selon les intervalles de référence (encadré 1).",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "grossesse, TSH 3,1",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "levothyroxine_treatment",
+              "value": true
+            },
+            {
+              "var": "tsh_mu_l",
+              "value": 3.1
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "sans lévothyroxine",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "levothyroxine_treatment",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "phase",
+            "op": "==",
+            "value": "postnatal"
+          },
+          "message": "Post-partum : bilan thyroïdien vers 6 semaines après l'accouchement ou après toute adaptation ; si la lévothyroxine a été débutée pendant la grossesse pour une hypothyroïdie infraclinique ou franche modérée, un essai d'arrêt peut être décidé avec la patiente.",
+          "quote_refs": [
+            "ATA-THYROID-PREG-2026-RT02-04",
+            "ATA-THYROID-PREG-2026-RT25-05"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "tsh_mu_l",
+                "op": "known"
+              },
+              {
+                "var": "tsh_mu_l",
+                "op": ">=",
+                "value": 2.5,
+                "unit": "mU/L",
+                "anchor": "below 2.5 mU/L"
+              }
+            ]
+          },
+          "message": "TSH ≥ 2,5 mU/L : au-dessus de la cible proposée (TSH normale et < 2,5 mU/L) ; adaptation selon le médecin, TSH 4 à 6 semaines après.",
+          "quote_refs": [
+            "ATA-THYROID-PREG-2026-RT10-05",
+            "ATA-THYROID-PREG-2026-RT02-03"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "tsh_mu_l",
+                "op": "known"
+              },
+              {
+                "var": "tsh_mu_l",
+                "op": "<",
+                "value": 2.5,
+                "unit": "mU/L",
+                "anchor": "below 2.5 mU/L"
+              }
+            ]
+          },
+          "message": "TSH < 2,5 mU/L : dans la cible proposée si elle est dans l'intervalle de référence.",
+          "quote_refs": [
+            "ATA-THYROID-PREG-2026-RT10-05"
+          ]
+        },
+        {
+          "when": {
+            "not": {
+              "var": "tsh_mu_l",
+              "op": "known"
+            }
+          },
+          "message": "TSH à doser (dès la confirmation de la grossesse).",
+          "quote_refs": [
+            "ATA-THYROID-PREG-2026-RT02-03"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "733ac5ffaa35262b2f6e6a923fbba9c6b8236d96a0bb963662ae52f9fa5ac864",
+      "review_note": "Validation du 09/12/2026 (thyroïde et grossesse, ATA 2026 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-THY-HYPO-001",
+      "version": "1.0.0",
+      "title": "Hypothyroïdie découverte pendant la grossesse : lévothyroxine si franche avec TSH ≥ 6 mU/L ou infraclinique avec TSH > 10 mU/L ; infraclinique modérée : à discuter au 1er trimestre, pas après ; hypothyroxinémie isolée : pas de lévothyroxine (ATA 2026)",
+      "domain": "obstetrique",
+      "subdomain": "thyroïde",
+      "pathology_ids": [
+        "OB-23"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "thyroid_status",
+        "tsh_mu_l"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 45,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "thyroid_status",
+            "op": "in",
+            "values": [
+              "hypothyroidie_franche",
+              "hypothyroidie_infraclinique",
+              "hypothyroxinemie_isolee"
+            ]
+          },
+          {
+            "not": {
+              "var": "levothyroxine_treatment",
+              "op": "is_true"
+            }
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "thyroid_status"
+      ],
+      "optional_variables": [
+        "tsh_mu_l",
+        "thyroid_dx_first_trimester",
+        "levothyroxine_treatment"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Anomalie thyroïdienne découverte pendant la grossesse : lévothyroxine en monothérapie quand elle est indiquée (ni LT3 ni extraits thyroïdiens) ; la TSH reflète le mieux la fonction thyroïdienne maternelle.",
+        "quote_refs": [
+          "ATA-THYROID-PREG-2026-RT09-03",
+          "ATA-THYROID-PREG-2026-RT01-05"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT09-03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT01-05",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT09-02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT09-01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT10-01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT10-02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT10-04",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT10-03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT12-01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT12-02",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Statut saisi par le médecin (encadré 1) ; le moteur ne compare pas la FT4 aux intervalles. La limite du premier trimestre est ajustable de quelques semaines (note du tableau 10) : variable saisie par le médecin.",
+      "limitations": "ATA 2026 (thyroïde, préconception, grossesse et post-partum) ; décision du médecin ; aucune source française sur ce thème dans la base. Le moteur n'interprète pas le bilan : le statut thyroïdien est saisi par le médecin selon les intervalles de référence (encadré 1).",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "franche TSH 8",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "thyroid_status",
+              "value": "hypothyroidie_franche"
+            },
+            {
+              "var": "tsh_mu_l",
+              "value": 8
+            },
+            {
+              "var": "levothyroxine_treatment",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "euthyroïdie",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "thyroid_status",
+              "value": "euthyroidie"
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "thyroid_status",
+                "op": "in",
+                "values": [
+                  "hypothyroidie_franche"
+                ]
+              },
+              {
+                "var": "tsh_mu_l",
+                "op": ">=",
+                "value": 6,
+                "unit": "mU/L",
+                "anchor": "TSH equal or above 6 mU/L"
+              }
+            ]
+          },
+          "message": "Hypothyroïdie franche avec TSH ≥ 6 mU/L : traiter par lévothyroxine (recommandation forte).",
+          "quote_refs": [
+            "ATA-THYROID-PREG-2026-RT09-02"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "thyroid_status",
+                "op": "in",
+                "values": [
+                  "hypothyroidie_franche"
+                ]
+              },
+              {
+                "var": "tsh_mu_l",
+                "op": "<",
+                "value": 6,
+                "unit": "mU/L",
+                "anchor": "TSH less than 6 mU/L"
+              }
+            ]
+          },
+          "message": "Hypothyroïdie franche avec TSH < 6 mU/L : contrôle possible dans les 3 semaines pour confirmer l'indication ; traiter si elle persiste.",
+          "quote_refs": [
+            "ATA-THYROID-PREG-2026-RT09-01",
+            "ATA-THYROID-PREG-2026-RT09-02"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "thyroid_status",
+                "op": "in",
+                "values": [
+                  "hypothyroidie_infraclinique"
+                ]
+              },
+              {
+                "var": "tsh_mu_l",
+                "op": ">",
+                "value": 10,
+                "unit": "mU/L",
+                "anchor": "TSH >10 mU/L"
+              }
+            ]
+          },
+          "message": "Hypothyroïdie infraclinique profonde (TSH > 10 mU/L) : traiter par lévothyroxine.",
+          "quote_refs": [
+            "ATA-THYROID-PREG-2026-RT10-01"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "thyroid_status",
+                "op": "in",
+                "values": [
+                  "hypothyroidie_infraclinique"
+                ]
+              },
+              {
+                "var": "tsh_mu_l",
+                "op": "<=",
+                "value": 10,
+                "unit": "mU/L",
+                "anchor": "TSH >10 mU/L"
+              },
+              {
+                "var": "thyroid_dx_first_trimester",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Hypothyroïdie infraclinique modérée au 1er trimestre : lévothyroxine à envisager (recommandation conditionnelle) ; si traitement, TSH toutes les 4 semaines jusqu'à mi-grossesse et vers 30 SA.",
+          "quote_refs": [
+            "ATA-THYROID-PREG-2026-RT10-02",
+            "ATA-THYROID-PREG-2026-RT10-04"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "thyroid_status",
+                "op": "in",
+                "values": [
+                  "hypothyroidie_infraclinique"
+                ]
+              },
+              {
+                "var": "tsh_mu_l",
+                "op": "<=",
+                "value": 10,
+                "unit": "mU/L",
+                "anchor": "TSH >10 mU/L"
+              },
+              {
+                "var": "thyroid_dx_first_trimester",
+                "op": "is_false"
+              }
+            ]
+          },
+          "message": "Hypothyroïdie infraclinique modérée après le 1er trimestre : ne pas proposer de lévothyroxine (recommandation forte) ; TSH de contrôle après 4 à 6 semaines.",
+          "quote_refs": [
+            "ATA-THYROID-PREG-2026-RT10-03"
+          ]
+        },
+        {
+          "when": {
+            "var": "thyroid_status",
+            "op": "in",
+            "values": [
+              "hypothyroxinemie_isolee"
+            ]
+          },
+          "message": "Hypothyroxinémie isolée : ne pas proposer de lévothyroxine, quel que soit le trimestre.",
+          "quote_refs": [
+            "ATA-THYROID-PREG-2026-RT12-01",
+            "ATA-THYROID-PREG-2026-RT12-02"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "51b184ed37ef8704a8cc0f74e30f49fa932d16ed30323fb80908bf62cb3270f4",
+      "review_note": "Validation du 09/12/2026 (thyroïde et grossesse, ATA 2026 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-THY-AC-001",
+      "version": "1.0.0",
+      "title": "Anticorps anti-TPO ou anti-thyroglobuline positifs chez une femme enceinte euthyroïdienne : ni lévothyroxine, ni sélénium, ni corticoïdes, ni immunoglobulines (ATA 2026)",
+      "domain": "obstetrique",
+      "subdomain": "thyroïde",
+      "pathology_ids": [
+        "OB-23"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "thyroid_antibodies_positive"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 30,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "thyroid_antibodies_positive",
+            "op": "is_true"
+          },
+          {
+            "var": "thyroid_status",
+            "op": "in",
+            "values": [
+              "euthyroidie"
+            ]
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "thyroid_antibodies_positive",
+        "thyroid_status"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Femme enceinte euthyroïdienne avec anticorps anti-TPO et/ou anti-thyroglobuline : ne pas proposer de lévothyroxine (recommandation forte), de sélénium, de corticoïdes ni d'immunoglobulines intraveineuses ; information sur le risque élevé de thyroïdite du post-partum et sur les symptômes qui doivent faire contrôler le bilan.",
+        "quote_refs": [
+          "ATA-THYROID-PREG-2026-RT11-01",
+          "ATA-THYROID-PREG-2026-RT11-02",
+          "ATA-THYROID-PREG-2026-RT11-03",
+          "ATA-THYROID-PREG-2026-RT24-01"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT11-01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT11-02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT11-03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT24-01",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Rappel de non-traitement.",
+      "limitations": "ATA 2026 (thyroïde, préconception, grossesse et post-partum) ; décision du médecin ; aucune source française sur ce thème dans la base. Le moteur n'interprète pas le bilan : le statut thyroïdien est saisi par le médecin selon les intervalles de référence (encadré 1).",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "anticorps, euthyroïdie",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "thyroid_antibodies_positive",
+              "value": true
+            },
+            {
+              "var": "thyroid_status",
+              "value": "euthyroidie"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "hypothyroïdie",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "thyroid_antibodies_positive",
+              "value": true
+            },
+            {
+              "var": "thyroid_status",
+              "value": "hypothyroidie_franche"
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "c0545c4db2ae8aba934dc3c626e377d148e09c6d66f055d912af2f8f65c417e6",
+      "review_note": "Validation du 09/12/2026 (thyroïde et grossesse, ATA 2026 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-THY-HYPER-001",
+      "version": "1.0.0",
+      "title": "Hyperthyroïdie pendant la grossesse : pas d'antithyroïdien si infraclinique ou thyrotoxicose gestationnelle transitoire ; antithyroïdien si franche par Basedow ou nodule autonome (PTU avant 16 SA) (ATA 2026)",
+      "domain": "obstetrique",
+      "subdomain": "thyroïde",
+      "pathology_ids": [
+        "OB-23"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "thyroid_status",
+        "hyperthyroidism_cause",
+        "antithyroid_drug"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 55,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "thyroid_status",
+            "op": "in",
+            "values": [
+              "hyperthyroidie_franche",
+              "hyperthyroidie_infraclinique"
+            ]
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "thyroid_status"
+      ],
+      "optional_variables": [
+        "tsh_mu_l",
+        "hyperthyroidism_cause",
+        "antithyroid_drug"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Hyperthyroïdie pendant la grossesse : scintigraphie contre-indiquée ; l'échographie thyroïdienne ne distingue pas la thyrotoxicose gestationnelle transitoire de la maladie de Basedow ; propranolol possible pour les symptômes.",
+        "quote_refs": [
+          "ATA-THYROID-PREG-2026-RT13-03",
+          "ATA-THYROID-PREG-2026-RT13-02",
+          "ATA-THYROID-PREG-2026-RT17-07"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT13-03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT13-02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT17-07",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT15-02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT15-01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT15-03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT15-04",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT17-04",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT17-05",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT17-03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT20-03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-K17",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "La cause est saisie par le médecin ; si elle n'est pas saisie pour une hyperthyroïdie franche, la branche reste indéterminée. Antithyroïdiens : surveillance échographique de la thyroïde fœtale (note du tableau 16).",
+      "limitations": "ATA 2026 (thyroïde, préconception, grossesse et post-partum) ; décision du médecin ; aucune source française sur ce thème dans la base. Le moteur n'interprète pas le bilan : le statut thyroïdien est saisi par le médecin selon les intervalles de référence (encadré 1).",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "infraclinique",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "thyroid_status",
+              "value": "hyperthyroidie_infraclinique"
+            },
+            {
+              "var": "tsh_mu_l",
+              "value": 0.2
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "euthyroïdie",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "thyroid_status",
+              "value": "euthyroidie"
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "thyroid_status",
+                "op": "in",
+                "values": [
+                  "hyperthyroidie_infraclinique"
+                ]
+              },
+              {
+                "var": "tsh_mu_l",
+                "op": "known"
+              },
+              {
+                "var": "tsh_mu_l",
+                "op": "<",
+                "value": 0.1,
+                "unit": "mU/L",
+                "anchor": "TSH concentration is <0.1 mU/L"
+              }
+            ]
+          },
+          "message": "Hyperthyroïdie infraclinique avec TSH < 0,1 mU/L : surveillance du bilan toutes les 2 à 4 semaines, sans antithyroïdien.",
+          "quote_refs": [
+            "ATA-THYROID-PREG-2026-RT15-02",
+            "ATA-THYROID-PREG-2026-RT15-01"
+          ]
+        },
+        {
+          "when": {
+            "any": [
+              {
+                "var": "thyroid_status",
+                "op": "in",
+                "values": [
+                  "hyperthyroidie_infraclinique"
+                ]
+              },
+              {
+                "var": "hyperthyroidism_cause",
+                "op": "in",
+                "values": [
+                  "thyrotoxicose_gestationnelle_transitoire"
+                ]
+              }
+            ]
+          },
+          "message": "Hyperthyroïdie infraclinique ou thyrotoxicose gestationnelle transitoire : pas d'antithyroïdien (recommandation forte) ; propranolol possible contre les palpitations.",
+          "quote_refs": [
+            "ATA-THYROID-PREG-2026-RT15-01"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "thyroid_status",
+                "op": "in",
+                "values": [
+                  "hyperthyroidie_franche"
+                ]
+              },
+              {
+                "var": "hyperthyroidism_cause",
+                "op": "in",
+                "values": [
+                  "basedow",
+                  "nodule_autonome"
+                ]
+              },
+              {
+                "var": "ga_weeks",
+                "op": "<",
+                "value": 16,
+                "unit": "weeks",
+                "anchor": "before 16 weeks of pregnancy"
+              }
+            ]
+          },
+          "message": "Hyperthyroïdie franche (Basedow ou nodule autonome) avant 16 SA : traitement par antithyroïdien visant une FT4 au tiers supérieur de l'intervalle de référence ou légèrement au-dessus ; PTU possible pour débuter ; sous méthimazole, passage au PTU à envisager jusqu'à 16 SA ; TSH et FT4 toutes les 2 à 4 semaines.",
+          "quote_refs": [
+            "ATA-THYROID-PREG-2026-RT15-03",
+            "ATA-THYROID-PREG-2026-RT15-04",
+            "ATA-THYROID-PREG-2026-RT17-04",
+            "ATA-THYROID-PREG-2026-RT17-05",
+            "ATA-THYROID-PREG-2026-RT17-03",
+            "ATA-THYROID-PREG-2026-RT20-03"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "thyroid_status",
+                "op": "in",
+                "values": [
+                  "hyperthyroidie_franche"
+                ]
+              },
+              {
+                "var": "hyperthyroidism_cause",
+                "op": "in",
+                "values": [
+                  "basedow",
+                  "nodule_autonome"
+                ]
+              },
+              {
+                "var": "ga_weeks",
+                "op": ">=",
+                "value": 16,
+                "unit": "weeks",
+                "anchor": "before 16 weeks of pregnancy"
+              }
+            ]
+          },
+          "message": "Hyperthyroïdie franche (Basedow ou nodule autonome) à partir de 16 SA : traitement par antithyroïdien visant une FT4 au tiers supérieur de l'intervalle de référence ou légèrement au-dessus ; au-delà de 16 SA, le choix entre PTU et méthimazole n'est pas tranché par la source ; TSH et FT4 toutes les 2 à 4 semaines.",
+          "quote_refs": [
+            "ATA-THYROID-PREG-2026-RT15-03",
+            "ATA-THYROID-PREG-2026-RT15-04",
+            "ATA-THYROID-PREG-2026-RT17-03",
+            "ATA-THYROID-PREG-2026-K17",
+            "ATA-THYROID-PREG-2026-RT20-03"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "bb5d9ba82092502880ad20d6cf2334587a4ac09da6b9932c39ee7117d3e2f4eb",
+      "review_note": "Validation du 09/12/2026 (thyroïde et grossesse, ATA 2026 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-THY-BASEDOW-001",
+      "version": "1.0.0",
+      "title": "Antécédent de maladie de Basedow pendant la grossesse : TSH, FT4 et TRAb au 1er trimestre ; TRAb > 3 fois la normale sans antithyroïdien : contrôle à 18-22 et 30-34 SA et surveillance d'une hyperthyroïdie fœtale (ATA 2026)",
+      "domain": "obstetrique",
+      "subdomain": "thyroïde",
+      "pathology_ids": [
+        "OB-23"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "graves_history",
+        "trab_x_uln",
+        "antithyroid_drug"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 50,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "graves_history",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "graves_history"
+      ],
+      "optional_variables": [
+        "trab_x_uln",
+        "antithyroid_drug"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Antécédent de maladie de Basedow : TSH, FT4 et TRAb et/ou TSI au premier trimestre ; en rémission depuis plus d'un an sans traitement radical : bilan thyroïdien à chaque trimestre, puis 4 à 6 semaines et 4 à 6 mois après l'accouchement.",
+        "quote_refs": [
+          "ATA-THYROID-PREG-2026-RT16-01",
+          "ATA-THYROID-PREG-2026-RT16-03"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT16-01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT16-03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT17-03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-K16",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT17-01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT17-02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT16-02",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Seuil des TRAb ancré (« >3 fold the upper limit of normal ») ; valeur saisie en multiple de la limite supérieure de la normale.",
+      "limitations": "ATA 2026 (thyroïde, préconception, grossesse et post-partum) ; décision du médecin ; aucune source française sur ce thème dans la base. Le moteur n'interprète pas le bilan : le statut thyroïdien est saisi par le médecin selon les intervalles de référence (encadré 1).",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "TRAb élevés",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "graves_history",
+              "value": true
+            },
+            {
+              "var": "antithyroid_drug",
+              "value": "aucun"
+            },
+            {
+              "var": "trab_x_uln",
+              "value": 4
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas d'antécédent",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "graves_history",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "antithyroid_drug",
+            "op": "in",
+            "values": [
+              "methimazole",
+              "ptu"
+            ]
+          },
+          "message": "Sous antithyroïdien : TSH, FT4 et TRAb dès la confirmation de la grossesse puis TSH et FT4 toutes les 2 à 4 semaines ; surveillance échographique de la thyroïde fœtale ; arrêt envisageable si euthyroïdie sous faible dose depuis plus de 6 mois avant la grossesse (puis bilan toutes les 1 à 2 semaines au 1er trimestre, toutes les 2 à 4 semaines ensuite).",
+          "quote_refs": [
+            "ATA-THYROID-PREG-2026-RT17-03",
+            "ATA-THYROID-PREG-2026-K16",
+            "ATA-THYROID-PREG-2026-RT17-01",
+            "ATA-THYROID-PREG-2026-RT17-02"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "antithyroid_drug",
+                "op": "in",
+                "values": [
+                  "aucun"
+                ]
+              },
+              {
+                "var": "trab_x_uln",
+                "op": "known"
+              },
+              {
+                "var": "trab_x_uln",
+                "op": ">",
+                "value": 3,
+                "unit": "x LSN",
+                "anchor": ">3 fold the upper limit of normal"
+              }
+            ]
+          },
+          "message": "Sans antithyroïdien, TRAb > 3 fois la normale : nouveau dosage à 18-22 SA et 30-34 SA et surveillance des signes d'hyperthyroïdie fœtale (recommandation forte).",
+          "quote_refs": [
+            "ATA-THYROID-PREG-2026-RT16-02"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "antithyroid_drug",
+                "op": "in",
+                "values": [
+                  "aucun"
+                ]
+              },
+              {
+                "var": "trab_x_uln",
+                "op": "known"
+              },
+              {
+                "var": "trab_x_uln",
+                "op": "<",
+                "value": 3,
+                "unit": "x LSN",
+                "anchor": "<3 times the upper limit of normal"
+              }
+            ]
+          },
+          "message": "Sans antithyroïdien, TRAb < 3 fois la normale et mère euthyroïdienne : arrêter le suivi des TRAb et la surveillance d'une hyperthyroïdie fœtale.",
+          "quote_refs": [
+            "ATA-THYROID-PREG-2026-RT16-02"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "antithyroid_drug",
+                "op": "in",
+                "values": [
+                  "aucun"
+                ]
+              },
+              {
+                "not": {
+                  "var": "trab_x_uln",
+                  "op": "known"
+                }
+              }
+            ]
+          },
+          "message": "TRAb et/ou TSI à doser au premier trimestre.",
+          "quote_refs": [
+            "ATA-THYROID-PREG-2026-RT16-01"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "f8f2fd502c1ee35d85df804ec88097f22e9faa9f8619bd5cb583dd9f6ced0484",
+      "review_note": "Validation du 09/12/2026 (thyroïde et grossesse, ATA 2026 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-THY-HEG-001",
+      "version": "1.0.0",
+      "title": "Hyperemesis gravidarum sans autre signe clinique d'hyperthyroïdie : pas de bilan thyroïdien (ATA 2026)",
+      "domain": "obstetrique",
+      "subdomain": "thyroïde",
+      "pathology_ids": [
+        "OB-23"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "hyperemesis"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 25,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "hyperemesis",
+            "op": "is_true"
+          },
+          {
+            "var": "hyperthyroid_clinical_signs",
+            "op": "is_false"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "hyperemesis",
+        "hyperthyroid_clinical_signs"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Hyperemesis gravidarum sans autre signe clinique d'hyperthyroïdie : ne pas réaliser de bilan thyroïdien.",
+        "quote_refs": [
+          "ATA-THYROID-PREG-2026-RT13-01"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT13-01",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Recommandation de non-prescription ; la règle ne s'applique pas si des signes d'hyperthyroïdie sont notés.",
+      "limitations": "ATA 2026 (thyroïde, préconception, grossesse et post-partum) ; décision du médecin ; aucune source française sur ce thème dans la base. Le moteur n'interprète pas le bilan : le statut thyroïdien est saisi par le médecin selon les intervalles de référence (encadré 1).",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "HG isolée",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "hyperemesis",
+              "value": true
+            },
+            {
+              "var": "hyperthyroid_clinical_signs",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "signes d'hyperthyroïdie",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "hyperemesis",
+              "value": true
+            },
+            {
+              "var": "hyperthyroid_clinical_signs",
+              "value": true
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "9a78d8096fb9203d0a7ab99443a8a07c944b12e26fbcb3ee47ddb013341c8150",
+      "review_note": "Validation du 09/12/2026 (thyroïde et grossesse, ATA 2026 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-THY-PPT-001",
+      "version": "1.0.0",
+      "title": "Thyroïdite du post-partum : bêtabloquant à la dose minimale efficace en phase thyrotoxique symptomatique ; lévothyroxine à envisager en phase hypothyroïdienne selon la situation ; contrôle à un an après normalisation (ATA 2026)",
+      "domain": "obstetrique",
+      "subdomain": "thyroïde",
+      "pathology_ids": [
+        "OB-23"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "postpartum_thyroiditis_phase"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "all": [
+          {
+            "var": "phase",
+            "op": "==",
+            "value": "postnatal"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "postpartum_thyroiditis_phase",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "postpartum_thyroiditis_phase"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Thyroïdite du post-partum : conduite selon la phase.",
+        "quote_refs": [
+          "ATA-THYROID-PREG-2026-RT24-02",
+          "ATA-THYROID-PREG-2026-RT24-03",
+          "ATA-THYROID-PREG-2026-RT24-04"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT24-02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT24-03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT24-04",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Phase saisie par le médecin.",
+      "limitations": "ATA 2026 (thyroïde, préconception, grossesse et post-partum) ; décision du médecin ; aucune source française sur ce thème dans la base. Le moteur n'interprète pas le bilan : le statut thyroïdien est saisi par le médecin selon les intervalles de référence (encadré 1).",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "phase thyrotoxique",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "postpartum",
+              "value": true
+            },
+            {
+              "var": "postpartum_thyroiditis_phase",
+              "value": "thyrotoxique"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pendant la grossesse",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "postpartum_thyroiditis_phase",
+              "value": "thyrotoxique"
+            }
+          ],
+          "expect": "not_applicable"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "postpartum_thyroiditis_phase",
+            "op": "in",
+            "values": [
+              "thyrotoxique"
+            ]
+          },
+          "message": "Phase thyrotoxique avec symptômes : bêtabloquant à la dose minimale efficace (propranolol ou métoprolol en cas d'allaitement ; recommandation forte).",
+          "quote_refs": [
+            "ATA-THYROID-PREG-2026-RT24-02"
+          ]
+        },
+        {
+          "when": {
+            "var": "postpartum_thyroiditis_phase",
+            "op": "in",
+            "values": [
+              "hypothyroidienne"
+            ]
+          },
+          "message": "Phase hypothyroïdienne : lévothyroxine à envisager si symptômes, allaitement ou projet de grossesse dans les 6 mois.",
+          "quote_refs": [
+            "ATA-THYROID-PREG-2026-RT24-03"
+          ]
+        },
+        {
+          "when": {
+            "var": "postpartum_thyroiditis_phase",
+            "op": "in",
+            "values": [
+              "normalisee"
+            ]
+          },
+          "message": "Bilan normalisé : nouveau bilan thyroïdien après un an ou en cas de symptômes d'hypothyroïdie.",
+          "quote_refs": [
+            "ATA-THYROID-PREG-2026-RT24-04"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "2502d1e3bb9ffd942b3e8b63025ac626a543e1b55784400761eed49b01b6e53c",
+      "review_note": "Validation du 09/12/2026 (thyroïde et grossesse, ATA 2026 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-THY-IODE-001",
+      "version": "1.0.0",
+      "title": "Iode pendant la grossesse et l'allaitement : apport visé de 250 µg par jour ; supplémentation de 150 µg par jour en cas de risque de carence ; éviter un apport prolongé supérieur à 500 µg par jour (ATA 2026)",
+      "domain": "obstetrique",
+      "subdomain": "thyroïde",
+      "pathology_ids": [
+        "OB-23"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "iodine_deficiency_risk"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 22,
+      "applicability": {
+        "any": [
+          {
+            "var": "phase",
+            "op": "==",
+            "value": "antenatal"
+          },
+          {
+            "var": "phase",
+            "op": "==",
+            "value": "postnatal"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "iodine_deficiency_risk",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "iodine_deficiency_risk"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Risque de carence iodée : supplémentation iodée, idéalement débutée au moins 3 mois avant la grossesse et poursuivie jusqu'à la fin de l'allaitement ; mêmes recommandations sous antithyroïdien ou lévothyroxine ; éviter l'excès d'iode (sauf indication médicale).",
+        "quote_refs": [
+          "ATA-THYROID-PREG-2026-RT03-02",
+          "ATA-THYROID-PREG-2026-RT03-01",
+          "ATA-THYROID-PREG-2026-RT03-04",
+          "ATA-THYROID-PREG-2026-RT03-05",
+          "ATA-THYROID-PREG-2026-RT03-06"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT03-02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT03-01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT03-04",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT03-05",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ATA-THYROID-PREG-2026-RT03-06",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Posologies citées par la source (registre des posologies).",
+      "limitations": "ATA 2026 (thyroïde, préconception, grossesse et post-partum) ; décision du médecin ; aucune source française sur ce thème dans la base. Le moteur n'interprète pas le bilan : le statut thyroïdien est saisi par le médecin selon les intervalles de référence (encadré 1).",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "risque de carence",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "iodine_deficiency_risk",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas de risque",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "iodine_deficiency_risk",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "61cbae03b3b73037f3f458f0b1813f44b8d16825c0a7f06df24d66e0dc219aef",
+      "review_note": "Validation du 09/12/2026 (thyroïde et grossesse, ATA 2026 ; points signalés acceptés tels qu'implémentés)"
+    }
+  ]
+}

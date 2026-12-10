@@ -1,0 +1,159 @@
+{
+  "_comment": "Règle du paludisme pendant la grossesse (OMS 2026) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "OB-PALU-001",
+      "version": "1.0.0",
+      "title": "Paludisme pendant la grossesse : grave, artésunate IV ou IM à tous les trimestres ; P. falciparum non compliqué, artéméther-luméfantrine au premier trimestre, CTA ensuite ; pas de primaquine pendant la grossesse ; chimioprévention et moustiquaires en zone d'endémie (OMS 2026)",
+      "domain": "obstetrique",
+      "subdomain": "paludisme",
+      "pathology_ids": [
+        "OB-49"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "malaria_pregnancy"
+      ],
+      "kind": "alert",
+      "severity": "critical",
+      "priority": 85,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "malaria_pregnancy",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "malaria_pregnancy"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "alert",
+        "message": "Paludisme pendant la grossesse : pas de primaquine (grossesse et allaitement d'un nourrisson de moins d'un mois) ; en zone d'endémie, traitement préventif intermittent à intervalles fixés pour toutes les femmes enceintes et moustiquaires imprégnées via les consultations prénatales ; avis spécialisé.",
+        "quote_refs": [
+          "WHO-MALARIA-2026-B039",
+          "WHO-MALARIA-2026-B021",
+          "WHO-MALARIA-2026-B008"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "WHO-MALARIA-2026-B039",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-MALARIA-2026-B021",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-MALARIA-2026-B008",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-MALARIA-2026-B055",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-MALARIA-2026-B040",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-MALARIA-2026-B035",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-MALARIA-2026-B051",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-MALARIA-2026-B054",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Forme saisie par le médecin ; trimestre calculé à partir du terme.",
+      "limitations": "OMS 2026 (paludisme) ; aucune dose dans les messages ; recommandations françaises du voyageur non présentes dans la base.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "grave",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "malaria_pregnancy",
+              "value": "grave"
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "malaria_pregnancy",
+            "op": "in",
+            "values": [
+              "grave"
+            ]
+          },
+          "message": "Paludisme grave : artésunate IV ou IM pendant au moins 24 h jusqu'à tolérance orale, puis 3 jours de CTA, à tous les trimestres.",
+          "quote_refs": [
+            "WHO-MALARIA-2026-B055"
+          ]
+        },
+        {
+          "when": {
+            "var": "malaria_pregnancy",
+            "op": "in",
+            "values": [
+              "falciparum_non_complique"
+            ]
+          },
+          "message": "P. falciparum non compliqué : artéméther-luméfantrine au premier trimestre ; ensuite, une des CTA recommandées.",
+          "quote_refs": [
+            "WHO-MALARIA-2026-B040",
+            "WHO-MALARIA-2026-B035"
+          ]
+        },
+        {
+          "when": {
+            "var": "malaria_pregnancy",
+            "op": "in",
+            "values": [
+              "vivax_ovale"
+            ]
+          },
+          "message": "P. vivax ou ovale : pas de primaquine pendant la grossesse ; chimioprophylaxie hebdomadaire par chloroquine jusqu'à la fin de la grossesse et de l'allaitement, puis primaquine selon le statut G6PD.",
+          "quote_refs": [
+            "WHO-MALARIA-2026-B051",
+            "WHO-MALARIA-2026-B054"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "e809bed1528ee162a8d14c3620d1ca939714e615ed5acbbdc9e3b1317078c584",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 80 à 82)"
+    }
+  ]
+}

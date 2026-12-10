@@ -1,0 +1,196 @@
+{
+  "_comment": "Règle des tumeurs ovariennes rares de l'adolescente et de la jeune adulte (ESGO-SIOPE) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "ON-AJA-001",
+      "version": "1.0.0",
+      "title": "Masse ovarienne suspecte chez l'adolescente ou la jeune adulte : centre spécialisé, échographie et IRM, marqueurs, pas de ponction, éviter la rupture, ovariectomie plutôt que kystectomie, chirurgie conservatrice de la fertilité, conseil en oncofertilité (ESGO-SIOPE)",
+      "domain": "oncologie",
+      "subdomain": "tumeurs ovariennes rares",
+      "pathology_ids": [
+        "ON-07"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "aya_ovarian_mass_suspicious"
+      ],
+      "kind": "alert",
+      "severity": "high",
+      "priority": 60,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "aya_ovarian_mass_suspicious",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "aya_ovarian_mass_suspicious"
+      ],
+      "optional_variables": [
+        "ovarian_tumour_bilateral"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "alert",
+        "message": "Tumeur ovarienne non épithéliale possible chez l'adolescente ou la jeune adulte : orientation vers un centre spécialisé pluridisciplinaire ; échographie abdominale et pelvienne, IRM abdomino-pelvienne, marqueurs tumoraux et calcémie ; pas de TEP-TDM ; pas de ponction d'un contingent kystique ; voie d'abord choisie pour éviter la rupture (laparotomie si malignité probable), ovariectomie plutôt que kystectomie ; cytologie péritonéale et stadification ; chirurgie conservatrice (utérus et au moins une partie d'une annexe) en première intention ; pas de curage systématique ni de réintervention de stadification ; relecture anatomopathologique experte ; conseil en oncofertilité et soutien psycho-oncologique ; conseil génétique selon le type tumoral.",
+        "quote_refs": [
+          "ESGO-SIOPE-AYA-POCKET-R001",
+          "ESGO-SIOPE-AYA-POCKET-R004",
+          "ESGO-SIOPE-AYA-POCKET-R005",
+          "ESGO-SIOPE-AYA-POCKET-R008",
+          "ESGO-SIOPE-AYA-POCKET-R009",
+          "ESGO-SIOPE-AYA-POCKET-R010",
+          "ESGO-SIOPE-AYA-POCKET-R011",
+          "ESGO-SIOPE-AYA-POCKET-R041",
+          "ESGO-SIOPE-AYA-POCKET-R012",
+          "ESGO-SIOPE-AYA-POCKET-R013",
+          "ESGO-SIOPE-AYA-POCKET-R014",
+          "ESGO-SIOPE-AYA-POCKET-R044",
+          "ESGO-SIOPE-AYA-POCKET-R043",
+          "ESGO-SIOPE-AYA-POCKET-R022",
+          "ESGO-SIOPE-AYA-POCKET-R017",
+          "ESGO-SIOPE-AYA-POCKET-R018",
+          "ESGO-SIOPE-AYA-POCKET-R024"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ESGO-SIOPE-AYA-POCKET-R001",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-SIOPE-AYA-POCKET-R004",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-SIOPE-AYA-POCKET-R005",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-SIOPE-AYA-POCKET-R008",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-SIOPE-AYA-POCKET-R009",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-SIOPE-AYA-POCKET-R010",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-SIOPE-AYA-POCKET-R011",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-SIOPE-AYA-POCKET-R041",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-SIOPE-AYA-POCKET-R012",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-SIOPE-AYA-POCKET-R013",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-SIOPE-AYA-POCKET-R014",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-SIOPE-AYA-POCKET-R044",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-SIOPE-AYA-POCKET-R043",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-SIOPE-AYA-POCKET-R022",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-SIOPE-AYA-POCKET-R017",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-SIOPE-AYA-POCKET-R018",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-SIOPE-AYA-POCKET-R024",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-SIOPE-AYA-POCKET-R033",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-SIOPE-AYA-POCKET-R037",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-SIOPE-AYA-POCKET-R038",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Suspicion saisie par le médecin.",
+      "limitations": "ESGO-SIOPE (tumeurs ovariennes rares de l'adolescente et de la jeune adulte, version de poche) ; aucune dose de chimiothérapie.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "bilatérale",
+          "observations": [
+            {
+              "var": "aya_ovarian_mass_suspicious",
+              "value": true
+            },
+            {
+              "var": "ovarian_tumour_bilateral",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "ovarian_tumour_bilateral",
+                "op": "known"
+              },
+              {
+                "var": "ovarian_tumour_bilateral",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Tumeurs bilatérales : annexectomie bilatérale fortement déconseillée, préserver au moins une partie d'un ovaire ; analyse génétique des anomalies des chromosomes sexuels avec conseil génétique.",
+          "quote_refs": [
+            "ESGO-SIOPE-AYA-POCKET-R033",
+            "ESGO-SIOPE-AYA-POCKET-R037",
+            "ESGO-SIOPE-AYA-POCKET-R038"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "90f3e2a63cb8be71296da7e96e5c1324232fe5ab900cc23990f9445315dee30b",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 89 à 91)"
+    }
+  ]
+}

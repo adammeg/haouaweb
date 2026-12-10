@@ -1,0 +1,207 @@
+{
+  "_comment": "Règles de la thalassémie dépendante des transfusions et de la grossesse (TIF 2025) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "OB-THAL-001",
+      "version": "1.0.0",
+      "title": "Thalassémie dépendante des transfusions : préparation à la grossesse (acide folique à forte dose 3 mois avant, arrêt des chélateurs oraux et des traitements contre-indiqués), suivi multidisciplinaire, aspirine de 12-16 à 36 SA, hémoglobine prétransfusionnelle > 10 g/dL, HBPM selon le contexte (TIF 2025)",
+      "domain": "obstetrique",
+      "subdomain": "hémoglobinopathies",
+      "pathology_ids": [
+        "OB-29"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "thalassaemia_tdt",
+        "splenectomy"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 55,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "thalassaemia_tdt",
+            "op": "is_true"
+          },
+          {
+            "any": [
+              {
+                "var": "pregnant",
+                "op": "is_true"
+              },
+              {
+                "var": "wishes_to_conceive",
+                "op": "is_true"
+              }
+            ]
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "thalassaemia_tdt"
+      ],
+      "optional_variables": [
+        "splenectomy",
+        "pregnant",
+        "wishes_to_conceive"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Thalassémie dépendante des transfusions : avant la grossesse, bilan cardiaque, endocrinien et de fertilité, conseil génétique, acide folique à forte dose au moins 3 mois avant la conception, vitamine D, arrêt des traitements modificateurs de la maladie, relais des chélateurs oraux par la déféroxamine, arrêt des IEC et des bisphosphonates ; pendant la grossesse : suivi multidisciplinaire mensuel puis toutes les 2 semaines après 28 SA, aspirine à faible dose de 12-16 à 36 SA, hémoglobine prétransfusionnelle au-dessus de 10 g/dL, imagerie cardiaque si non faite dans les 12 mois, dépistage du diabète à 16 puis 24-28 SA, échographies de croissance à partir de 24-26 SA, HBPM à chaque hospitalisation ; naissance avant 40 SA possible, voie basse et péridurale privilégiées, délivrance dirigée ; post-partum : HBPM au moins 7 jours, pas d'œstroprogestatif, bilan de la surcharge en fer à 3 mois.",
+        "quote_refs": [
+          "TIF-TDT-2025-R019",
+          "TIF-TDT-2025-R020",
+          "TIF-TDT-2025-R022",
+          "TIF-TDT-2025-R026",
+          "TIF-TDT-2025-R025",
+          "TIF-TDT-2025-R034",
+          "TIF-TDT-2025-R027",
+          "TIF-TDT-2025-R032",
+          "TIF-TDT-2025-R033",
+          "TIF-TDT-2025-R035",
+          "TIF-TDT-2025-R038",
+          "TIF-TDT-2025-R039",
+          "TIF-TDT-2025-R041",
+          "TIF-TDT-2025-R043",
+          "TIF-TDT-2025-R044",
+          "TIF-TDT-2025-R046",
+          "TIF-TDT-2025-R047"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "TIF-TDT-2025-R019",
+          "role": "recommandation"
+        },
+        {
+          "ref": "TIF-TDT-2025-R020",
+          "role": "recommandation"
+        },
+        {
+          "ref": "TIF-TDT-2025-R022",
+          "role": "recommandation"
+        },
+        {
+          "ref": "TIF-TDT-2025-R026",
+          "role": "recommandation"
+        },
+        {
+          "ref": "TIF-TDT-2025-R025",
+          "role": "recommandation"
+        },
+        {
+          "ref": "TIF-TDT-2025-R034",
+          "role": "recommandation"
+        },
+        {
+          "ref": "TIF-TDT-2025-R027",
+          "role": "recommandation"
+        },
+        {
+          "ref": "TIF-TDT-2025-R032",
+          "role": "recommandation"
+        },
+        {
+          "ref": "TIF-TDT-2025-R033",
+          "role": "recommandation"
+        },
+        {
+          "ref": "TIF-TDT-2025-R035",
+          "role": "recommandation"
+        },
+        {
+          "ref": "TIF-TDT-2025-R038",
+          "role": "recommandation"
+        },
+        {
+          "ref": "TIF-TDT-2025-R039",
+          "role": "recommandation"
+        },
+        {
+          "ref": "TIF-TDT-2025-R041",
+          "role": "recommandation"
+        },
+        {
+          "ref": "TIF-TDT-2025-R043",
+          "role": "recommandation"
+        },
+        {
+          "ref": "TIF-TDT-2025-R044",
+          "role": "recommandation"
+        },
+        {
+          "ref": "TIF-TDT-2025-R046",
+          "role": "recommandation"
+        },
+        {
+          "ref": "TIF-TDT-2025-R047",
+          "role": "recommandation"
+        },
+        {
+          "ref": "TIF-TDT-2025-R024",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Splénectomie saisie par le médecin ; seuils cités dans le message, non évalués.",
+      "limitations": "Thalassaemia International Federation 2025 (thalassémie dépendante des transfusions) ; suivi avec le centre de référence ; doses dans le registre des posologies.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "grossesse splénectomie",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "thalassaemia_tdt",
+              "value": true
+            },
+            {
+              "var": "splenectomy",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "splenectomy",
+                "op": "known"
+              },
+              {
+                "var": "splenectomy",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Splénectomie : antibioprophylaxie par pénicilline ; HBPM de 28 SA à 6 semaines après l'accouchement à envisager.",
+          "quote_refs": [
+            "TIF-TDT-2025-R024",
+            "TIF-TDT-2025-R035",
+            "TIF-TDT-2025-R044"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "51e1d6bc587a41ceaa6790722d421da97154d2e4823dc562645ca6d3ac9329c6",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 46 à 49 et leurs posologies)"
+    }
+  ]
+}

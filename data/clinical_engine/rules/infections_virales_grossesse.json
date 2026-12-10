@@ -1,0 +1,771 @@
+{
+  "_comment": "Règles des infections virales pendant la grossesse : CMV (HAS 2025) et varicelle (RCOG GTG 13 2024) ; mêmes principes (ancrage, signature).",
+  "rules": [
+    {
+      "rule_id": "OB-CMV-001",
+      "version": "1.0.0",
+      "title": "CMV pendant la grossesse : dépistage au premier trimestre (IgM, IgG, avidité des IgG) chez les femmes séronégatives ou de statut inconnu ; primo-infection : logigramme du CNR Herpèsvirus et précautions du valaciclovir (HAS 2025)",
+      "domain": "obstetrique",
+      "subdomain": "infections virales",
+      "pathology_ids": [
+        "OB-40"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "cmv_serostatus"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "cmv_serostatus",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "cmv_serostatus"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "CMV : information des femmes enceintes (consentement libre et éclairé) et rappel des mesures d'hygiène préventives, en particulier pour les femmes séronégatives.",
+        "quote_refs": [
+          "HAS-CMV-2025-R12"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "HAS-CMV-2025-R12",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-CMV-2025-R09",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-CMV-2025-R01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-CMV-2025-R22",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-CMV-2025-R11",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-CMV-2025-R10",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-CMV-2025-R15",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Statut saisi par le médecin selon le logigramme du CNR.",
+      "limitations": "HAS 2025 (recommandation sur le dépistage systématique du CMV pendant la grossesse) ; la conduite détaillée renvoie au logigramme du CNR Herpèsvirus, non intégré à la base ; aucune dose de valaciclovir dans la source.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "statut inconnu",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "cmv_serostatus",
+              "value": "inconnu"
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "cmv_serostatus",
+            "op": "in",
+            "values": [
+              "negatif",
+              "inconnu"
+            ]
+          },
+          "message": "Séronégative ou statut inconnu : dépistage au premier trimestre par la séquence IgM, IgG et avidité des IgG (tests d'avidité aux performances minimales recommandées) ; mesures d'hygiène.",
+          "quote_refs": [
+            "HAS-CMV-2025-R09",
+            "HAS-CMV-2025-R01",
+            "HAS-CMV-2025-R22",
+            "HAS-CMV-2025-R12"
+          ]
+        },
+        {
+          "when": {
+            "var": "cmv_serostatus",
+            "op": "in",
+            "values": [
+              "primo_infection"
+            ]
+          },
+          "message": "Primo-infection maternelle : prise en charge selon le logigramme du CNR Herpèsvirus ; sous valaciclovir, hydratation suffisante, prises réparties sur 24 heures, éviter les médicaments néphrotoxiques et surveillance obstétricale adaptée.",
+          "quote_refs": [
+            "HAS-CMV-2025-R11",
+            "HAS-CMV-2025-R10",
+            "HAS-CMV-2025-R15"
+          ]
+        },
+        {
+          "when": {
+            "var": "cmv_serostatus",
+            "op": "in",
+            "values": [
+              "immunite_ancienne"
+            ]
+          },
+          "message": "Immunité ancienne : pas de dépistage supplémentaire prévu par la recommandation.",
+          "quote_refs": [
+            "HAS-CMV-2025-R09"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "ad1874380193411b5e5057bd4551d93bafdf7723e47c0bba7eebc19104134956",
+      "review_note": "Validation du 09/12/2026 (lots 31 à 34 : cholestase RCOG GTG 43, pertes de grossesse répétées ESHRE 2022, CMV HAS 2025 et varicelle RCOG GTG 13, herpès ACOG PB 220 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-VZV-IMMUNITE-001",
+      "version": "1.0.0",
+      "title": "Varicelle et grossesse : interroger sur l'immunité dès la première consultation ; non immune, éviter les contacts et signaler toute exposition ; vaccination après l'accouchement (RCOG GTG 13)",
+      "domain": "obstetrique",
+      "subdomain": "infections virales",
+      "pathology_ids": [
+        "OB-42"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "vzv_immunity"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 28,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "vzv_immunity",
+            "op": "in",
+            "values": [
+              "non_immune",
+              "incertain"
+            ]
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "vzv_immunity"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Pas d'antécédent de varicelle ou séronégative : éviter les contacts avec la varicelle et le zona pendant la grossesse et signaler sans délai toute exposition ; vaccination proposée après l'accouchement (compatible avec l'allaitement) ; pas de sérologie systématique de toutes les femmes au Royaume-Uni.",
+        "quote_refs": [
+          "RCOG-GTG13-2024-R004",
+          "RCOG-GTG13-2024-R005",
+          "RCOG-GTG13-2024-R001",
+          "RCOG-GTG13-2024-R002",
+          "RCOG-GTG13-2024-R003"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "RCOG-GTG13-2024-R004",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG13-2024-R005",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG13-2024-R001",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG13-2024-R002",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG13-2024-R003",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Immunité saisie par le médecin.",
+      "limitations": "RCOG GTG 13 (2024, varicelle pendant la grossesse) ; organisation britannique (UKHSA) ; aucune dose d'aciclovir, de valaciclovir ni d'immunoglobulines dans les énoncés de la base.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "non immune",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "vzv_immunity",
+              "value": "non_immune"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "immune",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "vzv_immunity",
+              "value": "immune"
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "02cf2a3eb95ce7f32cb72def106e1243135c51ad899a156c029e5033930903a0",
+      "review_note": "Validation du 09/12/2026 (lots 31 à 34 : cholestase RCOG GTG 43, pertes de grossesse répétées ESHRE 2022, CMV HAS 2025 et varicelle RCOG GTG 13, herpès ACOG PB 220 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-VZV-EXPO-001",
+      "version": "1.0.0",
+      "title": "Contact avec la varicelle pendant la grossesse : vérifier l'immunité ; non immune après contact significatif, prophylaxie par aciclovir ou valaciclovir oral de J7 à J14 (immunoglobulines si antiviraux impossibles, jusqu'à J10) (RCOG GTG 13)",
+      "domain": "obstetrique",
+      "subdomain": "infections virales",
+      "pathology_ids": [
+        "OB-42"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "vzv_significant_exposure"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 60,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "vzv_significant_exposure",
+            "op": "is_true"
+          },
+          {
+            "not": {
+              "var": "vzv_immunity",
+              "op": "in",
+              "values": [
+                "immune"
+              ]
+            }
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "vzv_significant_exposure",
+        "vzv_immunity"
+      ],
+      "optional_variables": [
+        "antiviral_contraindicated"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Contact avec la varicelle ou le zona : préciser la nature du contact et la réceptivité ; signaler tout début d'éruption ; femme non immune exposée : potentiellement contagieuse de J8 à J21 (J8 à J28 si immunoglobulines) ; nouvelle exposition sans séroconversion : nouvelle cure d'antiviral à partir de J7.",
+        "quote_refs": [
+          "RCOG-GTG13-2024-R006",
+          "RCOG-GTG13-2024-R011",
+          "RCOG-GTG13-2024-R010",
+          "RCOG-GTG13-2024-R013"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "RCOG-GTG13-2024-R006",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG13-2024-R011",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG13-2024-R010",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG13-2024-R013",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG13-2024-R007",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG13-2024-R009",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG13-2024-R008",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG13-2024-R019",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Immunité saisie par le médecin ; antiviraux hors AMM pendant la grossesse selon la source.",
+      "limitations": "RCOG GTG 13 (2024, varicelle pendant la grossesse) ; organisation britannique (UKHSA) ; aucune dose d'aciclovir, de valaciclovir ni d'immunoglobulines dans les énoncés de la base.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "non immune",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "vzv_significant_exposure",
+              "value": true
+            },
+            {
+              "var": "vzv_immunity",
+              "value": "non_immune"
+            },
+            {
+              "var": "antiviral_contraindicated",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "immune",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "vzv_significant_exposure",
+              "value": true
+            },
+            {
+              "var": "vzv_immunity",
+              "value": "immune"
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "vzv_immunity",
+            "op": "in",
+            "values": [
+              "incertain"
+            ]
+          },
+          "message": "Antécédent incertain ou absent (ou originaire d'un pays tropical ou subtropical) : sérologie pour déterminer l'immunité.",
+          "quote_refs": [
+            "RCOG-GTG13-2024-R007"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "vzv_immunity",
+                "op": "in",
+                "values": [
+                  "non_immune"
+                ]
+              },
+              {
+                "var": "antiviral_contraindicated",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Antiviraux contre-indiqués ou mal tolérés : immunoglobulines anti-VZV à envisager, efficaces jusqu'à 10 jours après le contact.",
+          "quote_refs": [
+            "RCOG-GTG13-2024-R009"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "vzv_immunity",
+                "op": "in",
+                "values": [
+                  "non_immune"
+                ]
+              },
+              {
+                "var": "antiviral_contraindicated",
+                "op": "is_false"
+              }
+            ]
+          },
+          "message": "Non immune après contact significatif : prophylaxie post-exposition par aciclovir (ou valaciclovir) oral du 7e au 14e jour après le contact.",
+          "quote_refs": [
+            "RCOG-GTG13-2024-R008",
+            "RCOG-GTG13-2024-R019"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "3d0dd365c0985baea59e0fd43eb30a326e81adb62ed8eb0b4852c14e4fe91252",
+      "review_note": "Validation du 09/12/2026 (lots 31 à 34 : cholestase RCOG GTG 43, pertes de grossesse répétées ESHRE 2022, CMV HAS 2025 et varicelle RCOG GTG 13, herpès ACOG PB 220 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-VZV-VARICELLE-001",
+      "version": "1.0.0",
+      "title": "Varicelle pendant la grossesse : aciclovir oral si consultation dans les 24 h de l'éruption à partir de 20+0 SA (à envisager avant) ; forme sévère : aciclovir intraveineux et hospitalisation ; avis de médecine fœtale ; éviter la naissance dans les 7 jours suivant l'éruption en fin de grossesse (RCOG GTG 13)",
+      "domain": "obstetrique",
+      "subdomain": "infections virales",
+      "pathology_ids": [
+        "OB-42"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "chickenpox_current",
+        "chickenpox_severe",
+        "hours_since_rash_onset"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 70,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "chickenpox_current",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "chickenpox_current"
+      ],
+      "optional_variables": [
+        "chickenpox_severe",
+        "hours_since_rash_onset"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Varicelle pendant la grossesse : contacter immédiatement le médecin ; isolement vis-à-vis des autres femmes enceintes et des nouveau-nés jusqu'à la croûte des lésions (environ 5 jours) ; soins symptomatiques et hygiène ; pas d'immunoglobulines une fois l'éruption apparue ; consulter immédiatement en cas de symptômes respiratoires ou d'aggravation ; morbidité accrue chez l'adulte (pneumopathie, hépatite, encéphalite) ; varicelle avant 28 SA : faible risque de syndrome de varicelle fœtale, avis de médecine fœtale à 16-20 SA ou 5 semaines après l'infection ; amniocentèse discutée seulement après cicatrisation ; infection dans les 4 dernières semaines : éviter si possible une naissance programmée dans les 7 jours suivant l'éruption ; prévenir le néonatologiste ; allaitement possible ; péridurale en peau saine.",
+        "quote_refs": [
+          "RCOG-GTG13-2024-R015",
+          "RCOG-GTG13-2024-R012",
+          "RCOG-GTG13-2024-R016",
+          "RCOG-GTG13-2024-R017",
+          "RCOG-GTG13-2024-R021",
+          "RCOG-GTG13-2024-R022",
+          "RCOG-GTG13-2024-R014",
+          "RCOG-GTG13-2024-R028",
+          "RCOG-GTG13-2024-R029",
+          "RCOG-GTG13-2024-R030",
+          "RCOG-GTG13-2024-R031",
+          "RCOG-GTG13-2024-R032",
+          "RCOG-GTG13-2024-R033",
+          "RCOG-GTG13-2024-R034",
+          "RCOG-GTG13-2024-R026",
+          "RCOG-GTG13-2024-R025"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "RCOG-GTG13-2024-R015",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG13-2024-R012",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG13-2024-R016",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG13-2024-R017",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG13-2024-R021",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG13-2024-R022",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG13-2024-R014",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG13-2024-R028",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG13-2024-R029",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG13-2024-R030",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG13-2024-R031",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG13-2024-R032",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG13-2024-R033",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG13-2024-R034",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG13-2024-R026",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG13-2024-R025",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG13-2024-R020",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG13-2024-R023",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG13-2024-R024",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG13-2024-R018",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG13-2024-R019",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Délai depuis l'éruption saisi en heures ; antiviraux hors AMM pendant la grossesse selon la source.",
+      "limitations": "RCOG GTG 13 (2024, varicelle pendant la grossesse) ; organisation britannique (UKHSA) ; aucune dose d'aciclovir, de valaciclovir ni d'immunoglobulines dans les énoncés de la base.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "24 SA, 12 h",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": "24+0"
+            },
+            {
+              "var": "chickenpox_current",
+              "value": true
+            },
+            {
+              "var": "chickenpox_severe",
+              "value": false
+            },
+            {
+              "var": "hours_since_rash_onset",
+              "value": 12
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "chickenpox_severe",
+            "op": "is_true"
+          },
+          "message": "Varicelle sévère : hospitalisation immédiate en isolement et aciclovir intraveineux ; prise en charge pluridisciplinaire (obstétricien, virologue, néonatologiste).",
+          "quote_refs": [
+            "RCOG-GTG13-2024-R020",
+            "RCOG-GTG13-2024-R022",
+            "RCOG-GTG13-2024-R023",
+            "RCOG-GTG13-2024-R024"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "chickenpox_severe",
+                "op": "is_false"
+              },
+              {
+                "var": "hours_since_rash_onset",
+                "op": "<=",
+                "value": 24,
+                "unit": "hours",
+                "anchor": "within 24 hours of the onset of the rash"
+              },
+              {
+                "var": "ga_weeks",
+                "op": ">=",
+                "value": 20,
+                "unit": "weeks",
+                "anchor": "20+0 weeks of gestation or beyond"
+              }
+            ]
+          },
+          "message": "Consultation dans les 24 heures de l'éruption, à partir de 20+0 SA : aciclovir oral.",
+          "quote_refs": [
+            "RCOG-GTG13-2024-R018",
+            "RCOG-GTG13-2024-R019"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "chickenpox_severe",
+                "op": "is_false"
+              },
+              {
+                "var": "hours_since_rash_onset",
+                "op": "<=",
+                "value": 24,
+                "unit": "hours",
+                "anchor": "within 24 hours of the onset of the rash"
+              },
+              {
+                "var": "ga_weeks",
+                "op": "<",
+                "value": 20,
+                "unit": "weeks",
+                "anchor": "before 20+0 weeks"
+              }
+            ]
+          },
+          "message": "Consultation dans les 24 heures de l'éruption, avant 20+0 SA : aciclovir oral à envisager.",
+          "quote_refs": [
+            "RCOG-GTG13-2024-R018"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "chickenpox_severe",
+                "op": "is_false"
+              },
+              {
+                "var": "hours_since_rash_onset",
+                "op": ">",
+                "value": 24,
+                "unit": "hours",
+                "anchor": "within 24 hours of the onset of the rash"
+              }
+            ]
+          },
+          "message": "Au-delà de 24 heures après l'éruption : critère de l'aciclovir oral de la source non rempli ; surveillance et consultation en cas d'aggravation.",
+          "quote_refs": [
+            "RCOG-GTG13-2024-R018",
+            "RCOG-GTG13-2024-R022"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "e3959059432f0d48d6d4e1efde03f7ac85a990cf60895aaa15ba1e96f3be2661",
+      "review_note": "Validation du 09/12/2026 (lots 31 à 34 : cholestase RCOG GTG 43, pertes de grossesse répétées ESHRE 2022, CMV HAS 2025 et varicelle RCOG GTG 13, herpès ACOG PB 220 ; points signalés acceptés tels qu'implémentés)"
+    }
+  ]
+}

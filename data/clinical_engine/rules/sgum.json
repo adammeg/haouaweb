@@ -1,0 +1,504 @@
+{
+  "_comment": "Règles du syndrome génito-urinaire de la ménopause (CNGOF/GEMVi 2021, NICE NG23, IMS 2025, EAU) ; mêmes principes (ancrage, signature).",
+  "rules": [
+    {
+      "rule_id": "GY-SGUM-001",
+      "version": "1.0.0",
+      "title": "Syndrome génito-urinaire de la ménopause sans antécédent de cancer du sein : diagnostic clinique ; traitement local vaginal en première intention (lubrifiants et hydratants, œstrogène vaginal à faible dose) ; prastérone ou ospémifène en alternative ; pas de laser en première intention (CNGOF 2021, NICE, IMS)",
+      "domain": "gynecologie",
+      "subdomain": "ménopause",
+      "pathology_ids": [
+        "GY-33"
+      ],
+      "trigger": "consultation de gynécologie",
+      "trigger_variables": [
+        "gsm_symptoms"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 30,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "gsm_symptoms",
+            "op": "is_true"
+          },
+          {
+            "var": "history_breast_cancer_or_dcis",
+            "op": "is_false"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "gsm_symptoms",
+        "history_breast_cancer_or_dcis"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Syndrome génito-urinaire de la ménopause : diagnostic clinique, sans examen complémentaire (grade B) ; traitement local vaginal en première intention (grade A) : lubrifiants et hydratants, œstrogènes vaginaux à faible dose (estradiol ou estriol), seuls ou associés, y compris sous traitement hormonal systémique si les symptômes persistent ; informer que les effets indésirables graves sont très rares, que l'absorption est surtout locale et que les symptômes reviennent souvent à l'arrêt ; pas d'effet observé sur l'endomètre à faible dose sur moins de 2 ans ; prastérone vaginale si l'œstrogène ou les hydratants sont inefficaces ou mal tolérés ; ospémifène oral si un traitement local est impraticable ; ni laser en première intention (grade C), ni phytothérapie ; activité sexuelle régulière favorable.",
+        "quote_refs": [
+          "CNGOF-GEMVI-MENOPAUSE-2021-S060",
+          "CNGOF-GEMVI-MENOPAUSE-2021-S074",
+          "CNGOF-GEMVI-MENOPAUSE-2021-S075",
+          "CNGOF-GEMVI-MENOPAUSE-2021-S066",
+          "NICE-NG23-2026-1.5.5",
+          "NICE-NG23-2026-1.5.6",
+          "NICE-NG23-2026-1.5.8",
+          "IMS-MENOPAUSE-2025-S5-11",
+          "CNGOF-GEMVI-MENOPAUSE-2021-S070",
+          "CNGOF-GEMVI-MENOPAUSE-2021-S072",
+          "NICE-NG23-2026-1.5.10",
+          "NICE-NG23-2026-1.5.11",
+          "CNGOF-GEMVI-MENOPAUSE-2021-S076",
+          "CNGOF-GEMVI-MENOPAUSE-2021-S069",
+          "CNGOF-GEMVI-MENOPAUSE-2021-S061"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-GEMVI-MENOPAUSE-2021-S060",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-GEMVI-MENOPAUSE-2021-S074",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-GEMVI-MENOPAUSE-2021-S075",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-GEMVI-MENOPAUSE-2021-S066",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG23-2026-1.5.5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG23-2026-1.5.6",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG23-2026-1.5.8",
+          "role": "recommandation"
+        },
+        {
+          "ref": "IMS-MENOPAUSE-2025-S5-11",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-GEMVI-MENOPAUSE-2021-S070",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-GEMVI-MENOPAUSE-2021-S072",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG23-2026-1.5.10",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG23-2026-1.5.11",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-GEMVI-MENOPAUSE-2021-S076",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-GEMVI-MENOPAUSE-2021-S069",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-GEMVI-MENOPAUSE-2021-S061",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": "CNGOF/GEMVi 2021 : lubrifiants et hydratants en première intention, puis traitement hormonal vaginal à faible dose en deuxième intention selon l'évolution (avis d'experts ; traitement local vaginal en première intention, grade A) ; NICE NG23 et IMS 2025 : œstrogène vaginal proposé d'emblée, seul ou avec hydratants ou lubrifiants.",
+      "interpretation_notes": "L'antécédent de cancer du sein doit être documenté (règle distincte en cas d'antécédent).",
+      "limitations": "CNGOF/GEMVi 2021 (ménopause), NICE NG23 (2026), IMS 2025, EAU 2026 et ACOG 2019 ; décision partagée ; aucune dose d'œstrogène vaginal, de prastérone ni d'ospémifène dans ces sources.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "sans antécédent",
+          "observations": [
+            {
+              "var": "gsm_symptoms",
+              "value": true
+            },
+            {
+              "var": "history_breast_cancer_or_dcis",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "antécédent de cancer du sein",
+          "observations": [
+            {
+              "var": "gsm_symptoms",
+              "value": true
+            },
+            {
+              "var": "history_breast_cancer_or_dcis",
+              "value": true
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "469442c9370ace85366769ebb50e1b17395a819d361db078293c64c94a735ff7",
+      "review_note": "Validation du 09/12/2026 (syndrome génito-urinaire de la ménopause, CNGOF/GEMVi 2021 / NICE NG23 / IMS 2025 / EAU ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-SGUM-SEIN-001",
+      "version": "1.0.0",
+      "title": "Syndrome génito-urinaire après un cancer du sein : traitements non hormonaux d'abord ; œstrogène vaginal à envisager si les symptômes persistent, selon le risque de récidive et les récepteurs ; inhibiteur de l'aromatase : avis de l'oncologue (NICE, IMS, CNGOF 2021)",
+      "domain": "gynecologie",
+      "subdomain": "ménopause",
+      "pathology_ids": [
+        "GY-33"
+      ],
+      "trigger": "consultation de gynécologie",
+      "trigger_variables": [
+        "gsm_symptoms"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "gsm_symptoms",
+            "op": "is_true"
+          },
+          {
+            "var": "history_breast_cancer_or_dcis",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "gsm_symptoms",
+        "history_breast_cancer_or_dcis"
+      ],
+      "optional_variables": [
+        "aromatase_inhibitor_current",
+        "breast_cancer_er_status"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Antécédent de cancer du sein : hydratants et lubrifiants non hormonaux en première intention ; œstrogène vaginal, prastérone ou ospémifène pas en première intention ; œstrogène vaginal à envisager si les symptômes persistent malgré les traitements non hormonaux (hors AMM selon NICE), éventuellement associé à un hydratant ; évaluer le risque de récidive : effet de l'œstrogène vaginal sur la récidive inconnu, absorption systémique minime ; sécurité incertaine selon le CNGOF.",
+        "quote_refs": [
+          "NICE-NG23-2026-1.5.9",
+          "IMS-MENOPAUSE-2025-S5-53",
+          "NICE-NG23-2026-1.5.15",
+          "IMS-MENOPAUSE-2025-S5-54",
+          "NICE-NG23-2026-1.5.17",
+          "CNGOF-GEMVI-MENOPAUSE-2021-S071"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG23-2026-1.5.9",
+          "role": "recommandation"
+        },
+        {
+          "ref": "IMS-MENOPAUSE-2025-S5-53",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG23-2026-1.5.15",
+          "role": "recommandation"
+        },
+        {
+          "ref": "IMS-MENOPAUSE-2025-S5-54",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG23-2026-1.5.17",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-GEMVI-MENOPAUSE-2021-S071",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG23-2026-1.5.16",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG23-2026-1.5.18",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG23-2026-1.5.19",
+          "role": "recommandation"
+        },
+        {
+          "ref": "IMS-MENOPAUSE-2025-S12-23",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Statut des récepteurs et traitement adjuvant saisis par le médecin.",
+      "limitations": "CNGOF/GEMVi 2021 (ménopause), NICE NG23 (2026), IMS 2025, EAU 2026 et ACOG 2019 ; décision partagée ; aucune dose d'œstrogène vaginal, de prastérone ni d'ospémifène dans ces sources.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "RE négatifs",
+          "observations": [
+            {
+              "var": "gsm_symptoms",
+              "value": true
+            },
+            {
+              "var": "history_breast_cancer_or_dcis",
+              "value": true
+            },
+            {
+              "var": "aromatase_inhibitor_current",
+              "value": false
+            },
+            {
+              "var": "breast_cancer_er_status",
+              "value": "negatif"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "sans antécédent",
+          "observations": [
+            {
+              "var": "gsm_symptoms",
+              "value": true
+            },
+            {
+              "var": "history_breast_cancer_or_dcis",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "aromatase_inhibitor_current",
+            "op": "is_true"
+          },
+          "message": "Sous inhibiteur de l'aromatase : options thérapeutiques définies avec le spécialiste du cancer du sein si les symptômes persistent malgré les traitements non hormonaux.",
+          "quote_refs": [
+            "NICE-NG23-2026-1.5.16"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "aromatase_inhibitor_current",
+                "op": "is_false"
+              },
+              {
+                "var": "breast_cancer_er_status",
+                "op": "in",
+                "values": [
+                  "negatif"
+                ]
+              }
+            ]
+          },
+          "message": "Récepteurs aux œstrogènes négatifs : l'œstrogène absorbé par voie vaginale n'augmente probablement pas le risque de récidive (probablement sans danger).",
+          "quote_refs": [
+            "NICE-NG23-2026-1.5.18"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "aromatase_inhibitor_current",
+                "op": "is_false"
+              },
+              {
+                "var": "breast_cancer_er_status",
+                "op": "in",
+                "values": [
+                  "positif"
+                ]
+              }
+            ]
+          },
+          "message": "Récepteurs aux œstrogènes positifs : effet inconnu sur la récidive ; un traitement bloquant les récepteurs (tamoxifène) réduirait cet effet potentiel ; l'œstrogène vaginal paraît sans danger sous tamoxifène.",
+          "quote_refs": [
+            "NICE-NG23-2026-1.5.19",
+            "IMS-MENOPAUSE-2025-S12-23"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "4d6223414cca68988ea35594b087406826f1e2c8c799bdf54ece58f0a4a76ff8",
+      "review_note": "Validation du 09/12/2026 (syndrome génito-urinaire de la ménopause, CNGOF/GEMVi 2021 / NICE NG23 / IMS 2025 / EAU ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-SGUM-URO-001",
+      "version": "1.0.0",
+      "title": "Femme ménopausée avec cystites récidivantes ou symptômes urinaires : œstrogène vaginal (prévention des cystites récidivantes, symptômes du bas appareil urinaire, hyperactivité vésicale avec antimuscarinique) (EAU, IMS, NICE)",
+      "domain": "gynecologie",
+      "subdomain": "ménopause",
+      "pathology_ids": [
+        "GY-33"
+      ],
+      "trigger": "consultation de gynécologie",
+      "trigger_variables": [
+        "postmenopausal"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 32,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "postmenopausal",
+            "op": "is_true"
+          },
+          {
+            "any": [
+              {
+                "var": "recurrent_cystitis_history",
+                "op": "is_true"
+              },
+              {
+                "var": "urinary_symptoms",
+                "op": "is_true"
+              }
+            ]
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "postmenopausal"
+      ],
+      "optional_variables": [
+        "recurrent_cystitis_history",
+        "urinary_symptoms"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Femme ménopausée : œstrogène vaginal pour prévenir les cystites récidivantes et à envisager devant des symptômes du bas appareil urinaire ; hyperactivité vésicale : antimuscarinique associé à l'œstrogène vaginal en première ligne ; préparation et durée optimales inconnues ; DHEA, ospémifène et laser : preuves insuffisantes pour les symptômes urinaires.",
+        "quote_refs": [
+          "EAU-UTI-2026-R015",
+          "IMS-MENOPAUSE-2025-S5-29",
+          "IMS-MENOPAUSE-2025-S5-28",
+          "IMS-MENOPAUSE-2025-S5-31",
+          "NICE-NG123-2019-1.4.37",
+          "IMS-MENOPAUSE-2025-S5-30",
+          "IMS-MENOPAUSE-2025-S5-33"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "EAU-UTI-2026-R015",
+          "role": "recommandation"
+        },
+        {
+          "ref": "IMS-MENOPAUSE-2025-S5-29",
+          "role": "recommandation"
+        },
+        {
+          "ref": "IMS-MENOPAUSE-2025-S5-28",
+          "role": "recommandation"
+        },
+        {
+          "ref": "IMS-MENOPAUSE-2025-S5-31",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.4.37",
+          "role": "recommandation"
+        },
+        {
+          "ref": "IMS-MENOPAUSE-2025-S5-30",
+          "role": "recommandation"
+        },
+        {
+          "ref": "IMS-MENOPAUSE-2025-S5-33",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Cancer du sein : voir la règle GY-SGUM-SEIN-001 avant de proposer un œstrogène vaginal.",
+      "limitations": "CNGOF/GEMVi 2021 (ménopause), NICE NG23 (2026), IMS 2025, EAU 2026 et ACOG 2019 ; décision partagée ; aucune dose d'œstrogène vaginal, de prastérone ni d'ospémifène dans ces sources.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "cystites récidivantes",
+          "observations": [
+            {
+              "var": "postmenopausal",
+              "value": true
+            },
+            {
+              "var": "recurrent_cystitis_history",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "non ménopausée",
+          "observations": [
+            {
+              "var": "postmenopausal",
+              "value": false
+            },
+            {
+              "var": "recurrent_cystitis_history",
+              "value": true
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "ffbe9d129acbc7e9e3c46722ab84de47e8f78f27f116defd7624d4061ecb1a58",
+      "review_note": "Validation du 09/12/2026 (syndrome génito-urinaire de la ménopause, CNGOF/GEMVi 2021 / NICE NG23 / IMS 2025 / EAU ; points signalés acceptés tels qu'implémentés)"
+    }
+  ]
+}

@@ -1,0 +1,470 @@
+{
+  "_comment": "Règles du traitement du SOPK et de l'induction de l'ovulation (SOPK 2023) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "GY-SOPK-TTT-001",
+      "version": "1.0.0",
+      "title": "SOPK : mode de vie au centre de la prise en charge ; COC pour l'hirsutisme et les cycles irréguliers ; metformine si IMC ≥ 25 ; anti-androgènes après 6 mois de réponse insuffisante, avec contraception ; dépistage de la dépression et de l'anxiété (SOPK 2023)",
+      "domain": "gynecologie",
+      "subdomain": "SOPK",
+      "pathology_ids": [
+        "GY-05"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "pcos_diagnosed"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 35,
+      "applicability": {
+        "all": [
+          {
+            "not": {
+              "all": [
+                {
+                  "var": "pregnant",
+                  "op": "known"
+                },
+                {
+                  "var": "pregnant",
+                  "op": "is_true"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "pcos_diagnosed",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pcos_diagnosed"
+      ],
+      "optional_variables": [
+        "hirsutism",
+        "bmi"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "SOPK : mode de vie (alimentation, activité physique, stratégies comportementales) pour toutes, sans stigmatisation du poids ; COC pour l'hirsutisme et les cycles irréguliers (pas d'avantage aux fortes doses d'éthinylestradiol, éthinylestradiol 35 µg-acétate de cyprotérone en deuxième intention) ; protection endométriale (progestatifs) ; information sur le risque d'hyperplasie et de cancer de l'endomètre ; dépistage de la dépression et de l'anxiété, de l'apnée du sommeil ; traitements anti-obésité possibles en complément (contraception sous agonistes du GLP-1).",
+        "quote_refs": [
+          "PCOS-INTL-2023-3.1.1",
+          "PCOS-INTL-2023-3.1.3",
+          "PCOS-INTL-2023-3.6.2",
+          "PCOS-INTL-2023-4.2.1",
+          "PCOS-INTL-2023-4.2.3",
+          "PCOS-INTL-2023-4.2.5",
+          "PCOS-INTL-2023-4.2.6",
+          "PCOS-INTL-2023-1.11.2",
+          "PCOS-INTL-2023-1.11.4",
+          "PCOS-INTL-2023-2.2.1",
+          "PCOS-INTL-2023-2.2.2",
+          "PCOS-INTL-2023-1.10.2",
+          "PCOS-INTL-2023-4.5.1",
+          "PCOS-INTL-2023-4.5.2"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "PCOS-INTL-2023-3.1.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-3.1.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-3.6.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-4.2.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-4.2.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-4.2.5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-4.2.6",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-1.11.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-1.11.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-2.2.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-2.2.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-1.10.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-4.5.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-4.5.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-4.4.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-4.6.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-4.6.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-4.6.5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-4.3.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-4.3.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-4.4.4.",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-4.3.3",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "IMC en kg/m2 ; seuil de 25 inclus.",
+      "limitations": "Guideline internationale SOPK 2023 ; médicaments hors AMM dans l'indication dans de nombreux pays (dont le létrozole) ; décision partagée.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "IMC 28 hirsutisme",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "pcos_diagnosed",
+              "value": true
+            },
+            {
+              "var": "bmi",
+              "value": 28
+            },
+            {
+              "var": "hirsutism",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "hirsutism",
+                "op": "known"
+              },
+              {
+                "var": "hirsutism",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Hirsutisme : COC en première intention ; anti-androgènes avec contraception efficace si réponse insuffisante après au moins 6 mois de COC ou de traitements cosmétiques (risque de sous-virilisation d'un fœtus masculin) ; acétate de cyprotérone à forte dose déconseillé (méningiome).",
+          "quote_refs": [
+            "PCOS-INTL-2023-4.4.1",
+            "PCOS-INTL-2023-4.6.1",
+            "PCOS-INTL-2023-4.6.3",
+            "PCOS-INTL-2023-4.6.5"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "bmi",
+                "op": "known"
+              },
+              {
+                "var": "bmi",
+                "op": ">=",
+                "value": 25,
+                "unit": "kg/m2",
+                "anchor": "BMI ≥ 25 kg/m2"
+              }
+            ]
+          },
+          "message": "IMC ≥ 25 : metformine à envisager pour les paramètres anthropométriques et métaboliques, avec intervention sur le mode de vie ; association au COC surtout si risque métabolique élevé.",
+          "quote_refs": [
+            "PCOS-INTL-2023-4.3.1",
+            "PCOS-INTL-2023-4.3.4",
+            "PCOS-INTL-2023-4.4.4."
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "bmi",
+                "op": "known"
+              },
+              {
+                "var": "bmi",
+                "op": "<",
+                "value": 25,
+                "unit": "kg/m2",
+                "anchor": "BMI ≥ 25 kg/m2"
+              }
+            ]
+          },
+          "message": "IMC < 25 : metformine possible (preuves limitées) ; COC pour les cycles irréguliers.",
+          "quote_refs": [
+            "PCOS-INTL-2023-4.3.3",
+            "PCOS-INTL-2023-4.2.1"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "445a89bf94b5f7f8f45fab69044a6c3b56facc0eb0d11ad3ebfc1131a3ee7b81",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 65 à 68 et leurs posologies)"
+    },
+    {
+      "rule_id": "PM-SOPK-OVU-001",
+      "version": "1.0.0",
+      "title": "SOPK et infertilité par anovulation : létrozole en première intention ; gonadotrophines à faible dose ou chirurgie ovarienne cœlioscopique en deuxième intention ; FIV si échec (SOPK 2023)",
+      "domain": "pma",
+      "subdomain": "induction de l'ovulation",
+      "pathology_ids": [
+        "PM-04"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "pcos_anovulatory_infertility"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "all": [
+          {
+            "not": {
+              "all": [
+                {
+                  "var": "pregnant",
+                  "op": "known"
+                },
+                {
+                  "var": "pregnant",
+                  "op": "is_true"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "pcos_anovulatory_infertility",
+            "op": "is_true"
+          },
+          {
+            "var": "oral_ovulation_induction_failed",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pcos_anovulatory_infertility",
+        "oral_ovulation_induction_failed"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "SOPK et infertilité anovulatoire : grossesse souvent possible ; préparation préconceptionnelle (poids, tension, tabac, alcool, alimentation, acide folique à dose plus forte si IMC > 30) ; vitamines prénatales avec l'induction ; grossesse éliminée avant toute induction ; perméabilité tubaire à discuter ; produits hors AMM à expliquer.",
+        "quote_refs": [
+          "PCOS-INTL-2023-5-PP2",
+          "PCOS-INTL-2023-5.1.1",
+          "PCOS-INTL-2023-5.1.2",
+          "PCOS-INTL-2023-5-PP3",
+          "PCOS-INTL-2023-5-PP4",
+          "PCOS-INTL-2023-5.2.1",
+          "PCOS-INTL-2023-5-PP5"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "PCOS-INTL-2023-5-PP2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-5.1.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-5.1.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-5-PP3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-5-PP4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-5.2.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-5-PP5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-5.3.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-5.3.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-5.4.5.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-5.4.1.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-5.4.2.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-5.5.5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-5.5.10",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-5.5.8",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-5.6.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PCOS-INTL-2023-5.7.0.1",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Échec de l'induction orale saisi par le médecin.",
+      "limitations": "Guideline internationale SOPK 2023 ; médicaments hors AMM dans l'indication dans de nombreux pays (dont le létrozole) ; décision partagée.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "première intention",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "pcos_anovulatory_infertility",
+              "value": true
+            },
+            {
+              "var": "oral_ovulation_induction_failed",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "oral_ovulation_induction_failed",
+            "op": "is_false"
+          },
+          "message": "Première intention : létrozole (pas en cas de grossesse possible), plutôt que le citrate de clomifène ; metformine seule moins efficace ; clomifène : risque de grossesse multiple, surveillance échographique.",
+          "quote_refs": [
+            "PCOS-INTL-2023-5.3.1",
+            "PCOS-INTL-2023-5.3.3",
+            "PCOS-INTL-2023-5.4.5.1",
+            "PCOS-INTL-2023-5.4.1.1",
+            "PCOS-INTL-2023-5.4.2.2"
+          ]
+        },
+        {
+          "when": {
+            "var": "oral_ovulation_induction_failed",
+            "op": "is_true"
+          },
+          "message": "Échec de l'induction orale : gonadotrophines à faible dose (croissance monofolliculaire, annulation du cycle si plus de 2 follicules de plus de 14 mm) ou chirurgie ovarienne cœlioscopique ; FIV si échec des traitements de première et deuxième intention.",
+          "quote_refs": [
+            "PCOS-INTL-2023-5.5.5",
+            "PCOS-INTL-2023-5.5.10",
+            "PCOS-INTL-2023-5.5.8",
+            "PCOS-INTL-2023-5.6.1",
+            "PCOS-INTL-2023-5.7.0.1"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "f64567ab7bae049af4bf4cb189bf639665dada9b1adc0595c8b065b3b790d913",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 65 à 68 et leurs posologies)"
+    }
+  ]
+}

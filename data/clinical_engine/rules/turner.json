@@ -1,0 +1,406 @@
+{
+  "_comment": "Règles du syndrome de Turner (guideline 2024) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "GY-TURNER-PREG-001",
+      "version": "1.0.0",
+      "title": "Syndrome de Turner et projet de grossesse ou d'AMP : imagerie cardiovasculaire dans les 2 ans, avis cardiologue et médecine fœtale ; ASI > 2,5 cm/m2 : grossesse à éviter ; ASI > 2,0 ou autre facteur de risque : suivi péripartum en centre expert ; pression artérielle < 130/80 (Turner 2024)",
+      "domain": "gynecologie",
+      "subdomain": "syndrome de Turner",
+      "pathology_ids": [
+        "GY-08"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "turner_syndrome",
+        "pregnancy_or_art_planned"
+      ],
+      "kind": "alert",
+      "severity": "high",
+      "priority": 65,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "turner_syndrome",
+            "op": "is_true"
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "var": "pregnant",
+                    "op": "known"
+                  },
+                  {
+                    "var": "pregnant",
+                    "op": "is_true"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "var": "pregnancy_or_art_planned",
+                    "op": "known"
+                  },
+                  {
+                    "var": "pregnancy_or_art_planned",
+                    "op": "is_true"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "turner_syndrome"
+      ],
+      "optional_variables": [
+        "aortic_size_index",
+        "turner_dissection_risk_factor",
+        "pregnant",
+        "pregnancy_or_art_planned"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "alert",
+        "message": "Syndrome de Turner, grossesse envisagée ou en cours : bilan cardiaque complet et conseil par un spécialiste de médecine fœtale et un cardiologue expert avant la grossesse (surtout en cas de don d'ovocytes ou d'embryons) ; IRM ou scanner cardiovasculaire au moins dans les 2 ans précédant la grossesse ou l'AMP ; pression artérielle < 130/80 mmHg en péripartum ; aspirine et antihypertenseurs selon les recommandations usuelles ; diagnostic prénatal si mosaïque enceinte spontanément ; consulter en urgence devant une douleur évocatrice de dissection.",
+        "quote_refs": [
+          "TURNER-2024-R6.5",
+          "TURNER-2024-R4.32",
+          "TURNER-2024-R4.35",
+          "TURNER-2024-R1.13",
+          "TURNER-2024-R4.12"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "TURNER-2024-R6.5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "TURNER-2024-R4.32",
+          "role": "recommandation"
+        },
+        {
+          "ref": "TURNER-2024-R4.35",
+          "role": "recommandation"
+        },
+        {
+          "ref": "TURNER-2024-R1.13",
+          "role": "recommandation"
+        },
+        {
+          "ref": "TURNER-2024-R4.12",
+          "role": "recommandation"
+        },
+        {
+          "ref": "TURNER-2024-R4.34",
+          "role": "recommandation"
+        },
+        {
+          "ref": "TURNER-2024-R4.33",
+          "role": "recommandation"
+        },
+        {
+          "ref": "TURNER-2024-R4.36",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "ASI en cm/m2 ; seuils stricts (> 2,0 et > 2,5) ; la source ne classe pas une valeur exactement égale à 2,0, rangée ici avec le faible risque.",
+      "limitations": "Guideline internationale du syndrome de Turner 2024 ; prise en charge par une équipe experte ; aucune dose.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "ASI 2.6",
+          "observations": [
+            {
+              "var": "turner_syndrome",
+              "value": true
+            },
+            {
+              "var": "pregnancy_or_art_planned",
+              "value": true
+            },
+            {
+              "var": "aortic_size_index",
+              "value": 2.6
+            },
+            {
+              "var": "turner_dissection_risk_factor",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "aortic_size_index",
+                "op": "known"
+              },
+              {
+                "var": "aortic_size_index",
+                "op": ">",
+                "value": 2.5,
+                "unit": "cm/m2",
+                "anchor": "ASI > 2.5 cm m−2"
+              }
+            ]
+          },
+          "message": "Dilatation aortique sévère (ASI > 2,5 cm/m2) : AMP et conception spontanée à éviter, surtout avec un autre facteur de risque de dissection.",
+          "quote_refs": [
+            "TURNER-2024-R4.34"
+          ]
+        },
+        {
+          "when": {
+            "any": [
+              {
+                "all": [
+                  {
+                    "var": "turner_dissection_risk_factor",
+                    "op": "known"
+                  },
+                  {
+                    "var": "turner_dissection_risk_factor",
+                    "op": "is_true"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "var": "aortic_size_index",
+                    "op": "known"
+                  },
+                  {
+                    "var": "aortic_size_index",
+                    "op": ">",
+                    "value": 2.0,
+                    "unit": "cm/m2",
+                    "anchor": "ASI > 2.0 cm m−2"
+                  }
+                ]
+              }
+            ]
+          },
+          "message": "Dilatation aortique (ASI > 2,0 cm/m2) ou autre facteur de risque de dissection : prise en charge cardiovasculaire péripartum individualisée par une équipe pluridisciplinaire, de préférence dans un centre ayant une expertise en chirurgie aortique et en syndrome de Turner.",
+          "quote_refs": [
+            "TURNER-2024-R4.33"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "aortic_size_index",
+                "op": "known"
+              },
+              {
+                "var": "aortic_size_index",
+                "op": "<=",
+                "value": 2.0,
+                "unit": "cm/m2",
+                "anchor": "ASI <2.0 cm m−2"
+              },
+              {
+                "var": "turner_dissection_risk_factor",
+                "op": "is_false"
+              }
+            ]
+          },
+          "message": "Faible risque : échographie cardiaque au moins une fois pendant la grossesse, idéalement vers 20 SA.",
+          "quote_refs": [
+            "TURNER-2024-R4.36"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "352802ff1300c90fea52d2c7924c0a27091c5b990eee8d47506a4210c078358e",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 72 à 75)"
+    },
+    {
+      "rule_id": "GY-TURNER-FERT-001",
+      "version": "1.0.0",
+      "title": "Syndrome de Turner et fertilité : information précoce, orientation vers un spécialiste de la fertilité, AMH dès le diagnostic ; après les premières règles, stimulation et vitrification ovocytaire ; pas de vitrification avant les premières règles ; tissu ovarien seulement en recherche (Turner 2024)",
+      "domain": "gynecologie",
+      "subdomain": "syndrome de Turner",
+      "pathology_ids": [
+        "GY-08",
+        "PM-14"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "turner_syndrome"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "all": [
+          {
+            "not": {
+              "all": [
+                {
+                  "var": "pregnant",
+                  "op": "known"
+                },
+                {
+                  "var": "pregnant",
+                  "op": "is_true"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "turner_syndrome",
+            "op": "is_true"
+          },
+          {
+            "var": "menarche_occurred",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "turner_syndrome",
+        "menarche_occurred"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Syndrome de Turner : information adaptée sur la fertilité réduite (chances liées à une lignée 46,XX et aux règles spontanées, risques maternels et fœtaux accrus) ; conseil précoce sur les options (préservation, don, adoption) ; orientation vers un spécialiste de la fertilité ; AMH dès le diagnostic, annuelle si préservation envisagée ; décision partagée ; PGT possible avec ses propres ovocytes ; traitement œstroprogestatif jusqu'à l'âge habituel de la ménopause.",
+        "quote_refs": [
+          "TURNER-2024-R6.1",
+          "TURNER-2024-R6.2",
+          "TURNER-2024-R6.3",
+          "TURNER-2024-R6.4",
+          "TURNER-2024-R6.9",
+          "TURNER-2024-R1.13",
+          "TURNER-2024-R3.9"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "TURNER-2024-R6.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "TURNER-2024-R6.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "TURNER-2024-R6.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "TURNER-2024-R6.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "TURNER-2024-R6.9",
+          "role": "recommandation"
+        },
+        {
+          "ref": "TURNER-2024-R1.13",
+          "role": "recommandation"
+        },
+        {
+          "ref": "TURNER-2024-R3.9",
+          "role": "recommandation"
+        },
+        {
+          "ref": "TURNER-2024-R6.6",
+          "role": "recommandation"
+        },
+        {
+          "ref": "TURNER-2024-R6.8",
+          "role": "recommandation"
+        },
+        {
+          "ref": "TURNER-2024-R6.7",
+          "role": "recommandation"
+        },
+        {
+          "ref": "TURNER-2024-R3.1",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Premières règles saisies par le médecin.",
+      "limitations": "Guideline internationale du syndrome de Turner 2024 ; prise en charge par une équipe experte ; aucune dose.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "post-ménarche",
+          "observations": [
+            {
+              "var": "turner_syndrome",
+              "value": true
+            },
+            {
+              "var": "menarche_occurred",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "menarche_occurred",
+            "op": "is_true"
+          },
+          "message": "Après les premières règles, si potentiel de fertilité et maturité suffisante : stimulation ovarienne et vitrification ovocytaire en première option ; cryoconservation de tissu ovarien seulement dans un protocole de recherche.",
+          "quote_refs": [
+            "TURNER-2024-R6.6",
+            "TURNER-2024-R6.8"
+          ]
+        },
+        {
+          "when": {
+            "var": "menarche_occurred",
+            "op": "is_false"
+          },
+          "message": "Avant les premières règles : pas de stimulation ni de vitrification ovocytaire ; cryoconservation de tissu ovarien seulement dans un protocole de recherche ; LH, FSH et AMH de 8-9 ans à 11-12 ans.",
+          "quote_refs": [
+            "TURNER-2024-R6.7",
+            "TURNER-2024-R6.8",
+            "TURNER-2024-R3.1"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "860f06ffa1dfece47038e1c494badd516e09506697a29f436519b39baab9d6b2",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 72 à 75)"
+    }
+  ]
+}

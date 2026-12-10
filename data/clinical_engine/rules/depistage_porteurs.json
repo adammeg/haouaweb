@@ -1,0 +1,171 @@
+{
+  "_comment": "Règle du dépistage des porteurs (ACOG CO 690, ESHG 2016) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "OB-PORTEURS-001",
+      "version": "1.0.0",
+      "title": "Dépistage des porteurs de maladies récessives : à proposer de préférence avant la grossesse, choix libre et éclairé ; mucoviscidose, amyotrophie spinale, hémoglobinopathies (ACOG) ; conjoint testé si porteuse ; conseil génétique si couple porteur ou consanguin (ACOG 2017, ESHG 2016)",
+      "domain": "obstetrique",
+      "subdomain": "génétique",
+      "pathology_ids": [
+        "OB-10"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "carrier_screening_context",
+        "carrier_status_found",
+        "consanguinity"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 25,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "carrier_screening_context",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "carrier_screening_context"
+      ],
+      "optional_variables": [
+        "carrier_status_found",
+        "consanguinity"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Dépistage des porteurs : objectif d'informer le couple sur ses options reproductives ; de préférence avant la grossesse ; participation volontaire après information sur les bénéfices et limites ; risque résiduel quel que soit le résultat ; selon l'ACOG, proposer à toutes la mucoviscidose, l'amyotrophie spinale, un hémogramme et le dépistage des thalassémies et hémoglobinopathies, l'X fragile si antécédent familial ou insuffisance ovarienne ; panels sans maladies de l'adulte ; ne remplace pas le dépistage néonatal ; mutation familiale connue : recherche ciblée.",
+        "quote_refs": [
+          "ESHG-ECS-2016-R01",
+          "ESHG-ECS-2016-R04",
+          "ESHG-ECS-2016-R08",
+          "ACOG-CO-690-2017-R05",
+          "ACOG-CO-690-2017-R03",
+          "ACOG-CO-690-2017-R11",
+          "ACOG-CO-690-2017-R06",
+          "ACOG-CO-690-2017-R09"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ESHG-ECS-2016-R01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHG-ECS-2016-R04",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHG-ECS-2016-R08",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-690-2017-R05",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-690-2017-R03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-690-2017-R11",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-690-2017-R06",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-690-2017-R09",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-690-2017-R07",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-690-2017-R08",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-690-2017-R04",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Situation saisie par le médecin.",
+      "limitations": "ACOG CO 690 (2017) et ESHG 2016 ; le cadre légal français des examens génétiques (prescription, consentement) n'est pas encodé et prévaut ; le dépistage élargi n'est pas une pratique de routine en France.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "porteuse",
+          "observations": [
+            {
+              "var": "carrier_screening_context",
+              "value": true
+            },
+            {
+              "var": "carrier_status_found",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "carrier_status_found",
+                "op": "known"
+              },
+              {
+                "var": "carrier_status_found",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Porteuse identifiée : dépistage du conjoint et conseil génétique ; couple porteur avant la grossesse : options reproductives (don de gamètes, diagnostic préimplantatoire, diagnostic prénatal).",
+          "quote_refs": [
+            "ACOG-CO-690-2017-R07",
+            "ACOG-CO-690-2017-R08"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "consanguinity",
+                "op": "known"
+              },
+              {
+                "var": "consanguinity",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Couple consanguin : conseil génétique sur le risque de maladies récessives et les limites du dépistage.",
+          "quote_refs": [
+            "ACOG-CO-690-2017-R04"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "c3e23bb8d88e771fe36f069e8097b5be7ba8e32b1cae69483bd7e132de3730c4",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 80 à 82)"
+    }
+  ]
+}

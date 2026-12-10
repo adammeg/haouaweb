@@ -1,0 +1,5 @@
+# Nécessaire uniquement pour construire la base à partir du PDF (commandes build et validate).
+# Répondre aux questions n'utilise que la bibliothèque standard de Python.
+pdfplumber>=0.11
+# Facultatif : seconde extraction de repli pour la validation si `pdftotext` (poppler) est absent.
+pypdf>=4

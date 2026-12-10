@@ -1,0 +1,1265 @@
+{
+  "_comment": "Règles d'urogynécologie : incontinence urinaire et prolapsus (NICE NG123) ; mêmes principes (ancrage, signature).",
+  "rules": [
+    {
+      "rule_id": "GY-IU-BILAN-001",
+      "version": "1.0.0",
+      "title": "Incontinence urinaire : classer le type ; bandelette urinaire ; catalogue mictionnel d'au moins 3 jours ; pas de pad-test, d'imagerie ni de cystoscopie en routine ; critères d'avis spécialisé (NICE NG123)",
+      "domain": "gynecologie",
+      "subdomain": "urogynécologie",
+      "pathology_ids": [
+        "GY-36"
+      ],
+      "trigger": "consultation de gynécologie",
+      "trigger_variables": [
+        "urinary_incontinence"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 30,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "urinary_incontinence",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "urinary_incontinence"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Incontinence urinaire : classer en effort, mixte ou urgenturie/hyperactivité vésicale et traiter selon le symptôme prédominant ; rechercher les facteurs favorisants ; toucher vaginal pour vérifier la contraction des muscles du plancher pelvien ; bandelette urinaire chez toutes (ECBU selon les symptômes et le résultat) ; résidu post-mictionnel par échographie si dysurie ou infections récidivantes ; catalogue mictionnel d'au moins 3 jours ; ni pad-test, ni imagerie (sauf résidu), ni cystoscopie en première intention ; avis spécialisé si douleur vésicale ou urétrale persistante, vessie palpable après miction, masse pelvienne, incontinence fécale associée, maladie neurologique suspectée, dysurie, fistule suspectée, antécédent de chirurgie de l'incontinence, de chirurgie ou de radiothérapie pelvienne pour cancer ; hématurie : filière de suspicion de cancer.",
+        "quote_refs": [
+          "NICE-NG123-2019-1.3.1",
+          "NICE-NG123-2019-1.3.3",
+          "NICE-NG123-2019-1.3.4",
+          "NICE-NG123-2019-1.3.5",
+          "NICE-NG123-2019-1.3.10",
+          "NICE-NG123-2019-1.3.13",
+          "NICE-NG123-2019-1.3.14",
+          "NICE-NG123-2019-1.3.18",
+          "NICE-NG123-2019-1.3.19",
+          "NICE-NG123-2019-1.3.20",
+          "NICE-NG123-2019-1.3.21"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG123-2019-1.3.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.3.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.3.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.3.5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.3.10",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.3.13",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.3.14",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.3.18",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.3.19",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.3.20",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.3.21",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Type saisi par le médecin.",
+      "limitations": "NICE NG123 (2019, incontinence urinaire et prolapsus génital de la femme) ; décision partagée ; aucune RPC française sur ce thème dans la base ; organisation britannique (équipes pluridisciplinaires, registre) adaptée au contexte local.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "incontinence",
+          "observations": [
+            {
+              "var": "urinary_incontinence",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas d'incontinence",
+          "observations": [
+            {
+              "var": "urinary_incontinence",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "5a265444ff134ff4e03f21bbcde1735153896a45e3270f2aa59b4c97436723ba",
+      "review_note": "Validation du 09/12/2026 (lots 27 à 30 : incontinence urinaire et prolapsus NICE NG123, suites de couches NICE NG194, santé mentale périnatale NICE CG192, hyperprolactinémie Pituitary Society 2023 / Endocrine Society 2011 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-IU-TTT-001",
+      "version": "1.0.0",
+      "title": "Incontinence urinaire, première ligne : rééducation périnéale supervisée d'au moins 3 mois (effort ou mixte) ; rééducation vésicale d'au moins 6 semaines (urgenturie ou mixte) ; mesures hygiéno-diététiques (NICE NG123)",
+      "domain": "gynecologie",
+      "subdomain": "urogynécologie",
+      "pathology_ids": [
+        "GY-36"
+      ],
+      "trigger": "consultation de gynécologie",
+      "trigger_variables": [
+        "ui_type"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 32,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "urinary_incontinence",
+            "op": "is_true"
+          },
+          {
+            "var": "ui_type",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "urinary_incontinence",
+        "ui_type"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Mesures associées : réduire la caféine (hyperactivité vésicale), adapter les apports hydriques, perte de poids si IMC > 30 ; pas de traitement hormonal systémique ni de thérapies complémentaires pour l'incontinence ; protections seulement en attente d'un traitement, en complément ou à long terme après exploration des options (revue au moins annuelle).",
+        "quote_refs": [
+          "NICE-NG123-2019-1.4.1",
+          "NICE-NG123-2019-1.4.2",
+          "NICE-NG123-2019-1.4.3",
+          "NICE-NG123-2019-1.4.36",
+          "NICE-NG123-2019-1.4.24",
+          "NICE-NG123-2019-1.4.16",
+          "NICE-NG123-2019-1.4.17"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG123-2019-1.4.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.4.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.4.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.4.36",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.4.24",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.4.16",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.4.17",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.4.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.4.5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.4.7",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.3.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.4.35",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.4.11",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.4.12",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.4.8",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.4.13",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.4.14",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Seuil d'IMC rappelé dans le message, non évalué.",
+      "limitations": "NICE NG123 (2019, incontinence urinaire et prolapsus génital de la femme) ; décision partagée ; aucune RPC française sur ce thème dans la base ; organisation britannique (équipes pluridisciplinaires, registre) adaptée au contexte local.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "effort",
+          "observations": [
+            {
+              "var": "urinary_incontinence",
+              "value": true
+            },
+            {
+              "var": "ui_type",
+              "value": "effort"
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "ui_type",
+            "op": "in",
+            "values": [
+              "effort",
+              "mixte_effort"
+            ]
+          },
+          "message": "Incontinence d'effort ou mixte à prédominance d'effort : rééducation périnéale supervisée d'au moins 3 mois (au moins 8 contractions 3 fois par jour), poursuivie si elle est efficace ; mixte : discuter traitement non chirurgical et médicament de l'hyperactivité vésicale avant toute chirurgie ; duloxétine ni en première ligne ni en deuxième ligne systématique.",
+          "quote_refs": [
+            "NICE-NG123-2019-1.4.4",
+            "NICE-NG123-2019-1.4.5",
+            "NICE-NG123-2019-1.4.7",
+            "NICE-NG123-2019-1.3.2",
+            "NICE-NG123-2019-1.4.35"
+          ]
+        },
+        {
+          "when": {
+            "var": "ui_type",
+            "op": "in",
+            "values": [
+              "urgenturie",
+              "mixte_urgenturie"
+            ]
+          },
+          "message": "Urgenturie ou mixte à prédominance d'urgenturie : rééducation vésicale d'au moins 6 semaines ; si bénéfice insuffisant et pollakiurie gênante, associer un médicament de l'hyperactivité vésicale ; pas d'électrostimulation systématique ni de neurostimulation transcutanée.",
+          "quote_refs": [
+            "NICE-NG123-2019-1.4.11",
+            "NICE-NG123-2019-1.4.12",
+            "NICE-NG123-2019-1.4.8",
+            "NICE-NG123-2019-1.4.13",
+            "NICE-NG123-2019-1.4.14"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "844b3d437dd8a61d2be3e61f4a4f12a2fc7d630a6ccd8fd805039471cf5fb104",
+      "review_note": "Validation du 09/12/2026 (lots 27 à 30 : incontinence urinaire et prolapsus NICE NG123, suites de couches NICE NG194, santé mentale périnatale NICE CG192, hyperprolactinémie Pituitary Society 2023 / Endocrine Society 2011 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-IU-HAV-001",
+      "version": "1.0.0",
+      "title": "Médicament de l'hyperactivité vésicale : anticholinergique le moins coûteux en tenant compte de la charge anticholinergique et du risque cognitif ; réévaluation à 4 semaines ; œstrogène vaginal si syndrome génito-urinaire (NICE NG123)",
+      "domain": "gynecologie",
+      "subdomain": "urogynécologie",
+      "pathology_ids": [
+        "GY-36"
+      ],
+      "trigger": "consultation de gynécologie",
+      "trigger_variables": [
+        "oab_medicine_considered"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "oab_medicine_considered",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "oab_medicine_considered"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Avant le traitement : expliquer les chances de succès, les effets indésirables (bouche sèche, constipation), un bénéfice parfois après 4 semaines, l'incertitude sur les effets cognitifs à long terme ; anticholinergique au coût d'acquisition le plus bas en tenant compte des comorbidités (vidange vésicale, troubles cognitifs, démence), de la charge anticholinergique totale et du risque cognitif ; ni flavoxate, ni propanthéline, ni imipramine ; pas d'oxybutynine à libération immédiate chez la femme âgée fragile ; forme transdermique si la voie orale est mal tolérée ; agonistes bêta-3 selon les évaluations NICE ; desmopressine possible pour une nycturie gênante (prudence, à éviter après 65 ans en cas de maladie cardiovasculaire ou d'hypertension) ; œstrogène vaginal si syndrome génito-urinaire de la ménopause ; réévaluation à 4 semaines (plus tôt si effets indésirables), puis tous les 12 mois (6 mois après 75 ans) ; échec : avis spécialisé.",
+        "quote_refs": [
+          "NICE-NG123-2019-1.4.25",
+          "NICE-NG123-2019-1.4.26",
+          "NICE-NG123-2019-1.4.30",
+          "NICE-NG123-2019-1.4.28",
+          "NICE-NG123-2019-1.4.29",
+          "NICE-NG123-2019-1.4.33",
+          "NICE-NG123-2019-1.4.32",
+          "NICE-NG123-2019-1.4.34",
+          "NICE-NG123-2019-1.4.37",
+          "NICE-NG123-2019-1.4.38",
+          "NICE-NG123-2019-1.4.39",
+          "NICE-NG123-2019-1.4.42",
+          "NICE-NG123-2019-1.4.40"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG123-2019-1.4.25",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.4.26",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.4.30",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.4.28",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.4.29",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.4.33",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.4.32",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.4.34",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.4.37",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.4.38",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.4.39",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.4.42",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.4.40",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Aucune dose d'anticholinergique dans la source.",
+      "limitations": "NICE NG123 (2019, incontinence urinaire et prolapsus génital de la femme) ; décision partagée ; aucune RPC française sur ce thème dans la base ; organisation britannique (équipes pluridisciplinaires, registre) adaptée au contexte local.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "traitement envisagé",
+          "observations": [
+            {
+              "var": "oab_medicine_considered",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "5a49b3b4528e2371e4c29cd2a9e3e189a947b953603aa11f01c781cf6c1f3034",
+      "review_note": "Validation du 09/12/2026 (lots 27 à 30 : incontinence urinaire et prolapsus NICE NG123, suites de couches NICE NG194, santé mentale périnatale NICE CG192, hyperprolactinémie Pituitary Society 2023 / Endocrine Society 2011 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-IU-BOTOX-001",
+      "version": "1.0.0",
+      "title": "Hyperactivité vésicale réfractaire avec hyperactivité détrusorienne : toxine botulique A après avis pluridisciplinaire, seulement si la femme accepte l'autosondage ; neuromodulation sacrée sinon (NICE NG123)",
+      "domain": "gynecologie",
+      "subdomain": "urogynécologie",
+      "pathology_ids": [
+        "GY-36"
+      ],
+      "trigger": "consultation de gynécologie",
+      "trigger_variables": [
+        "oab_refractory_detrusor_overactivity"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 45,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "oab_refractory_detrusor_overactivity",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "oab_refractory_detrusor_overactivity",
+        "self_catheterisation_accepted"
+      ],
+      "optional_variables": [
+        "self_catheterisation_accepted"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Hyperactivité détrusorienne réfractaire : après revue par l'équipe pluridisciplinaire locale, injection intradétrusorienne de toxine botulique A ; informer des chances de soulagement, de l'autosondage, du risque d'infection urinaire et des incertitudes à long terme ; pas de toxine botulique B ; réévaluation dans les 12 semaines.",
+        "quote_refs": [
+          "NICE-NG123-2019-1.4.44",
+          "NICE-NG123-2019-1.4.46",
+          "NICE-NG123-2019-1.4.51",
+          "NICE-NG123-2019-1.4.49"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG123-2019-1.4.44",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.4.46",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.4.51",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.4.49",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.4.47",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.4.48",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.4.52",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Acceptation de l'autosondage saisie par le médecin.",
+      "limitations": "NICE NG123 (2019, incontinence urinaire et prolapsus génital de la femme) ; décision partagée ; aucune RPC française sur ce thème dans la base ; organisation britannique (équipes pluridisciplinaires, registre) adaptée au contexte local.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "autosondage accepté",
+          "observations": [
+            {
+              "var": "oab_refractory_detrusor_overactivity",
+              "value": true
+            },
+            {
+              "var": "self_catheterisation_accepted",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "self_catheterisation_accepted",
+            "op": "is_true"
+          },
+          "message": "Autosondage accepté : toxine botulique A possible (dose initiale citée par la source).",
+          "quote_refs": [
+            "NICE-NG123-2019-1.4.47",
+            "NICE-NG123-2019-1.4.48"
+          ]
+        },
+        {
+          "when": {
+            "var": "self_catheterisation_accepted",
+            "op": "is_false"
+          },
+          "message": "Autosondage refusé : ne pas débuter la toxine botulique A ; neuromodulation sacrée percutanée après avis pluridisciplinaire.",
+          "quote_refs": [
+            "NICE-NG123-2019-1.4.47",
+            "NICE-NG123-2019-1.4.52"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "521faae293fd5956ac9e9cd0c803a4ae213e1b4e6c6a74b6f62bf91c5dd721fa",
+      "review_note": "Validation du 09/12/2026 (lots 27 à 30 : incontinence urinaire et prolapsus NICE NG123, suites de couches NICE NG194, santé mentale périnatale NICE CG192, hyperprolactinémie Pituitary Society 2023 / Endocrine Society 2011 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-IU-CHIR-001",
+      "version": "1.0.0",
+      "title": "Chirurgie de l'incontinence urinaire d'effort : aide à la décision ; colposuspension, fronde aponévrotique ou bandelette rétropubienne ; urodynamique seulement dans certaines situations ; suivi dans les 6 mois (NICE NG123)",
+      "domain": "gynecologie",
+      "subdomain": "urogynécologie",
+      "pathology_ids": [
+        "GY-36"
+      ],
+      "trigger": "consultation de gynécologie",
+      "trigger_variables": [
+        "sui_surgery_considered"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 42,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "sui_surgery_considered",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "sui_surgery_considered"
+      ],
+      "optional_variables": [
+        "urodynamics_criteria"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Échec du traitement non chirurgical : aide à la décision partagée (bénéfices, risques, incertitudes à long terme, notamment des prothèses) ; choix entre colposuspension (ouverte ou cœlioscopique), fronde aponévrotique autologue et bandelette sous-urétrale rétropubienne (implant permanent, retrait complet parfois impossible ; voie transobturatrice seulement dans des situations particulières) ; agents de comblement si les autres options ne conviennent pas ; ni colporraphie antérieure, ni suspension à l'aiguille, ni Marshall-Marchetti-Krantz ; sphincter artificiel seulement après échec chirurgical ; consultation de suivi dans les 6 mois avec examen vaginal si bandelette.",
+        "quote_refs": [
+          "NICE-NG123-2019-1.5.1",
+          "NICE-NG123-2019-1.5.2",
+          "NICE-NG123-2019-1.5.7",
+          "NICE-NG123-2019-1.5.10",
+          "NICE-NG123-2019-1.5.3",
+          "NICE-NG123-2019-1.5.14",
+          "NICE-NG123-2019-1.5.12",
+          "NICE-NG123-2019-1.5.15",
+          "NICE-NG123-2019-1.5.16"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG123-2019-1.5.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.5.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.5.7",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.5.10",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.5.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.5.14",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.5.12",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.5.15",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.5.16",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.3.16",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.3.15",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Critères d'urodynamique saisis par le médecin.",
+      "limitations": "NICE NG123 (2019, incontinence urinaire et prolapsus génital de la femme) ; décision partagée ; aucune RPC française sur ce thème dans la base ; organisation britannique (équipes pluridisciplinaires, registre) adaptée au contexte local.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "effort pur",
+          "observations": [
+            {
+              "var": "sui_surgery_considered",
+              "value": true
+            },
+            {
+              "var": "urodynamics_criteria",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "urodynamics_criteria",
+            "op": "is_true"
+          },
+          "message": "Prédominance d'urgenturie ou type incertain, dysurie, prolapsus antérieur ou apical, ou antécédent de chirurgie de l'incontinence : cystomanométrie de remplissage et de vidange avant la chirurgie.",
+          "quote_refs": [
+            "NICE-NG123-2019-1.3.16"
+          ]
+        },
+        {
+          "when": {
+            "var": "urodynamics_criteria",
+            "op": "is_false"
+          },
+          "message": "Incontinence d'effort (ou mixte à prédominance d'effort) établie par l'histoire et l'examen : pas de bilan urodynamique avant une première chirurgie.",
+          "quote_refs": [
+            "NICE-NG123-2019-1.3.15"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "6350803cf87c2a0fc030db7b4205336a7e19104e25791480ee9d74411ce12cef",
+      "review_note": "Validation du 09/12/2026 (lots 27 à 30 : incontinence urinaire et prolapsus NICE NG123, suites de couches NICE NG194, santé mentale périnatale NICE CG192, hyperprolactinémie Pituitary Society 2023 / Endocrine Society 2011 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-PROLAPSUS-001",
+      "version": "1.0.0",
+      "title": "Prolapsus génital : examen POP-Q sans imagerie ; options discutées (abstention, rééducation, pessaire, chirurgie) ; rééducation supervisée d'au moins 16 semaines aux stades 1-2 ; pessaire et ses précautions (NICE NG123)",
+      "domain": "gynecologie",
+      "subdomain": "urogynécologie",
+      "pathology_ids": [
+        "GY-37"
+      ],
+      "trigger": "consultation de gynécologie",
+      "trigger_variables": [
+        "pelvic_organ_prolapse",
+        "pop_q_stage"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 32,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "pelvic_organ_prolapse",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pelvic_organ_prolapse"
+      ],
+      "optional_variables": [
+        "pop_q_stage"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Prolapsus : interrogatoire (symptômes urinaires, digestifs, sexuels), examen éliminant une masse pelvienne, classification POP-Q, évaluation des muscles du plancher pelvien et de la trophicité vaginale ; pas d'imagerie de routine ; options discutées (abstention, traitement non chirurgical, chirurgie) selon les préférences, le compartiment, les comorbidités, l'âge et le désir de grossesse ; perte de poids si IMC > 30, éviter le port de charges lourdes, traiter la constipation ; œstrogène vaginal si syndrome génito-urinaire (anneau si troubles cognitifs ou physiques) ; pessaire possible seul ou avec rééducation : plusieurs essais parfois, effets sur la sexualité, complications (pertes, saignements, retrait difficile, expulsion), retrait au moins tous les 6 mois, consultation tous les 6 mois si risque de complications ; chirurgie si échec ou refus du traitement non chirurgical.",
+        "quote_refs": [
+          "NICE-NG123-2019-1.6.1",
+          "NICE-NG123-2019-1.6.3",
+          "NICE-NG123-2019-1.6.5",
+          "NICE-NG123-2019-1.7.1",
+          "NICE-NG123-2019-1.7.2",
+          "NICE-NG123-2019-1.7.3",
+          "NICE-NG123-2019-1.7.4",
+          "NICE-NG123-2019-1.7.6",
+          "NICE-NG123-2019-1.7.8",
+          "NICE-NG123-2019-1.7.9",
+          "NICE-NG123-2019-1.8.1"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG123-2019-1.6.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.6.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.6.5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.7.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.7.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.7.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.7.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.7.6",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.7.8",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.7.9",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.8.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.7.5",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Stade POP-Q saisi par le médecin.",
+      "limitations": "NICE NG123 (2019, incontinence urinaire et prolapsus génital de la femme) ; décision partagée ; aucune RPC française sur ce thème dans la base ; organisation britannique (équipes pluridisciplinaires, registre) adaptée au contexte local.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "stade 2",
+          "observations": [
+            {
+              "var": "pelvic_organ_prolapse",
+              "value": true
+            },
+            {
+              "var": "pop_q_stage",
+              "value": "2"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas de prolapsus",
+          "observations": [
+            {
+              "var": "pelvic_organ_prolapse",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "pop_q_stage",
+            "op": "in",
+            "values": [
+              "1",
+              "2"
+            ]
+          },
+          "message": "Prolapsus symptomatique de stade POP-Q 1 ou 2 : rééducation périnéale supervisée d'au moins 16 semaines en première option, poursuivie si elle est efficace.",
+          "quote_refs": [
+            "NICE-NG123-2019-1.7.5"
+          ]
+        },
+        {
+          "when": {
+            "var": "pop_q_stage",
+            "op": "in",
+            "values": [
+              "3",
+              "4"
+            ]
+          },
+          "message": "Stade POP-Q 3 ou 4 : pessaire ou chirurgie selon les préférences après discussion.",
+          "quote_refs": [
+            "NICE-NG123-2019-1.7.6",
+            "NICE-NG123-2019-1.8.1"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "6b526c3220727f329db2141e717552bf3e0f16349d1b7cbc808f241bc883f56e",
+      "review_note": "Validation du 09/12/2026 (lots 27 à 30 : incontinence urinaire et prolapsus NICE NG123, suites de couches NICE NG194, santé mentale périnatale NICE CG192, hyperprolactinémie Pituitary Society 2023 / Endocrine Society 2011 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-PROLAPSUS-CHIR-001",
+      "version": "1.0.0",
+      "title": "Chirurgie du prolapsus : aide à la décision ; choix selon le compartiment et le souhait de conserver l'utérus ; pas de prothèse vaginale en dehors de la recherche ; pas de chirurgie préventive de l'incontinence ; revue à 6 mois (NICE NG123)",
+      "domain": "gynecologie",
+      "subdomain": "urogynécologie",
+      "pathology_ids": [
+        "GY-37"
+      ],
+      "trigger": "consultation de gynécologie",
+      "trigger_variables": [
+        "prolapse_surgery_type"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "prolapse_surgery_type",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "prolapse_surgery_type"
+      ],
+      "optional_variables": [
+        "uterus_preservation_wished"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Chirurgie du prolapsus : aide à la décision partagée (options, risques dont fonctions urinaire, digestive et sexuelle, récidive, incertitudes sur les prothèses) ; pas de chirurgie de l'incontinence chez une femme continente ; risque d'incontinence après chirurgie antérieure ou apicale ; incontinence d'effort associée : chirurgie combinée à discuter ; prothèse : information, registre ; revue à 6 mois avec examen vaginal (exposition de prothèse).",
+        "quote_refs": [
+          "NICE-NG123-2019-1.8.2",
+          "NICE-NG123-2019-1.8.3",
+          "NICE-NG123-2019-1.8.4",
+          "NICE-NG123-2019-1.9.1",
+          "NICE-NG123-2019-1.8.6",
+          "NICE-NG123-2019-1.8.24"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG123-2019-1.8.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.8.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.8.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.9.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.8.6",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.8.24",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.8.11",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.8.13",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.8.10",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.8.18",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.8.16",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.8.20",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.8.22",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.8.23",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Compartiment saisi par le médecin.",
+      "limitations": "NICE NG123 (2019, incontinence urinaire et prolapsus génital de la femme) ; décision partagée ; aucune RPC française sur ce thème dans la base ; organisation britannique (équipes pluridisciplinaires, registre) adaptée au contexte local.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "utérin, conservation",
+          "observations": [
+            {
+              "var": "prolapse_surgery_type",
+              "value": "uterin"
+            },
+            {
+              "var": "uterus_preservation_wished",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "prolapse_surgery_type",
+                "op": "in",
+                "values": [
+                  "uterin"
+                ]
+              },
+              {
+                "var": "uterus_preservation_wished",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Prolapsus utérin avec souhait de conserver l'utérus : hystéropexie sacro-spinale par voie vaginale avec fils ou intervention de Manchester (sauf désir de grossesse), ou sacro-hystéropexie avec prothèse ; désir de grossesse : avis de l'équipe régionale.",
+          "quote_refs": [
+            "NICE-NG123-2019-1.8.11",
+            "NICE-NG123-2019-1.8.13"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "prolapse_surgery_type",
+                "op": "in",
+                "values": [
+                  "uterin"
+                ]
+              },
+              {
+                "var": "uterus_preservation_wished",
+                "op": "is_false"
+              }
+            ]
+          },
+          "message": "Prolapsus utérin sans préférence de conservation : hystérectomie vaginale (avec ou sans fixation sacro-spinale), hystéropexie sacro-spinale, Manchester, ou sacro-hystéropexie avec prothèse ; colpocléisis si pas de rapports et risque opératoire élevé.",
+          "quote_refs": [
+            "NICE-NG123-2019-1.8.10",
+            "NICE-NG123-2019-1.8.18"
+          ]
+        },
+        {
+          "when": {
+            "var": "prolapse_surgery_type",
+            "op": "in",
+            "values": [
+              "voute"
+            ]
+          },
+          "message": "Prolapsus du fond vaginal : fixation sacro-spinale avec fils ou sacrocolpopexie avec prothèse ; colpocléisis si pas de rapports et risque opératoire élevé.",
+          "quote_refs": [
+            "NICE-NG123-2019-1.8.16",
+            "NICE-NG123-2019-1.8.18"
+          ]
+        },
+        {
+          "when": {
+            "var": "prolapse_surgery_type",
+            "op": "in",
+            "values": [
+              "anterieur"
+            ]
+          },
+          "message": "Prolapsus antérieur : réparation antérieure sans prothèse ; prothèse vaginale seulement dans le cadre de la recherche.",
+          "quote_refs": [
+            "NICE-NG123-2019-1.8.20",
+            "NICE-NG123-2019-1.8.22"
+          ]
+        },
+        {
+          "when": {
+            "var": "prolapse_surgery_type",
+            "op": "in",
+            "values": [
+              "posterieur"
+            ]
+          },
+          "message": "Prolapsus postérieur : réparation postérieure sans prothèse.",
+          "quote_refs": [
+            "NICE-NG123-2019-1.8.23"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "f37c87a6704b7988a010b553a4740418e736c89075ae6f0d572d9cafeaff8c94",
+      "review_note": "Validation du 09/12/2026 (lots 27 à 30 : incontinence urinaire et prolapsus NICE NG123, suites de couches NICE NG194, santé mentale périnatale NICE CG192, hyperprolactinémie Pituitary Society 2023 / Endocrine Society 2011 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-MESH-001",
+      "version": "1.0.0",
+      "title": "Complication suspectée après bandelette ou prothèse : avis spécialisé ; petite exposition vaginale isolée : crème œstrogénique et revue à 3 mois ; sinon centre régional (NICE NG123)",
+      "domain": "gynecologie",
+      "subdomain": "urogynécologie",
+      "pathology_ids": [
+        "GY-36",
+        "GY-37"
+      ],
+      "trigger": "consultation de gynécologie",
+      "trigger_variables": [
+        "mesh_complication_suspected"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 55,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "mesh_complication_suspected",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "mesh_complication_suspected"
+      ],
+      "optional_variables": [
+        "mesh_exposure_small_isolated"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Symptômes nouveaux après chirurgie avec prothèse (douleur, symptômes vaginaux, urinaires, digestifs, infection) : évaluer une complication et orienter vers un urogynécologue, un urologue ou un chirurgien colorectal ; ablation à discuter avec l'équipe régionale (bénéfice incertain, complications possibles, retrait complet parfois impossible, récidive possible).",
+        "quote_refs": [
+          "NICE-NG123-2019-1.10.1",
+          "NICE-NG123-2019-1.10.2",
+          "NICE-NG123-2019-1.11.1",
+          "NICE-NG123-2019-1.11.2"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG123-2019-1.10.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.10.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.11.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.11.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.10.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.11.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.11.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.11.5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG123-2019-1.11.6",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Taille de l'exposition saisie par le médecin (oui/non : < 1 cm² isolée).",
+      "limitations": "NICE NG123 (2019, incontinence urinaire et prolapsus génital de la femme) ; décision partagée ; aucune RPC française sur ce thème dans la base ; organisation britannique (équipes pluridisciplinaires, registre) adaptée au contexte local.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "petite exposition",
+          "observations": [
+            {
+              "var": "mesh_complication_suspected",
+              "value": true
+            },
+            {
+              "var": "mesh_exposure_small_isolated",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "mesh_exposure_small_isolated",
+            "op": "is_true"
+          },
+          "message": "Exposition vaginale unique < 1 cm² sans autre symptôme : crème œstrogénique locale à discuter, revue dans les 3 mois ; ablation partielle ou complète si refus, absence de réponse à 3 mois.",
+          "quote_refs": [
+            "NICE-NG123-2019-1.10.4",
+            "NICE-NG123-2019-1.11.3",
+            "NICE-NG123-2019-1.11.4",
+            "NICE-NG123-2019-1.11.5"
+          ]
+        },
+        {
+          "when": {
+            "var": "mesh_exposure_small_isolated",
+            "op": "is_false"
+          },
+          "message": "Complication confirmée, exposition ≥ 1 cm², extrusion ou symptômes inexpliqués : centre régional spécialisé dans les complications des prothèses ; infection associée : imagerie et traitement.",
+          "quote_refs": [
+            "NICE-NG123-2019-1.10.4",
+            "NICE-NG123-2019-1.11.5",
+            "NICE-NG123-2019-1.11.6"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "5f8ebc733fde39e80043587cee7f062182f0ced80bb9b5ac31a216b8141e1243",
+      "review_note": "Validation du 09/12/2026 (lots 27 à 30 : incontinence urinaire et prolapsus NICE NG123, suites de couches NICE NG194, santé mentale périnatale NICE CG192, hyperprolactinémie Pituitary Society 2023 / Endocrine Society 2011 ; points signalés acceptés tels qu'implémentés)"
+    }
+  ]
+}

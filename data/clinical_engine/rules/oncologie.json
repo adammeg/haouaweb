@@ -1,0 +1,426 @@
+{
+  "_comment": "Règles d'oncologie et de dépistage ; mêmes principes (ancrage, signature).",
+  "rules": [
+    {
+      "trigger": "saisie clinique",
+      "exclusions": [],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-05",
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-05",
+      "validated_sha256": "254752241eebde90dbcc64a813ffd53879258d88ac174695f1e4ca76f430cec5",
+      "domain": "oncologie",
+      "subdomain": "dépistage du cancer du col",
+      "pathology_ids": [
+        "ON-01",
+        "ON-02"
+      ],
+      "divergences": null,
+      "rule_id": "ON-CCU-DEP-001",
+      "version": "1.0.0",
+      "title": "Dépistage du cancer du col (HAS 2019) : test de dépistage selon l'âge",
+      "trigger_variables": [
+        "cervical_screening_context"
+      ],
+      "kind": "information",
+      "severity": "low",
+      "priority": 20,
+      "applicability": {
+        "all": [
+          {
+            "var": "cervical_screening_context",
+            "op": "is_true"
+          },
+          {
+            "var": "age_years",
+            "op": "between",
+            "min": 25,
+            "max": 65,
+            "unit": "years",
+            "anchor": "de 25 à 65 ans"
+          }
+        ]
+      },
+      "criteria": {
+        "always": true
+      },
+      "required_variables": [
+        "cervical_screening_context",
+        "age_years"
+      ],
+      "action": {
+        "type": "information",
+        "message": "Dépistage du cancer du col : modalités de la HAS selon l'âge (programme national).",
+        "quote_refs": [
+          "HAS-HPV-DEPISTAGE-2019-RC",
+          "HAS-HPV-DEPISTAGE-2019-R1",
+          "HAS-HPV-DEPISTAGE-2019-R2",
+          "HAS-HPV-DEPISTAGE-2019-R3",
+          "HAS-HPV-DEPISTAGE-2019-R4"
+        ]
+      },
+      "action_branches": [
+        {
+          "when": {
+            "var": "age_years",
+            "op": "<",
+            "value": 30,
+            "unit": "years",
+            "anchor": "Entre 25 et 30 ans"
+          },
+          "message": "Entre 25 et 30 ans : dépistage par examen cytologique (deux examens à un an d'intervalle, puis 3 ans après si normaux).",
+          "quote_refs": [
+            "HAS-HPV-DEPISTAGE-2019-R1"
+          ]
+        },
+        {
+          "when": {
+            "var": "age_years",
+            "op": ">=",
+            "value": 30,
+            "unit": "years",
+            "anchor": "À partir de 30 ans"
+          },
+          "message": "À partir de 30 ans : test HPV en dépistage primaire (3 ans après la dernière cytologie normale, puis tous les 5 ans si négatif).",
+          "quote_refs": [
+            "HAS-HPV-DEPISTAGE-2019-R2",
+            "HAS-HPV-DEPISTAGE-2019-R3",
+            "HAS-HPV-DEPISTAGE-2019-R4"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "ref": "HAS-HPV-DEPISTAGE-2019-RC",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-HPV-DEPISTAGE-2019-R1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-HPV-DEPISTAGE-2019-R2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-HPV-DEPISTAGE-2019-R3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-HPV-DEPISTAGE-2019-R4",
+          "role": "recommandation"
+        }
+      ],
+      "interpretation_notes": "« Entre 25 et 30 ans » et « À partir de 30 ans » : 30 ans révolus relève du test HPV. Bornes 25 et 65 incluses.",
+      "limitations": "Femmes asymptomatiques (contexte de dépistage) ; ne s'applique pas au suivi d'une anomalie connue.",
+      "tests": [
+        {
+          "name": "28 ans",
+          "observations": [
+            {
+              "var": "cervical_screening_context",
+              "value": true
+            },
+            {
+              "value": 28,
+              "unit": "years",
+              "var": "age_years"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "66 ans : hors programme",
+          "observations": [
+            {
+              "var": "cervical_screening_context",
+              "value": true
+            },
+            {
+              "value": 66,
+              "unit": "years",
+              "var": "age_years"
+            }
+          ],
+          "expect": "not_applicable"
+        },
+        {
+          "name": "âge inconnu",
+          "observations": [
+            {
+              "var": "cervical_screening_context",
+              "value": true
+            }
+          ],
+          "expect": "indeterminate"
+        }
+      ],
+      "review_note": "Validation du 05/12/2026 (phase 4, premier lot ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "trigger": "saisie clinique",
+      "exclusions": [],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-05",
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-05",
+      "validated_sha256": "f6eb328595307d1d0d9e14ed3352e5a29f135a4a736c0ff09c6d600a3e3577b2",
+      "domain": "oncologie",
+      "subdomain": "dépistage du cancer du col",
+      "pathology_ids": [
+        "ON-01",
+        "ON-02"
+      ],
+      "divergences": null,
+      "rule_id": "ON-CCU-HPVPOS-001",
+      "version": "1.0.0",
+      "title": "Test HPV positif : cytologie réflexe (HAS 2019)",
+      "trigger_variables": [
+        "hpv_test_positive"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 30,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "var": "hpv_test_positive",
+        "op": "is_true"
+      },
+      "required_variables": [
+        "hpv_test_positive"
+      ],
+      "action": {
+        "type": "recommendation",
+        "message": "Recommandation de la source : examen cytologique réflexe après un test HPV positif.",
+        "quote_refs": [
+          "HAS-HPV-DEPISTAGE-2019-R6"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "HAS-HPV-DEPISTAGE-2019-R6",
+          "role": "recommandation"
+        }
+      ],
+      "interpretation_notes": null,
+      "limitations": "Algorithme HAS 2019 du dépistage primaire par test HPV.",
+      "tests": [
+        {
+          "name": "HPV positif",
+          "observations": [
+            {
+              "var": "hpv_test_positive",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "HPV négatif",
+          "observations": [
+            {
+              "var": "hpv_test_positive",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "review_note": "Validation du 05/12/2026 (phase 4, premier lot ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "trigger": "saisie clinique",
+      "exclusions": [],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "conflicts_with": [],
+      "depends_on": [
+        "ON-CCU-HPVPOS-001"
+      ],
+      "supersedes": null,
+      "effective_date": "2026-12-05",
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-05",
+      "validated_sha256": "d616f88b960227d9afdc7cb38206d674f58515b461c9edcc4533fa8e58b2ea98",
+      "domain": "oncologie",
+      "subdomain": "dépistage du cancer du col",
+      "pathology_ids": [
+        "ON-01",
+        "ON-02"
+      ],
+      "divergences": null,
+      "rule_id": "ON-CCU-COLPO-001",
+      "version": "1.0.0",
+      "title": "HPV positif et cytologie réflexe ASC-US ou plus : colposcopie (HAS 2019)",
+      "trigger_variables": [
+        "reflex_cytology_result"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 35,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "var": "reflex_cytology_result",
+        "op": "in",
+        "values": [
+          "ASC-US ou anomalie plus sévère"
+        ]
+      },
+      "required_variables": [
+        "reflex_cytology_result"
+      ],
+      "action": {
+        "type": "recommendation",
+        "message": "Recommandation de la source : rappel de la patiente pour colposcopie.",
+        "quote_refs": [
+          "HAS-HPV-DEPISTAGE-2019-R7"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "HAS-HPV-DEPISTAGE-2019-R7",
+          "role": "recommandation"
+        }
+      ],
+      "interpretation_notes": "Dépend d'un test HPV positif (règle ON-CCU-HPVPOS-001).",
+      "limitations": "Le moteur ne classe pas la cytologie : le résultat est saisi tel que libellé par la source.",
+      "tests": [
+        {
+          "name": "ASC-US",
+          "observations": [
+            {
+              "var": "hpv_test_positive",
+              "value": true
+            },
+            {
+              "var": "reflex_cytology_result",
+              "value": "ASC-US ou anomalie plus sévère"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "cytologie négative",
+          "observations": [
+            {
+              "var": "hpv_test_positive",
+              "value": true
+            },
+            {
+              "var": "reflex_cytology_result",
+              "value": "négative"
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "review_note": "Validation du 05/12/2026 (phase 4, premier lot ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "trigger": "saisie clinique",
+      "exclusions": [],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "conflicts_with": [],
+      "depends_on": [
+        "ON-CCU-HPVPOS-001"
+      ],
+      "supersedes": null,
+      "effective_date": "2026-12-05",
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-05",
+      "validated_sha256": "ac4af0d4c2df52016d2748a98e523c4c67edc43fdf448bd74a6a2a129dd4a1fd",
+      "domain": "oncologie",
+      "subdomain": "dépistage du cancer du col",
+      "pathology_ids": [
+        "ON-01",
+        "ON-02"
+      ],
+      "divergences": null,
+      "rule_id": "ON-CCU-TRIAGE-001",
+      "version": "1.0.0",
+      "title": "HPV positif et cytologie réflexe négative : test HPV à un an (HAS 2019)",
+      "trigger_variables": [
+        "reflex_cytology_result"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 30,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "var": "reflex_cytology_result",
+        "op": "in",
+        "values": [
+          "négative"
+        ]
+      },
+      "required_variables": [
+        "reflex_cytology_result"
+      ],
+      "action": {
+        "type": "recommendation",
+        "message": "Recommandation de la source : test HPV de triage un an plus tard (colposcopie s'il est positif).",
+        "quote_refs": [
+          "HAS-HPV-DEPISTAGE-2019-R8"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "HAS-HPV-DEPISTAGE-2019-R8",
+          "role": "recommandation"
+        }
+      ],
+      "interpretation_notes": "Dépend d'un test HPV positif (règle ON-CCU-HPVPOS-001).",
+      "limitations": "Algorithme HAS 2019.",
+      "tests": [
+        {
+          "name": "cytologie négative",
+          "observations": [
+            {
+              "var": "hpv_test_positive",
+              "value": true
+            },
+            {
+              "var": "reflex_cytology_result",
+              "value": "négative"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "HPV négatif : dépendance non remplie",
+          "observations": [
+            {
+              "var": "hpv_test_positive",
+              "value": false
+            },
+            {
+              "var": "reflex_cytology_result",
+              "value": "négative"
+            }
+          ],
+          "expect": "not_applicable"
+        }
+      ],
+      "review_note": "Validation du 05/12/2026 (phase 4, premier lot ; points signalés acceptés tels qu'implémentés)"
+    }
+  ]
+}

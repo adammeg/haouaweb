@@ -1,0 +1,228 @@
+{
+  "_comment": "Règles de la chirurgie digestive pendant la grossesse (SAGES 2024) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "OB-CHIR-001",
+      "version": "1.0.0",
+      "title": "Appendicite ou pathologie biliaire pendant la grossesse : appendicectomie (cœlioscopie si le fond utérin est sous l'ombilic), cholécystectomie cœlioscopique pour la cholécystite, CPRE pour la lithiase de la voie biliaire principale (SAGES 2024)",
+      "domain": "obstetrique",
+      "subdomain": "chirurgie et grossesse",
+      "pathology_ids": [
+        "OB-35"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "acute_appendicitis",
+        "biliary_disease_type"
+      ],
+      "kind": "alert",
+      "severity": "high",
+      "priority": 65,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "any": [
+          {
+            "all": [
+              {
+                "var": "acute_appendicitis",
+                "op": "known"
+              },
+              {
+                "var": "acute_appendicitis",
+                "op": "is_true"
+              }
+            ]
+          },
+          {
+            "var": "biliary_disease_type",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant"
+      ],
+      "optional_variables": [
+        "acute_appendicitis",
+        "biliary_disease_type",
+        "uterine_fundus_above_umbilicus"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "alert",
+        "message": "Chirurgie digestive pendant la grossesse : décision avec le chirurgien et l'équipe obstétricale.",
+        "quote_refs": [
+          "SAGES-LAP-PREG-2024-R1",
+          "SAGES-LAP-PREG-2024-R4"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "SAGES-LAP-PREG-2024-R1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SAGES-LAP-PREG-2024-R4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SAGES-LAP-PREG-2024-R2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SAGES-LAP-PREG-2024-R3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SAGES-LAP-PREG-2024-R5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SAGES-LAP-PREG-2024-R6",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SAGES-LAP-PREG-2024-R7",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Fond utérin saisi par le médecin.",
+      "limitations": "SAGES 2024 ; recommandations conditionnelles à très faible niveau de preuve ; aucune RPC française dans la base.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "appendicite",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "acute_appendicitis",
+              "value": true
+            },
+            {
+              "var": "uterine_fundus_above_umbilicus",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "all": [
+                  {
+                    "var": "acute_appendicitis",
+                    "op": "known"
+                  },
+                  {
+                    "var": "acute_appendicitis",
+                    "op": "is_true"
+                  }
+                ]
+              },
+              {
+                "var": "uterine_fundus_above_umbilicus",
+                "op": "is_false"
+              }
+            ]
+          },
+          "message": "Appendicite, fond utérin sous l'ombilic : appendicectomie, par cœlioscopie plutôt que par laparotomie.",
+          "quote_refs": [
+            "SAGES-LAP-PREG-2024-R1",
+            "SAGES-LAP-PREG-2024-R2"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "all": [
+                  {
+                    "var": "acute_appendicitis",
+                    "op": "known"
+                  },
+                  {
+                    "var": "acute_appendicitis",
+                    "op": "is_true"
+                  }
+                ]
+              },
+              {
+                "var": "uterine_fundus_above_umbilicus",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Appendicite, fond utérin au-dessus de l'ombilic : appendicectomie par cœlioscopie ou laparotomie au choix du chirurgien ; pneumopéritoine par voie ouverte en cas de cœlioscopie.",
+          "quote_refs": [
+            "SAGES-LAP-PREG-2024-R1",
+            "SAGES-LAP-PREG-2024-R3"
+          ]
+        },
+        {
+          "when": {
+            "var": "biliary_disease_type",
+            "op": "in",
+            "values": [
+              "cholecystite_aigue"
+            ]
+          },
+          "message": "Cholécystite aiguë : cholécystectomie cœlioscopique plutôt que traitement non opératoire.",
+          "quote_refs": [
+            "SAGES-LAP-PREG-2024-R5",
+            "SAGES-LAP-PREG-2024-R4"
+          ]
+        },
+        {
+          "when": {
+            "var": "biliary_disease_type",
+            "op": "in",
+            "values": [
+              "colique_biliaire"
+            ]
+          },
+          "message": "Colique biliaire : cholécystectomie cœlioscopique ; au 3e trimestre, traitement non opératoire ou cholécystectomie.",
+          "quote_refs": [
+            "SAGES-LAP-PREG-2024-R4",
+            "SAGES-LAP-PREG-2024-R6"
+          ]
+        },
+        {
+          "when": {
+            "var": "biliary_disease_type",
+            "op": "in",
+            "values": [
+              "lithiase_voie_biliaire"
+            ]
+          },
+          "message": "Lithiase symptomatique de la voie biliaire principale : CPRE plutôt qu'exploration chirurgicale de la voie biliaire, quel que soit le trimestre.",
+          "quote_refs": [
+            "SAGES-LAP-PREG-2024-R7"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "b249635e0da9b625816fd121ac6d18ad0d21aa7e6ad7dc052aa638aa1ffe2388",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 53 à 57)"
+    }
+  ]
+}

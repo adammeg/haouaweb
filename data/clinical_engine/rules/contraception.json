@@ -1,0 +1,989 @@
+{
+  "_comment": "Règles de la contraception (CNGOF 2018) ; mêmes principes (ancrage, signature).",
+  "rules": [
+    {
+      "rule_id": "GY-CU-001",
+      "version": "1.0.0",
+      "title": "Contraception d'urgence jusqu'à 120 h : DIU au cuivre en première intention ; ulipristal ou lévonorgestrel dans les 72 h, ulipristal au-delà ; pas d'ulipristal sous contraception hormonale ; IMC > 30 : DIU au cuivre ou ulipristal (CNGOF 2018)",
+      "domain": "gynecologie",
+      "subdomain": "contraception",
+      "pathology_ids": [
+        "GY-27"
+      ],
+      "trigger": "consultation de contraception",
+      "trigger_variables": [
+        "unprotected_sex",
+        "hours_since_unprotected_sex"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 62,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "unprotected_sex",
+            "op": "is_true"
+          },
+          {
+            "var": "hours_since_unprotected_sex",
+            "op": "<=",
+            "value": 120,
+            "unit": "hours",
+            "anchor": "dans les 5 jours (120 h)"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "unprotected_sex",
+        "hours_since_unprotected_sex",
+        "hormonal_contraception_current"
+      ],
+      "optional_variables": [
+        "bmi"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Contraception d'urgence : le DIU au cuivre est la méthode la plus efficace, utilisable en première intention jusqu'à 5 jours (120 h), avec une contraception prolongée ensuite ; la contraception d'urgence hormonale n'est pas efficace à 100 % et l'est d'autant plus qu'elle est prise tôt ; test de grossesse en cas de retard de règles.",
+        "quote_refs": [
+          "CNGOF-CONTRACEPTION-2018-S058",
+          "CNGOF-CONTRACEPTION-2018-S059",
+          "CNGOF-CONTRACEPTION-2018-S061",
+          "CNGOF-CONTRACEPTION-2018-S043",
+          "CNGOF-CONTRACEPTION-2018-S042",
+          "CNGOF-CONTRACEPTION-2018-S044"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S058",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S059",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S061",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S043",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S042",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S044",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S057",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S045",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S064",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S063",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S053",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S054",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S055",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Délai saisi en heures. La source ne donne pas les doses du lévonorgestrel ni de l'ulipristal : aucune posologie. Si l'IMC n'est pas connu, la branche IMC n'est pas évaluée (rappel dans le message).",
+      "limitations": "CNGOF 2018 (recommandations pour la pratique clinique sur la contraception) ; décision partagée avec la femme ; les contre-indications relèvent des critères OMS (score MEC du moteur). Posologies : seulement celles que la source imprime.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "48 h sans contraception",
+          "observations": [
+            {
+              "var": "unprotected_sex",
+              "value": true
+            },
+            {
+              "var": "hours_since_unprotected_sex",
+              "value": 48
+            },
+            {
+              "var": "hormonal_contraception_current",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "6 jours",
+          "observations": [
+            {
+              "var": "unprotected_sex",
+              "value": true
+            },
+            {
+              "var": "hours_since_unprotected_sex",
+              "value": 144
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "hormonal_contraception_current",
+            "op": "is_true"
+          },
+          "message": "Contraception hormonale au long cours : ne pas utiliser l'ulipristal (grade C) ; lévonorgestrel dans les 72 h ou DIU au cuivre jusqu'à 120 h.",
+          "quote_refs": [
+            "CNGOF-CONTRACEPTION-2018-S057",
+            "CNGOF-CONTRACEPTION-2018-S045",
+            "CNGOF-CONTRACEPTION-2018-S059"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "bmi",
+                "op": "known"
+              },
+              {
+                "var": "bmi",
+                "op": ">",
+                "value": 30,
+                "unit": "kg/m2",
+                "anchor": "IMC > 30"
+              }
+            ]
+          },
+          "message": "IMC > 30 : DIU au cuivre ou ulipristal plutôt que lévonorgestrel (grade A).",
+          "quote_refs": [
+            "CNGOF-CONTRACEPTION-2018-S064",
+            "CNGOF-CONTRACEPTION-2018-S063"
+          ]
+        },
+        {
+          "when": {
+            "var": "hours_since_unprotected_sex",
+            "op": "<=",
+            "value": 72,
+            "unit": "hours",
+            "anchor": "dans les 72 premières heures"
+          },
+          "message": "Dans les 72 h sans contraception au long cours : ulipristal ou lévonorgestrel (grade A), l'ulipristal pouvant être préféré (meilleure efficacité en période péri-ovulatoire) ; DIU au cuivre en première intention ; si IMC > 30 : DIU au cuivre ou ulipristal.",
+          "quote_refs": [
+            "CNGOF-CONTRACEPTION-2018-S053",
+            "CNGOF-CONTRACEPTION-2018-S054",
+            "CNGOF-CONTRACEPTION-2018-S061",
+            "CNGOF-CONTRACEPTION-2018-S064"
+          ]
+        },
+        {
+          "when": {
+            "var": "hours_since_unprotected_sex",
+            "op": ">",
+            "value": 72,
+            "unit": "hours",
+            "anchor": "Au-delà de 72 h"
+          },
+          "message": "Au-delà de 72 h : préférer l'ulipristal (grade A) ou le DIU au cuivre (jusqu'à 120 h).",
+          "quote_refs": [
+            "CNGOF-CONTRACEPTION-2018-S055",
+            "CNGOF-CONTRACEPTION-2018-S059"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "2905cc1d6479a0db84c229d67922f8e959a6456a775da70cd7842a1b7a8154c4",
+      "review_note": "Validation du 09/12/2026 (contraception, CNGOF 2018 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-DIU-POSE-001",
+      "version": "1.0.0",
+      "title": "Pose d'un DIU : toucher vaginal et inspection du col seulement ; à tout moment du cycle si la grossesse est exclue ; pas d'antibioprophylaxie ni de prémédication systématiques ; suivi et contrôle des fils (CNGOF 2018)",
+      "domain": "gynecologie",
+      "subdomain": "contraception",
+      "pathology_ids": [
+        "GY-26"
+      ],
+      "trigger": "consultation de contraception",
+      "trigger_variables": [
+        "iud_insertion_planned"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 30,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "iud_insertion_planned",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "iud_insertion_planned"
+      ],
+      "optional_variables": [
+        "severe_valvular_disease"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Pose d'un DIU : seuls le toucher vaginal avec examen bimanuel et l'inspection du col sont recommandés ; pose possible à tout moment du cycle s'il est certain qu'il n'y a pas de grossesse ; ni antibioprophylaxie ni prémédication systématiques ; informer des modifications des règles (cuivre : règles plus abondantes ; DIU au lévonorgestrel : règles diminuées, voire aménorrhée) ; fils coupés à 2-3 cm ; informer des symptômes qui doivent faire consulter et de la date de retrait ; visite de suivi dans les semaines suivant la pose, contrôle des fils puis chaque année ; pas d'échographie systématique si la pose a été simple et les fils sont vus. Possible chez l'adolescente, la nullipare, après une GEU ou une IST/IGH ancienne, et chez une femme vivant avec le VIH avant le stade sida.",
+        "quote_refs": [
+          "CNGOF-CONTRACEPTION-2018-S072",
+          "CNGOF-CONTRACEPTION-2018-S077",
+          "CNGOF-CONTRACEPTION-2018-S078",
+          "CNGOF-CONTRACEPTION-2018-S095",
+          "CNGOF-CONTRACEPTION-2018-S094",
+          "CNGOF-CONTRACEPTION-2018-S079",
+          "CNGOF-CONTRACEPTION-2018-S081",
+          "CNGOF-CONTRACEPTION-2018-S083",
+          "CNGOF-CONTRACEPTION-2018-S082",
+          "CNGOF-CONTRACEPTION-2018-S093",
+          "CNGOF-CONTRACEPTION-2018-S084",
+          "CNGOF-CONTRACEPTION-2018-S065",
+          "CNGOF-CONTRACEPTION-2018-S099",
+          "CNGOF-CONTRACEPTION-2018-S107",
+          "CNGOF-CONTRACEPTION-2018-S068"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S072",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S077",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S078",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S095",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S094",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S079",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S081",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S083",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S082",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S093",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S084",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S065",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S099",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S107",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S068",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S071",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S070",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Dépistage des IST avant DIU : règles existantes GY-DIU-IST-001 et GY-DIU-IST-RF-001.",
+      "limitations": "CNGOF 2018 (recommandations pour la pratique clinique sur la contraception) ; décision partagée avec la femme ; les contre-indications relèvent des critères OMS (score MEC du moteur). Posologies : seulement celles que la source imprime.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "pose",
+          "observations": [
+            {
+              "var": "iud_insertion_planned",
+              "value": true
+            },
+            {
+              "var": "severe_valvular_disease",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas de pose",
+          "observations": [
+            {
+              "var": "iud_insertion_planned",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "severe_valvular_disease",
+            "op": "is_true"
+          },
+          "message": "Valvulopathie sévère : antibioprophylaxie de l'endocardite infectieuse nécessaire lors de la pose ; en cas de cardiopathie sévère, la balance bénéfice/risque du DIU peut être plus favorable qu'une grossesse.",
+          "quote_refs": [
+            "CNGOF-CONTRACEPTION-2018-S071",
+            "CNGOF-CONTRACEPTION-2018-S070"
+          ]
+        },
+        {
+          "when": {
+            "var": "severe_valvular_disease",
+            "op": "is_false"
+          },
+          "message": "Sans valvulopathie sévère : pas d'antibioprophylaxie.",
+          "quote_refs": [
+            "CNGOF-CONTRACEPTION-2018-S078"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "bd51c6eef149730bce22c8450959484591cbb3fbe6af9a142633524034eb8aa8",
+      "review_note": "Validation du 09/12/2026 (contraception, CNGOF 2018 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-DIU-COMPL-001",
+      "version": "1.0.0",
+      "title": "DIU en place, complication : perforation suspectée (échographie et ASP, cœlioscopie si DIU abdominal) ; grossesse (éliminer une GEU, retirer le DIU si les fils sont accessibles) ; métrorragies persistantes (explorations) ; Actinomyces asymptomatique (rien) (CNGOF 2018)",
+      "domain": "gynecologie",
+      "subdomain": "contraception",
+      "pathology_ids": [
+        "GY-26"
+      ],
+      "trigger": "consultation de contraception",
+      "trigger_variables": [
+        "iud_complication"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 60,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "iud_in_place",
+            "op": "is_true"
+          },
+          {
+            "var": "iud_complication",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "iud_in_place",
+        "iud_complication"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Complication sous DIU : conduite selon la situation.",
+        "quote_refs": [
+          "CNGOF-CONTRACEPTION-2018-S096"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S096",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S089",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S090",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S098",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S100",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S103",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Infection sur DIU : règle existante GY-IGH-DIU-001 (pas de retrait systématique).",
+      "limitations": "CNGOF 2018 (recommandations pour la pratique clinique sur la contraception) ; décision partagée avec la femme ; les contre-indications relèvent des critères OMS (score MEC du moteur). Posologies : seulement celles que la source imprime.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "grossesse",
+          "observations": [
+            {
+              "var": "iud_in_place",
+              "value": true
+            },
+            {
+              "var": "iud_complication",
+              "value": "grossesse"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas de DIU",
+          "observations": [
+            {
+              "var": "iud_in_place",
+              "value": false
+            },
+            {
+              "var": "iud_complication",
+              "value": "grossesse"
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "iud_complication",
+            "op": "in",
+            "values": [
+              "perforation_suspectee"
+            ]
+          },
+          "message": "Perforation suspectée : échographie pelvienne et cliché d'abdomen sans préparation pour localiser le DIU ; retrait par cœlioscopie s'il est en position abdominale.",
+          "quote_refs": [
+            "CNGOF-CONTRACEPTION-2018-S089",
+            "CNGOF-CONTRACEPTION-2018-S090"
+          ]
+        },
+        {
+          "when": {
+            "var": "iud_complication",
+            "op": "in",
+            "values": [
+              "grossesse"
+            ]
+          },
+          "message": "Grossesse sous DIU : éliminer d'abord une grossesse extra-utérine ; grossesse intra-utérine évolutive et désirée : retirer le DIU si les fils sont accessibles.",
+          "quote_refs": [
+            "CNGOF-CONTRACEPTION-2018-S098",
+            "CNGOF-CONTRACEPTION-2018-S100"
+          ]
+        },
+        {
+          "when": {
+            "var": "iud_complication",
+            "op": "in",
+            "values": [
+              "metrorragies_persistantes_ou_douleurs"
+            ]
+          },
+          "message": "Métrorragies persistantes ou associées à des douleurs pelviennes : explorations à la recherche d'une complication.",
+          "quote_refs": [
+            "CNGOF-CONTRACEPTION-2018-S096"
+          ]
+        },
+        {
+          "when": {
+            "var": "iud_complication",
+            "op": "in",
+            "values": [
+              "actinomyces_asymptomatique"
+            ]
+          },
+          "message": "Organismes Actinomyces-like chez une femme asymptomatique : ni exploration, ni retrait anticipé, ni antibiotique.",
+          "quote_refs": [
+            "CNGOF-CONTRACEPTION-2018-S103"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "505df29a0b97d0779542c5e9e1ecc0a38bb7a9ee0f3529dc7fbef278118ade0a",
+      "review_note": "Validation du 09/12/2026 (contraception, CNGOF 2018 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-CONTRA-INIT-001",
+      "version": "1.0.0",
+      "title": "Début d'une contraception hormonale : consultation structurée avec support d'aide à la décision ; œstroprogestatif oral au lévonorgestrel ou au norgestimate en première intention ; « quickstart » possible avec précautions ; implant ou DIU (LARC) à proposer (CNGOF 2018)",
+      "domain": "gynecologie",
+      "subdomain": "contraception",
+      "pathology_ids": [
+        "GY-26"
+      ],
+      "trigger": "consultation de contraception",
+      "trigger_variables": [
+        "hormonal_contraception_initiation"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 28,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "hormonal_contraception_initiation",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "hormonal_contraception_initiation"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Consultation de contraception structurée (information complète, choix de la femme, support d'aide à la décision), expliquant les effets indésirables ; si une forme orale œstroprogestative est choisie : lévonorgestrel ou norgestimate en première intention (grade A) ; schémas étendus ou continus possibles ; implant à l'étonogestrel et DIU proposés comme méthodes de longue durée ; initiation en « quickstart » possible après information : absence de grossesse vérifiée, méthode barrière associée pendant 7 jours, métrorragies possibles pendant la première plaquette ; conseil sur le préservatif et les IST.",
+        "quote_refs": [
+          "CNGOF-CONTRACEPTION-2018-S031",
+          "CNGOF-CONTRACEPTION-2018-S040",
+          "CNGOF-CONTRACEPTION-2018-S033",
+          "CNGOF-CONTRACEPTION-2018-S174",
+          "CNGOF-CONTRACEPTION-2018-S175",
+          "CNGOF-CONTRACEPTION-2018-S177",
+          "CNGOF-CONTRACEPTION-2018-S179",
+          "CNGOF-CONTRACEPTION-2018-S197"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S031",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S040",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S033",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S174",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S175",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S177",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S179",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S197",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Contre-indications : critères OMS (score MEC du moteur), non réévalués par cette règle.",
+      "limitations": "CNGOF 2018 (recommandations pour la pratique clinique sur la contraception) ; décision partagée avec la femme ; les contre-indications relèvent des critères OMS (score MEC du moteur). Posologies : seulement celles que la source imprime.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "initiation",
+          "observations": [
+            {
+              "var": "hormonal_contraception_initiation",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas d'initiation",
+          "observations": [
+            {
+              "var": "hormonal_contraception_initiation",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "f9fe73d2299dab4fc391da18fb07888ee00d4447e654d4a4c3bd64f95506888e",
+      "review_note": "Validation du 09/12/2026 (contraception, CNGOF 2018 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-CONTRA-40-001",
+      "version": "1.0.0",
+      "title": "Contraception après 40 ans : réévaluer l'œstroprogestatif, microprogestatif en première intention, DIU au cuivre jusqu'à la ménopause ; après 50 ans : arrêter l'œstroprogestatif, contraception non hormonale jusqu'à 1 an d'aménorrhée (CNGOF 2018)",
+      "domain": "gynecologie",
+      "subdomain": "contraception",
+      "pathology_ids": [
+        "GY-26"
+      ],
+      "trigger": "consultation de contraception",
+      "trigger_variables": [
+        "contraception_context"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 26,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "contraception_context",
+            "op": "is_true"
+          },
+          {
+            "var": "age_years",
+            "op": ">=",
+            "value": 40,
+            "unit": "years",
+            "anchor": "après 40 ans"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "contraception_context",
+        "age_years"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Après 40 ans : informer sur la fertilité, les risques d'une grossesse et les risques vasculaires, métaboliques et carcinologiques ; réévaluer la balance bénéfice/risque de l'œstroprogestatif ; contraception microprogestative en première intention (neutre sur les paramètres vasculaires, métaboliques et osseux) ; DIU au cuivre posé après 40 ans laissé jusqu'à la ménopause ; DIU au LNG adapté aux ménorragies et dysménorrhées de la périménopause ; méthodes naturelles peu fiables.",
+        "quote_refs": [
+          "CNGOF-CONTRACEPTION-2018-S206",
+          "CNGOF-CONTRACEPTION-2018-S207",
+          "CNGOF-CONTRACEPTION-2018-S208",
+          "CNGOF-CONTRACEPTION-2018-S210",
+          "CNGOF-CONTRACEPTION-2018-S211",
+          "CNGOF-CONTRACEPTION-2018-S213"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S206",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S207",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S208",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S210",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S211",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S213",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S214",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S215",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S216",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Âge saisi en années.",
+      "limitations": "CNGOF 2018 (recommandations pour la pratique clinique sur la contraception) ; décision partagée avec la femme ; les contre-indications relèvent des critères OMS (score MEC du moteur). Posologies : seulement celles que la source imprime.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "44 ans",
+          "observations": [
+            {
+              "var": "contraception_context",
+              "value": true
+            },
+            {
+              "var": "age_years",
+              "value": 44
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "35 ans",
+          "observations": [
+            {
+              "var": "contraception_context",
+              "value": true
+            },
+            {
+              "var": "age_years",
+              "value": 35
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "age_years",
+            "op": ">=",
+            "value": 50,
+            "unit": "years",
+            "anchor": "au-delà de 50 ans"
+          },
+          "message": "À partir de 50 ans : arrêter l'œstroprogestatif ; contraception non hormonale poursuivie jusqu'à 1 an d'aménorrhée ; fenêtre thérapeutique avec méthode barrière, puis relais non hormonal ou progestatif (hors DMPA) en l'absence de ménopause.",
+          "quote_refs": [
+            "CNGOF-CONTRACEPTION-2018-S214",
+            "CNGOF-CONTRACEPTION-2018-S215",
+            "CNGOF-CONTRACEPTION-2018-S216"
+          ]
+        },
+        {
+          "when": {
+            "var": "age_years",
+            "op": "<",
+            "value": 50,
+            "unit": "years",
+            "anchor": "au-delà de 50 ans"
+          },
+          "message": "De 40 à 49 ans : réévaluation régulière de la méthode.",
+          "quote_refs": [
+            "CNGOF-CONTRACEPTION-2018-S207"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "43ddf078b9f4600c1dbd6422c1b87932817a9372d9410b191027582a5182b998",
+      "review_note": "Validation du 09/12/2026 (contraception, CNGOF 2018 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-CONTRA-MIGR-001",
+      "version": "1.0.0",
+      "title": "Migraine sous œstroprogestatif : arrêt définitif si migraine nouvelle ou aggravée ; migraine menstruelle de l'intervalle libre : schéma continu ou œstrogènes percutanés (CNGOF 2018)",
+      "domain": "gynecologie",
+      "subdomain": "contraception",
+      "pathology_ids": [
+        "GY-26"
+      ],
+      "trigger": "consultation de contraception",
+      "trigger_variables": [
+        "migraine_new_or_worse_on_coc",
+        "menstrual_migraine_pill_free"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 58,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "any": [
+          {
+            "var": "migraine_new_or_worse_on_coc",
+            "op": "is_true"
+          },
+          {
+            "var": "menstrual_migraine_pill_free",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [],
+      "optional_variables": [
+        "migraine_new_or_worse_on_coc",
+        "menstrual_migraine_pill_free"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Migraine et contraception œstroprogestative.",
+        "quote_refs": [
+          "CNGOF-CONTRACEPTION-2018-S188"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S188",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S189",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S190",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Les migraines avec aura relèvent aussi des critères OMS (score MEC).",
+      "limitations": "CNGOF 2018 (recommandations pour la pratique clinique sur la contraception) ; décision partagée avec la femme ; les contre-indications relèvent des critères OMS (score MEC du moteur). Posologies : seulement celles que la source imprime.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "migraine nouvelle",
+          "observations": [
+            {
+              "var": "migraine_new_or_worse_on_coc",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "aucune",
+          "observations": [
+            {
+              "var": "migraine_new_or_worse_on_coc",
+              "value": false
+            },
+            {
+              "var": "menstrual_migraine_pill_free",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "migraine_new_or_worse_on_coc",
+            "op": "is_true"
+          },
+          "message": "Migraine apparue ou aggravée sous œstroprogestatif : arrêt définitif de la contraception œstroprogestative (grade C).",
+          "quote_refs": [
+            "CNGOF-CONTRACEPTION-2018-S188"
+          ]
+        },
+        {
+          "when": {
+            "var": "menstrual_migraine_pill_free",
+            "op": "is_true"
+          },
+          "message": "Migraine menstruelle pendant l'intervalle libre : schéma d'administration continu (grade A) ou œstrogènes percutanés pendant l'intervalle libre (grade C).",
+          "quote_refs": [
+            "CNGOF-CONTRACEPTION-2018-S189",
+            "CNGOF-CONTRACEPTION-2018-S190"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "5c3ded8d76314b82ce0c9674958ad5de0cbea199ff81cc4790137b48604f39dd",
+      "review_note": "Validation du 09/12/2026 (contraception, CNGOF 2018 ; points signalés acceptés tels qu'implémentés)"
+    }
+  ]
+}

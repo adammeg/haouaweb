@@ -1,0 +1,79 @@
+{
+  "_comment": "Politique de preuves du moteur clinique : ordre de priorité des organismes quand plusieurs sources sont citées. Le moteur n'écarte jamais une source : il ordonne les citations, désigne la source de rang le plus élevé et laisse la décision au médecin. Portées des organismes : glossaire du référentiel (data/kb/societes.jsonl).",
+  "version": "1.0.2",
+  "jurisdiction": "FR",
+  "decisions": [
+    {
+      "date": "2026-12-05",
+      "by": "relecteur clinique",
+      "decision": "En cas de divergence, HAS et CNGOF en premier."
+    },
+    {
+      "date": "2026-12-05",
+      "by": "relecteur clinique",
+      "decision": "Sources tunisiennes (MSP-TN, ONFP, STGO) maintenues au rang 5, avec les autres sociétés nationales étrangères."
+    },
+    {
+      "date": "2026-12-05",
+      "by": "relecteur clinique",
+      "decision": "Ordre des rangs 2 à 4 confirmé : autres organismes français, puis sociétés européennes, puis organismes internationaux."
+    }
+  ],
+  "tiers": [
+    {
+      "tier": 1,
+      "label": "HAS, CNGOF",
+      "organisations": [
+        "HAS",
+        "CNGOF"
+      ],
+      "status": "decided"
+    },
+    {
+      "tier": 2,
+      "label": "Autres organismes et sociétés françaises",
+      "scopes": [
+        "FR"
+      ],
+      "status": "decided"
+    },
+    {
+      "tier": 3,
+      "label": "Sociétés européennes",
+      "scopes": [
+        "EU"
+      ],
+      "status": "decided"
+    },
+    {
+      "tier": 4,
+      "label": "Organismes internationaux (OMS, FIGO, ISUOG…)",
+      "scopes": [
+        "INT"
+      ],
+      "status": "decided"
+    },
+    {
+      "tier": 5,
+      "label": "Autres sociétés nationales (Royaume-Uni, États-Unis, Canada, Tunisie)",
+      "scopes": [
+        "UK",
+        "US",
+        "CA",
+        "TN"
+      ],
+      "status": "decided"
+    }
+  ],
+  "aliases": {
+    "WHO": "OMS",
+    "ANAES": "HAS",
+    "ACR": "ACRad"
+  },
+  "extra_organisations": {
+    "Réseau de Périnatalité Occitanie": "FR"
+  },
+  "unclassified_tier": 6,
+  "source_age_warning_years": 10,
+  "unresolved_divergence": "Afficher toutes les positions, désigner la source de rang le plus élevé selon cette politique, demander le jugement du médecin."
+}

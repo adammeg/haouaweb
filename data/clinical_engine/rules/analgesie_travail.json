@@ -1,0 +1,272 @@
+{
+  "_comment": "Règles de l'analgésie pendant le travail (NICE NG235) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "OB-ANALG-001",
+      "version": "1.0.0",
+      "title": "Analgésie pendant le travail : moyens non médicamenteux, bain, protoxyde d'azote, opioïdes avec antiémétique, PCA de rémifentanil en maternité seulement, analgésie péridurale ou rachi-péridurale à faible concentration avec surveillance (NICE NG235)",
+      "domain": "obstetrique",
+      "subdomain": "analgésie obstétricale",
+      "pathology_ids": [
+        "OB-72"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "labour_analgesia_requested"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "labour_analgesia_requested",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "labour_analgesia_requested"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Douleur du travail : respecter le choix de la femme ; respiration, bain ou douche, massage ; bain possible (eau ≤ 37,5 °C) ; injections d'eau stérile pour les lombalgies ; protoxyde d'azote (Entonox) disponible ; pas d'acupuncture, d'acupression ni d'hypnose proposées.",
+        "quote_refs": [
+          "NICE-NG235-2026-1.6.1",
+          "NICE-NG235-2026-1.6.3",
+          "NICE-NG235-2026-1.6.10",
+          "NICE-NG235-2026-1.6.11",
+          "NICE-NG235-2026-1.6.14",
+          "NICE-NG235-2026-1.6.17",
+          "NICE-NG235-2026-1.6.8"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG235-2026-1.6.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.6.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.6.10",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.6.11",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.6.14",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.6.17",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.6.8",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.6.26",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.6.28",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.6.29",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.6.37",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.6.38",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.6.41",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.6.43",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.6.30",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.6.36",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.6.31",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.6.33",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.6.21",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.6.22",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.6.23",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.6.24",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.6.18",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.6.19",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.6.20",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.6.5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.6.6",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.6.9",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Analgésie demandée saisie par le médecin.",
+      "limitations": "NICE NG235 (2026) ; organisation britannique (sage-femme, unités) ; décision avec l'anesthésiste ; posologies dans le registre.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "péridurale",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "labour_analgesia_requested",
+              "value": "peridurale"
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "labour_analgesia_requested",
+            "op": "in",
+            "values": [
+              "peridurale"
+            ]
+          },
+          "message": "Péridurale : information (plus efficace que les opioïdes, deuxième stade plus long, plus d'extractions instrumentales, pas plus de césariennes) ; voie veineuse avant la pose ; pas de remplissage systématique ; péridurale ou rachi-péridurale (rachi-péridurale si analgésie rapide) ; solutions à faible concentration, pas de forte concentration en routine ; pression artérielle toutes les 5 minutes pendant 15 minutes à l'installation et après chaque bolus ; enregistrement continu du RCF au moins 30 minutes ; bloc sensitif et moteur chaque heure ; pas de décubitus dorsal ; poursuite jusqu'à la fin de la délivrance et de la réfection périnéale.",
+          "quote_refs": [
+            "NICE-NG235-2026-1.6.26",
+            "NICE-NG235-2026-1.6.28",
+            "NICE-NG235-2026-1.6.29",
+            "NICE-NG235-2026-1.6.37",
+            "NICE-NG235-2026-1.6.38",
+            "NICE-NG235-2026-1.6.41",
+            "NICE-NG235-2026-1.6.43",
+            "NICE-NG235-2026-1.6.30",
+            "NICE-NG235-2026-1.6.36",
+            "NICE-NG235-2026-1.6.31",
+            "NICE-NG235-2026-1.6.33"
+          ]
+        },
+        {
+          "when": {
+            "var": "labour_analgesia_requested",
+            "op": "in",
+            "values": [
+              "remifentanil_pca"
+            ]
+          },
+          "message": "PCA de rémifentanil : en unité obstétricale seulement ; sage-femme formée en permanence, surveillance respiratoire continue (oxymétrie), oxygène et anesthésiste immédiatement disponibles ; usage hors AMM selon NICE.",
+          "quote_refs": [
+            "NICE-NG235-2026-1.6.21",
+            "NICE-NG235-2026-1.6.22",
+            "NICE-NG235-2026-1.6.23",
+            "NICE-NG235-2026-1.6.24"
+          ]
+        },
+        {
+          "when": {
+            "var": "labour_analgesia_requested",
+            "op": "in",
+            "values": [
+              "opioide_im_iv"
+            ]
+          },
+          "message": "Opioïde IM ou IV : soulagement limité, effets indésirables maternels et néonatals ; antiémétique associé ; pas de bain dans les 2 heures ou en cas de somnolence.",
+          "quote_refs": [
+            "NICE-NG235-2026-1.6.18",
+            "NICE-NG235-2026-1.6.19",
+            "NICE-NG235-2026-1.6.20"
+          ]
+        },
+        {
+          "when": {
+            "var": "labour_analgesia_requested",
+            "op": "in",
+            "values": [
+              "non_medicamenteuse"
+            ]
+          },
+          "message": "Moyens non médicamenteux : soutenir le choix (respiration, relaxation, massage, musique, bain).",
+          "quote_refs": [
+            "NICE-NG235-2026-1.6.5",
+            "NICE-NG235-2026-1.6.6",
+            "NICE-NG235-2026-1.6.9",
+            "NICE-NG235-2026-1.6.10"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "97b1fcea7b47af4ffa979903023275bc2b3910ecb09b26f993770fd3dcfbe10b",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 50 à 52 et leurs posologies)"
+    }
+  ]
+}

@@ -1,0 +1,288 @@
+{
+  "_comment": "Règle du facteur tubaire et de l'hydrosalpinx (OMS 2025, NICE NG257) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "PM-TUBE-001",
+      "version": "1.0.0",
+      "title": "Infertilité d'origine tubaire : avant 35 ans, chirurgie si atteinte légère à modérée, FIV si sévère ; à partir de 35 ans, FIV ; hydrosalpinx, salpingectomie ou occlusion tubaire avant FIV (aspiration si chirurgie à haut risque) ; obstruction proximale, cathétérisme tubaire (OMS 2025, NICE NG257)",
+      "domain": "pma",
+      "subdomain": "facteur tubaire",
+      "pathology_ids": [
+        "PM-11"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "tubal_disease_grade",
+        "hydrosalpinx",
+        "proximal_tubal_obstruction"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "all": [
+          {
+            "not": {
+              "all": [
+                {
+                  "var": "pregnant",
+                  "op": "known"
+                },
+                {
+                  "var": "pregnant",
+                  "op": "is_true"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "criteria": {
+        "any": [
+          {
+            "var": "tubal_disease_grade",
+            "op": "known"
+          },
+          {
+            "all": [
+              {
+                "var": "hydrosalpinx",
+                "op": "known"
+              },
+              {
+                "var": "hydrosalpinx",
+                "op": "is_true"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "var": "proximal_tubal_obstruction",
+                "op": "known"
+              },
+              {
+                "var": "proximal_tubal_obstruction",
+                "op": "is_true"
+              }
+            ]
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [],
+      "optional_variables": [
+        "tubal_disease_grade",
+        "hydrosalpinx",
+        "proximal_tubal_obstruction",
+        "age_years"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Atteinte tubaire : perméabilité évaluée par hystérosalpingographie ou HyCoSy ; information sur les IST et l'infertilité.",
+        "quote_refs": [
+          "WHO-INF-2025-14",
+          "WHO-INF-2025-10"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "WHO-INF-2025-14",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-INF-2025-10",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-INF-2025-31",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-INF-2025-32",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.34.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.34.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.34.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-INF-2025-30",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-INF-2025-28",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG257-2026-1.34.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-INF-2025-29",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Grade et âge saisis par le médecin ; seuil de 35 ans : « < 35 » et « ≥ 35 ».",
+      "limitations": "OMS 2025 (infertilité) et NICE NG257 ; cadre français de l'AMP non encodé ; aucune dose.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "hydrosalpinx",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "hydrosalpinx",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "hydrosalpinx",
+                "op": "known"
+              },
+              {
+                "var": "hydrosalpinx",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Hydrosalpinx : salpingectomie ou occlusion tubaire par cœlioscopie avant FIV, plutôt que l'aspiration ; aspiration près de la ponction seulement si la chirurgie est à haut risque.",
+          "quote_refs": [
+            "WHO-INF-2025-31",
+            "WHO-INF-2025-32",
+            "NICE-NG257-2026-1.34.3",
+            "NICE-NG257-2026-1.34.4"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "proximal_tubal_obstruction",
+                "op": "known"
+              },
+              {
+                "var": "proximal_tubal_obstruction",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Obstruction tubaire proximale : cathétérisme tubaire sous hystéroscopie ou radioguidé à envisager, après discussion des autres options dont la FIV.",
+          "quote_refs": [
+            "NICE-NG257-2026-1.34.2"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "tubal_disease_grade",
+                "op": "known"
+              },
+              {
+                "var": "age_years",
+                "op": "known"
+              },
+              {
+                "var": "age_years",
+                "op": ">=",
+                "value": 35,
+                "unit": "years",
+                "anchor": "aged ≥ 35 years"
+              }
+            ]
+          },
+          "message": "35 ans ou plus, quelle que soit l'atteinte tubaire : FIV plutôt que chirurgie.",
+          "quote_refs": [
+            "WHO-INF-2025-30"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "tubal_disease_grade",
+                "op": "in",
+                "values": [
+                  "leger_modere"
+                ]
+              },
+              {
+                "var": "age_years",
+                "op": "known"
+              },
+              {
+                "var": "age_years",
+                "op": "<",
+                "value": 35,
+                "unit": "years",
+                "anchor": "aged < 35 years"
+              }
+            ]
+          },
+          "message": "Moins de 35 ans, atteinte légère à modérée (Hull et Rutherford I-II) : chirurgie tubaire plutôt que FIV, dans un centre expert.",
+          "quote_refs": [
+            "WHO-INF-2025-28",
+            "NICE-NG257-2026-1.34.1"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "tubal_disease_grade",
+                "op": "in",
+                "values": [
+                  "severe"
+                ]
+              },
+              {
+                "var": "age_years",
+                "op": "known"
+              },
+              {
+                "var": "age_years",
+                "op": "<",
+                "value": 35,
+                "unit": "years",
+                "anchor": "aged < 35 years"
+              }
+            ]
+          },
+          "message": "Moins de 35 ans, atteinte sévère (Hull et Rutherford III) : FIV plutôt que chirurgie.",
+          "quote_refs": [
+            "WHO-INF-2025-29"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "b37337eabf610f48a7ce03dbdaee83a78adefeacf0732455026f2aecfa8f132a",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 92 à 95)"
+    }
+  ]
+}

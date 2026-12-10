@@ -1,0 +1,1675 @@
+{
+  "_comment": "Règles du diabète antérieur à la grossesse (CNGOF/SFD 2025) ; mêmes principes (ancrage, signature).",
+  "rules": [
+    {
+      "rule_id": "OB-DPG-PRECONC-OBJ-001",
+      "version": "1.0.0",
+      "title": "Diabète antérieur : objectif glycémique préconceptionnel non atteint (HbA1c < 6,5 % ; au moins 70 % du temps dans la cible 0,70-1,80 g/L)",
+      "domain": "obstetrique",
+      "subdomain": "diabète antérieur à la grossesse",
+      "pathology_ids": [
+        "OB-22",
+        "OB-01"
+      ],
+      "trigger": "suivi du diabète antérieur à la grossesse",
+      "trigger_variables": [
+        "hba1c",
+        "cgm_tir_70_180_percent"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "all": [
+          {
+            "var": "preconception_context",
+            "op": "is_true"
+          },
+          {
+            "var": "diabetes_pregestational_type",
+            "op": "known"
+          }
+        ]
+      },
+      "criteria": {
+        "any": [
+          {
+            "var": "hba1c",
+            "op": ">=",
+            "value": 6.5,
+            "unit": "%",
+            "anchor": "il est proposé d’obtenir une HbA1c < 6.5 % en préconceptionnel"
+          },
+          {
+            "var": "cgm_tir_70_180_percent",
+            "op": "<",
+            "value": 70,
+            "unit": "%",
+            "anchor": "au moins 70 % du temps dans la plage cible"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "preconception_context",
+        "diabetes_pregestational_type"
+      ],
+      "optional_variables": [
+        "hba1c",
+        "cgm_tir_70_180_percent"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Objectif préconceptionnel non atteint (HbA1c < 6,5 % ; avec mesure continue du glucose, au moins 70 % du temps entre 0,70 et 1,80 g/L) : améliorer l'équilibre avant la grossesse (programmation de la grossesse, prise en soins diététique, activité physique ; mesure continue du glucose pour le diabète de type 1).",
+        "quote_refs": [
+          "CNGOF-SFD-DIAB-PREEXIST-2025-P1.1",
+          "CNGOF-SFD-DIAB-PREEXIST-2025-P1.4",
+          "CNGOF-SFD-DIAB-PREEXIST-2025-P1.3.1"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-SFD-DIAB-PREEXIST-2025-P1.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SFD-DIAB-PREEXIST-2025-P1.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SFD-DIAB-PREEXIST-2025-P1.3.1",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "HbA1c 6,5 % = objectif non atteint (« < 6.5 % ») ; temps dans la cible 70 % = objectif atteint (« au moins 70 % »). La source ne dit pas de différer la grossesse : le moteur ne le propose pas.",
+      "limitations": "CNGOF/SFD 2025, consensus formalisé d'experts (propositions non gradées) ; décision du médecin et du diabétologue. Aucune dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "HbA1c 7,2 %",
+          "observations": [
+            {
+              "var": "preconception_context",
+              "value": true
+            },
+            {
+              "var": "diabetes_pregestational_type",
+              "value": "type_1"
+            },
+            {
+              "var": "hba1c",
+              "value": 7.2,
+              "unit": "%"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "HbA1c 6,4 %, TIR 75 %",
+          "observations": [
+            {
+              "var": "preconception_context",
+              "value": true
+            },
+            {
+              "var": "diabetes_pregestational_type",
+              "value": "type_2"
+            },
+            {
+              "var": "hba1c",
+              "value": 6.4,
+              "unit": "%"
+            },
+            {
+              "var": "cgm_tir_70_180_percent",
+              "value": 75,
+              "unit": "%"
+            }
+          ],
+          "expect": "not_met"
+        },
+        {
+          "name": "HbA1c 6,5 %",
+          "observations": [
+            {
+              "var": "preconception_context",
+              "value": true
+            },
+            {
+              "var": "diabetes_pregestational_type",
+              "value": "type_1"
+            },
+            {
+              "var": "hba1c",
+              "value": 6.5,
+              "unit": "%"
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "0fc5b9d1b475add8525bbe160a9b7efa12b25f7e291317589ea789758464dace",
+      "review_note": "Validation du 06/12/2026 (diabète antérieur à la grossesse, CFE CNGOF/SFD 2025 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-DPG-PRECONC-BILAN-001",
+      "version": "1.0.0",
+      "title": "Diabète antérieur : bilan préconceptionnel (HbA1c, micro- et macroangiopathie, facteurs de risque cardiovasculaire ; TSH si type 1 ; SAOS) et mesures associées",
+      "domain": "obstetrique",
+      "subdomain": "diabète antérieur à la grossesse",
+      "pathology_ids": [
+        "OB-22",
+        "OB-01"
+      ],
+      "trigger": "suivi du diabète antérieur à la grossesse",
+      "trigger_variables": [
+        "preconception_context"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 35,
+      "applicability": {
+        "all": [
+          {
+            "var": "preconception_context",
+            "op": "is_true"
+          },
+          {
+            "var": "diabetes_pregestational_type",
+            "op": "known"
+          }
+        ]
+      },
+      "criteria": {
+        "always": true
+      },
+      "exclusions": [],
+      "required_variables": [
+        "preconception_context",
+        "diabetes_pregestational_type"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Bilan préconceptionnel : HbA1c ; fond d'œil, créatinine plasmatique, rapport microalbuminurie/créatininurie ; examen cardiovasculaire et ECG de repos ; dyslipidémie, hypertension artérielle, tabagisme. Arrêt du tabac accompagné par un soignant formé chez la fumeuse ; supplémentation en acide folique (dose : voir la source).",
+        "quote_refs": [
+          "CNGOF-SFD-DIAB-PREEXIST-2025-P1.2",
+          "CNGOF-SFD-DIAB-PREEXIST-2025-P1.3.3",
+          "CNGOF-SFD-DIAB-PREEXIST-2025-P1.4"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-SFD-DIAB-PREEXIST-2025-P1.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SFD-DIAB-PREEXIST-2025-P1.3.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SFD-DIAB-PREEXIST-2025-P1.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SFD-DIAB-PREEXIST-2025-P1.3.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SFD-DIAB-PREEXIST-2025-P1.3.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SFD-DIAB-PREEXIST-2025-T2",
+          "role": "tableau"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Rappel de bilan, sans seuil ; le tableau 2 du consensus (chunk vérifié) reprend le même bilan.",
+      "limitations": "CNGOF/SFD 2025, consensus formalisé d'experts (propositions non gradées) ; décision du médecin et du diabétologue. Aucune dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "type 1",
+          "observations": [
+            {
+              "var": "preconception_context",
+              "value": true
+            },
+            {
+              "var": "diabetes_pregestational_type",
+              "value": "type_1"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas de projet",
+          "observations": [
+            {
+              "var": "preconception_context",
+              "value": false
+            },
+            {
+              "var": "diabetes_pregestational_type",
+              "value": "type_1"
+            }
+          ],
+          "expect": "not_applicable"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "diabetes_pregestational_type",
+            "op": "in",
+            "values": [
+              "type_1"
+            ]
+          },
+          "message": "Type 1 : TSH ; SAOS à l'interrogatoire en cas d'obésité ; mesure continue du glucose ; délivrance automatisée d'insuline à discuter en décision partagée.",
+          "quote_refs": [
+            "CNGOF-SFD-DIAB-PREEXIST-2025-P1.2",
+            "CNGOF-SFD-DIAB-PREEXIST-2025-P1.3.1"
+          ]
+        },
+        {
+          "when": {
+            "var": "diabetes_pregestational_type",
+            "op": "in",
+            "values": [
+              "type_2"
+            ]
+          },
+          "message": "Type 2 : SAOS à l'interrogatoire ; metformine et/ou insuline si nécessaire, arrêt des autres antidiabétiques.",
+          "quote_refs": [
+            "CNGOF-SFD-DIAB-PREEXIST-2025-P1.2",
+            "CNGOF-SFD-DIAB-PREEXIST-2025-P1.3.2"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "20b12740cf04505ad4eabd17f99dcfb2a2b997d4c5c1d46c68125b9904566206",
+      "review_note": "Validation du 06/12/2026 (diabète antérieur à la grossesse, CFE CNGOF/SFD 2025 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-DPG-PRECONC-TERATO-001",
+      "version": "1.0.0",
+      "title": "Diabète antérieur, projet de grossesse : statine, IEC/ARA II ou antidiabétique autre que metformine/insuline à interrompre et remplacer (CNGOF/SFD 2025)",
+      "domain": "obstetrique",
+      "subdomain": "diabète antérieur à la grossesse",
+      "pathology_ids": [
+        "OB-22",
+        "OB-01"
+      ],
+      "trigger": "suivi du diabète antérieur à la grossesse",
+      "trigger_variables": [
+        "statin_current",
+        "acei_or_arb_current",
+        "other_antidiabetic_current"
+      ],
+      "kind": "alert",
+      "severity": "high",
+      "priority": 70,
+      "applicability": {
+        "all": [
+          {
+            "var": "preconception_context",
+            "op": "is_true"
+          },
+          {
+            "var": "diabetes_pregestational_type",
+            "op": "known"
+          }
+        ]
+      },
+      "criteria": {
+        "any": [
+          {
+            "var": "statin_current",
+            "op": "is_true"
+          },
+          {
+            "var": "acei_or_arb_current",
+            "op": "is_true"
+          },
+          {
+            "all": [
+              {
+                "var": "diabetes_pregestational_type",
+                "op": "in",
+                "values": [
+                  "type_2"
+                ]
+              },
+              {
+                "var": "other_antidiabetic_current",
+                "op": "is_true"
+              }
+            ]
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "preconception_context",
+        "diabetes_pregestational_type"
+      ],
+      "optional_variables": [
+        "statin_current",
+        "acei_or_arb_current",
+        "other_antidiabetic_current"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "alert",
+        "message": "Traitement à revoir avant la grossesse : interrompre les statines et les antihypertenseurs potentiellement tératogènes (IEC, ARA II) et les remplacer par des traitements compatibles avec la grossesse (alpha-méthyldopa, nicardipine, nifédipine, labétalol) ; diabète de type 2 : arrêt des antidiabétiques autres que la metformine et l'insuline.",
+        "quote_refs": [
+          "CNGOF-SFD-DIAB-PREEXIST-2025-P1.3.3",
+          "CNGOF-SFD-DIAB-PREEXIST-2025-P1.3.2"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-SFD-DIAB-PREEXIST-2025-P1.3.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SFD-DIAB-PREEXIST-2025-P1.3.2",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Alerte d'arrêt (pas de prescription) ; champ de la source : période préconceptionnelle. Aucune dose.",
+      "limitations": "CNGOF/SFD 2025, consensus formalisé d'experts (propositions non gradées) ; décision du médecin et du diabétologue. Aucune dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "IEC en cours",
+          "observations": [
+            {
+              "var": "preconception_context",
+              "value": true
+            },
+            {
+              "var": "diabetes_pregestational_type",
+              "value": "type_1"
+            },
+            {
+              "var": "acei_or_arb_current",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "aucun traitement à risque",
+          "observations": [
+            {
+              "var": "preconception_context",
+              "value": true
+            },
+            {
+              "var": "diabetes_pregestational_type",
+              "value": "type_2"
+            },
+            {
+              "var": "statin_current",
+              "value": false
+            },
+            {
+              "var": "acei_or_arb_current",
+              "value": false
+            },
+            {
+              "var": "other_antidiabetic_current",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "e7063f31f62e8f26e2f29a97d9a367aa478e803b8a7ed12cd1879b18a8f900ad",
+      "review_note": "Validation du 06/12/2026 (diabète antérieur à la grossesse, CFE CNGOF/SFD 2025 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-DPG-GROSS-OBJ-001",
+      "version": "1.0.0",
+      "title": "Diabète antérieur, grossesse : objectif métabolique non atteint (glycémie à jeun < 0,95 g/L, 2 h postprandiale < 1,20 g/L, temps dans la cible, HbA1c < 6 %)",
+      "domain": "obstetrique",
+      "subdomain": "diabète antérieur à la grossesse",
+      "pathology_ids": [
+        "OB-22"
+      ],
+      "trigger": "suivi du diabète antérieur à la grossesse",
+      "trigger_variables": [
+        "plasma_glucose_fasting",
+        "plasma_glucose_2h_postprandial",
+        "cgm_tir_63_140_percent",
+        "hba1c"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 45,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          },
+          {
+            "var": "diabetes_pregestational_type",
+            "op": "known"
+          }
+        ]
+      },
+      "criteria": {
+        "any": [
+          {
+            "var": "plasma_glucose_fasting",
+            "op": ">=",
+            "by_unit": {
+              "g/L": {
+                "value": 0.95,
+                "anchor": "Glycémie plasmatique à jeun < 0,95 g/L (< 5,3 mmol/L)"
+              },
+              "mmol/L": {
+                "value": 5.3,
+                "anchor": "Glycémie plasmatique à jeun < 0,95 g/L (< 5,3 mmol/L)"
+              }
+            }
+          },
+          {
+            "var": "plasma_glucose_2h_postprandial",
+            "op": ">=",
+            "by_unit": {
+              "g/L": {
+                "value": 1.2,
+                "anchor": "postprandiale à 2 heures < 1,20 g/L (< 6,7 mmol/L)"
+              },
+              "mmol/L": {
+                "value": 6.7,
+                "anchor": "postprandiale à 2 heures < 1,20 g/L (< 6,7 mmol/L)"
+              }
+            }
+          },
+          {
+            "all": [
+              {
+                "var": "diabetes_pregestational_type",
+                "op": "in",
+                "values": [
+                  "type_1"
+                ]
+              },
+              {
+                "var": "cgm_tir_63_140_percent",
+                "op": "<=",
+                "value": 70,
+                "unit": "%",
+                "anchor": "supérieur à 70 % pour les DT1"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "var": "diabetes_pregestational_type",
+                "op": "in",
+                "values": [
+                  "type_2"
+                ]
+              },
+              {
+                "var": "cgm_tir_63_140_percent",
+                "op": "<=",
+                "value": 90,
+                "unit": "%",
+                "anchor": "supérieur à 90 % pour les DT2"
+              }
+            ]
+          },
+          {
+            "var": "hba1c",
+            "op": ">=",
+            "value": 6,
+            "unit": "%",
+            "anchor": "HbA1c pendant la grossesse < 6 %"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "diabetes_pregestational_type"
+      ],
+      "optional_variables": [
+        "plasma_glucose_fasting",
+        "plasma_glucose_2h_postprandial",
+        "cgm_tir_63_140_percent",
+        "hba1c"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Objectif métabolique de grossesse non atteint (à jeun < 0,95 g/L ; 2 h postprandiale < 1,20 g/L ; temps entre 0,63 et 1,40 g/L > 70 % en type 1, > 90 % en type 2 ; HbA1c < 6 %, en limitant les hypoglycémies) : à revoir avec le diabétologue.",
+        "quote_refs": [
+          "CNGOF-SFD-DIAB-PREEXIST-2025-P2.1",
+          "CNGOF-SFD-DIAB-PREEXIST-2025-P2.4"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-SFD-DIAB-PREEXIST-2025-P2.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SFD-DIAB-PREEXIST-2025-P2.4",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Bornes : 0,95 g/L, 1,20 g/L et 6 % = objectif non atteint ; 70 % (type 1) et 90 % (type 2) = non atteint (« supérieur à »). Mesures ponctuelles : le profil glycémique reste à interpréter par le médecin.",
+      "limitations": "CNGOF/SFD 2025, consensus formalisé d'experts (propositions non gradées) ; décision du médecin et du diabétologue. Aucune dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "à jeun 1,02 g/L",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "diabetes_pregestational_type",
+              "value": "type_1"
+            },
+            {
+              "var": "plasma_glucose_fasting",
+              "value": 1.02,
+              "unit": "g/L"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "à jeun 5,1 mmol/L, TIR 75 % en type 1",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "diabetes_pregestational_type",
+              "value": "type_1"
+            },
+            {
+              "var": "plasma_glucose_fasting",
+              "value": 5.1,
+              "unit": "mmol/L"
+            },
+            {
+              "var": "plasma_glucose_2h_postprandial",
+              "value": 1.1,
+              "unit": "g/L"
+            },
+            {
+              "var": "cgm_tir_63_140_percent",
+              "value": 75,
+              "unit": "%"
+            },
+            {
+              "var": "hba1c",
+              "value": 5.8,
+              "unit": "%"
+            }
+          ],
+          "expect": "not_met"
+        },
+        {
+          "name": "TIR 85 % en type 2",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "diabetes_pregestational_type",
+              "value": "type_2"
+            },
+            {
+              "var": "plasma_glucose_fasting",
+              "value": 0.9,
+              "unit": "g/L"
+            },
+            {
+              "var": "plasma_glucose_2h_postprandial",
+              "value": 1.1,
+              "unit": "g/L"
+            },
+            {
+              "var": "cgm_tir_63_140_percent",
+              "value": 85,
+              "unit": "%"
+            },
+            {
+              "var": "hba1c",
+              "value": 5.8,
+              "unit": "%"
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "1b4aaabc0d3326a4df92a7ad3f9e966316a777a500c6464486567caaec6ccb37",
+      "review_note": "Validation du 06/12/2026 (diabète antérieur à la grossesse, CFE CNGOF/SFD 2025 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-DPG-SUIVI-001",
+      "version": "1.0.0",
+      "title": "Diabète antérieur, grossesse : organisation du suivi (diabétologue, obstétricien mensuel, mesure continue du glucose, fond d'œil trimestriel, fonction rénale, hypoglycémies)",
+      "domain": "obstetrique",
+      "subdomain": "diabète antérieur à la grossesse",
+      "pathology_ids": [
+        "OB-22"
+      ],
+      "trigger": "suivi du diabète antérieur à la grossesse",
+      "trigger_variables": [
+        "pregnant"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 35,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          },
+          {
+            "var": "diabetes_pregestational_type",
+            "op": "known"
+          }
+        ]
+      },
+      "criteria": {
+        "always": true
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "diabetes_pregestational_type"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Suivi régulier avec un diabétologue et mensuel par un gynécologue-obstétricien en lien avec une maternité dès le premier trimestre ; suivi ophtalmologique trimestriel (mensuel si facteurs de progression) ; fonction rénale initiale (créatinine, DFG estimé, albuminurie), mensuelle en cas de néphropathie ; identifier les femmes qui ne perçoivent pas leurs hypoglycémies. Aspirine systématique : données insuffisantes pour une proposition.",
+        "quote_refs": [
+          "CNGOF-SFD-DIAB-PREEXIST-2025-P2.4",
+          "CNGOF-SFD-DIAB-PREEXIST-2025-P2.7.2",
+          "CNGOF-SFD-DIAB-PREEXIST-2025-P2.7.1",
+          "CNGOF-SFD-DIAB-PREEXIST-2025-P2.5",
+          "CNGOF-SFD-DIAB-PREEXIST-2025-P2.2"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-SFD-DIAB-PREEXIST-2025-P2.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SFD-DIAB-PREEXIST-2025-P2.7.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SFD-DIAB-PREEXIST-2025-P2.7.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SFD-DIAB-PREEXIST-2025-P2.5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SFD-DIAB-PREEXIST-2025-P2.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SFD-DIAB-PREEXIST-2025-P2.3",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Rappel d'organisation, sans seuil.",
+      "limitations": "CNGOF/SFD 2025, consensus formalisé d'experts (propositions non gradées) ; décision du médecin et du diabétologue. Aucune dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "type 1",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "diabetes_pregestational_type",
+              "value": "type_1"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "non enceinte",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "diabetes_pregestational_type",
+              "value": "type_1"
+            }
+          ],
+          "expect": "not_applicable"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "diabetes_pregestational_type",
+            "op": "in",
+            "values": [
+              "type_1"
+            ]
+          },
+          "message": "Type 1 : mesure continue du glucose, délivrance automatisée d'insuline ; risque accru d'hypoglycémie au premier trimestre (à expliquer).",
+          "quote_refs": [
+            "CNGOF-SFD-DIAB-PREEXIST-2025-P2.2",
+            "CNGOF-SFD-DIAB-PREEXIST-2025-P2.3",
+            "CNGOF-SFD-DIAB-PREEXIST-2025-P2.7.1"
+          ]
+        },
+        {
+          "when": {
+            "var": "diabetes_pregestational_type",
+            "op": "in",
+            "values": [
+              "type_2"
+            ]
+          },
+          "message": "Type 2 : mesure continue du glucose ou autosurveillance capillaire pluriquotidienne ; insulinothérapie ; metformine à discuter au cas par cas.",
+          "quote_refs": [
+            "CNGOF-SFD-DIAB-PREEXIST-2025-P2.2",
+            "CNGOF-SFD-DIAB-PREEXIST-2025-P2.3"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "eb0013fb5c116d6aa62d90d4b7cc77fb763284ec0a86507ad33ca35541f978c4",
+      "review_note": "Validation du 06/12/2026 (diabète antérieur à la grossesse, CFE CNGOF/SFD 2025 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-DPG-CETO-001",
+      "version": "1.0.0",
+      "title": "Diabète antérieur, grossesse : cétonémie capillaire si glycémie ≥ 2 g/L (11 mmol/L) ou signes évocateurs d'acidocétose (CNGOF/SFD 2025)",
+      "domain": "obstetrique",
+      "subdomain": "diabète antérieur à la grossesse",
+      "pathology_ids": [
+        "OB-22"
+      ],
+      "trigger": "suivi du diabète antérieur à la grossesse",
+      "trigger_variables": [
+        "blood_glucose_current",
+        "dka_suggestive_signs"
+      ],
+      "kind": "alert",
+      "severity": "high",
+      "priority": 75,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          },
+          {
+            "var": "diabetes_pregestational_type",
+            "op": "known"
+          }
+        ]
+      },
+      "criteria": {
+        "any": [
+          {
+            "var": "blood_glucose_current",
+            "op": ">=",
+            "by_unit": {
+              "g/L": {
+                "value": 2,
+                "anchor": "de manière systématique en cas de glycémie supérieure ou égale à 2 g/L (11 mmol/L)"
+              },
+              "mmol/L": {
+                "value": 11,
+                "anchor": "de manière systématique en cas de glycémie supérieure ou égale à 2 g/L (11 mmol/L)"
+              }
+            }
+          },
+          {
+            "var": "dka_suggestive_signs",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "diabetes_pregestational_type"
+      ],
+      "optional_variables": [
+        "blood_glucose_current",
+        "dka_suggestive_signs"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "alert",
+        "message": "Rechercher une acidocétose : cétonémie capillaire (glycémie ≥ 2 g/L [11 mmol/L], ou nausées, vomissements, douleurs abdominales).",
+        "quote_refs": [
+          "CNGOF-SFD-DIAB-PREEXIST-2025-P2.7.1"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-SFD-DIAB-PREEXIST-2025-P2.7.1",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "2 g/L inclus (« supérieure ou égale »).",
+      "limitations": "CNGOF/SFD 2025, consensus formalisé d'experts (propositions non gradées) ; décision du médecin et du diabétologue. Aucune dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "glycémie 2 g/L",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "diabetes_pregestational_type",
+              "value": "type_1"
+            },
+            {
+              "var": "blood_glucose_current",
+              "value": 2,
+              "unit": "g/L"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "glycémie 10,9 mmol/L sans signe",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "diabetes_pregestational_type",
+              "value": "type_1"
+            },
+            {
+              "var": "blood_glucose_current",
+              "value": 10.9,
+              "unit": "mmol/L"
+            },
+            {
+              "var": "dka_suggestive_signs",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        },
+        {
+          "name": "vomissements",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "diabetes_pregestational_type",
+              "value": "type_2"
+            },
+            {
+              "var": "dka_suggestive_signs",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "fc128214c6d379c3e7334833178d7c2d84eba2d820701ae7c00945d1f3a2ca9c",
+      "review_note": "Validation du 06/12/2026 (diabète antérieur à la grossesse, CFE CNGOF/SFD 2025 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-DPG-PA-001",
+      "version": "1.0.0",
+      "title": "Diabète antérieur et hypertension pendant la grossesse : objectif tensionnel < 140/90 mmHg non atteint",
+      "domain": "obstetrique",
+      "subdomain": "diabète antérieur à la grossesse",
+      "pathology_ids": [
+        "OB-22",
+        "OB-19"
+      ],
+      "trigger": "suivi du diabète antérieur à la grossesse",
+      "trigger_variables": [
+        "sbp",
+        "dbp"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 50,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          },
+          {
+            "var": "diabetes_pregestational_type",
+            "op": "known"
+          },
+          {
+            "var": "hypertension_known",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "any": [
+          {
+            "var": "sbp",
+            "op": ">=",
+            "value": 140,
+            "unit": "mmHg",
+            "anchor": "une pression artérielle inférieure à 140/90 mmHg"
+          },
+          {
+            "var": "dbp",
+            "op": ">=",
+            "value": 90,
+            "unit": "mmHg",
+            "anchor": "une pression artérielle inférieure à 140/90 mmHg"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "diabetes_pregestational_type",
+        "hypertension_known"
+      ],
+      "optional_variables": [
+        "sbp",
+        "dbp"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Femme diabétique hypertendue : objectif de pression artérielle inférieure à 140/90 mmHg non atteint.",
+        "quote_refs": [
+          "CNGOF-SFD-DIAB-PREEXIST-2025-P2.7.2"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-SFD-DIAB-PREEXIST-2025-P2.7.2",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "140 ou 90 mmHg = non atteint. L'alerte d'HTA sévère (OB-HTA-SEV-001) reste indépendante.",
+      "limitations": "CNGOF/SFD 2025, consensus formalisé d'experts (propositions non gradées) ; décision du médecin et du diabétologue. Aucune dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "142/85",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "diabetes_pregestational_type",
+              "value": "type_1"
+            },
+            {
+              "var": "hypertension_known",
+              "value": true
+            },
+            {
+              "var": "sbp",
+              "value": 142,
+              "unit": "mmHg"
+            },
+            {
+              "var": "dbp",
+              "value": 85,
+              "unit": "mmHg"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "135/85",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "diabetes_pregestational_type",
+              "value": "type_1"
+            },
+            {
+              "var": "hypertension_known",
+              "value": true
+            },
+            {
+              "var": "sbp",
+              "value": 135,
+              "unit": "mmHg"
+            },
+            {
+              "var": "dbp",
+              "value": 85,
+              "unit": "mmHg"
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "16dd22ac78187b73ddfd5935e446a8813d0ca2fc59645b4b6e6166c201e1680d",
+      "review_note": "Validation du 06/12/2026 (diabète antérieur à la grossesse, CFE CNGOF/SFD 2025 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-DPG-CORTICO-001",
+      "version": "1.0.0",
+      "title": "Diabète antérieur : corticothérapie anténatale mêmes indications, surveillance glycémique hospitalière et majoration de l'insuline les jours suivants (CNGOF/SFD 2025)",
+      "domain": "obstetrique",
+      "subdomain": "diabète antérieur à la grossesse",
+      "pathology_ids": [
+        "OB-22"
+      ],
+      "trigger": "suivi du diabète antérieur à la grossesse",
+      "trigger_variables": [
+        "antenatal_corticosteroids_given"
+      ],
+      "kind": "alert",
+      "severity": "moderate",
+      "priority": 55,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          },
+          {
+            "var": "diabetes_pregestational_type",
+            "op": "known"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "antenatal_corticosteroids_given",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "diabetes_pregestational_type"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "alert",
+        "message": "Corticothérapie anténatale chez une femme diabétique : surveillance glycémique étroite en hospitalisation et majoration des doses habituelles d'insuline les jours suivants (aucune dose proposée par le moteur).",
+        "quote_refs": [
+          "CNGOF-SFD-DIAB-PREEXIST-2025-P2.6"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-SFD-DIAB-PREEXIST-2025-P2.6",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Sans seuil.",
+      "limitations": "CNGOF/SFD 2025, consensus formalisé d'experts (propositions non gradées) ; décision du médecin et du diabétologue. Aucune dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "corticoïdes",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "diabetes_pregestational_type",
+              "value": "type_1"
+            },
+            {
+              "var": "antenatal_corticosteroids_given",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas de corticoïdes",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "diabetes_pregestational_type",
+              "value": "type_1"
+            },
+            {
+              "var": "antenatal_corticosteroids_given",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "21fe231076c772a9079a362c278a3ab0b64da8f9f73b52816a75c105e7074354",
+      "review_note": "Validation du 06/12/2026 (diabète antérieur à la grossesse, CFE CNGOF/SFD 2025 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-DPG-NAISS-001",
+      "version": "1.0.0",
+      "title": "Diabète antérieur, fin de grossesse : échographie de croissance à 36-37 SA, naissance à envisager entre 37 et 38+6 SA, équipe présente, objectifs glycémiques du travail",
+      "domain": "obstetrique",
+      "subdomain": "diabète antérieur à la grossesse",
+      "pathology_ids": [
+        "OB-22"
+      ],
+      "trigger": "suivi du diabète antérieur à la grossesse",
+      "trigger_variables": [
+        "ga_days"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 45,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          },
+          {
+            "var": "diabetes_pregestational_type",
+            "op": "known"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "ga_weeks",
+            "op": ">=",
+            "value": 36,
+            "unit": "weeks",
+            "anchor": "il est proposé de réaliser une échographie entre 36 et 37 SA"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "diabetes_pregestational_type",
+        "ga_days"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Échographie entre 36 et 37 SA pour la croissance fœtale (modalités et terme de naissance) ; naissance à envisager entre 37 SA et 38+6 SA selon les comorbidités, l'équilibre glycémique et l'estimation du poids fœtal ; obstétricien, anesthésiste et pédiatre présents dans la maternité ; glycémie entre 0,8 et 1,4 g/L pendant le travail, protocole d'insuline convenu avec le diabétologue.",
+        "quote_refs": [
+          "CNGOF-SFD-DIAB-PREEXIST-2025-P2.4",
+          "CNGOF-SFD-DIAB-PREEXIST-2025-P3.2",
+          "CNGOF-SFD-DIAB-PREEXIST-2025-P3.3",
+          "CNGOF-SFD-DIAB-PREEXIST-2025-P3.4"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-SFD-DIAB-PREEXIST-2025-P2.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SFD-DIAB-PREEXIST-2025-P3.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SFD-DIAB-PREEXIST-2025-P3.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SFD-DIAB-PREEXIST-2025-P3.4",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Fenêtre de naissance affichée à partir de 37 SA ; le moteur ne signale pas le dépassement de 38+6 SA (borne non chiffrée en semaines décimales dans la source).",
+      "limitations": "CNGOF/SFD 2025, consensus formalisé d'experts (propositions non gradées) ; décision du médecin et du diabétologue. Aucune dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "36+2 SA",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "diabetes_pregestational_type",
+              "value": "type_1"
+            },
+            {
+              "var": "ga_days",
+              "value": "36+2"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "34 SA",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "diabetes_pregestational_type",
+              "value": "type_1"
+            },
+            {
+              "var": "ga_days",
+              "value": "34+0"
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "ga_weeks",
+            "op": ">=",
+            "value": 37,
+            "unit": "weeks",
+            "anchor": "il est proposé d’envisager la naissance entre 37 SA et 38+6SA"
+          },
+          "message": "À partir de 37 SA : naissance à envisager entre 37 SA et 38+6 SA.",
+          "quote_refs": [
+            "CNGOF-SFD-DIAB-PREEXIST-2025-P3.2"
+          ]
+        },
+        {
+          "when": {
+            "var": "ga_weeks",
+            "op": "<",
+            "value": 37,
+            "unit": "weeks",
+            "anchor": "il est proposé d’envisager la naissance entre 37 SA et 38+6SA"
+          },
+          "message": "36 SA : échographie de croissance entre 36 et 37 SA.",
+          "quote_refs": [
+            "CNGOF-SFD-DIAB-PREEXIST-2025-P2.4"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "ea186b4ccebec5f87008c78157fd671789015edb50d58171f01472f13db6eb93",
+      "review_note": "Validation du 06/12/2026 (diabète antérieur à la grossesse, CFE CNGOF/SFD 2025 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-DPG-MACRO-001",
+      "version": "1.0.0",
+      "title": "Diabète antérieur : poids fœtal estimé > 4500 g, césarienne proposée (CNGOF/SFD 2025)",
+      "domain": "obstetrique",
+      "subdomain": "diabète antérieur à la grossesse",
+      "pathology_ids": [
+        "OB-22",
+        "OB-53"
+      ],
+      "trigger": "suivi du diabète antérieur à la grossesse",
+      "trigger_variables": [
+        "efw_g"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 60,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          },
+          {
+            "var": "diabetes_pregestational_type",
+            "op": "known"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "efw_g",
+            "op": ">",
+            "value": 4500,
+            "unit": "g",
+            "anchor": "suspicion de poids fœtal supérieur à 4500 g"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "diabetes_pregestational_type",
+        "efw_g"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Suspicion de poids fœtal supérieur à 4500 g dans un contexte de diabète antérieur : césarienne proposée (paralysie du plexus brachial et autres traumatismes néonataux).",
+        "quote_refs": [
+          "CNGOF-SFD-DIAB-PREEXIST-2025-P3.1"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-SFD-DIAB-PREEXIST-2025-P3.1",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "4500 g exclu (« supérieur à »).",
+      "limitations": "CNGOF/SFD 2025, consensus formalisé d'experts (propositions non gradées) ; décision du médecin et du diabétologue. Aucune dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "4600 g",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "diabetes_pregestational_type",
+              "value": "type_1"
+            },
+            {
+              "var": "efw_g",
+              "value": 4600,
+              "unit": "g"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "4500 g",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "diabetes_pregestational_type",
+              "value": "type_1"
+            },
+            {
+              "var": "efw_g",
+              "value": 4500,
+              "unit": "g"
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "f61177aa58cfd313b77a27b2f2baec05d58999e5a3df69c4200aae38b2913424",
+      "review_note": "Validation du 06/12/2026 (diabète antérieur à la grossesse, CFE CNGOF/SFD 2025 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-DPG-PP-001",
+      "version": "1.0.0",
+      "title": "Diabète antérieur, post-partum : adaptation du traitement, allaitement, contraception, consultation de diabétologie dans les 6 mois ; nouveau-né : prévention et surveillance de l'hypoglycémie",
+      "domain": "obstetrique",
+      "subdomain": "diabète antérieur à la grossesse",
+      "pathology_ids": [
+        "OB-22",
+        "OB-82",
+        "OB-78"
+      ],
+      "trigger": "suivi du diabète antérieur à la grossesse",
+      "trigger_variables": [
+        "postpartum"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "all": [
+          {
+            "var": "phase",
+            "op": "==",
+            "value": "postnatal"
+          },
+          {
+            "var": "diabetes_pregestational_type",
+            "op": "known"
+          }
+        ]
+      },
+      "criteria": {
+        "always": true
+      },
+      "exclusions": [],
+      "required_variables": [
+        "postpartum",
+        "diabetes_pregestational_type"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Post-partum : soutien de l'allaitement si souhaité (mise au sein en salle de naissance) ; contraception si souhaitée : contraception réversible de longue durée (DIU au cuivre ou hormonal, implant) ou pilule microprogestative ; consultation de diabétologie dans les 6 mois. Nouveau-né : peau à peau, séchage, bonnet, alimentation dans la première heure ; glycémie avant la deuxième alimentation et avant 4 h de vie (plus tôt si symptômes), puis avant chaque alimentation toutes les 3 h pendant au moins 24 h ; mention du diabète maternel et de son type dans le carnet de santé.",
+        "quote_refs": [
+          "CNGOF-SFD-DIAB-PREEXIST-2025-P4.2",
+          "CNGOF-SFD-DIAB-PREEXIST-2025-P4.3",
+          "CNGOF-SFD-DIAB-PREEXIST-2025-P4.4",
+          "CNGOF-SFD-DIAB-PREEXIST-2025-P5.1",
+          "CNGOF-SFD-DIAB-PREEXIST-2025-P5.2"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-SFD-DIAB-PREEXIST-2025-P4.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SFD-DIAB-PREEXIST-2025-P4.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SFD-DIAB-PREEXIST-2025-P4.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SFD-DIAB-PREEXIST-2025-P5.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SFD-DIAB-PREEXIST-2025-P5.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SFD-DIAB-PREEXIST-2025-P4.1.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SFD-DIAB-PREEXIST-2025-P4.1.2",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Rappels sans seuil ; contre-indications de la contraception : critères OMS MEC (score du moteur en contexte de contraception).",
+      "limitations": "CNGOF/SFD 2025, consensus formalisé d'experts (propositions non gradées) ; décision du médecin et du diabétologue. Aucune dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "type 2 en post-partum",
+          "observations": [
+            {
+              "var": "postpartum",
+              "value": true
+            },
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "diabetes_pregestational_type",
+              "value": "type_2"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pendant la grossesse",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "postpartum",
+              "value": false
+            },
+            {
+              "var": "diabetes_pregestational_type",
+              "value": "type_2"
+            }
+          ],
+          "expect": "not_applicable"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "diabetes_pregestational_type",
+            "op": "in",
+            "values": [
+              "type_1"
+            ]
+          },
+          "message": "Type 1 : diminuer les doses d'insuline dans le post-partum immédiat.",
+          "quote_refs": [
+            "CNGOF-SFD-DIAB-PREEXIST-2025-P4.1.1"
+          ]
+        },
+        {
+          "when": {
+            "var": "diabetes_pregestational_type",
+            "op": "in",
+            "values": [
+              "type_2"
+            ]
+          },
+          "message": "Type 2 : réintroduire les antidiabétiques oraux ou injectables ; en cas d'allaitement, seule la metformine comme antidiabétique oral.",
+          "quote_refs": [
+            "CNGOF-SFD-DIAB-PREEXIST-2025-P4.1.2"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "9cbe5a4c602bf5958330efab52cbbd47a7f1a746d1100432c69a1370cfd6dbe2",
+      "review_note": "Validation du 06/12/2026 (diabète antérieur à la grossesse, CFE CNGOF/SFD 2025 ; points signalés acceptés tels qu'implémentés)"
+    }
+  ]
+}

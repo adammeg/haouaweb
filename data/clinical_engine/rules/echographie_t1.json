@@ -1,0 +1,160 @@
+{
+  "_comment": "Règles de l'échographie du premier trimestre (ISUOG 2023) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "EC-T1-001",
+      "version": "1.0.0",
+      "title": "Échographie de 11+0 à 14+0 SA : vitalité, localisation intra-utérine, chorionicité si grossesse multiple, anatomie fœtale (pas seulement LCC et clarté nucale), placenta ; pas de diagnostic de placenta prævia à ce terme (ISUOG 2023)",
+      "domain": "obstetrique",
+      "subdomain": "échographie",
+      "pathology_ids": [
+        "EC-01"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "pregnant"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 25,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "ga_weeks",
+            "op": "known"
+          },
+          {
+            "var": "ga_weeks",
+            "op": ">=",
+            "value": 11,
+            "unit": "weeks",
+            "anchor": "The 11 + 0 to 14 + 0-week scan"
+          },
+          {
+            "var": "ga_weeks",
+            "op": "<=",
+            "value": 14,
+            "unit": "weeks",
+            "anchor": "The 11 + 0 to 14 + 0-week scan"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant"
+      ],
+      "optional_variables": [
+        "multiple_pregnancy"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Échographie de 11+0 à 14+0 SA : opérateur formé, compte rendu archivé et transmis ; vitalité (activité cardiaque) puis localisation intra-utérine ; examen de l'anatomie fœtale, les anomalies structurelles graves devant être recherchées au minimum (l'ADN libre circulant ne les détecte pas) ; voies abdominale et vaginale si besoin ; placenta (masses, kystes, hématome sous-chorial > 5 cm), sans conclure à un placenta prævia à ce terme ; dépistage de la prééclampsie précoce selon les ressources.",
+        "quote_refs": [
+          "ISUOG-1114-2023-R1",
+          "ISUOG-1114-2023-R2",
+          "ISUOG-1114-2023-R5",
+          "ISUOG-1114-2023-R6",
+          "ISUOG-1114-2023-R7",
+          "ISUOG-1114-2023-R8",
+          "ISUOG-1114-2023-R9",
+          "ISUOG-1114-2023-R10"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ISUOG-1114-2023-R1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-1114-2023-R2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-1114-2023-R5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-1114-2023-R6",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-1114-2023-R7",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-1114-2023-R8",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-1114-2023-R9",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-1114-2023-R10",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-1114-2023-R4",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Terme en semaines d'aménorrhée (variable dérivée) ; bornes incluses.",
+      "limitations": "ISUOG 2023 ; le dépistage combiné de la trisomie 21 relève des règles nationales, absentes de la base.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "12 SA",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": "12+3"
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "multiple_pregnancy",
+                "op": "known"
+              },
+              {
+                "var": "multiple_pregnancy",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Grossesse multiple : déterminer la chorionicité et l'amnionicité à ce terme, puis planifier le suivi (voir les règles de grossesse gémellaire).",
+          "quote_refs": [
+            "ISUOG-1114-2023-R4"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "0b7edd38e980bfa9d4f30f9fd17aa5550b9f6d8c46e103750eb1e8d2e9812886",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 61 à 64 et leurs posologies)"
+    }
+  ]
+}

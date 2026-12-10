@@ -1,0 +1,391 @@
+{
+  "_comment": "Règles de l'échographie du 3e trimestre et du placenta prævia (ISUOG 2024) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "EC-T3-001",
+      "version": "1.0.0",
+      "title": "Échographie du troisième trimestre (32-36 SA selon le risque) : localisation placentaire, anatomie ciblée selon l'objectif, présentation ; dépistage des fœtus petits ou gros plus précis à 36 SA ; plus grande citerne pour l'oligoamnios ; hydramnios à explorer (ISUOG 2024)",
+      "domain": "obstetrique",
+      "subdomain": "échographie",
+      "pathology_ids": [
+        "EC-03"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "third_trimester_scan_planned"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 25,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "third_trimester_scan_planned",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "third_trimester_scan_planned"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Échographie du 3e trimestre : terme (32 à 36 SA) choisi selon les caractéristiques, le niveau de risque et les ressources ; localisation placentaire ; anatomie ciblée (tête, cerveau, cœur, thorax, abdomen, voies urinaires) selon l'objectif ; dépistage des PAG/RCIU et des macrosomes plus précis à 36 qu'à 32 SA ; macrosomie suspectée : peser le déclenchement face aux risques d'une naissance précoce ; oligoamnios isolé : plus grande citerne plutôt qu'index amniotique ; hydramnios : recherche de cause ; présentation vérifiée près du terme si possible.",
+        "quote_refs": [
+          "ISUOG-T3-2024-R01",
+          "ISUOG-T3-2024-R03",
+          "ISUOG-T3-2024-R02",
+          "ISUOG-T3-2024-R15",
+          "ISUOG-T3-2024-R13",
+          "ISUOG-T3-2024-R14",
+          "ISUOG-T3-2024-R16",
+          "ISUOG-T3-2024-R17",
+          "ISUOG-T3-2024-R12"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ISUOG-T3-2024-R01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-T3-2024-R03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-T3-2024-R02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-T3-2024-R15",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-T3-2024-R13",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-T3-2024-R14",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-T3-2024-R16",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-T3-2024-R17",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-T3-2024-R12",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Examen prévu saisi par le médecin.",
+      "limitations": "ISUOG 2024 (échographie du troisième trimestre) ; aucune RPC française dans la base ; aucune dose.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "prévue",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "third_trimester_scan_planned",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "b22d95742ed473fcf182527bd06e174f23a3ae5e3f73809c7df3cfe3bb53213b",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 83 à 85)"
+    },
+    {
+      "rule_id": "EC-PRAEVIA-001",
+      "version": "1.0.0",
+      "title": "Placenta prævia : prævia majeur ou utérus cicatriciel, échographie vers 28 SA ; voie vaginale si prævia postérieur ; prævia et antécédent de césarienne ou de chirurgie utérine : spectre du placenta accreta à rechercher, prise en charge en centre expert ; vasa prævia : examen endovaginal ciblé (ISUOG 2024)",
+      "domain": "obstetrique",
+      "subdomain": "placenta",
+      "pathology_ids": [
+        "EC-03",
+        "OB-74"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "placenta_previa",
+        "vasa_previa_risk"
+      ],
+      "kind": "alert",
+      "severity": "high",
+      "priority": 60,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "any": [
+          {
+            "var": "placenta_previa",
+            "op": "known"
+          },
+          {
+            "all": [
+              {
+                "var": "vasa_previa_risk",
+                "op": "known"
+              },
+              {
+                "var": "vasa_previa_risk",
+                "op": "is_true"
+              }
+            ]
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant"
+      ],
+      "optional_variables": [
+        "placenta_previa",
+        "previous_caesarean",
+        "prior_uterine_surgery",
+        "vasa_previa_risk"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "alert",
+        "message": "Anomalie d'insertion placentaire ou des vaisseaux : localisation placentaire à chaque échographie du 3e trimestre.",
+        "quote_refs": [
+          "ISUOG-T3-2024-R03"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ISUOG-T3-2024-R03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-T3-2024-R06",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-T3-2024-R07",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-T3-2024-R08",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-T3-2024-R09",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-T3-2024-R04",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-T3-2024-R05",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-T3-2024-R10",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-T3-2024-R11",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Type de prævia et antécédents saisis par le médecin.",
+      "limitations": "ISUOG 2024 (échographie du troisième trimestre) ; aucune RPC française dans la base ; aucune dose.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "prævia cicatrice",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "placenta_previa",
+              "value": "majeur"
+            },
+            {
+              "var": "previous_caesarean",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "placenta_previa",
+                "op": "known"
+              },
+              {
+                "any": [
+                  {
+                    "all": [
+                      {
+                        "var": "previous_caesarean",
+                        "op": "known"
+                      },
+                      {
+                        "var": "previous_caesarean",
+                        "op": "is_true"
+                      }
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "var": "prior_uterine_surgery",
+                        "op": "known"
+                      },
+                      {
+                        "var": "prior_uterine_surgery",
+                        "op": "is_true"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "message": "Placenta prævia et antécédent de césarienne ou de chirurgie utérine : échographie détaillée pour un spectre du placenta accreta ; à considérer comme un accreta potentiel quel que soit le résultat, prise en charge dans un centre expérimenté ; IRM possible si localisation inhabituelle (postérieure, site de myomectomie) ou échographie non concluante.",
+          "quote_refs": [
+            "ISUOG-T3-2024-R06",
+            "ISUOG-T3-2024-R07",
+            "ISUOG-T3-2024-R08",
+            "ISUOG-T3-2024-R09",
+            "ISUOG-T3-2024-R04"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "placenta_previa",
+                "op": "known"
+              },
+              {
+                "var": "placenta_previa",
+                "op": "in",
+                "values": [
+                  "majeur"
+                ]
+              }
+            ]
+          },
+          "message": "Placenta prævia majeur : échographie vers 28 SA.",
+          "quote_refs": [
+            "ISUOG-T3-2024-R04"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "placenta_previa",
+                "op": "known"
+              },
+              {
+                "var": "placenta_previa",
+                "op": "in",
+                "values": [
+                  "posterieur_suspect"
+                ]
+              }
+            ]
+          },
+          "message": "Prævia postérieur suspecté : voie endovaginale de préférence.",
+          "quote_refs": [
+            "ISUOG-T3-2024-R05"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "placenta_previa",
+                "op": "known"
+              },
+              {
+                "var": "placenta_previa",
+                "op": "in",
+                "values": [
+                  "mineur"
+                ]
+              }
+            ]
+          },
+          "message": "Placenta prævia mineur : contrôle plus tard au 3e trimestre.",
+          "quote_refs": [
+            "ISUOG-T3-2024-R04"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "vasa_previa_risk",
+                "op": "known"
+              },
+              {
+                "var": "vasa_previa_risk",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Risque de vasa prævia : examen endovaginal ciblé ; vasa prævia déjà vue : réévaluation au 3e trimestre.",
+          "quote_refs": [
+            "ISUOG-T3-2024-R10",
+            "ISUOG-T3-2024-R11"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "906c104529a37bd39627ffbd40af964f400a2c7798ca59955546269227eccfa7",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 83 à 85)"
+    }
+  ]
+}

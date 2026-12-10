@@ -1,0 +1,174 @@
+{
+  "_comment": "Règles de la toxoplasmose pendant la grossesse (HAS 2016, ACOG PB 151) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "OB-TOXO-001",
+      "version": "1.0.0",
+      "title": "Toxoplasmose et grossesse : sérologie au premier bilan puis chaque mois si non immunisée (HAS 2016) ; infection maternelle aiguë : spiramycine ; infection fœtale : pyriméthamine, sulfadiazine et acide folinique (ACOG PB 151)",
+      "domain": "obstetrique",
+      "subdomain": "toxoplasmose",
+      "pathology_ids": [
+        "OB-41"
+      ],
+      "trigger": "grossesse et accouchement",
+      "trigger_variables": [
+        "toxoplasma_status",
+        "fetal_toxoplasmosis"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 50,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "toxoplasma_status",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "toxoplasma_status"
+      ],
+      "optional_variables": [
+        "fetal_toxoplasmosis"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Toxoplasmose : sérologie obligatoire au premier bilan prénatal (HAS 2016).",
+        "quote_refs": [
+          "HAS-SUIVI-GROSSESSE-2016-E4-1"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "HAS-SUIVI-GROSSESSE-2016-E4-1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-PB-151-2015-R05",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-PB-151-2015-R04",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-SUIVI-GROSSESSE-2016-E8-04",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-SUIVI-GROSSESSE-2016-E6-1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-SUIVI-GROSSESSE-2016-E10-1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-PB-151-2015-R10",
+          "role": "divergence"
+        }
+      ],
+      "divergences": "L'ACOG ne recommande pas de dépistage sérologique systématique (R10) ; la HAS rend la sérologie obligatoire au premier bilan et mensuelle si négative. Le moteur suit la HAS ; l'énoncé ACOG est cité pour information.",
+      "interpretation_notes": "Statut saisi par le médecin ; la date de la séroconversion et le diagnostic prénatal relèvent du centre de diagnostic prénatal.",
+      "limitations": "HAS 2016 (suivi de grossesse) pour le dépistage ; ACOG PB 151 (2015) pour le traitement ; aucune RPC française de traitement de la toxoplasmose dans la base ; aucune dose dans les énoncés.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "non immune",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "toxoplasma_status",
+              "value": "non_immune"
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "fetal_toxoplasmosis",
+                "op": "known"
+              },
+              {
+                "var": "fetal_toxoplasmosis",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Infection fœtale : association pyriméthamine, sulfadiazine et acide folinique (ACOG), en lien avec le centre de diagnostic prénatal.",
+          "quote_refs": [
+            "ACOG-PB-151-2015-R05"
+          ]
+        },
+        {
+          "when": {
+            "var": "toxoplasma_status",
+            "op": "in",
+            "values": [
+              "seroconversion"
+            ]
+          },
+          "message": "Infection maternelle aiguë pendant la grossesse : spiramycine pour réduire le passage transplacentaire (ACOG) ; avis du centre de diagnostic prénatal.",
+          "quote_refs": [
+            "ACOG-PB-151-2015-R04"
+          ]
+        },
+        {
+          "when": {
+            "var": "toxoplasma_status",
+            "op": "in",
+            "values": [
+              "non_immune"
+            ]
+          },
+          "message": "Non immunisée : sérologie de la toxoplasmose chaque mois (4e au 8e mois) tant qu'elle reste négative.",
+          "quote_refs": [
+            "HAS-SUIVI-GROSSESSE-2016-E8-04",
+            "HAS-SUIVI-GROSSESSE-2016-E6-1",
+            "HAS-SUIVI-GROSSESSE-2016-E10-1"
+          ]
+        },
+        {
+          "when": {
+            "var": "toxoplasma_status",
+            "op": "in",
+            "values": [
+              "immune"
+            ]
+          },
+          "message": "Immunisée : pas de nouvelle sérologie.",
+          "quote_refs": [
+            "HAS-SUIVI-GROSSESSE-2016-E8-04"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "9489e1dc8ba00527f4dc12e1f480663c0a339473825d383bf23e81b6fc444d21",
+      "review_note": "Validé en conversation le 09/12/2026 (« Oui, je valide », lots 39 à 42)"
+    }
+  ]
+}

@@ -1,0 +1,465 @@
+{
+  "_comment": "Règles des saignements sous THM (IMS 2025) et du syndrome de Lynch (ESGO 2025) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "GY-THM-ECHO-001",
+      "version": "1.0.0",
+      "title": "Saignement non programmé sous THM : facteurs de risque de cancer de l'endomètre, examen, échographie endovaginale en premier ; endomètre anormal si > 4 mm (continu combiné) ou > 7 mm (séquentiel, après l'hémorragie de privation) : exploration de l'endomètre (IMS 2025)",
+      "domain": "gynecologie",
+      "subdomain": "ménopause",
+      "pathology_ids": [
+        "GY-35"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "unscheduled_vaginal_bleeding",
+        "endometrial_thickness_mm"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 50,
+      "applicability": {
+        "all": [
+          {
+            "var": "menopause_context",
+            "op": "is_true"
+          },
+          {
+            "var": "systemic_hrt_current",
+            "op": "is_true"
+          },
+          {
+            "var": "total_hysterectomy",
+            "op": "is_false"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "unscheduled_vaginal_bleeding",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "unscheduled_vaginal_bleeding"
+      ],
+      "optional_variables": [
+        "endometrial_cancer_risk_high",
+        "mht_regimen",
+        "endometrial_thickness_mm"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Saignement non programmé sous THM : évaluer les facteurs de risque de cancer de l'endomètre, le profil du saignement, le type et la dose du THM ; examen pelvien et abdominal, frottis, recherche d'infection basse, échographie ; examen de première intention : échographie endovaginale ; vérifier l'observance et la durée du progestatif ; sans facteur de risque, ajustement du progestatif possible avant exploration, THM poursuivi pendant le bilan.",
+        "quote_refs": [
+          "IMS-MENOPAUSE-2025-S13-12",
+          "IMS-MENOPAUSE-2025-S13-13",
+          "IMS-MENOPAUSE-2025-S13-17",
+          "IMS-MENOPAUSE-2025-S13-02",
+          "IMS-MENOPAUSE-2025-S13-14",
+          "IMS-MENOPAUSE-2025-S13-22"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "IMS-MENOPAUSE-2025-S13-12",
+          "role": "recommandation"
+        },
+        {
+          "ref": "IMS-MENOPAUSE-2025-S13-13",
+          "role": "recommandation"
+        },
+        {
+          "ref": "IMS-MENOPAUSE-2025-S13-17",
+          "role": "recommandation"
+        },
+        {
+          "ref": "IMS-MENOPAUSE-2025-S13-02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "IMS-MENOPAUSE-2025-S13-14",
+          "role": "recommandation"
+        },
+        {
+          "ref": "IMS-MENOPAUSE-2025-S13-22",
+          "role": "recommandation"
+        },
+        {
+          "ref": "IMS-MENOPAUSE-2025-S13-16",
+          "role": "recommandation"
+        },
+        {
+          "ref": "IMS-MENOPAUSE-2025-S13-18",
+          "role": "recommandation"
+        },
+        {
+          "ref": "IMS-MENOPAUSE-2025-S13-21",
+          "role": "recommandation"
+        },
+        {
+          "ref": "IMS-MENOPAUSE-2025-S13-23",
+          "role": "recommandation"
+        },
+        {
+          "ref": "IMS-MENOPAUSE-2025-S13-25",
+          "role": "recommandation"
+        },
+        {
+          "ref": "IMS-MENOPAUSE-2025-S13-27",
+          "role": "recommandation"
+        },
+        {
+          "ref": "IMS-MENOPAUSE-2025-S13-19",
+          "role": "recommandation"
+        },
+        {
+          "ref": "IMS-MENOPAUSE-2025-S13-20",
+          "role": "recommandation"
+        },
+        {
+          "ref": "IMS-MENOPAUSE-2025-S13-29",
+          "role": "recommandation"
+        },
+        {
+          "ref": "IMS-MENOPAUSE-2025-S13-30",
+          "role": "recommandation"
+        },
+        {
+          "ref": "IMS-MENOPAUSE-2025-S13-31",
+          "role": "recommandation"
+        },
+        {
+          "ref": "IMS-MENOPAUSE-2025-S13-32",
+          "role": "recommandation"
+        },
+        {
+          "ref": "IMS-MENOPAUSE-2025-S13-33",
+          "role": "recommandation"
+        },
+        {
+          "ref": "IMS-MENOPAUSE-2025-S13-34",
+          "role": "recommandation"
+        },
+        {
+          "ref": "IMS-MENOPAUSE-2025-S13-15",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Épaisseur en mm ; seuils stricts (« >4 mm », « >7mm ») ; complète GY-THM-SAIGN-001 (NICE NG23).",
+      "limitations": "IMS 2025 (consensus international) ; aucune RPC française sur ce point dans la base ; décision du médecin ; aucune dose.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "CC 6 mm",
+          "observations": [
+            {
+              "var": "menopause_context",
+              "value": true
+            },
+            {
+              "var": "systemic_hrt_current",
+              "value": true
+            },
+            {
+              "var": "total_hysterectomy",
+              "value": false
+            },
+            {
+              "var": "unscheduled_vaginal_bleeding",
+              "value": true
+            },
+            {
+              "var": "mht_regimen",
+              "value": "continu_combine"
+            },
+            {
+              "var": "endometrial_thickness_mm",
+              "value": 6
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "endometrial_cancer_risk_high",
+                "op": "known"
+              },
+              {
+                "var": "endometrial_cancer_risk_high",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Un facteur de risque majeur ou deux mineurs : explorations immédiates.",
+          "quote_refs": [
+            "IMS-MENOPAUSE-2025-S13-16"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "endometrial_thickness_mm",
+                "op": "known"
+              },
+              {
+                "var": "mht_regimen",
+                "op": "in",
+                "values": [
+                  "continu_combine"
+                ]
+              },
+              {
+                "var": "endometrial_thickness_mm",
+                "op": ">",
+                "value": 4,
+                "unit": "mm",
+                "anchor": "endometrial thickness >4 mm is considered abnormal"
+              }
+            ]
+          },
+          "message": "Continu combiné, endomètre > 4 mm : anormal, exploration de l'endomètre (biopsie à l'aveugle en consultation ou hystéroscopie avec prélèvement) ; prélèvement insuffisant : hystéroscopie ; hyperplasie atypique ou cancer : sevrage du THM et avis spécialisé urgent.",
+          "quote_refs": [
+            "IMS-MENOPAUSE-2025-S13-18",
+            "IMS-MENOPAUSE-2025-S13-21",
+            "IMS-MENOPAUSE-2025-S13-23",
+            "IMS-MENOPAUSE-2025-S13-25",
+            "IMS-MENOPAUSE-2025-S13-27"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "endometrial_thickness_mm",
+                "op": "known"
+              },
+              {
+                "var": "mht_regimen",
+                "op": "in",
+                "values": [
+                  "sequentiel"
+                ]
+              },
+              {
+                "var": "endometrial_thickness_mm",
+                "op": ">",
+                "value": 7,
+                "unit": "mm",
+                "anchor": "any measurement >7mm should warrant further investigation"
+              }
+            ]
+          },
+          "message": "Séquentiel, endomètre > 7 mm (mesure juste après l'hémorragie de privation, sinon à refaire au bon moment) : exploration de l'endomètre.",
+          "quote_refs": [
+            "IMS-MENOPAUSE-2025-S13-19",
+            "IMS-MENOPAUSE-2025-S13-21",
+            "IMS-MENOPAUSE-2025-S13-23"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "endometrial_thickness_mm",
+                "op": "known"
+              },
+              {
+                "any": [
+                  {
+                    "all": [
+                      {
+                        "var": "mht_regimen",
+                        "op": "in",
+                        "values": [
+                          "continu_combine"
+                        ]
+                      },
+                      {
+                        "var": "endometrial_thickness_mm",
+                        "op": "<=",
+                        "value": 4,
+                        "unit": "mm",
+                        "anchor": "endometrial thickness >4 mm is considered abnormal"
+                      }
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "var": "mht_regimen",
+                        "op": "in",
+                        "values": [
+                          "sequentiel"
+                        ]
+                      },
+                      {
+                        "var": "endometrial_thickness_mm",
+                        "op": "<=",
+                        "value": 7,
+                        "unit": "mm",
+                        "anchor": "any measurement >7mm should warrant further investigation"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "message": "Épaisseur normale : rassurer et ajuster le THM (retour au séquentiel en périménopause, baisse de l'œstrogène, progestatif renforcé, changement de progestatif ou de voie, DIU au lévonorgestrel) ; saignement au-delà de 6 mois malgré un résultat normal : exploration de l'endomètre.",
+          "quote_refs": [
+            "IMS-MENOPAUSE-2025-S13-20",
+            "IMS-MENOPAUSE-2025-S13-29",
+            "IMS-MENOPAUSE-2025-S13-30",
+            "IMS-MENOPAUSE-2025-S13-31",
+            "IMS-MENOPAUSE-2025-S13-32",
+            "IMS-MENOPAUSE-2025-S13-33",
+            "IMS-MENOPAUSE-2025-S13-34",
+            "IMS-MENOPAUSE-2025-S13-15"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "3f41552ee4839d34e7f09e417e261d9ec88c32a4f3a786af54dce800a26d169c",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 43 à 45)"
+    },
+    {
+      "rule_id": "GY-LYNCH-001",
+      "version": "1.0.0",
+      "title": "Syndrome de Lynch : conseil génétique ; surveillance de l'endomètre à partir de 30 ans environ ; hystérectomie avec annexectomie après le projet parental, de préférence avant 40 ans (MLH1, MSH2, MSH6) ou à la ménopause (PMS2) (ESGO-ESTRO-ESP 2025)",
+      "domain": "oncologie",
+      "subdomain": "cancer de l'endomètre",
+      "pathology_ids": [
+        "GY-35"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "lynch_carrier",
+        "lynch_gene"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "lynch_carrier",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "lynch_carrier"
+      ],
+      "optional_variables": [
+        "lynch_gene"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Syndrome de Lynch : conseil génétique avec surveillance des cancers associés ; surveillance de l'endomètre débutant en général vers 30 ans, adaptée à la mutation et à l'histoire familiale (échographie endovaginale annuelle et biopsie annuelle ou tous les deux ans jusqu'à l'hystérectomie) ; chirurgie prophylactique par voie mini-invasive à discuter (avantages et inconvénients).",
+        "quote_refs": [
+          "ESGO-ESTRO-ESP-EC-2025-R006",
+          "ESGO-ESTRO-ESP-EC-2025-R007",
+          "ESGO-ESTRO-ESP-EC-2025-R008",
+          "ESGO-ESTRO-ESP-EC-2025-R009"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ESGO-ESTRO-ESP-EC-2025-R006",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-ESTRO-ESP-EC-2025-R007",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-ESTRO-ESP-EC-2025-R008",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-ESTRO-ESP-EC-2025-R009",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Âges cités dans le message, non évalués ; gène saisi par le médecin.",
+      "limitations": "ESGO-ESTRO-ESP 2025 (cancer de l'endomètre) ; décision en consultation d'oncogénétique.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "MSH2",
+          "observations": [
+            {
+              "var": "lynch_carrier",
+              "value": true
+            },
+            {
+              "var": "lynch_gene",
+              "value": "MSH2"
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "lynch_gene",
+            "op": "in",
+            "values": [
+              "MLH1",
+              "MSH2",
+              "MSH6"
+            ]
+          },
+          "message": "MLH1, MSH2 ou MSH6 : hystérectomie et annexectomie bilatérale à proposer après le projet parental, de préférence avant 40 ans.",
+          "quote_refs": [
+            "ESGO-ESTRO-ESP-EC-2025-R009"
+          ]
+        },
+        {
+          "when": {
+            "var": "lynch_gene",
+            "op": "in",
+            "values": [
+              "PMS2"
+            ]
+          },
+          "message": "PMS2 : hystérectomie et annexectomie bilatérale recommandées au moment de la ménopause.",
+          "quote_refs": [
+            "ESGO-ESTRO-ESP-EC-2025-R009"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "28a83ccca45e487b5765750f6dc1f18c861333ba63c7d0c5dbf7695940255685",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 43 à 45)"
+    }
+  ]
+}

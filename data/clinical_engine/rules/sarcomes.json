@@ -1,0 +1,210 @@
+{
+  "_comment": "Règle de la suspicion de sarcome utérin (ESGO 2024) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "ON-SARC-001",
+      "version": "1.0.0",
+      "title": "Suspicion de sarcome utérin (myome atypique) : IRM ou échographie experte, pas de morcellement, chirurgie ouverte, hystérectomie sans effraction utérine, centre de référence ; sarcome découvert après myomectomie : hystérectomie (ESGO 2024)",
+      "domain": "oncologie",
+      "subdomain": "sarcomes utérins",
+      "pathology_ids": [
+        "ON-05",
+        "GY-11"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "fibroid_suspicious_features",
+        "unexpected_uterine_sarcoma"
+      ],
+      "kind": "alert",
+      "severity": "high",
+      "priority": 65,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "any": [
+          {
+            "all": [
+              {
+                "var": "fibroid_suspicious_features",
+                "op": "known"
+              },
+              {
+                "var": "fibroid_suspicious_features",
+                "op": "is_true"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "var": "unexpected_uterine_sarcoma",
+                "op": "known"
+              },
+              {
+                "var": "unexpected_uterine_sarcoma",
+                "op": "is_true"
+              }
+            ]
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [],
+      "optional_variables": [
+        "fibroid_suspicious_features",
+        "unexpected_uterine_sarcoma"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "alert",
+        "message": "Sarcome utérin : prise en charge centralisée en centre de référence, décision pluridisciplinaire, relecture anatomopathologique experte ; morcellement toujours évité en cas de suspicion ; voie ouverte préférée, mini-invasive seulement si l'intégrité de l'utérus est assurée ; exérèse de l'utérus intact ; annexectomie après la ménopause ; pas de curage systématique ; scanner thoraco-abdomino-pelvien pour le bilan d'extension.",
+        "quote_refs": [
+          "ESGO-SARC-2024-R001",
+          "ESGO-SARC-2024-R002",
+          "ESGO-SARC-2024-R007",
+          "ESGO-SARC-2024-R036",
+          "ESGO-SARC-2024-R034",
+          "ESGO-SARC-2024-R035",
+          "ESGO-SARC-2024-R037",
+          "ESGO-SARC-2024-R038",
+          "ESGO-SARC-2024-R040",
+          "ESGO-SARC-2024-R032"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ESGO-SARC-2024-R001",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-SARC-2024-R002",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-SARC-2024-R007",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-SARC-2024-R036",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-SARC-2024-R034",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-SARC-2024-R035",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-SARC-2024-R037",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-SARC-2024-R038",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-SARC-2024-R040",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-SARC-2024-R032",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-SARC-2024-R051",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-SARC-2024-R025",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-SARC-2024-R026",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-SARC-2024-R028",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-SARC-2024-R029",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Suspicion saisie par le médecin.",
+      "limitations": "ESGO/EURACAN/GCIG 2024 (sarcomes utérins) ; aucune dose de chimiothérapie.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "atypique",
+          "observations": [
+            {
+              "var": "fibroid_suspicious_features",
+              "value": true
+            },
+            {
+              "var": "unexpected_uterine_sarcoma",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "unexpected_uterine_sarcoma",
+                "op": "known"
+              },
+              {
+                "var": "unexpected_uterine_sarcoma",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Sarcome découvert après myomectomie ou morcellement : hystérectomie ; résection complète si maladie résiduelle ou extra-utérine résécable ; orientation en centre de référence.",
+          "quote_refs": [
+            "ESGO-SARC-2024-R051",
+            "ESGO-SARC-2024-R036"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "fibroid_suspicious_features",
+                "op": "known"
+              },
+              {
+                "var": "fibroid_suspicious_features",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Myome d'aspect atypique : IRM (de préférence) ou échographie par un expert en centre spécialisé ; interprétation par un radiologue spécialisé ; biopsie guidée possible si l'hystérectomie n'est pas immédiatement réalisable.",
+          "quote_refs": [
+            "ESGO-SARC-2024-R025",
+            "ESGO-SARC-2024-R026",
+            "ESGO-SARC-2024-R028",
+            "ESGO-SARC-2024-R029"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "d59bac17203bab47006298439743b7838fb80a2b1139beb639ad413fcb373e43",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 76 à 79 et leurs posologies)"
+    }
+  ]
+}

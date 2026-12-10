@@ -1,0 +1,216 @@
+{
+  "_comment": "Règles de la douleur pelvienne chronique (RCOG GTG 41) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "GY-DPC-001",
+      "version": "1.0.0",
+      "title": "Douleur pelvienne chronique : évaluation multifactorielle (gynécologique, digestive, urinaire, musculo-squelettique, psychosociale), dépistage des IST, échographie endovaginale ; douleur cyclique : traitement hormonal d'épreuve de 3 à 6 mois avant la cœlioscopie (RCOG 2012)",
+      "domain": "gynecologie",
+      "subdomain": "douleur pelvienne",
+      "pathology_ids": [
+        "GY-17"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "chronic_pelvic_pain"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 35,
+      "applicability": {
+        "all": [
+          {
+            "not": {
+              "all": [
+                {
+                  "var": "pregnant",
+                  "op": "known"
+                },
+                {
+                  "var": "pregnant",
+                  "op": "is_true"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "chronic_pelvic_pain",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "chronic_pelvic_pain"
+      ],
+      "optional_variables": [
+        "pelvic_pain_cyclical",
+        "sexually_active"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Douleur pelvienne chronique : plusieurs composantes fréquentes, chercher les facteurs contributifs ; temps suffisant, écoute et explication ; histoire de la douleur (cycle, vessie, intestin, posture, retentissement psychologique et social) ; côlon irritable (diagnostic clinique, antispasmodiques, régime) ou cystite interstitielle ; examen attentif ; dépistage des IST chez la femme sexuellement active ; échographie endovaginale (masses annexielles, adénomyose) ; cœlioscopie diagnostique en deuxième intention ; antalgiques adaptés et orientation vers une consultation de la douleur si besoin.",
+        "quote_refs": [
+          "RCOG-GTG41-2012-R001",
+          "RCOG-GTG41-2012-R010",
+          "RCOG-GTG41-2012-R011",
+          "RCOG-GTG41-2012-R012",
+          "RCOG-GTG41-2012-R013",
+          "RCOG-GTG41-2012-R006",
+          "RCOG-GTG41-2012-R014",
+          "RCOG-GTG41-2012-R025",
+          "RCOG-GTG41-2012-R026",
+          "RCOG-GTG41-2012-R009",
+          "RCOG-GTG41-2012-R016",
+          "RCOG-GTG41-2012-R018",
+          "RCOG-GTG41-2012-R017",
+          "RCOG-GTG41-2012-R019",
+          "RCOG-GTG41-2012-R020",
+          "RCOG-GTG41-2012-R022",
+          "RCOG-GTG41-2012-R027",
+          "RCOG-GTG41-2012-R015"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "RCOG-GTG41-2012-R001",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG41-2012-R010",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG41-2012-R011",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG41-2012-R012",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG41-2012-R013",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG41-2012-R006",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG41-2012-R014",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG41-2012-R025",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG41-2012-R026",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG41-2012-R009",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG41-2012-R016",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG41-2012-R018",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG41-2012-R017",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG41-2012-R019",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG41-2012-R020",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG41-2012-R022",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG41-2012-R027",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG41-2012-R015",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG41-2012-R003",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG41-2012-R024",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Caractère cyclique saisi par le médecin.",
+      "limitations": "RCOG Green-top 41 (2012) ; aucune RPC française dans la base ; l'endométriose relève des règles dédiées.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "cyclique",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "chronic_pelvic_pain",
+              "value": true
+            },
+            {
+              "var": "pelvic_pain_cyclical",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "pelvic_pain_cyclical",
+                "op": "known"
+              },
+              {
+                "var": "pelvic_pain_cyclical",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Douleur cyclique : condition hormonodépendante probable (endométriose) ; traitement hormonal d'épreuve de 3 à 6 mois avant une cœlioscopie diagnostique.",
+          "quote_refs": [
+            "RCOG-GTG41-2012-R003",
+            "RCOG-GTG41-2012-R024"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "bc55bd6c55f64c7bc6dc38d060afdd11a790d4ac67075ad07be0dce6a2c9317e",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 53 à 57)"
+    }
+  ]
+}

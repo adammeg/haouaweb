@@ -1,0 +1,128 @@
+{
+  "_comment": "Règle de l'échographie morphologique « 20 + 2 plans » (ISUOG 2025) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "EC-T2-001",
+      "version": "1.0.0",
+      "title": "Échographie morphologique du deuxième trimestre selon la méthode ISUOG « 20 + 2 plans » : deux balayages et vingt plans standardisés permettant d'identifier ou d'exclure 65 anomalies structurelles (ISUOG 2025)",
+      "domain": "obstetrique",
+      "subdomain": "échographie",
+      "pathology_ids": [
+        "EC-02",
+        "OB-09",
+        "OB-11"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "second_trimester_scan_planned"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 20,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "second_trimester_scan_planned",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "second_trimester_scan_planned"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Méthode « 20 + 2 plans » : balayage 1 (position fœtale, activité cardiaque) ; plans 1 à 3 (rachis, thorax et abdomen) ; plans 4 à 6 (tête, cavum, thalamus, cervelet) ; plans 7 à 10 (quatre cavités, voies d'éjection, arcs) ; plans 11 à 14 (estomac, insertion du cordon, reins, vessie) ; plans 15 à 17 (membres) ; plans 18 à 20 (face, orbites, profil) ; balayage 2 (rachis vertèbre par vertèbre) ; liste des 65 anomalies identifiables ou exclues.",
+        "quote_refs": [
+          "ISUOG-20PLUS2-2025-Sweep1",
+          "ISUOG-20PLUS2-2025-Plane1",
+          "ISUOG-20PLUS2-2025-Plane4",
+          "ISUOG-20PLUS2-2025-Plane7",
+          "ISUOG-20PLUS2-2025-Plane11",
+          "ISUOG-20PLUS2-2025-Plane15",
+          "ISUOG-20PLUS2-2025-Plane18",
+          "ISUOG-20PLUS2-2025-Sweep2",
+          "ISUOG-20PLUS2-2025-TABLE1"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ISUOG-20PLUS2-2025-Sweep1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-20PLUS2-2025-Plane1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-20PLUS2-2025-Plane4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-20PLUS2-2025-Plane7",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-20PLUS2-2025-Plane11",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-20PLUS2-2025-Plane15",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-20PLUS2-2025-Plane18",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-20PLUS2-2025-Sweep2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-20PLUS2-2025-TABLE1",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Examen prévu saisi par le médecin ; le terme de l'examen (calendrier HAS : 20-25 SA) relève de OB-SUIVI-HAS-001.",
+      "limitations": "ISUOG 2025 (méthode 20 + 2 plans) ; la description technique complète des plans est dans la source ; aucune dose.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "prévue",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "second_trimester_scan_planned",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "cf14908d68a33e28b1568c1feeaaddb01c11b32922957b24309011e34fea6149",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 92 à 95)"
+    }
+  ]
+}

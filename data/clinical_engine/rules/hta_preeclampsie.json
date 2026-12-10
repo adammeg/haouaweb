@@ -1,0 +1,808 @@
+{
+  "_comment": "Règles de l'hypertension non sévère, de la prééclampsie sévère et de la prévention par l'aspirine (NICE NG133/NG201, ESC 2025, OMS 2011) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "OB-HTA-001",
+      "version": "1.0.0",
+      "title": "Hypertension non sévère pendant la grossesse (PA ≥ 140/90 mmHg, < 160/110) : après 20 SA, première hypertension adressée pour être vue dans les 24 h ; traitement dès 140/90 dans l'HTA gravidique, cible < 140/90 ; prééclampsie sans signe de sévérité : naissance à 37 SA ; HTA gravidique : naissance à 39 SA (NICE, ESC 2025)",
+      "domain": "obstetrique",
+      "subdomain": "hypertension et grossesse",
+      "pathology_ids": [
+        "OB-19",
+        "OB-20"
+      ],
+      "trigger": "consultation prénatale",
+      "trigger_variables": [
+        "sbp",
+        "dbp"
+      ],
+      "kind": "alert",
+      "severity": "high",
+      "priority": 70,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "var": "sbp",
+                    "op": "known"
+                  },
+                  {
+                    "var": "sbp",
+                    "op": ">=",
+                    "value": 140,
+                    "unit": "mmHg",
+                    "anchor": "140 mmHg systolic or higher"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "var": "dbp",
+                    "op": "known"
+                  },
+                  {
+                    "var": "dbp",
+                    "op": ">=",
+                    "value": 90,
+                    "unit": "mmHg",
+                    "anchor": "90 mmHg diastolic or higher"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "not": {
+              "any": [
+                {
+                  "var": "sbp",
+                  "op": ">=",
+                  "value": 160,
+                  "unit": "mmHg",
+                  "anchor": "Systolic BP ≥160 mmHg"
+                },
+                {
+                  "var": "dbp",
+                  "op": ">=",
+                  "value": 110,
+                  "unit": "mmHg",
+                  "anchor": "diastolic BP ≥110 mmHg"
+                }
+              ]
+            }
+          },
+          {
+            "not": {
+              "all": [
+                {
+                  "var": "preeclampsia_severe",
+                  "op": "known"
+                },
+                {
+                  "var": "preeclampsia_severe",
+                  "op": "is_true"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "sbp",
+        "dbp"
+      ],
+      "optional_variables": [
+        "preeclampsia_current",
+        "preeclampsia_adverse_markers",
+        "preeclampsia_severe"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "alert",
+        "message": "Hypertension pendant la grossesse (PA ≥ 140/90 mmHg) : objectif PAS < 140 et PAD < 90 mmHg ; traitement par méthyldopa, labétalol, métoprolol ou inhibiteur calcique dihydropyridine ; automesure ou MAPA pour éliminer une HTA blouse blanche ou masquée ; repos strict et régime sans sel non recommandés ; si un antihypertenseur est pris pendant la grossesse, le poursuivre après l'accouchement.",
+        "quote_refs": [
+          "NICE-NG133-2023-DEF-HTN",
+          "ESC-CVD-PREG-2025-RT13-02",
+          "ESC-CVD-PREG-2025-RT13-01",
+          "ESC-CVD-PREG-2025-RT13-05",
+          "ESC-CVD-PREG-2025-RT13-06",
+          "ESC-CVD-PREG-2025-RT13-12",
+          "WHO-PE-ECLAMPSIA-2011-R18",
+          "WHO-PE-ECLAMPSIA-2011-R19",
+          "WHO-PE-ECLAMPSIA-2011-R15"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG133-2023-DEF-HTN",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT13-02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT13-01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT13-05",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT13-06",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT13-12",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-PE-ECLAMPSIA-2011-R18",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-PE-ECLAMPSIA-2011-R19",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-PE-ECLAMPSIA-2011-R15",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT13-10",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG133-2023-1.5.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT13-09",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG201-2021-1.2.26",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT13-04",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT13-11",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-PE-ECLAMPSIA-2011-R14",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG201-2021-1.2.25",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": "Seuil de traitement : ESC 2025, PAS ≥ 140 ou PAD ≥ 90 mmHg dans l'HTA gravidique ; NICE NG201 : adressage sous 24 h d'une première HTA ≥ 140/90 après 20 SA. Terme de naissance : ESC, 37 SA (prééclampsie sans signe de sévérité) et 39 SA (HTA gravidique) ; OMS 2011, déclenchement à terme.",
+      "interpretation_notes": "PA en mmHg ; seuils de 140/90 inclus (« or higher »), forme non sévère si PAS < 160 et PAD < 110 ; terme calculé ; prééclampsie saisie par le médecin. Une seule mesure suffit au moteur : la confirmation relève du médecin.",
+      "limitations": "NICE NG133 (2023) et NG201 (2021), ESC 2025 (RT13), OMS 2011 ; aucune RPC française sur l'HTA de la grossesse dans la base ; molécules citées sans dose ; l'HTA sévère relève de OB-HTA-SEV-001.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "150/95 36 SA",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "sbp",
+              "value": 150
+            },
+            {
+              "var": "dbp",
+              "value": 95
+            },
+            {
+              "var": "ga_days",
+              "value": "36+2"
+            },
+            {
+              "var": "preeclampsia_current",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "130/85",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "sbp",
+              "value": 130
+            },
+            {
+              "var": "dbp",
+              "value": 85
+            }
+          ],
+          "expect": "not_met"
+        },
+        {
+          "name": "PE sévère : relève de OB-PE-SEV-001",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "sbp",
+              "value": 150
+            },
+            {
+              "var": "dbp",
+              "value": 95
+            },
+            {
+              "var": "preeclampsia_severe",
+              "value": true
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "all": [
+                  {
+                    "var": "preeclampsia_current",
+                    "op": "known"
+                  },
+                  {
+                    "var": "preeclampsia_current",
+                    "op": "is_true"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "var": "preeclampsia_adverse_markers",
+                    "op": "known"
+                  },
+                  {
+                    "var": "preeclampsia_adverse_markers",
+                    "op": "is_true"
+                  }
+                ]
+              }
+            ]
+          },
+          "message": "Prééclampsie avec marqueurs défavorables (troubles de l'hémostase) : naissance à accélérer ; hospitalisation.",
+          "quote_refs": [
+            "ESC-CVD-PREG-2025-RT13-10",
+            "NICE-NG133-2023-1.5.2"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "preeclampsia_current",
+                "op": "known"
+              },
+              {
+                "var": "preeclampsia_current",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Prééclampsie sans signe de sévérité : évaluation clinique complète à chaque consultation, hospitalisation si inquiétude (PAS ≥ 160 soutenue, biologie inquiétante, signes d'éclampsie ou d'œdème pulmonaire imminents, souffrance fœtale) ; naissance recommandée à 37 SA.",
+          "quote_refs": [
+            "NICE-NG133-2023-1.5.2",
+            "ESC-CVD-PREG-2025-RT13-09"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "ga_weeks",
+                "op": "known"
+              },
+              {
+                "var": "ga_weeks",
+                "op": ">=",
+                "value": 20,
+                "unit": "weeks",
+                "anchor": "over 20+0 weeks"
+              }
+            ]
+          },
+          "message": "Après 20 SA, première hypertension : avis spécialisé pour être vue dans les 24 heures ; HTA gravidique : traitement dès PAS ≥ 140 ou PAD ≥ 90 mmHg, naissance recommandée à 39 SA (OMS : déclenchement à terme).",
+          "quote_refs": [
+            "NICE-NG201-2021-1.2.26",
+            "ESC-CVD-PREG-2025-RT13-04",
+            "ESC-CVD-PREG-2025-RT13-11",
+            "WHO-PE-ECLAMPSIA-2011-R14"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "ga_weeks",
+                "op": "known"
+              },
+              {
+                "var": "ga_weeks",
+                "op": "<",
+                "value": 20,
+                "unit": "weeks",
+                "anchor": "under 20+0 weeks"
+              }
+            ]
+          },
+          "message": "Avant 20 SA : hypertension chronique, prise en charge selon les recommandations de l'HTA chronique (NICE NG133).",
+          "quote_refs": [
+            "NICE-NG201-2021-1.2.25"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "521555f991d83088fe8fb3a616e5afdb92a4c7e8a2758b517a7b89749f3017ff",
+      "review_note": "Lot 102 validé le 10/12/2026 (« Oui, je valide »)"
+    },
+    {
+      "rule_id": "OB-PE-SEV-001",
+      "version": "1.0.0",
+      "title": "Prééclampsie sévère : sulfate de magnésium pour prévenir l'éclampsie, antihypertenseur, naissance selon le terme (avant 34 SA, expectative si surveillable ; 34 à 36+6 SA, expectative possible ; à terme, naissance rapide) (OMS 2011, ESC 2025)",
+      "domain": "obstetrique",
+      "subdomain": "hypertension et grossesse",
+      "pathology_ids": [
+        "OB-20"
+      ],
+      "trigger": "consultation prénatale",
+      "trigger_variables": [
+        "preeclampsia_severe"
+      ],
+      "kind": "alert",
+      "severity": "critical",
+      "priority": 95,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "preeclampsia_severe",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "preeclampsia_severe"
+      ],
+      "optional_variables": [
+        "pulmonary_oedema",
+        "hellp_syndrome",
+        "fetus_viable"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "alert",
+        "message": "URGENCE : prééclampsie sévère : sulfate de magnésium en prévention de l'éclampsie, de préférence aux autres anticonvulsivants, selon le schéma complet IV ou IM (dose de charge puis transfert si le schéma complet est impossible) ; traitement antihypertenseur de l'HTA sévère (labétalol IV, urapidil, nicardipine, nifédipine orale d'action courte ou méthyldopa ; hydralazine IV en deuxième intention), molécule selon l'expérience et la disponibilité ; HELLP : pas de corticoïdes dans le seul but de le traiter ; œdème aigu du poumon : trinitrine IV ; après l'accouchement, poursuivre l'antihypertenseur.",
+        "quote_refs": [
+          "WHO-PE-ECLAMPSIA-2011-R06",
+          "WHO-PE-ECLAMPSIA-2011-R08",
+          "WHO-PE-ECLAMPSIA-2011-R09",
+          "WHO-PE-ECLAMPSIA-2011-R04",
+          "ESC-CVD-PREG-2025-RT13-07",
+          "WHO-PE-ECLAMPSIA-2011-R05",
+          "WHO-PE-ECLAMPSIA-2011-R23",
+          "ESC-CVD-PREG-2025-RT13-08",
+          "WHO-PE-ECLAMPSIA-2011-R15"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "WHO-PE-ECLAMPSIA-2011-R06",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-PE-ECLAMPSIA-2011-R08",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-PE-ECLAMPSIA-2011-R09",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-PE-ECLAMPSIA-2011-R04",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT13-07",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-PE-ECLAMPSIA-2011-R05",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-PE-ECLAMPSIA-2011-R23",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT13-08",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-PE-ECLAMPSIA-2011-R15",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-PE-ECLAMPSIA-2011-R10",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-PE-ECLAMPSIA-2011-R11",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-PE-ECLAMPSIA-2011-R12",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-PE-ECLAMPSIA-2011-R13",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Prééclampsie sévère saisie par le médecin (définition NICE NG133) ; terme calculé ; seuils de terme : « before 34 weeks » (strict) et « between 34 and 36 (plus 6 days) » (34 SA révolues à 36 SA révolues) ; aucune dose (la source n'en imprime pas).",
+      "limitations": "NICE NG133 (2023) et NG201 (2021), ESC 2025 (RT13), OMS 2011 ; aucune RPC française sur l'HTA de la grossesse dans la base ; molécules citées sans dose ; l'HTA sévère relève de OB-HTA-SEV-001.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "31 SA",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "preeclampsia_severe",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": "31+0"
+            },
+            {
+              "var": "fetus_viable",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "pulmonary_oedema",
+                "op": "known"
+              },
+              {
+                "var": "pulmonary_oedema",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Œdème aigu du poumon associé : trinitrine en perfusion IV.",
+          "quote_refs": [
+            "ESC-CVD-PREG-2025-RT13-08"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "fetus_viable",
+                "op": "known"
+              },
+              {
+                "var": "fetus_viable",
+                "op": "is_false"
+              }
+            ]
+          },
+          "message": "Fœtus non viable ou ne pouvant l'être dans une à deux semaines : déclenchement du travail.",
+          "quote_refs": [
+            "WHO-PE-ECLAMPSIA-2011-R10"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "ga_weeks",
+                "op": "known"
+              },
+              {
+                "var": "ga_weeks",
+                "op": "<",
+                "value": 34,
+                "unit": "weeks",
+                "anchor": "before 34 weeks of gestation"
+              }
+            ]
+          },
+          "message": "Avant 34 SA, fœtus viable : expectative si l'HTA est contrôlée, sans aggravation des dysfonctions d'organe ni souffrance fœtale, et si la surveillance est possible.",
+          "quote_refs": [
+            "WHO-PE-ECLAMPSIA-2011-R11"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "ga_completed_weeks",
+                "op": "known"
+              },
+              {
+                "var": "ga_completed_weeks",
+                "op": "<=",
+                "value": 36,
+                "unit": "weeks",
+                "anchor": "between 34 and 36 (plus 6 days) weeks"
+              }
+            ]
+          },
+          "message": "34 à 36+6 SA, fœtus viable : expectative possible dans les mêmes conditions.",
+          "quote_refs": [
+            "WHO-PE-ECLAMPSIA-2011-R12"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "ga_completed_weeks",
+                "op": "known"
+              },
+              {
+                "var": "ga_completed_weeks",
+                "op": ">",
+                "value": 36,
+                "unit": "weeks",
+                "anchor": "between 34 and 36 (plus 6 days) weeks"
+              }
+            ]
+          },
+          "message": "À terme : naissance rapide.",
+          "quote_refs": [
+            "WHO-PE-ECLAMPSIA-2011-R13"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "a721c227a3a07a66c757987f3f4e7a7d6f86d35e3f88e74fd0aedc4c1af0de7c",
+      "review_note": "Lot 102 validé le 10/12/2026 (« Oui, je valide »)"
+    },
+    {
+      "rule_id": "OB-PE-ASP-001",
+      "version": "1.0.0",
+      "title": "Prévention de la prééclampsie : aspirine à faible dose si risque élevé, débutée avant 20 SA (OMS) et poursuivie de 12 à 36-37 SA (ESC) ; calcium si apports faibles ; pas de vitamines C, D ou E, de diurétiques, de repos ni de restriction sodée (OMS 2011, ESC 2025, NICE NG201)",
+      "domain": "obstetrique",
+      "subdomain": "hypertension et grossesse",
+      "pathology_ids": [
+        "OB-20"
+      ],
+      "trigger": "consultation prénatale",
+      "trigger_variables": [
+        "preeclampsia_risk_high"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 45,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "preeclampsia_risk_high",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "preeclampsia_risk_high"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [
+        "aspirin_contraindication"
+      ],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Risque de prééclampsie : évaluation au premier rendez-vous et au deuxième trimestre ; aspirine à faible dose ; calcium si apports alimentaires faibles ; pas de supplémentation en vitamines C, D ou E, pas de diurétiques, pas de repos à domicile ni de restriction sodée pour prévenir la prééclampsie.",
+        "quote_refs": [
+          "NICE-NG201-2021-1.2.23",
+          "WHO-PE-ECLAMPSIA-2011-R02",
+          "ESC-CVD-PREG-2025-RT13-03",
+          "WHO-PE-ECLAMPSIA-2011-R01",
+          "WHO-PE-ECLAMPSIA-2011-R20",
+          "WHO-PE-ECLAMPSIA-2011-R21",
+          "WHO-PE-ECLAMPSIA-2011-R22",
+          "WHO-PE-ECLAMPSIA-2011-R17",
+          "WHO-PE-ECLAMPSIA-2011-R19"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG201-2021-1.2.23",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-PE-ECLAMPSIA-2011-R02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT13-03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-PE-ECLAMPSIA-2011-R01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-PE-ECLAMPSIA-2011-R20",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-PE-ECLAMPSIA-2011-R21",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-PE-ECLAMPSIA-2011-R22",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-PE-ECLAMPSIA-2011-R17",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-PE-ECLAMPSIA-2011-R19",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-PE-ECLAMPSIA-2011-R03",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": "Dose d'aspirine : OMS 2011, 75 mg ; ESC 2025, 75 à 150 mg par jour de 12 à 36-37 SA ; CNGOF (RCIU, DOSE-RCIU-ASP-001), 100 à 160 mg par jour. Toutes les posologies citées sont affichées.",
+      "interpretation_notes": "Niveau de risque saisi par le médecin (la liste des facteurs n'est pas dans les énoncés) ; terme calculé ; seuil de 20 SA strict (« before 20 weeks »).",
+      "limitations": "NICE NG133 (2023) et NG201 (2021), ESC 2025 (RT13), OMS 2011 ; aucune RPC française sur l'HTA de la grossesse dans la base ; molécules citées sans dose ; l'HTA sévère relève de OB-HTA-SEV-001.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "14 SA",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "preeclampsia_risk_high",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": "14+0"
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "ga_weeks",
+                "op": "known"
+              },
+              {
+                "var": "ga_weeks",
+                "op": "<",
+                "value": 20,
+                "unit": "weeks",
+                "anchor": "should be initiated before 20 weeks of pregnancy"
+              }
+            ]
+          },
+          "message": "Avant 20 SA : débuter l'aspirine à faible dose.",
+          "quote_refs": [
+            "WHO-PE-ECLAMPSIA-2011-R03",
+            "ESC-CVD-PREG-2025-RT13-03"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "ga_weeks",
+                "op": "known"
+              },
+              {
+                "var": "ga_weeks",
+                "op": ">=",
+                "value": 20,
+                "unit": "weeks",
+                "anchor": "should be initiated before 20 weeks of pregnancy"
+              }
+            ]
+          },
+          "message": "À partir de 20 SA : l'OMS recommande de débuter l'aspirine avant 20 SA ; décision du médecin si elle n'a pas été commencée.",
+          "quote_refs": [
+            "WHO-PE-ECLAMPSIA-2011-R03"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "8f6140a4b433cb64a0253a9309576e644f132377e4d6840e3079c72115b8d5a9",
+      "review_note": "Lot 102 validé le 10/12/2026 (« Oui, je valide »)"
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "_comment": "Règle de l'accompagnement psychosocial en PMA (ESHRE 2015) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "PM-PSY-001",
+      "version": "1.0.0",
+      "title": "Accompagnement psychosocial en PMA : soins centrés sur le couple (deux partenaires impliqués, information écrite et préparatoire), évaluation des besoins et des facteurs de risque (SCREENIVF avant chaque cycle), orientation vers une prise en charge psychosociale spécialisée si besoin (ESHRE 2015)",
+      "domain": "pma",
+      "subdomain": "psychologie",
+      "pathology_ids": [
+        "PM-18"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "fertility_treatment_ongoing"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 20,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "fertility_treatment_ongoing",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "fertility_treatment_ongoing"
+      ],
+      "optional_variables": [
+        "psychosocial_risk_identified"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "PMA : impliquer les deux partenaires ; soins centrés sur le patient (communication, respect, compétence, continuité) ; information écrite, adaptée et préparatoire sur les examens et les procédures ; proposition d'un accompagnement psychosocial spécialisé avant, pendant et après la FIV ; évaluation des besoins et de l'adaptation émotionnelle ; dépistage des facteurs de risque de fertilité réduite (tabac, alcool, troubles alimentaires, drogues) et aide au changement ; SCREENIVF avant chaque cycle ; un patient sur dix ne débute pas le traitement proposé.",
+        "quote_refs": [
+          "ESHRE-PSY-2015-R060",
+          "ESHRE-PSY-2015-R020",
+          "ESHRE-PSY-2015-R021",
+          "ESHRE-PSY-2015-R015",
+          "ESHRE-PSY-2015-R024",
+          "ESHRE-PSY-2015-R055",
+          "ESHRE-PSY-2015-R011",
+          "ESHRE-PSY-2015-R036",
+          "ESHRE-PSY-2015-R041",
+          "ESHRE-PSY-2015-R058",
+          "ESHRE-PSY-2015-R053",
+          "ESHRE-PSY-2015-R027"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ESHRE-PSY-2015-R060",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-PSY-2015-R020",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-PSY-2015-R021",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-PSY-2015-R015",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-PSY-2015-R024",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-PSY-2015-R055",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-PSY-2015-R011",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-PSY-2015-R036",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-PSY-2015-R041",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-PSY-2015-R058",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-PSY-2015-R053",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-PSY-2015-R027",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-PSY-2015-R054",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-PSY-2015-R059",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Prise en charge saisie par le médecin.",
+      "limitations": "ESHRE 2015 (soins psychosociaux en infertilité et AMP) ; aucune dose.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "à risque",
+          "observations": [
+            {
+              "var": "fertility_treatment_ongoing",
+              "value": true
+            },
+            {
+              "var": "psychosocial_risk_identified",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "psychosocial_risk_identified",
+                "op": "known"
+              },
+              {
+                "var": "psychosocial_risk_identified",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Risque de difficultés psychosociales significatives : orientation vers une prise en charge psychosociale spécialisée (conseil en infertilité, psychothérapie).",
+          "quote_refs": [
+            "ESHRE-PSY-2015-R054",
+            "ESHRE-PSY-2015-R059"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "f0284b9b6ddecd84a33081fc0c94b53a73438ad490f0f0ce43d6b701efbacc31",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 99 à 101)"
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "_comment": "Règle du don de gamètes et d'embryons (ESHRE 2022) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "PM-DON-001",
+      "version": "1.0.0",
+      "title": "Don de gamètes ou d'embryons : information sur le cadre légal (anonymat, nombre de familles, conservation, retrait du consentement, tests génétiques grand public) et accompagnement psychosocial des donneurs et des receveurs ; révélation précoce à l'enfant conseillée (ESHRE 2022)",
+      "domain": "pma",
+      "subdomain": "don",
+      "pathology_ids": [
+        "PM-15"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "gamete_donation_role"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 25,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "gamete_donation_role",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "gamete_donation_role"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Don : informer sur la législation nationale et ses évolutions possibles, accompagnement psychosocial distinct de l'information médicale, avant, pendant et après le don.",
+        "quote_refs": [
+          "ESHRE-DONATION-2022-BOX3.1",
+          "ESHRE-DONATION-2022-BOX10.1",
+          "ESHRE-DONATION-2022-BOX20.1"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ESHRE-DONATION-2022-BOX3.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-DONATION-2022-BOX10.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-DONATION-2022-BOX20.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-DONATION-2022-BOX2.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-DONATION-2022-BOX2.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-DONATION-2022-BOX3.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-DONATION-2022-BOX3.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-DONATION-2022-BOX3.5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-DONATION-2022-BOX3.6",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-DONATION-2022-BOX4.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-DONATION-2022-BOX5.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-DONATION-2022-BOX7.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-DONATION-2022-BOX8.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-DONATION-2022-BOX9.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-DONATION-2022-BOX9.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-DONATION-2022-BOX12.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-DONATION-2022-BOX3.7",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-DONATION-2022-BOX10.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-DONATION-2022-BOX14.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-DONATION-2022-BOX14.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-DONATION-2022-BOX15.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-DONATION-2022-BOX15.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-DONATION-2022-BOX15.5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-DONATION-2022-BOX17.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-DONATION-2022-BOX17.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-DONATION-2022-BOX18.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-DONATION-2022-BOX19.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-DONATION-2022-BOX19.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-DONATION-2022-BOX19.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-DONATION-2022-BOX20.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-DONATION-2022-BOX20.5",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Rôle saisi par le médecin.",
+      "limitations": "ESHRE 2022 (information et accompagnement dans le don) ; le cadre légal français du don (anonymat, accès aux origines depuis la loi de bioéthique) n'est pas dans la base et prévaut ; aucune dose.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "receveurs",
+          "observations": [
+            {
+              "var": "gamete_donation_role",
+              "value": "receveurs"
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "gamete_donation_role",
+            "op": "in",
+            "values": [
+              "donneuse_donneur"
+            ]
+          },
+          "message": "Donneuse ou donneur : don volontaire ; information sur la compensation, l'anonymat ou l'identifiabilité, l'âge d'accès des enfants à son identité, les registres, les tests génétiques grand public, le nombre maximal de familles, la durée de conservation, le retrait du consentement, l'usage post-mortem, les résultats inattendus du dépistage ; donneuse d'ovocytes : risques de la stimulation et du prélèvement, consultation de suivi ; partage d'ovocytes : répercussions sur ses propres chances ; accompagnement psychosocial indépendant.",
+          "quote_refs": [
+            "ESHRE-DONATION-2022-BOX2.1",
+            "ESHRE-DONATION-2022-BOX2.2",
+            "ESHRE-DONATION-2022-BOX3.2",
+            "ESHRE-DONATION-2022-BOX3.4",
+            "ESHRE-DONATION-2022-BOX3.5",
+            "ESHRE-DONATION-2022-BOX3.6",
+            "ESHRE-DONATION-2022-BOX4.1",
+            "ESHRE-DONATION-2022-BOX5.1",
+            "ESHRE-DONATION-2022-BOX7.1",
+            "ESHRE-DONATION-2022-BOX8.1",
+            "ESHRE-DONATION-2022-BOX9.1",
+            "ESHRE-DONATION-2022-BOX9.2",
+            "ESHRE-DONATION-2022-BOX12.1",
+            "ESHRE-DONATION-2022-BOX3.7",
+            "ESHRE-DONATION-2022-BOX10.2"
+          ]
+        },
+        {
+          "when": {
+            "var": "gamete_donation_role",
+            "op": "in",
+            "values": [
+              "receveurs"
+            ]
+          },
+          "message": "Receveurs : autres voies de parentalité (accueil, adoption) ; implications d'un enfant non génétiquement apparenté ; cadre de l'anonymat et de l'accès aux origines, nombre d'enfants par donneur, demi-frères et sœurs, contact possible de l'enfant avec le donneur ; risques médicaux et obstétricaux, en particulier avec don d'ovocytes ; révélation à l'enfant conseillée, tôt et de façon progressive, avec un accompagnement.",
+          "quote_refs": [
+            "ESHRE-DONATION-2022-BOX14.1",
+            "ESHRE-DONATION-2022-BOX14.2",
+            "ESHRE-DONATION-2022-BOX15.1",
+            "ESHRE-DONATION-2022-BOX15.3",
+            "ESHRE-DONATION-2022-BOX15.5",
+            "ESHRE-DONATION-2022-BOX17.1",
+            "ESHRE-DONATION-2022-BOX17.3",
+            "ESHRE-DONATION-2022-BOX18.1",
+            "ESHRE-DONATION-2022-BOX19.1",
+            "ESHRE-DONATION-2022-BOX19.2",
+            "ESHRE-DONATION-2022-BOX19.4",
+            "ESHRE-DONATION-2022-BOX20.2",
+            "ESHRE-DONATION-2022-BOX20.5"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "b1b97cfe8fc791ddf2f1579d1b82a04e0f04b0be2731a017a50999a19ff108c1",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 89 à 91)"
+    }
+  ]
+}

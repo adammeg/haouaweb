@@ -1,0 +1,793 @@
+{
+  "_comment": "Règles de l'hyperprolactinémie (Pituitary Society 2023, Endocrine Society 2011) ; mêmes principes (ancrage, signature).",
+  "rules": [
+    {
+      "rule_id": "GY-PRL-BILAN-001",
+      "version": "1.0.0",
+      "title": "Hyperprolactinémie : une seule mesure suffit (sans stress de ponction) ; éliminer grossesse, médicaments, hypothyroïdie, insuffisance rénale ou hépatique ; macroprolactine si discordance ; IRM si aucune autre cause (Pituitary Society 2023, Endocrine Society 2011)",
+      "domain": "gynecologie",
+      "subdomain": "endocrinologie",
+      "pathology_ids": [
+        "GY-04"
+      ],
+      "trigger": "consultation de gynécologie",
+      "trigger_variables": [
+        "hyperprolactinemia",
+        "prolactin_raising_drug"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "hyperprolactinemia",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "hyperprolactinemia"
+      ],
+      "optional_variables": [
+        "prolactin_raising_drug",
+        "hyperprolactinemia_symptomatic"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Hyperprolactinémie : diagnostic sur une seule mesure au-dessus de la normale, sans test dynamique ; nouvelle mesure si la prolactine est inférieure à cinq fois la normale ; éliminer une grossesse, un médicament, une hypothyroïdie, une insuffisance rénale ou hépatique ; macroprolactine si l'hyperprolactinémie est asymptomatique ou discordante ; dilution si grand adénome et prolactine peu élevée (effet crochet) ; interférences possibles (biotine, anticorps hétérophiles) ; IRM hypophysaire si aucune cause non adénomateuse n'est évidente ; IGF1 de dépistage d'une sécrétion de GH ; déficits hypophysaires à rechercher.",
+        "quote_refs": [
+          "ENDO-HYPERPRL-2011-R001",
+          "PITUITARY-PRL-2023-R012",
+          "PITUITARY-PRL-2023-R017",
+          "PITUITARY-PRL-2023-R015",
+          "PITUITARY-PRL-2023-R016",
+          "ENDO-HYPERPRL-2011-R002",
+          "PITUITARY-PRL-2023-R021",
+          "PITUITARY-PRL-2023-R023",
+          "PITUITARY-PRL-2023-R022",
+          "PITUITARY-PRL-2023-R024",
+          "PITUITARY-PRL-2023-R101",
+          "PITUITARY-PRL-2023-R010"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ENDO-HYPERPRL-2011-R001",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R012",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R017",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R015",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R016",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ENDO-HYPERPRL-2011-R002",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R021",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R023",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R022",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R024",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R101",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R010",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ENDO-HYPERPRL-2011-R005",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ENDO-HYPERPRL-2011-R006",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R140",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ENDO-HYPERPRL-2011-R007",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ENDO-HYPERPRL-2011-R008",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ENDO-HYPERPRL-2011-R009",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ENDO-HYPERPRL-2011-R004",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Les seuils en multiples de la normale (cinq, dix) sont cités dans le message, non évalués (rédigés en toutes lettres dans la source).",
+      "limitations": "Pituitary Society 2023 (consensus international) et Endocrine Society 2011 ; prise en charge conjointe avec l'endocrinologue ; aucune posologie de traitement affichée (la source ne donne que des seuils de surveillance).",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "médicament",
+          "observations": [
+            {
+              "var": "hyperprolactinemia",
+              "value": true
+            },
+            {
+              "var": "prolactin_raising_drug",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "prolactine normale",
+          "observations": [
+            {
+              "var": "hyperprolactinemia",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "prolactin_raising_drug",
+            "op": "is_true"
+          },
+          "message": "Médicament hyperprolactinémiant : si symptomatique, arrêt pendant 3 jours ou substitution puis nouvelle mesure ; antipsychotique : ne rien modifier sans le psychiatre, IRM si l'arrêt est impossible et que le début ne coïncide pas avec le traitement ; prolactine supérieure à dix fois la normale sous antipsychotique : suspecter un prolactinome ; hyperprolactinémie médicamenteuse asymptomatique : pas de traitement ; hypogonadisme prolongé : œstrogènes.",
+          "quote_refs": [
+            "ENDO-HYPERPRL-2011-R005",
+            "ENDO-HYPERPRL-2011-R006",
+            "PITUITARY-PRL-2023-R140",
+            "ENDO-HYPERPRL-2011-R007",
+            "ENDO-HYPERPRL-2011-R008",
+            "ENDO-HYPERPRL-2011-R009"
+          ]
+        },
+        {
+          "when": {
+            "var": "prolactin_raising_drug",
+            "op": "is_false"
+          },
+          "message": "Sans médicament en cause : rechercher les autres causes, puis IRM hypophysaire.",
+          "quote_refs": [
+            "ENDO-HYPERPRL-2011-R004",
+            "PITUITARY-PRL-2023-R024"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "aa1536bd0fd2a2b6436b1167a23b1ed5ed42fb608eab14f22eedb10f0d853784",
+      "review_note": "Validation du 09/12/2026 (lots 27 à 30 : incontinence urinaire et prolapsus NICE NG123, suites de couches NICE NG194, santé mentale périnatale NICE CG192, hyperprolactinémie Pituitary Society 2023 / Endocrine Society 2011 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-PRL-ADENOME-001",
+      "version": "1.0.0",
+      "title": "Prolactinome : cabergoline en première intention si symptomatique (chirurgie à discuter pour micro et macro Knosp 0-1) ; microprolactinome asymptomatique non traité ; contraception mécanique au début ; arrêt à envisager après 2 ans (Pituitary Society 2023, Endocrine Society 2011)",
+      "domain": "gynecologie",
+      "subdomain": "endocrinologie",
+      "pathology_ids": [
+        "GY-04"
+      ],
+      "trigger": "consultation de gynécologie",
+      "trigger_variables": [
+        "prolactinoma",
+        "hyperprolactinemia_symptomatic"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 45,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "prolactinoma",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "prolactinoma"
+      ],
+      "optional_variables": [
+        "hyperprolactinemia_symptomatic"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Prolactinome : agoniste dopaminergique efficace (prolactine, symptômes, volume) ; cabergoline préférée ; informer des effets indésirables fréquents (digestifs, vertiges, fatigue ; prise au coucher, début à faible dose), des troubles du contrôle des impulsions (arrêt ou adaptation) et du traitement souvent prolongé ; sans désir de grossesse, contraception mécanique au début (grossesse possible avant le retour des règles) ; réduction ou arrêt à envisager régulièrement (traitement de plus de 2 ans, prolactine normale, pas de reliquat), avec surveillance annuelle de la prolactine ; ménopause : essai d'arrêt pour un microprolactinome contrôlé ; risque fracturaire (DXA selon le contexte).",
+        "quote_refs": [
+          "ENDO-HYPERPRL-2011-R010",
+          "ENDO-HYPERPRL-2011-R011",
+          "PITUITARY-PRL-2023-R048",
+          "PITUITARY-PRL-2023-R055",
+          "PITUITARY-PRL-2023-R058",
+          "PITUITARY-PRL-2023-R059",
+          "PITUITARY-PRL-2023-R061",
+          "PITUITARY-PRL-2023-R053",
+          "PITUITARY-PRL-2023-R054",
+          "ENDO-HYPERPRL-2011-R014",
+          "PITUITARY-PRL-2023-R071",
+          "PITUITARY-PRL-2023-R073",
+          "PITUITARY-PRL-2023-R146",
+          "PITUITARY-PRL-2023-R044",
+          "PITUITARY-PRL-2023-R046"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ENDO-HYPERPRL-2011-R010",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ENDO-HYPERPRL-2011-R011",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R048",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R055",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R058",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R059",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R061",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R053",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R054",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ENDO-HYPERPRL-2011-R014",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R071",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R073",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R146",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R044",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R046",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ENDO-HYPERPRL-2011-R012",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R035",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ENDO-HYPERPRL-2011-R013",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R036",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R050",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R077",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R051",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R079",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R080",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ENDO-HYPERPRL-2011-R015",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R002",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Type et symptômes saisis par le médecin.",
+      "limitations": "Pituitary Society 2023 (consensus international) et Endocrine Society 2011 ; prise en charge conjointe avec l'endocrinologue ; aucune posologie de traitement affichée (la source ne donne que des seuils de surveillance).",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "micro asymptomatique",
+          "observations": [
+            {
+              "var": "prolactinoma",
+              "value": "micro"
+            },
+            {
+              "var": "hyperprolactinemia_symptomatic",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "prolactinoma",
+                "op": "in",
+                "values": [
+                  "micro"
+                ]
+              },
+              {
+                "var": "hyperprolactinemia_symptomatic",
+                "op": "is_false"
+              }
+            ]
+          },
+          "message": "Microprolactinome asymptomatique : pas d'agoniste dopaminergique ; surveillance (fonction gonadique normale) ; aménorrhée sans désir de grossesse : agoniste dopaminergique ou contraceptif oral, ou hormones sexuelles.",
+          "quote_refs": [
+            "ENDO-HYPERPRL-2011-R012",
+            "PITUITARY-PRL-2023-R035",
+            "ENDO-HYPERPRL-2011-R013",
+            "PITUITARY-PRL-2023-R036"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "prolactinoma",
+                "op": "in",
+                "values": [
+                  "micro"
+                ]
+              },
+              {
+                "var": "hyperprolactinemia_symptomatic",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Microprolactinome symptomatique : cabergoline ; chirurgie par un neurochirurgien expert à discuter en première ligne (fortes chances de guérison) ; aménorrhée : agoniste dopaminergique ou contraceptif oral.",
+          "quote_refs": [
+            "ENDO-HYPERPRL-2011-R010",
+            "PITUITARY-PRL-2023-R050",
+            "PITUITARY-PRL-2023-R077",
+            "ENDO-HYPERPRL-2011-R013"
+          ]
+        },
+        {
+          "when": {
+            "var": "prolactinoma",
+            "op": "in",
+            "values": [
+              "macro"
+            ]
+          },
+          "message": "Macroprolactinome : cabergoline (Knosp ≥ 2) ; chirurgie à discuter si Knosp 0-1, baisse visuelle rapide, apoplexie, résistance ou intolérance ; résistance : augmenter la dose avant la chirurgie ; suivi plus rapproché.",
+          "quote_refs": [
+            "PITUITARY-PRL-2023-R051",
+            "PITUITARY-PRL-2023-R050",
+            "PITUITARY-PRL-2023-R079",
+            "PITUITARY-PRL-2023-R080",
+            "ENDO-HYPERPRL-2011-R015",
+            "PITUITARY-PRL-2023-R002"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "ac7f0ee9f615297feb38441aed202adb316ea0b16c7db5472f600c1760c81a1b",
+      "review_note": "Validation du 09/12/2026 (lots 27 à 30 : incontinence urinaire et prolapsus NICE NG123, suites de couches NICE NG194, santé mentale périnatale NICE CG192, hyperprolactinémie Pituitary Society 2023 / Endocrine Society 2011 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-PRL-ECHO-001",
+      "version": "1.0.0",
+      "title": "Cabergoline au long cours : échographie cardiaque initiale et tous les 2 à 3 ans au-delà de 2,0 mg par semaine ; après 5 à 6 ans à 2,0 mg par semaine ou moins ; souffle cardiaque : échographie (Pituitary Society 2023)",
+      "domain": "gynecologie",
+      "subdomain": "endocrinologie",
+      "pathology_ids": [
+        "GY-04"
+      ],
+      "trigger": "consultation de gynécologie",
+      "trigger_variables": [
+        "cabergoline_mg_week"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 35,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "cabergoline_mg_week",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "cabergoline_mg_week"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Cabergoline : informer du risque rare de valvulopathie en cas de traitement prolongé ou à forte dose ; tout souffle cardiaque sous cabergoline impose une échographie ; examen cardiaque annuel jugé inutile par la plupart des experts.",
+        "quote_refs": [
+          "PITUITARY-PRL-2023-R062",
+          "PITUITARY-PRL-2023-R070",
+          "PITUITARY-PRL-2023-R068"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "PITUITARY-PRL-2023-R062",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R070",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R068",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R066",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R067",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R069",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Dose hebdomadaire saisie par le médecin (mg).",
+      "limitations": "Pituitary Society 2023 (consensus international) et Endocrine Society 2011 ; prise en charge conjointe avec l'endocrinologue ; aucune posologie de traitement affichée (la source ne donne que des seuils de surveillance).",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "3 mg/semaine",
+          "observations": [
+            {
+              "var": "cabergoline_mg_week",
+              "value": 3
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "cabergoline_mg_week",
+            "op": ">",
+            "value": 2.0,
+            "unit": "mg/week",
+            "anchor": "(>2.0 mg per week)"
+          },
+          "message": "Dose > 2,0 mg par semaine : échographie cardiaque initiale (avant ou dans les premiers mois) puis tous les 2 à 3 ans.",
+          "quote_refs": [
+            "PITUITARY-PRL-2023-R066",
+            "PITUITARY-PRL-2023-R067"
+          ]
+        },
+        {
+          "when": {
+            "var": "cabergoline_mg_week",
+            "op": "<=",
+            "value": 2.0,
+            "unit": "mg/week",
+            "anchor": "≤2.0 mg per week"
+          },
+          "message": "Dose ≤ 2,0 mg par semaine : échographie après 5 à 6 ans (peut-être inutile en dessous de 1,0 mg par semaine sans signe valvulaire).",
+          "quote_refs": [
+            "PITUITARY-PRL-2023-R069"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "5a779168337600843a9d92c606bb9e276fc1e975813e33a995ac616493ee6fbd",
+      "review_note": "Validation du 09/12/2026 (lots 27 à 30 : incontinence urinaire et prolapsus NICE NG123, suites de couches NICE NG194, santé mentale périnatale NICE CG192, hyperprolactinémie Pituitary Society 2023 / Endocrine Society 2011 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-PRL-GROSSESSE-001",
+      "version": "1.0.0",
+      "title": "Prolactinome et grossesse : avant la conception, réponse du macroadénome confirmée et contraception mécanique ; arrêt de l'agoniste dopaminergique dès la grossesse confirmée ; pas de dosage de prolactine ; surveillance clinique (trimestrielle si micro, mensuelle avec champ visuel si macro) (Pituitary Society 2023, Endocrine Society 2011)",
+      "domain": "gynecologie",
+      "subdomain": "endocrinologie",
+      "pathology_ids": [
+        "GY-04"
+      ],
+      "trigger": "consultation de gynécologie",
+      "trigger_variables": [
+        "prolactinoma"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 50,
+      "applicability": {
+        "any": [
+          {
+            "var": "phase",
+            "op": "==",
+            "value": "antenatal"
+          },
+          {
+            "var": "preconception_context",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "prolactinoma",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "prolactinoma"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Prolactinome et projet de grossesse ou grossesse : informer des options médicales et chirurgicales ; bilan juste avant la grossesse (prolactine, champ visuel, taille de l'adénome) ; contraception mécanique plutôt qu'hormonale avant la grossesse ; arrêter l'agoniste dopaminergique dès que la grossesse est confirmée ; ne pas doser la prolactine pendant la grossesse ; céphalées sévères ou anomalie du champ visuel : champ visuel puis IRM sans gadolinium ; croissance symptomatique : reprise de l'agoniste dopaminergique ; allaitement habituellement possible.",
+        "quote_refs": [
+          "PITUITARY-PRL-2023-R113",
+          "PITUITARY-PRL-2023-R114",
+          "PITUITARY-PRL-2023-R116",
+          "ENDO-HYPERPRL-2011-R019",
+          "PITUITARY-PRL-2023-R117",
+          "ENDO-HYPERPRL-2011-R021",
+          "PITUITARY-PRL-2023-R127",
+          "ENDO-HYPERPRL-2011-R024",
+          "PITUITARY-PRL-2023-R124",
+          "PITUITARY-PRL-2023-R125",
+          "ENDO-HYPERPRL-2011-R025",
+          "PITUITARY-PRL-2023-R128"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "PITUITARY-PRL-2023-R113",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R114",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R116",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ENDO-HYPERPRL-2011-R019",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R117",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ENDO-HYPERPRL-2011-R021",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R127",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ENDO-HYPERPRL-2011-R024",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R124",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R125",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ENDO-HYPERPRL-2011-R025",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R128",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R122",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ENDO-HYPERPRL-2011-R022",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R120",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R121",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ENDO-HYPERPRL-2011-R023",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R118",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ENDO-HYPERPRL-2011-R020",
+          "role": "recommandation"
+        },
+        {
+          "ref": "PITUITARY-PRL-2023-R123",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": "Reprise de l'agoniste dopaminergique en cas de croissance pendant la grossesse : bromocriptine selon l'Endocrine Society 2011 ; cabergoline préférée par la majorité des centres selon la Pituitary Society 2023.",
+      "interpretation_notes": "Type d'adénome saisi par le médecin.",
+      "limitations": "Pituitary Society 2023 (consensus international) et Endocrine Society 2011 ; prise en charge conjointe avec l'endocrinologue ; aucune posologie de traitement affichée (la source ne donne que des seuils de surveillance).",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "macro enceinte",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "prolactinoma",
+              "value": "macro"
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "prolactinoma",
+            "op": "in",
+            "values": [
+              "micro"
+            ]
+          },
+          "message": "Microprolactinome : grossesse habituellement sans incident ; suivi clinique tous les 3 mois ; pas d'IRM systématique.",
+          "quote_refs": [
+            "PITUITARY-PRL-2023-R122",
+            "ENDO-HYPERPRL-2011-R022"
+          ]
+        },
+        {
+          "when": {
+            "var": "prolactinoma",
+            "op": "in",
+            "values": [
+              "macro"
+            ]
+          },
+          "message": "Macroprolactinome : réponse au traitement confirmée avant la conception (sinon chirurgie à discuter avant) ; poursuite de l'agoniste dopaminergique possible pour un grand macroadénome (invasif ou au contact du chiasma) ; suivi mensuel (effet de masse) et champ visuel tous les 3 mois.",
+          "quote_refs": [
+            "PITUITARY-PRL-2023-R120",
+            "PITUITARY-PRL-2023-R121",
+            "ENDO-HYPERPRL-2011-R023",
+            "PITUITARY-PRL-2023-R118",
+            "ENDO-HYPERPRL-2011-R020",
+            "PITUITARY-PRL-2023-R123"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "3223e78880773df147a359d9429e1c8fd8dafb64952fd32404892111d51a37f5",
+      "review_note": "Validation du 09/12/2026 (lots 27 à 30 : incontinence urinaire et prolapsus NICE NG123, suites de couches NICE NG194, santé mentale périnatale NICE CG192, hyperprolactinémie Pituitary Society 2023 / Endocrine Society 2011 ; points signalés acceptés tels qu'implémentés)"
+    }
+  ]
+}

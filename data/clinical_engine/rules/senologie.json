@@ -1,0 +1,1451 @@
+{
+  "_comment": "Règles de sénologie ; mêmes principes (ancrage, signature).",
+  "rules": [
+    {
+      "rule_id": "SE-DOUL-IMG-001",
+      "version": "1.0.0",
+      "title": "Douleur mammaire : imagerie initiale selon les critères ACR (variantes 1 à 4)",
+      "domain": "senologie",
+      "subdomain": "douleur mammaire",
+      "pathology_ids": [
+        "ON-12",
+        "ON-11"
+      ],
+      "trigger": "saisie clinique",
+      "trigger_variables": [
+        "breast_pain"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 20,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "var": "breast_pain",
+        "op": "is_true"
+      },
+      "exclusions": [],
+      "required_variables": [
+        "breast_pain",
+        "breast_pain_focal_noncyclical",
+        "breast_suspicious_clinical_finding",
+        "age_years"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "information",
+        "message": "Douleur mammaire : imagerie initiale selon les critères d'adéquation ACR (variante à préciser : caractère focal et non cyclique, autre signe suspect, âge).",
+        "quote_refs": [
+          "ACR-AC-BREAST-PAIN-T1",
+          "ACR-AC-BREAST-PAIN-T2",
+          "ACR-AC-BREAST-PAIN-T3",
+          "ACR-AC-BREAST-PAIN-T4"
+        ]
+      },
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "breast_pain_focal_noncyclical",
+                "op": "is_false"
+              },
+              {
+                "var": "breast_suspicious_clinical_finding",
+                "op": "is_false"
+              }
+            ]
+          },
+          "message": "Variante 1 (douleur non significative, sans autre signe suspect, tout âge) : aucune imagerie initiale n'est cotée appropriée par l'ACR.",
+          "quote_refs": [
+            "ACR-AC-BREAST-PAIN-T1"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "breast_pain_focal_noncyclical",
+                "op": "is_true"
+              },
+              {
+                "var": "age_years",
+                "op": "<",
+                "value": 30,
+                "unit": "years",
+                "anchor": "Age less than 30"
+              }
+            ]
+          },
+          "message": "Variante 2 (douleur focale et non cyclique, moins de 30 ans) : échographie mammaire cotée « Usually appropriate ».",
+          "quote_refs": [
+            "ACR-AC-BREAST-PAIN-T2"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "breast_pain_focal_noncyclical",
+                "op": "is_true"
+              },
+              {
+                "var": "age_years",
+                "op": "between",
+                "min": 30,
+                "max": 39,
+                "unit": "years",
+                "anchor": "Age 30 to 39"
+              }
+            ]
+          },
+          "message": "Variante 3 (douleur focale et non cyclique, 30 à 39 ans) : échographie, tomosynthèse diagnostique et mammographie diagnostique cotées « Usually appropriate ».",
+          "quote_refs": [
+            "ACR-AC-BREAST-PAIN-T3"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "breast_pain_focal_noncyclical",
+                "op": "is_true"
+              },
+              {
+                "var": "age_years",
+                "op": ">=",
+                "value": 40,
+                "unit": "years",
+                "anchor": "Age greater than or equal to 40"
+              }
+            ]
+          },
+          "message": "Variante 4 (douleur focale et non cyclique, 40 ans et plus) : échographie, tomosynthèse diagnostique et mammographie diagnostique cotées « Usually appropriate ».",
+          "quote_refs": [
+            "ACR-AC-BREAST-PAIN-T4"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "ref": "ACR-AC-BREAST-PAIN-T1",
+          "role": "variante 1"
+        },
+        {
+          "ref": "ACR-AC-BREAST-PAIN-T2",
+          "role": "variante 2"
+        },
+        {
+          "ref": "ACR-AC-BREAST-PAIN-T3",
+          "role": "variante 3"
+        },
+        {
+          "ref": "ACR-AC-BREAST-PAIN-T4",
+          "role": "variante 4"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Variante 1 seulement sans autre signe suspect ; douleur non focale associée à un signe suspect : hors des 4 variantes (action générale affichée). Âge en années révolues.",
+      "limitations": "Critères d'adéquation de l'imagerie (ACR, contexte américain, 2018) ; pas de recommandation française de la base sur ce point. Le moteur ne recommande pas d'examen hors de ces cotations.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "f5c071dfcc1ad275823441e91b329d867228c781660594e5eb9f7632e035e90e",
+      "tests": [
+        {
+          "name": "douleur diffuse sans signe suspect",
+          "observations": [
+            {
+              "var": "breast_pain",
+              "value": true
+            },
+            {
+              "var": "breast_pain_focal_noncyclical",
+              "value": false
+            },
+            {
+              "var": "breast_suspicious_clinical_finding",
+              "value": false
+            },
+            {
+              "value": 45,
+              "unit": "years",
+              "var": "age_years"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "douleur focale 25 ans",
+          "observations": [
+            {
+              "var": "breast_pain",
+              "value": true
+            },
+            {
+              "var": "breast_pain_focal_noncyclical",
+              "value": true
+            },
+            {
+              "value": 25,
+              "unit": "years",
+              "var": "age_years"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas de douleur",
+          "observations": [
+            {
+              "var": "breast_pain",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "review_note": "Validation du 06/12/2026 (sénologie ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "SE-DEP-EXCLIN-001",
+      "version": "1.0.0",
+      "title": "Examen clinique mammaire annuel dès 25 ans (HAS 2014)",
+      "domain": "senologie",
+      "subdomain": "dépistage du cancer du sein",
+      "pathology_ids": [
+        "ON-11",
+        "ON-10"
+      ],
+      "trigger": "consultation de dépistage",
+      "trigger_variables": [
+        "breast_screening_context"
+      ],
+      "kind": "information",
+      "severity": "low",
+      "priority": 20,
+      "applicability": {
+        "all": [
+          {
+            "var": "breast_screening_context",
+            "op": "is_true"
+          },
+          {
+            "var": "age_years",
+            "op": ">=",
+            "value": 25,
+            "unit": "years",
+            "anchor": "à partir de l’âge de 25 ans"
+          }
+        ]
+      },
+      "criteria": {
+        "always": true
+      },
+      "exclusions": [],
+      "required_variables": [
+        "breast_screening_context",
+        "age_years"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "information",
+        "message": "Examen clinique mammaire annuel par le médecin traitant ou le gynécologue, chez toute femme dès 25 ans (à risque élevé ou non).",
+        "quote_refs": [
+          "HAS-SEIN-HAUT-RISQUE-2014-RP2"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "HAS-SEIN-HAUT-RISQUE-2014-RP2",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": null,
+      "limitations": "Recommandation HAS de 2014 fondée essentiellement sur l'avis d'experts ; révision des bornes d'âge du dépistage organisé en cours (note de cadrage HAS février 2026, recommandation prévue au T4 2026, non publiée à la date d'intégration).",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "bf43ca9e6bd33cc365f3db431ffad4fc824c241e98f7817655919360be004681",
+      "tests": [
+        {
+          "name": "26 ans",
+          "observations": [
+            {
+              "var": "breast_screening_context",
+              "value": true
+            },
+            {
+              "value": 26,
+              "unit": "years",
+              "var": "age_years"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "24 ans",
+          "observations": [
+            {
+              "var": "breast_screening_context",
+              "value": true
+            },
+            {
+              "value": 24,
+              "unit": "years",
+              "var": "age_years"
+            }
+          ],
+          "expect": "not_applicable"
+        }
+      ],
+      "review_note": "Validation du 06/12/2026 (dépistage du cancer du sein HAS 2014)"
+    },
+    {
+      "rule_id": "SE-DEP-DO-001",
+      "version": "1.0.0",
+      "title": "Dépistage organisé du cancer du sein (50-74 ans) en l'absence de facteur de risque spécifique (HAS 2014)",
+      "domain": "senologie",
+      "subdomain": "dépistage du cancer du sein",
+      "pathology_ids": [
+        "ON-11",
+        "ON-10"
+      ],
+      "trigger": "consultation de dépistage",
+      "trigger_variables": [
+        "breast_screening_context"
+      ],
+      "kind": "information",
+      "severity": "low",
+      "priority": 25,
+      "applicability": {
+        "all": [
+          {
+            "var": "breast_screening_context",
+            "op": "is_true"
+          },
+          {
+            "var": "history_breast_cancer_or_dcis",
+            "op": "is_false"
+          },
+          {
+            "var": "history_high_dose_thoracic_irradiation",
+            "op": "is_false"
+          },
+          {
+            "var": "history_atypical_hyperplasia_or_lcis",
+            "op": "is_false"
+          },
+          {
+            "any": [
+              {
+                "var": "eisinger_score",
+                "op": "<",
+                "value": 3,
+                "unit": "points",
+                "anchor": "score d’Eisinger < 3"
+              },
+              {
+                "var": "familial_brca_search",
+                "op": "in",
+                "values": [
+                  "mutation familiale identifiée"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "criteria": {
+        "always": true
+      },
+      "exclusions": [],
+      "required_variables": [
+        "breast_screening_context",
+        "age_years",
+        "history_breast_cancer_or_dcis",
+        "history_high_dose_thoracic_irradiation",
+        "history_atypical_hyperplasia_or_lcis",
+        "eisinger_score"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "information",
+        "message": "Pas de facteur de risque justifiant un dépistage spécifique : modalités selon l'âge (programme national de dépistage organisé).",
+        "quote_refs": [
+          "HAS-SEIN-HAUT-RISQUE-2014-PROGRAMME",
+          "HAS-SEIN-HAUT-RISQUE-2014-RP1"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "HAS-SEIN-HAUT-RISQUE-2014-PROGRAMME",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-SEIN-HAUT-RISQUE-2014-RP1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-SEIN-HAUT-RISQUE-2014-EIS-INF3",
+          "role": "seuil d'Eisinger"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Absence de facteur spécifique = pas d'antécédent personnel de cancer du sein ou de CCIS, d'irradiation thoracique à haute dose ni d'atypie, et score d'Eisinger < 3 (ou mutation BRCA familiale identifiée : voir SE-BRCA-NEG-001).",
+      "limitations": "Recommandation HAS de 2014 fondée essentiellement sur l'avis d'experts ; révision des bornes d'âge du dépistage organisé en cours (note de cadrage HAS février 2026, recommandation prévue au T4 2026, non publiée à la date d'intégration).",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "fcc5ba8c9e73aa1755cdc0c3926066c954772750aee28d1119cf3a0556aea407",
+      "tests": [
+        {
+          "name": "55 ans sans facteur",
+          "observations": [
+            {
+              "var": "breast_screening_context",
+              "value": true
+            },
+            {
+              "value": 55,
+              "unit": "years",
+              "var": "age_years"
+            },
+            {
+              "var": "history_breast_cancer_or_dcis",
+              "value": false
+            },
+            {
+              "var": "history_high_dose_thoracic_irradiation",
+              "value": false
+            },
+            {
+              "var": "history_atypical_hyperplasia_or_lcis",
+              "value": false
+            },
+            {
+              "value": 1,
+              "unit": "points",
+              "var": "eisinger_score"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "antécédent de cancer : hors champ",
+          "observations": [
+            {
+              "var": "breast_screening_context",
+              "value": true
+            },
+            {
+              "value": 55,
+              "unit": "years",
+              "var": "age_years"
+            },
+            {
+              "var": "history_breast_cancer_or_dcis",
+              "value": true
+            }
+          ],
+          "expect": "not_applicable"
+        },
+        {
+          "name": "facteurs non documentés",
+          "observations": [
+            {
+              "var": "breast_screening_context",
+              "value": true
+            },
+            {
+              "value": 55,
+              "unit": "years",
+              "var": "age_years"
+            }
+          ],
+          "expect": "indeterminate"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "age_years",
+            "op": "between",
+            "min": 50,
+            "max": 74,
+            "unit": "years",
+            "anchor": "entre 50 et 74 ans"
+          },
+          "message": "50 à 74 ans : programme national de dépistage organisé (examen clinique et mammographie tous les 2 ans, double lecture).",
+          "quote_refs": [
+            "HAS-SEIN-HAUT-RISQUE-2014-PROGRAMME"
+          ]
+        },
+        {
+          "when": {
+            "always": true
+          },
+          "message": "En dehors de 50 à 74 ans et sans facteur de risque spécifique : pas de mammographie ni d'échographie mammaire de dépistage.",
+          "quote_refs": [
+            "HAS-SEIN-HAUT-RISQUE-2014-RP1"
+          ]
+        }
+      ],
+      "review_note": "Validation du 06/12/2026 (dépistage du cancer du sein HAS 2014)"
+    },
+    {
+      "rule_id": "SE-HR-ATCDK-001",
+      "version": "1.0.0",
+      "title": "Antécédent personnel de cancer du sein ou de CCIS : surveillance spécifique (HAS 2014)",
+      "domain": "senologie",
+      "subdomain": "dépistage du cancer du sein",
+      "pathology_ids": [
+        "ON-11",
+        "ON-10"
+      ],
+      "trigger": "consultation de dépistage",
+      "trigger_variables": [
+        "history_breast_cancer_or_dcis"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "var": "breast_screening_context",
+        "op": "is_true"
+      },
+      "criteria": {
+        "var": "history_breast_cancer_or_dcis",
+        "op": "is_true"
+      },
+      "exclusions": [],
+      "required_variables": [
+        "breast_screening_context",
+        "history_breast_cancer_or_dcis"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Surveillance spécifique : examen clinique tous les 6 mois pendant 2 ans puis annuel ; mammographie annuelle (± échographie), sans limite de durée.",
+        "quote_refs": [
+          "HAS-SEIN-HAUT-RISQUE-2014-ATCD-K-CLIN",
+          "HAS-SEIN-HAUT-RISQUE-2014-ATCD-K-MAMMO"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "HAS-SEIN-HAUT-RISQUE-2014-ATCD-K-CLIN",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-SEIN-HAUT-RISQUE-2014-ATCD-K-MAMMO",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": null,
+      "limitations": "Recommandation HAS de 2014 fondée essentiellement sur l'avis d'experts ; révision des bornes d'âge du dépistage organisé en cours (note de cadrage HAS février 2026, recommandation prévue au T4 2026, non publiée à la date d'intégration).",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "ec2eea058486846abc2de4f73b88b40c1e3a03de57e344e0c0ccbccacbc54b12",
+      "tests": [
+        {
+          "name": "antécédent",
+          "observations": [
+            {
+              "var": "breast_screening_context",
+              "value": true
+            },
+            {
+              "var": "history_breast_cancer_or_dcis",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "review_note": "Validation du 06/12/2026 (dépistage du cancer du sein HAS 2014)"
+    },
+    {
+      "rule_id": "SE-HR-IRRAD-001",
+      "version": "1.0.0",
+      "title": "Antécédent d'irradiation thoracique à haute dose : surveillance spécifique (HAS 2014)",
+      "domain": "senologie",
+      "subdomain": "dépistage du cancer du sein",
+      "pathology_ids": [
+        "ON-11",
+        "ON-10"
+      ],
+      "trigger": "consultation de dépistage",
+      "trigger_variables": [
+        "history_high_dose_thoracic_irradiation"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "var": "breast_screening_context",
+        "op": "is_true"
+      },
+      "criteria": {
+        "var": "history_high_dose_thoracic_irradiation",
+        "op": "is_true"
+      },
+      "exclusions": [],
+      "required_variables": [
+        "breast_screening_context",
+        "history_high_dose_thoracic_irradiation",
+        "years_since_thoracic_irradiation_end",
+        "age_years"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Antécédent d'irradiation thoracique à haute dose : surveillance décidée par l'onco-hématologue ; modalités de la HAS selon le délai depuis l'irradiation et l'âge.",
+        "quote_refs": [
+          "HAS-SEIN-HAUT-RISQUE-2014-IRRAD-CLIN",
+          "HAS-SEIN-HAUT-RISQUE-2014-IRRAD-IRM",
+          "HAS-SEIN-HAUT-RISQUE-2014-IRRAD-MAMMO"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "HAS-SEIN-HAUT-RISQUE-2014-IRRAD-CLIN",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-SEIN-HAUT-RISQUE-2014-IRRAD-IRM",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-SEIN-HAUT-RISQUE-2014-IRRAD-MAMMO",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": null,
+      "limitations": "Recommandation HAS de 2014 fondée essentiellement sur l'avis d'experts ; révision des bornes d'âge du dépistage organisé en cours (note de cadrage HAS février 2026, recommandation prévue au T4 2026, non publiée à la date d'intégration).",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "7d617529aafe9c5eba18a7fc3ca9abc9f779bc8f260057ae3fe55f8f422b38b3",
+      "tests": [
+        {
+          "name": "irradiation, 10 ans, 32 ans",
+          "observations": [
+            {
+              "var": "breast_screening_context",
+              "value": true
+            },
+            {
+              "var": "history_high_dose_thoracic_irradiation",
+              "value": true
+            },
+            {
+              "value": 10,
+              "unit": "years",
+              "var": "years_since_thoracic_irradiation_end"
+            },
+            {
+              "value": 32,
+              "unit": "years",
+              "var": "age_years"
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "years_since_thoracic_irradiation_end",
+                "op": ">=",
+                "value": 8,
+                "unit": "years",
+                "anchor": "à partir de 8 ans après la fin de l’irradiation"
+              },
+              {
+                "var": "age_years",
+                "op": ">=",
+                "value": 30,
+                "unit": "years",
+                "anchor": "au plus tôt à 30 ans"
+              }
+            ]
+          },
+          "message": "Au moins 8 ans après l'irradiation et 30 ans ou plus : IRM mammaire annuelle (en premier), mammographie annuelle (une incidence oblique) ± échographie, examen clinique annuel.",
+          "quote_refs": [
+            "HAS-SEIN-HAUT-RISQUE-2014-IRRAD-IRM",
+            "HAS-SEIN-HAUT-RISQUE-2014-IRRAD-MAMMO",
+            "HAS-SEIN-HAUT-RISQUE-2014-IRRAD-CLIN"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "years_since_thoracic_irradiation_end",
+                "op": ">=",
+                "value": 8,
+                "unit": "years",
+                "anchor": "à partir de 8 ans après la fin de l’irradiation"
+              },
+              {
+                "var": "age_years",
+                "op": ">=",
+                "value": 20,
+                "unit": "years",
+                "anchor": "au plus tôt à 20 ans"
+              }
+            ]
+          },
+          "message": "Au moins 8 ans après l'irradiation, entre 20 et 29 ans : examen clinique annuel ; l'IRM annuelle débutera au plus tôt à 30 ans.",
+          "quote_refs": [
+            "HAS-SEIN-HAUT-RISQUE-2014-IRRAD-CLIN",
+            "HAS-SEIN-HAUT-RISQUE-2014-IRRAD-IRM"
+          ]
+        },
+        {
+          "when": {
+            "always": true
+          },
+          "message": "Moins de 8 ans après l'irradiation ou moins de 20 ans : la surveillance mammaire débutera 8 ans après la fin de l'irradiation (examen clinique au plus tôt à 20 ans, IRM au plus tôt à 30 ans).",
+          "quote_refs": [
+            "HAS-SEIN-HAUT-RISQUE-2014-IRRAD-CLIN",
+            "HAS-SEIN-HAUT-RISQUE-2014-IRRAD-IRM"
+          ]
+        }
+      ],
+      "review_note": "Validation du 06/12/2026 (dépistage du cancer du sein HAS 2014)"
+    },
+    {
+      "rule_id": "SE-HR-FAM-001",
+      "version": "1.0.0",
+      "title": "Antécédent familial, score d'Eisinger ≥ 3, recherche BRCA non informative ou non réalisée : surveillance selon le risque oncogénétique (HAS 2014)",
+      "domain": "senologie",
+      "subdomain": "dépistage du cancer du sein",
+      "pathology_ids": [
+        "ON-11",
+        "ON-10"
+      ],
+      "trigger": "consultation de dépistage",
+      "trigger_variables": [
+        "eisinger_score",
+        "familial_brca_search"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "all": [
+          {
+            "var": "breast_screening_context",
+            "op": "is_true"
+          },
+          {
+            "not": {
+              "var": "eisinger_score",
+              "op": "<",
+              "value": 3,
+              "unit": "points",
+              "anchor": "score d’Eisinger < 3"
+            }
+          },
+          {
+            "var": "familial_brca_search",
+            "op": "in",
+            "values": [
+              "non informative",
+              "non réalisée"
+            ]
+          }
+        ]
+      },
+      "criteria": {
+        "var": "oncogenetic_risk_level",
+        "op": "known"
+      },
+      "exclusions": [],
+      "required_variables": [
+        "breast_screening_context",
+        "eisinger_score",
+        "familial_brca_search",
+        "oncogenetic_risk_level",
+        "age_years"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Antécédent familial à risque : le niveau de risque personnel (très élevé ou élevé) est établi en consultation d'oncogénétique ; modalités de surveillance de la HAS.",
+        "quote_refs": [
+          "HAS-SEIN-HAUT-RISQUE-2014-EIS-TRES-ELEVE",
+          "HAS-SEIN-HAUT-RISQUE-2014-EIS-ELEVE-DEBUT",
+          "HAS-SEIN-HAUT-RISQUE-2014-EIS-ELEVE-CLIN",
+          "HAS-SEIN-HAUT-RISQUE-2014-EIS-ELEVE-AV50",
+          "HAS-SEIN-HAUT-RISQUE-2014-EIS-ELEVE-AP50"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "HAS-SEIN-HAUT-RISQUE-2014-EIS-INF3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-SEIN-HAUT-RISQUE-2014-EIS-TRES-ELEVE",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-SEIN-HAUT-RISQUE-2014-EIS-ELEVE-DEBUT",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-SEIN-HAUT-RISQUE-2014-EIS-ELEVE-CLIN",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-SEIN-HAUT-RISQUE-2014-EIS-ELEVE-AV50",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-SEIN-HAUT-RISQUE-2014-EIS-ELEVE-AP50",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "« Eisinger ≥ 3 » : complément de « score d’Eisinger < 3 » (texte de la source). Le niveau de risque n'est jamais déduit par le moteur : il vient de la consultation d'oncogénétique ; tant qu'il n'est pas saisi, la règle n'est pas remplie.",
+      "limitations": "Recommandation HAS de 2014 fondée essentiellement sur l'avis d'experts ; révision des bornes d'âge du dépistage organisé en cours (note de cadrage HAS février 2026, recommandation prévue au T4 2026, non publiée à la date d'intégration). Femmes porteuses d'une mutation BRCA : hors champ (recommandations INCa).",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "daae1a74fe34b5a6da8a31362e5988c8df2877683287486c94379f44cbc5c9e1",
+      "tests": [
+        {
+          "name": "risque élevé 45 ans",
+          "observations": [
+            {
+              "var": "breast_screening_context",
+              "value": true
+            },
+            {
+              "value": 4,
+              "unit": "points",
+              "var": "eisinger_score"
+            },
+            {
+              "var": "familial_brca_search",
+              "value": "non informative"
+            },
+            {
+              "var": "oncogenetic_risk_level",
+              "value": "élevé"
+            },
+            {
+              "value": 45,
+              "unit": "years",
+              "var": "age_years"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "Eisinger 2 : hors champ",
+          "observations": [
+            {
+              "var": "breast_screening_context",
+              "value": true
+            },
+            {
+              "value": 2,
+              "unit": "points",
+              "var": "eisinger_score"
+            },
+            {
+              "var": "familial_brca_search",
+              "value": "non réalisée"
+            }
+          ],
+          "expect": "not_applicable"
+        },
+        {
+          "name": "niveau de risque non évalué",
+          "observations": [
+            {
+              "var": "breast_screening_context",
+              "value": true
+            },
+            {
+              "value": 5,
+              "unit": "points",
+              "var": "eisinger_score"
+            },
+            {
+              "var": "familial_brca_search",
+              "value": "non réalisée"
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "oncogenetic_risk_level",
+            "op": "in",
+            "values": [
+              "très élevé"
+            ]
+          },
+          "message": "Risque très élevé : surveillance mammaire identique à celle des femmes porteuses d'une mutation BRCA1/2 (recommandation INCa).",
+          "quote_refs": [
+            "HAS-SEIN-HAUT-RISQUE-2014-EIS-TRES-ELEVE"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "oncogenetic_risk_level",
+                "op": "in",
+                "values": [
+                  "élevé"
+                ]
+              },
+              {
+                "var": "age_years",
+                "op": "<",
+                "value": 50,
+                "unit": "years",
+                "anchor": "avant l’âge de 50 ans"
+              }
+            ]
+          },
+          "message": "Risque élevé, avant 50 ans : début 5 ans avant l'âge du diagnostic le plus jeune ; examen clinique annuel dès 20 ans ; mammographie annuelle (± échographie) au plus tôt à 40 ans.",
+          "quote_refs": [
+            "HAS-SEIN-HAUT-RISQUE-2014-EIS-ELEVE-DEBUT",
+            "HAS-SEIN-HAUT-RISQUE-2014-EIS-ELEVE-CLIN",
+            "HAS-SEIN-HAUT-RISQUE-2014-EIS-ELEVE-AV50"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "oncogenetic_risk_level",
+                "op": "in",
+                "values": [
+                  "élevé"
+                ]
+              },
+              {
+                "var": "age_years",
+                "op": ">=",
+                "value": 50,
+                "unit": "years",
+                "anchor": "A partir de 50 ans"
+              }
+            ]
+          },
+          "message": "Risque élevé, à partir de 50 ans : mammographie (± échographie) tous les 2 ans (programme de dépistage organisé) ; suivi annuel discuté au cas par cas.",
+          "quote_refs": [
+            "HAS-SEIN-HAUT-RISQUE-2014-EIS-ELEVE-AP50",
+            "HAS-SEIN-HAUT-RISQUE-2014-EIS-ELEVE-CLIN"
+          ]
+        }
+      ],
+      "review_note": "Validation du 06/12/2026 (dépistage du cancer du sein HAS 2014)"
+    },
+    {
+      "rule_id": "SE-FAM-INF3-001",
+      "version": "1.0.0",
+      "title": "Score d'Eisinger < 3 : participation au dépistage organisé (HAS 2014)",
+      "domain": "senologie",
+      "subdomain": "dépistage du cancer du sein",
+      "pathology_ids": [
+        "ON-11",
+        "ON-10"
+      ],
+      "trigger": "consultation de dépistage",
+      "trigger_variables": [
+        "eisinger_score"
+      ],
+      "kind": "information",
+      "severity": "low",
+      "priority": 25,
+      "applicability": {
+        "var": "breast_screening_context",
+        "op": "is_true"
+      },
+      "criteria": {
+        "var": "eisinger_score",
+        "op": "<",
+        "value": 3,
+        "unit": "points",
+        "anchor": "score d’Eisinger < 3"
+      },
+      "exclusions": [],
+      "required_variables": [
+        "breast_screening_context",
+        "eisinger_score"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "information",
+        "message": "Score d'Eisinger < 3 : la femme doit être incitée à participer au programme national de dépistage organisé.",
+        "quote_refs": [
+          "HAS-SEIN-HAUT-RISQUE-2014-EIS-INF3"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "HAS-SEIN-HAUT-RISQUE-2014-EIS-INF3",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": null,
+      "limitations": "Recommandation HAS de 2014 fondée essentiellement sur l'avis d'experts ; révision des bornes d'âge du dépistage organisé en cours (note de cadrage HAS février 2026, recommandation prévue au T4 2026, non publiée à la date d'intégration).",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "442cf7a5674ab34e2aac5faefb6c0b3c2a361e82bf55af5b0c0702c410b15293",
+      "tests": [
+        {
+          "name": "Eisinger 2",
+          "observations": [
+            {
+              "var": "breast_screening_context",
+              "value": true
+            },
+            {
+              "value": 2,
+              "unit": "points",
+              "var": "eisinger_score"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "Eisinger 3",
+          "observations": [
+            {
+              "var": "breast_screening_context",
+              "value": true
+            },
+            {
+              "value": 3,
+              "unit": "points",
+              "var": "eisinger_score"
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "review_note": "Validation du 06/12/2026 (dépistage du cancer du sein HAS 2014)"
+    },
+    {
+      "rule_id": "SE-BRCA-NEG-001",
+      "version": "1.0.0",
+      "title": "Mutation BRCA familiale non retrouvée chez la patiente : pas de surveillance spécifique (HAS 2014)",
+      "domain": "senologie",
+      "subdomain": "dépistage du cancer du sein",
+      "pathology_ids": [
+        "ON-11",
+        "ON-10"
+      ],
+      "trigger": "consultation de dépistage",
+      "trigger_variables": [
+        "woman_brca_status"
+      ],
+      "kind": "information",
+      "severity": "low",
+      "priority": 25,
+      "applicability": {
+        "all": [
+          {
+            "var": "breast_screening_context",
+            "op": "is_true"
+          },
+          {
+            "var": "familial_brca_search",
+            "op": "in",
+            "values": [
+              "mutation familiale identifiée"
+            ]
+          }
+        ]
+      },
+      "criteria": {
+        "var": "woman_brca_status",
+        "op": "in",
+        "values": [
+          "non porteuse"
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "breast_screening_context",
+        "familial_brca_search",
+        "woman_brca_status"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "information",
+        "message": "Mutation familiale non retrouvée chez la patiente : aucune surveillance spécifique ; participation au dépistage organisé.",
+        "quote_refs": [
+          "HAS-SEIN-HAUT-RISQUE-2014-RP3"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "HAS-SEIN-HAUT-RISQUE-2014-RP3",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": null,
+      "limitations": "Recommandation HAS de 2014 fondée essentiellement sur l'avis d'experts ; révision des bornes d'âge du dépistage organisé en cours (note de cadrage HAS février 2026, recommandation prévue au T4 2026, non publiée à la date d'intégration). Patiente porteuse : hors champ de la HAS 2014 (recommandations INCa).",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "582f84c20128e591e5907fcdf9c42b224c7f0578c4b466c3cc2fb2ed9313c368",
+      "tests": [
+        {
+          "name": "non porteuse",
+          "observations": [
+            {
+              "var": "breast_screening_context",
+              "value": true
+            },
+            {
+              "var": "familial_brca_search",
+              "value": "mutation familiale identifiée"
+            },
+            {
+              "var": "woman_brca_status",
+              "value": "non porteuse"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "porteuse",
+          "observations": [
+            {
+              "var": "breast_screening_context",
+              "value": true
+            },
+            {
+              "var": "familial_brca_search",
+              "value": "mutation familiale identifiée"
+            },
+            {
+              "var": "woman_brca_status",
+              "value": "porteuse"
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "review_note": "Validation du 06/12/2026 (dépistage du cancer du sein HAS 2014)"
+    },
+    {
+      "rule_id": "SE-HR-ATYP-001",
+      "version": "1.0.0",
+      "title": "Hyperplasie atypique ou carcinome lobulaire in situ : mammographie annuelle pendant 10 ans (HAS 2014)",
+      "domain": "senologie",
+      "subdomain": "dépistage du cancer du sein",
+      "pathology_ids": [
+        "ON-11",
+        "ON-10"
+      ],
+      "trigger": "consultation de dépistage",
+      "trigger_variables": [
+        "history_atypical_hyperplasia_or_lcis"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "var": "breast_screening_context",
+        "op": "is_true"
+      },
+      "criteria": {
+        "var": "history_atypical_hyperplasia_or_lcis",
+        "op": "is_true"
+      },
+      "exclusions": [],
+      "required_variables": [
+        "breast_screening_context",
+        "history_atypical_hyperplasia_or_lcis"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Mammographie annuelle pendant 10 ans (± échographie) ; ensuite, à 50 ans ou plus, dépistage organisé.",
+        "quote_refs": [
+          "HAS-SEIN-HAUT-RISQUE-2014-ATYP"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "HAS-SEIN-HAUT-RISQUE-2014-ATYP",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": null,
+      "limitations": "Recommandation HAS de 2014 fondée essentiellement sur l'avis d'experts ; révision des bornes d'âge du dépistage organisé en cours (note de cadrage HAS février 2026, recommandation prévue au T4 2026, non publiée à la date d'intégration).",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "8392b64cf0e482968e270686b63348378eb7fa9c19cfa11674629bcea937d4b9",
+      "tests": [
+        {
+          "name": "atypie",
+          "observations": [
+            {
+              "var": "breast_screening_context",
+              "value": true
+            },
+            {
+              "var": "history_atypical_hyperplasia_or_lcis",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "review_note": "Validation du 06/12/2026 (dépistage du cancer du sein HAS 2014)"
+    },
+    {
+      "rule_id": "SE-DENS-001",
+      "version": "1.0.0",
+      "title": "Densité mammaire > 75 % après la ménopause : pas de dépistage spécifique (HAS 2014)",
+      "domain": "senologie",
+      "subdomain": "dépistage du cancer du sein",
+      "pathology_ids": [
+        "ON-11",
+        "ON-10"
+      ],
+      "trigger": "consultation de dépistage",
+      "trigger_variables": [
+        "breast_density_acr4_postmenopause"
+      ],
+      "kind": "information",
+      "severity": "low",
+      "priority": 25,
+      "applicability": {
+        "var": "breast_screening_context",
+        "op": "is_true"
+      },
+      "criteria": {
+        "var": "breast_density_acr4_postmenopause",
+        "op": "is_true"
+      },
+      "exclusions": [],
+      "required_variables": [
+        "breast_screening_context",
+        "breast_density_acr4_postmenopause"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "information",
+        "message": "Densité élevée après la ménopause : pas de dépistage spécifique par imagerie en dehors du dépistage organisé ; échographie possible par le radiologue en cas de difficulté d'interprétation.",
+        "quote_refs": [
+          "HAS-SEIN-HAUT-RISQUE-2014-DENSITE"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "HAS-SEIN-HAUT-RISQUE-2014-DENSITE",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": null,
+      "limitations": "Recommandation HAS de 2014 fondée essentiellement sur l'avis d'experts ; révision des bornes d'âge du dépistage organisé en cours (note de cadrage HAS février 2026, recommandation prévue au T4 2026, non publiée à la date d'intégration).",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "21f2bed5b22f6bf52f8b10f6c8ee2f5c5216c3067b043ef49874cff2d161acc2",
+      "tests": [
+        {
+          "name": "densité type 4",
+          "observations": [
+            {
+              "var": "breast_screening_context",
+              "value": true
+            },
+            {
+              "var": "breast_density_acr4_postmenopause",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "review_note": "Validation du 06/12/2026 (dépistage du cancer du sein HAS 2014)"
+    },
+    {
+      "rule_id": "SE-THM-001",
+      "version": "1.0.0",
+      "title": "Traitement hormonal de la ménopause : pas de surveillance radiologique spécifique (HAS 2014)",
+      "domain": "senologie",
+      "subdomain": "dépistage du cancer du sein",
+      "pathology_ids": [
+        "ON-11",
+        "ON-10"
+      ],
+      "trigger": "consultation de dépistage",
+      "trigger_variables": [
+        "mht_current"
+      ],
+      "kind": "information",
+      "severity": "low",
+      "priority": 25,
+      "applicability": {
+        "var": "breast_screening_context",
+        "op": "is_true"
+      },
+      "criteria": {
+        "var": "mht_current",
+        "op": "is_true"
+      },
+      "exclusions": [],
+      "required_variables": [
+        "breast_screening_context",
+        "mht_current",
+        "mht_prescribed_before_50"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "information",
+        "message": "Traitement hormonal de la ménopause : pas de surveillance radiologique spécifique.",
+        "quote_refs": [
+          "HAS-SEIN-HAUT-RISQUE-2014-THM-AV50",
+          "HAS-SEIN-HAUT-RISQUE-2014-THM-AP50"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "HAS-SEIN-HAUT-RISQUE-2014-THM-AV50",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-SEIN-HAUT-RISQUE-2014-THM-AP50",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": null,
+      "limitations": "Recommandation HAS de 2014 fondée essentiellement sur l'avis d'experts ; révision des bornes d'âge du dépistage organisé en cours (note de cadrage HAS février 2026, recommandation prévue au T4 2026, non publiée à la date d'intégration).",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "59e18a5a6024041af1f5009f30e906a424c6b4459b0dcd28274be019173245ae",
+      "tests": [
+        {
+          "name": "THM après 50 ans",
+          "observations": [
+            {
+              "var": "breast_screening_context",
+              "value": true
+            },
+            {
+              "var": "mht_current",
+              "value": true
+            },
+            {
+              "var": "mht_prescribed_before_50",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "mht_prescribed_before_50",
+            "op": "is_true"
+          },
+          "message": "Prescription avant 50 ans : aucune surveillance radiologique spécifique (données insuffisantes).",
+          "quote_refs": [
+            "HAS-SEIN-HAUT-RISQUE-2014-THM-AV50"
+          ]
+        },
+        {
+          "when": {
+            "var": "mht_prescribed_before_50",
+            "op": "is_false"
+          },
+          "message": "Prescription après 50 ans : aucune surveillance radiologique spécifique ; participation au dépistage organisé.",
+          "quote_refs": [
+            "HAS-SEIN-HAUT-RISQUE-2014-THM-AP50"
+          ]
+        }
+      ],
+      "review_note": "Validation du 06/12/2026 (dépistage du cancer du sein HAS 2014)"
+    }
+  ]
+}

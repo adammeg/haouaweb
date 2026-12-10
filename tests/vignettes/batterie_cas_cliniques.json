@@ -1,0 +1,591 @@
+{
+ "_comment": "Batterie de cas cliniques complets (10/12/2026) pour la relecture du moteur ; attendus = préfixes de règles attendues par l'équipe.",
+ "cases": [
+  {
+   "id": "V01-premiere-consultation",
+   "titre": "Première consultation à 9 SA, fumeuse, rhésus négatif, toxoplasmose négative",
+   "resume": "Primipare de 28 ans, 9+2 SA, première consultation, 10 cigarettes par jour, rhésus D négatif, non immunisée contre la toxoplasmose, IMC 24, aucun dépistage VIH ni syphilis encore fait.",
+   "observations": {
+    "pregnant": true,
+    "ga_days": "9+2",
+    "age_years": 28,
+    "parity": 0,
+    "prenatal_visit": "premiere",
+    "smoker": true,
+    "cigarettes_per_day": 10,
+    "rhd_negative": true,
+    "toxoplasma_status": "non_immune",
+    "bmi_booking": 24,
+    "hiv_test_done_pregnancy": false,
+    "rhd_sensitised": false
+   },
+   "attendus": [
+    "OB-SUIVI-HAS",
+    "OB-SUIVI-NICE",
+    "OB-TOXO",
+    "OB-TABAC",
+    "OB-VIH-DEP",
+    "OB-SYPH-VHB-DEP",
+    "OB-RH"
+   ]
+  },
+  {
+   "id": "V02-age-41-12sa",
+   "titre": "Grossesse à 41 ans, 12+3 SA, IMC 33",
+   "resume": "Femme de 41 ans, deuxième grossesse, 12+3 SA, IMC 33, échographie du premier trimestre prévue, grossesse unique.",
+   "observations": {
+    "pregnant": true,
+    "ga_days": "12+3",
+    "age_years": 41,
+    "parity": 1,
+    "bmi_booking": 33,
+    "multiple_pregnancy": false,
+    "prenatal_visit": "deuxieme"
+   },
+   "attendus": [
+    "OB-AGE",
+    "EC-T1",
+    "OB-SUIVI-HAS"
+   ]
+  },
+  {
+   "id": "V03-hta-gravidique-36sa",
+   "titre": "Hypertension gravidique non sévère à 36 SA",
+   "resume": "Primipare, 36+2 SA, pression artérielle 150/95 mmHg, protéinurie à la bandelette négative, pas de céphalée, consultation du 8e mois.",
+   "observations": {
+    "pregnant": true,
+    "ga_days": "36+2",
+    "sbp": 150,
+    "dbp": 95,
+    "urine_dipstick_protein": "negative",
+    "headache_or_visual_changes": false,
+    "prenatal_visit": "mois_8",
+    "parity": 0
+   },
+   "attendus": [
+    "OB-HTA",
+    "OB-SUIVI-HAS"
+   ]
+  },
+  {
+   "id": "V04-hta-severe-34sa",
+   "titre": "Prééclampsie sévère à 34 SA",
+   "resume": "Femme de 32 ans, 34+0 SA, pression artérielle 172/114 mmHg, protéinurie 3+, céphalées et troubles visuels.",
+   "observations": {
+    "pregnant": true,
+    "ga_days": "34+0",
+    "sbp": 172,
+    "dbp": 114,
+    "urine_dipstick_protein": "3+",
+    "headache_or_visual_changes": true,
+    "age_years": 32,
+    "preeclampsia_current": true,
+    "preeclampsia_severe": true,
+    "fetus_viable": true
+   },
+   "attendus": [
+    "OB-HTA-SEV",
+    "OB-PE-SEV"
+   ]
+  },
+  {
+   "id": "V05-map-30sa",
+   "titre": "Menace d'accouchement prématuré à 30 SA",
+   "resume": "Grossesse unique, 30+1 SA, contractions douloureuses, col à 15 mm à l'échographie, membranes intactes, travail prématuré suspecté.",
+   "observations": {
+    "pregnant": true,
+    "ga_days": "30+1",
+    "preterm_labour_status": "suspecte",
+    "cervical_length_mm": 15,
+    "membranes_ruptured": false,
+    "uterine_contractions": true,
+    "multiple_pregnancy": false,
+    "pprom": false,
+    "antenatal_corticosteroids_given": false,
+    "planned_preterm_birth": false,
+    "planned_preterm_birth_within_24h": false,
+    "breech_presentation": false
+   },
+   "attendus": [
+    "OB-MAP"
+   ]
+  },
+  {
+   "id": "V06-rpm-32sa",
+   "titre": "Rupture prématurée des membranes à 32 SA",
+   "resume": "32+0 SA, rupture des membranes confirmée, pas de signe d'infection intra-utérine, pas de travail.",
+   "observations": {
+    "pregnant": true,
+    "ga_days": "32+0",
+    "pprom": true,
+    "membranes_ruptured": true,
+    "intrauterine_infection_signs": false,
+    "preterm_labour_status": "aucun"
+   },
+   "attendus": [
+    "OB-RPM"
+   ]
+  },
+  {
+   "id": "V07-diabete-type1-10sa",
+   "titre": "Diabète de type 1 à 10 SA",
+   "resume": "Femme diabétique de type 1, 10+0 SA, HbA1c 8 %, sous insuline.",
+   "observations": {
+    "pregnant": true,
+    "ga_days": "10+0",
+    "diabetes_pregestational_type": "type_1",
+    "hba1c": [
+     8.0,
+     "%"
+    ],
+    "diabetes_any": true
+   },
+   "attendus": [
+    "OB-DPG"
+   ]
+  },
+  {
+   "id": "V08-hgpo-26sa",
+   "titre": "HGPO pathologique à 26 SA",
+   "resume": "26 SA, HGPO 75 g : à jeun 0,95 g/L, 1 h 1,50 g/L, 2 h 1,20 g/L.",
+   "observations": {
+    "pregnant": true,
+    "ga_days": "26+0",
+    "ogtt_75g_ga_completed_weeks": 26,
+    "ogtt_75g_fasting": [
+     0.95,
+     "g/L"
+    ],
+    "ogtt_75g_1h": [
+     1.5,
+     "g/L"
+    ],
+    "ogtt_75g_2h": [
+     1.2,
+     "g/L"
+    ]
+   },
+   "attendus": [
+    "OB-DG"
+   ]
+  },
+  {
+   "id": "V09-travail-stagnation",
+   "titre": "Travail à terme : stagnation, péridurale demandée, RCF suspect",
+   "resume": "Primipare, 40+1 SA, premier stade du travail, dilatation 6 cm avec 1 cm de progression en 4 h, demande de péridurale, RCF : base 150 bpm, variabilité blanche, décélérations ambre, 4 contractions par 10 min.",
+   "observations": {
+    "pregnant": true,
+    "ga_days": "40+1",
+    "parity": 0,
+    "labour_first_stage": true,
+    "cervical_dilatation_cm": [
+     6,
+     "cm"
+    ],
+    "dilatation_gain_4h_cm": [
+     1,
+     "cm"
+    ],
+    "labour_analgesia_requested": "peridurale",
+    "fhr_baseline_bpm": [
+     150,
+     "bpm"
+    ],
+    "fhr_baseline_rise_20": false,
+    "ctg_variability_category": "blanc",
+    "ctg_deceleration_category": "ambre",
+    "contractions_per_10min": [
+     4,
+     "/10 min"
+    ],
+    "uterine_hypertonus": false,
+    "second_stage_active": false
+   },
+   "attendus": [
+    "OB-T1",
+    "OB-ANALG",
+    "OB-RCF-CTG"
+   ]
+  },
+  {
+   "id": "V10-deuxieme-stade-ventouse",
+   "titre": "Deuxième stade prolongé chez une nullipare, ventouse envisagée",
+   "resume": "Nullipare, 40+3 SA, sous péridurale, 2 h 30 d'efforts expulsifs, extraction par ventouse envisagée.",
+   "observations": {
+    "pregnant": true,
+    "ga_days": "40+3",
+    "parity": 0,
+    "second_stage_active": true,
+    "active_pushing_hours": [
+     2.5,
+     "hours"
+    ],
+    "epidural_in_place": true,
+    "instrumental_vaginal_birth": true
+   },
+   "attendus": [
+    "OB-T2-DUREE",
+    "OB-EXTR",
+    "OB-PER-INSTR"
+   ]
+  },
+  {
+   "id": "V11-hpp",
+   "titre": "Hémorragie du post-partum 1 200 mL après accouchement vaginal",
+   "resume": "Accouchement vaginal il y a 30 min, délivrance dirigée, placenta expulsé, pertes estimées à 1 200 mL, saignement en cours.",
+   "observations": {
+    "pregnant": false,
+    "postpartum": true,
+    "vaginal_birth_current": true,
+    "postpartum_haemorrhage": true,
+    "postpartum_blood_loss_ml": [
+     1200,
+     "mL"
+    ],
+    "third_stage_management": "active",
+    "placenta_delivered": true,
+    "excessive_bleeding_now": true
+   },
+   "attendus": [
+    "OB-HPP"
+   ]
+  },
+  {
+   "id": "V12-endometrite-pp",
+   "titre": "Fièvre à J5 du post-partum",
+   "resume": "J5 d'une césarienne, température 38,6 °C, douleur utérine provoquée, lochies fétides.",
+   "observations": {
+    "pregnant": false,
+    "postpartum": true,
+    "temperature_c": [
+     38.6,
+     "°C"
+    ],
+    "uterine_tenderness": true,
+    "foul_lochia": true,
+    "fever": true
+   },
+   "attendus": [
+    "OB-ENDOM-PP"
+   ]
+  },
+  {
+   "id": "V13-depression-pp",
+   "titre": "Dépistage positif de dépression à 6 semaines du post-partum",
+   "resume": "Consultation à 6 semaines du post-partum, questions de Whooley positives.",
+   "observations": {
+    "pregnant": false,
+    "postpartum": true,
+    "whooley_positive": true,
+    "postnatal_review_6_8_weeks": true
+   },
+   "attendus": [
+    "OB-PSY"
+   ]
+  },
+  {
+   "id": "V14-suspicion-geu",
+   "titre": "Douleur et saignement à 6 SA, test de grossesse positif",
+   "resume": "Test de grossesse positif, aménorrhée de 6 semaines, douleur pelvienne et saignement, hémodynamique stable, pas de sac intra-utérin visible.",
+   "observations": {
+    "pregnant": true,
+    "pregnancy_test_positive": true,
+    "amenorrhoea_or_missed_period": true,
+    "abdominal_or_pelvic_pain": true,
+    "vaginal_bleeding": true,
+    "haemodynamically_unstable": false,
+    "early_pregnancy_consultation": true,
+    "pain_and_abdominal_tenderness": true,
+    "pelvic_tenderness": true,
+    "significant_pain_or_bleeding_concern": true
+   },
+   "attendus": [
+    "OB-GEU",
+    "OB-GDG-HEMO"
+   ]
+  },
+  {
+   "id": "V15-ivg-7sa",
+   "titre": "IVG médicamenteuse à 7 SA",
+   "resume": "Demande d'IVG, 7+0 SA, méthode médicamenteuse choisie.",
+   "observations": {
+    "pregnant": true,
+    "ga_days": "7+0",
+    "abortion_method": "medicamenteuse"
+   },
+   "attendus": [
+    "GY-IVG"
+   ]
+  },
+  {
+   "id": "V16-regles-abondantes-myome",
+   "titre": "Règles abondantes avec myome de 4 cm",
+   "resume": "Femme de 38 ans, règles abondantes, myome interstitiel de 4 cm, souhait de grossesse ultérieure.",
+   "observations": {
+    "pregnant": false,
+    "age_years": 38,
+    "heavy_menstrual_bleeding": true,
+    "hmb_finding": "myome_3cm_ou_plus",
+    "uterus_preservation_wished": true,
+    "wishes_to_conceive": true
+   },
+   "attendus": [
+    "GY-SUA"
+   ]
+  },
+  {
+   "id": "V17-menopause-thm-atcd-tvp",
+   "titre": "Ménopause symptomatique, THM souhaité, antécédent de TVP",
+   "resume": "Femme de 53 ans ménopausée, bouffées de chaleur, souhaite un THM, utérus en place, antécédent de thrombose veineuse profonde.",
+   "observations": {
+    "pregnant": false,
+    "age_years": 53,
+    "menopause_context": true,
+    "postmenopausal": true,
+    "menopausal_symptoms": true,
+    "hrt_wished": true,
+    "total_hysterectomy": false,
+    "vte_increased_risk": true
+   },
+   "attendus": [
+    "GY-THM"
+   ]
+  },
+  {
+   "id": "V18-saignement-thm",
+   "titre": "Saignement non programmé sous THM continu combiné, endomètre 6 mm",
+   "resume": "Femme de 57 ans sous THM continu combiné depuis 2 ans, saignement non programmé, endomètre à 6 mm.",
+   "observations": {
+    "pregnant": false,
+    "age_years": 57,
+    "menopause_context": true,
+    "systemic_hrt_current": true,
+    "systemic_hrt_months": 24,
+    "months_since_hrt_change": 12,
+    "total_hysterectomy": false,
+    "unscheduled_vaginal_bleeding": true,
+    "mht_regimen": "continu_combine",
+    "endometrial_thickness_mm": [
+     6,
+     "mm"
+    ]
+   },
+   "attendus": [
+    "GY-THM-SAIGN",
+    "GY-THM-ECHO"
+   ]
+  },
+  {
+   "id": "V19-hpv-positif",
+   "titre": "Test HPV positif à 35 ans, cytologie réflexe ASC-US",
+   "resume": "Femme de 35 ans, dépistage du col : test HPV positif, cytologie réflexe ASC-US.",
+   "observations": {
+    "pregnant": false,
+    "age_years": 35,
+    "cervical_screening_context": true,
+    "hpv_test_positive": true,
+    "reflex_cytology_result": "ASC-US ou anomalie plus sévère"
+   },
+   "attendus": [
+    "ON-CCU"
+   ]
+  },
+  {
+   "id": "V20-contraception-migraine-aura",
+   "titre": "Demande de pilule combinée chez une femme migraineuse avec aura",
+   "resume": "Femme de 22 ans, migraine avec aura, demande une pilule œstroprogestative.",
+   "observations": {
+    "pregnant": false,
+    "age_years": 22,
+    "contraception_context": true,
+    "hormonal_contraception_initiation": true,
+    "mec_conditions": [
+     "migraine_aura"
+    ]
+   },
+   "attendus": [
+    "GY-CONTRA"
+   ]
+  },
+  {
+   "id": "V21-cystite-simple",
+   "titre": "Cystite simple chez une femme de 30 ans",
+   "resume": "Femme de 30 ans non enceinte, brûlures mictionnelles et pollakiurie, sans facteur de risque de complication.",
+   "observations": {
+    "pregnant": false,
+    "age_years": 30,
+    "cystitis_suspected": true,
+    "cystitis_complication_risk": false,
+    "dysuria": true
+   },
+   "attendus": [
+    "GY-CYST"
+   ]
+  },
+  {
+   "id": "V22-igh",
+   "titre": "Infection génitale haute probable",
+   "resume": "Femme de 24 ans, douleur pelvienne, douleur à la mobilisation utérine, fièvre 38,4 °C, sans signe de gravité.",
+   "observations": {
+    "pregnant": false,
+    "age_years": 24,
+    "igh_suspected": true,
+    "igh_clinically_probable": true,
+    "cervical_motion_tenderness": true,
+    "fever": true,
+    "igh_severity_signs": false,
+    "igh_complicated": false,
+    "abdominal_or_pelvic_pain": true,
+    "adnexal_tenderness": true,
+    "pregnancy_test_positive": false
+   },
+   "attendus": [
+    "GY-IGH"
+   ]
+  },
+  {
+   "id": "V23-infertilite-couple",
+   "titre": "Infertilité depuis 18 mois, femme de 37 ans, oligospermie",
+   "resume": "Couple, femme de 37 ans, 18 mois sans grossesse, cycles réguliers, spermogramme : concentration 3 M/mL.",
+   "observations": {
+    "pregnant": false,
+    "fertility_concern": true,
+    "age_years": 37,
+    "ttc_duration_years": [
+     1.5,
+     "years"
+    ],
+    "infertility_known_cause": false,
+    "irregular_cycles": false,
+    "pelvic_comorbidity_known": false,
+    "semen_analysis_done": true,
+    "azoospermia": false,
+    "sperm_concentration_m_ml": [
+     3,
+     "M/mL"
+    ]
+   },
+   "attendus": [
+    "PM-INF-ORIENT",
+    "PM-INF-FEMME",
+    "PM-INF-SPERME"
+   ]
+  },
+  {
+   "id": "V24-sopk-infertilite",
+   "titre": "SOPK avec infertilité anovulatoire et hirsutisme",
+   "resume": "Femme de 29 ans, SOPK diagnostiqué, IMC 31, hirsutisme, infertilité par anovulation, pas encore d'induction.",
+   "observations": {
+    "pregnant": false,
+    "age_years": 29,
+    "pcos_diagnosed": true,
+    "bmi": 31,
+    "hirsutism": true,
+    "pcos_anovulatory_infertility": true,
+    "oral_ovulation_induction_failed": false
+   },
+   "attendus": [
+    "GY-SOPK",
+    "PM-SOPK-OVU"
+   ]
+  },
+  {
+   "id": "V25-endometriose-desir",
+   "titre": "Endométriose stade I-II, désir de grossesse, imagerie de première intention",
+   "resume": "Femme de 31 ans, endométriose confirmée stade rASRM I-II, douleurs, désir de grossesse, échographie endovaginale de première intention.",
+   "observations": {
+    "pregnant": false,
+    "age_years": 31,
+    "endometriosis_confirmed": true,
+    "endometriosis_associated_pain": true,
+    "wishes_to_conceive": true,
+    "endometriosis_rasrm_stage": "I-II",
+    "endometriosis_imaging_stage": "premiere_intention"
+   },
+   "attendus": [
+    "GY-ENDO",
+    "PM-ENDO-FERT"
+   ]
+  },
+  {
+   "id": "V26-cancer-col-ib1",
+   "titre": "Cancer du col IB1 à bas risque, sans emboles, désir de fertilité",
+   "resume": "Femme de 30 ans, cancer du col IB1 à bas risque, sans emboles, souhaite préserver sa fertilité.",
+   "observations": {
+    "pregnant": false,
+    "age_years": 30,
+    "cervical_cancer_figo_stage": "IB1",
+    "cervical_cancer_low_risk_ib1": true,
+    "cervical_cancer_lvsi": false,
+    "fertility_sparing_wished": true
+   },
+   "attendus": [
+    "ON-COL-001",
+    "ON-COL-FERT"
+   ]
+  },
+  {
+   "id": "V27-jumeaux-ttts",
+   "titre": "Grossesse gémellaire monochoriale biamniotique, STT stade II à 20 SA",
+   "resume": "20+0 SA, jumeaux monochoriaux biamniotiques, syndrome transfuseur-transfusé stade II de Quintero.",
+   "observations": {
+    "pregnant": true,
+    "ga_days": "20+0",
+    "twin_pregnancy": true,
+    "multiple_pregnancy": true,
+    "twin_chorionicity": "monochoriale_biamniotique",
+    "ttts_quintero_stage": "II"
+   },
+   "attendus": [
+    "OB-GEM"
+   ]
+  },
+  {
+   "id": "V28-agression-sexuelle",
+   "titre": "Agression sexuelle il y a 24 h",
+   "resume": "Femme de 26 ans, agression sexuelle il y a 24 heures, non enceinte.",
+   "observations": {
+    "pregnant": false,
+    "age_years": 26,
+    "sexual_assault": true,
+    "hours_since_unprotected_sex": 24
+   },
+   "attendus": [
+    "GY-AGRSEX",
+    "GY-CU"
+   ]
+  },
+  {
+   "id": "V29-adolescente",
+   "titre": "Adolescente de 14 ans, première consultation, non vaccinée HPV",
+   "resume": "Adolescente de 14 ans, première consultation de santé reproductive, vaccination HPV non faite.",
+   "observations": {
+    "pregnant": false,
+    "age_years": 14,
+    "adolescent": true,
+    "adolescent_reproductive_visit": true,
+    "hpv_vaccinated": false
+   },
+   "attendus": [
+    "GY-ADO",
+    "GY-HPV-VAC"
+   ]
+  },
+  {
+   "id": "V30-valve-mecanique-avk",
+   "titre": "Valve mécanique sous AVK à 10 SA",
+   "resume": "Femme porteuse d'une valve mécanique, sous antivitamine K, 10+0 SA, cardiopathie classée mWHO III.",
+   "observations": {
+    "pregnant": true,
+    "ga_days": "10+0",
+    "mechanical_heart_valve": true,
+    "anticoagulant_current": "avk",
+    "mwho_class": "III"
+   },
+   "attendus": [
+    "OB-CARDIO-VALVE",
+    "OB-CARDIO-MWHO"
+   ]
+  }
+ ]
+}

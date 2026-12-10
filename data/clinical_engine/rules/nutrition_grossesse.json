@@ -1,0 +1,213 @@
+{
+  "_comment": "Règles de nutrition et d'activité physique pendant la grossesse (OMS 2016, ACOG) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "OB-NUTR-001",
+      "version": "1.0.0",
+      "title": "Grossesse : alimentation équilibrée et activité physique, supplémentation en fer et acide folique, calcium si apport faible, réduction de la caféine au-delà de 300 mg/jour ; pas de supplémentation systématique en multivitamines, vitamines B6, C, D ou E (OMS 2016, ACOG 2020)",
+      "domain": "obstetrique",
+      "subdomain": "nutrition",
+      "pathology_ids": [
+        "OB-04"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "nutrition_counselling",
+        "caffeine_mg_day",
+        "low_dietary_calcium_intake"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 20,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "any": [
+          {
+            "all": [
+              {
+                "var": "nutrition_counselling",
+                "op": "known"
+              },
+              {
+                "var": "nutrition_counselling",
+                "op": "is_true"
+              }
+            ]
+          },
+          {
+            "var": "caffeine_mg_day",
+            "op": "known"
+          },
+          {
+            "all": [
+              {
+                "var": "low_dietary_calcium_intake",
+                "op": "known"
+              },
+              {
+                "var": "low_dietary_calcium_intake",
+                "op": "is_true"
+              }
+            ]
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant"
+      ],
+      "optional_variables": [
+        "caffeine_mg_day",
+        "low_dietary_calcium_intake"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Grossesse : conseils d'alimentation équilibrée et d'activité physique pour limiter la prise de poids ; activité physique aérobie et de renforcement encouragée en l'absence de contre-indication (évaluation clinique préalable), pas de repos prescrit systématiquement ; supplémentation quotidienne en fer et acide folique ; pas de multivitamines, ni de vitamine B6, C, D ou E en supplémentation systématique ; exercice régulier contre les lombalgies.",
+        "quote_refs": [
+          "WHO-ANC-2016-A.1.1",
+          "ACOG-CO-804-2020-R01",
+          "ACOG-CO-804-2020-R02",
+          "ACOG-CO-804-2020-R03",
+          "ACOG-CO-804-2020-R04",
+          "WHO-ANC-2016-A.2.1",
+          "WHO-ANC-2016-A.6",
+          "WHO-ANC-2016-A.7",
+          "WHO-ANC-2016-A.8",
+          "WHO-ANC-2016-A.9",
+          "WHO-ANC-2016-D.4"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "WHO-ANC-2016-A.1.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-804-2020-R01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-804-2020-R02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-804-2020-R03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-804-2020-R04",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-ANC-2016-A.2.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-ANC-2016-A.6",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-ANC-2016-A.7",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-ANC-2016-A.8",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-ANC-2016-A.9",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-ANC-2016-D.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-ANC-2016-A.10",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-ANC-2016-A.3",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": "L'OMS recommande une supplémentation systématique en fer et acide folique et ne recommande pas la vitamine D ; les pratiques françaises (supplémentation en fer selon l'hémogramme, vitamine D) ne sont pas dans la base.",
+      "interpretation_notes": "Caféine en mg par jour ; seuil strict (« more than 300 mg »).",
+      "limitations": "OMS 2016 (soins prénatals, contextes à ressources variées) et ACOG CO 804 ; en France, la supplémentation systématique en fer et la position sur la vitamine D relèvent des recommandations nationales, absentes de la base ; posologies dans le registre.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "caféine 400",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "caffeine_mg_day",
+              "value": 400
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "caffeine_mg_day",
+                "op": "known"
+              },
+              {
+                "var": "caffeine_mg_day",
+                "op": ">",
+                "value": 300,
+                "unit": "mg/day",
+                "anchor": "more than 300 mg per day"
+              }
+            ]
+          },
+          "message": "Caféine > 300 mg/jour : réduire la consommation (risque de perte de grossesse et de petit poids de naissance).",
+          "quote_refs": [
+            "WHO-ANC-2016-A.10"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "low_dietary_calcium_intake",
+                "op": "known"
+              },
+              {
+                "var": "low_dietary_calcium_intake",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Apport calcique faible : supplémentation calcique quotidienne pour réduire le risque de prééclampsie.",
+          "quote_refs": [
+            "WHO-ANC-2016-A.3"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "7ec75dfe7254bbc07e423ed25e3505528cd1b82b4b71d3f3ace2a3e5c5fe7016",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 61 à 64 et leurs posologies)"
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "_comment": "Règle de l'imagerie de l'endométriose (HAS-CNGOF 2025) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "GY-ENDO-IMG-001",
+      "version": "1.0.0",
+      "title": "Imagerie de l'endométriose : échographie endovaginale en première intention ; IRM pelvienne en deuxième intention si échographie négative ou douteuse après échec du traitement médical, et dans le bilan préopératoire ; écho-endoscopie rectale en troisième intention ; entéro-IRM plutôt que coloscanner (HAS-CNGOF 2025)",
+      "domain": "gynecologie",
+      "subdomain": "endométriose",
+      "pathology_ids": [
+        "EC-08",
+        "GY-16"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "endometriosis_imaging_stage"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 35,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "endometriosis_imaging_stage",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "endometriosis_imaging_stage"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Examen d'imagerie : information détaillée, consentement oral recueilli avant et pendant l'examen et retirable à tout moment, déshabillage limité, respect de la dignité, résultats expliqués ; vigilance sur les violences sexuelles ; échographie normale : ne pas conclure à l'absence d'endométriose superficielle ; doppler couleur pour l'endométriome ; IRM selon O-RADS si doute sur une masse annexielle ; recherche d'hydrosalpinx, d'atteinte urinaire (dilatation pyélocalicielle) et d'adénomyose ; compte rendu standardisé.",
+        "quote_refs": [
+          "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S012",
+          "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S013",
+          "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S015",
+          "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S017",
+          "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S007",
+          "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S019",
+          "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S011",
+          "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S031",
+          "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S032",
+          "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S033",
+          "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S034",
+          "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S045",
+          "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S046",
+          "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S047"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S012",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S013",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S015",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S017",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S007",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S019",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S011",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S031",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S032",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S033",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S034",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S045",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S046",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S047",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S001",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S002",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S024",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S030",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S029",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S003",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S049",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S050",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S051",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S054",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S004",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S072",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S006",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S005",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Étape saisie par le médecin ; complète GY-ENDO-BILAN-001 (ESHRE).",
+      "limitations": "RPC HAS-CNGOF 2025 (imagerie de l'endométriose) ; les protocoles techniques d'IRM sont dans la source ; aucune dose.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "première intention",
+          "observations": [
+            {
+              "var": "endometriosis_imaging_stage",
+              "value": "premiere_intention"
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "endometriosis_imaging_stage",
+            "op": "in",
+            "values": [
+              "premiere_intention"
+            ]
+          },
+          "message": "Première intention : échographie endovaginale par un praticien formé (analyse compartimentale, reins) ; elle n'élimine pas une atteinte des ligaments utérosacrés, des paramètres ou extra-pelvienne, ni une endométriose superficielle ; échographie 3D non systématique.",
+          "quote_refs": [
+            "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S001",
+            "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S002",
+            "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S024",
+            "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S030",
+            "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S029"
+          ]
+        },
+        {
+          "when": {
+            "var": "endometriosis_imaging_stage",
+            "op": "in",
+            "values": [
+              "echo_negative_echec_traitement"
+            ]
+          },
+          "message": "Échographie négative ou douteuse après échec du traitement médical : IRM pelvienne en deuxième intention (aucune période du cycle imposée, jeûne de 3 à 6 heures, antipéristaltique, préparation rectale).",
+          "quote_refs": [
+            "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S003",
+            "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S049",
+            "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S050",
+            "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S051",
+            "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S054"
+          ]
+        },
+        {
+          "when": {
+            "var": "endometriosis_imaging_stage",
+            "op": "in",
+            "values": [
+              "bilan_preoperatoire"
+            ]
+          },
+          "message": "Bilan préopératoire : IRM pelvienne pour la cartographie, la planification et le risque de complications ; classification IRM (dPEI) pour la communication ; entéro-IRM plutôt que coloscanner.",
+          "quote_refs": [
+            "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S004",
+            "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S072",
+            "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S006"
+          ]
+        },
+        {
+          "when": {
+            "var": "endometriosis_imaging_stage",
+            "op": "in",
+            "values": [
+              "discordance_preoperatoire"
+            ]
+          },
+          "message": "Discordance entre échographie, IRM et clinique : écho-endoscopie rectale en troisième intention.",
+          "quote_refs": [
+            "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025-S005"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "e97c96a26532c31fe81a81589104ac6c2d34f39e2b79d80bb6072a87e0c6313e",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 96 à 98)"
+    }
+  ]
+}

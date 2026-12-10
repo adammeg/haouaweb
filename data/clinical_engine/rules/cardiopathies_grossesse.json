@@ -1,0 +1,772 @@
+{
+  "_comment": "Règles des cardiopathies et de la grossesse (ESC 2025) ; mêmes principes (ancrage, signature).",
+  "rules": [
+    {
+      "rule_id": "OB-CARDIO-MWHO-001",
+      "version": "1.0.0",
+      "title": "Cardiopathie et projet de grossesse ou grossesse : risque selon la classe mWHO 2.0 ; équipe « cœur et grossesse » dès la classe II-III ; classe IV : risque très élevé, interruption discutée ; contraception adaptée (ESC 2025)",
+      "domain": "obstetrique",
+      "subdomain": "cardiopathies",
+      "pathology_ids": [
+        "OB-25"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "mwho_class"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 60,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "mwho_class",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "mwho_class"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Cardiopathie : évaluation du risque par la classification mWHO 2.0 ; échocardiographie en première intention devant tout signe nouveau ; accouchement par voie vaginale dans la plupart des cas, pas de déclenchement systématique avant 39 SA si la cardiopathie est stable ; radiations limitées au minimum ; IEC, ARA2, ARNI, antialdostérones, ivabradine et inhibiteurs de SGLT2 contre-indiqués pendant la grossesse.",
+        "quote_refs": [
+          "ESC-CVD-PREG-2025-RT01-01",
+          "ESC-CVD-PREG-2025-RT02-01",
+          "ESC-CVD-PREG-2025-RT03-01",
+          "ESC-CVD-PREG-2025-RT03-03",
+          "ESC-CVD-PREG-2025-RT02-03",
+          "ESC-CVD-PREG-2025-RT20-06"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ESC-CVD-PREG-2025-RT01-01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT02-01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT03-01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT03-03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT02-03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT20-06",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT01-02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT01-03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT01-04",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Classe saisie par le médecin.",
+      "limitations": "ESC 2025 (maladies cardiovasculaires et grossesse) ; décision de l'équipe « cœur et grossesse » (Pregnancy Heart Team) ; le Réseau de périnatalité Occitanie 2025 est disponible dans la base en complément ; aucune dose dans les énoncés.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "classe III",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "mwho_class",
+              "value": "III"
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "mwho_class",
+            "op": "in",
+            "values": [
+              "IV"
+            ]
+          },
+          "message": "Classe IV : risque très élevé de mortalité ou de morbidité maternelle et de risque fœtal, discussion par l'équipe « cœur et grossesse » avec décision partagée sur l'interruption de grossesse et soutien psychologique.",
+          "quote_refs": [
+            "ESC-CVD-PREG-2025-RT01-02"
+          ]
+        },
+        {
+          "when": {
+            "var": "mwho_class",
+            "op": "in",
+            "values": [
+              "II-III",
+              "III"
+            ]
+          },
+          "message": "Classes II-III et III : évaluation et prise en charge par l'équipe « cœur et grossesse » avant, pendant et après la grossesse ; contraception individualisée (y compris d'urgence).",
+          "quote_refs": [
+            "ESC-CVD-PREG-2025-RT01-03",
+            "ESC-CVD-PREG-2025-RT01-04"
+          ]
+        },
+        {
+          "when": {
+            "var": "mwho_class",
+            "op": "in",
+            "values": [
+              "II"
+            ]
+          },
+          "message": "Classe II : conseil individualisé sur la contraception (y compris d'urgence).",
+          "quote_refs": [
+            "ESC-CVD-PREG-2025-RT01-04"
+          ]
+        },
+        {
+          "when": {
+            "var": "mwho_class",
+            "op": "in",
+            "values": [
+              "I"
+            ]
+          },
+          "message": "Classe I : risque faible ; suivi selon la cardiopathie.",
+          "quote_refs": [
+            "ESC-CVD-PREG-2025-RT01-01"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "bade6640b552e3dfadedb96be7f0bc3deba9963c24d2a9b8c10fef3610d52082",
+      "review_note": "Validé en conversation le 09/12/2026 (« Oui, je valide », lots 35 à 38)"
+    },
+    {
+      "rule_id": "OB-CARDIO-VALVE-001",
+      "version": "1.0.0",
+      "title": "Valve cardiaque mécanique et grossesse : plan d'anticoagulation écrit, équipe « cœur et grossesse », INR chaque semaine ou au moins toutes les 2 semaines sous AVK, anti-Xa sous HBPM ; relais par HBPM ou HNF à 36 SA ; césarienne si travail sous AVK (ESC 2025)",
+      "domain": "obstetrique",
+      "subdomain": "cardiopathies",
+      "pathology_ids": [
+        "OB-25"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "mechanical_heart_valve",
+        "anticoagulant_current"
+      ],
+      "kind": "alert",
+      "severity": "high",
+      "priority": 70,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "mechanical_heart_valve",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "mechanical_heart_valve"
+      ],
+      "optional_variables": [
+        "anticoagulant_current"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "alert",
+        "message": "Valve mécanique : plan d'anticoagulation écrit avant la grossesse ou dès sa découverte (poursuite des AVK ou relais par HBPM curative au premier trimestre), suivi par l'équipe « cœur et grossesse » ; arrêt des AVK et relais par HBPM curative ou HNF IV à la 36e semaine ou 2 semaines avant la naissance programmée ; naissance planifiée pour une anticoagulation péripartum sûre ; travail sous AVK ou moins de 2 semaines après leur arrêt : césarienne ; reprise des anticoagulants oraux 7 à 14 jours après l'accouchement ; projet de remplacement valvulaire chez une jeune femme : bioprothèse de préférence.",
+        "quote_refs": [
+          "ESC-CVD-PREG-2025-RT19-03",
+          "ESC-CVD-PREG-2025-RT19-04",
+          "ESC-CVD-PREG-2025-RT03-05",
+          "ESC-CVD-PREG-2025-RT03-04",
+          "ESC-CVD-PREG-2025-RT03-08",
+          "ESC-CVD-PREG-2025-RT03-10",
+          "ESC-CVD-PREG-2025-RT19-01"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ESC-CVD-PREG-2025-RT19-03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT19-04",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT03-05",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT03-04",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT03-08",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT03-10",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT19-01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT19-05",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT19-07",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT19-06",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT19-09",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT19-08",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT03-11",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT03-06",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT03-07",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Anticoagulation saisie par le médecin.",
+      "limitations": "ESC 2025 (maladies cardiovasculaires et grossesse) ; décision de l'équipe « cœur et grossesse » (Pregnancy Heart Team) ; le Réseau de périnatalité Occitanie 2025 est disponible dans la base en complément ; aucune dose dans les énoncés.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "AVK",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "mechanical_heart_valve",
+              "value": true
+            },
+            {
+              "var": "anticoagulant_current",
+              "value": "avk"
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "anticoagulant_current",
+            "op": "in",
+            "values": [
+              "avk"
+            ]
+          },
+          "message": "Sous AVK : INR chaque semaine ou au moins toutes les 2 semaines ; poursuite des AVK aux 2e et 3e trimestres jusqu'à 36 SA à envisager si le risque thrombotique est élevé.",
+          "quote_refs": [
+            "ESC-CVD-PREG-2025-RT19-05",
+            "ESC-CVD-PREG-2025-RT19-07"
+          ]
+        },
+        {
+          "when": {
+            "var": "anticoagulant_current",
+            "op": "in",
+            "values": [
+              "hbpm_curative"
+            ]
+          },
+          "message": "Sous HBPM curative : pic d'anti-Xa avec cible individualisée ; pas d'HBPM sans dosage d'anti-Xa ; naissance programmée vers 39 SA ; risque faible : anesthésie neuraxiale et accouchement 24 h après la dernière dose ; risque élevé : relais par HNF IV au moins 36 h avant, arrêt 4 à 6 h avant la naissance, TCA normal avant l'anesthésie locorégionale.",
+          "quote_refs": [
+            "ESC-CVD-PREG-2025-RT19-06",
+            "ESC-CVD-PREG-2025-RT19-09",
+            "ESC-CVD-PREG-2025-RT19-08",
+            "ESC-CVD-PREG-2025-RT03-11",
+            "ESC-CVD-PREG-2025-RT03-06",
+            "ESC-CVD-PREG-2025-RT03-07"
+          ]
+        },
+        {
+          "when": {
+            "var": "anticoagulant_current",
+            "op": "in",
+            "values": [
+              "hnf_iv"
+            ]
+          },
+          "message": "Sous HNF IV : arrêt de la perfusion 4 à 6 h avant la naissance prévue ; TCA normal avant l'anesthésie locorégionale.",
+          "quote_refs": [
+            "ESC-CVD-PREG-2025-RT03-07"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "1a3156ac251bacee6e972fd1f8d55bbf451cdd8425a8ac774f1261dfd81c0d6d",
+      "review_note": "Validé en conversation le 09/12/2026 (« Oui, je valide », lots 35 à 38)"
+    },
+    {
+      "rule_id": "OB-CARDIO-AORTE-001",
+      "version": "1.0.0",
+      "title": "Aortopathie et grossesse : voie vaginale si aorte < 40 mm ; 40-45 mm, voie vaginale avec péridurale et deuxième stade raccourci (césarienne possible) ; ≥ 45 mm ou dissection, césarienne ; pas d'ergométrine (ESC 2025)",
+      "domain": "obstetrique",
+      "subdomain": "cardiopathies",
+      "pathology_ids": [
+        "OB-25"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "aortopathy",
+        "aortic_diameter_mm"
+      ],
+      "kind": "alert",
+      "severity": "high",
+      "priority": 60,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "aortopathy",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "aortopathy"
+      ],
+      "optional_variables": [
+        "aortic_diameter_mm",
+        "aortic_dissection"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "alert",
+        "message": "Aortopathie : antécédent de dissection ou de chirurgie aortique, conseil préconceptionnel par une équipe élargie ; imagerie : classes II et II-III, échographie une fois entre 20 et 30 SA et à 6 mois du post-partum ; classes III et IV, toutes les 4 à 12 semaines jusqu'à 6 mois du post-partum, dans un centre disposant de chirurgie cardiaque ; pas d'ergométrine après l'accouchement ; Ehlers-Danlos vasculaire : césarienne à 37 SA.",
+        "quote_refs": [
+          "ESC-CVD-PREG-2025-RT08-02",
+          "ESC-CVD-PREG-2025-RT08-06",
+          "ESC-CVD-PREG-2025-RT08-07",
+          "ESC-CVD-PREG-2025-RT08-13",
+          "ESC-CVD-PREG-2025-RT08-32",
+          "ESC-CVD-PREG-2025-RT08-27"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ESC-CVD-PREG-2025-RT08-02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT08-06",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT08-07",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT08-13",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT08-32",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT08-27",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT08-30",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT08-29",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT08-28",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT08-31",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT08-26",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Diamètre saisi en mm.",
+      "limitations": "ESC 2025 (maladies cardiovasculaires et grossesse) ; décision de l'équipe « cœur et grossesse » (Pregnancy Heart Team) ; le Réseau de périnatalité Occitanie 2025 est disponible dans la base en complément ; aucune dose dans les énoncés.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "aorte 42 mm",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "aortopathy",
+              "value": true
+            },
+            {
+              "var": "aortic_dissection",
+              "value": false
+            },
+            {
+              "var": "aortic_diameter_mm",
+              "value": 42
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "aortic_dissection",
+            "op": "is_true"
+          },
+          "message": "Dissection aortique (aiguë, subaiguë ou chronique) : césarienne à envisager.",
+          "quote_refs": [
+            "ESC-CVD-PREG-2025-RT08-30"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "aortic_diameter_mm",
+                "op": "known"
+              },
+              {
+                "var": "aortic_diameter_mm",
+                "op": ">=",
+                "value": 45,
+                "unit": "mm",
+                "anchor": "aorta ≥45 mm"
+              }
+            ]
+          },
+          "message": "Aorte ≥ 45 mm : césarienne à envisager.",
+          "quote_refs": [
+            "ESC-CVD-PREG-2025-RT08-29"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "aortic_diameter_mm",
+                "op": "known"
+              },
+              {
+                "var": "aortic_diameter_mm",
+                "op": ">=",
+                "value": 40,
+                "unit": "mm",
+                "anchor": "aorta 40–45 mm"
+              }
+            ]
+          },
+          "message": "Aorte de 40 à 45 mm : voie vaginale avec péridurale et deuxième stade raccourci à envisager ; césarienne possible.",
+          "quote_refs": [
+            "ESC-CVD-PREG-2025-RT08-28",
+            "ESC-CVD-PREG-2025-RT08-31"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "aortic_diameter_mm",
+                "op": "known"
+              },
+              {
+                "var": "aortic_diameter_mm",
+                "op": "<",
+                "value": 40,
+                "unit": "mm",
+                "anchor": "aorta <40 mm"
+              }
+            ]
+          },
+          "message": "Aorte < 40 mm : voie vaginale.",
+          "quote_refs": [
+            "ESC-CVD-PREG-2025-RT08-26"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "3cebea12b4093bc6cc06871bbda5d0966a1b63001bd4c2ffdfedd390e83322d2",
+      "review_note": "Validé en conversation le 09/12/2026 (« Oui, je valide », lots 35 à 38)"
+    },
+    {
+      "rule_id": "OB-CARDIO-IC-001",
+      "version": "1.0.0",
+      "title": "Insuffisance cardiaque ou cardiomyopathie du péripartum : HBPM curative si FEVG < 35 % ou thrombus ; bêtabloquant cardiosélectif ; bromocriptine possible avec HBPM ; conseil sur la récidive et la contraception (ESC 2025)",
+      "domain": "obstetrique",
+      "subdomain": "cardiopathies",
+      "pathology_ids": [
+        "OB-25"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "peripartum_cardiomyopathy",
+        "lvef_pct"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 70,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "any": [
+          {
+            "var": "peripartum_cardiomyopathy",
+            "op": "is_true"
+          },
+          {
+            "all": [
+              {
+                "var": "lvef_pct",
+                "op": "known"
+              },
+              {
+                "var": "lvef_pct",
+                "op": "<",
+                "value": 35,
+                "unit": "%",
+                "anchor": "EF <35%"
+              }
+            ]
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [],
+      "optional_variables": [
+        "lvef_pct",
+        "peripartum_cardiomyopathy"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Insuffisance cardiaque à fraction d'éjection réduite : informer du risque d'aggravation ; bêtabloquants non sélectifs remplacés par un bêta-1 sélectif (métoprolol, bisoprolol) ; IEC, ARA2, ARNI, antialdostérones, ivabradine et inhibiteurs de SGLT2 contre-indiqués pendant la grossesse ; traitement optimisé après l'accouchement en tenant compte de l'allaitement ; choc cardiogénique : césarienne urgente dès la viabilité ; cardiomyopathie du péripartum : conseil sur la récidive et la contraception même après récupération, conseil génétique, traitement prolongé au moins 12 mois après récupération, bromocriptine possible associée à une HBPM au moins préventive.",
+        "quote_refs": [
+          "ESC-CVD-PREG-2025-RT20-01",
+          "ESC-CVD-PREG-2025-RT20-02",
+          "ESC-CVD-PREG-2025-RT20-06",
+          "ESC-CVD-PREG-2025-RT20-04",
+          "ESC-CVD-PREG-2025-RT20-08",
+          "ESC-CVD-PREG-2025-RT07-01",
+          "ESC-CVD-PREG-2025-RT07-03",
+          "ESC-CVD-PREG-2025-RT07-04",
+          "ESC-CVD-PREG-2025-RT07-05",
+          "ESC-CVD-PREG-2025-RT07-02"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ESC-CVD-PREG-2025-RT20-01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT20-02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT20-06",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT20-04",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT20-08",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT07-01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT07-03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT07-04",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT07-05",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT07-02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT20-03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT07-06",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "FEVG saisie en %.",
+      "limitations": "ESC 2025 (maladies cardiovasculaires et grossesse) ; décision de l'équipe « cœur et grossesse » (Pregnancy Heart Team) ; le Réseau de périnatalité Occitanie 2025 est disponible dans la base en complément ; aucune dose dans les énoncés.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "FEVG 30",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "peripartum_cardiomyopathy",
+              "value": false
+            },
+            {
+              "var": "lvef_pct",
+              "value": 30
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "lvef_pct",
+                "op": "known"
+              },
+              {
+                "var": "lvef_pct",
+                "op": "<",
+                "value": 35,
+                "unit": "%",
+                "anchor": "EF <35%"
+              }
+            ]
+          },
+          "message": "FEVG < 35 % (ou thrombus intracardiaque) : anticoagulation par HBPM à dose curative ; cardiomyopathie du péripartum avec FEVG < 35 % : défibrillateur portable à envisager.",
+          "quote_refs": [
+            "ESC-CVD-PREG-2025-RT20-03",
+            "ESC-CVD-PREG-2025-RT07-06"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "lvef_pct",
+                "op": "known"
+              },
+              {
+                "var": "lvef_pct",
+                "op": ">=",
+                "value": 35,
+                "unit": "%",
+                "anchor": "EF <35%"
+              }
+            ]
+          },
+          "message": "FEVG ≥ 35 % : HBPM au moins préventive à envisager si bromocriptine.",
+          "quote_refs": [
+            "ESC-CVD-PREG-2025-RT07-02"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "ec3b8bc8178c0c340e7be41a643693109c181de0b5c0d5021dc2af47e70bc42b",
+      "review_note": "Validé en conversation le 09/12/2026 (« Oui, je valide », lots 35 à 38)"
+    }
+  ]
+}

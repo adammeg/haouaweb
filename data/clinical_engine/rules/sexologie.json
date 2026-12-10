@@ -1,0 +1,205 @@
+{
+  "_comment": "Règle des dysfonctions sexuelles féminines (ACOG PB 213) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "GY-SEXDYS-001",
+      "version": "1.0.0",
+      "title": "Dysfonction sexuelle féminine : aborder la sexualité en consultation, examen clinique, pas de bilan biologique systématique, interventions psychologiques ; SGUM : œstrogènes vaginaux à faible dose ; troubles du désir : testostérone transdermique de courte durée après la ménopause ; douleur : rééducation du plancher pelvien (ACOG 2019)",
+      "domain": "gynecologie",
+      "subdomain": "sexologie",
+      "pathology_ids": [
+        "GY-30"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "sexual_dysfunction_type"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 30,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "sexual_dysfunction_type",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "sexual_dysfunction_type"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Dysfonction sexuelle : aborder la sexualité lors des consultations ; évaluation initiale longue avec anamnèse et examen complets ; pas de bilan biologique sauf cause médicale suspectée ; interventions psychologiques (TCC, pleine conscience, thérapie de couple) ; pas d'œstrogène ni de SERM si la cause n'est pas un hypo-œstrogénisme ; lubrifiants, hydratants, anesthésiques locaux pour la dyspareunie.",
+        "quote_refs": [
+          "ACOG-PB-213-2019-R14",
+          "ACOG-PB-213-2019-R15",
+          "ACOG-PB-213-2019-R16",
+          "ACOG-PB-213-2019-R05",
+          "ACOG-PB-213-2019-R11",
+          "ACOG-PB-213-2019-R19"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ACOG-PB-213-2019-R14",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-PB-213-2019-R15",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-PB-213-2019-R16",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-PB-213-2019-R05",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-PB-213-2019-R11",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-PB-213-2019-R19",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-PB-213-2019-R06",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-PB-213-2019-R01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-PB-213-2019-R02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-PB-213-2019-R03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-PB-213-2019-R10",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-PB-213-2019-R12",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-PB-213-2019-R07",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-PB-213-2019-R17",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-PB-213-2019-R08",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-PB-213-2019-R13",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-PB-213-2019-R04",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-PB-213-2019-R09",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-PB-213-2019-R18",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Type de dysfonction saisi par le médecin.",
+      "limitations": "ACOG PB 213 (2019) ; aucune RPC française dans la base ; aucune dose (la testostérone transdermique n'a pas de forme féminine dans de nombreux pays).",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "SGUM",
+          "observations": [
+            {
+              "var": "sexual_dysfunction_type",
+              "value": "dyspareunie_sgum"
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "sexual_dysfunction_type",
+            "op": "in",
+            "values": [
+              "dyspareunie_sgum"
+            ]
+          },
+          "message": "Dyspareunie liée au SGUM : examen avant tout traitement hormonal ; œstrogènes vaginaux à faible dose en première intention ; alternatives : THM systémique à faible dose (si bouffées de chaleur), ospémifène, prastérone intravaginale ; pas de laser CO2 vaginal hors recherche.",
+          "quote_refs": [
+            "ACOG-PB-213-2019-R06",
+            "ACOG-PB-213-2019-R01",
+            "ACOG-PB-213-2019-R02",
+            "ACOG-PB-213-2019-R03",
+            "ACOG-PB-213-2019-R10",
+            "ACOG-PB-213-2019-R12"
+          ]
+        },
+        {
+          "when": {
+            "var": "sexual_dysfunction_type",
+            "op": "in",
+            "values": [
+              "desir_excitation"
+            ]
+          },
+          "message": "Trouble du désir ou de l'excitation : après la ménopause, testostérone transdermique de courte durée possible (information, dosages initial et à 3-6 semaines, arrêt à 6 mois sans réponse) ; avant la ménopause, preuves insuffisantes pour la testostérone, flibansérine possible sans dépression (alcool) ; pas de DHEA systémique ni de sildénafil hors essai.",
+          "quote_refs": [
+            "ACOG-PB-213-2019-R07",
+            "ACOG-PB-213-2019-R17",
+            "ACOG-PB-213-2019-R08",
+            "ACOG-PB-213-2019-R13",
+            "ACOG-PB-213-2019-R04",
+            "ACOG-PB-213-2019-R09"
+          ]
+        },
+        {
+          "when": {
+            "var": "sexual_dysfunction_type",
+            "op": "in",
+            "values": [
+              "douleur_penetration"
+            ]
+          },
+          "message": "Douleur génito-pelvienne ou à la pénétration : rééducation du plancher pelvien ; lubrifiants et anesthésiques locaux.",
+          "quote_refs": [
+            "ACOG-PB-213-2019-R18",
+            "ACOG-PB-213-2019-R19"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "a9a85bdcdab6ca21a3f6eea7d3cc19bef5b1e0f0483ad7e46856dcf7645ab225",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 76 à 79 et leurs posologies)"
+    }
+  ]
+}

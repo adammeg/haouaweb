@@ -1,0 +1,745 @@
+{
+  "_comment": "Règles de la surveillance du rythme cardiaque fœtal pendant le travail (NICE NG229) ; mêmes principes (ancrage, signature).",
+  "rules": [
+    {
+      "rule_id": "OB-RCF-CTG-001",
+      "version": "1.0.0",
+      "title": "Enregistrement du RCF pendant le travail : classification NICE (normal, suspect, pathologique) à partir du rythme de base, de la variabilité, des décélérations et des contractions ; conduite selon la catégorie (NICE NG229)",
+      "domain": "obstetrique",
+      "subdomain": "surveillance fœtale",
+      "pathology_ids": [
+        "OB-64"
+      ],
+      "trigger": "travail",
+      "trigger_variables": [
+        "fhr_baseline_bpm",
+        "ctg_variability_category",
+        "ctg_deceleration_category",
+        "contractions_per_10min"
+      ],
+      "kind": "alert",
+      "severity": "high",
+      "priority": 75,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "fhr_baseline_bpm",
+            "op": "known"
+          },
+          {
+            "var": "contractions_per_10min",
+            "op": "known"
+          },
+          {
+            "var": "ctg_variability_category",
+            "op": "known"
+          },
+          {
+            "var": "ctg_deceleration_category",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "fhr_baseline_bpm",
+        "contractions_per_10min",
+        "ctg_variability_category",
+        "ctg_deceleration_category"
+      ],
+      "optional_variables": [
+        "fhr_baseline_rise_20",
+        "uterine_hypertonus",
+        "second_stage_active"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "alert",
+        "message": "Classification de l'enregistrement : à intégrer à l'évaluation horaire complète (facteurs de risque anténatals et pendant le travail, évolution dans le temps) ; distinguer le rythme fœtal du pouls maternel ; un rythme de base stable entre 110 et 160 avec une variabilité normale correspond à un faible risque d'acidose ; les accélérations sont rassurantes ; pas d'oxygène maternel ni d'amnio-infusion comme mesures de réanimation fœtale.",
+        "quote_refs": [
+          "NICE-NG229-2026-1.4.31",
+          "NICE-NG229-2026-1.4.32",
+          "NICE-NG229-2026-1.4.33",
+          "NICE-NG229-2026-1.4.12",
+          "NICE-NG229-2026-1.4.15",
+          "NICE-NG229-2026-1.4.18",
+          "NICE-NG229-2026-1.4.24",
+          "NICE-NG229-2026-1.4.37",
+          "NICE-NG229-2026-1.4.5",
+          "NICE-NG229-2026-1.4.4",
+          "NICE-NG229-2026-1.4.30",
+          "NICE-NG229-2026-1.5.12",
+          "NICE-NG229-2026-1.5.13"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG229-2026-1.4.31",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG229-2026-1.4.32",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG229-2026-1.4.33",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG229-2026-1.4.12",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG229-2026-1.4.15",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG229-2026-1.4.18",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG229-2026-1.4.24",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG229-2026-1.4.37",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG229-2026-1.4.5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG229-2026-1.4.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG229-2026-1.4.30",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG229-2026-1.5.12",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG229-2026-1.5.13",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG229-2026-1.5.7",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG229-2026-1.5.8",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG229-2026-1.5.11",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG229-2026-1.5.5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG229-2026-1.5.6",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG229-2026-1.6.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG229-2026-1.6.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG229-2026-1.5.4",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Rythme de base et contractions chiffrés ; variabilité et décélérations saisies en catégorie NICE par le médecin ; au deuxième stade actif, une augmentation de 20 bpm ou plus compte comme rouge (1.4.37).",
+      "limitations": "NICE NG229 (2026, surveillance fœtale pendant le travail) ; classification des enregistrements du travail seulement (pas des enregistrements anténatals) ; décision clinique d'ensemble ; aucune RPC française sur ce thème dans la base.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "normal",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "fhr_baseline_rise_20",
+              "value": false
+            },
+            {
+              "var": "contractions_per_10min",
+              "value": 3
+            },
+            {
+              "var": "uterine_hypertonus",
+              "value": false
+            },
+            {
+              "var": "second_stage_active",
+              "value": false
+            },
+            {
+              "var": "fhr_baseline_bpm",
+              "value": 140
+            },
+            {
+              "var": "ctg_variability_category",
+              "value": "blanc"
+            },
+            {
+              "var": "ctg_deceleration_category",
+              "value": "blanc"
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "any": [
+              {
+                "any": [
+                  {
+                    "var": "fhr_baseline_bpm",
+                    "op": "<",
+                    "value": 100,
+                    "unit": "bpm",
+                    "anchor": "below 100 beats a minute"
+                  },
+                  {
+                    "var": "fhr_baseline_bpm",
+                    "op": ">",
+                    "value": 160,
+                    "unit": "bpm",
+                    "anchor": "above 160"
+                  },
+                  {
+                    "all": [
+                      {
+                        "var": "second_stage_active",
+                        "op": "is_true"
+                      },
+                      {
+                        "var": "fhr_baseline_rise_20",
+                        "op": "is_true"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "var": "ctg_variability_category",
+                "op": "in",
+                "values": [
+                  "rouge"
+                ]
+              },
+              {
+                "var": "ctg_deceleration_category",
+                "op": "in",
+                "values": [
+                  "rouge"
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "any": [
+                      {
+                        "var": "fhr_baseline_bpm",
+                        "op": "between",
+                        "min": 100,
+                        "max": 109,
+                        "unit": "bpm",
+                        "anchor": "100 to 109 beats a minute"
+                      },
+                      {
+                        "var": "fhr_baseline_rise_20",
+                        "op": "is_true"
+                      }
+                    ]
+                  },
+                  {
+                    "any": [
+                      {
+                        "var": "contractions_per_10min",
+                        "op": ">=",
+                        "value": 5,
+                        "unit": "/10 min",
+                        "anchor": "5 or more contractions in 10 minutes"
+                      },
+                      {
+                        "var": "uterine_hypertonus",
+                        "op": "is_true"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "any": [
+                      {
+                        "var": "fhr_baseline_bpm",
+                        "op": "between",
+                        "min": 100,
+                        "max": 109,
+                        "unit": "bpm",
+                        "anchor": "100 to 109 beats a minute"
+                      },
+                      {
+                        "var": "fhr_baseline_rise_20",
+                        "op": "is_true"
+                      }
+                    ]
+                  },
+                  {
+                    "var": "ctg_variability_category",
+                    "op": "in",
+                    "values": [
+                      "ambre"
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "any": [
+                      {
+                        "var": "fhr_baseline_bpm",
+                        "op": "between",
+                        "min": 100,
+                        "max": 109,
+                        "unit": "bpm",
+                        "anchor": "100 to 109 beats a minute"
+                      },
+                      {
+                        "var": "fhr_baseline_rise_20",
+                        "op": "is_true"
+                      }
+                    ]
+                  },
+                  {
+                    "var": "ctg_deceleration_category",
+                    "op": "in",
+                    "values": [
+                      "ambre"
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "any": [
+                      {
+                        "var": "contractions_per_10min",
+                        "op": ">=",
+                        "value": 5,
+                        "unit": "/10 min",
+                        "anchor": "5 or more contractions in 10 minutes"
+                      },
+                      {
+                        "var": "uterine_hypertonus",
+                        "op": "is_true"
+                      }
+                    ]
+                  },
+                  {
+                    "var": "ctg_variability_category",
+                    "op": "in",
+                    "values": [
+                      "ambre"
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "any": [
+                      {
+                        "var": "contractions_per_10min",
+                        "op": ">=",
+                        "value": 5,
+                        "unit": "/10 min",
+                        "anchor": "5 or more contractions in 10 minutes"
+                      },
+                      {
+                        "var": "uterine_hypertonus",
+                        "op": "is_true"
+                      }
+                    ]
+                  },
+                  {
+                    "var": "ctg_deceleration_category",
+                    "op": "in",
+                    "values": [
+                      "ambre"
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "var": "ctg_variability_category",
+                    "op": "in",
+                    "values": [
+                      "ambre"
+                    ]
+                  },
+                  {
+                    "var": "ctg_deceleration_category",
+                    "op": "in",
+                    "values": [
+                      "ambre"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "message": "Enregistrement pathologique (un critère rouge, ou au moins deux critères ambre) : revue urgente par un obstétricien et une sage-femme senior ; éliminer un événement aigu (procidence, hématome rétroplacentaire, rupture utérine) ; mesures conservatrices selon la cause probable ; si l'enregistrement reste pathologique, envisager d'accélérer la naissance (seuil très bas si les facteurs de risque évoluent).",
+          "quote_refs": [
+            "NICE-NG229-2026-1.4.32",
+            "NICE-NG229-2026-1.5.7",
+            "NICE-NG229-2026-1.5.8",
+            "NICE-NG229-2026-1.5.11"
+          ]
+        },
+        {
+          "when": {
+            "any": [
+              {
+                "any": [
+                  {
+                    "var": "fhr_baseline_bpm",
+                    "op": "between",
+                    "min": 100,
+                    "max": 109,
+                    "unit": "bpm",
+                    "anchor": "100 to 109 beats a minute"
+                  },
+                  {
+                    "var": "fhr_baseline_rise_20",
+                    "op": "is_true"
+                  }
+                ]
+              },
+              {
+                "any": [
+                  {
+                    "var": "contractions_per_10min",
+                    "op": ">=",
+                    "value": 5,
+                    "unit": "/10 min",
+                    "anchor": "5 or more contractions in 10 minutes"
+                  },
+                  {
+                    "var": "uterine_hypertonus",
+                    "op": "is_true"
+                  }
+                ]
+              },
+              {
+                "var": "ctg_variability_category",
+                "op": "in",
+                "values": [
+                  "ambre"
+                ]
+              },
+              {
+                "var": "ctg_deceleration_category",
+                "op": "in",
+                "values": [
+                  "ambre"
+                ]
+              }
+            ]
+          },
+          "message": "Enregistrement suspect (un critère ambre) : évaluation complète du risque et constantes maternelles ; causes possibles et mesures conservatrices (position, hypotension, hyperstimulation) ; accélérations présentes : acidose peu probable ; facteurs de risque associés (stagnation, sepsis, méconium) : revue urgente ; stimulation digitale du scalp à envisager.",
+          "quote_refs": [
+            "NICE-NG229-2026-1.4.32",
+            "NICE-NG229-2026-1.5.5",
+            "NICE-NG229-2026-1.5.6",
+            "NICE-NG229-2026-1.5.11",
+            "NICE-NG229-2026-1.6.1",
+            "NICE-NG229-2026-1.6.2"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "all": [
+                  {
+                    "var": "fhr_baseline_bpm",
+                    "op": "between",
+                    "min": 110,
+                    "max": 160,
+                    "unit": "bpm",
+                    "anchor": "stable baseline of 110 to 160 beats a minute"
+                  },
+                  {
+                    "var": "fhr_baseline_rise_20",
+                    "op": "is_false"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "var": "contractions_per_10min",
+                    "op": "<",
+                    "value": 5,
+                    "unit": "/10 min",
+                    "anchor": "fewer than 5 contractions in 10 minutes"
+                  },
+                  {
+                    "var": "uterine_hypertonus",
+                    "op": "is_false"
+                  }
+                ]
+              },
+              {
+                "var": "ctg_variability_category",
+                "op": "in",
+                "values": [
+                  "blanc"
+                ]
+              },
+              {
+                "var": "ctg_deceleration_category",
+                "op": "in",
+                "values": [
+                  "blanc"
+                ]
+              }
+            ]
+          },
+          "message": "Enregistrement normal (quatre critères blancs) : poursuite de la surveillance et des soins habituels, évaluation complète au moins toutes les heures.",
+          "quote_refs": [
+            "NICE-NG229-2026-1.4.32",
+            "NICE-NG229-2026-1.5.4"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "3d1cc4d02f8e45fa035016375d97029e663bb7006baa0ecead44baaa91a80ebc",
+      "review_note": "Validé en conversation le 09/12/2026 (« Oui, je valide », lots 35 à 38)"
+    },
+    {
+      "rule_id": "OB-RCF-BRADY-001",
+      "version": "1.0.0",
+      "title": "Bradycardie aiguë ou décélération prolongée de 3 minutes ou plus : revue obstétricale urgente, naissance accélérée si événement aigu, préparation d'une naissance urgente (NICE NG229)",
+      "domain": "obstetrique",
+      "subdomain": "surveillance fœtale",
+      "pathology_ids": [
+        "OB-64"
+      ],
+      "trigger": "travail",
+      "trigger_variables": [
+        "prolonged_deceleration_3min"
+      ],
+      "kind": "alert",
+      "severity": "high",
+      "priority": 95,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "prolonged_deceleration_3min",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "prolonged_deceleration_3min"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "alert",
+        "message": "Bradycardie aiguë ou décélération prolongée unique de 3 minutes ou plus : revue obstétricale urgente ; événement aigu (procidence du cordon, hématome rétroplacentaire, rupture utérine) : accélérer la naissance ; mesures conservatrices selon la cause ; préparer une naissance urgente avec le pédiatre et l'anesthésiste ; noter l'heure de la demande de revue et de la décision.",
+        "quote_refs": [
+          "NICE-NG229-2026-1.5.9",
+          "NICE-NG229-2026-1.5.10"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG229-2026-1.5.9",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG229-2026-1.5.10",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Alerte non masquable.",
+      "limitations": "NICE NG229 (2026, surveillance fœtale pendant le travail) ; classification des enregistrements du travail seulement (pas des enregistrements anténatals) ; décision clinique d'ensemble ; aucune RPC française sur ce thème dans la base.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "décélération prolongée",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "prolonged_deceleration_3min",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "aa7307e62ac1a0fb43efc5863b55f4dffa5964e315f2c63dfd32df99192e260e",
+      "review_note": "Validé en conversation le 09/12/2026 (« Oui, je valide », lots 35 à 38)"
+    },
+    {
+      "rule_id": "OB-RCF-AI-001",
+      "version": "1.0.0",
+      "title": "Auscultation intermittente pendant le travail : toutes les 15 minutes au premier stade, toutes les 5 minutes au deuxième ; rythme augmenté de 20 bpm ou décélération entendue : auscultation plus fréquente, revue complète, enregistrement continu si l'inquiétude se confirme (NICE NG229)",
+      "domain": "obstetrique",
+      "subdomain": "surveillance fœtale",
+      "pathology_ids": [
+        "OB-64"
+      ],
+      "trigger": "travail",
+      "trigger_variables": [
+        "intermittent_auscultation_concern"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 60,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "intermittent_auscultation_concern",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "intermittent_auscultation_concern"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Inquiétude à l'auscultation intermittente : auscultation plus fréquente (par exemple après 3 contractions consécutives) et revue complète de la situation ; si l'inquiétude se confirme : appel à l'aide, enregistrement continu, transfert vers une prise en charge obstétricale ; retour à l'auscultation si l'enregistrement est normal après 20 minutes (sauf souhait de la femme). Rappel : auscultation d'au moins 1 minute après une contraction, au moins toutes les 15 minutes au premier stade établi et toutes les 5 minutes au deuxième stade, avec palpation du pouls maternel.",
+        "quote_refs": [
+          "NICE-NG229-2026-1.2.11",
+          "NICE-NG229-2026-1.2.12",
+          "NICE-NG229-2026-1.2.13",
+          "NICE-NG229-2026-1.2.9",
+          "NICE-NG229-2026-1.2.10"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG229-2026-1.2.11",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG229-2026-1.2.12",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG229-2026-1.2.13",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG229-2026-1.2.9",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG229-2026-1.2.10",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Rappel sans seuil évalué.",
+      "limitations": "NICE NG229 (2026, surveillance fœtale pendant le travail) ; classification des enregistrements du travail seulement (pas des enregistrements anténatals) ; décision clinique d'ensemble ; aucune RPC française sur ce thème dans la base.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "inquiétude",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "intermittent_auscultation_concern",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "7b8dc5e07892428babf8c22b8d489f37600ff56145cb2b87d96ad127dea86f0e",
+      "review_note": "Validé en conversation le 09/12/2026 (« Oui, je valide », lots 35 à 38)"
+    }
+  ]
+}

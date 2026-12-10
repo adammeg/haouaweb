@@ -1,0 +1,763 @@
+{
+  "_comment": "Règles des saignements utérins anormaux (NICE NG88, FIGO 2018) ; mêmes principes (ancrage, signature).",
+  "rules": [
+    {
+      "rule_id": "GY-SUA-BILAN-001",
+      "version": "1.0.0",
+      "title": "Règles abondantes : interrogatoire, numération ; pas de dosages hormonaux ; hystéroscopie ou échographie selon l'orientation ; pas de biopsie d'endomètre à l'aveugle (NICE NG88, FIGO)",
+      "domain": "gynecologie",
+      "subdomain": "saignements utérins",
+      "pathology_ids": [
+        "GY-01"
+      ],
+      "trigger": "consultation de gynécologie",
+      "trigger_variables": [
+        "heavy_menstrual_bleeding",
+        "hmb_related_symptoms"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "heavy_menstrual_bleeding",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "heavy_menstrual_bleeding"
+      ],
+      "optional_variables": [
+        "hmb_related_symptoms"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Règles abondantes : l'objectif est la qualité de vie ; interrogatoire (nature des saignements, symptômes associés, retentissement, comorbidités, traitements antérieurs) ; numération formule sanguine pour toutes, en parallèle du traitement ; recherche d'un trouble de la coagulation (par exemple maladie de Willebrand) si règles abondantes depuis les premières règles avec antécédents personnels ou familiaux évocateurs ; pas de dosages hormonaux ; bilan thyroïdien seulement s'il y a des signes de dysthyroïdie ; classification PALM-COEIN des causes.",
+        "quote_refs": [
+          "NICE-NG88-2026-1.1.1",
+          "NICE-NG88-2026-1.2.1",
+          "NICE-NG88-2026-1.2.6",
+          "NICE-NG88-2026-1.2.7",
+          "NICE-NG88-2026-1.2.9",
+          "NICE-NG88-2026-1.2.10",
+          "FIGO-AUB-2018-PALM-COEIN"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG88-2026-1.1.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.2.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.2.6",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.2.7",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.2.9",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.2.10",
+          "role": "recommandation"
+        },
+        {
+          "ref": "FIGO-AUB-2018-PALM-COEIN",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.2.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.3.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.3.10",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.3.11",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.3.12",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.3.13",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.3.16",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.3.17",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.3.18",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.2.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.3.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.2.5",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Suspicion de cancer : renvoi de la source aux critères d'orientation (non intégrés).",
+      "limitations": "NICE NG88 (2026, règles abondantes) et classification FIGO 2018 (PALM-COEIN) ; décision partagée avec la femme ; aucune RPC française sur ce thème dans la base. Posologies : seulement celles que la source imprime.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "sans symptôme associé",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "heavy_menstrual_bleeding",
+              "value": true
+            },
+            {
+              "var": "hmb_related_symptoms",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas de règles abondantes",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "heavy_menstrual_bleeding",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "hmb_related_symptoms",
+            "op": "is_true"
+          },
+          "message": "Symptômes associés : examen clinique ; hystéroscopie diagnostique en ambulatoire si l'histoire évoque un myome sous-muqueux, un polype ou une pathologie de l'endomètre (saignements intermenstruels persistants, facteurs de risque), avec biopsie lors de l'hystéroscopie en cas de risque élevé ; échographie pelvienne si utérus palpable, masse ou examen difficile ; échographie endovaginale si dysménorrhée importante ou utérus augmenté et sensible (adénomyose) ; ni hystérosonographie, ni IRM, ni curetage en première intention ; pas de biopsie d'endomètre à l'aveugle.",
+          "quote_refs": [
+            "NICE-NG88-2026-1.2.4",
+            "NICE-NG88-2026-1.3.4",
+            "NICE-NG88-2026-1.3.10",
+            "NICE-NG88-2026-1.3.11",
+            "NICE-NG88-2026-1.3.12",
+            "NICE-NG88-2026-1.3.13",
+            "NICE-NG88-2026-1.3.16",
+            "NICE-NG88-2026-1.3.17",
+            "NICE-NG88-2026-1.3.18"
+          ]
+        },
+        {
+          "when": {
+            "var": "hmb_related_symptoms",
+            "op": "is_false"
+          },
+          "message": "Sans symptôme associé et à faible risque de pathologie : traitement médicamenteux possible sans examen clinique (sauf pose d'un DIU au lévonorgestrel) ni exploration préalable.",
+          "quote_refs": [
+            "NICE-NG88-2026-1.2.3",
+            "NICE-NG88-2026-1.3.1",
+            "NICE-NG88-2026-1.2.5"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "858c64daa72504a804aa67a1a50f9ad5320f1aa628fc9ea8988907d5935c0512",
+      "review_note": "Validation du 09/12/2026 (saignements utérins anormaux, NICE NG88 2026 / FIGO 2018 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-SUA-TTT-001",
+      "version": "1.0.0",
+      "title": "Règles abondantes, traitement selon le bilan : DIU au lévonorgestrel en première intention (pas de pathologie, myome < 3 cm, adénomyose) ; myome sous-muqueux : résection hystéroscopique ; myome ≥ 3 cm : avis spécialisé (NICE NG88)",
+      "domain": "gynecologie",
+      "subdomain": "saignements utérins",
+      "pathology_ids": [
+        "GY-01"
+      ],
+      "trigger": "consultation de gynécologie",
+      "trigger_variables": [
+        "hmb_finding"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 45,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "heavy_menstrual_bleeding",
+            "op": "is_true"
+          },
+          {
+            "var": "hmb_finding",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "heavy_menstrual_bleeding",
+        "hmb_finding"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Choix du traitement selon les préférences, les comorbidités, les lésions et les symptômes ; informer sur toutes les options (désir de grossesse, conservation de l'utérus) ; en cas d'échec, de refus du traitement médical ou de symptômes sévères : avis spécialisé (exploration, autres traitements, ablation de l'endomètre de 2e génération, hystérectomie) ; dans l'attente d'un bilan ou d'un traitement définitif : acide tranexamique et/ou AINS, poursuivis tant qu'ils sont utiles ; pas de curetage comme traitement.",
+        "quote_refs": [
+          "NICE-NG88-2026-1.5.1",
+          "NICE-NG88-2026-1.4.2",
+          "NICE-NG88-2026-1.5.6",
+          "NICE-NG88-2026-1.5.9",
+          "NICE-NG88-2026-1.5.10",
+          "NICE-NG88-2026-1.5.23"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG88-2026-1.5.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.4.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.5.6",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.5.9",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.5.10",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.5.23",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.5.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.4.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.5.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.5.5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.5.7",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.5.8",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.5.11",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.5.15",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.5.17",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Bilan saisi par le médecin. La source ne donne pas les doses de l'acide tranexamique, des AINS ni des progestatifs.",
+      "limitations": "NICE NG88 (2026, règles abondantes) et classification FIGO 2018 (PALM-COEIN) ; décision partagée avec la femme ; aucune RPC française sur ce thème dans la base. Posologies : seulement celles que la source imprime.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "sans pathologie",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "heavy_menstrual_bleeding",
+              "value": true
+            },
+            {
+              "var": "hmb_finding",
+              "value": "aucune"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas de règles abondantes",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "heavy_menstrual_bleeding",
+              "value": false
+            },
+            {
+              "var": "hmb_finding",
+              "value": "aucune"
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "hmb_finding",
+            "op": "in",
+            "values": [
+              "aucune",
+              "myome_moins_3cm",
+              "adenomyose"
+            ]
+          },
+          "message": "Pas de pathologie, myome < 3 cm ne déformant pas la cavité, ou adénomyose : DIU au lévonorgestrel en première intention (modification des saignements au début, attendre au moins 6 cycles) ; si refusé ou inadapté : acide tranexamique, AINS, contraception hormonale combinée ou progestatifs oraux cycliques ; une contraception progestative seule peut supprimer les règles.",
+          "quote_refs": [
+            "NICE-NG88-2026-1.5.2",
+            "NICE-NG88-2026-1.4.3",
+            "NICE-NG88-2026-1.5.3",
+            "NICE-NG88-2026-1.5.5"
+          ]
+        },
+        {
+          "when": {
+            "var": "hmb_finding",
+            "op": "in",
+            "values": [
+              "myome_sous_muqueux"
+            ]
+          },
+          "message": "Myome sous-muqueux : résection hystéroscopique à envisager.",
+          "quote_refs": [
+            "NICE-NG88-2026-1.5.7"
+          ]
+        },
+        {
+          "when": {
+            "var": "hmb_finding",
+            "op": "in",
+            "values": [
+              "myome_3cm_ou_plus"
+            ]
+          },
+          "message": "Myome ≥ 3 cm : avis spécialisé ; selon la taille, la localisation, le nombre et la sévérité : acide tranexamique, AINS, DIU au lévonorgestrel, contraception combinée, progestatifs cycliques, ulipristal (indications restreintes), embolisation, myomectomie ou hystérectomie ; ablation de l'endomètre de 2e génération possible selon les critères du fabricant ; efficacité des traitements médicaux limitée pour les gros myomes.",
+          "quote_refs": [
+            "NICE-NG88-2026-1.5.8",
+            "NICE-NG88-2026-1.5.11",
+            "NICE-NG88-2026-1.5.15",
+            "NICE-NG88-2026-1.5.17"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "1d142135a991ab19da0e74929ad2b68ac1436d59491fa60dd8b3dc4757f87450",
+      "review_note": "Validation du 09/12/2026 (saignements utérins anormaux, NICE NG88 2026 / FIGO 2018 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-SUA-UPA-001",
+      "version": "1.0.0",
+      "title": "Myome ≥ 3 cm avec règles abondantes, chirurgie et embolisation non adaptées, en échec ou refusées, sans atteinte hépatique : ulipristal en traitement intermittent avec surveillance hépatique (NICE NG88)",
+      "domain": "gynecologie",
+      "subdomain": "saignements utérins",
+      "pathology_ids": [
+        "GY-01"
+      ],
+      "trigger": "consultation de gynécologie",
+      "trigger_variables": [
+        "hmb_finding",
+        "fibroid_surgery_uae_not_option"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 50,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "heavy_menstrual_bleeding",
+            "op": "is_true"
+          },
+          {
+            "var": "hmb_finding",
+            "op": "in",
+            "values": [
+              "myome_3cm_ou_plus"
+            ]
+          },
+          {
+            "var": "fibroid_surgery_uae_not_option",
+            "op": "is_true"
+          },
+          {
+            "var": "liver_injury",
+            "op": "is_false"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "heavy_menstrual_bleeding",
+        "hmb_finding",
+        "fibroid_surgery_uae_not_option",
+        "liver_injury"
+      ],
+      "optional_variables": [
+        "haemoglobin"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Ulipristal en traitement intermittent (femme non ménopausée) : discuter les risques et bénéfices ; risque d'atteinte hépatique grave pouvant aller jusqu'à l'insuffisance hépatique, signes à surveiller ; bilan hépatique avant le début, chaque mois pendant les 2 premières cures, puis avant chaque nouvelle cure si indiqué ; arrêt et bilan hépatique urgent en cas de signes d'insuffisance hépatique.",
+        "quote_refs": [
+          "NICE-NG88-2026-1.5.13",
+          "NICE-NG88-2026-1.5.14"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG88-2026-1.5.13",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.5.14",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Atteinte hépatique : exclusion explicite (critère « is_false ») ; si elle n'est pas documentée, la règle reste indéterminée. La source renvoie à l'alerte de sécurité de l'agence britannique (MHRA).",
+      "limitations": "NICE NG88 (2026, règles abondantes) et classification FIGO 2018 (PALM-COEIN) ; décision partagée avec la femme ; aucune RPC française sur ce thème dans la base. Posologies : seulement celles que la source imprime.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "Hb 95 g/L",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "heavy_menstrual_bleeding",
+              "value": true
+            },
+            {
+              "var": "hmb_finding",
+              "value": "myome_3cm_ou_plus"
+            },
+            {
+              "var": "fibroid_surgery_uae_not_option",
+              "value": true
+            },
+            {
+              "var": "liver_injury",
+              "value": false
+            },
+            {
+              "var": "haemoglobin",
+              "value": 95
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "atteinte hépatique",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "heavy_menstrual_bleeding",
+              "value": true
+            },
+            {
+              "var": "hmb_finding",
+              "value": "myome_3cm_ou_plus"
+            },
+            {
+              "var": "fibroid_surgery_uae_not_option",
+              "value": true
+            },
+            {
+              "var": "liver_injury",
+              "value": true
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "haemoglobin",
+                "op": "known"
+              },
+              {
+                "var": "haemoglobin",
+                "op": "<=",
+                "value": 102,
+                "unit": "g/L",
+                "anchor": "102 g per litre or below"
+              }
+            ]
+          },
+          "message": "Hémoglobine ≤ 102 g/L : situation où l'ulipristal est particulièrement à envisager.",
+          "quote_refs": [
+            "NICE-NG88-2026-1.5.14"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "ece909aaab9c59f81911e31ae2b838a71d2004fc6ec617cc129ec6ab4242eaef",
+      "review_note": "Validation du 09/12/2026 (saignements utérins anormaux, NICE NG88 2026 / FIGO 2018 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-SUA-CHIR-001",
+      "version": "1.0.0",
+      "title": "Règles abondantes, traitement chirurgical envisagé : hystérectomie (discussion complète, ovaires conservés sauf souhait exprès), ablation de l'endomètre (contraception ensuite), myomectomie ou embolisation (fertilité) (NICE NG88)",
+      "domain": "gynecologie",
+      "subdomain": "saignements utérins",
+      "pathology_ids": [
+        "GY-01"
+      ],
+      "trigger": "consultation de gynécologie",
+      "trigger_variables": [
+        "hmb_surgery_considered"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 42,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "hmb_surgery_considered",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "hmb_surgery_considered"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Traitement chirurgical des règles abondantes : informer de l'impact sur la fertilité et offrir un temps de discussion ; pas de curetage comme traitement.",
+        "quote_refs": [
+          "NICE-NG88-2026-1.4.4",
+          "NICE-NG88-2026-1.5.23"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG88-2026-1.4.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.5.23",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.4.7",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.4.8",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.4.9",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.5.20",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.5.21",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.5.22",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.5.19",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.4.6",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.5.24",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.4.5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG88-2026-1.5.16",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Choix saisi par le médecin.",
+      "limitations": "NICE NG88 (2026, règles abondantes) et classification FIGO 2018 (PALM-COEIN) ; décision partagée avec la femme ; aucune RPC française sur ce thème dans la base. Posologies : seulement celles que la source imprime.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "hystérectomie",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "hmb_surgery_considered",
+              "value": "hysterectomie"
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "hmb_surgery_considered",
+            "op": "in",
+            "values": [
+              "hysterectomie"
+            ]
+          },
+          "message": "Hystérectomie : discussion complète avant la décision (sexualité, fertilité, fonction vésicale, complications, attentes, alternatives, retentissement psychologique) ; risque de complications graves accru en présence de myomes ; risque de perte de la fonction ovarienne même si les ovaires sont conservés ; voie choisie au cas par cas ; hystérectomie totale ou subtotale discutée ; ovaires retirés seulement à la demande expresse de la femme ; analogue de la GnRH avant l'intervention si les myomes augmentent ou déforment l'utérus.",
+          "quote_refs": [
+            "NICE-NG88-2026-1.4.7",
+            "NICE-NG88-2026-1.4.8",
+            "NICE-NG88-2026-1.4.9",
+            "NICE-NG88-2026-1.5.20",
+            "NICE-NG88-2026-1.5.21",
+            "NICE-NG88-2026-1.5.22",
+            "NICE-NG88-2026-1.5.19"
+          ]
+        },
+        {
+          "when": {
+            "var": "hmb_surgery_considered",
+            "op": "in",
+            "values": [
+              "ablation_endometre"
+            ]
+          },
+          "message": "Ablation de l'endomètre : éviter une grossesse ultérieure et utiliser une contraception efficace ; dilatation nécessaire : vérifier l'absence de perforation et contrôler la cavité par hystéroscopie avant l'insertion du dispositif.",
+          "quote_refs": [
+            "NICE-NG88-2026-1.4.6",
+            "NICE-NG88-2026-1.5.24"
+          ]
+        },
+        {
+          "when": {
+            "var": "hmb_surgery_considered",
+            "op": "in",
+            "values": [
+              "myomectomie_ou_embolisation"
+            ]
+          },
+          "message": "Myomectomie ou embolisation : peuvent permettre de conserver la fertilité ; échographie de l'utérus et des myomes avant l'intervention, IRM si nécessaire ; analogue de la GnRH avant une myomectomie si les myomes augmentent ou déforment l'utérus.",
+          "quote_refs": [
+            "NICE-NG88-2026-1.4.5",
+            "NICE-NG88-2026-1.5.16",
+            "NICE-NG88-2026-1.5.19"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "c3ea91efa7682de8ab2b045f1e7cbd9b61780b1fad7f1ee5d1e3864e50b03a8a",
+      "review_note": "Validation du 09/12/2026 (saignements utérins anormaux, NICE NG88 2026 / FIGO 2018 ; points signalés acceptés tels qu'implémentés)"
+    }
+  ]
+}

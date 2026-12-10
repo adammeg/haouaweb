@@ -1,0 +1,131 @@
+{
+  "_comment": "Règle de prévention périnéale prénatale (CNGOF 2018) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "OB-PER-PRENAT-001",
+      "version": "1.0.0",
+      "title": "Prévention périnéale pendant la grossesse : massage périnéal encouragé si souhaité ; ni exercices du plancher pelvien pour prévenir les LOSA, ni mesures du bassin ou de la distance anovulvaire ; pas de césarienne pour prévenir l'incontinence (CNGOF 2018)",
+      "domain": "obstetrique",
+      "subdomain": "périnée",
+      "pathology_ids": [
+        "OB-80"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "perineal_prevention_counselling"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 20,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "perineal_prevention_counselling",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "perineal_prevention_counselling"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Prévention périnéale : massage périnéal pendant la grossesse encouragé chez les femmes qui le souhaitent (moins d'épisiotomies et de douleurs) ; pas d'Epi-No ; exercices du plancher pelvien non recommandés pour prévenir les LOSA (effet sur l'incontinence urinaire à 3-6 mois) ; pas de mesure du bassin, de l'angle sous-pubien, de la distance anovulvaire ou du hiatus génital ; aucune posture du deuxième stade n'est supérieure ; pas de césarienne en prévention primaire de l'incontinence ; formation des professionnels à la protection périnéale.",
+        "quote_refs": [
+          "CNGOF-PREVENTION-PERINEALE-2018-S019",
+          "CNGOF-PREVENTION-PERINEALE-2018-S023",
+          "CNGOF-PREVENTION-PERINEALE-2018-S021",
+          "CNGOF-PREVENTION-PERINEALE-2018-S022",
+          "CNGOF-PREVENTION-PERINEALE-2018-S025",
+          "CNGOF-PREVENTION-PERINEALE-2018-S009",
+          "CNGOF-PREVENTION-PERINEALE-2018-S010",
+          "CNGOF-PREVENTION-PERINEALE-2018-S032",
+          "CNGOF-PREVENTION-PERINEALE-2018-S082",
+          "CNGOF-PREVENTION-PERINEALE-2018-S060"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-PREVENTION-PERINEALE-2018-S019",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-PREVENTION-PERINEALE-2018-S023",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-PREVENTION-PERINEALE-2018-S021",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-PREVENTION-PERINEALE-2018-S022",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-PREVENTION-PERINEALE-2018-S025",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-PREVENTION-PERINEALE-2018-S009",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-PREVENTION-PERINEALE-2018-S010",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-PREVENTION-PERINEALE-2018-S032",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-PREVENTION-PERINEALE-2018-S082",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-PREVENTION-PERINEALE-2018-S060",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Demande d'information saisie par le médecin ; les gestes pendant l'accouchement relèvent des règles OB-PER déjà validées.",
+      "limitations": "RPC CNGOF 2018 (prévention et protection périnéale) ; complète les règles OB-PER-*.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "information",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "perineal_prevention_counselling",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "d0fcdb7ecaa42ab40edafc5612e70d560707ecbe445c475e7df2a7e689e14f9c",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 69 à 71)"
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "_comment": "Règles de la vaccination HPV (OMS 2022) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "GY-HPV-VAC-001",
+      "version": "1.0.0",
+      "title": "Vaccination HPV : cible prioritaire les filles de 9 à 14 ans ; à partir de 15 ans, population secondaire ; immunodéprimées en priorité ; pas pendant la grossesse (OMS 2022)",
+      "domain": "gynecologie",
+      "subdomain": "vaccination",
+      "pathology_ids": [
+        "GY-23",
+        "OB-05"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "hpv_vaccinated"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 25,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "hpv_vaccinated",
+            "op": "is_false"
+          },
+          {
+            "var": "age_years",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "hpv_vaccinated",
+        "age_years"
+      ],
+      "optional_variables": [
+        "immunocompromised",
+        "pregnant"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Vaccination HPV : prévention du cancer du col dans une stratégie globale (dépistage, information) ; vaccins bivalent, quadrivalent et nonavalent comparables pour le col ; même vaccin pour toutes les doses si possible ; sûrs, y compris chez les immunodéprimées ; contre-indiqués après allergie grave à une dose ou à un composant ; non recommandés pendant la grossesse (dose suivante reportée, pas d'interruption si vaccination par erreur) ; allaitement possible ; 15 minutes d'observation assise ; schémas dans le registre des posologies.",
+        "quote_refs": [
+          "WHO-HPV-VACCINE-PP-2022-P01",
+          "WHO-HPV-VACCINE-PP-2022-P02",
+          "WHO-HPV-VACCINE-PP-2022-P12",
+          "WHO-HPV-VACCINE-PP-2022-P17",
+          "WHO-HPV-VACCINE-PP-2022-P18"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "WHO-HPV-VACCINE-PP-2022-P01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-HPV-VACCINE-PP-2022-P02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-HPV-VACCINE-PP-2022-P12",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-HPV-VACCINE-PP-2022-P17",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-HPV-VACCINE-PP-2022-P18",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-HPV-VACCINE-PP-2022-P14",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-HPV-VACCINE-PP-2022-P11",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-HPV-VACCINE-PP-2022-P06",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-HPV-VACCINE-PP-2022-P04",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-HPV-VACCINE-PP-2022-P07",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-HPV-VACCINE-PP-2022-P05",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Âge saisi en années ; seuils inclus.",
+      "limitations": "OMS 2022 (position de l'OMS sur les vaccins HPV) ; le calendrier vaccinal français (âges, rattrapage) n'est pas dans la base et prévaut ; décision selon le calendrier national.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "12 ans",
+          "observations": [
+            {
+              "var": "hpv_vaccinated",
+              "value": false
+            },
+            {
+              "var": "age_years",
+              "value": 12
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "pregnant",
+                "op": "known"
+              },
+              {
+                "var": "pregnant",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Grossesse : vaccination HPV non recommandée ; reporter après la grossesse.",
+          "quote_refs": [
+            "WHO-HPV-VACCINE-PP-2022-P18"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "immunocompromised",
+                "op": "known"
+              },
+              {
+                "var": "immunocompromised",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Immunodépression (dont VIH) : vaccination prioritaire, au moins deux doses à 6 mois d'intervalle, trois si possible.",
+          "quote_refs": [
+            "WHO-HPV-VACCINE-PP-2022-P14",
+            "WHO-HPV-VACCINE-PP-2022-P11"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "age_years",
+                "op": ">=",
+                "value": 9,
+                "unit": "years",
+                "anchor": "girls aged 9–14 years"
+              },
+              {
+                "var": "age_years",
+                "op": "<",
+                "value": 15,
+                "unit": "years",
+                "anchor": "females aged ≥15 years"
+              }
+            ]
+          },
+          "message": "9 à 14 ans : cible prioritaire, avant le début de la vie sexuelle.",
+          "quote_refs": [
+            "WHO-HPV-VACCINE-PP-2022-P06",
+            "WHO-HPV-VACCINE-PP-2022-P04"
+          ]
+        },
+        {
+          "when": {
+            "var": "age_years",
+            "op": ">=",
+            "value": 15,
+            "unit": "years",
+            "anchor": "females aged ≥15 years"
+          },
+          "message": "15 ans ou plus : population secondaire, vaccination selon la faisabilité et le calendrier national ; victimes d'abus sexuels dans l'enfance ou l'adolescence prioritaires.",
+          "quote_refs": [
+            "WHO-HPV-VACCINE-PP-2022-P07",
+            "WHO-HPV-VACCINE-PP-2022-P05",
+            "WHO-HPV-VACCINE-PP-2022-P14"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "c33d581358d2589f924c895705865d747afa6c99295bd1d4c004a37bbe842410",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 58 à 60 et leurs posologies)"
+    }
+  ]
+}

@@ -1,0 +1,525 @@
+{
+  "_comment": "Règles de la dystocie des épaules (CNGOF 2015) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "OB-DE-MACRO-001",
+      "version": "1.0.0",
+      "title": "Suspicion de macrosomie : césarienne si estimation du poids fœtal > 4 500 g avec diabète ou > 5 000 g sans diabète ; pas de déclenchement systématique, déclenchement encouragé à partir de 39 SA si conditions favorables ; pas de radiopelvimétrie ni de McRoberts prophylactique (CNGOF 2015)",
+      "domain": "obstetrique",
+      "subdomain": "dystocie des épaules",
+      "pathology_ids": [
+        "OB-66"
+      ],
+      "trigger": "grossesse et accouchement",
+      "trigger_variables": [
+        "suspected_macrosomia"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 50,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "suspected_macrosomia",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "suspected_macrosomia"
+      ],
+      "optional_variables": [
+        "efw_g",
+        "diabetes_any"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Suspicion de macrosomie : échographie pour préciser la suspicion ; pas de radiopelvimétrie ni de confrontation fœtopelvienne ; pas de déclenchement systématique, mais déclenchement encouragé à partir de 39 SA si les conditions locales sont favorables ; pas de manœuvre de McRoberts prophylactique ; non-progression : césarienne si présentation non engagée ou engagée partie haute, extraction instrumentale à privilégier si engagée partie moyenne ou basse ; diabète gestationnel : traitement spécifique.",
+        "quote_refs": [
+          "CNGOF-DYSTOCIE-EPAULES-2015-S022",
+          "CNGOF-DYSTOCIE-EPAULES-2015-S023",
+          "CNGOF-DYSTOCIE-EPAULES-2015-S024",
+          "CNGOF-DYSTOCIE-EPAULES-2015-S026",
+          "CNGOF-DYSTOCIE-EPAULES-2015-S028",
+          "CNGOF-DYSTOCIE-EPAULES-2015-S029",
+          "CNGOF-DYSTOCIE-EPAULES-2015-S031",
+          "CNGOF-DYSTOCIE-EPAULES-2015-S032",
+          "CNGOF-DYSTOCIE-EPAULES-2015-S018"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-DYSTOCIE-EPAULES-2015-S022",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-DYSTOCIE-EPAULES-2015-S023",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-DYSTOCIE-EPAULES-2015-S024",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-DYSTOCIE-EPAULES-2015-S026",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-DYSTOCIE-EPAULES-2015-S028",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-DYSTOCIE-EPAULES-2015-S029",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-DYSTOCIE-EPAULES-2015-S031",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-DYSTOCIE-EPAULES-2015-S032",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-DYSTOCIE-EPAULES-2015-S018",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-DYSTOCIE-EPAULES-2015-S025",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-DYSTOCIE-EPAULES-2015-S027",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Estimation du poids fœtal en grammes ; diabète (tout type, y compris gestationnel) saisi par le médecin. Seuils stricts (« supérieure à »).",
+      "limitations": "RPC CNGOF 2015 (dystocie des épaules) ; décision de l'équipe obstétricale.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "4600 g diabète",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "suspected_macrosomia",
+              "value": true
+            },
+            {
+              "var": "diabetes_any",
+              "value": true
+            },
+            {
+              "var": "efw_g",
+              "value": 4600
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "diabetes_any",
+                "op": "is_true"
+              },
+              {
+                "var": "efw_g",
+                "op": "known"
+              },
+              {
+                "var": "efw_g",
+                "op": ">",
+                "value": 4500,
+                "unit": "g",
+                "anchor": "supérieure à 4 500 g en cas de diabète"
+              }
+            ]
+          },
+          "message": "Diabète et estimation > 4 500 g : césarienne recommandée.",
+          "quote_refs": [
+            "CNGOF-DYSTOCIE-EPAULES-2015-S025"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "diabetes_any",
+                "op": "is_false"
+              },
+              {
+                "var": "efw_g",
+                "op": "known"
+              },
+              {
+                "var": "efw_g",
+                "op": ">",
+                "value": 5000,
+                "unit": "g",
+                "anchor": "supérieure à 5 000 g en l’absence"
+              }
+            ]
+          },
+          "message": "Sans diabète, estimation > 5 000 g : césarienne recommandée.",
+          "quote_refs": [
+            "CNGOF-DYSTOCIE-EPAULES-2015-S025"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "efw_g",
+                "op": "known"
+              },
+              {
+                "any": [
+                  {
+                    "all": [
+                      {
+                        "var": "diabetes_any",
+                        "op": "is_true"
+                      },
+                      {
+                        "var": "efw_g",
+                        "op": "<=",
+                        "value": 4500,
+                        "unit": "g",
+                        "anchor": "supérieure à 4 500 g en cas de diabète"
+                      }
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "var": "diabetes_any",
+                        "op": "is_false"
+                      },
+                      {
+                        "var": "efw_g",
+                        "op": "<=",
+                        "value": 5000,
+                        "unit": "g",
+                        "anchor": "supérieure à 5 000 g en l’absence"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "message": "Estimation sous le seuil de césarienne : voie basse ; déclenchement à discuter à partir de 39 SA si les conditions locales sont favorables.",
+          "quote_refs": [
+            "CNGOF-DYSTOCIE-EPAULES-2015-S026",
+            "CNGOF-DYSTOCIE-EPAULES-2015-S027",
+            "CNGOF-DYSTOCIE-EPAULES-2015-S028"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "5e555657275f0c09b220908abdc95c202c765dbbd4219d399edc1fd838d1ba0b",
+      "review_note": "Validé en conversation le 09/12/2026 (« Oui, je valide », lots 39 à 42)"
+    },
+    {
+      "rule_id": "OB-DE-ACC-001",
+      "version": "1.0.0",
+      "title": "Dystocie des épaules : prévenir l'obstétricien, McRoberts avec ou sans pression sus-pubienne, puis Wood inversée ou Jacquemier ; ni traction excessive, ni expression utérine, ni rotation paradoxale ; gazométrie, pédiatre, vérification du sphincter anal (CNGOF 2015)",
+      "domain": "obstetrique",
+      "subdomain": "dystocie des épaules",
+      "pathology_ids": [
+        "OB-66"
+      ],
+      "trigger": "grossesse et accouchement",
+      "trigger_variables": [
+        "shoulder_dystocia_current"
+      ],
+      "kind": "alert",
+      "severity": "critical",
+      "priority": 95,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "shoulder_dystocia_current",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "shoulder_dystocia_current"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "alert",
+        "message": "Dystocie des épaules : prévenir l'obstétricien au plus vite et le pédiatre immédiatement ; aide d'une 3e personne ; position gynécologique ; analgésie optimale ; manœuvres le plus rapidement possible ; en premier, McRoberts associée ou non à une pression sus-pubienne ; ensuite, Wood inversée si l'épaule postérieure est engagée, Jacquemier sinon ; Zavanelli, symphyséotomie, cléidotomie et hystérotomie en dernier recours ; pas de traction excessive sur la tête, pas d'expression utérine, pas de rotation paradoxale ; épisiotomie non systématique ; après la naissance : gazométrie au cordon, examen pédiatrique, vérification du sphincter anal (risque d'HPP et de lésions périnéales), compte rendu détaillé, information du couple, débriefing d'équipe.",
+        "quote_refs": [
+          "CNGOF-DYSTOCIE-EPAULES-2015-S035",
+          "CNGOF-DYSTOCIE-EPAULES-2015-S075",
+          "CNGOF-DYSTOCIE-EPAULES-2015-S036",
+          "CNGOF-DYSTOCIE-EPAULES-2015-S037",
+          "CNGOF-DYSTOCIE-EPAULES-2015-S038",
+          "CNGOF-DYSTOCIE-EPAULES-2015-S039",
+          "CNGOF-DYSTOCIE-EPAULES-2015-S044",
+          "CNGOF-DYSTOCIE-EPAULES-2015-S046",
+          "CNGOF-DYSTOCIE-EPAULES-2015-S048",
+          "CNGOF-DYSTOCIE-EPAULES-2015-S040",
+          "CNGOF-DYSTOCIE-EPAULES-2015-S041",
+          "CNGOF-DYSTOCIE-EPAULES-2015-S042",
+          "CNGOF-DYSTOCIE-EPAULES-2015-S049",
+          "CNGOF-DYSTOCIE-EPAULES-2015-S043",
+          "CNGOF-DYSTOCIE-EPAULES-2015-S076",
+          "CNGOF-DYSTOCIE-EPAULES-2015-S054",
+          "CNGOF-DYSTOCIE-EPAULES-2015-S052",
+          "CNGOF-DYSTOCIE-EPAULES-2015-S056",
+          "CNGOF-DYSTOCIE-EPAULES-2015-S057"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-DYSTOCIE-EPAULES-2015-S035",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-DYSTOCIE-EPAULES-2015-S075",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-DYSTOCIE-EPAULES-2015-S036",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-DYSTOCIE-EPAULES-2015-S037",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-DYSTOCIE-EPAULES-2015-S038",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-DYSTOCIE-EPAULES-2015-S039",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-DYSTOCIE-EPAULES-2015-S044",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-DYSTOCIE-EPAULES-2015-S046",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-DYSTOCIE-EPAULES-2015-S048",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-DYSTOCIE-EPAULES-2015-S040",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-DYSTOCIE-EPAULES-2015-S041",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-DYSTOCIE-EPAULES-2015-S042",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-DYSTOCIE-EPAULES-2015-S049",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-DYSTOCIE-EPAULES-2015-S043",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-DYSTOCIE-EPAULES-2015-S076",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-DYSTOCIE-EPAULES-2015-S054",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-DYSTOCIE-EPAULES-2015-S052",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-DYSTOCIE-EPAULES-2015-S056",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-DYSTOCIE-EPAULES-2015-S057",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Alerte d'urgence sans seuil.",
+      "limitations": "RPC CNGOF 2015 (dystocie des épaules) ; décision de l'équipe obstétricale.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "dystocie",
+          "observations": [
+            {
+              "var": "shoulder_dystocia_current",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "6706ec043084e4da1375fee7627dce60940cd18fa25044eff405f768b1d81a6c",
+      "review_note": "Validé en conversation le 09/12/2026 (« Oui, je valide », lots 39 à 42)"
+    },
+    {
+      "rule_id": "OB-DE-ATCD-001",
+      "version": "1.0.0",
+      "title": "Antécédent de dystocie des épaules : césarienne envisageable si complications sévères, voie basse possible sinon (CNGOF 2015)",
+      "domain": "obstetrique",
+      "subdomain": "dystocie des épaules",
+      "pathology_ids": [
+        "OB-66"
+      ],
+      "trigger": "grossesse et accouchement",
+      "trigger_variables": [
+        "shoulder_dystocia_history"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "shoulder_dystocia_history",
+            "op": "is_true"
+          },
+          {
+            "var": "shoulder_dystocia_history_severe",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "shoulder_dystocia_history",
+        "shoulder_dystocia_history_severe"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Antécédent de dystocie des épaules : voie d'accouchement à discuter selon la gravité de l'antécédent.",
+        "quote_refs": [
+          "CNGOF-DYSTOCIE-EPAULES-2015-S033",
+          "CNGOF-DYSTOCIE-EPAULES-2015-S034"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-DYSTOCIE-EPAULES-2015-S033",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-DYSTOCIE-EPAULES-2015-S034",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Gravité de l'antécédent saisie par le médecin.",
+      "limitations": "RPC CNGOF 2015 (dystocie des épaules) ; décision de l'équipe obstétricale.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "sévère",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "shoulder_dystocia_history",
+              "value": true
+            },
+            {
+              "var": "shoulder_dystocia_history_severe",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "shoulder_dystocia_history_severe",
+            "op": "is_true"
+          },
+          "message": "Antécédent avec complications néonatales ou maternelles sévères : césarienne envisageable.",
+          "quote_refs": [
+            "CNGOF-DYSTOCIE-EPAULES-2015-S033"
+          ]
+        },
+        {
+          "when": {
+            "var": "shoulder_dystocia_history_severe",
+            "op": "is_false"
+          },
+          "message": "Autre antécédent de dystocie des épaules : voie basse possible.",
+          "quote_refs": [
+            "CNGOF-DYSTOCIE-EPAULES-2015-S034"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "53e60b75e4515c575c97dcda55df10962e56750476430b8cc5b5468a0e872991",
+      "review_note": "Validé en conversation le 09/12/2026 (« Oui, je valide », lots 39 à 42)"
+    }
+  ]
+}

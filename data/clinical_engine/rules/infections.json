@@ -1,0 +1,5192 @@
+{
+  "_comment": "Règles des infections génitales hautes, de l'endométrite du post-partum et de l'antibioprophylaxie (CNGOF/SPILF 2018), des IST basses symptomatiques (OMS 2021) et du dépistage des IST avant DIU (CNGOF 2018) ; mêmes principes (ancrage, signature).",
+  "rules": [
+    {
+      "rule_id": "GY-IGH-DIAG-001",
+      "version": "1.0.0",
+      "title": "Infection génitale haute : signe clinique de diagnostic positif (douleur annexielle provoquée ou à la mobilisation utérine) chez une femme non enceinte (CNGOF/SPILF 2018)",
+      "domain": "gynecologie",
+      "subdomain": "infections génitales hautes",
+      "pathology_ids": [
+        "GY-21"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "adnexal_tenderness",
+        "cervical_motion_tenderness"
+      ],
+      "kind": "diagnostic_criterion",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "all": [
+          {
+            "var": "abdominal_or_pelvic_pain",
+            "op": "is_true"
+          },
+          {
+            "any": [
+              {
+                "var": "pregnant",
+                "op": "is_false"
+              },
+              {
+                "var": "pregnancy_test_positive",
+                "op": "is_false"
+              }
+            ]
+          }
+        ]
+      },
+      "criteria": {
+        "any": [
+          {
+            "var": "adnexal_tenderness",
+            "op": "is_true"
+          },
+          {
+            "var": "cervical_motion_tenderness",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "abdominal_or_pelvic_pain",
+        "adnexal_tenderness",
+        "cervical_motion_tenderness"
+      ],
+      "optional_variables": [
+        "pregnant",
+        "pregnancy_test_positive",
+        "fever",
+        "abnormal_vaginal_discharge",
+        "vaginal_bleeding"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "diagnostic_criterion_met",
+        "message": "Douleur pelvienne avec douleur annexielle provoquée ou douleur à la mobilisation utérine : signe clinique permettant le diagnostic positif d'infection génitale haute (ce n'est pas un diagnostic posé par le moteur).",
+        "quote_refs": [
+          "CNGOF-SPILF-IGH-2018-S004",
+          "CNGOF-SPILF-IGH-2018-S005",
+          "CNGOF-SPILF-IGH-2018-S006",
+          "CNGOF-SPILF-IGH-2018-S003"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S004",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S005",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S006",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S003",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-STI-SYMPTOMATIC-2021-S3-13",
+          "role": "divergence"
+        },
+        {
+          "ref": "WHO-STI-SYMPTOMATIC-2021-S3-14",
+          "role": "divergence"
+        }
+      ],
+      "divergences": "OMS 2021 (IST symptomatiques) : chez la femme sexuellement active avec douleur abdominale basse, douleur à la mobilisation cervicale OU sensibilité abdominale basse à l'examen bimanuel -> traitement de l'infection pelvienne le jour même et réévaluation à 3 jours (S3-13, S3-14) ; le CNGOF retient la douleur annexielle provoquée ou la douleur à la mobilisation utérine et une réévaluation entre 3 et 5 jours.",
+      "interpretation_notes": "Grossesse : la règle ne s'applique qu'une fois la grossesse écartée (grossesse notée « non » ou test négatif) ; le tableau douleur pelvienne + test positif relève du diagnostic différentiel validé (GEU jamais écartée). « Douleur à la mobilisation utérine » saisie avec la variable de douleur à la mobilisation cervicale.",
+      "limitations": "CNGOF/SPILF 2018 (infections génitales hautes) ; décision du médecin. Aucune molécule ni dose proposée par le moteur : les schémas sont dans la source.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "douleur annexielle, test négatif",
+          "observations": [
+            {
+              "var": "abdominal_or_pelvic_pain",
+              "value": true
+            },
+            {
+              "var": "pregnancy_test_positive",
+              "value": false
+            },
+            {
+              "var": "adnexal_tenderness",
+              "value": true
+            },
+            {
+              "var": "fever",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "examen sans douleur provoquée",
+          "observations": [
+            {
+              "var": "abdominal_or_pelvic_pain",
+              "value": true
+            },
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "adnexal_tenderness",
+              "value": false
+            },
+            {
+              "var": "cervical_motion_tenderness",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        },
+        {
+          "name": "test de grossesse positif",
+          "observations": [
+            {
+              "var": "abdominal_or_pelvic_pain",
+              "value": true
+            },
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "pregnancy_test_positive",
+              "value": true
+            },
+            {
+              "var": "cervical_motion_tenderness",
+              "value": true
+            }
+          ],
+          "expect": "not_applicable"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "any": [
+              {
+                "var": "fever",
+                "op": "is_true"
+              },
+              {
+                "var": "abnormal_vaginal_discharge",
+                "op": "is_true"
+              },
+              {
+                "var": "vaginal_bleeding",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Signes associés présents (fièvre, leucorrhées ou métrorragies) : ils renforcent le diagnostic clinique.",
+          "quote_refs": [
+            "CNGOF-SPILF-IGH-2018-S005"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "fever",
+                "op": "is_false"
+              },
+              {
+                "var": "abnormal_vaginal_discharge",
+                "op": "is_false"
+              },
+              {
+                "var": "vaginal_bleeding",
+                "op": "is_false"
+              }
+            ]
+          },
+          "message": "Pas de signe associé noté : le signe clinique reste celui du diagnostic positif.",
+          "quote_refs": [
+            "CNGOF-SPILF-IGH-2018-S004"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "a8480c0a1e664a72d0ad6f4adec4f2bd14b730533083de65a4e167f0195da2b0",
+      "review_note": "Validation du 06/12/2026 (infections génitales hautes, endométrite du post-partum, antibioprophylaxie, CNGOF/SPILF 2018 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-IGH-BILAN-001",
+      "version": "1.0.0",
+      "title": "Infection génitale haute suspectée : examen pelvien, NFS et CRP, prélèvements de l'endocol, échographie pour les complications ; pas de sérologie Chlamydia ni de cœlioscopie diagnostique seule",
+      "domain": "gynecologie",
+      "subdomain": "infections génitales hautes",
+      "pathology_ids": [
+        "GY-21"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "igh_suspected"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 35,
+      "applicability": {
+        "all": [
+          {
+            "var": "igh_suspected",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "always": true
+      },
+      "exclusions": [],
+      "required_variables": [
+        "igh_suspected"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "IGH suspectée : examen clinique pelvien (douleur annexielle, douleur à la mobilisation utérine) ; NFS et CRP ; prélèvements de l'endocol sous spéculum (et des collections en cas d'intervention) ; échographie pelvienne pour rechercher une forme compliquée ou un diagnostic différentiel, TDM abdomino-pelvienne injectée en cas de difficulté diagnostique. NFS ou CRP normales et microbiologie négative n'éliminent pas le diagnostic. Pas de sérologie Chlamydia ; pas de cœlioscopie dans le seul but du diagnostic positif.",
+        "quote_refs": [
+          "CNGOF-SPILF-IGH-2018-S006",
+          "CNGOF-SPILF-IGH-2018-S009",
+          "CNGOF-SPILF-IGH-2018-S011",
+          "CNGOF-SPILF-IGH-2018-S015",
+          "CNGOF-SPILF-IGH-2018-S016",
+          "CNGOF-SPILF-IGH-2018-S008",
+          "CNGOF-SPILF-IGH-2018-S012",
+          "CNGOF-SPILF-IGH-2018-S013",
+          "CNGOF-SPILF-IGH-2018-S017",
+          "CNGOF-SPILF-IGH-2018-S014"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S006",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S009",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S011",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S015",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S016",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S008",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S012",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S013",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S017",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S014",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": "OMS 2021 (IST symptomatiques) : chez la femme sexuellement active avec douleur abdominale basse, douleur à la mobilisation cervicale OU sensibilité abdominale basse à l'examen bimanuel -> traitement de l'infection pelvienne le jour même et réévaluation à 3 jours (S3-13, S3-14) ; le CNGOF retient la douleur annexielle provoquée ou la douleur à la mobilisation utérine et une réévaluation entre 3 et 5 jours.",
+      "interpretation_notes": "Rappel de bilan, sans seuil biologique (la source ne chiffre ni l'hyperleucocytose ni la CRP).",
+      "limitations": "CNGOF/SPILF 2018 (infections génitales hautes) ; décision du médecin. Aucune molécule ni dose proposée par le moteur : les schémas sont dans la source.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "IGH suspectée",
+          "observations": [
+            {
+              "var": "igh_suspected",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "non suspectée",
+          "observations": [
+            {
+              "var": "igh_suspected",
+              "value": false
+            }
+          ],
+          "expect": "not_applicable"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "edbece777f2bac8dde615d4ac89a254f0a49dcd41512cb5e5e9317a2556aac64",
+      "review_note": "Validation du 06/12/2026 (infections génitales hautes, endométrite du post-partum, antibioprophylaxie, CNGOF/SPILF 2018 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-IGH-COMPL-001",
+      "version": "1.0.0",
+      "title": "IGH suspectée : éléments évoquant une forme compliquée ou un diagnostic différentiel (CNGOF/SPILF 2018)",
+      "domain": "gynecologie",
+      "subdomain": "infections génitales hautes",
+      "pathology_ids": [
+        "GY-21"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "leukocytosis",
+        "crp_elevated",
+        "rectal_syndrome",
+        "pelvic_collection_on_imaging"
+      ],
+      "kind": "alert",
+      "severity": "moderate",
+      "priority": 50,
+      "applicability": {
+        "all": [
+          {
+            "var": "igh_suspected",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "any": [
+          {
+            "all": [
+              {
+                "var": "leukocytosis",
+                "op": "is_true"
+              },
+              {
+                "var": "crp_elevated",
+                "op": "is_true"
+              }
+            ]
+          },
+          {
+            "var": "rectal_syndrome",
+            "op": "is_true"
+          },
+          {
+            "var": "pelvic_collection_on_imaging",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "igh_suspected"
+      ],
+      "optional_variables": [
+        "leukocytosis",
+        "crp_elevated",
+        "rectal_syndrome",
+        "pelvic_collection_on_imaging"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "alert",
+        "message": "Forme compliquée d'IGH ou diagnostic différentiel à rechercher (échographie pelvienne ; TDM injectée en cas de difficulté diagnostique) : hyperleucocytose avec CRP élevée (forme compliquée ou diagnostic différentiel comme l'appendicite aiguë), syndrome rectal (abcès du Douglas) ou collection pelvienne à l'imagerie. L'élément en cause figure dans la trace.",
+        "quote_refs": [
+          "CNGOF-SPILF-IGH-2018-S007",
+          "CNGOF-SPILF-IGH-2018-S002",
+          "CNGOF-SPILF-IGH-2018-S015",
+          "CNGOF-SPILF-IGH-2018-S016"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S007",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S002",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S015",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S016",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Alerte de recherche, pas de diagnostic : l'interprétation de la NFS et de la CRP reste celle du laboratoire. Pas de branches : un élément non renseigné ne doit pas rendre le message indéterminé quand un autre est présent.",
+      "limitations": "CNGOF/SPILF 2018 (infections génitales hautes) ; décision du médecin. Aucune molécule ni dose proposée par le moteur : les schémas sont dans la source.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "syndrome rectal",
+          "observations": [
+            {
+              "var": "igh_suspected",
+              "value": true
+            },
+            {
+              "var": "rectal_syndrome",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "rien d'anormal",
+          "observations": [
+            {
+              "var": "igh_suspected",
+              "value": true
+            },
+            {
+              "var": "leukocytosis",
+              "value": false
+            },
+            {
+              "var": "crp_elevated",
+              "value": false
+            },
+            {
+              "var": "rectal_syndrome",
+              "value": false
+            },
+            {
+              "var": "pelvic_collection_on_imaging",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "9838b46ff8305b9578dfd3a207db9b222f5efc9dd1f70079cf3186b9df70a93e",
+      "review_note": "Validation du 06/12/2026 (infections génitales hautes, endométrite du post-partum, antibioprophylaxie, CNGOF/SPILF 2018 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-IGH-ATB-001",
+      "version": "1.0.0",
+      "title": "IGH cliniquement probable : antibiothérapie indiquée après les prélèvements microbiologiques ; en externe pour les formes simples (CNGOF/SPILF 2018)",
+      "domain": "gynecologie",
+      "subdomain": "infections génitales hautes",
+      "pathology_ids": [
+        "GY-21"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "igh_clinically_probable"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 45,
+      "applicability": {
+        "all": [
+          {
+            "var": "igh_clinically_probable",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "always": true
+      },
+      "exclusions": [],
+      "required_variables": [
+        "igh_clinically_probable"
+      ],
+      "optional_variables": [
+        "microbiological_samples_taken"
+      ],
+      "contraindication_checks": [
+        "antibiotic_allergy_history"
+      ],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Traitement antibiotique indiqué dès que le diagnostic clinique d'IGH est probable, après les prélèvements microbiologiques ; en externe pour les IGH simples ; mêmes protocoles en cas d'infection par le VIH ; protocoles alternatifs notamment en cas d'allergie. Schémas et posologies : voir la source (tableaux 1 et 2) ; aucune molécule ni dose proposée par le moteur.",
+        "quote_refs": [
+          "CNGOF-SPILF-IGH-2018-S020",
+          "CNGOF-SPILF-IGH-2018-S018",
+          "CNGOF-SPILF-IGH-2018-S021",
+          "CNGOF-SPILF-IGH-2018-S022",
+          "CNGOF-SPILF-IGH-2018-S025",
+          "CNGOF-SPILF-IGH-2018-S028"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S020",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S018",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S021",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S022",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S025",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S028",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S011",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Recommandation thérapeutique : suspendue tant que l'antécédent d'allergie aux antibiotiques n'est pas documenté ; une allergie notée affiche une précaution (protocoles alternatifs de la source), elle ne retire pas l'indication.",
+      "limitations": "CNGOF/SPILF 2018 (infections génitales hautes) ; décision du médecin. Aucune molécule ni dose proposée par le moteur : les schémas sont dans la source.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "IGH probable, prélèvements faits",
+          "observations": [
+            {
+              "var": "igh_clinically_probable",
+              "value": true
+            },
+            {
+              "var": "microbiological_samples_taken",
+              "value": true
+            },
+            {
+              "var": "antibiotic_allergy_history",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "IGH non probable",
+          "observations": [
+            {
+              "var": "igh_clinically_probable",
+              "value": false
+            }
+          ],
+          "expect": "not_applicable"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "microbiological_samples_taken",
+            "op": "is_true"
+          },
+          "message": "Prélèvements réalisés : antibiothérapie à débuter.",
+          "quote_refs": [
+            "CNGOF-SPILF-IGH-2018-S020"
+          ]
+        },
+        {
+          "when": {
+            "var": "microbiological_samples_taken",
+            "op": "is_false"
+          },
+          "message": "Prélèvements microbiologiques à réaliser avant de débuter l'antibiothérapie.",
+          "quote_refs": [
+            "CNGOF-SPILF-IGH-2018-S020",
+            "CNGOF-SPILF-IGH-2018-S011"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "d4176c539feb532060bae31fa977ab9ff71c23821315a298aeab5cf49c5771fa",
+      "review_note": "Validation du 06/12/2026 (infections génitales hautes, endométrite du post-partum, antibioprophylaxie, CNGOF/SPILF 2018 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-IGH-GRAV-001",
+      "version": "1.0.0",
+      "title": "IGH compliquée avec signes de gravité : prise en charge chirurgicale à envisager rapidement après antibiothérapie probabiliste et mise en condition (CNGOF/SPILF 2018)",
+      "domain": "gynecologie",
+      "subdomain": "infections génitales hautes",
+      "pathology_ids": [
+        "GY-21"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "igh_severity_signs"
+      ],
+      "kind": "alert",
+      "severity": "high",
+      "priority": 75,
+      "applicability": {
+        "any": [
+          {
+            "var": "igh_suspected",
+            "op": "is_true"
+          },
+          {
+            "var": "igh_clinically_probable",
+            "op": "is_true"
+          },
+          {
+            "var": "tubo_ovarian_abscess",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "igh_severity_signs",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "igh_severity_signs"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "alert",
+        "message": "Signes de gravité : prise en charge chirurgicale à envisager rapidement, après instauration d'une antibiothérapie probabiliste et mise en condition adaptée ; cœlioscopie de préférence ; drainage préférable à l'exérèse.",
+        "quote_refs": [
+          "CNGOF-SPILF-IGH-2018-S036",
+          "CNGOF-SPILF-IGH-2018-S037",
+          "CNGOF-SPILF-IGH-2018-S038"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S036",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S037",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S038",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "« Signes de gravité » : appréciation du médecin (non énumérés dans les énoncés extraits). Le sepsis maternel a sa propre règle d'urgence (OB-SEPSIS-001).",
+      "limitations": "CNGOF/SPILF 2018 (infections génitales hautes) ; décision du médecin. Aucune molécule ni dose proposée par le moteur : les schémas sont dans la source.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "signes de gravité",
+          "observations": [
+            {
+              "var": "igh_suspected",
+              "value": true
+            },
+            {
+              "var": "igh_severity_signs",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas de signe de gravité",
+          "observations": [
+            {
+              "var": "igh_suspected",
+              "value": true
+            },
+            {
+              "var": "igh_severity_signs",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "073c6c2d612cbe698eded1b0aa79f3e836ce3e3fbeb401cd518952bd9e5ab48b",
+      "review_note": "Validation du 06/12/2026 (infections génitales hautes, endométrite du post-partum, antibioprophylaxie, CNGOF/SPILF 2018 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-ATO-DRAIN-001",
+      "version": "1.0.0",
+      "title": "Abcès tubo-ovarien de plus de 3 à 4 cm : drainage, de préférence par ponction transvaginale, sans retarder l'antibiothérapie (CNGOF/SPILF 2018)",
+      "domain": "gynecologie",
+      "subdomain": "infections génitales hautes",
+      "pathology_ids": [
+        "GY-21"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "tubo_ovarian_abscess_size_cm"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 55,
+      "applicability": {
+        "all": [
+          {
+            "var": "tubo_ovarian_abscess",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "tubo_ovarian_abscess_size_cm",
+            "op": ">",
+            "value": 3,
+            "unit": "cm",
+            "anchor": "Les ATO de plus de 3 à 4 cm doivent être drainés"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "tubo_ovarian_abscess",
+        "tubo_ovarian_abscess_size_cm"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Abcès tubo-ovarien de plus de 3 à 4 cm : drainage (ponction guidée par l'imagerie, voie transvaginale à préférer, ou cœlioscopie) ; ne pas retarder l'antibiothérapie ni le drainage dès que le diagnostic est posé.",
+        "quote_refs": [
+          "CNGOF-SPILF-IGH-2018-S033",
+          "CNGOF-SPILF-IGH-2018-S032",
+          "CNGOF-SPILF-IGH-2018-S034",
+          "CNGOF-SPILF-IGH-2018-S035"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S033",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S032",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S034",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S035",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "La source donne une fourchette (« plus de 3 à 4 cm ») : au-delà de 4 cm le drainage est retenu ; entre 3 (exclu) et 4 cm (inclus), la règle signale la zone de la fourchette et laisse la décision au médecin ; 3 cm ou moins : critère non atteint.",
+      "limitations": "CNGOF/SPILF 2018 (infections génitales hautes) ; décision du médecin. Aucune molécule ni dose proposée par le moteur : les schémas sont dans la source.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "ATO de 5 cm",
+          "observations": [
+            {
+              "var": "tubo_ovarian_abscess",
+              "value": true
+            },
+            {
+              "var": "tubo_ovarian_abscess_size_cm",
+              "value": 5,
+              "unit": "cm"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "ATO de 3,5 cm",
+          "observations": [
+            {
+              "var": "tubo_ovarian_abscess",
+              "value": true
+            },
+            {
+              "var": "tubo_ovarian_abscess_size_cm",
+              "value": 3.5,
+              "unit": "cm"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "ATO de 3 cm",
+          "observations": [
+            {
+              "var": "tubo_ovarian_abscess",
+              "value": true
+            },
+            {
+              "var": "tubo_ovarian_abscess_size_cm",
+              "value": 3,
+              "unit": "cm"
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "tubo_ovarian_abscess_size_cm",
+            "op": ">",
+            "value": 4,
+            "unit": "cm",
+            "anchor": "Les ATO de plus de 3 à 4 cm doivent être drainés"
+          },
+          "message": "Plus de 4 cm : drainage.",
+          "quote_refs": [
+            "CNGOF-SPILF-IGH-2018-S033"
+          ]
+        },
+        {
+          "when": {
+            "var": "tubo_ovarian_abscess_size_cm",
+            "op": ">",
+            "value": 3,
+            "unit": "cm",
+            "anchor": "Les ATO de plus de 3 à 4 cm doivent être drainés"
+          },
+          "message": "Entre 3 et 4 cm : dans la fourchette de la source (« plus de 3 à 4 cm ») ; indication de drainage à apprécier par le médecin.",
+          "quote_refs": [
+            "CNGOF-SPILF-IGH-2018-S033",
+            "CNGOF-SPILF-IGH-2018-S032"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "a3cea61a96818affff058036a5ac9f553d9260ea0ca8e912e0a29965c7657a8e",
+      "review_note": "Validation du 06/12/2026 (infections génitales hautes, endométrite du post-partum, antibioprophylaxie, CNGOF/SPILF 2018 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-IGH-SUIVI-001",
+      "version": "1.0.0",
+      "title": "IGH traitée en externe : revoir la patiente entre 3 et 5 jours (CNGOF/SPILF 2018)",
+      "domain": "gynecologie",
+      "subdomain": "infections génitales hautes",
+      "pathology_ids": [
+        "GY-21"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "igh_treated_outpatient"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 30,
+      "applicability": {
+        "all": [
+          {
+            "var": "igh_treated_outpatient",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "always": true
+      },
+      "exclusions": [],
+      "required_variables": [
+        "igh_treated_outpatient"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Revoir la patiente entre 3 et 5 jours après la prise en charge initiale : évolution clinique, tolérance, observance, résultats microbiologiques (un rappel individualisé par SMS améliore la venue au contrôle).",
+        "quote_refs": [
+          "CNGOF-SPILF-IGH-2018-S026",
+          "CNGOF-SPILF-IGH-2018-S027"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S026",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S027",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": "OMS 2021 (IST symptomatiques) : chez la femme sexuellement active avec douleur abdominale basse, douleur à la mobilisation cervicale OU sensibilité abdominale basse à l'examen bimanuel -> traitement de l'infection pelvienne le jour même et réévaluation à 3 jours (S3-13, S3-14) ; le CNGOF retient la douleur annexielle provoquée ou la douleur à la mobilisation utérine et une réévaluation entre 3 et 5 jours.",
+      "interpretation_notes": "Rappel de suivi, sans seuil.",
+      "limitations": "CNGOF/SPILF 2018 (infections génitales hautes) ; décision du médecin. Aucune molécule ni dose proposée par le moteur : les schémas sont dans la source.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "traitement externe",
+          "observations": [
+            {
+              "var": "igh_treated_outpatient",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "hospitalisée",
+          "observations": [
+            {
+              "var": "igh_treated_outpatient",
+              "value": false
+            }
+          ],
+          "expect": "not_applicable"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "293b496333dece3a3b89a734579927b36b928106d6332aa2edd164fe855578a6",
+      "review_note": "Validation du 06/12/2026 (infections génitales hautes, endométrite du post-partum, antibioprophylaxie, CNGOF/SPILF 2018 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-IGH-DIU-001",
+      "version": "1.0.0",
+      "title": "IGH sur dispositif intra-utérin : retrait non systématique ; à discuter si forme compliquée ou mauvaise évolution à 3-5 jours (CNGOF/SPILF 2018)",
+      "domain": "gynecologie",
+      "subdomain": "infections génitales hautes",
+      "pathology_ids": [
+        "GY-21"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "iud_in_place"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 35,
+      "applicability": {
+        "all": [
+          {
+            "any": [
+              {
+                "var": "igh_suspected",
+                "op": "is_true"
+              },
+              {
+                "var": "igh_clinically_probable",
+                "op": "is_true"
+              }
+            ]
+          },
+          {
+            "var": "iud_in_place",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "always": true
+      },
+      "exclusions": [],
+      "required_variables": [
+        "iud_in_place"
+      ],
+      "optional_variables": [
+        "igh_complicated",
+        "no_improvement_on_antibiotics"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "IGH sur DIU : le retrait ne s'impose pas de façon systématique dans les formes non compliquées ; il est discuté dans les formes compliquées ou en cas de mauvaise évolution dans les 3 à 5 jours suivant le début de l'antibiothérapie.",
+        "quote_refs": [
+          "CNGOF-SPILF-IGH-2018-S029",
+          "CNGOF-SPILF-IGH-2018-S030"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S029",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S030",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "« Mauvaise évolution » saisie comme absence d'amélioration sous antibiothérapie (appréciation du médecin).",
+      "limitations": "CNGOF/SPILF 2018 (infections génitales hautes) ; décision du médecin. Aucune molécule ni dose proposée par le moteur : les schémas sont dans la source.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "DIU, forme simple",
+          "observations": [
+            {
+              "var": "igh_suspected",
+              "value": true
+            },
+            {
+              "var": "iud_in_place",
+              "value": true
+            },
+            {
+              "var": "igh_complicated",
+              "value": false
+            },
+            {
+              "var": "no_improvement_on_antibiotics",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas de DIU",
+          "observations": [
+            {
+              "var": "igh_suspected",
+              "value": true
+            },
+            {
+              "var": "iud_in_place",
+              "value": false
+            }
+          ],
+          "expect": "not_applicable"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "any": [
+              {
+                "var": "igh_complicated",
+                "op": "is_true"
+              },
+              {
+                "var": "no_improvement_on_antibiotics",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Forme compliquée ou mauvaise évolution : retrait du DIU à discuter.",
+          "quote_refs": [
+            "CNGOF-SPILF-IGH-2018-S030"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "igh_complicated",
+                "op": "is_false"
+              },
+              {
+                "var": "no_improvement_on_antibiotics",
+                "op": "is_false"
+              }
+            ]
+          },
+          "message": "Forme non compliquée, évolution favorable : retrait du DIU non systématique.",
+          "quote_refs": [
+            "CNGOF-SPILF-IGH-2018-S029"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "e67dca5df65b06768294ddb26a0c9ba69dfce6f2bc31790a3e2b98091d55e8f5",
+      "review_note": "Validation du 06/12/2026 (infections génitales hautes, endométrite du post-partum, antibioprophylaxie, CNGOF/SPILF 2018 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-IGH-IST-001",
+      "version": "1.0.0",
+      "title": "IGH associée à une IST : traitement du ou des partenaires, suivi, TAAN à 3-6 mois, préservatifs (CNGOF/SPILF 2018)",
+      "domain": "gynecologie",
+      "subdomain": "infections génitales hautes",
+      "pathology_ids": [
+        "GY-21",
+        "GY-22"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "igh_sti_associated"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 30,
+      "applicability": {
+        "all": [
+          {
+            "var": "igh_sti_associated",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "always": true
+      },
+      "exclusions": [],
+      "required_variables": [
+        "igh_sti_associated"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "IGH associée à une IST : antibiothérapie du ou des partenaires adaptée à l'IST identifiée ; suivi ; TAAN (CT, NG, ± MG) sur prélèvement vaginal 3 à 6 mois après le traitement (infection persistante ou réinfection) ; préservatifs tant que persistent les facteurs de risque d'IST. Après une IGH traitée, la pose d'un DIU n'est pas contre-indiquée chez la femme asymptomatique.",
+        "quote_refs": [
+          "CNGOF-SPILF-IGH-2018-S031",
+          "CNGOF-SPILF-IGH-2018-S061",
+          "CNGOF-SPILF-IGH-2018-S062",
+          "CNGOF-SPILF-IGH-2018-S063",
+          "CNGOF-SPILF-IGH-2018-S059",
+          "CNGOF-SPILF-IGH-2018-S064"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S031",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S061",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S062",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S063",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S059",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S064",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Rappel de suivi, sans seuil ; l'antibiothérapie du partenaire n'est pas détaillée (aucune molécule ni dose).",
+      "limitations": "CNGOF/SPILF 2018 (infections génitales hautes) ; décision du médecin. Aucune molécule ni dose proposée par le moteur : les schémas sont dans la source.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "IST identifiée",
+          "observations": [
+            {
+              "var": "igh_sti_associated",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "sans IST",
+          "observations": [
+            {
+              "var": "igh_sti_associated",
+              "value": false
+            }
+          ],
+          "expect": "not_applicable"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "bd1e549513745d9b8c9ceb9e22203d68a6d2d9c200c7d2d21bdd13affc392804",
+      "review_note": "Validation du 06/12/2026 (infections génitales hautes, endométrite du post-partum, antibioprophylaxie, CNGOF/SPILF 2018 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-ENDOM-PP-001",
+      "version": "1.0.0",
+      "title": "Endométrite du post-partum : diagnostic confirmé par une douleur utérine provoquée et une température ≥ 38 °C (CNGOF/SPILF 2018)",
+      "domain": "obstetrique",
+      "subdomain": "post-partum",
+      "pathology_ids": [
+        "OB-48",
+        "OB-79"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "foul_lochia",
+        "uterine_tenderness",
+        "temperature_c"
+      ],
+      "kind": "diagnostic_criterion",
+      "severity": "moderate",
+      "priority": 45,
+      "applicability": {
+        "all": [
+          {
+            "var": "phase",
+            "op": "==",
+            "value": "postnatal"
+          },
+          {
+            "any": [
+              {
+                "var": "abdominal_or_pelvic_pain",
+                "op": "is_true"
+              },
+              {
+                "var": "fever",
+                "op": "is_true"
+              },
+              {
+                "var": "foul_lochia",
+                "op": "is_true"
+              }
+            ]
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "uterine_tenderness",
+            "op": "is_true"
+          },
+          {
+            "var": "temperature_c",
+            "op": ">=",
+            "value": 38,
+            "unit": "°C",
+            "anchor": "une température ≥ 38°C"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "postpartum",
+        "uterine_tenderness",
+        "temperature_c"
+      ],
+      "optional_variables": [
+        "abdominal_or_pelvic_pain",
+        "fever",
+        "foul_lochia"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "diagnostic_criterion_met",
+        "message": "Post-partum, signes d'appel (douleurs abdomino-pelviennes, fièvre et/ou lochies fétides) avec douleur utérine provoquée et température ≥ 38 °C : critère de confirmation clinique de l'endométrite (ce n'est pas un diagnostic posé par le moteur).",
+        "quote_refs": [
+          "CNGOF-SPILF-IGH-2018-S041",
+          "CNGOF-SPILF-IGH-2018-S042"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S041",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S042",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "38 °C inclus (« ≥ 38°C »). Le sepsis maternel a sa propre règle d'urgence (OB-SEPSIS-001), indépendante de celle-ci.",
+      "limitations": "CNGOF/SPILF 2018 (infections génitales hautes) ; décision du médecin. Aucune molécule ni dose proposée par le moteur : les schémas sont dans la source.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "37,9 °C",
+          "observations": [
+            {
+              "var": "postpartum",
+              "value": true
+            },
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "foul_lochia",
+              "value": true
+            },
+            {
+              "var": "uterine_tenderness",
+              "value": true
+            },
+            {
+              "var": "temperature_c",
+              "value": 37.9,
+              "unit": "°C"
+            }
+          ],
+          "expect": "not_met"
+        },
+        {
+          "name": "38 °C et douleur utérine",
+          "observations": [
+            {
+              "var": "postpartum",
+              "value": true
+            },
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "fever",
+              "value": true
+            },
+            {
+              "var": "uterine_tenderness",
+              "value": true
+            },
+            {
+              "var": "temperature_c",
+              "value": 38,
+              "unit": "°C"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pendant la grossesse",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "postpartum",
+              "value": false
+            },
+            {
+              "var": "fever",
+              "value": true
+            },
+            {
+              "var": "uterine_tenderness",
+              "value": true
+            },
+            {
+              "var": "temperature_c",
+              "value": 38.5,
+              "unit": "°C"
+            }
+          ],
+          "expect": "not_applicable"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "17ea371305c032907d01c3288cf6ac6830b973f094559e52ca50c15e411f77b0",
+      "review_note": "Validation du 06/12/2026 (infections génitales hautes, endométrite du post-partum, antibioprophylaxie, CNGOF/SPILF 2018 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-ENDOM-PP-IMG-001",
+      "version": "1.0.0",
+      "title": "Endométrite du post-partum sans réponse après 72 heures d'antibiothérapie ou fièvre persistante : imagerie (TDM ou IRM injectée) à la recherche d'une complication (CNGOF/SPILF 2018)",
+      "domain": "obstetrique",
+      "subdomain": "post-partum",
+      "pathology_ids": [
+        "OB-48",
+        "OB-79"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "postpartum_endometritis",
+        "persistent_fever_on_antibiotics",
+        "antibiotic_duration_hours"
+      ],
+      "kind": "alert",
+      "severity": "moderate",
+      "priority": 55,
+      "applicability": {
+        "all": [
+          {
+            "var": "postpartum_endometritis",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "any": [
+          {
+            "all": [
+              {
+                "var": "no_improvement_on_antibiotics",
+                "op": "is_true"
+              },
+              {
+                "var": "antibiotic_duration_hours",
+                "op": ">=",
+                "value": 72,
+                "unit": "hours",
+                "anchor": "En cas de non-réponse après 72 heures d’antibiothérapie adaptée"
+              }
+            ]
+          },
+          {
+            "var": "persistent_fever_on_antibiotics",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "postpartum_endometritis"
+      ],
+      "optional_variables": [
+        "no_improvement_on_antibiotics",
+        "persistent_fever_on_antibiotics",
+        "antibiotic_duration_hours"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "alert",
+        "message": "Endométrite du post-partum sans réponse à l'antibiothérapie adaptée : imagerie à la recherche d'une complication ; devant une fièvre persistante, TDM ou IRM avec injection à la recherche d'une thrombophlébite pelvienne ou d'un abcès profond.",
+        "quote_refs": [
+          "CNGOF-SPILF-IGH-2018-S043",
+          "CNGOF-SPILF-IGH-2018-S046",
+          "CNGOF-SPILF-IGH-2018-S047"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S043",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S046",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S047",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "« après 72 heures » lu comme 72 heures incluses. Le traitement d'une thrombophlébite pelvienne associée (S047) est cité sans molécule ni dose.",
+      "limitations": "CNGOF/SPILF 2018 (infections génitales hautes) ; décision du médecin. Aucune molécule ni dose proposée par le moteur : les schémas sont dans la source.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "48 h sans réponse",
+          "observations": [
+            {
+              "var": "postpartum_endometritis",
+              "value": true
+            },
+            {
+              "var": "no_improvement_on_antibiotics",
+              "value": true
+            },
+            {
+              "var": "antibiotic_duration_hours",
+              "value": 48,
+              "unit": "hours"
+            },
+            {
+              "var": "persistent_fever_on_antibiotics",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        },
+        {
+          "name": "72 h sans réponse",
+          "observations": [
+            {
+              "var": "postpartum_endometritis",
+              "value": true
+            },
+            {
+              "var": "no_improvement_on_antibiotics",
+              "value": true
+            },
+            {
+              "var": "antibiotic_duration_hours",
+              "value": 72,
+              "unit": "hours"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "fièvre persistante",
+          "observations": [
+            {
+              "var": "postpartum_endometritis",
+              "value": true
+            },
+            {
+              "var": "persistent_fever_on_antibiotics",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "5eafd5ef4205bb172697f1652c6a57a7fdf35558fcb9422ad7e86d1996398bb2",
+      "review_note": "Validation du 06/12/2026 (infections génitales hautes, endométrite du post-partum, antibioprophylaxie, CNGOF/SPILF 2018 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-ATBP-GESTE-001",
+      "version": "1.0.0",
+      "title": "Gestes sans antibioprophylaxie recommandée : hystérosalpingographie, hystéroscopie, pose de DIU, délivrance artificielle ou révision utérine, IVG médicamenteuse (CNGOF/SPILF 2018)",
+      "domain": "gynecologie",
+      "subdomain": "antibioprophylaxie",
+      "pathology_ids": [
+        "GY-21"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "gyn_procedure"
+      ],
+      "kind": "information",
+      "severity": "low",
+      "priority": 20,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "var": "gyn_procedure",
+        "op": "in",
+        "values": [
+          "hysterosalpingographie",
+          "hysteroscopie",
+          "pose_diu",
+          "delivrance_artificielle_ou_revision_uterine",
+          "ivg_medicamenteuse"
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "gyn_procedure"
+      ],
+      "optional_variables": [
+        "sti_risk"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "information",
+        "message": "Antibioprophylaxie non recommandée pour ce geste.",
+        "quote_refs": [
+          "CNGOF-SPILF-IGH-2018-S051",
+          "CNGOF-SPILF-IGH-2018-S052",
+          "CNGOF-SPILF-IGH-2018-S055",
+          "CNGOF-SPILF-IGH-2018-S057",
+          "CNGOF-SPILF-IGH-2018-S058",
+          "CNGOF-SPILF-IGH-2018-S053",
+          "CNGOF-SPILF-IGH-2018-S054",
+          "CNGOF-SPILF-IGH-2018-S056"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S051",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S052",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S055",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S057",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S058",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S053",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S054",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S056",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Information négative (ne pas prescrire) ; la césarienne a sa propre règle (OB-ATBP-CES-001).",
+      "limitations": "CNGOF/SPILF 2018 (infections génitales hautes) ; décision du médecin. Aucune molécule ni dose proposée par le moteur : les schémas sont dans la source.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "hystéroscopie",
+          "observations": [
+            {
+              "var": "gyn_procedure",
+              "value": "hysteroscopie"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "césarienne",
+          "observations": [
+            {
+              "var": "gyn_procedure",
+              "value": "cesarienne"
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "gyn_procedure",
+            "op": "in",
+            "values": [
+              "hysterosalpingographie"
+            ]
+          },
+          "message": "Hystérosalpingographie : antibioprophylaxie systématique non recommandée.",
+          "quote_refs": [
+            "CNGOF-SPILF-IGH-2018-S051"
+          ]
+        },
+        {
+          "when": {
+            "var": "gyn_procedure",
+            "op": "in",
+            "values": [
+              "hysteroscopie"
+            ]
+          },
+          "message": "Hystéroscopie diagnostique ou opératoire : antibioprophylaxie non recommandée.",
+          "quote_refs": [
+            "CNGOF-SPILF-IGH-2018-S052"
+          ]
+        },
+        {
+          "when": {
+            "var": "gyn_procedure",
+            "op": "in",
+            "values": [
+              "pose_diu"
+            ]
+          },
+          "message": "Pose d'un DIU : pas d'antibioprophylaxie ; chez la femme à risque d'IST, proposer un dépistage des agents d'IST avant ou au moment de la pose.",
+          "quote_refs": [
+            "CNGOF-SPILF-IGH-2018-S055",
+            "CNGOF-SPILF-IGH-2018-S056",
+            "CNGOF-SPILF-IGH-2018-S053",
+            "CNGOF-SPILF-IGH-2018-S054"
+          ]
+        },
+        {
+          "when": {
+            "var": "gyn_procedure",
+            "op": "in",
+            "values": [
+              "delivrance_artificielle_ou_revision_uterine"
+            ]
+          },
+          "message": "Délivrance artificielle ou révision utérine : pas d'antibioprophylaxie ; geste en conditions d'asepsie chirurgicale.",
+          "quote_refs": [
+            "CNGOF-SPILF-IGH-2018-S057"
+          ]
+        },
+        {
+          "when": {
+            "var": "gyn_procedure",
+            "op": "in",
+            "values": [
+              "ivg_medicamenteuse"
+            ]
+          },
+          "message": "IVG médicamenteuse : pas d'indication d'antibioprophylaxie.",
+          "quote_refs": [
+            "CNGOF-SPILF-IGH-2018-S058"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "239795b7966c98bea0e1e851c9f56804cd4b85c1ff099272ece5e303fbc72d56",
+      "review_note": "Validation du 06/12/2026 (infections génitales hautes, endométrite du post-partum, antibioprophylaxie, CNGOF/SPILF 2018 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-DIU-IST-001",
+      "version": "1.0.0",
+      "title": "Pose de DIU chez une femme à risque d'IST : proposer un dépistage des agents d'IST (CNGOF/SPILF 2018)",
+      "domain": "gynecologie",
+      "subdomain": "antibioprophylaxie",
+      "pathology_ids": [
+        "GY-21",
+        "GY-22"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "gyn_procedure",
+        "sti_risk"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 25,
+      "applicability": {
+        "all": [
+          {
+            "var": "gyn_procedure",
+            "op": "in",
+            "values": [
+              "pose_diu"
+            ]
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "sti_risk",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "gyn_procedure",
+        "sti_risk"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Femme à risque d'IST : proposer un dépistage des agents d'IST avant ou au moment de la pose du DIU.",
+        "quote_refs": [
+          "CNGOF-SPILF-IGH-2018-S056"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S056",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "« À risque d'IST » : appréciation du médecin.",
+      "limitations": "CNGOF/SPILF 2018 (infections génitales hautes) ; décision du médecin. Aucune molécule ni dose proposée par le moteur : les schémas sont dans la source.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "à risque",
+          "observations": [
+            {
+              "var": "gyn_procedure",
+              "value": "pose_diu"
+            },
+            {
+              "var": "sti_risk",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas à risque",
+          "observations": [
+            {
+              "var": "gyn_procedure",
+              "value": "pose_diu"
+            },
+            {
+              "var": "sti_risk",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "135ba81f5feba22cb45a50e82a53829a5774157da911714e10568d8b4c2753d7",
+      "review_note": "Validation du 06/12/2026 (infections génitales hautes, endométrite du post-partum, antibioprophylaxie, CNGOF/SPILF 2018 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-ATBP-CES-001",
+      "version": "1.0.0",
+      "title": "Césarienne : antibioprophylaxie systématique, si possible 30 minutes avant l'incision (CNGOF/SPILF 2018)",
+      "domain": "obstetrique",
+      "subdomain": "antibioprophylaxie",
+      "pathology_ids": [
+        "OB-68"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "gyn_procedure"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "var": "gyn_procedure",
+        "op": "in",
+        "values": [
+          "cesarienne"
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "gyn_procedure"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [
+        "antibiotic_allergy_history"
+      ],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Césarienne : antibioprophylaxie systématiquement recommandée, administrée si possible 30 minutes avant l'incision. Molécule et dose : voir la source ; aucune proposée par le moteur.",
+        "quote_refs": [
+          "CNGOF-SPILF-IGH-2018-S048",
+          "CNGOF-SPILF-IGH-2018-S049",
+          "CNGOF-SPILF-IGH-2018-S050"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S048",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S049",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S050",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Recommandation médicamenteuse : suspendue tant que l'antécédent d'allergie aux antibiotiques n'est pas documenté.",
+      "limitations": "CNGOF/SPILF 2018 (infections génitales hautes) ; décision du médecin. Aucune molécule ni dose proposée par le moteur : les schémas sont dans la source.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "césarienne",
+          "observations": [
+            {
+              "var": "gyn_procedure",
+              "value": "cesarienne"
+            },
+            {
+              "var": "antibiotic_allergy_history",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "hystéroscopie",
+          "observations": [
+            {
+              "var": "gyn_procedure",
+              "value": "hysteroscopie"
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "d62be1f6daacfd8614311fc91410dbf9740508beb6f830c21e5cc62954a086c4",
+      "review_note": "Validation du 06/12/2026 (infections génitales hautes, endométrite du post-partum, antibioprophylaxie, CNGOF/SPILF 2018 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-IST-LEUCO-001",
+      "version": "1.0.0",
+      "title": "Leucorrhées : interrogatoire, examen (IGH, chirurgie, grossesse), toucher vaginal, dépistage VIH et syphilis (OMS 2021)",
+      "domain": "gynecologie",
+      "subdomain": "IST",
+      "pathology_ids": [
+        "GY-20",
+        "GY-22"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "abnormal_vaginal_discharge"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 30,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "abnormal_vaginal_discharge",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "abnormal_vaginal_discharge"
+      ],
+      "optional_variables": [
+        "cervical_motion_tenderness"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Leucorrhées : antécédents médicaux et sexuels, évaluation du risque d'IST ; examen abdominal et pelvien pour rechercher une infection génitale haute, une urgence chirurgicale ou une grossesse ; examen vulvo-vaginal ; toucher vaginal (douleur à la mobilisation cervicale, aspect des leucorrhées) ; proposer les tests VIH et syphilis.",
+        "quote_refs": [
+          "WHO-STI-SYMPTOMATIC-2021-S2-07",
+          "WHO-STI-SYMPTOMATIC-2021-S2-08"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "WHO-STI-SYMPTOMATIC-2021-S2-07",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-STI-SYMPTOMATIC-2021-S2-08",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Pas de seuil. Une douleur à la mobilisation cervicale oriente vers les règles d'infection génitale haute (CNGOF/SPILF).",
+      "limitations": "OMS 2021, IST symptomatiques (rang 4 de la politique de preuves ; aucune source française équivalente dans la base) ; décision du médecin. Aucune molécule ni dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "leucorrhées",
+          "observations": [
+            {
+              "var": "abnormal_vaginal_discharge",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas de leucorrhées",
+          "observations": [
+            {
+              "var": "abnormal_vaginal_discharge",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "cervical_motion_tenderness",
+            "op": "is_true"
+          },
+          "message": "Douleur à la mobilisation cervicale : rechercher une infection génitale haute.",
+          "quote_refs": [
+            "WHO-STI-SYMPTOMATIC-2021-S2-07"
+          ]
+        },
+        {
+          "when": {
+            "var": "cervical_motion_tenderness",
+            "op": "is_false"
+          },
+          "message": "Pas de douleur à la mobilisation cervicale notée.",
+          "quote_refs": [
+            "WHO-STI-SYMPTOMATIC-2021-S2-07"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "2c87ef8055291ae9d5d222cd8060d4bf60bfa095eee4bd0e88372c10fa2e954b",
+      "review_note": "Validation du 06/12/2026 (IST basses OMS 2021 et dépistage des IST avant DIU CNGOF 2018 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-IST-LEUCO-TTT-001",
+      "version": "1.0.0",
+      "title": "Leucorrhées : traitement de N. gonorrhoeae, C. trachomatis et/ou T. vaginalis guidé par les tests moléculaires ou, à défaut, par test rapide, examen au spéculum ou approche syndromique ; vaginose et candidose selon l'aspect (OMS 2021)",
+      "domain": "gynecologie",
+      "subdomain": "IST",
+      "pathology_ids": [
+        "GY-20",
+        "GY-22"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "abnormal_vaginal_discharge",
+        "naat_same_day_available"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 35,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "abnormal_vaginal_discharge",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "abnormal_vaginal_discharge"
+      ],
+      "optional_variables": [
+        "naat_same_day_available",
+        "vaginal_discharge_type",
+        "cervicitis_on_speculum"
+      ],
+      "contraindication_checks": [
+        "antibiotic_allergy_history"
+      ],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Leucorrhées : traitement de N. gonorrhoeae, C. trachomatis et/ou T. vaginalis le jour de la consultation, de préférence guidé par des tests moléculaires de qualité (auto-prélèvement ou prélèvement vaginal par le soignant, ou urines) ; à défaut, test rapide de qualité, examen au spéculum (cervicite) ou traitement syndromique. Vaginose bactérienne et candidose selon l'aspect des leucorrhées (tenaces ou fluides : vaginose ; grumeleuses avec prurit : candidose) ou la microscopie. Aucune molécule ni dose proposée par le moteur.",
+        "quote_refs": [
+          "WHO-STI-SYMPTOMATIC-2021-S2-06",
+          "WHO-STI-SYMPTOMATIC-2021-S2-08",
+          "WHO-STI-SYMPTOMATIC-2021-S2-09"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "WHO-STI-SYMPTOMATIC-2021-S2-06",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-STI-SYMPTOMATIC-2021-S2-08",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-STI-SYMPTOMATIC-2021-S2-09",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Recommandation thérapeutique : suspendue tant que l'antécédent d'allergie aux antibiotiques n'est pas documenté. Les branches suivent le contexte de laboratoire (TAAN le jour même ou non) ; l'aspect des leucorrhées complète le message.",
+      "limitations": "OMS 2021, IST symptomatiques (rang 4 de la politique de preuves ; aucune source française équivalente dans la base) ; décision du médecin. Aucune molécule ni dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "TAAN disponibles",
+          "observations": [
+            {
+              "var": "abnormal_vaginal_discharge",
+              "value": true
+            },
+            {
+              "var": "naat_same_day_available",
+              "value": true
+            },
+            {
+              "var": "antibiotic_allergy_history",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas de leucorrhées",
+          "observations": [
+            {
+              "var": "abnormal_vaginal_discharge",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "naat_same_day_available",
+            "op": "is_true"
+          },
+          "message": "TAAN le jour même : traiter N. gonorrhoeae, C. trachomatis et/ou T. vaginalis selon les résultats.",
+          "quote_refs": [
+            "WHO-STI-SYMPTOMATIC-2021-S2-08"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "naat_same_day_available",
+                "op": "is_false"
+              },
+              {
+                "var": "cervicitis_on_speculum",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Sans TAAN le jour même, cervicite au spéculum : traiter N. gonorrhoeae et C. trachomatis ; vaginose bactérienne et T. vaginalis si leucorrhées ; candidose selon l'aspect.",
+          "quote_refs": [
+            "WHO-STI-SYMPTOMATIC-2021-S2-09"
+          ]
+        },
+        {
+          "when": {
+            "var": "naat_same_day_available",
+            "op": "is_false"
+          },
+          "message": "Sans TAAN le jour même : test rapide de qualité si disponible, sinon examen au spéculum ; sans test ni spéculum possible, traitement syndromique (personnes à haut risque d'IST et leucorrhées à l'examen).",
+          "quote_refs": [
+            "WHO-STI-SYMPTOMATIC-2021-S2-09"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "6a82084e44385b1aa0690f7e834457a6c1d0464eb4c1bcc0fb98fe4b58ef09e9",
+      "review_note": "Validation du 06/12/2026 (IST basses OMS 2021 et dépistage des IST avant DIU CNGOF 2018 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-IST-LEUCO-PERSIST-001",
+      "version": "1.0.0",
+      "title": "Leucorrhées récidivantes ou persistantes : orientation vers un centre doté d'un laboratoire ou avis spécialisé (OMS 2021)",
+      "domain": "gynecologie",
+      "subdomain": "IST",
+      "pathology_ids": [
+        "GY-20",
+        "GY-22"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "discharge_recurrent_or_persistent"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 30,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "discharge_recurrent_or_persistent",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "discharge_recurrent_or_persistent"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Leucorrhées récidivantes ou persistantes : orienter vers un centre capable de diagnostiquer N. gonorrhoeae, C. trachomatis, M. genitalium, T. vaginalis et la vaginose bactérienne et de rechercher les résistances, ou vers un avis spécialisé (expert des IST ou gynécologue).",
+        "quote_refs": [
+          "WHO-STI-SYMPTOMATIC-2021-S2-10"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "WHO-STI-SYMPTOMATIC-2021-S2-10",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Pas de seuil de récidive dans la source.",
+      "limitations": "OMS 2021, IST symptomatiques (rang 4 de la politique de preuves ; aucune source française équivalente dans la base) ; décision du médecin. Aucune molécule ni dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "persistantes",
+          "observations": [
+            {
+              "var": "discharge_recurrent_or_persistent",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "premier épisode",
+          "observations": [
+            {
+              "var": "discharge_recurrent_or_persistent",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "c968ee5271ab17683458412150e82c67ff8e9b75b55dcede95f1ddab5b130420",
+      "review_note": "Validation du 06/12/2026 (IST basses OMS 2021 et dépistage des IST avant DIU CNGOF 2018 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-IST-DAB-ORIENT-001",
+      "version": "1.0.0",
+      "title": "Douleur abdominale basse chez une femme sexuellement active : situations imposant une évaluation chirurgicale ou gynécologique (OMS 2021)",
+      "domain": "gynecologie",
+      "subdomain": "IST",
+      "pathology_ids": [
+        "GY-21",
+        "GY-22"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "missed_or_overdue_period",
+        "recent_delivery_abortion_or_miscarriage",
+        "abdominal_guarding_or_rebound",
+        "abnormal_bleeding_beyond_spotting",
+        "abdominal_mass",
+        "suspected_cervical_lesion"
+      ],
+      "kind": "alert",
+      "severity": "high",
+      "priority": 70,
+      "applicability": {
+        "all": [
+          {
+            "var": "sexually_active",
+            "op": "is_true"
+          },
+          {
+            "var": "abdominal_or_pelvic_pain",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "any": [
+          {
+            "var": "missed_or_overdue_period",
+            "op": "is_true"
+          },
+          {
+            "var": "recent_delivery_abortion_or_miscarriage",
+            "op": "is_true"
+          },
+          {
+            "var": "abdominal_guarding_or_rebound",
+            "op": "is_true"
+          },
+          {
+            "var": "abnormal_bleeding_beyond_spotting",
+            "op": "is_true"
+          },
+          {
+            "var": "abdominal_mass",
+            "op": "is_true"
+          },
+          {
+            "var": "suspected_cervical_lesion",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "sexually_active",
+        "abdominal_or_pelvic_pain"
+      ],
+      "optional_variables": [
+        "missed_or_overdue_period",
+        "recent_delivery_abortion_or_miscarriage",
+        "abdominal_guarding_or_rebound",
+        "abnormal_bleeding_beyond_spotting",
+        "abdominal_mass",
+        "suspected_cervical_lesion"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "alert",
+        "message": "Douleur abdominale basse avec retard de règles, accouchement, avortement ou fausse couche récents, défense ou douleur à la décompression, saignement anormal au-delà de spottings, masse abdominale ou lésion cervicale suspecte : orientation vers une évaluation chirurgicale ou gynécologique.",
+        "quote_refs": [
+          "WHO-STI-SYMPTOMATIC-2021-S3-14",
+          "WHO-STI-SYMPTOMATIC-2021-S3-12",
+          "WHO-STI-SYMPTOMATIC-2021-S3-11"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "WHO-STI-SYMPTOMATIC-2021-S3-14",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-STI-SYMPTOMATIC-2021-S3-12",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-STI-SYMPTOMATIC-2021-S3-11",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Alerte d'orientation ; un test de grossesse positif relève aussi du diagnostic différentiel validé (GEU jamais écartée).",
+      "limitations": "OMS 2021, IST symptomatiques (rang 4 de la politique de preuves ; aucune source française équivalente dans la base) ; décision du médecin. Aucune molécule ni dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "défense abdominale",
+          "observations": [
+            {
+              "var": "sexually_active",
+              "value": true
+            },
+            {
+              "var": "abdominal_or_pelvic_pain",
+              "value": true
+            },
+            {
+              "var": "abdominal_guarding_or_rebound",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "aucune situation",
+          "observations": [
+            {
+              "var": "sexually_active",
+              "value": true
+            },
+            {
+              "var": "abdominal_or_pelvic_pain",
+              "value": true
+            },
+            {
+              "var": "missed_or_overdue_period",
+              "value": false
+            },
+            {
+              "var": "recent_delivery_abortion_or_miscarriage",
+              "value": false
+            },
+            {
+              "var": "abdominal_guarding_or_rebound",
+              "value": false
+            },
+            {
+              "var": "abnormal_bleeding_beyond_spotting",
+              "value": false
+            },
+            {
+              "var": "abdominal_mass",
+              "value": false
+            },
+            {
+              "var": "suspected_cervical_lesion",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "33266278485ccaf39e5ca03997c0a3cdb3c2f1f0a1a5a7cac1c758ccf0e41cbd",
+      "review_note": "Validation du 06/12/2026 (IST basses OMS 2021 et dépistage des IST avant DIU CNGOF 2018 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-IST-ULC-001",
+      "version": "1.0.0",
+      "title": "Ulcération anogénitale : examen, TAAN (HSV, syphilis), sérologie syphilitique, tests VIH, antalgiques (OMS 2021)",
+      "domain": "gynecologie",
+      "subdomain": "IST",
+      "pathology_ids": [
+        "GY-22"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "anogenital_ulcer"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 35,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "anogenital_ulcer",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "anogenital_ulcer"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Ulcération anogénitale : antécédents médicaux et sexuels, risque d'IST ; examen des régions génitale et anale ; TAAN sur la lésion (herpès simplex et Treponema pallidum ; lymphogranulomatose vénérienne selon l'épidémiologie locale) ; sérologie de la syphilis ; proposer le test VIH ; antalgiques si douleur.",
+        "quote_refs": [
+          "WHO-STI-SYMPTOMATIC-2021-S4-15",
+          "WHO-STI-SYMPTOMATIC-2021-S4-16",
+          "WHO-STI-SYMPTOMATIC-2021-S4-17",
+          "WHO-STI-SYMPTOMATIC-2021-S4-19"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "WHO-STI-SYMPTOMATIC-2021-S4-15",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-STI-SYMPTOMATIC-2021-S4-16",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-STI-SYMPTOMATIC-2021-S4-17",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-STI-SYMPTOMATIC-2021-S4-19",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Sans seuil. Chancre mou à rechercher seulement là où des cas sont rapportés (épidémiologie locale, non codée).",
+      "limitations": "OMS 2021, IST symptomatiques (rang 4 de la politique de preuves ; aucune source française équivalente dans la base) ; décision du médecin. Aucune molécule ni dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "ulcération",
+          "observations": [
+            {
+              "var": "anogenital_ulcer",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas d'ulcération",
+          "observations": [
+            {
+              "var": "anogenital_ulcer",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "c45ac7f437fbd70aae948aaf0b4a91a0df66fde16f5769d2cc9d285a3db99826",
+      "review_note": "Validation du 06/12/2026 (IST basses OMS 2021 et dépistage des IST avant DIU CNGOF 2018 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-IST-ULC-TTT-001",
+      "version": "1.0.0",
+      "title": "Ulcération anogénitale : traitement de la syphilis et/ou de l'herpès selon les résultats ou syndromique le jour même (OMS 2021)",
+      "domain": "gynecologie",
+      "subdomain": "IST",
+      "pathology_ids": [
+        "GY-22"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "anogenital_ulcer"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 36,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "anogenital_ulcer",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "anogenital_ulcer"
+      ],
+      "optional_variables": [
+        "ulcer_recurrent_or_vesicular",
+        "syphilis_treated_last_3_months"
+      ],
+      "contraindication_checks": [
+        "antibiotic_allergy_history"
+      ],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Ulcération anogénitale : traitement de la syphilis et/ou de l'herpès simplex selon les résultats du jour, ou syndromique le jour même puis adapté aux résultats. Aucune molécule ni dose proposée par le moteur.",
+        "quote_refs": [
+          "WHO-STI-SYMPTOMATIC-2021-S4-17",
+          "WHO-STI-SYMPTOMATIC-2021-S4-18"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "WHO-STI-SYMPTOMATIC-2021-S4-17",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-STI-SYMPTOMATIC-2021-S4-18",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Recommandation thérapeutique : suspendue tant que l'antécédent d'allergie aux antibiotiques n'est pas documenté. « in the past three months » : traitement de la syphilis dans les trois derniers mois, donnée saisie.",
+      "limitations": "OMS 2021, IST symptomatiques (rang 4 de la politique de preuves ; aucune source française équivalente dans la base) ; décision du médecin. Aucune molécule ni dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "ulcération vésiculeuse",
+          "observations": [
+            {
+              "var": "anogenital_ulcer",
+              "value": true
+            },
+            {
+              "var": "ulcer_recurrent_or_vesicular",
+              "value": true
+            },
+            {
+              "var": "antibiotic_allergy_history",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas d'ulcération",
+          "observations": [
+            {
+              "var": "anogenital_ulcer",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "ulcer_recurrent_or_vesicular",
+                "op": "is_true"
+              },
+              {
+                "var": "syphilis_treated_last_3_months",
+                "op": "is_false"
+              }
+            ]
+          },
+          "message": "Ulcération récidivante ou vésiculeuse : traiter l'herpès ; pas de traitement récent de la syphilis (3 derniers mois) : traiter aussi la syphilis.",
+          "quote_refs": [
+            "WHO-STI-SYMPTOMATIC-2021-S4-18"
+          ]
+        },
+        {
+          "when": {
+            "var": "ulcer_recurrent_or_vesicular",
+            "op": "is_true"
+          },
+          "message": "Ulcération récidivante ou vésiculeuse : traiter l'herpès.",
+          "quote_refs": [
+            "WHO-STI-SYMPTOMATIC-2021-S4-18"
+          ]
+        },
+        {
+          "when": {
+            "var": "syphilis_treated_last_3_months",
+            "op": "is_false"
+          },
+          "message": "Pas de traitement de la syphilis dans les 3 derniers mois : traiter la syphilis.",
+          "quote_refs": [
+            "WHO-STI-SYMPTOMATIC-2021-S4-18"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "10e1fb0f3c326ef7349d48f819a02a3b47037f39dcc7675b0a67a58c3a4a9a2b",
+      "review_note": "Validation du 06/12/2026 (IST basses OMS 2021 et dépistage des IST avant DIU CNGOF 2018 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-IST-ANORECT-001",
+      "version": "1.0.0",
+      "title": "Écoulement anorectal après rapports anaux réceptifs : examen, TAAN (N. gonorrhoeae, C. trachomatis), traitement des infections détectées ; herpès si douleur anorectale (OMS 2021)",
+      "domain": "gynecologie",
+      "subdomain": "IST",
+      "pathology_ids": [
+        "GY-22"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "anorectal_discharge"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 35,
+      "applicability": {
+        "all": [
+          {
+            "var": "receptive_anal_sex",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "anorectal_discharge",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "anorectal_discharge",
+        "receptive_anal_sex"
+      ],
+      "optional_variables": [
+        "anorectal_pain"
+      ],
+      "contraindication_checks": [
+        "antibiotic_allergy_history"
+      ],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Écoulement anorectal : examen génital et périanal, toucher rectal si acceptable (anuscopie si possible) ; TAAN sur écouvillon anorectal (N. gonorrhoeae, C. trachomatis) et traitement des infections détectées, ou traitement syndromique si pas de test ; proposer les tests VIH et syphilis ; orientation si l'écoulement persiste. Aucune molécule ni dose proposée par le moteur.",
+        "quote_refs": [
+          "WHO-STI-SYMPTOMATIC-2021-S5-20",
+          "WHO-STI-SYMPTOMATIC-2021-S5-21",
+          "WHO-STI-SYMPTOMATIC-2021-S5-22",
+          "WHO-STI-SYMPTOMATIC-2021-S5-23",
+          "WHO-STI-SYMPTOMATIC-2021-S5-24"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "WHO-STI-SYMPTOMATIC-2021-S5-20",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-STI-SYMPTOMATIC-2021-S5-21",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-STI-SYMPTOMATIC-2021-S5-22",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-STI-SYMPTOMATIC-2021-S5-23",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-STI-SYMPTOMATIC-2021-S5-24",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Recommandation thérapeutique : suspendue tant que l'antécédent d'allergie aux antibiotiques n'est pas documenté.",
+      "limitations": "OMS 2021, IST symptomatiques (rang 4 de la politique de preuves ; aucune source française équivalente dans la base) ; décision du médecin. Aucune molécule ni dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "écoulement et douleur",
+          "observations": [
+            {
+              "var": "receptive_anal_sex",
+              "value": true
+            },
+            {
+              "var": "anorectal_discharge",
+              "value": true
+            },
+            {
+              "var": "anorectal_pain",
+              "value": true
+            },
+            {
+              "var": "antibiotic_allergy_history",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas de rapports anaux",
+          "observations": [
+            {
+              "var": "receptive_anal_sex",
+              "value": false
+            },
+            {
+              "var": "anorectal_discharge",
+              "value": true
+            }
+          ],
+          "expect": "not_applicable"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "anorectal_pain",
+            "op": "is_true"
+          },
+          "message": "Douleur anorectale : traiter aussi l'herpès simplex.",
+          "quote_refs": [
+            "WHO-STI-SYMPTOMATIC-2021-S5-22",
+            "WHO-STI-SYMPTOMATIC-2021-S5-23"
+          ]
+        },
+        {
+          "when": {
+            "var": "anorectal_pain",
+            "op": "is_false"
+          },
+          "message": "Pas de douleur anorectale notée.",
+          "quote_refs": [
+            "WHO-STI-SYMPTOMATIC-2021-S5-22"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "b0058f7a4425d3a7ac210a6a5f2166a2e6f8509a14427c6b92d1c81ba08df4f1",
+      "review_note": "Validation du 06/12/2026 (IST basses OMS 2021 et dépistage des IST avant DIU CNGOF 2018 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "GY-DIU-IST-RF-001",
+      "version": "1.0.0",
+      "title": "Avant un DIU : dépistage des IST (Chlamydia, gonocoque) en présence de facteurs de risque (CNGOF 2018)",
+      "domain": "gynecologie",
+      "subdomain": "IST",
+      "pathology_ids": [
+        "GY-22",
+        "GY-21"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "gyn_procedure",
+        "recent_partner_lt_3_months",
+        "multiple_partners_last_year",
+        "sti_history",
+        "unprotected_sex"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 26,
+      "applicability": {
+        "all": [
+          {
+            "var": "gyn_procedure",
+            "op": "in",
+            "values": [
+              "pose_diu"
+            ]
+          }
+        ]
+      },
+      "criteria": {
+        "any": [
+          {
+            "var": "age_years",
+            "op": "<",
+            "value": 25,
+            "unit": "years",
+            "anchor": "âge inférieur à 25 ans"
+          },
+          {
+            "var": "recent_partner_lt_3_months",
+            "op": "is_true"
+          },
+          {
+            "var": "multiple_partners_last_year",
+            "op": "is_true"
+          },
+          {
+            "var": "sti_history",
+            "op": "is_true"
+          },
+          {
+            "var": "unprotected_sex",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "gyn_procedure"
+      ],
+      "optional_variables": [
+        "age_years",
+        "recent_partner_lt_3_months",
+        "multiple_partners_last_year",
+        "sti_history",
+        "unprotected_sex"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Facteur de risque d'IST présent (âge inférieur à 25 ans, nouveau partenaire depuis moins de trois mois, partenaires multiples dans l'année, antécédent d'IST, rapports non protégés) : dépistage des IST, notamment Chlamydia trachomatis et Neisseria gonorrhoeae, idéalement le jour de la prescription du DIU, ou le jour de la pose sans la retarder si la patiente est asymptomatique. Sans facteur de risque, pas de dépistage systématique.",
+        "quote_refs": [
+          "CNGOF-CONTRACEPTION-2018-S075",
+          "CNGOF-CONTRACEPTION-2018-S076",
+          "CNGOF-CONTRACEPTION-2018-S074",
+          "CNGOF-CONTRACEPTION-2018-S107"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S075",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S076",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S074",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-CONTRACEPTION-2018-S107",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Définition sourcée des facteurs de risque (CNGOF contraception 2018), complémentaire de la règle validée GY-DIU-IST-001 (« femme à risque d'IST » appréciée par le médecin, CNGOF/SPILF 2018). Âge : moins de 25 ans, 25 ans exclu.",
+      "limitations": "CNGOF 2018 (contraception) ; décision du médecin.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-06",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "23 ans",
+          "observations": [
+            {
+              "var": "gyn_procedure",
+              "value": "pose_diu"
+            },
+            {
+              "var": "age_years",
+              "value": 23,
+              "unit": "years"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "30 ans sans facteur",
+          "observations": [
+            {
+              "var": "gyn_procedure",
+              "value": "pose_diu"
+            },
+            {
+              "var": "age_years",
+              "value": 30,
+              "unit": "years"
+            },
+            {
+              "var": "recent_partner_lt_3_months",
+              "value": false
+            },
+            {
+              "var": "multiple_partners_last_year",
+              "value": false
+            },
+            {
+              "var": "sti_history",
+              "value": false
+            },
+            {
+              "var": "unprotected_sex",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        },
+        {
+          "name": "25 ans sans facteur",
+          "observations": [
+            {
+              "var": "gyn_procedure",
+              "value": "pose_diu"
+            },
+            {
+              "var": "age_years",
+              "value": 25,
+              "unit": "years"
+            },
+            {
+              "var": "recent_partner_lt_3_months",
+              "value": false
+            },
+            {
+              "var": "multiple_partners_last_year",
+              "value": false
+            },
+            {
+              "var": "sti_history",
+              "value": false
+            },
+            {
+              "var": "unprotected_sex",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-06",
+      "validated_sha256": "1b6c9a21350999b3da70b35565282f186f390d7385ee85d3197fc3cf6a423ca7",
+      "review_note": "Validation du 06/12/2026 (IST basses OMS 2021 et dépistage des IST avant DIU CNGOF 2018 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-ENDOM-PP-TTT-001",
+      "version": "1.0.0",
+      "title": "Endométrite du post-partum : antibiothérapie de première intention, ou association adaptée en cas d'allergie grave aux pénicillines (CNGOF/SPILF 2018)",
+      "domain": "obstetrique",
+      "subdomain": "post-partum",
+      "pathology_ids": [
+        "OB-48",
+        "OB-79"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "postpartum_endometritis"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 50,
+      "applicability": {
+        "all": [
+          {
+            "var": "phase",
+            "op": "==",
+            "value": "postnatal"
+          },
+          {
+            "var": "postpartum_endometritis",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "always": true
+      },
+      "exclusions": [],
+      "required_variables": [
+        "postpartum",
+        "postpartum_endometritis"
+      ],
+      "optional_variables": [
+        "severe_penicillin_allergy"
+      ],
+      "contraindication_checks": [
+        "antibiotic_allergy_history"
+      ],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Endométrite du post-partum : antibiothérapie (première intention : amoxicilline-acide clavulanique ; en cas d'allergie grave aux pénicillines : clindamycine et gentamicine par voie IV). Sans réponse après 72 heures d'antibiothérapie adaptée : imagerie à la recherche d'une complication. Posologie : citée sous la recommandation, telle que dans la source.",
+        "quote_refs": [
+          "CNGOF-SPILF-IGH-2018-S044",
+          "CNGOF-SPILF-IGH-2018-S045",
+          "CNGOF-SPILF-IGH-2018-S043"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S044",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S045",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-SPILF-IGH-2018-S043",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Recommandation médicamenteuse : suspendue tant que l'antécédent d'allergie aux antibiotiques n'est pas documenté ; « allergie grave aux pénicillines » saisie par le médecin. Endométrite diagnostiquée par le médecin (critère d'aide : OB-ENDOM-PP-001).",
+      "limitations": "CNGOF/SPILF 2018 ; décision du médecin. Posologies citées par la source (registre des posologies), jamais calculées ni adaptées par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "endométrite sans allergie",
+          "observations": [
+            {
+              "var": "postpartum",
+              "value": true
+            },
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "postpartum_endometritis",
+              "value": true
+            },
+            {
+              "var": "antibiotic_allergy_history",
+              "value": false
+            },
+            {
+              "var": "severe_penicillin_allergy",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pendant la grossesse",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "postpartum",
+              "value": false
+            },
+            {
+              "var": "postpartum_endometritis",
+              "value": true
+            }
+          ],
+          "expect": "not_applicable"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "severe_penicillin_allergy",
+            "op": "is_true"
+          },
+          "message": "Allergie grave aux pénicillines : clindamycine et gentamicine par voie IV (grade A).",
+          "quote_refs": [
+            "CNGOF-SPILF-IGH-2018-S045"
+          ]
+        },
+        {
+          "when": {
+            "var": "severe_penicillin_allergy",
+            "op": "is_false"
+          },
+          "message": "Première intention : amoxicilline-acide clavulanique, IV ou PO (grade C).",
+          "quote_refs": [
+            "CNGOF-SPILF-IGH-2018-S044"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "6e963dcc46af777295777510edf083120c13347bbcc809762daea79eabcf5bf3",
+      "review_note": "Validation du 09/12/2026 (traitement de l'endométrite du post-partum, CNGOF/SPILF 2018 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-IU-DEP-001",
+      "version": "1.0.0",
+      "title": "Grossesse : dépistage de la colonisation urinaire par bandelette chaque mois à partir du 4e mois ; ECBU d'emblée en cas d'uropathie, de diabète ou d'antécédent de cystite récidivante (SPILF 2018, HAS 2016)",
+      "domain": "obstetrique",
+      "subdomain": "infections urinaires",
+      "pathology_ids": [
+        "OB-31"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "ga_days",
+        "known_uropathy",
+        "diabetes_any",
+        "recurrent_cystitis_history"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 25,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "always": true
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant"
+      ],
+      "optional_variables": [
+        "known_uropathy",
+        "diabetes_any",
+        "recurrent_cystitis_history",
+        "urine_dipstick_positive"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Dépistage de la colonisation urinaire gravidique : bandelette urinaire chaque mois du 4e au 8e mois ; ECBU d'emblée chez les patientes à haut risque (uropathie connue, diabète, antécédent de cystite récidivante) et en cas de bandelette positive.",
+        "quote_refs": [
+          "SPILF-IU-2018-R039",
+          "HAS-SUIVI-GROSSESSE-2016-E8-09",
+          "HAS-SUIVI-GROSSESSE-2016-E8-10"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "SPILF-IU-2018-R039",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-SUIVI-GROSSESSE-2016-E8-09",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-SUIVI-GROSSESSE-2016-E8-10",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Rappel sans seuil ; les mois de grossesse ne sont pas convertis en semaines (aucune correspondance sourcée). Un type de diabète antérieur à la grossesse saisi compte comme diabète.",
+      "limitations": "SPILF 2018 (infections urinaires communautaires de l'adulte, section grossesse) et HAS 2016 (suivi de grossesse) ; décision du médecin. Molécules citées par la source ; posologies : seulement celles que la source imprime (durées), jamais calculées par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "grossesse sans facteur",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "known_uropathy",
+              "value": false
+            },
+            {
+              "var": "diabetes_any",
+              "value": false
+            },
+            {
+              "var": "recurrent_cystitis_history",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "non enceinte",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "known_uropathy",
+              "value": true
+            }
+          ],
+          "expect": "not_applicable"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "any": [
+              {
+                "var": "known_uropathy",
+                "op": "is_true"
+              },
+              {
+                "var": "diabetes_any",
+                "op": "is_true"
+              },
+              {
+                "var": "diabetes_pregestational_type",
+                "op": "known"
+              },
+              {
+                "var": "recurrent_cystitis_history",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Haut risque (uropathie, diabète, cystite récidivante) : ECBU d'emblée.",
+          "quote_refs": [
+            "SPILF-IU-2018-R039",
+            "HAS-SUIVI-GROSSESSE-2016-E8-10"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "known_uropathy",
+                "op": "is_false"
+              },
+              {
+                "var": "diabetes_any",
+                "op": "is_false"
+              },
+              {
+                "var": "recurrent_cystitis_history",
+                "op": "is_false"
+              },
+              {
+                "not": {
+                  "var": "diabetes_pregestational_type",
+                  "op": "known"
+                }
+              }
+            ]
+          },
+          "message": "Sans facteur de haut risque : bandelette urinaire mensuelle, ECBU si elle est positive.",
+          "quote_refs": [
+            "SPILF-IU-2018-R039",
+            "HAS-SUIVI-GROSSESSE-2016-E8-09",
+            "HAS-SUIVI-GROSSESSE-2016-E8-10"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "68e1708eeb9174e65a648500a9801c740db6958aadaa7258c22f32780eb78f4e",
+      "review_note": "Validation du 09/12/2026 (infections urinaires de la grossesse, SPILF 2018 / HAS 2016 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-IU-COLO-001",
+      "version": "1.0.0",
+      "title": "Colonisation urinaire gravidique (bactériurie significative sans signe urinaire) : traitement systématique guidé par l'antibiogramme, ECBU de contrôle (SPILF 2018)",
+      "domain": "obstetrique",
+      "subdomain": "infections urinaires",
+      "pathology_ids": [
+        "OB-31"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "bacteriuria_significant"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 45,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "bacteriuria_significant",
+            "op": "is_true"
+          },
+          {
+            "var": "urinary_symptoms",
+            "op": "is_false"
+          },
+          {
+            "not": {
+              "var": "pyelonephritis_suspected",
+              "op": "is_true"
+            }
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "bacteriuria_significant",
+        "urinary_symptoms"
+      ],
+      "optional_variables": [
+        "pyelonephritis_suspected"
+      ],
+      "contraindication_checks": [
+        "antibiotic_allergy_history"
+      ],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Colonisation urinaire gravidique : traitement systématique, d'emblée guidé par l'ECBU, en privilégiant le spectre le plus étroit : amoxicilline, puis pivmécillinam, puis fosfomycine trométamol, puis triméthoprime, puis nitrofurantoïne, cotrimoxazole, amoxicilline-acide clavulanique ou céfixime ; ECBU de contrôle 8 à 10 jours après la fin du traitement, puis chaque mois jusqu'à l'accouchement.",
+        "quote_refs": [
+          "SPILF-IU-2018-R040",
+          "SPILF-IU-2018-R041",
+          "SPILF-IU-2018-R042",
+          "SPILF-IU-2018-R048"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "SPILF-IU-2018-R040",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SPILF-IU-2018-R041",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SPILF-IU-2018-R042",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SPILF-IU-2018-R048",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Recommandation médicamenteuse : suspendue tant que l'allergie aux antibiotiques n'est pas documentée. Seuil de bactériurie saisi oui/non (exposant aplati dans la source : « ≥ 105 UFC/mL »).",
+      "limitations": "SPILF 2018 (infections urinaires communautaires de l'adulte, section grossesse) et HAS 2016 (suivi de grossesse) ; décision du médecin. Molécules citées par la source ; posologies : seulement celles que la source imprime (durées), jamais calculées par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "colonisation",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "bacteriuria_significant",
+              "value": true
+            },
+            {
+              "var": "urinary_symptoms",
+              "value": false
+            },
+            {
+              "var": "pyelonephritis_suspected",
+              "value": false
+            },
+            {
+              "var": "antibiotic_allergy_history",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "cystite symptomatique",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "bacteriuria_significant",
+              "value": true
+            },
+            {
+              "var": "urinary_symptoms",
+              "value": true
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "22e7c07b7de1f57ecd5be14509ff2461c5aae3b717ec45df2443dc9f7cb9c942",
+      "review_note": "Validation du 09/12/2026 (infections urinaires de la grossesse, SPILF 2018 / HAS 2016 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-IU-SGB-001",
+      "version": "1.0.0",
+      "title": "Streptocoque B à l'ECBU pendant la grossesse : prévention de l'infection néonatale en per partum quel que soit le titre ; traitement de la colonisation si titre significatif (SPILF 2018)",
+      "domain": "obstetrique",
+      "subdomain": "infections urinaires",
+      "pathology_ids": [
+        "OB-31"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "urine_culture_gbs"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 46,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "urine_culture_gbs",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "urine_culture_gbs"
+      ],
+      "optional_variables": [
+        "bacteriuria_significant"
+      ],
+      "contraindication_checks": [
+        "antibiotic_allergy_history"
+      ],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Streptocoque B à l'ECBU : prévention de l'infection néonatale en per partum, même pour un titre non significatif (témoin d'une colonisation vaginale).",
+        "quote_refs": [
+          "SPILF-IU-2018-R043"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "SPILF-IU-2018-R043",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Recommandation médicamenteuse (prophylaxie per partum) : suspendue tant que l'allergie aux antibiotiques n'est pas documentée.",
+      "limitations": "SPILF 2018 (infections urinaires communautaires de l'adulte, section grossesse) et HAS 2016 (suivi de grossesse) ; décision du médecin. Molécules citées par la source ; posologies : seulement celles que la source imprime (durées), jamais calculées par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "SGB, titre significatif",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "urine_culture_gbs",
+              "value": true
+            },
+            {
+              "var": "bacteriuria_significant",
+              "value": true
+            },
+            {
+              "var": "antibiotic_allergy_history",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas de SGB",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "urine_culture_gbs",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "bacteriuria_significant",
+            "op": "is_true"
+          },
+          "message": "Titre significatif : traiter aussi la colonisation gravidique et prévoir la prophylaxie per partum.",
+          "quote_refs": [
+            "SPILF-IU-2018-R043"
+          ]
+        },
+        {
+          "when": {
+            "var": "bacteriuria_significant",
+            "op": "is_false"
+          },
+          "message": "Titre non significatif : prophylaxie per partum seulement.",
+          "quote_refs": [
+            "SPILF-IU-2018-R043"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "a3e97a68a9105303e5af9d3e3f115694fa676c7de23b2eb69e3e14010d4926f4",
+      "review_note": "Validation du 09/12/2026 (infections urinaires de la grossesse, SPILF 2018 / HAS 2016 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-IU-CYST-001",
+      "version": "1.0.0",
+      "title": "Cystite gravidique : ECBU puis fosfomycine trométamol en dose unique en première intention, pivmécillinam en deuxième ; ECBU de contrôle (SPILF 2018)",
+      "domain": "obstetrique",
+      "subdomain": "infections urinaires",
+      "pathology_ids": [
+        "OB-31"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "cystitis_suspected"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 50,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "cystitis_suspected",
+            "op": "is_true"
+          },
+          {
+            "not": {
+              "var": "pyelonephritis_suspected",
+              "op": "is_true"
+            }
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "cystitis_suspected"
+      ],
+      "optional_variables": [
+        "pyelonephritis_suspected"
+      ],
+      "contraindication_checks": [
+        "antibiotic_allergy_history"
+      ],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Cystite gravidique : ECBU systématique puis antibiothérapie probabiliste : fosfomycine trométamol en dose unique en première intention, pivmécillinam en deuxième ; adaptation à l'antibiogramme selon la même hiérarchie que la colonisation ; triméthoprime et cotrimoxazole à éviter les deux premiers mois de grossesse ; ECBU 8 à 10 jours après l'arrêt, puis chaque mois jusqu'à l'accouchement.",
+        "quote_refs": [
+          "SPILF-IU-2018-R044",
+          "SPILF-IU-2018-R045",
+          "SPILF-IU-2018-R046",
+          "SPILF-IU-2018-R047",
+          "SPILF-IU-2018-R048"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "SPILF-IU-2018-R044",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SPILF-IU-2018-R045",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SPILF-IU-2018-R046",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SPILF-IU-2018-R047",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SPILF-IU-2018-R048",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SPILF-IU-2018-MC10",
+          "role": "encadré"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Recommandation médicamenteuse : suspendue tant que l'allergie aux antibiotiques n'est pas documentée.",
+      "limitations": "SPILF 2018 (infections urinaires communautaires de l'adulte, section grossesse) et HAS 2016 (suivi de grossesse) ; décision du médecin. Molécules citées par la source ; posologies : seulement celles que la source imprime (durées), jamais calculées par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "cystite",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "cystitis_suspected",
+              "value": true
+            },
+            {
+              "var": "pyelonephritis_suspected",
+              "value": false
+            },
+            {
+              "var": "antibiotic_allergy_history",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pyélonéphrite",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "cystitis_suspected",
+              "value": true
+            },
+            {
+              "var": "pyelonephritis_suspected",
+              "value": true
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "5d3b0e20f5523496e7ae73bd9e97af155ced3d9c903cff702c6192969918b8c5",
+      "review_note": "Validation du 09/12/2026 (infections urinaires de la grossesse, SPILF 2018 / HAS 2016 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-IU-PNA-001",
+      "version": "1.0.0",
+      "title": "Pyélonéphrite gravidique : avis obstétrical, ECBU, C3G parentérale en probabiliste (ciprofloxacine si allergie aux bêtalactamines) ; signes de gravité : comme en population générale (SPILF 2018)",
+      "domain": "obstetrique",
+      "subdomain": "infections urinaires",
+      "pathology_ids": [
+        "OB-31"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "pyelonephritis_suspected"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 65,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "pyelonephritis_suspected",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "pyelonephritis_suspected"
+      ],
+      "optional_variables": [
+        "qsofa_score",
+        "septic_shock",
+        "betalactam_allergy"
+      ],
+      "contraindication_checks": [
+        "antibiotic_allergy_history"
+      ],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Pyélonéphrite gravidique : avis obstétrical systématique, hospitalisation initiale fréquente ; ECBU systématique avant l'antibiothérapie, réévaluée selon l'antibiogramme ; sans signe de gravité, C3G parentérale en probabiliste, en évitant le cotrimoxazole au relais les deux premiers mois de grossesse.",
+        "quote_refs": [
+          "SPILF-IU-2018-R049",
+          "SPILF-IU-2018-R018",
+          "SPILF-IU-2018-R020",
+          "SPILF-IU-2018-R050"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "SPILF-IU-2018-R049",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SPILF-IU-2018-R018",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SPILF-IU-2018-R020",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SPILF-IU-2018-R050",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SPILF-IU-2018-R033",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SPILF-IU-2018-R034",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SPILF-IU-2018-R037",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SPILF-IU-2018-R031",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SPILF-IU-2018-MC11",
+          "role": "encadré"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Recommandation médicamenteuse : suspendue tant que l'allergie aux antibiotiques n'est pas documentée. Signes de gravité : qSOFA ≥ 2 ou choc septique (critères de la source pour la population générale) ; le sepsis maternel a sa propre règle (OB-SEPSIS-001).",
+      "limitations": "SPILF 2018 (infections urinaires communautaires de l'adulte, section grossesse) et HAS 2016 (suivi de grossesse) ; décision du médecin. Molécules citées par la source ; posologies : seulement celles que la source imprime (durées), jamais calculées par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "PNA sans gravité",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "pyelonephritis_suspected",
+              "value": true
+            },
+            {
+              "var": "antibiotic_allergy_history",
+              "value": false
+            },
+            {
+              "var": "qsofa_score",
+              "value": 0
+            },
+            {
+              "var": "septic_shock",
+              "value": false
+            },
+            {
+              "var": "betalactam_allergy",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas de PNA",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "pyelonephritis_suspected",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "any": [
+              {
+                "var": "septic_shock",
+                "op": "is_true"
+              },
+              {
+                "var": "qsofa_score",
+                "op": ">=",
+                "value": 2,
+                "unit": "points",
+                "anchor": "qSOFA ≥ 2"
+              }
+            ]
+          },
+          "message": "Signes de gravité : antibiothérapie comparable à la population générale (bithérapie bêtalactamine et aminoside ; carbapénème en cas de choc septique) ; hémocultures, NFS, CRP, urée, créatininémie.",
+          "quote_refs": [
+            "SPILF-IU-2018-R050",
+            "SPILF-IU-2018-R033",
+            "SPILF-IU-2018-R034",
+            "SPILF-IU-2018-R037",
+            "SPILF-IU-2018-R031"
+          ]
+        },
+        {
+          "when": {
+            "var": "betalactam_allergy",
+            "op": "is_true"
+          },
+          "message": "Allergie aux bêtalactamines : ciprofloxacine en alternative.",
+          "quote_refs": [
+            "SPILF-IU-2018-R049"
+          ]
+        },
+        {
+          "when": {
+            "var": "betalactam_allergy",
+            "op": "is_false"
+          },
+          "message": "Sans signe de gravité : C3G parentérale en probabiliste.",
+          "quote_refs": [
+            "SPILF-IU-2018-R049"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "d4bae3d5882460dbb6800d19afba9fd1d09090feff4139c5bcc53e368e5ada6e",
+      "review_note": "Validation du 09/12/2026 (infections urinaires de la grossesse, SPILF 2018 / HAS 2016 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-SYPH-VHB-DEP-001",
+      "version": "1.0.0",
+      "title": "Grossesse : sérologie syphilitique et antigène HBs à prescrire à la première consultation, le plus tôt possible (HAS 2016, OMS 2020, CDC 2021)",
+      "domain": "obstetrique",
+      "subdomain": "dépistage syphilis et hépatite B",
+      "pathology_ids": [
+        "OB-44",
+        "OB-46"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "ga_days",
+        "syphilis_serology_positive",
+        "hbsag_positive"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 26,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "any": [
+          {
+            "not": {
+              "var": "syphilis_serology_positive",
+              "op": "known"
+            }
+          },
+          {
+            "not": {
+              "var": "hbsag_positive",
+              "op": "known"
+            }
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Sérologie syphilitique et/ou antigène HBs non documentés pour cette grossesse : examens obligatoires de la première consultation (HAS), à réaliser au moins une fois et le plus tôt possible pendant la grossesse (OMS), même en cas de test antérieur (CDC).",
+        "quote_refs": [
+          "HAS-SUIVI-GROSSESSE-2016-E4-1",
+          "WHO-HBV-PMTCT-2020-R2",
+          "CDC-STI-2021-K094",
+          "CDC-STI-2021-K003"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "HAS-SUIVI-GROSSESSE-2016-E4-1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-HBV-PMTCT-2020-R2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CDC-STI-2021-K094",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CDC-STI-2021-K003",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Rappel sans seuil, affiché tant qu'un des deux résultats n'est pas saisi. L'OMS précise pour l'AgHBs « particulièrement » dans les pays à séroprévalence ≥ 2 % ; la HAS le rend obligatoire en France.",
+      "limitations": "OMS 2016 (traitement de la syphilis), CDC 2021 (IST) et HAS 2016 (suivi de grossesse) ; décision du médecin. Posologies : seulement celles que la source imprime, citées mot pour mot, jamais calculées par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "résultats absents",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": 70
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "résultats saisis",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "syphilis_serology_positive",
+              "value": false
+            },
+            {
+              "var": "hbsag_positive",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        },
+        {
+          "name": "non enceinte",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "hbsag_positive",
+              "value": false
+            }
+          ],
+          "expect": "not_applicable"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "0396c5fe9718bb593e9f43b3fdbb783f00a638b27171bb440ddea19c6a4809e1",
+      "review_note": "Validation du 09/12/2026 (syphilis et hépatite B pendant la grossesse, OMS 2016/2020, CDC 2021, HAS 2016 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-SYPH-REDEP-001",
+      "version": "1.0.0",
+      "title": "Risque d'acquisition de la syphilis pendant la grossesse : nouvelle sérologie à 28 SA et à l'accouchement (CDC 2021)",
+      "domain": "obstetrique",
+      "subdomain": "syphilis",
+      "pathology_ids": [
+        "OB-44"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "syphilis_risk_pregnancy"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 30,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "syphilis_risk_pregnancy",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "syphilis_risk_pregnancy"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Risque d'acquisition de la syphilis pendant la grossesse ou communauté à forte prévalence : sérologie syphilitique deux fois au troisième trimestre, à 28 SA et à l'accouchement ; sérologie documentée avant la sortie de maternité.",
+        "quote_refs": [
+          "CDC-STI-2021-K094",
+          "CDC-STI-2021-K003",
+          "CDC-STI-2021-K104"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CDC-STI-2021-K094",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CDC-STI-2021-K003",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CDC-STI-2021-K104",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Recommandation des États-Unis (CDC) ; pas d'équivalent dans les sources françaises de la base. Le risque est apprécié par le médecin (liste du CDC dans le libellé de la variable).",
+      "limitations": "OMS 2016 (traitement de la syphilis), CDC 2021 (IST) et HAS 2016 (suivi de grossesse) ; décision du médecin. Posologies : seulement celles que la source imprime, citées mot pour mot, jamais calculées par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "risque",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "syphilis_risk_pregnancy",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas de risque",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "syphilis_risk_pregnancy",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "3d38f826585fd4e1d0ce70c6c62b00bd5c91cc7e1556ab32fc7658e40c3f0c6c",
+      "review_note": "Validation du 09/12/2026 (syphilis et hépatite B pendant la grossesse, OMS 2016/2020, CDC 2021, HAS 2016 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-SYPH-MFIU-001",
+      "version": "1.0.0",
+      "title": "Mort fœtale : sérologie syphilitique (CDC 2021)",
+      "domain": "obstetrique",
+      "subdomain": "syphilis",
+      "pathology_ids": [
+        "OB-44",
+        "OB-83"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "stillbirth_current"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "stillbirth_current",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "stillbirth_current"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Mort fœtale : rechercher une syphilis (sérologie) chez toute femme ayant une mort fœtale après 20 SA ou accouchant d'un enfant mort-né.",
+        "quote_refs": [
+          "CDC-STI-2021-K094",
+          "CDC-STI-2021-K003"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CDC-STI-2021-K094",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CDC-STI-2021-K003",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Le CDC donne deux formulations (mort fœtale après 20 SA ; enfant mort-né) : l'âge gestationnel n'est pas utilisé comme critère, la variable « mort fœtale » étant saisie par le médecin.",
+      "limitations": "OMS 2016 (traitement de la syphilis), CDC 2021 (IST) et HAS 2016 (suivi de grossesse) ; décision du médecin. Posologies : seulement celles que la source imprime, citées mot pour mot, jamais calculées par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "mort fœtale",
+          "observations": [
+            {
+              "var": "stillbirth_current",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas de mort fœtale",
+          "observations": [
+            {
+              "var": "stillbirth_current",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "0191a24bbd15ff30eae849008bac88f0389f0afd03b8f9e2d2964d878a777662",
+      "review_note": "Validation du 09/12/2026 (syphilis et hépatite B pendant la grossesse, OMS 2016/2020, CDC 2021, HAS 2016 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-SYPH-TTT-001",
+      "version": "1.0.0",
+      "title": "Syphilis pendant la grossesse : pénicilline G selon le stade (benzathine pénicilline G) ; allergie : désensibilisation (OMS 2016, CDC 2021)",
+      "domain": "obstetrique",
+      "subdomain": "syphilis",
+      "pathology_ids": [
+        "OB-44"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "syphilis_serology_positive",
+        "syphilis_stage",
+        "penicillin_allergy"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 70,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "syphilis_serology_positive",
+            "op": "is_true"
+          },
+          {
+            "not": {
+              "var": "syphilis_previously_adequately_treated",
+              "op": "is_true"
+            }
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "syphilis_serology_positive"
+      ],
+      "optional_variables": [
+        "syphilis_stage",
+        "syphilis_previously_adequately_treated"
+      ],
+      "contraindication_checks": [
+        "penicillin_allergy"
+      ],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Syphilis pendant la grossesse (sérologie positive sans traitement antérieur adéquat documenté : considérer la femme comme infectée) : traitement par pénicilline G selon le stade, seul traitement efficace sur l'infection fœtale ; stade inconnu : traiter comme une syphilis tardive. Doxycycline contre-indiquée pendant la grossesse.",
+        "quote_refs": [
+          "WHO-SYPHILIS-2016-R3",
+          "WHO-SYPHILIS-2016-R7",
+          "CDC-STI-2021-K097",
+          "CDC-STI-2021-K095",
+          "WHO-SYPHILIS-2016-K01"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "WHO-SYPHILIS-2016-R3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-SYPHILIS-2016-R7",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CDC-STI-2021-K097",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CDC-STI-2021-K095",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-SYPHILIS-2016-K01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CDC-STI-2021-K101",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CDC-STI-2021-K045",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-SYPHILIS-2016-R4b",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-SYPHILIS-2016-R8b",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-SYPHILIS-2016-K02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-SYPHILIS-2016-R4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CDC-STI-2021-K098",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-SYPHILIS-2016-R8",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-SYPHILIS-2016-K04",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": "OMS 2016 : si la pénicilline ne peut être utilisée (allergie sans désensibilisation possible) ou est indisponible, érythromycine, ceftriaxone ou azithromycine avec prudence, le fœtus n'étant pas traité (traiter le nouveau-né) ; CDC 2021 : aucune alternative prouvée pendant la grossesse, désensibilisation puis pénicilline G ; érythromycine et azithromycine à ne pas utiliser, données insuffisantes pour la ceftriaxone.",
+      "interpretation_notes": "Recommandation médicamenteuse : suspendue tant que l'allergie à la pénicilline n'est pas documentée. Si le stade n'est pas saisi, la branche de traitement reste indéterminée.",
+      "limitations": "OMS 2016 (traitement de la syphilis), CDC 2021 (IST) et HAS 2016 (suivi de grossesse) ; décision du médecin. Posologies : seulement celles que la source imprime, citées mot pour mot, jamais calculées par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "syphilis précoce",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "syphilis_serology_positive",
+              "value": true
+            },
+            {
+              "var": "syphilis_previously_adequately_treated",
+              "value": false
+            },
+            {
+              "var": "syphilis_stage",
+              "value": "precoce"
+            },
+            {
+              "var": "penicillin_allergy",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "traitement antérieur adéquat",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "syphilis_serology_positive",
+              "value": true
+            },
+            {
+              "var": "syphilis_previously_adequately_treated",
+              "value": true
+            }
+          ],
+          "expect": "not_met"
+        },
+        {
+          "name": "sérologie négative",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "syphilis_serology_positive",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "penicillin_allergy",
+            "op": "is_true"
+          },
+          "message": "Allergie à la pénicilline : désensibilisation puis pénicilline G (CDC : aucune alternative prouvée pendant la grossesse). OMS : si la désensibilisation est impossible ou la pénicilline indisponible, érythromycine, ceftriaxone ou azithromycine avec prudence ; le fœtus n'est alors pas traité : traiter le nouveau-né après la naissance.",
+          "quote_refs": [
+            "CDC-STI-2021-K101",
+            "CDC-STI-2021-K045",
+            "WHO-SYPHILIS-2016-R4b",
+            "WHO-SYPHILIS-2016-R8b",
+            "WHO-SYPHILIS-2016-K02"
+          ]
+        },
+        {
+          "when": {
+            "var": "syphilis_stage",
+            "op": "in",
+            "values": [
+              "precoce"
+            ]
+          },
+          "message": "Syphilis précoce : benzathine pénicilline G en une injection intramusculaire (OMS, recommandation forte) ; le CDC admet une deuxième injection une semaine après la première.",
+          "quote_refs": [
+            "WHO-SYPHILIS-2016-R3",
+            "WHO-SYPHILIS-2016-R4",
+            "CDC-STI-2021-K098"
+          ]
+        },
+        {
+          "when": {
+            "var": "syphilis_stage",
+            "op": "in",
+            "values": [
+              "tardive",
+              "inconnu"
+            ]
+          },
+          "message": "Syphilis tardive ou de stade inconnu : benzathine pénicilline G, une injection intramusculaire par semaine pendant trois semaines consécutives (OMS, recommandation forte) ; intervalle entre deux injections : 14 jours au plus (OMS), 7 jours idéalement et jamais plus de 9 jours pendant la grossesse, sinon reprendre le traitement complet (CDC).",
+          "quote_refs": [
+            "WHO-SYPHILIS-2016-R7",
+            "WHO-SYPHILIS-2016-R8",
+            "WHO-SYPHILIS-2016-K04",
+            "CDC-STI-2021-K098"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "aa8b3f649eea2b1a92e800dc6ca7d52489515ead0072b528d5cdf9b4f6b0cb1b",
+      "review_note": "Validation du 09/12/2026 (syphilis et hépatite B pendant la grossesse, OMS 2016/2020, CDC 2021, HAS 2016 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-SYPH-SUIVI-001",
+      "version": "1.0.0",
+      "title": "Syphilis pendant la grossesse : test VIH, partenaires, réaction de Jarisch-Herxheimer, échographie fœtale, suivi des titres (CDC 2021)",
+      "domain": "obstetrique",
+      "subdomain": "syphilis",
+      "pathology_ids": [
+        "OB-44"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "syphilis_serology_positive"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 55,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "syphilis_serology_positive",
+            "op": "is_true"
+          },
+          {
+            "not": {
+              "var": "syphilis_previously_adequately_treated",
+              "op": "is_true"
+            }
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "syphilis_serology_positive"
+      ],
+      "optional_variables": [
+        "syphilis_previously_adequately_treated"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Syphilis pendant la grossesse : proposer un test VIH ; évaluer, dépister et traiter les partenaires ; informer de la réaction de Jarisch-Herxheimer (au cours de la seconde moitié de grossesse, consulter en cas de fièvre, de contractions ou de diminution des mouvements fœtaux après le traitement, qui ne doit pas être retardé) ; diagnostic dans la seconde moitié : échographie fœtale, sans retarder le traitement ; titres non tréponémiques : traitement jusqu'à 24 SA, contrôle 8 semaines après puis à l'accouchement ; après 24 SA, à l'accouchement.",
+        "quote_refs": [
+          "CDC-STI-2021-K098",
+          "CDC-STI-2021-K099",
+          "CDC-STI-2021-K003",
+          "CDC-STI-2021-K046"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CDC-STI-2021-K098",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CDC-STI-2021-K099",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CDC-STI-2021-K003",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CDC-STI-2021-K046",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Recommandations des États-Unis (CDC) ; rappel sans seuil appliqué au cas (les semaines citées sont dans le message, non évaluées).",
+      "limitations": "OMS 2016 (traitement de la syphilis), CDC 2021 (IST) et HAS 2016 (suivi de grossesse) ; décision du médecin. Posologies : seulement celles que la source imprime, citées mot pour mot, jamais calculées par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "syphilis",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "syphilis_serology_positive",
+              "value": true
+            },
+            {
+              "var": "syphilis_previously_adequately_treated",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "sérologie négative",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "syphilis_serology_positive",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "50e73ffda676f26d489cc0f0279d1aca7036aca029d4a737bb63903ff7a5e497",
+      "review_note": "Validation du 09/12/2026 (syphilis et hépatite B pendant la grossesse, OMS 2016/2020, CDC 2021, HAS 2016 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-SYPH-ECHO-001",
+      "version": "1.0.0",
+      "title": "Syphilis pendant la grossesse avec signes échographiques de syphilis fœtale ou placentaire : avis obstétrical spécialisé (CDC 2021)",
+      "domain": "obstetrique",
+      "subdomain": "syphilis",
+      "pathology_ids": [
+        "OB-44"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "fetal_syphilis_us_signs"
+      ],
+      "kind": "alert",
+      "severity": "high",
+      "priority": 75,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "syphilis_serology_positive",
+            "op": "is_true"
+          },
+          {
+            "var": "fetal_syphilis_us_signs",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "syphilis_serology_positive",
+        "fetal_syphilis_us_signs"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "alert",
+        "message": "Signes échographiques de syphilis fœtale ou placentaire : risque plus élevé d'échec du traitement fœtal ; prise en charge avec des spécialistes obstétricaux ; une deuxième injection de benzathine pénicilline G peut être bénéfique.",
+        "quote_refs": [
+          "CDC-STI-2021-K098"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CDC-STI-2021-K098",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Le traitement ne doit pas être retardé par l'échographie (même source).",
+      "limitations": "OMS 2016 (traitement de la syphilis), CDC 2021 (IST) et HAS 2016 (suivi de grossesse) ; décision du médecin. Posologies : seulement celles que la source imprime, citées mot pour mot, jamais calculées par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "signes échographiques",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "syphilis_serology_positive",
+              "value": true
+            },
+            {
+              "var": "fetal_syphilis_us_signs",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "échographie normale",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "syphilis_serology_positive",
+              "value": true
+            },
+            {
+              "var": "fetal_syphilis_us_signs",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "785da3cd415adf242dd31c11c8e96573ca8e80949c028141befe7a6c555f19fd",
+      "review_note": "Validation du 09/12/2026 (syphilis et hépatite B pendant la grossesse, OMS 2016/2020, CDC 2021, HAS 2016 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-SYPH-NN-001",
+      "version": "1.0.0",
+      "title": "Nouveau-né de mère ayant une syphilis : traitement (benzylpénicilline aqueuse ou pénicilline procaïne) si syphilis congénitale ou traitement maternel non adéquat ; sinon surveillance rapprochée (OMS 2016)",
+      "domain": "obstetrique",
+      "subdomain": "syphilis",
+      "pathology_ids": [
+        "OB-44"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "syphilis_serology_positive",
+        "maternal_syphilis_treatment_adequate",
+        "newborn_congenital_syphilis_confirmed"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 60,
+      "applicability": {
+        "all": [
+          {
+            "var": "phase",
+            "op": "==",
+            "value": "postnatal"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "syphilis_serology_positive",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "syphilis_serology_positive"
+      ],
+      "optional_variables": [
+        "maternal_syphilis_treatment_adequate",
+        "newborn_congenital_syphilis_confirmed"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Nouveau-né d'une mère ayant eu une syphilis pendant la grossesse : la conduite dépend du traitement maternel et de l'examen du nouveau-né.",
+        "quote_refs": [
+          "WHO-SYPHILIS-2016-R9",
+          "WHO-SYPHILIS-2016-R10"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "WHO-SYPHILIS-2016-R9",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-SYPHILIS-2016-R10",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-SYPHILIS-2016-K05",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Si l'adéquation du traitement maternel et l'état du nouveau-né ne sont pas saisis, la branche reste indéterminée. Les doses néonatales du CDC (par kg) ne sont pas reprises : leurs scénarios ne correspondent pas aux catégories de l'OMS.",
+      "limitations": "OMS 2016 (traitement de la syphilis), CDC 2021 (IST) et HAS 2016 (suivi de grossesse) ; décision du médecin. Posologies : seulement celles que la source imprime, citées mot pour mot, jamais calculées par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "traitement maternel non adéquat",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "postpartum",
+              "value": true
+            },
+            {
+              "var": "syphilis_serology_positive",
+              "value": true
+            },
+            {
+              "var": "maternal_syphilis_treatment_adequate",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pendant la grossesse",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "syphilis_serology_positive",
+              "value": true
+            }
+          ],
+          "expect": "not_applicable"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "any": [
+              {
+                "var": "newborn_congenital_syphilis_confirmed",
+                "op": "is_true"
+              },
+              {
+                "var": "maternal_syphilis_treatment_adequate",
+                "op": "is_false"
+              }
+            ]
+          },
+          "message": "Syphilis congénitale confirmée, ou nouveau-né normal mais mère non traitée, traitée de façon inadéquate (y compris dans les 30 jours avant l'accouchement) ou sans pénicilline : benzylpénicilline aqueuse ou pénicilline procaïne (OMS, recommandation conditionnelle).",
+          "quote_refs": [
+            "WHO-SYPHILIS-2016-R9",
+            "WHO-SYPHILIS-2016-K05"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "newborn_congenital_syphilis_confirmed",
+                "op": "is_false"
+              },
+              {
+                "var": "maternal_syphilis_treatment_adequate",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Nouveau-né cliniquement normal, mère traitée de façon adéquate sans signe de réinfection : surveillance rapprochée du nouveau-né (OMS, recommandation conditionnelle).",
+          "quote_refs": [
+            "WHO-SYPHILIS-2016-R10",
+            "WHO-SYPHILIS-2016-K05"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "c4ee1d28c4b5d12731838d96a8e46987cc3cf7c461892c439587c6118c0d4d79",
+      "review_note": "Validation du 09/12/2026 (syphilis et hépatite B pendant la grossesse, OMS 2016/2020, CDC 2021, HAS 2016 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-VHB-PROPH-001",
+      "version": "1.0.0",
+      "title": "AgHBs positif pendant la grossesse : ténofovir prophylactique à partir de 28 SA si ADN du VHB ≥ 5,3 log10 UI/mL (ou AgHBe positif si l'ADN n'est pas disponible) ; vaccination du nouveau-né dès la naissance (OMS 2020)",
+      "domain": "obstetrique",
+      "subdomain": "hépatite B",
+      "pathology_ids": [
+        "OB-46"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "hbsag_positive",
+        "hbv_dna_log10",
+        "hbeag_positive"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 60,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "hbsag_positive",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "hbsag_positive"
+      ],
+      "optional_variables": [
+        "hbv_dna_log10",
+        "hbeag_positive"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "AgHBs positif pendant la grossesse : évaluer l'indication du ténofovir prophylactique (ADN du VHB, ou AgHBe si l'ADN n'est pas disponible) ; dans tous les cas, vaccination de tous les nouveau-nés contre l'hépatite B : première dose le plus tôt possible après la naissance, de préférence dans les 24 heures, puis deux ou trois doses.",
+        "quote_refs": [
+          "WHO-HBV-PMTCT-2020-R3",
+          "WHO-HBV-PMTCT-2020-R4",
+          "WHO-HBV-PMTCT-2020-R1"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "WHO-HBV-PMTCT-2020-R3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-HBV-PMTCT-2020-R4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-HBV-PMTCT-2020-R1",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Pas de contre-indication du ténofovir dans la source : aucune vérification de contre-indication. Seuil d'ADN ancré mot pour mot (≥ 5,3 log10 UI/mL, soit ≥ 200 000 UI/mL selon la source).",
+      "limitations": "OMS 2020 (prévention de la transmission mère-enfant du VHB) ; décision du médecin. La source n'imprime pas la dose de ténofovir : aucune posologie affichée.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "ADN élevé",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "hbsag_positive",
+              "value": true
+            },
+            {
+              "var": "hbv_dna_log10",
+              "value": 6.1
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "AgHBs négatif",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "hbsag_positive",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "hbv_dna_log10",
+                "op": "known"
+              },
+              {
+                "var": "hbv_dna_log10",
+                "op": ">=",
+                "value": 5.3,
+                "unit": "log10 UI/mL",
+                "anchor": "HBV DNA ≥ 5.3 log10 IU/mL"
+              }
+            ]
+          },
+          "message": "ADN du VHB ≥ 5,3 log10 UI/mL : ténofovir prophylactique de la 28e semaine jusqu'au moins à la naissance (OMS, recommandation conditionnelle), en plus de la vaccination du nouveau-né.",
+          "quote_refs": [
+            "WHO-HBV-PMTCT-2020-R3"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "hbv_dna_log10",
+                "op": "known"
+              },
+              {
+                "var": "hbv_dna_log10",
+                "op": "<",
+                "value": 5.3,
+                "unit": "log10 UI/mL",
+                "anchor": "HBV DNA ≥ 5.3 log10 IU/mL"
+              }
+            ]
+          },
+          "message": "ADN du VHB < 5,3 log10 UI/mL : critère de la prophylaxie par ténofovir non rempli ; vaccination du nouveau-né dès la naissance.",
+          "quote_refs": [
+            "WHO-HBV-PMTCT-2020-R3",
+            "WHO-HBV-PMTCT-2020-R1"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "not": {
+                  "var": "hbv_dna_log10",
+                  "op": "known"
+                }
+              },
+              {
+                "not": {
+                  "var": "hbeag_positive",
+                  "op": "known"
+                }
+              }
+            ]
+          },
+          "message": "Doser l'ADN du VHB (ou l'AgHBe si l'ADN n'est pas disponible) pour décider du ténofovir prophylactique.",
+          "quote_refs": [
+            "WHO-HBV-PMTCT-2020-R3",
+            "WHO-HBV-PMTCT-2020-R4"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "not": {
+                  "var": "hbv_dna_log10",
+                  "op": "known"
+                }
+              },
+              {
+                "var": "hbeag_positive",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "ADN du VHB non disponible, AgHBe positif : éligible au ténofovir prophylactique à partir de la 28e semaine (OMS : AgHBe en alternative à l'ADN).",
+          "quote_refs": [
+            "WHO-HBV-PMTCT-2020-R4",
+            "WHO-HBV-PMTCT-2020-R3"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "not": {
+                  "var": "hbv_dna_log10",
+                  "op": "known"
+                }
+              },
+              {
+                "var": "hbeag_positive",
+                "op": "is_false"
+              }
+            ]
+          },
+          "message": "ADN du VHB non disponible, AgHBe négatif : critère d'éligibilité de la source non rempli ; doser l'ADN du VHB s'il devient disponible.",
+          "quote_refs": [
+            "WHO-HBV-PMTCT-2020-R4"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "f879fb088f3d1c8e15681cee8eb25523aa209351e7e902c195f8d45e1f3af3c9",
+      "review_note": "Validation du 09/12/2026 (syphilis et hépatite B pendant la grossesse, OMS 2016/2020, CDC 2021, HAS 2016 ; points signalés acceptés tels qu'implémentés)"
+    }
+  ]
+}

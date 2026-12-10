@@ -1,0 +1,2049 @@
+{
+  "_comment": "Posologies citées mot pour mot depuis des sources VERIFIED de la base (décision du relecteur du 09/12/2026) ; jamais calculées ni adaptées par le moteur. Signature par entrée : sign-rule DOSE-…",
+  "entries": [
+    {
+      "dose_id": "DOSE-IGH-EXT-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "GY-IGH-ATB-001"
+      ],
+      "label": "IGH non compliquée traitée en externe : première intention (CNGOF/SPILF 2018, grade A)",
+      "source_ref": "CNGOF-SPILF-IGH-2018-S023",
+      "quote": "la ceftriaxone 1 g, 1 fois, par voie intramusculaire (IM) ou intraveineuse (IV), associée à la doxycycline 100 mg x 2/j et au métronidazole 500 mg x 2/j par voie orale (PO) pendant 10 jours (grade A)",
+      "caveats": [
+        {
+          "source_ref": "CNGOF-SPILF-IGH-2018-T1",
+          "quote": "a Les posologies sont proposées sur la base d’un poids < 80 kg et à fonction rénale supposée normale."
+        }
+      ],
+      "status": "validated",
+      "when": {
+        "var": "igh_treated_outpatient",
+        "op": "is_true"
+      },
+      "contraindication_checks": [
+        "antibiotic_allergy_history"
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "3541d02bb59a03da84832410849fceb803faa48296d5dbb16882b2707a93967f",
+      "review_note": "Validation du 09/12/2026 (posologies citées mot pour mot depuis les sources de la base)"
+    },
+    {
+      "dose_id": "DOSE-IGH-HOSP-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "GY-IGH-ATB-001"
+      ],
+      "label": "IGH non compliquée hospitalisée : première intention (CNGOF/SPILF 2018, grade A)",
+      "source_ref": "CNGOF-SPILF-IGH-2018-S024",
+      "quote": "la ceftriaxone 1 g, 1 fois, IV, associée à la doxycycline 100 mg x 2/j, IV ou PO, et au métronidazole 500 mg x 2/j, IV ou PO, avec un relais par la doxycycline et le métronidazole par voie orale, aux mêmes posologies, dès que possible pendant 10 jours au total (grade A)",
+      "caveats": [
+        {
+          "source_ref": "CNGOF-SPILF-IGH-2018-T1",
+          "quote": "a Les posologies sont proposées sur la base d’un poids < 80 kg et à fonction rénale supposée normale."
+        }
+      ],
+      "status": "validated",
+      "when": {
+        "all": [
+          {
+            "var": "igh_treated_outpatient",
+            "op": "is_false"
+          },
+          {
+            "var": "igh_complicated",
+            "op": "is_false"
+          }
+        ]
+      },
+      "contraindication_checks": [
+        "antibiotic_allergy_history"
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "f91907e1c964322835a2b00be3962bd326c4f0a7e3a6441566b1ebc43976fda0",
+      "review_note": "Validation du 09/12/2026 (posologies citées mot pour mot depuis les sources de la base)"
+    },
+    {
+      "dose_id": "DOSE-IGH-COMPL-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "GY-IGH-ATB-001",
+        "GY-ATO-DRAIN-001",
+        "GY-IGH-GRAV-001"
+      ],
+      "label": "IGH compliquée (dont abcès tubo-ovarien) : première intention (CNGOF/SPILF 2018, grade B)",
+      "source_ref": "CNGOF-SPILF-IGH-2018-S039",
+      "quote": "la ceftriaxone 1 à 2 g/j IV (2 g si signes de gravité ou poids > 80 kg) jusqu’à amélioration clinique, associée à la doxycycline 100 mg x 2/j, IV ou PO, et au métronidazole 500 mg x 3/j, IV ou PO, avec un relais par la doxycycline et le métronidazole aux mêmes posologies par voie orale pendant 14 jours au total (grade B)",
+      "caveats": [
+        {
+          "source_ref": "CNGOF-SPILF-IGH-2018-T2",
+          "quote": "a Si signes de gravité, adjoindre gentamicine adaptée à la fonction rénale 5 mg/kg x 1/j IV 5 j et adaptation à fonction rénale ; avis réanimateur."
+        }
+      ],
+      "status": "validated",
+      "when": {
+        "any": [
+          {
+            "var": "igh_complicated",
+            "op": "is_true"
+          },
+          {
+            "var": "tubo_ovarian_abscess",
+            "op": "is_true"
+          },
+          {
+            "var": "igh_severity_signs",
+            "op": "is_true"
+          }
+        ]
+      },
+      "contraindication_checks": [
+        "antibiotic_allergy_history"
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "d2916d13200f97b855fa0d9be9be0ee81d26ffc886c54ee0d6ba7cdd4a61d512",
+      "review_note": "Validation du 09/12/2026 (posologies citées mot pour mot depuis les sources de la base)"
+    },
+    {
+      "dose_id": "DOSE-IGH-ALT-EXT-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "GY-IGH-ATB-001"
+      ],
+      "label": "IGH non compliquée en externe : alternatives (tableau 1), notamment en cas d'allergie",
+      "source_ref": "CNGOF-SPILF-IGH-2018-T1",
+      "quote": "- col. 1 : Externe / Alternatives | Antibiotiques : ofloxacine / + métronidazole / +/- ceftriaxone^ c | Posologie^ a : 200 mg x 2/j / 500 mg x 2/j / 1 g | Voie : PO / PO / IM | Durée ^b : 10 j / 10 j / 1 fois | Remarques : AMM pour ofloxacine à / 400 mg/j, plutôt que littérature / rapportant 800 mg/j\n- Antibiotiques : lévofloxacine^ d / + métronidazole / +/- ceftriaxone^ c | Posologie^ a : 500 mg/j / 500 mg x 2/j / 1 g | Voie : PO / PO / IM | Durée ^b : 10 j / 10 j / 1 fois | Remarques : pas d’AMM pour / lévofloxacine, aussi efficace / qu’ofloxacine\n- Antibiotiques : moxifloxacine^ e / +/- ceftriaxone ^c | Posologie^ a : 400 mg/j / 1 g | Voie : PO / IM | Durée ^b : 10 j / 1 fois | Remarques : AMM pour moxifloxacine, / spectre large, mais précautions / d’emploi à connaître",
+      "caveats": [
+        {
+          "source_ref": "CNGOF-SPILF-IGH-2018-T1",
+          "quote": "a Les posologies sont proposées sur la base d’un poids < 80 kg et à fonction rénale supposée normale."
+        },
+        {
+          "source_ref": "CNGOF-SPILF-IGH-2018-T1",
+          "quote": "Ne pas represcrire de fluoroquinolones en cas d’administration au cours des 6 derniers mois."
+        },
+        {
+          "source_ref": "CNGOF-SPILF-IGH-2018-T1",
+          "quote": "e L’utilisation de la moxifloxacine impose de vérifier l’électrocardiogramme (ECG), l’absence de conditions pro-arythmogènes, de co-prescription de médicaments risquant d’allonger le QT, qui contre-indiqueraient le traitement."
+        }
+      ],
+      "status": "validated",
+      "when": {
+        "all": [
+          {
+            "var": "antibiotic_allergy_history",
+            "op": "is_true"
+          },
+          {
+            "var": "igh_treated_outpatient",
+            "op": "is_true"
+          }
+        ]
+      },
+      "contraindication_checks": [
+        "antibiotic_allergy_history"
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "5fdeb3a329bffdaf9c62a4d0bc43db062f14d51eb0ebee9402d43c77ece2a70b",
+      "review_note": "Validation du 09/12/2026 (posologies citées mot pour mot depuis les sources de la base)"
+    },
+    {
+      "dose_id": "DOSE-IGH-ALT-HOSP-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "GY-IGH-ATB-001"
+      ],
+      "label": "IGH non compliquée hospitalisée : alternatives (tableau 1), notamment en cas d'allergie",
+      "source_ref": "CNGOF-SPILF-IGH-2018-T1",
+      "quote": "- col. 1 : Hospitalisation / Alternatives | Antibiotiques : doxycycline / + céfoxitine / puis relais par / doxycycline / + métronidazole | Posologie^ a : 100 mg x 2/j / 2 g x 4/j / 100 mg x 2/j / 500 mg x 2/j | Voie : IV, PO / IV / PO / PO | Durée ^b : 10 jours / 10 jours | Remarques : relais oral après 24 h / d’amélioration ; céfoxitine / efficace sur anaérobies\n- Antibiotiques : clindamycine / + gentamicine / puis relais par / clindamycine | Posologie^ a : 600 mg x 3/j / 5 mg/kg/j / 600 mg x 3 /j | Voie : IV / IV / PO | Durée ^b : < 3 jours / 10 jours | Remarques : clindamycine efficace sur CT / et anaérobies ; gentamicine / efficace sur BGN et NG",
+      "caveats": [
+        {
+          "source_ref": "CNGOF-SPILF-IGH-2018-T1",
+          "quote": "a Les posologies sont proposées sur la base d’un poids < 80 kg et à fonction rénale supposée normale."
+        }
+      ],
+      "status": "validated",
+      "when": {
+        "all": [
+          {
+            "var": "antibiotic_allergy_history",
+            "op": "is_true"
+          },
+          {
+            "var": "igh_treated_outpatient",
+            "op": "is_false"
+          },
+          {
+            "var": "igh_complicated",
+            "op": "is_false"
+          }
+        ]
+      },
+      "contraindication_checks": [
+        "antibiotic_allergy_history"
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "53491e053842bad9ee726299b8a1c02daea0d9aaecdd7db11af4c6a5193845b5",
+      "review_note": "Validation du 09/12/2026 (posologies citées mot pour mot depuis les sources de la base)"
+    },
+    {
+      "dose_id": "DOSE-IGH-ALT-COMPL-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "GY-IGH-ATB-001",
+        "GY-ATO-DRAIN-001"
+      ],
+      "label": "IGH compliquée : alternatives d'induction et relais oral (tableau 2), notamment en cas d'allergie",
+      "source_ref": "CNGOF-SPILF-IGH-2018-T2",
+      "quote": "- col. 1 : Traitement d’induction / en hospitalisation^a / Alternatives | Antibiotique(s) : céfoxitine / + doxycycline^b | Posologie : 2 g x 4/j / 100 mg x 2/j | Voie : IV / IV, PO\n- Antibiotique(s) : clindamycine / + gentamicine | Posologie : 600 mg x 4/j / 5 mg/kg x 1/j | Voie : IV / IV\n- col. 1 : Relais par voie orale | Antibiotique(s) : doxycycline^b,c / + métronidazole^c | Posologie : 100 mg x 2/j / 500 mg x 3/j | Voie : PO / PO\n- Antibiotique(s) : clindamycine^c | Posologie : 600 mg x 3/j | Voie : PO\n- Antibiotique(s) : ofloxacine / + métronidazole | Posologie : 200 mg x 3/j / 500 mg x 3/j | Voie : PO / PO\n- Antibiotique(s) : lévofloxacine^d / + métronidazole | Posologie : 500 mg x 1/j / 500 mg x 3/j | Voie : PO / PO\n- Antibiotique(s) : moxifloxacine^e | Posologie : 400 mg x 1/j | Voie : PO",
+      "caveats": [
+        {
+          "source_ref": "CNGOF-SPILF-IGH-2018-T2",
+          "quote": "a Si signes de gravité, adjoindre gentamicine adaptée à la fonction rénale 5 mg/kg x 1/j IV 5 j et adaptation à fonction rénale ; avis réanimateur."
+        },
+        {
+          "source_ref": "CNGOF-SPILF-IGH-2018-T2",
+          "quote": "e L’utilisation de la moxifloxacine impose de vérifier l’ECG, l’absence de conditions pro- arythmogènes, de co-prescription de médicaments risquant d’allonger le QT, qui contre- indiqueraient le traitement."
+        }
+      ],
+      "status": "validated",
+      "when": {
+        "all": [
+          {
+            "var": "antibiotic_allergy_history",
+            "op": "is_true"
+          },
+          {
+            "any": [
+              {
+                "var": "igh_complicated",
+                "op": "is_true"
+              },
+              {
+                "var": "tubo_ovarian_abscess",
+                "op": "is_true"
+              }
+            ]
+          }
+        ]
+      },
+      "contraindication_checks": [
+        "antibiotic_allergy_history"
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "d7d578f5e2f633be26878420846de6a8012b544b201df92d3617c88855d26629",
+      "review_note": "Validation du 09/12/2026 (posologies citées mot pour mot depuis les sources de la base)"
+    },
+    {
+      "dose_id": "DOSE-CES-ATBP-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "OB-ATBP-CES-001"
+      ],
+      "label": "Antibioprophylaxie de la césarienne (CNGOF/SPILF 2018, grade A)",
+      "source_ref": "CNGOF-SPILF-IGH-2018-S050",
+      "quote": "Elle repose sur une administration unique IV de céfazoline 2 g ou de céfuroxime 1,5 g (grade A).",
+      "caveats": [],
+      "status": "validated",
+      "contraindication_checks": [
+        "antibiotic_allergy_history"
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "7572822dd8c073fe220f383575157a20a9d2b2fffb26fa3485d5d16dec8c099e",
+      "review_note": "Validation du 09/12/2026 (posologies citées mot pour mot depuis les sources de la base)"
+    },
+    {
+      "dose_id": "DOSE-RCIU-ASP-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "OB-RCIU-ASP-001"
+      ],
+      "label": "Aspirine après prééclampsie < 34 SA ou RCIU vasculaire < 5e percentile (CNGOF 2013)",
+      "source_ref": "CNGOF-RCIU-2013-S123",
+      "quote": "L’aspirine doit être prise le soir ou au moins 8 heures après le réveil (grade B), avant 16 SA, à la dose de 100 à 160 mg/jour (grade A).",
+      "caveats": [],
+      "status": "validated",
+      "contraindication_checks": [
+        "aspirin_contraindication"
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "45ff4cea12eb011d5004f66054f398438779cb1e852beff70a1913c52274db8f",
+      "review_note": "Validation du 09/12/2026 (posologies citées mot pour mot depuis les sources de la base)"
+    },
+    {
+      "dose_id": "DOSE-DPG-FOL-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "OB-DPG-PRECONC-BILAN-001"
+      ],
+      "label": "Acide folique en préconceptionnel, diabète antérieur (CNGOF/SFD 2025)",
+      "source_ref": "CNGOF-SFD-DIAB-PREEXIST-2025-P1.3.3",
+      "quote": "de débuter une supplémentation par 0,4 mg d’acide folique par jour en préconceptionnel.",
+      "caveats": [],
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "3cce419d44a94a4d2d1fc9dec996f8a65c91640587432872bf6ca89f5e8e733e",
+      "review_note": "Validation du 09/12/2026 (posologies citées mot pour mot depuis les sources de la base)"
+    },
+    {
+      "dose_id": "DOSE-IST-VB-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "GY-IST-LEUCO-TTT-001"
+      ],
+      "label": "Vaginose bactérienne (OMS 2021, tableau 4)",
+      "source_ref": "WHO-STI-SYMPTOMATIC-2021-T4",
+      "quote": "- Bacterial vaginosis | Metronidazole / 400 mg or 500 mg, orally, / twice daily for 7 days | Clindamycin 300 mg, orally, / twice daily for 7 days / or / Metronidazole 2 grams, / orally, single dose | Metronidazole 200 mg or / 250 mg, orally, 3 times a day / for 7 days / or / Metronidazole gel 0.75%, / one full applicator (5 grams) / intravaginally, twice a day for / 7 days / or / Clindamycin 300 mg, orally, / twice daily for 7 days",
+      "caveats": [
+        {
+          "source_ref": "WHO-STI-SYMPTOMATIC-2021-T4",
+          "quote": "Note: In pregnancy, / metronidazole should, / ideally, be avoided in the / first trimester"
+        }
+      ],
+      "status": "validated",
+      "contraindication_checks": [
+        "antibiotic_allergy_history"
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "459f49a7c707da5330e33a2491c0b683a9f205f1e94526cea26625f3ed76ad56",
+      "review_note": "Validation du 09/12/2026 (posologies citées mot pour mot depuis les sources de la base)"
+    },
+    {
+      "dose_id": "DOSE-IST-TV-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "GY-IST-LEUCO-TTT-001"
+      ],
+      "label": "Trichomonas vaginalis (OMS 2021, tableau 4)",
+      "source_ref": "WHO-STI-SYMPTOMATIC-2021-T4",
+      "quote": "- T. vaginalis | Metronidazole 2 grams, / orally, in a single dose / or / Metronidazole / 400 mg or 500 mg, orally, / twice daily for 7 days | Tinidazole 2 grams orally, / single dose / or / Tinidazole 500 mg orally, / twice daily for 5 days | Metronidazole 200 mg or / 250 mg, orally, 3 times a day / for 7 days / or / Metronidazole gel 0.75%, / one full applicator (5 grams) / intravaginally, twice a day for / 7 days",
+      "caveats": [
+        {
+          "source_ref": "WHO-STI-SYMPTOMATIC-2021-T4",
+          "quote": "Note: In pregnancy, / metronidazole should, / ideally, be avoided in the / first trimester"
+        }
+      ],
+      "status": "validated",
+      "contraindication_checks": [
+        "antibiotic_allergy_history"
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "f05a0d14dc179174fb61fcf321033fdd07d7d297874588a567cc071b880d44c1",
+      "review_note": "Validation du 09/12/2026 (posologies citées mot pour mot depuis les sources de la base)"
+    },
+    {
+      "dose_id": "DOSE-IST-CAND-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "GY-IST-LEUCO-TTT-001"
+      ],
+      "label": "Candidose vulvo-vaginale (OMS 2021, tableau 4)",
+      "source_ref": "WHO-STI-SYMPTOMATIC-2021-T4",
+      "quote": "- C. albicans / (yeast infection) | Miconazole vaginal / pessaries, 200 mg inserted at / night for 3 nights / or / Clotrimazole vaginal tablet, / 100 mg, inserted at night for / 7 nights | Fluconazole 150 mg (or / 200mg), orally, single dose / OR / Nystatin, 200,000-unit / vaginal tablet, inserted at / night for 7 nights | Miconazole 200 mg vaginal / pessaries inserted once daily / for 3 days / or / Clotrimazole vaginal tablet / 100 mg inserted at night for / 7 days / or / Nystatin pessaries 200,000 / units, inserted at night for 7 / nights",
+      "caveats": [],
+      "status": "validated",
+      "when": {
+        "var": "vaginal_discharge_type",
+        "op": "in",
+        "values": [
+          "grumeleux_avec_prurit"
+        ]
+      },
+      "contraindication_checks": [
+        "antibiotic_allergy_history"
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "4bb56ea03c82b9f3de61066f623bd5609354609ef07dab01be807e1a84e0fc89",
+      "review_note": "Validation du 09/12/2026 (posologies citées mot pour mot depuis les sources de la base)"
+    },
+    {
+      "dose_id": "DOSE-IST-NG-CERV-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "GY-IST-LEUCO-TTT-001"
+      ],
+      "label": "Infection cervicale à N. gonorrhoeae, bithérapie (OMS 2021, tableau 5 ; colonne grossesse et allaitement incluse)",
+      "source_ref": "WHO-STI-SYMPTOMATIC-2021-T5",
+      "quote": "- N. gonorrhoeae^a | Ceftriaxone 250 mg, / intramuscularly, single dose / plus / Azithromycin 1 gram, orally, / single dose | Cefixime 400 mg, orally, single / dose / plus / Azithromycin 1 gram, orally, / single dose | Ceftriaxone 250 mg, / intramuscularly, single dose / plus / Azithromycin 1 gram, orally, / single dose / or / Cefixime 400 mg, orally, / single dose / plus / Azithromycin 1 gram, orally, / single dose",
+      "caveats": [],
+      "status": "validated",
+      "contraindication_checks": [
+        "antibiotic_allergy_history"
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "2580f04b1b9ca2ee37904688446e6e192fe1a5addcff35d2711c6326eb69f1a3",
+      "review_note": "Validation du 09/12/2026 (posologies citées mot pour mot depuis les sources de la base)"
+    },
+    {
+      "dose_id": "DOSE-IST-CT-CERV-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "GY-IST-LEUCO-TTT-001"
+      ],
+      "label": "Infection cervicale à C. trachomatis (OMS 2021, tableau 5 ; colonne grossesse et allaitement incluse)",
+      "source_ref": "WHO-STI-SYMPTOMATIC-2021-T5",
+      "quote": "- C. trachomatis | Doxycycline 100 mg, orally, / twice daily for 7 days / (to be given only if gonorrhoea / therapy did not include / azithromycin) | Azithromycin 1 gram, orally, / single dose / or / Erythromycin 500 mg, orally, / 4 times a day for 7 days / or / Ofloxacin 200–400 mg, / orally, twice daily for 7 days / (to be given only if gonorrhoea / therapy did not include / azithromycin) | Erythromycin 500 mg, orally, / 4 times a day for 7 days / or / Azithromycin 1 gram, orally, / single dose / (to be given only if gonorrhoea / therapy did not include / azithromycin)",
+      "caveats": [],
+      "status": "validated",
+      "contraindication_checks": [
+        "antibiotic_allergy_history"
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "82ae6a16ae92585d77a01d5d8e81382c19478e6967a8d1be87046ac48f095168",
+      "review_note": "Validation du 09/12/2026 (posologies citées mot pour mot depuis les sources de la base)"
+    },
+    {
+      "dose_id": "DOSE-IST-HSV-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "GY-IST-ULC-TTT-001"
+      ],
+      "label": "Herpès génital : primo-infection, récurrence, traitement suppressif (OMS 2021, tableau 7)",
+      "source_ref": "WHO-STI-SYMPTOMATIC-2021-T7",
+      "quote": "- Genital herpes | Primary infection / Acyclovir 400 mg, orally, 3 / times a day for 10 days / or / Acyclovir 200 mg, orally, 5 / times a day for 10 days | Primary infection / Valaciclovir 500 mg, twice a / day for 10 days / or / Famciclovir 250 mg, orally, 3 / times a day for 10 days | Primary infection / Use acyclovir only when the / benefit outweighs the risk. / The dosage is the same as / for primary infection in non- / pregnancy.\n- - | Recurrent infection – / episodic therapy / Acyclovir 400 mg, orally, 3 / times a day for 5 days / or / Acyclovir 800 mg, orally, / twice daily for 5 days / or / Acyclovir 800 mg, 3 times a / day for 2 days | Recurrent infection – / episodic / Valaciclovir 500 mg, twice / daily for 5 days / or / Famciclovir 250 mg, orally, / twice daily for 5 days | Recurrent infection – / episodic therapy / Acyclovir 400 mg, orally, 3 / times a day for 5 days / or / Acyclovir 800 mg, orally, / twice daily for 5 days / or / Acyclovir 800 mg, 3 times a / day, for 2 days\n- - | Suppressive therapy for / recurrent herpes^a / Acyclovir 400 mg, orally, / twice daily / or / Valaciclovir 500 mg, once / daily | Suppressive therapy for / recurrences^a / Famciclovir 250 mg, orally, / twice daily | Suppressive therapy for / recurrent herpes / Acyclovir 400 mg, orally, / twice daily / or / Valaciclovir 500 mg, once / daily",
+      "caveats": [],
+      "status": "validated",
+      "when": {
+        "not": {
+          "var": "ulcer_recurrent_or_vesicular",
+          "op": "is_false"
+        }
+      },
+      "contraindication_checks": [
+        "antibiotic_allergy_history"
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "43679b753b2f77ca9a56a7bc0d60c869453fd3130f47a6b8239c852de7e03969",
+      "review_note": "Validation du 09/12/2026 (posologies citées mot pour mot depuis les sources de la base)"
+    },
+    {
+      "dose_id": "DOSE-IST-SYPH-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "GY-IST-ULC-TTT-001",
+        "GY-IST-ANORECT-001"
+      ],
+      "label": "Syphilis précoce et tardive (OMS 2021, tableau 7)",
+      "source_ref": "WHO-STI-SYMPTOMATIC-2021-T7",
+      "quote": "- Syphilis (early) / (treatment for / primary, secondary / and early latent / [less than two / years since / infection] syphilis) | Benzathine penicillin 2.4 / million units, intramuscularly / in a single dose | Doxycycline 100 mg, orally, / twice a day for 14 days / or / Erythromycin 500 mg, 4 / times a day for 14 days | Benzathine penicillin 2.4 / million units, intramuscularly / in a single dose / or / Erythromycin 500 mg, orally, / 4 times a day for 14 days^b\n- Syphilis (late) / (treatment for late / latent and tertiary / syphilis) | Benzathine penicillin 2.4 / million units by intramuscular / injection, once weekly for 3 / consecutive weeks | Procaine penicillin 1.2 / million units by intramuscular / injection, once daily for 20 / consecutive days / or / Doxycycline 100 mg, orally, / twice daily for 30 days | Erythromycin 500mg orally, / 4 times a day for 30 days^b",
+      "caveats": [],
+      "status": "validated",
+      "when": {
+        "not": {
+          "var": "syphilis_treated_last_3_months",
+          "op": "is_true"
+        }
+      },
+      "contraindication_checks": [
+        "antibiotic_allergy_history"
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "1529109837c7101655e31944d4f2c5baeb005512b755f602c58a5fdad9ffed4c",
+      "review_note": "Validation du 09/12/2026 (posologies citées mot pour mot depuis les sources de la base)"
+    },
+    {
+      "dose_id": "DOSE-IST-NG-ANO-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "GY-IST-ANORECT-001"
+      ],
+      "label": "Infection anorectale à N. gonorrhoeae (OMS 2021, tableau 8)",
+      "source_ref": "WHO-STI-SYMPTOMATIC-2021-T8",
+      "quote": "- N. gonorrhoeae / (24) | Ceftriaxone 250 mg, intramuscularly, single / dose / plus / Azithromycin 1 gram, orally, single dose | Cefixime 400 mg, orally, single dose / plus / Azithromycin 1 gram, orally, single dose",
+      "caveats": [],
+      "status": "validated",
+      "contraindication_checks": [
+        "antibiotic_allergy_history"
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "e2c8a9b0e8832242352c30c93f4f3c4e5e487e84ec325b1e28e40a8ced4cc632",
+      "review_note": "Validation du 09/12/2026 (posologies citées mot pour mot depuis les sources de la base)"
+    },
+    {
+      "dose_id": "DOSE-IST-CT-ANO-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "GY-IST-ANORECT-001"
+      ],
+      "label": "Infection anorectale à C. trachomatis, dont lymphogranulomatose vénérienne (OMS 2021, tableau 8)",
+      "source_ref": "WHO-STI-SYMPTOMATIC-2021-T8",
+      "quote": "- C. trachomatis / (25) | Doxycycline 100 mg orally, twice daily, for / 7 days / or / Doxycycline for 21 days (to cover rectal / lymphogranuloma venereum) if suspected or / confirmed on NAAT / (to be given only if dual therapy did not include / azithromycin) | Erythromycin 500 mg, orally, 4 times a day / for 14 days / (to be given only if dual therapy did not include / azithromycin)",
+      "caveats": [],
+      "status": "validated",
+      "contraindication_checks": [
+        "antibiotic_allergy_history"
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "887b41630216a5b45ebc471dd6bbc2683ca47e54187a93b10da71de79d4606db",
+      "review_note": "Validation du 09/12/2026 (posologies citées mot pour mot depuis les sources de la base)"
+    },
+    {
+      "dose_id": "DOSE-IST-HSV-ANO-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "GY-IST-ANORECT-001"
+      ],
+      "label": "Herpès anorectal (OMS 2021, tableau 8)",
+      "source_ref": "WHO-STI-SYMPTOMATIC-2021-T8",
+      "quote": "- Genital herpes / (27) | Recurrent infection: / Acyclovir 400 mg, orally, 3 times a day for 5 / days / or / Acyclovir 800 mg, orally, 3 times a day for 2 / days / or / Acyclovir 800 mg, orally, 2 times a day for 5 / days | Recurrent infection: / Valaciclovir 500 mg, twice daily for 3 days\n- - | Primary genital herpes: / Acyclovir 400 mg, orally, 3 times a day for / 10 days / or / Acyclovir 200 mg, 5 times a day for 10 days | Primary genital herpes: / Valaciclovir 500 mg, orally, twice daily for / 10 days\n- - | Suppressive therapy for recurrent herpes / Acyclovir 400 mg, orally, twice daily / or / Valaciclovir 500 mg, once daily / For duration, see the genital ulcer disease / section | Suppressive therapy for recurrences / Famciclovir 250 mg, orally, twice daily / (Famciclovir 500 mg, twice daily for people / living with HIV or immunocompromised)",
+      "caveats": [],
+      "status": "validated",
+      "when": {
+        "var": "anorectal_pain",
+        "op": "is_true"
+      },
+      "contraindication_checks": [
+        "antibiotic_allergy_history"
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "bbd426440c15d6932d248f4129bbb46e52afa32f039a226acfe8293951a84efc",
+      "review_note": "Validation du 09/12/2026 (posologies citées mot pour mot depuis les sources de la base)"
+    },
+    {
+      "dose_id": "DOSE-MTEV-HBPM-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "OB-MTEV-IMC50-001",
+        "OB-MTEV-HOSP-AN-001",
+        "OB-MTEV-REHOSP-PP-001"
+      ],
+      "label": "Doses prophylactiques d'HBPM selon le poids, ante- et postnatales (RCOG 2026, tableau 1 ; poids actuel à vérifier)",
+      "source_ref": "RCOG-GTG37A-PS-K02",
+      "quote": "Weight | Enoxaparin | Dalteparin | Tinzaparin (75 u/kg/day)\n< 100 kg | 40 mg daily | 5000 units daily | 4500 units daily\n100–129 kg | 60 mg daily* | 7500 units daily | 7000 units daily*\n130–169 kg | 80 mg daily* | 10 000 units daily | 9000 units daily*\n170+ kg | 0.6 mg/kg/day* | 75 u/kg/day | 75 u/kg/day*\n* May be given in two divided doses",
+      "caveats": [],
+      "status": "validated",
+      "contraindication_checks": [
+        "bleeding_risk_identified"
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "d138378de401f7b5fe3d69141482d296130314b81bf5bf44c2c17165956be1b4",
+      "review_note": "Validation du 09/12/2026 (posologies citées mot pour mot depuis les sources de la base)"
+    },
+    {
+      "dose_id": "DOSE-ENDOM-PP-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "OB-ENDOM-PP-TTT-001"
+      ],
+      "label": "Endométrite du post-partum : première intention (CNGOF/SPILF 2018, grade C)",
+      "source_ref": "CNGOF-SPILF-IGH-2018-S044",
+      "quote": "l’association amoxicilline-acide clavulanique, 3 à 6 g/jour selon le poids, IV ou PO (grade C).",
+      "caveats": [],
+      "status": "validated",
+      "when": {
+        "not": {
+          "var": "severe_penicillin_allergy",
+          "op": "is_true"
+        }
+      },
+      "contraindication_checks": [
+        "antibiotic_allergy_history"
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "59b0f96d95c9455ec85d0b94ec9fa238519f1f346612c0530335c6d98794ff08",
+      "review_note": "Validation du 09/12/2026 (traitement de l'endométrite du post-partum, CNGOF/SPILF 2018 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "dose_id": "DOSE-ENDOM-PP-ALL-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "OB-ENDOM-PP-TTT-001"
+      ],
+      "label": "Endométrite du post-partum, allergie grave aux pénicillines (CNGOF/SPILF 2018, grade A)",
+      "source_ref": "CNGOF-SPILF-IGH-2018-S045",
+      "quote": "une association clindamycine (600 mg x 4/j) et gentamicine (5 mg/kg x 1/j) par voie IV est recommandée pour traiter les endométrites du post-partum (grade A).",
+      "caveats": [],
+      "status": "validated",
+      "when": {
+        "var": "severe_penicillin_allergy",
+        "op": "is_true"
+      },
+      "contraindication_checks": [
+        "antibiotic_allergy_history"
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "e7e2d8e395dfab54919c911d45dddc6a26efb6d000e1906227dc671ff14be3b6",
+      "review_note": "Validation du 09/12/2026 (traitement de l'endométrite du post-partum, CNGOF/SPILF 2018 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "dose_id": "DOSE-IU-COLO-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "OB-IU-COLO-001",
+        "OB-IU-SGB-001"
+      ],
+      "label": "Colonisation urinaire gravidique : durée de traitement (SPILF 2018, grade B)",
+      "source_ref": "SPILF-IU-2018-R042",
+      "quote": "La durée de traitement recommandée est en dose unique pour fosfomycine trométamol et de 7 j pour les autres schémas (II-B)",
+      "caveats": [],
+      "status": "validated",
+      "contraindication_checks": [
+        "antibiotic_allergy_history"
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "1d30a3b1495ae1797a76edc29dfca68c9ac625f7d76400709e1de617772749b8",
+      "review_note": "Validation du 09/12/2026 (infections urinaires de la grossesse, SPILF 2018 / HAS 2016 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "dose_id": "DOSE-IU-CYST-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "OB-IU-CYST-001"
+      ],
+      "label": "Cystite gravidique : durée de traitement (SPILF 2018, accord professionnel)",
+      "source_ref": "SPILF-IU-2018-R047",
+      "quote": "Le traitement recommandé est en dose unique pour fosfomycine trométamol, et d’une durée de 7 j pour les autres schémas (accord professionnel).",
+      "caveats": [],
+      "status": "validated",
+      "contraindication_checks": [
+        "antibiotic_allergy_history"
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "7624028318e3d63338be62be32c7769eb14bb0f050a1822bcb1fdb883e055124",
+      "review_note": "Validation du 09/12/2026 (infections urinaires de la grossesse, SPILF 2018 / HAS 2016 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "dose_id": "DOSE-SYPH-GR-PRECOCE-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "OB-SYPH-TTT-001"
+      ],
+      "label": "Syphilis précoce pendant la grossesse (OMS 2016, recommandation 3, forte)",
+      "source_ref": "WHO-SYPHILIS-2016-R3",
+      "quote": "In pregnant women with early syphilis, the WHO STI guideline recommends benzathine penicillin G 2.4 million units once intramuscularly over no treatment.",
+      "caveats": [],
+      "status": "validated",
+      "when": {
+        "var": "syphilis_stage",
+        "op": "in",
+        "values": [
+          "precoce"
+        ]
+      },
+      "contraindication_checks": [
+        "penicillin_allergy"
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "bbcb8b1ed393ee170cee57e13a3d9aba1e2a2e337e0d953a67b95ab3029bfa0d",
+      "review_note": "Validation du 09/12/2026 (syphilis et hépatite B pendant la grossesse, OMS 2016/2020, CDC 2021, HAS 2016 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "dose_id": "DOSE-SYPH-GR-PRECOCE-2-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "OB-SYPH-TTT-001",
+        "OB-SYPH-ECHO-001"
+      ],
+      "label": "Syphilis précoce pendant la grossesse : deuxième injection possible (CDC 2021)",
+      "source_ref": "CDC-STI-2021-K098",
+      "quote": "For women who have primary, secondary, or early latent syphilis, a second dose of benzathine penicillin G 2.4 million units IM can be administered 1 week after the initial dose.",
+      "caveats": [],
+      "status": "validated",
+      "when": {
+        "var": "syphilis_stage",
+        "op": "in",
+        "values": [
+          "precoce"
+        ]
+      },
+      "contraindication_checks": [
+        "penicillin_allergy"
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "8b7a3442e29397a3c4933518230331536fd3a946e981d474d60fa06665d7c059",
+      "review_note": "Validation du 09/12/2026 (syphilis et hépatite B pendant la grossesse, OMS 2016/2020, CDC 2021, HAS 2016 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "dose_id": "DOSE-SYPH-GR-TARDIVE-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "OB-SYPH-TTT-001"
+      ],
+      "label": "Syphilis tardive ou de stade inconnu pendant la grossesse (OMS 2016, recommandation 7, forte)",
+      "source_ref": "WHO-SYPHILIS-2016-R7",
+      "quote": "In pregnant women with late syphilis or unknown stage of syphilis, the WHO STI guideline recommends benzathine penicillin G 2.4 million units intramuscularly once weekly for three consecutive weeks over no treatment.",
+      "caveats": [
+        {
+          "source_ref": "WHO-SYPHILIS-2016-K04",
+          "quote": "The interval between consecutive doses of benzathine penicillin should not exceed 14 days."
+        },
+        {
+          "source_ref": "CDC-STI-2021-K098",
+          "quote": "Missed doses >9 days between doses are not acceptable for pregnant women receiving therapy for late latent syphilis. An optimal interval between doses is 7 days for pregnant women. If a pregnant woman does not return for the next dose on day 7, every effort should be made to contact her and link her to immediate treatment within 2 days to avoid retreatment. Pregnant women who miss a dose of therapy should repeat the full course of therapy."
+        }
+      ],
+      "status": "validated",
+      "when": {
+        "var": "syphilis_stage",
+        "op": "in",
+        "values": [
+          "tardive",
+          "inconnu"
+        ]
+      },
+      "contraindication_checks": [
+        "penicillin_allergy"
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "0172c5eac1ee4a810e857d215a9a0f68628d7b3c1cd55a9772b593255dbd5e60",
+      "review_note": "Validation du 09/12/2026 (syphilis et hépatite B pendant la grossesse, OMS 2016/2020, CDC 2021, HAS 2016 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "dose_id": "DOSE-SYPH-GR-ALT-PRECOCE-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "OB-SYPH-TTT-001"
+      ],
+      "label": "Syphilis précoce pendant la grossesse, pénicilline impossible : alternatives de l'OMS (2016, conditionnelle)",
+      "source_ref": "WHO-SYPHILIS-2016-R4b",
+      "quote": "When benzathine or procaine penicillin cannot be used (e.g. due to penicillin allergy where penicillin desensitization is not possible) or are not available (e.g. due to stock-outs), the WHO STI guideline suggests using, with caution, erythromycin 500 mg orally four times daily for 14 days or ceftriaxone 1 g intramuscularly once daily for 10–14 days or azithromycin 2 g once orally.",
+      "caveats": [
+        {
+          "source_ref": "CDC-STI-2021-K101",
+          "quote": "No proven alternatives to penicillin are available for treatment of syphilis during pregnancy. Pregnant women who have a history of penicillin allergy should be desensitized and treated with penicillin G. Skin testing or oral graded penicillin dose challenge might be helpful in identifying women at risk for acute allergic reactions (see Management of Persons Who Have a History of Penicillin Allergy).\nTetracycline and doxycycline are to be avoided in the second and third trimesters of pregnancy. Erythromycin and azithromycin should not be used because neither reliably cures maternal infection nor treats an infected fetus. Data are insufficient to recommend ceftriaxone or other cephalosporins for treatment of maternal infection and prevention of congenital syphilis."
+        }
+      ],
+      "status": "validated",
+      "when": {
+        "all": [
+          {
+            "var": "penicillin_allergy",
+            "op": "is_true"
+          },
+          {
+            "var": "syphilis_stage",
+            "op": "in",
+            "values": [
+              "precoce"
+            ]
+          }
+        ]
+      },
+      "contraindication_checks": [],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "d5f716fb8a42c83b7d589a18aedae7720ae7d1f181a2ccd3b714fd4f052aa581",
+      "review_note": "Validation du 09/12/2026 (syphilis et hépatite B pendant la grossesse, OMS 2016/2020, CDC 2021, HAS 2016 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "dose_id": "DOSE-SYPH-GR-ALT-TARDIVE-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "OB-SYPH-TTT-001"
+      ],
+      "label": "Syphilis tardive ou de stade inconnu pendant la grossesse, pénicilline impossible : alternative de l'OMS (2016, conditionnelle)",
+      "source_ref": "WHO-SYPHILIS-2016-R8b",
+      "quote": "When benzathine or procaine penicillin cannot be used (e.g. due to penicillin allergy where penicillin desensitization is not possible) or are not available (e.g. due to stock-outs), the WHO STI guideline suggests using, with caution, erythromycin 500 mg orally four times daily for 30 days.",
+      "caveats": [
+        {
+          "source_ref": "CDC-STI-2021-K101",
+          "quote": "No proven alternatives to penicillin are available for treatment of syphilis during pregnancy. Pregnant women who have a history of penicillin allergy should be desensitized and treated with penicillin G. Skin testing or oral graded penicillin dose challenge might be helpful in identifying women at risk for acute allergic reactions (see Management of Persons Who Have a History of Penicillin Allergy).\nTetracycline and doxycycline are to be avoided in the second and third trimesters of pregnancy. Erythromycin and azithromycin should not be used because neither reliably cures maternal infection nor treats an infected fetus. Data are insufficient to recommend ceftriaxone or other cephalosporins for treatment of maternal infection and prevention of congenital syphilis."
+        }
+      ],
+      "status": "validated",
+      "when": {
+        "all": [
+          {
+            "var": "penicillin_allergy",
+            "op": "is_true"
+          },
+          {
+            "var": "syphilis_stage",
+            "op": "in",
+            "values": [
+              "tardive",
+              "inconnu"
+            ]
+          }
+        ]
+      },
+      "contraindication_checks": [],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "490d47fb89463b73272a4a841281dddd7e08c5c0bc0579cab09c6e07550467f8",
+      "review_note": "Validation du 09/12/2026 (syphilis et hépatite B pendant la grossesse, OMS 2016/2020, CDC 2021, HAS 2016 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "dose_id": "DOSE-SYPH-NN-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "OB-SYPH-NN-001"
+      ],
+      "label": "Nouveau-né normal, mère traitée de façon adéquate : option si un traitement est donné (OMS 2016, remarque de la recommandation 10)",
+      "source_ref": "WHO-SYPHILIS-2016-K05",
+      "quote": "If treatment is provided, benzathine penicillin G 50 000 U/kg/day single dose intramuscularly is an option.",
+      "caveats": [],
+      "status": "validated",
+      "when": {
+        "all": [
+          {
+            "var": "maternal_syphilis_treatment_adequate",
+            "op": "is_true"
+          },
+          {
+            "var": "newborn_congenital_syphilis_confirmed",
+            "op": "is_false"
+          }
+        ]
+      },
+      "contraindication_checks": [],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "fcfa5b575cfd2f67c96ab487f9d72bf5665a829f03aca0db53e7d293f8b0dd15",
+      "review_note": "Validation du 09/12/2026 (syphilis et hépatite B pendant la grossesse, OMS 2016/2020, CDC 2021, HAS 2016 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "dose_id": "DOSE-RPM-ERY-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "OB-RPM-ATB-001"
+      ],
+      "label": "Rupture prématurée des membranes : érythromycine (NICE NG25, recommandation 1.4.1)",
+      "source_ref": "NICE-NG25-2022-1.4.1",
+      "quote": "As prophylaxis for intrauterine infection, offer women with P-PROM oral erythromycin 250 mg 4 times a day for a maximum of 10 days or until the woman is in established labour (whichever is sooner).",
+      "caveats": [],
+      "status": "validated",
+      "when": {
+        "not": {
+          "var": "erythromycin_contraindicated",
+          "op": "is_true"
+        }
+      },
+      "contraindication_checks": [
+        "antibiotic_allergy_history"
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "b59490d5a29b0d9f41e3f536f89fc6e9dd5858f06e497e04c5c21d20f9d11542",
+      "review_note": "Validation du 09/12/2026 (menace d'accouchement prématuré et rupture prématurée des membranes, NICE NG25 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "dose_id": "DOSE-MAP-MGSO4-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "OB-MAP-MGSO4-001"
+      ],
+      "label": "Sulfate de magnésium pour la neuroprotection fœtale (NICE NG25, recommandation 1.10.4)",
+      "source_ref": "NICE-NG25-2022-1.10.4",
+      "quote": "Give a 4 g intravenous bolus of magnesium sulfate over 15 minutes, followed by an intravenous infusion of 1 g per hour until the birth or for 24 hours (whichever is sooner).",
+      "caveats": [
+        {
+          "source_ref": "NICE-NG25-2022-1.10.5",
+          "quote": "For women on magnesium sulfate, monitor for clinical signs of magnesium toxicity at least every 4 hours by recording pulse, blood pressure, respiratory rate and deep tendon (for example, patellar) reflexes."
+        },
+        {
+          "source_ref": "NICE-NG25-2022-1.10.6",
+          "quote": "If a woman has or develops oliguria or other evidence of renal failure: • monitor more frequently for magnesium toxicity • reduce or stop the dose of magnesium sulfate."
+        }
+      ],
+      "status": "validated",
+      "contraindication_checks": [
+        "antenatal_treatment_contraindication"
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "abf1c4fe74094ae06e79ad406a224bd240065cb7d419059d97f198b4df12b0c1",
+      "review_note": "Validation du 09/12/2026 (menace d'accouchement prématuré et rupture prématurée des membranes, NICE NG25 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "dose_id": "DOSE-THY-IODE-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "OB-THY-IODE-001"
+      ],
+      "label": "Supplémentation iodée en cas de risque de carence (ATA 2026, conditionnelle)",
+      "source_ref": "ATA-THYROID-PREG-2026-RT03-02",
+      "quote": "For women at risk of iodine deficiency given geographic region, dietary restrictions or malabsorption, we suggest starting 150 mcg per day iodine supplementation ideally at least 3 months before planned pregnancy and continued until lactation is complete.",
+      "caveats": [
+        {
+          "source_ref": "ATA-THYROID-PREG-2026-RT03-01",
+          "quote": "Pregnant and lactating women should strive for a daily iodine intake of 250 mcg as provided by dietary iodine intake complemented by iodine supplements as required."
+        },
+        {
+          "source_ref": "ATA-THYROID-PREG-2026-RT03-06",
+          "quote": "Sustained excessive dietary iodine intake and dietary supplements use exceeding 500 mcg daily should be avoided during pregnancy due to concerns for fetal and maternal thyroid dysfunction."
+        }
+      ],
+      "status": "validated",
+      "contraindication_checks": [],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "e482daaa28d4b15bdf5692d5240f2ad2d1c0f1ac484e8eb45de086a6637c96b4",
+      "review_note": "Validation du 09/12/2026 (thyroïde et grossesse, ATA 2026 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "dose_id": "DOSE-THY-PTU-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "OB-THY-HYPER-001",
+        "OB-THY-BASEDOW-001"
+      ],
+      "label": "Passage du méthimazole au PTU : rapport de doses (ATA 2026, note du tableau 17)",
+      "source_ref": "ATA-THYROID-PREG-2026-K17",
+      "quote": "When switching from MMI to PTU, a dose ratio of approximately 1:20 should be used (e.g., MMI 5mg once daily = PTU 50mg twice daily).",
+      "caveats": [
+        {
+          "source_ref": "ATA-THYROID-PREG-2026-RT17-06",
+          "quote": "If PTU is not available, MMI may be continued at the lowest effective dose for the shortest duration possible."
+        }
+      ],
+      "status": "validated",
+      "when": {
+        "var": "antithyroid_drug",
+        "op": "in",
+        "values": [
+          "methimazole"
+        ]
+      },
+      "contraindication_checks": [],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "f07488a1b7ed610f90a124a4b7e0cd91f53e253b055fd20802c127448b8c40b0",
+      "review_note": "Validation du 09/12/2026 (thyroïde et grossesse, ATA 2026 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "dose_id": "DOSE-DECL-MISO-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "OB-DECL-METH-001"
+      ],
+      "label": "Déclenchement, score de Bishop ≤ 6 : dinoprostone ou misoprostol oral faible dose (NICE NG207, 1.3.7)",
+      "source_ref": "NICE-NG207-2021-1.3.7",
+      "quote": "For women with a Bishop score of 6 or less, offer induction of labour with dinoprostone as vaginal tablet, vaginal gel or controlled-release vaginal delivery system or with low dose (25 microgram) oral misoprostol tablets.",
+      "caveats": [
+        {
+          "source_ref": "NICE-NG207-2021-1.3.6",
+          "quote": "Follow the manufacturers' guidance on the use of dinoprostone and misoprostol preparations for the induction of labour, including when to remove dinoprostone controlled-release vaginal delivery systems."
+        }
+      ],
+      "status": "validated",
+      "when": {
+        "not": {
+          "var": "previous_caesarean",
+          "op": "is_true"
+        }
+      },
+      "contraindication_checks": [
+        "previous_caesarean"
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "765f40f41ab888e4f9ce5a711d9156dda357ef577ed9c0c2224fed63a228529f",
+      "review_note": "Validation du 09/12/2026 (déclenchement du travail et grossesse prolongée, NICE NG207 2021 / OMS 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "dose_id": "DOSE-DECL-MFIU-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "OB-DECL-MFIU-001"
+      ],
+      "label": "Mort fœtale in utero, déclenchement : mifépristone puis prostaglandine (NICE NG207, 1.2.31)",
+      "source_ref": "NICE-NG207-2021-1.2.31",
+      "quote": "If a woman with an intrauterine fetal death chooses an induced labour, offer: • oral mifepristone 200 mg followed by vaginal dinoprostone or oral or vaginal misoprostol. Base the choice and dosage of drug used on clinical circumstances and national protocols, or • a mechanical method of induction.",
+      "caveats": [],
+      "status": "validated",
+      "when": {
+        "not": {
+          "var": "previous_caesarean",
+          "op": "is_true"
+        }
+      },
+      "contraindication_checks": [
+        "previous_caesarean"
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "f0eeb6d5ce5e2508f53740125ef3f25409114279184401f02e8bb3a17ac64976",
+      "review_note": "Validation du 09/12/2026 (déclenchement du travail et grossesse prolongée, NICE NG207 2021 / OMS 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "dose_id": "DOSE-MFIU-MIFE-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "OB-MFIU-ACC-001"
+      ],
+      "label": "Mort fœtale : mifépristone avant la prostaglandine (CNGOF 2024, recommandation 5.1.3.2)",
+      "source_ref": "CNGOF-MORT-FOETALE-2024-R5.1.3.2",
+      "quote": "En cas de mort fœtale, il est recommandé de prescrire un traitement par mifépristone 200 mg au moins 24 heures avant de débuter la prise de prostaglandine pour réduire le délai déclenchement—accouchement.",
+      "caveats": [],
+      "status": "validated",
+      "contraindication_checks": [
+        "previous_caesarean"
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "c65a3ac8011ac57e6ca4e119b5c8bb5bee802fead2e2c9f89d42762627e36f6d",
+      "review_note": "Validation du 09/12/2026 (mort fœtale, CNGOF 2024 ; points signalés acceptés tels qu'implémentés, dont la divergence NICE/CNGOF sur l'utérus cicatriciel)"
+    },
+    {
+      "dose_id": "DOSE-MFIU-MISO-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "OB-MFIU-ACC-001"
+      ],
+      "label": "Mort fœtale, utérus non cicatriciel : misoprostol selon le terme (CNGOF 2024, proposition 5.1.6)",
+      "source_ref": "CNGOF-MORT-FOETALE-2024-P5.1.6",
+      "quote": "En cas d’utérus non cicatriciel : - Entre 14 et 31 SA : Un déclenchement par misoprostol 400 µg toutes les 4 h par voie orale ou vaginale. - À partir de 32 SA : Les méthodes de déclenchement utilisées sur fœtus vivant sont possibles. En cas de déclenchement par misoprostol, la dose maximale préconisée est de 200 µg toutes les 4 h.",
+      "caveats": [],
+      "status": "validated",
+      "when": {
+        "not": {
+          "var": "previous_caesarean",
+          "op": "is_true"
+        }
+      },
+      "contraindication_checks": [
+        "previous_caesarean"
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "4d1b448f44a69163d98fe788f8dfec3df74d53d21da751172c28affe4f3eaba1",
+      "review_note": "Validation du 09/12/2026 (mort fœtale, CNGOF 2024 ; points signalés acceptés tels qu'implémentés, dont la divergence NICE/CNGOF sur l'utérus cicatriciel)"
+    },
+    {
+      "dose_id": "DOSE-MFIU-MISO-CIC-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "OB-MFIU-ACC-001"
+      ],
+      "label": "Mort fœtale, utérus cicatriciel : misoprostol à dose réduite (CNGOF 2024, proposition 5.1.6)",
+      "source_ref": "CNGOF-MORT-FOETALE-2024-P5.1.6",
+      "quote": "En cas d’utérus unicicatriciel : - La tentative de voie basse est à privilégier dans la majorité des cas après discussion avec la patiente sur la balance bénéﬁces/risques entre les deux voies d’accouchement (voie basse ou césarienne). - Entre 14 et 31 SA : Un déclenchement par misoprostol 200 µg toutes les 4 h par voie orale ou vaginale, sans dépasser la dose de 600 µg/24 h. - À partir de 32 SA : Les méthodes de déclenchement utilisées sur fœtus vivant sont possibles. - En cas d’utérus multicicatriciel : - La voie basse doit être privilégiée dans la majorité des cas. - Si celle-ci est choisie, le même protocole que pour l’utérus unicicatriciel pourra s’appliquer.",
+      "caveats": [],
+      "status": "validated",
+      "when": {
+        "var": "previous_caesarean",
+        "op": "is_true"
+      },
+      "contraindication_checks": [
+        "previous_caesarean"
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "5839f0acbaf0a30a31ac4a75da34cb72ea510b07c91effeb80da496c859c67f8",
+      "review_note": "Validation du 09/12/2026 (mort fœtale, CNGOF 2024 ; points signalés acceptés tels qu'implémentés, dont la divergence NICE/CNGOF sur l'utérus cicatriciel)"
+    },
+    {
+      "dose_id": "DOSE-PER-LIDO-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "OB-PER-SUTURE-001"
+      ],
+      "label": "Réparation périnéale : infiltration de lidocaïne (NICE NG235, 1.12.14)",
+      "source_ref": "NICE-NG235-2026-1.12.14",
+      "quote": "When carrying out perineal repair: • ensure that tested effective analgesia is in place, using infiltration with up to 20 ml of 1% lidocaine or equivalent • top up the epidural or insert a spinal anaesthetic if necessary.",
+      "caveats": [],
+      "status": "validated",
+      "contraindication_checks": [],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "9aaec9b6fe5102ace78c17097734dac563bfd1fbad1a808b3180f86897353e1c",
+      "review_note": "Validation du 09/12/2026 (lésions périnéales obstétricales, CNGOF 2018 / RCOG GTG 29 / NICE NG235 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "dose_id": "DOSE-RH-250-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "OB-RH-12SA-001"
+      ],
+      "label": "Anti-D à 12+0-12+6 SA, traitement d'une fausse couche ou d'une GEU (NICE NG126, 1.18.2)",
+      "source_ref": "NICE-NG126-2026-1.18.2",
+      "quote": "Offer anti-D immunoglobulin prophylaxis at a dose of at least 250 IU (50 micrograms) to women, trans men and non-binary people who are RhD- negative and are at 12+0 to 12+6 completed weeks of pregnancy and having medical management or a surgical procedure to manage ectopic pregnancy or miscarriage.",
+      "caveats": [],
+      "status": "validated",
+      "when": {
+        "all": [
+          {
+            "var": "rh_sensitising_event",
+            "op": "in",
+            "values": [
+              "fausse_couche_ivg_grossesse_arretee",
+              "grossesse_extra_uterine"
+            ]
+          },
+          {
+            "var": "medical_or_surgical_management",
+            "op": "is_true"
+          }
+        ]
+      },
+      "contraindication_checks": [],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "2ebff4bca56569c337672fa03dcdca13f51c69a30e7333a6ea175f292f0b7236",
+      "review_note": "Validation du 09/12/2026 (allo-immunisation et prévention anti-D, HAS 2016 / CNGOF 2024 / NICE / RCOG ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "dose_id": "DOSE-RH-250-MENACE-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "OB-RH-12SA-001"
+      ],
+      "label": "Anti-D à 12+0-12+6 SA, menace avec saignement abondant ou récidivant (NICE NG126, 1.18.3)",
+      "source_ref": "NICE-NG126-2026-1.18.3",
+      "quote": "Consider anti-D immunoglobulin prophylaxis at a dose of at least 250 IU (50 micrograms) for women, trans men and non-binary people who are RhD- negative and are at 12+0 to 12+6 completed weeks of pregnancy for threatened miscarriage with heavy or recurrent bleeding.",
+      "caveats": [],
+      "status": "validated",
+      "when": {
+        "all": [
+          {
+            "var": "rh_sensitising_event",
+            "op": "in",
+            "values": [
+              "metrorragies"
+            ]
+          },
+          {
+            "var": "heavy_or_recurrent_bleeding",
+            "op": "is_true"
+          }
+        ]
+      },
+      "contraindication_checks": [],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "c12f02a7c3eb2a94a16433b522a26bcad3713c24ad1dd4719e05cda13c9b17d4",
+      "review_note": "Validation du 09/12/2026 (allo-immunisation et prévention anti-D, HAS 2016 / CNGOF 2024 / NICE / RCOG ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "dose_id": "DOSE-RH-500-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "OB-RH-SAIGN-20-001"
+      ],
+      "label": "Anti-D après tout événement à partir de 20+0 SA (RCOG GTG 63, R045)",
+      "source_ref": "RCOG-GTG63-2011-R045",
+      "quote": "In the non-sensitised RhD-negative woman for all events after 20+0 weeks of gestation, at least 500 iu anti-D Ig should be given followed by a test to identify FMH greater than 4 ml red blood cells; additional anti-D Ig should be given as required.",
+      "caveats": [
+        {
+          "source_ref": "RCOG-GTG63-2011-R044",
+          "quote": "In the non-sensitised RhD-negative woman in the event of recurrent vaginal bleeding after 20+0 weeks of gestation, anti-D Ig should be given at a minimum of 6-weekly intervals."
+        }
+      ],
+      "status": "validated",
+      "contraindication_checks": [],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "1dc984c0645419a5d7ddca2c4a8e59996e629154924483c23dae9f45ade08727",
+      "review_note": "Validation du 09/12/2026 (allo-immunisation et prévention anti-D, HAS 2016 / CNGOF 2024 / NICE / RCOG ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "dose_id": "DOSE-CONTRA-MIGR-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "GY-CONTRA-MIGR-001"
+      ],
+      "label": "Migraine menstruelle de l'intervalle libre : œstrogènes percutanés (CNGOF 2018, grade C)",
+      "source_ref": "CNGOF-CONTRACEPTION-2018-S190",
+      "quote": "L’administration d’œstrogènes percutanés assez fortement dosés (minimum 1,5 mg de gel/jour ou patchs dosés à 100 µg/24 h) pendant l’intervalle libre constitue une alternative à l’administration continue de la contraception œstroprogestative (grade C).",
+      "caveats": [],
+      "status": "validated",
+      "when": {
+        "all": [
+          {
+            "var": "menstrual_migraine_pill_free",
+            "op": "is_true"
+          },
+          {
+            "not": {
+              "var": "migraine_new_or_worse_on_coc",
+              "op": "is_true"
+            }
+          }
+        ]
+      },
+      "contraindication_checks": [],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "b7d8f0c9eaf8a2469b9b39740b70a41bc63088694e50d138f1c96f83562f3bf4",
+      "review_note": "Validation du 09/12/2026 (contraception, CNGOF 2018 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "dose_id": "DOSE-IVG-MED-T1-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "GY-IVG-MED-T1-001"
+      ],
+      "label": "IVG médicamenteuse avant 12 semaines (OMS 2022, recommandation 27)",
+      "source_ref": "WHO-ABORTION-CARE-2022-R27",
+      "quote": "a. Recommend the use of 200 mg mifepristone administered orally, followed 1–2 days later by 800 μg misoprostol administered vaginally, sublingually or buccally. The minimum recommended interval between use of mifepristone and misoprostol is 24 hours.* b. When using misoprostol alone: Recommend the use of 800 μg misoprostol administered vaginally, sublingually or buccally.* c. (NEW) Suggest the use of a combination regimen of letrozole plus misoprostol (letrozole 10 mg orally each day for 3 days followed by misoprostol 800 μg sublingually on the fourth day) as a safe and effective option.",
+      "caveats": [
+        {
+          "source_ref": "WHO-ABORTION-CARE-2022-R27",
+          "quote": "Repeat doses of misoprostol can be considered when needed to achieve success of the abortion process."
+        }
+      ],
+      "status": "validated",
+      "contraindication_checks": [],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "f77b5e97bcec74b46b9d0a23175fcff488537ee48eecc36f98c40d4dd64e99ab",
+      "review_note": "Validation du 09/12/2026 (IVG et soins liés à l'avortement, OMS 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "dose_id": "DOSE-IVG-MED-T2-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "GY-IVG-MED-T2-001"
+      ],
+      "label": "IVG médicamenteuse à partir de 12 semaines (OMS 2022, recommandation 29)",
+      "source_ref": "WHO-ABORTION-CARE-2022-R29",
+      "quote": "a. Suggest the use of 200 mg mifepristone administered orally, followed 1–2 days later by repeat doses of 400 μg misoprostol administered vaginally, sublingually or buccally every 3 hours.*^ǂ The minimum recommended interval between use of mifepristone and misoprostol is 24 hours. b. When using misoprostol alone: Suggest the use of repeat doses of 400 μg misoprostol administered vaginally, sublingually or buccally every 3 hours.",
+      "caveats": [
+        {
+          "source_ref": "WHO-ABORTION-CARE-2022-R29",
+          "quote": "The dose of misoprostol should be reduced for induced abortion beyond 24 weeks due to limited data."
+        },
+        {
+          "source_ref": "WHO-ABORTION-CARE-2022-R29",
+          "quote": "Providers should use caution and clinical judgement to decide the maximum number of doses of misoprostol in pregnant individuals with prior uterine incision."
+        }
+      ],
+      "status": "validated",
+      "contraindication_checks": [],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "39bf3f300c6f7bd7d6c38d2dd79958c76c4bb0e85de0b691fb11fcc602dbbf7c",
+      "review_note": "Validation du 09/12/2026 (IVG et soins liés à l'avortement, OMS 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "dose_id": "DOSE-IVG-COL-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "GY-IVG-CHIR-T1-001"
+      ],
+      "label": "Préparation du col avant aspiration (< 12 semaines), si elle est utilisée (OMS 2022, recommandation 17)",
+      "source_ref": "WHO-ABORTION-CARE-2022-R17",
+      "quote": "Mifepristone 200 mg orally 24–48 hours prior to the procedure • Misoprostol 400 μg sublingually 1–2 hours prior to the procedure • Misoprostol 400 μg vaginally or buccally 2–3 hours prior to the procedure",
+      "caveats": [],
+      "status": "validated",
+      "contraindication_checks": [],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "7ad565fd43c02a8530caeeb0990a1df866e711044b49efbd723f37cc8d31076c",
+      "review_note": "Validation du 09/12/2026 (IVG et soins liés à l'avortement, OMS 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "dose_id": "DOSE-IVG-INCOMP-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "GY-IVG-INCOMP-001"
+      ],
+      "label": "Avortement incomplet, taille utérine < 14 semaines (OMS 2022, recommandation 36a)",
+      "source_ref": "WHO-ABORTION-CARE-2022-R35-36",
+      "quote": "36a. For the medical management of incomplete abortion at < 14 weeks uterine size: Suggest the use of 600 μg misoprostol administered orally or 400 μg misoprostol administered sublingually.",
+      "caveats": [],
+      "status": "validated",
+      "when": {
+        "var": "uterine_size_lt_14_weeks",
+        "op": "is_true"
+      },
+      "contraindication_checks": [],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "7b370c5149255a3de0a9987a206945dfec7ec82823feb13dcb830c3aea2e2b31",
+      "review_note": "Validation du 09/12/2026 (IVG et soins liés à l'avortement, OMS 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "dose_id": "DOSE-IVG-INCOMP-14-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "GY-IVG-INCOMP-001"
+      ],
+      "label": "Avortement incomplet, taille utérine ≥ 14 semaines (OMS 2022, recommandation 36b)",
+      "source_ref": "WHO-ABORTION-CARE-2022-R35-36",
+      "quote": "36b. F or the medical management of incomplete abortion at ≥ 14 weeks uterine size: Suggest the use of repeat doses of 400 μg misoprostol administered sublingually, vaginally or buccally every 3 hours.",
+      "caveats": [],
+      "status": "validated",
+      "when": {
+        "var": "uterine_size_lt_14_weeks",
+        "op": "is_false"
+      },
+      "contraindication_checks": [],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "43437649076ca2cb78762028d8abdc336f6572a28fc8410ceb9b7357b94fab5c",
+      "review_note": "Validation du 09/12/2026 (IVG et soins liés à l'avortement, OMS 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "dose_id": "DOSE-IVG-RETENTION-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "GY-IVG-RETENTION-001"
+      ],
+      "label": "Grossesse arrêtée avant 14 semaines, traitement médical (OMS 2022, recommandation 31)",
+      "source_ref": "WHO-ABORTION-CARE-2022-R31",
+      "quote": "• Recommended regimen: 200 mg mifepristone administered orally, followed by 800 μg misoprostol administered by any route (buccal, vaginal or sublingual).* • Alternative regimen: 800 μg misoprostol administered by any route (buccal, vaginal or sublingual).",
+      "caveats": [],
+      "status": "validated",
+      "contraindication_checks": [],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "44fa48288155ebaccfc0a8bc9435f9dfdbf2ae09a926506c9fddb1a257e52317",
+      "review_note": "Validation du 09/12/2026 (IVG et soins liés à l'avortement, OMS 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "dose_id": "DOSE-SUA-UPA-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "GY-SUA-UPA-001"
+      ],
+      "label": "Ulipristal pour myomes ≥ 3 cm avec règles abondantes (NICE NG88, 1.5.14)",
+      "source_ref": "NICE-NG88-2026-1.5.14",
+      "quote": "If there is no underlying liver injury, and surgery and uterine artery embolisation for fibroids are unsuitable or have failed, consider ulipristal acetate 5 mg (up to 4 courses) for premenopausal women with heavy menstrual bleeding and fibroids of 3 cm or more in diameter, particularly if the haemoglobin level is 102 g per litre or below.",
+      "caveats": [
+        {
+          "source_ref": "NICE-NG88-2026-1.5.14",
+          "quote": "Measure liver function before starting ulipristal acetate, monthly for the first 2 courses and once before each new treatment course when clinically indicated."
+        },
+        {
+          "source_ref": "NICE-NG88-2026-1.5.14",
+          "quote": "If a woman shows signs and symptoms of liver failure, stop ulipristal acetate and perform liver function tests urgently."
+        }
+      ],
+      "status": "validated",
+      "contraindication_checks": [
+        "liver_injury"
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "049f551f18e229e1ccdf9e9583e47e3446b030fbf9658ac3897c1230b1ccac37",
+      "review_note": "Validation du 09/12/2026 (saignements utérins anormaux, NICE NG88 2026 / FIGO 2018 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "dose_id": "DOSE-IU-BOTOX-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "GY-IU-BOTOX-001"
+      ],
+      "label": "Toxine botulique A dans l'hyperactivité vésicale (NICE NG123, 1.4.48 à 1.4.50)",
+      "source_ref": "NICE-NG123-2019-1.4.48",
+      "quote": "Use 100 units as the initial dose of botulinum toxin type A to treat overactive bladder in women.",
+      "caveats": [
+        {
+          "source_ref": "NICE-NG123-2019-1.4.50",
+          "quote": "If symptom relief has been adequate after injection of 100 units of botulinum toxin type A but has lasted for less than 6 months, consider increasing subsequent doses of botulinum toxin type A to 200 units and review within 12 weeks."
+        }
+      ],
+      "status": "validated",
+      "when": {
+        "var": "self_catheterisation_accepted",
+        "op": "is_true"
+      },
+      "contraindication_checks": [],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "48cbb85aa94372e67cd8a0130260e4b0d3cf99752a972eadb3b538d96181f65f",
+      "review_note": "Validation du 09/12/2026 (lots 27 à 30 : incontinence urinaire et prolapsus NICE NG123, suites de couches NICE NG194, santé mentale périnatale NICE CG192, hyperprolactinémie Pituitary Society 2023 / Endocrine Society 2011 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "dose_id": "DOSE-FCSR-SAPL-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "OB-FCSR-TTT-001"
+      ],
+      "label": "SAPL et au moins trois pertes de grossesse : aspirine à faible dose et héparine préventive (ESHRE 2022, R45)",
+      "source_ref": "ESHRE-RPL-2022-R45",
+      "quote": "For women who fulfil the laboratory criteria of APS and a history of three or more pregnancy losses, we suggest administration with low-dose aspirin (75 to 100 mg/day) starting before conception, and a prophylactic dose heparin (Unfractionated heparin [UFH] or Low molecular weight heparin [LMWH]) starting at date of a positive pregnancy test, over no treatment.",
+      "caveats": [],
+      "status": "validated",
+      "when": {
+        "all": [
+          {
+            "var": "rpl_finding",
+            "op": "in",
+            "values": [
+              "sapl"
+            ]
+          },
+          {
+            "var": "rpl_losses",
+            "op": "in",
+            "values": [
+              "trois_ou_plus"
+            ]
+          }
+        ]
+      },
+      "contraindication_checks": [],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "0b7edde54cd2671295f807d7df1c61e362c25bd4ed2fa6d0e350134bc59c9f8e",
+      "review_note": "Validation du 09/12/2026 (lots 31 à 34 : cholestase RCOG GTG 43, pertes de grossesse répétées ESHRE 2022, CMV HAS 2025 et varicelle RCOG GTG 13, herpès ACOG PB 220 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "dose_id": "DOSE-HSV-GR-PRIMO-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "OB-HSV-001"
+      ],
+      "label": "Primo-infection ou premier épisode pendant la grossesse (ACOG PB 220, tableau 1)",
+      "source_ref": "ACOG-PB-220-2020-T1",
+      "quote": "Primary or first-episode infection | Acyclovir: 400 mg orally, three times daily, for 7–10 days* | Valacyclovir: 1 g orally, twice daily, for 7–10 days*",
+      "caveats": [
+        {
+          "source_ref": "ACOG-PB-220-2020-T1",
+          "quote": "*Treatment may be extended if healing is incomplete after 10 days of therapy."
+        }
+      ],
+      "status": "validated",
+      "when": {
+        "var": "hsv_situation",
+        "op": "in",
+        "values": [
+          "primo_ou_premier_episode"
+        ]
+      },
+      "contraindication_checks": [],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "29fe635477c009ef3225d3cae0b47dc763a6a565903bab96f0d55aeda9f80a01",
+      "review_note": "Validation du 09/12/2026 (lots 31 à 34 : cholestase RCOG GTG 43, pertes de grossesse répétées ESHRE 2022, CMV HAS 2025 et varicelle RCOG GTG 13, herpès ACOG PB 220 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "dose_id": "DOSE-HSV-GR-RECUR-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "OB-HSV-001"
+      ],
+      "label": "Récurrence symptomatique pendant la grossesse (ACOG PB 220, tableau 1)",
+      "source_ref": "ACOG-PB-220-2020-T1",
+      "quote": "Symptomatic recurrent episode | Acyclovir: 400 mg orally, three times daily, for 5 days or 800 mg orally, twice daily, for 5 days | Valacyclovir: 500 mg orally, twice daily, for 3 days or 1 g orally, daily, for 5 days",
+      "caveats": [],
+      "status": "validated",
+      "when": {
+        "var": "hsv_situation",
+        "op": "in",
+        "values": [
+          "recurrence_symptomatique"
+        ]
+      },
+      "contraindication_checks": [],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "c28f4d970cd8bf37719eb65e71015c152d632a01b06c72c6f2db38444e79a715",
+      "review_note": "Validation du 09/12/2026 (lots 31 à 34 : cholestase RCOG GTG 43, pertes de grossesse répétées ESHRE 2022, CMV HAS 2025 et varicelle RCOG GTG 13, herpès ACOG PB 220 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "dose_id": "DOSE-HSV-GR-SUPPR-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "OB-HSV-001"
+      ],
+      "label": "Traitement suppressif à partir de 36 SA (ACOG PB 220, tableau 1)",
+      "source_ref": "ACOG-PB-220-2020-T1",
+      "quote": "Daily suppression | Acyclovir: 400 mg orally, three times daily, from 36 weeks estimated gestational age until delivery | Valacyclovir: 500 mg orally, twice daily, from 36 weeks estimated gestational age until delivery",
+      "caveats": [],
+      "status": "validated",
+      "when": {
+        "var": "hsv_situation",
+        "op": "in",
+        "values": [
+          "antecedent_herpes_genital",
+          "recurrence_symptomatique"
+        ]
+      },
+      "contraindication_checks": [],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "fbd20f6336073b2220fdaacb1236ede615851d657fba8d1b8c199176800974b9",
+      "review_note": "Validation du 09/12/2026 (lots 31 à 34 : cholestase RCOG GTG 43, pertes de grossesse répétées ESHRE 2022, CMV HAS 2025 et varicelle RCOG GTG 13, herpès ACOG PB 220 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "dose_id": "DOSE-HSV-GR-SEVERE-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "OB-HSV-001"
+      ],
+      "label": "Forme sévère ou disséminée (ACOG PB 220, tableau 1)",
+      "source_ref": "ACOG-PB-220-2020-T1",
+      "quote": "Severe or disseminated disease | Acyclovir: 5–10 mg/kg, intravenously, every 8 hours for 2–7 days, then oral therapy for primary infection to complete 10 days",
+      "caveats": [],
+      "status": "validated",
+      "when": {
+        "var": "hsv_situation",
+        "op": "in",
+        "values": [
+          "forme_severe"
+        ]
+      },
+      "contraindication_checks": [],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "1c30cd040cc6d9acc4beb7fe9068fcc2cd539552b8c18cba6e67e273745088e0",
+      "review_note": "Validation du 09/12/2026 (lots 31 à 34 : cholestase RCOG GTG 43, pertes de grossesse répétées ESHRE 2022, CMV HAS 2025 et varicelle RCOG GTG 13, herpès ACOG PB 220 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "dose_id": "DOSE-DELIV-UTERO-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "OB-DELIV-001"
+      ],
+      "label": "Utérotonique de la délivrance dirigée après naissance vaginale (NICE NG235 1.10.11)",
+      "source_ref": "NICE-NG235-2026-1.10.11",
+      "quote": "For active management after vaginal birth, administer 10 units of oxytocin (by intramuscular injection), 5 units of oxytocin (by intravenous injection, see recommendation 1.10.12) or 5 units of oxytocin plus 500 micrograms of ergometrine (by intramuscular injection) immediately after the birth of the baby and before the cord is clamped and cut.",
+      "caveats": [
+        {
+          "source_ref": "NICE-NG235-2026-1.10.9",
+          "quote": "oxytocin plus ergometrine is contraindicated in women with severe hypertension, pre-eclampsia, eclampsia, or severe cardiac, hepatic or renal disease"
+        },
+        {
+          "source_ref": "NICE-NG235-2026-1.10.12",
+          "quote": "If oxytocin is used, administer it by: • intramuscular injection or • slow intravenous injection over 3 to 5 minutes for women who have received oxytocin during labour."
+        }
+      ],
+      "status": "validated",
+      "contraindication_checks": [],
+      "when": {
+        "var": "third_stage_management",
+        "op": "in",
+        "values": [
+          "active"
+        ]
+      },
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "8a4d219b83a39c88c105240aeb44ebcab4a476007103451e4e5e06e9a7b6aba1",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 46 à 49 et leurs posologies)"
+    },
+    {
+      "dose_id": "DOSE-OP-CALC-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "GY-OP-001"
+      ],
+      "label": "Apport calcique quotidien (ESCEO 2019)",
+      "source_ref": "ESCEO-OP-2019-R12",
+      "quote": "Recommendations should include a daily calcium intake of between 800 and 1200 mg and sufficient dietary protein, ideally achieved through dairy products.",
+      "caveats": [
+        {
+          "source_ref": "ESCEO-OP-2019-R14",
+          "quote": "Calcium supplementation is appropriate if the dietary intake is below 800 mg/day, and vitamin D supplementation considered in patients at risk of, or showing evidence of, vitamin D insufficiency."
+        }
+      ],
+      "status": "validated",
+      "contraindication_checks": [],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "52279afd844db30ce30827943e24b7c5c0c95a478210cfbcc05656a2d9791b92",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 46 à 49 et leurs posologies)"
+    },
+    {
+      "dose_id": "DOSE-OP-VITD-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "GY-OP-001"
+      ],
+      "label": "Vitamine D (cholécalciférol) si risque de fracture augmenté (ESCEO 2019)",
+      "source_ref": "ESCEO-OP-2019-R13",
+      "quote": "A daily dose of 800 IU cholecalciferol should be advised for postmenopausal women at increased risk of fracture.",
+      "caveats": [],
+      "status": "validated",
+      "contraindication_checks": [],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "003954b3d5f6d0e7dbce2e8a1d959f5d2dbf46dc7eeb7f27b989072bf7ad9377",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 46 à 49 et leurs posologies)"
+    },
+    {
+      "dose_id": "DOSE-THAL-FOL-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "OB-THAL-001"
+      ],
+      "label": "Acide folique à forte dose (TIF 2025)",
+      "source_ref": "TIF-TDT-2025-R022",
+      "quote": "Start high-dose folic acid (5 mg daily) three months prior to conception and continue throughout pregnancy to reduce neural tube defects",
+      "caveats": [],
+      "status": "validated",
+      "contraindication_checks": [],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "00bed6c0da58270d6c554fdd8bfa8be5d91448ab0ff19a2c37c7d0051e6d17fd",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 46 à 49 et leurs posologies)"
+    },
+    {
+      "dose_id": "DOSE-THAL-ASP-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "OB-THAL-001"
+      ],
+      "label": "Aspirine pour la prévention de la prééclampsie (TIF 2025)",
+      "source_ref": "TIF-TDT-2025-R025",
+      "quote": "To prevent pre-eclampsia, administer low-dose aspirin (150-160 mg daily) from 12-16 weeks until 36 weeks of gestation",
+      "caveats": [],
+      "status": "validated",
+      "contraindication_checks": [],
+      "when": {
+        "var": "pregnant",
+        "op": "is_true"
+      },
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "51d7489232354b8f0ebe8f291b4bb50cfce351088c5e855ac892b76fab2490e9",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 46 à 49 et leurs posologies)"
+    },
+    {
+      "dose_id": "DOSE-CYST-CANN-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "GY-CYST-REC-001"
+      ],
+      "label": "Canneberge en prévention des cystites récidivantes (SPILF 2018)",
+      "source_ref": "SPILF-IU-2018-R013",
+      "quote": "apport de canneberge en veillant à une dose de 36 mg/jour de proanthocyanidine (IV-C)",
+      "caveats": [],
+      "status": "validated",
+      "contraindication_checks": [],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "2a640d8cb5232b2542364d990e098c366a01a2a4f160568e57798cd7db189854",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 50 à 52 et leurs posologies)"
+    },
+    {
+      "dose_id": "DOSE-CYST-FOSFO-PROPH-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "GY-CYST-REC-001"
+      ],
+      "label": "Fosfomycine-trométamol en antibioprophylaxie des cystites récidivantes (SPILF 2018)",
+      "source_ref": "SPILF-IU-2018-R017",
+      "quote": "Pour la fosfomycine trométamol une étude a validé un sachet de 3 g tous les 7 j (IV-C) [49].",
+      "caveats": [
+        {
+          "source_ref": "SPILF-IU-2018-R013",
+          "quote": "l’antibioprophylaxie au long cours est à éviter au maximum, car si elle est efficace (moindre fréquence des cystites), elle expose à des risques de résistance et de toxicité dont les patientes doivent être prévenues, tandis qu’elle ne change pas l’histoire naturelle (rechutes très fréquentes à l’arrêt) (I-A)"
+        }
+      ],
+      "status": "validated",
+      "contraindication_checks": [],
+      "when": {
+        "var": "non_antibiotic_prevention_failed",
+        "op": "is_true"
+      },
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "d0e5b6528d8f72d83a689ecd1bc364c9c32c3d45e0dca51069f35b20d4ae3983",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 50 à 52 et leurs posologies)"
+    },
+    {
+      "dose_id": "DOSE-ANALG-PERI-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "OB-ANALG-001"
+      ],
+      "label": "Entretien de l'analgésie péridurale (NICE NG235 1.6.41)",
+      "source_ref": "NICE-NG235-2026-1.6.41",
+      "quote": "Use low-concentration local anaesthetic and opioid solutions (0.0625% to 0.1% bupivacaine or equivalent combined with 2.0 micrograms per ml fentanyl) for maintaining epidural analgesia in labour.",
+      "caveats": [
+        {
+          "source_ref": "NICE-NG235-2026-1.6.43",
+          "quote": "Do not use high concentrations of local anaesthetic solutions (0.25% or above of bupivacaine or equivalent) routinely for either establishing or maintaining epidural analgesia."
+        }
+      ],
+      "status": "validated",
+      "contraindication_checks": [],
+      "when": {
+        "var": "labour_analgesia_requested",
+        "op": "in",
+        "values": [
+          "peridurale"
+        ]
+      },
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "22aa7a21d95444c493d07a15f0e1cdf6c7ac892cae3667d49f9a3533c63d3028",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 50 à 52 et leurs posologies)"
+    },
+    {
+      "dose_id": "DOSE-ANALG-REMI-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "OB-ANALG-001"
+      ],
+      "label": "PCA de rémifentanil (NICE NG235 1.6.21)",
+      "source_ref": "NICE-NG235-2026-1.6.21",
+      "quote": "Consider intravenous remifentanil patient-controlled analgesia (PCA), at 40 micrograms per bolus with a 2‑minute lockout period, as an option for women who want ongoing pain relief during labour and birth. In September 2023, this was an off-label use of remifentanil.",
+      "caveats": [
+        {
+          "source_ref": "NICE-NG235-2026-1.6.22",
+          "quote": "Only use remifentanil PCA in obstetric units because of the risk of respiratory depression in women that may need anaesthetic support."
+        }
+      ],
+      "status": "validated",
+      "contraindication_checks": [],
+      "when": {
+        "var": "labour_analgesia_requested",
+        "op": "in",
+        "values": [
+          "remifentanil_pca"
+        ]
+      },
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "dad9e64fecdc5ea14f0fc72a401c1771f7e0625262b4ed522ed4b03744510e6e",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 50 à 52 et leurs posologies)"
+    },
+    {
+      "dose_id": "DOSE-AGRSEX-LNG-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "GY-AGRSEX-001"
+      ],
+      "label": "Lévonorgestrel en contraception d'urgence après agression sexuelle (OMS 2013)",
+      "source_ref": "WHO-IPV-SV-2013-R13",
+      "quote": "Health-care providers should offer levonorgestrel, if available. A single dose of 1.5 mg is recommended, since it is as effective as two doses of 0.75 mg given 12–24 hours apart.",
+      "caveats": [
+        {
+          "source_ref": "WHO-IPV-SV-2013-R12",
+          "quote": "Offer emergency contraception to survivors of sexual assault presenting within 5 days of sexual assault, ideally as soon as possible after the assault, to maximize effectiveness."
+        }
+      ],
+      "status": "validated",
+      "contraindication_checks": [],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "7806492905e53e0354e63abf5d1ec4f05741d4575bb49eeeee69ec58eef67e8f",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 58 à 60 et leurs posologies)"
+    },
+    {
+      "dose_id": "DOSE-HPV-2D-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "GY-HPV-VAC-001"
+      ],
+      "label": "Schéma à deux doses (OMS 2022)",
+      "source_ref": "WHO-HPV-VACCINE-PP-2022-P08",
+      "quote": "Two-dose schedule. The current evidence supports the recommendation that a 2-dose schedule be used in the primary target group from 9 years of age and for all older age groups for which HPV vaccines are licensed. The minimum interval between first and second dose is 6 months. A 12-month schedule results in higher GMTs and is suggested for programmatic and efficiency reasons.",
+      "caveats": [],
+      "status": "validated",
+      "contraindication_checks": [],
+      "when": {
+        "not": {
+          "all": [
+            {
+              "var": "immunocompromised",
+              "op": "known"
+            },
+            {
+              "var": "immunocompromised",
+              "op": "is_true"
+            }
+          ]
+        }
+      },
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "931f74ee2d8cf7ea4285308aec31ba35f2ca3ccd256afb0867a12a2d13fad8e9",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 58 à 60 et leurs posologies)"
+    },
+    {
+      "dose_id": "DOSE-HPV-1D-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "GY-HPV-VAC-001"
+      ],
+      "label": "Schéma alternatif à une dose, hors AMM (OMS 2022)",
+      "source_ref": "WHO-HPV-VACCINE-PP-2022-P09",
+      "quote": "Alternative single-dose schedule. As an off-label option, a single-dose schedule can be used in girls and boys aged 9–20 years.",
+      "caveats": [],
+      "status": "validated",
+      "contraindication_checks": [],
+      "when": {
+        "not": {
+          "all": [
+            {
+              "var": "immunocompromised",
+              "op": "known"
+            },
+            {
+              "var": "immunocompromised",
+              "op": "is_true"
+            }
+          ]
+        }
+      },
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "71bffd798e7a080db815eb76d4f9cc70f59b315a5080c843aad2f203306101cf",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 58 à 60 et leurs posologies)"
+    },
+    {
+      "dose_id": "DOSE-HPV-IMMUNO-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "GY-HPV-VAC-001"
+      ],
+      "label": "Schéma des personnes immunodéprimées (OMS 2022)",
+      "source_ref": "WHO-HPV-VACCINE-PP-2022-P11",
+      "quote": "Schedule for Immunocompromised persons. Individuals known to be immunocompromised or HIV-infected (regardless of age or antiretroviral therapy status) should receive at least two HPV vaccine doses (minimum 6 months interval) and, where possible, three doses.",
+      "caveats": [],
+      "status": "validated",
+      "contraindication_checks": [],
+      "when": {
+        "all": [
+          {
+            "var": "immunocompromised",
+            "op": "known"
+          },
+          {
+            "var": "immunocompromised",
+            "op": "is_true"
+          }
+        ]
+      },
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "4c0d076609855e2169aec8c3b436fb5df649eb61535aec7492ba599ff898b146",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 58 à 60 et leurs posologies)"
+    },
+    {
+      "dose_id": "DOSE-NUTR-FERFOL-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "OB-NUTR-001"
+      ],
+      "label": "Fer et acide folique quotidiens pendant la grossesse (OMS 2016)",
+      "source_ref": "WHO-ANC-2016-A.2.1",
+      "quote": "Daily oral iron and folic acid supplementation with 30 mg to 60 mg of elemental irona and 400 µg (0.4 mg) folic acidb is recommended for pregnant women to prevent maternal anaemia, puerperal sepsis, low birth weight, and preterm birth.c",
+      "caveats": [
+        {
+          "source_ref": "WHO-ANC-2016-A.2.2",
+          "quote": "Intermittent oral iron and folic acid supplementation with 120 mg of elemental irona and 2800 µg (2.8 mg) of folic acid once weekly is recommended for pregnant women to improve maternal and neonatal outcomes if daily iron is not acceptable due to side-effects, and in populations with an anaemia prevalence among pregnant women of less than 20%."
+        }
+      ],
+      "status": "validated",
+      "contraindication_checks": [],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "08870a781b2e1d26cad939aa98650b30e764bc05f2761e0067d53b9b041db9fe",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 61 à 64 et leurs posologies)"
+    },
+    {
+      "dose_id": "DOSE-NUTR-CALC-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "OB-NUTR-001"
+      ],
+      "label": "Calcium si apport alimentaire faible (OMS 2016)",
+      "source_ref": "WHO-ANC-2016-A.3",
+      "quote": "In populations with low dietary calcium intake, daily calcium supplementation (1.5–2.0 g oral elemental calcium) is recommended for pregnant women to reduce the risk of pre-eclampsia.",
+      "caveats": [],
+      "status": "validated",
+      "contraindication_checks": [],
+      "when": {
+        "all": [
+          {
+            "var": "low_dietary_calcium_intake",
+            "op": "known"
+          },
+          {
+            "var": "low_dietary_calcium_intake",
+            "op": "is_true"
+          }
+        ]
+      },
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "e2e6a287efcac24f437dbd9cdf186ba339556449817c6ec24d3296a6229387b5",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 61 à 64 et leurs posologies)"
+    },
+    {
+      "dose_id": "DOSE-SOPK-AA-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "GY-SOPK-TTT-001"
+      ],
+      "label": "Anti-androgènes dans l'hirsutisme du SOPK (SOPK 2023)",
+      "source_ref": "PCOS-INTL-2023-4.6.5",
+      "quote": "When prescribing anti-androgens, based on general population recommendations, healthcare professionals should consider that • Spironolactone at 25-100 mg/day appears to have lower risks of adverse effects. • Cyproterone acetate at doses ≥ 10 mg is not advised due to an increased risk including for meningioma. • Finasteride has an increased risk of liver toxicity. • Flutamide and bicalutamide have an increased risk of severe liver toxicity. • The relatively limited evidence on anti-androgens in PCOS needs to be appreciated with small numbers of studies and limited numbers of participants.",
+      "caveats": [
+        {
+          "source_ref": "PCOS-INTL-2023-4.6.1",
+          "quote": "In combination with effective contraception, anti-androgens could be considered to treat hirsutism in women with PCOS, if there is a suboptimal response after a minimum of 6 months of COCP and/or cosmetic therapy."
+        }
+      ],
+      "status": "validated",
+      "contraindication_checks": [],
+      "when": {
+        "all": [
+          {
+            "var": "hirsutism",
+            "op": "known"
+          },
+          {
+            "var": "hirsutism",
+            "op": "is_true"
+          }
+        ]
+      },
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "5509843850cc76a11f9490b46c62c1a258088f38cf82477737d2ce603317fb5d",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 65 à 68 et leurs posologies)"
+    },
+    {
+      "dose_id": "DOSE-HYPER-PROG-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "GY-HYPER-001"
+      ],
+      "label": "Progestatifs continus si refus du DIU au lévonorgestrel (RCOG GTG 67)",
+      "source_ref": "RCOG-GTG67-2016-R014",
+      "quote": "Continuous progestogens should be used (medroxyprogesterone 10–20 mg/day or norethisterone 10–15 mg/day) for women who decline the LNG-IUS.",
+      "caveats": [
+        {
+          "source_ref": "RCOG-GTG67-2016-R016",
+          "quote": "Treatment with oral progestogens or the LNG-IUS should be for a minimum of 6 months in order to induce histological regression of endometrial hyperplasia without atypia."
+        }
+      ],
+      "status": "validated",
+      "contraindication_checks": [],
+      "when": {
+        "var": "endometrial_hyperplasia",
+        "op": "in",
+        "values": [
+          "sans_atypie"
+        ]
+      },
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "7b02b0df44bb34c57ce7680f02004b1e547e976e689c793143816c987d5eb34d",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 65 à 68 et leurs posologies)"
+    },
+    {
+      "dose_id": "DOSE-ABP-REINJ-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "GY-ABP-001"
+      ],
+      "label": "Réinjections peropératoires (SFAR-SPILF 2024, R1.3.2)",
+      "source_ref": "SFAR-ABP-2024-R1.3.2",
+      "quote": "Il est probablement recommandé de réadministrer cette (ces) dose(s) peropératoire(s), à une posologie de la moitié de la dose initiale, toutes les deux demi-vies de l’antibiotique utilisé pour diminuer l’incidence d’infection du site opératoire ; soit durant la période peropératoire :\n• toutes les 2 heures pour la céfoxitine (1 g), le céfuroxime (0,75 g) et l’amoxicilline/clavulanate (1 g)\n• toutes les 4 heures pour la céfazoline (1 g) et la clindamycine (450 mg)\n• toutes les 8 heures pour la vancomycine (10 mg/kg). Du fait de leur demi-vie très longue, la gentamicine, le métronidazole et la teicoplanine ne nécessitent pas de réinjection peropératoire.",
+      "caveats": [
+        {
+          "source_ref": "SFAR-ABP-2024-R1.4",
+          "quote": "Il n’est pas recommandé, dans la très grande majorité des cas (et hors exceptions mentionnées dans chaque tableau), de prolonger l’administration de l’antibioprophylaxie au-delà de la fin de la chirurgie pour diminuer l’incidence d’infection du site opératoire."
+        }
+      ],
+      "status": "validated",
+      "contraindication_checks": [],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "f346f87ed6fc9a9eff905dc87a9814d06efb04291bd03ccec02da1f0d0b7b0bf",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 76 à 79 et leurs posologies)"
+    },
+    {
+      "dose_id": "DOSE-ABP-ALLERGIE-OBESE-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "GY-ABP-001"
+      ],
+      "label": "Alternatives aux bêtalactamines chez le patient obèse (SFAR-SPILF 2024, R1.6)",
+      "source_ref": "SFAR-ABP-2024-R1.6",
+      "quote": "Pour les molécules utilisées en alternatives aux bêtalactamines en cas d’allergie, les experts suggèrent d’utiliser les doses suivantes chez le patient obèse pour diminuer l’incidence d’ISO :\n• clindamycine : 900 mg pour des IMC entre 30 et 45 kg/m2 ; 1200 mg pour des IMC entre 46 et 60 kg/m2 ; 1600 mg pour des IMC > 60 kg/m2\n• gentamicine : 6 à 7 mg/kg de poids ajusté\n• vancomycine : 20 mg/kg de poids total (comme chez le non-obèse). Du fait de l’absence de donnée dans cette population, la teicoplanine n’est pas recommandée chez le patient obèse.",
+      "caveats": [],
+      "status": "validated",
+      "contraindication_checks": [],
+      "when": {
+        "all": [
+          {
+            "var": "betalactam_allergy",
+            "op": "known"
+          },
+          {
+            "var": "betalactam_allergy",
+            "op": "is_true"
+          }
+        ]
+      },
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "7ada7ac440005629d051571cba02bd9f8db0a18fafdaed1830db7af7a11aaf9e",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 76 à 79 et leurs posologies)"
+    },
+    {
+      "dose_id": "DOSE-PE-ASP-OMS-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "OB-PE-ASP-001"
+      ],
+      "label": "Aspirine en prévention de la prééclampsie (OMS 2011)",
+      "source_ref": "WHO-PE-ECLAMPSIA-2011-R02",
+      "quote": "Low-dose acetylsalicylic acid (aspirin, 75 mg) is recommended for the prevention of pre-eclampsia in women at high risk of developing the condition.",
+      "caveats": [
+        {
+          "source_ref": "WHO-PE-ECLAMPSIA-2011-R03",
+          "quote": "Low-dose acetylsalicylic acid (aspirin, 75 mg) for the prevention of pre-eclampsia and its related complications should be initiated before 20 weeks of pregnancy."
+        }
+      ],
+      "status": "validated",
+      "contraindication_checks": [],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "db72916ad6c6cdad64f11e6f27c137cd1cc279fd891edd6f7b7c7c6fe2853f29",
+      "review_note": "Lot 102 validé le 10/12/2026 (« Oui, je valide »)"
+    },
+    {
+      "dose_id": "DOSE-PE-ASP-ESC-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "OB-PE-ASP-001"
+      ],
+      "label": "Aspirine en prévention de la prééclampsie (ESC 2025)",
+      "source_ref": "ESC-CVD-PREG-2025-RT13-03",
+      "quote": "Low-dose aspirin (75–150 mg daily) is recommended in women at moderate or high risk of pre-eclampsia (i.e. at least one high-risk factor or two moderate-risk factors for pre-eclampsia) from weeks 12 to 36/37.",
+      "caveats": [],
+      "status": "validated",
+      "contraindication_checks": [],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "671abc6df91fa432f063798a70eb8104c39fde99b68c1cd678eb4bf850445a62",
+      "review_note": "Lot 102 validé le 10/12/2026 (« Oui, je valide »)"
+    },
+    {
+      "dose_id": "DOSE-HPP-TXA-NICE-001",
+      "version": "1.0.0",
+      "rule_ids": [
+        "OB-HPP-001"
+      ],
+      "label": "Acide tranexamique dans l'hémorragie du post-partum (NICE NG235 1.10.35)",
+      "source_ref": "NICE-NG235-2026-1.10.35",
+      "quote": "In addition to uterotonic drugs, give tranexamic acid (1 g by intravenous injection over 10 minutes). Repeat if necessary after at least 30 minutes for managing continuing postpartum haemorrhage.",
+      "caveats": [],
+      "status": "validated",
+      "contraindication_checks": [],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "0297e46b78ead22f653817477ead795a75c5d9cf799860def6dc79f988873336",
+      "review_note": "Posologie citée NICE NG235 1.10.35 validée le 10/12/2026 (« Oui, je valide »)"
+    }
+  ]
+}

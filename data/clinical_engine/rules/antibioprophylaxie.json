@@ -1,0 +1,138 @@
+{
+  "_comment": "Règle de l'antibioprophylaxie chirurgicale (SFAR-SPILF 2024) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "GY-ABP-001",
+      "version": "1.0.0",
+      "title": "Antibioprophylaxie chirurgicale : injection au plus tôt 60 minutes avant l'incision (vancomycine sur 60 minutes, au plus tard 30 minutes avant) ; réinjection si chirurgie prolongée ; pas de prolongation après la fin de l'intervention ; pas d'augmentation de dose de céphalosporine chez l'obèse sauf IMC > 50 (SFAR-SPILF 2024)",
+      "domain": "gynecologie",
+      "subdomain": "chirurgie et antibioprophylaxie",
+      "pathology_ids": [
+        "GY-43"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "surgical_antibioprophylaxis_planned"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "surgical_antibioprophylaxis_planned",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "surgical_antibioprophylaxis_planned"
+      ],
+      "optional_variables": [
+        "betalactam_allergy"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Antibioprophylaxie : céphalosporine (ou alternative en cas d'allergie, hors vancomycine) au plus tôt 60 minutes avant et au plus tard avant l'incision ; vancomycine perfusée sur 60 minutes, débutée au plus tôt 60 minutes et au plus tard 30 minutes avant l'incision ; réinjection peropératoire en cas de chirurgie prolongée (moitié de la dose toutes les deux demi-vies) ; pas de prolongation au-delà de la fin de la chirurgie (sauf exceptions des tableaux) ; obésité : pas d'augmentation de la dose de céphalosporine ni d'amoxicilline-acide clavulanique sauf cas particuliers (IMC > 50) ; chirurgie colorectale : dépistage des E-BLSE selon la prévalence locale.",
+        "quote_refs": [
+          "SFAR-ABP-2024-R1.1",
+          "SFAR-ABP-2024-R1.2",
+          "SFAR-ABP-2024-R1.3.1",
+          "SFAR-ABP-2024-R1.3.2",
+          "SFAR-ABP-2024-R1.4",
+          "SFAR-ABP-2024-R1.5.1",
+          "SFAR-ABP-2024-R1.5.2",
+          "SFAR-ABP-2024-R1.7.1"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "SFAR-ABP-2024-R1.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SFAR-ABP-2024-R1.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SFAR-ABP-2024-R1.3.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SFAR-ABP-2024-R1.3.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SFAR-ABP-2024-R1.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SFAR-ABP-2024-R1.5.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SFAR-ABP-2024-R1.5.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SFAR-ABP-2024-R1.7.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SFAR-ABP-2024-R1.6",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Les tableaux par intervention (partie 6, gynécologie et obstétrique) sont « partiellement vérifiés » dans la base et ne sont pas cités : choix de la molécule et dose initiale selon le tableau SFAR consulté directement.",
+      "limitations": "RFE SFAR-SPILF 2024 ; les molécules et doses par intervention gynécologique ne sont pas encodées (extraction des tableaux à vérifier sur le PDF).",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "prévue",
+          "observations": [
+            {
+              "var": "surgical_antibioprophylaxis_planned",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "betalactam_allergy",
+                "op": "known"
+              },
+              {
+                "var": "betalactam_allergy",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Allergie aux bêtalactamines : alternative selon le tableau de l'intervention ; doses adaptées chez l'obèse dans le registre des posologies.",
+          "quote_refs": [
+            "SFAR-ABP-2024-R1.6",
+            "SFAR-ABP-2024-R1.1"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "aedca0214e61b444baf3acfba54265528128ea5ae2a3da09ee786a537eb72c11",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 76 à 79 et leurs posologies)"
+    }
+  ]
+}

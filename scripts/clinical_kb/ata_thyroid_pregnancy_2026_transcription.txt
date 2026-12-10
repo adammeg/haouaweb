@@ -1,0 +1,178 @@
+# ATA 2026 Guidelines for Thyroid Disease in Preconception, Pregnancy, and Postpartum
+# Thyroid 2026;36(5), doi:10.1177/10507256261445624 (free access, SAGE). Recommendations Tables are published as images
+# (fig100, fig101, fig209-fig231 on journals.sagepub.com). Transcription word for word, IN PROGRESS.
+# Format: TABLE n | caption ; REC strength | level | text  (GPS = Good Practice Statement, no level)
+# STATUS: tables 1-25 transcribed. Table 1 re-read on the publisher PDF (Thyroid 36(5) p. 488, text layer), replacing the low-resolution image reading.
+# All tables cross-checked against the publisher PDF text by verify_ata_2026_pdf.py.
+
+TABLE 1 | Definitions of (Ab)normal Thyroid Function Tests
+SUB Preconception and during fertility treatment
+REC GPS | - | Apply the same definition of (ab)normal thyroid function tests to women planning a pregnancy as those used for the general non-pregnant population.
+SUB Pregnancy
+REC Conditional | Low | A lab and trimester-specific reference interval (footnote a) for TSH and FT4 is suggested as the preferred standard for use during pregnancy.
+REC Conditional | Low | If a lab and trimester-specific reference interval for TSH is unavailable, a TSH reference interval of 0.1-4.0 mU/L can be used during the first and second trimesters (footnote b).
+REC Conditional | Low | If a lab and trimester-specific reference interval for FT4 is unavailable, the following options may be used to define (ab)normal FT4, with the understanding of the limitations inherent to each testing platform: - A FT4 surrogate (TT4 adjusted for gestational week (footnote c) or the FT4 index (footnote d)) - The non-pregnancy FT4 reference interval (footnote e)
+REC GPS | - | The concept that serum TSH concentrations typically best reflects maternal thyroid function should be emphasized during clinical decision-making.
+REC GPS | - | The same thyroid function test methods/assay should be used for individual patient follow-up over the course of pregnancy to reduce analytic variability.
+NOTE a: See the text and box for the recommended methodology to define TSH and FT4 reference intervals. b: See text for those centers where the non-pregnancy upper limit for TSH is above 4.5 mU/L. For the third trimester, the reference intervals for general non-pregnant population TSH concentrations will likely suffice. c: The non-pregnancy reference interval limit for total T4 can be used before gestational week 6. For gestational weeks 7 to 16, non-pregnancy reference interval limits for total T4 can be increased by 5% per week (total T4 percentage increase in pregnancy = [gestational week – 6] x 0.05) with a maximum increase of 50% by the 16th week of pregnancy. For gestational weeks >16, a 50% increase of total T4 may be estimated. d: Typically defined as: TT4 (mcg/ml) x T3 uptake (%)/100 (pregnancy reference intervals typically not available). e: The assay-related underestimation of FT4 concentrations during the second half of pregnancy should be taken into account, which can lead to slightly more diagnoses of isolated hypothyroxinemia and overt hypothyroidism as compared to a laboratory and trimester-specific reference interval. Dissenting comments: Supplementary Table 3.
+
+TABLE 2 | Indications for Thyroid Function Testing
+SUB Pregnancy
+REC GPS | - | All newly pregnant women should undergo clinical evaluation and assessment for risk factors (footnote a) for thyroid dysfunction in pregnancy.
+REC Conditional | Moderate | In women without known thyroid disease, it is suggested that TSH testing be offered upon a positive pregnancy test to those at increased risk of thyroid dysfunction during pregnancy (footnote a).
+REC Conditional | Moderate | In women treated with levothyroxine, TSH testing may be performed upon pregnancy confirmation, approximately every 4 weeks during the first half of pregnancy, at least once in the third trimester, and 4-6 weeks after any dose adjustment.
+SUB Postpartum
+REC GPS | - | Apply the same thyroid function testing indications to postpartum women as those for the general non-pregnant population. Specifically for women using levothyroxine, thyroid function testing should be performed around 6 weeks postpartum or following any levothyroxine dose adjustment.
+NOTE For recommendations preconception (including fertility treatments), see section E. a: As defined in Table 1 (risk factors). Dissenting comments: Supplementary Table 3.
+
+TABLE 3 | Iodine Nutrition
+REC Strong | Moderate | Pregnant and lactating women should strive for a daily iodine intake of 250 mcg as provided by dietary iodine intake complemented by iodine supplements as required.
+REC Conditional | Moderate | For women at risk of iodine deficiency given geographic region, dietary restrictions or malabsorption, we suggest starting 150 mcg per day iodine supplementation ideally at least 3 months before planned pregnancy and continued until lactation is complete.
+REC Conditional | Moderate | An annual dose of 400 mg iodized oil in women of childbearing age and pregnant women can be given in low-resource countries and/or regions with severe iodine deficiency, where neither salt iodization nor daily iodine supplements are feasible.
+REC Conditional | Low | We suggest applying similar iodine supplementation recommendations for pregnant women taking antithyroid drugs (ATDs) for Graves' hyperthyroidism and those taking levothyroxine for hypothyroidism.
+REC Strong | Moderate | Excessive iodine exposure during pregnancy should be avoided with the exception of certain medical indications, such as the use of saturated solution of potassium iodide (SSKI) or iodinated contrast media.
+REC Strong | Moderate | Sustained excessive dietary iodine intake and dietary supplements use exceeding 500 mcg daily should be avoided during pregnancy due to concerns for fetal and maternal thyroid dysfunction.
+
+TABLE 4 | Thyroid Function Testing and Monitoring in Women with Infertility
+REC GPS | - | TSH testing should be performed in all non-pregnant women who present with infertility or recurrent miscarriages.
+REC Conditional | Low | TPOAb testing may be performed in all women who present with infertility or recurrent miscarriages.
+REC GPS | - | For women with infertility or recurrent miscarriage who are taking levothyroxine, utilize a target TSH of 0.5-2.5 mU/L preconception and in pregnancy.
+REC Conditional | Low | For women using levothyroxine, TSH may be checked once within 6-12 weeks prior to controlled ovarian stimulation, approximately two weeks after a positive pregnancy test and then according to pregnancy recommendations (see elsewhere).
+
+TABLE 5 | Overt Hypothyroidism in Women with Infertility
+REC GPS | - | In women with newly diagnosed or uncontrolled overt hypothyroidism, fertility treatment should be delayed until euthyroidism is restored.
+REC Strong | Moderate | Women with overt hypothyroidism who are planning pregnancy should be treated with levothyroxine (LT4).
+REC Strong | Low | Thyroid preparations other than levothyroxine (LT4), such as liothyronine (LT3) or desiccated thyroid extract, should not be used in women planning pregnancy.
+
+TABLE 6 | Subclinical Hypothyroidism in Women with Infertility
+REC Conditional | Low | In women with newly diagnosed or uncontrolled subclinical hypothyroidism, fertility treatment may be delayed until the spontaneous restoration or therapy-induced restoration of euthyroidism.
+REC GPS | - | Subclinical hypothyroidism with a TSH >10 mU/L should be treated with levothyroxine.
+REC Conditional | Moderate | For all women with newly diagnosed subclinical hypothyroidism, diagnostic confirmation with rechecking TSH and FT4 may be done in 4-6 weeks.
+REC Conditional | Low | If the TSH concentration normalizes upon repeat measurement: 1) TPOAb negative women do not require biochemical follow-up and may be advised to seek medical evaluation upon the development of hypothyroid symptoms. 2) TPOAb positive women may be followed-up with TSH testing every 3-6 months when planning pregnancy, and once pregnant, every 4-6 weeks during the first half of pregnancy, at least once in the third trimester, and 4-6 weeks after any dose adjustment. If subclinical hypothyroidism is persistent upon repeat testing: 1) Low dose (25-75 mcg/day) levothyroxine may be started, with a TSH measurement after 4-6 weeks and levothyroxine dose titrated to a target TSH between 0.5-2.5 mU/L.
+
+TABLE 7 | Thyroid Autoimmunity in Women with Infertility
+REC Strong | High | For euthyroid TPOAb and/or TgAb positive women with infertility, levothyroxine treatment should not be offered (footnote a: regardless of TSH concentration or miscarriage history).
+REC Conditional | Low | For euthyroid TPOAb and/or TgAb positive women planning pregnancy, TSH and FT4 may be rechecked every 3-6 months.
+REC Conditional | Low | For TPOAb and/or TgAb positive women with infertility, do not offer oral prednisolone or intravenous immunoglobulin treatment.
+
+TABLE 8 | Subclinical and Overt Hyperthyroidism Preconception
+REC GPS | - | Diagnostic confirmation of subclinical hyperthyroidism in women with infertility should be performed by rechecking TSH and FT4 after 4-6 weeks.
+REC GPS | - | Overt hyperthyroidism in women with infertility should be treated preconception, either according to the underlying cause or with a low dose of antithyroid drugs if no underlying cause can be identified.
+
+TABLE 9 | Overt Hypothyroidism Preconception and in Pregnancy
+REC Conditional | Low | For new onset maternal overt hypothyroidism during pregnancy with a TSH less than 6 mU/L, confirmatory testing may be performed within 3 weeks to verify an indication for levothyroxine treatment.
+REC Strong | Moderate | New onset maternal overt hypothyroidism during pregnancy with a TSH equal or above 6 mU/L, or overt hypothyroidism that persists after retesting should be treated with levothyroxine.
+REC Strong | Low | Maternal hypothyroidism during pregnancy should be treated with levothyroxine monotherapy. Other thyroid preparations such as LT3 or desiccated thyroid should not be used in pregnancy.
+
+TABLE 10 | Subclinical Hypothyroidism Preconception and in Pregnancy
+REC GPS | - | Profound maternal subclinical hypothyroidism (i.e. a TSH >10 mU/L) during pregnancy should be treated with levothyroxine.
+REC Conditional | Low | For mild maternal subclinical hypothyroidism diagnosed in the first trimester (footnote a), levothyroxine treatment may be considered.
+REC Strong | High | For mild maternal subclinical hypothyroidism diagnosed after the first trimester (footnote a), levothyroxine treatment should not be offered and follow-up TSH testing can be performed after 4-6 weeks.
+REC Conditional | Low | For maternal subclinical hypothyroidism treated with levothyroxine, TSH may be checked every 4 weeks until midgestation and at least once around 30 weeks gestation.
+REC Conditional | Low | For women using levothyroxine prior to or during pregnancy, a TSH within the normal range but below 2.5 mU/L may be targeted.
+NOTE a: Trimester cut-offs are pragmatically defined and do not reflect thyroid-related physiology. Therefore, it is reasonable to adjust this cut-off by several weeks on a case-by-case basis.
+
+TABLE 11 | Thyroid Autoimmunity Preconception and in Pregnancy
+REC Strong | High | For euthyroid TPOAb and/or TgAb positive pregnant women, levothyroxine treatment should not be offered.
+REC Conditional | Moderate | For euthyroid TPOAb and/or TgAb positive pregnant women, do not offer selenium supplementation.
+REC Conditional | Low | For euthyroid TPOAb and/or TgAb positive pregnant women, do not offer glucocorticoids or intravenous immunoglobulin treatment.
+
+TABLE 12 | Isolated Hypothyroxinemia Preconception and in Pregnancy
+REC Conditional | Low | For maternal isolated hypothyroxinemia diagnosed in the first trimester, do not offer levothyroxine treatment.
+REC Strong | High | For maternal isolated hypothyroxinemia diagnosed after the first trimester, levothyroxine treatment should not be offered.
+
+TABLE 13 | Evaluation of Hyperthyroidism in Pregnancy
+REC GPS | - | Thyroid function testing should not be pursued in pregnant women with hyperemesis gravidarum if there are no other clinical signs of hyperthyroidism (footnote a).
+REC Conditional | Low | Thyroid ultrasonography is not suggested as a method to distinguish GTT from Graves' disease in pregnant women.
+REC GPS | - | Isotope scanning is contraindicated in pregnancy and should not be used in the diagnostic evaluation of hyperthyroidism.
+NOTE a: Predominantly palpitations that persist after rehydration and antiemetics. If palpitations are caused by GTT, these can be treated symptomatically with propranolol. GTT, gestational transient thyrotoxicosis.
+
+TABLE 14 | Graves' Disease Preconception
+REC GPS | - | The desire for conception should be assessed in women of childbearing age who have new or existing hyperthyroidism.
+REC GPS | - | The risks and benefits of treatment options for hyperthyroidism, their impacts on a future pregnancy, and desired timeline to conception should be discussed in women with existing hyperthyroidism who are planning pregnancy.
+REC Strong | Moderate | Women taking methimazole (MMI) should be switched to propylthiouracil (PTU) if they are planning pregnancy (footnote a).
+NOTE a: If PTU is not available or if there are contraindications (allergy), we recommend that women continue MMI while trying to conceive, along with a discussion on the pros and cons of stopping MMI upon a positive pregnancy test and the option to pursue definitive therapy prior to pregnancy.
+
+TABLE 15 | Subclinical and Overt Hyperthyroidism in Pregnancy
+REC Strong | Moderate | Subclinical hyperthyroidism or GTT should not be treated with ATD therapy, but propranolol may be used to ameliorate hyperthyroidism-related palpitations.
+REC GPS | - | In pregnant women with subclinical hyperthyroidism whose TSH concentration is <0.1 mU/L, serum thyroid function should be monitored without treatment every 2-4 weeks.
+REC GPS | - | Overt hyperthyroidism that is not due to GTT (i.e. Graves' disease, autonomous thyroid nodule) should be treated, to minimize the duration of uncontrolled thyrotoxicosis in pregnancy.
+REC Conditional | Moderate | Overt hyperthyroidism not due to GTT (i.e. Graves' disease, autonomous thyroid nodule) may be treated with ATD therapy, targeting a FT4 concentration at or slightly above the upper third of the reference interval (footnote a).
+NOTE a: Because FT4 concentrations below this range are associated with a high risk of fetal hypothyroidism.
+
+TABLE 16 | Monitoring Graves' Disease in Pregnancy
+REC GPS | - | All pregnant women with a history of Graves' disease should have serum TSH, FT4, and TRAb and/or TSI measured in the first trimester.
+REC Strong | Moderate | For women with a history of Graves' disease who are not taking ATDs (footnote a) and who have TRAb and/or TSI measured in the first trimester: A. If the TRAb and/or TSI concentration is >3 fold the upper limit of normal, TRAb and/or TSI measurements should be repeated at 18-22 and 30-34 weeks along with monitoring for signs of fetal hyperthyroidism (link to neonatal/fetal hyperthyroidism section). B. If the TRAb and/or TSI concentration at any time during pregnancy is <3 times the upper limit of normal and mother remains euthyroid, TRAb and/or TSI follow-up measurements and fetal hyperthyroidism monitoring should be stopped.
+REC GPS | - | Euthyroid women with a history of Graves' disease without prior definitive treatment and who have been in remission for >1 year should be monitored with thyroid function testing each trimester (Table 1), followed by maternal thyroid testing at 4-6 weeks and 4-6 months post-partum.
+NOTE a: All women using ATDs require fetal thyroid ultrasound monitoring.
+
+TABLE 17 | ATD Treatment of Graves' Disease Preconception and in Pregnancy
+REC Conditional | Low | Consider discontinuing ATD therapy for Graves' disease upon confirmed pregnancy if the woman is euthyroid on low dose ATD (MMI <5–10 mg/day or PTU <100–200 mg/day) taken for >6 months pre-pregnancy (Figure 4).
+REC Conditional | Low | Following the discontinuation of ATD use in pregnancy, serum TSH, FT4 and clinical examination may be monitored every 1-2 weeks in the first trimester, then every 2-4 weeks in the second and third trimesters.
+SUB In pregnant women with a new diagnosis of Graves' hyperthyroidism or who have high risk of developing thyrotoxicosis if ATDs were to be discontinued, treatment with ATDs is advised as follows:
+REC GPS | - | Pregnant women with active Graves' disease managed with ATDs should have serum TSH, FT4, and TRAb and/or TSI concentrations measured as soon as pregnancy is confirmed and monitored with TSH and FT4 every 2-4 weeks thereafter.
+REC Conditional | Low | PTU may be used if initiating ATD for the treatment of hyperthyroidism before 16 weeks of pregnancy.
+REC GPS | - | If a woman is taking MMI during pregnancy, switching to PTU (footnote a) may be considered until 16 weeks (footnote b) depending on the time of presentation and MMI dose (see text).
+REC Conditional | Low | If PTU is not available, MMI may be continued at the lowest effective dose for the shortest duration possible.
+REC GPS | - | In case of thyrotoxicosis, propranolol may be used in routine dosages to ameliorate hyperthyroidism-related symptoms.
+NOTE a: When switching from MMI to PTU, a dose ratio of approximately 1:20 should be used (e.g., MMI 5mg once daily = PTU 50mg twice daily). b: If ATD therapy continues to be required after 16 weeks gestation, it remains unclear whether PTU should be continued or switched to MMI.
+
+TABLE 18 | Thyroid Surgery for Graves' Disease in Pregnancy
+REC Conditional | Low | The definitive treatment for Graves' disease during pregnancy with a total thyroidectomy may be considered in exceptional circumstances (footnote a).
+NOTE a: Including for example in the management of thyroid storm in pregnancy after failing medical management.
+
+TABLE 19 | Fetal Hyperthyroidism
+REC Conditional | Low | Fetal hyperthyroidism may be treated with maternal ATD therapy. In women with underlying hypothyroidism from past I-131 or total thyroidectomy treatment of Graves' disease where maternal ATD therapy is required for the management or prevention of fetal hyperthyroidism, levothyroxine is continued for maintenance of maternal hypothyroidism, while ATD is added for management of fetal hyperthyroidism. Outside of this setting, block and replace therapy is not to be used in pregnancy.
+
+TABLE 20 | Autonomous Thyroid Nodules
+SUB Preconception
+REC GPS | - | Overt hyperthyroidism arising from autonomous thyroid nodules in women desiring pregnancy should be treated preconception, either surgically, with focal ablation, or with I-131 (footnote a).
+REC GPS | - | Pregnancy should be avoided for at least 6 months following I-131 treatment of autonomous thyroid nodules.
+SUB During pregnancy
+REC GPS | - | Women with overt hyperthyroidism arising from autonomous thyroid nodules during pregnancy should be treated with ATD therapy, targeting a FT4 concentration at or slightly above the upper third of the reference interval. For T3-predominant secreting thyroid nodules, the treatment target is a total or free T3 at or slightly above the upper limit of the reference interval.
+NOTE a: The decision regarding surgical or I-131 treatment can depend upon patient preferences including the timing of trying to conceive and risks of complications. Definitive treatment in the preconception phase is important in order to mitigate the risks associated with maternal hyperthyroidism and ATD exposure during pregnancy.
+
+TABLE 21 | Differentiated Thyroid Cancer
+SUB Preconception
+REC GPS | - | Patient-tailored preconception counseling about the effects of DTC treatment options on fertility and future pregnancy should be provided, including the potential risks of preconception I-131 administration on ovarian function.
+REC GPS | - | In women who desire a future pregnancy, any required initial treatments of DTC should be completed preconception, while maintaining contraception.
+REC GPS | - | The decision to administer postoperative I-131 treatment of DTC during preconception or to postpone until after pregnancy should be guided by DTC risk (footnote a).
+REC GPS | - | Pregnancy should be avoided for at least 6 months following RAI treatment of DTC. In women who conceive within 6 months of receiving I-131, fetal monitoring for malformations should be considered.
+REC GPS | - | The same DTC risk-based TSH suppression goals should be used for women planning pregnancy as for the general population, though not exceeding 2.5 mU/L.
+SUB Pregnancy
+REC Conditional | Very Low | Pregnant women with biopsy-suspicious thyroid nodules or biopsy-proven DTC, who do not have a high risk of thyroid cancer progression or impending tumor-related complications based on the anatomic location of the tumor, may be counseled to delay thyroid surgery until the postpartum period.
+REC Conditional | Very Low | For DTC in pregnancy with a high risk of progression or immediate complications, the decision to undergo surgery may be based on oncologic indications, similar to if the patient was not pregnant.
+REC Conditional | Low | Pregnant women with DTC may have the same TSH goal as was determined preconception, with TSH monitoring approximately every 4 weeks during the first half of pregnancy, at least once in the third trimester, and every 4-6 weeks after any dose adjustment.
+REC Conditional | Very Low | Pregnant women with DTC may be followed using the same measures and frequency of cancer surveillance as was followed during preconception, with the exception of radioisotope imaging that is contraindicated.
+NOTE a: For intermediate-risk DTCs, it may be reasonable to delay postoperative I-131 treatment if imminent pregnancy is desired in a woman near the end of her reproductive span or with suboptimal fertility, which should be discussed in shared decision-making with the patient. For high-risk DTCs, the decision to administer I-131 therapy in the short-term or delay until after pregnancy is complete is best determined in multidisciplinary discussion. I-131 treatment cannot be administered during pregnancy or lactation.
+
+TABLE 22 | Thyroid Cancer in Lactation
+REC GPS | - | If thyroid cancer surgery is indicated during lactation, a patient-centered anesthesia plan as well as the risks and benefits of continued breastfeeding versus delaying surgery until lactation is completed should be discussed in a multidisciplinary fashion.
+REC GPS | - | If postoperative I-131 ablation is indicated during lactation, a patient-centered plan considering the risks and benefits of delaying I-131 treatment in order to continue breastfeeding should be discussed in a multidisciplinary fashion.
+REC GPS | - | The same DTC risk-based TSH suppression goals should be used for breastfeeding women as for the general population.
+REC GPS | - | Lactating women who are recommended to receive targeted systemic DTC therapies should be counseled about the need to discontinue breastfeeding (footnote a).
+NOTE a: If breastfeeding should be stopped, consider dopamine agonist therapy to reduce symptomatology related to abrupt breastfeeding cessation.
+
+TABLE 23 | Medullary and Advanced Thyroid Cancers
+SUB Medullary thyroid cancer and pregnancy
+REC GPS | - | Women diagnosed with MTC should undergo initial management (including thyroid surgery) prior to pregnancy and maintain contraception until this is complete.
+REC GPS | - | Women diagnosed with MTC should undergo genetic testing prior to pregnancy.
+REC Conditional | Very Low | Routine surveillance of postoperative MTC in pregnancy is similar to the non-pregnant patient. However, due to a possible pregnancy and lactation-related increase of serum calcitonin concentrations, monitoring may also include serum CEA concentrations during pregnancy and postpartum until breastfeeding is complete.
+SUB Advanced thyroid cancers in pregnancy
+REC GPS | - | The same urgency should be applied to pursuing thyroid surgery, EBRT, and/or systemic therapy for poorly differentiated and anaplastic thyroid cancers in pregnant women as in non-pregnant individuals, with case-by-case considerations in a multidisciplinary discussion weighing the expected risks of delaying treatment versus the fetal/maternal risks.
+
+TABLE 24 | Postpartum Thyroiditis
+REC Conditional | Low | TPOAb-positive women or those with a history of PPT may be educated about the high risk of PPT (recurrence) and symptoms that may warrant thyroid function testing.
+REC Strong | High | During the thyrotoxic phase of PPT, women with hyperthyroidism-related symptoms should be treated with the lowest effective dose of a beta-blocker (propranolol or metoprolol may be used if lactating).
+REC Conditional | Low | Levothyroxine may be considered during the hypothyroid phase of PPT if the woman is symptomatic, breastfeeding, or if pregnancy is planned within 6 months.
+REC GPS | - | Upon normalization of thyroid function tests after PPT, thyroid function testing should be repeated after one year or upon the development of any hypothyroidism-related symptoms.
+
+TABLE 25 | Other Postpartum Thyroid Dysfunction
+SUB Management of postpartum hyperthyroidism unrelated to PPT
+REC Strong | Moderate | The lowest effective dose of ATD in lactation should be used (footnote a).
+REC Conditional | Low | Consider applying the same considerations for starting an ATD to women during lactation as those for the general non-pregnant population.
+REC Strong | Low | If scintigraphy is required during lactation for the diagnostic evaluation of hyperthyroidism, breastmilk should be pumped and discarded for 3-4 days after administering I-123 and 36 hours after administering Tc-99m, before breastfeeding is resumed.
+REC Conditional | Low | Do not offer I-131 treatment during lactation. Before I-131 therapy is administered, breastfeeding should be stopped for at least 3 months. A diagnostic I-123 uptake scan may be performed before therapy to assess for mammary iodine uptake, or off-label dopamine agonist therapy may be given to decrease mammary iodine uptake and radiation exposure to mammary tissue.
+SUB Postpartum follow-up of levothyroxine treatment initiated in pregnancy
+REC Conditional | Low | If levothyroxine was started for the treatment of subclinical or mild overt hypothyroidism in pregnancy, a cessation trial may be performed, the timing of which may be determined following shared decision-making. The follow-up frequency and decision to restart levothyroxine may be based on hypothyroid symptoms, thyroid function, TPOAb status, and/or if pregnancy is being planned imminently.
+NOTE a: Doses of up to 20 mg/day of MMI, or 450 mg/day of PTU do not affect newborn thyroid function or neurodevelopment. If lower doses are ineffective, MMI up to 30 mg/day during lactation may be considered in select cases based on the low passage into breast milk.

@@ -1,0 +1,580 @@
+{
+  "_comment": "Règles des pertes de grossesse répétées (ESHRE 2022) ; mêmes principes (ancrage, signature).",
+  "rules": [
+    {
+      "rule_id": "OB-FCSR-BILAN-001",
+      "version": "1.0.0",
+      "title": "Pertes de grossesse répétées (au moins deux) : anticorps antiphospholipides, TSH et anticorps anti-TPO, anatomie utérine (échographie 3D) ; pas de bilan de thrombophilie héréditaire, d'HLA, de cytokines, de cellules NK, de réserve ovarienne ni d'hormones systématique (ESHRE 2022)",
+      "domain": "obstetrique",
+      "subdomain": "pertes de grossesse",
+      "pathology_ids": [
+        "OB-15"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "rpl_losses"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "rpl_losses",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "rpl_losses"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Pertes de grossesse répétées : prise en compte du retentissement psychologique ; pronostic selon l'âge et l'histoire obstétricale complète ; bilan orienté par les antécédents : anticorps antiphospholipides (anticoagulant lupique, anticardiolipines IgG et IgM ; anti-β2GPI possible), TSH et anticorps anti-TPO (T4 si TSH anormale), anatomie utérine (échographie 3D de préférence, hystérosonographie à défaut ; reins et voies urinaires si malformation) et échographie 2D pour l'adénomyose ; caryotype parental après évaluation du risque ; analyse génétique du produit de conception par CGH-array possible ; mode de vie du partenaire, fragmentation de l'ADN spermatique possible ; pas de recherche de thrombophilie héréditaire (sauf facteurs de risque), ni HLA, anticorps anti-HY ou anti-HLA, cytokines, cellules NK, SOPK, insuline, réserve ovarienne, insuffisance lutéale, androgènes, LH ou homocystéine ; prolactine seulement en cas d'oligo-aménorrhée ; arrêt du tabac, poids normal, alcool limité ; vitamine D à envisager.",
+        "quote_refs": [
+          "ESHRE-RPL-2022-C1",
+          "ESHRE-RPL-2022-C3",
+          "ESHRE-RPL-2022-R10",
+          "ESHRE-RPL-2022-R9",
+          "ESHRE-RPL-2022-R15",
+          "ESHRE-RPL-2022-R16",
+          "ESHRE-RPL-2022-R24",
+          "ESHRE-RPL-2022-R25",
+          "ESHRE-RPL-2022-R33",
+          "ESHRE-RPL-2022-R34",
+          "ESHRE-RPL-2022-R35",
+          "ESHRE-RPL-2022-R36",
+          "ESHRE-RPL-2022-R38",
+          "ESHRE-RPL-2022-R13",
+          "ESHRE-RPL-2022-R11",
+          "ESHRE-RPL-2022-R12",
+          "ESHRE-RPL-2022-R39",
+          "ESHRE-RPL-2022-R40",
+          "ESHRE-RPL-2022-R14",
+          "ESHRE-RPL-2022-R17",
+          "ESHRE-RPL-2022-R19",
+          "ESHRE-RPL-2022-R22",
+          "ESHRE-RPL-2022-R26",
+          "ESHRE-RPL-2022-R27",
+          "ESHRE-RPL-2022-R28",
+          "ESHRE-RPL-2022-R29",
+          "ESHRE-RPL-2022-R30",
+          "ESHRE-RPL-2022-R31",
+          "ESHRE-RPL-2022-R32",
+          "ESHRE-RPL-2022-R65",
+          "ESHRE-RPL-2022-R55"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ESHRE-RPL-2022-C1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-C3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R10",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R9",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R15",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R16",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R24",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R25",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R33",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R34",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R35",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R36",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R38",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R13",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R11",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R12",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R39",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R40",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R14",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R17",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R19",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R22",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R26",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R27",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R28",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R29",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R30",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R31",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R32",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R65",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R55",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Le nombre de pertes est saisi par le médecin (deux, trois ou plus).",
+      "limitations": "ESHRE 2022 (pertes de grossesse répétées) ; décision partagée ; aucune RPC française sur ce thème dans la base ; le nombre de pertes est saisi en catégorie (la source écrit « two » et « three » en toutes lettres).",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "deux pertes",
+          "observations": [
+            {
+              "var": "rpl_losses",
+              "value": "deux"
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "44169dcbbbe6ab04a5773103c7c71910016c4a88c67106da15cf2186095f5044",
+      "review_note": "Validation du 09/12/2026 (lots 31 à 34 : cholestase RCOG GTG 43, pertes de grossesse répétées ESHRE 2022, CMV HAS 2025 et varicelle RCOG GTG 13, herpès ACOG PB 220 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-FCSR-TTT-001",
+      "version": "1.0.0",
+      "title": "Pertes de grossesse répétées, traitement selon le bilan : SAPL et au moins trois pertes, aspirine à faible dose et héparine préventive ; hypothyroïdie franche, lévothyroxine ; inexpliquées, ni héparine, ni aspirine, ni corticoïdes (ESHRE 2022)",
+      "domain": "obstetrique",
+      "subdomain": "pertes de grossesse",
+      "pathology_ids": [
+        "OB-15"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "rpl_finding"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 45,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "rpl_finding",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "rpl_finding"
+      ],
+      "optional_variables": [
+        "rpl_losses",
+        "vaginal_bleeding_current_pregnancy"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Traitement orienté par le résultat du bilan ; caryotype anormal : conseil génétique et information sur les options ; compléments multivitaminiques compatibles avec la grossesse si demandés.",
+        "quote_refs": [
+          "ESHRE-RPL-2022-R42",
+          "ESHRE-RPL-2022-R43",
+          "ESHRE-RPL-2022-R77"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ESHRE-RPL-2022-R42",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R43",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R77",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R45",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R46",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R44",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R47",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R48",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R49",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R51",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R50",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R57",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R58",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R56",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R60",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R61",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R62",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R63",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R64",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R71",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R70",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R68",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R74",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R75",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R76",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R72",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RPL-2022-R73",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Résultat du bilan et nombre de pertes saisis par le médecin.",
+      "limitations": "ESHRE 2022 (pertes de grossesse répétées) ; décision partagée ; aucune RPC française sur ce thème dans la base ; le nombre de pertes est saisi en catégorie (la source écrit « two » et « three » en toutes lettres).",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "SAPL, 3 pertes",
+          "observations": [
+            {
+              "var": "rpl_finding",
+              "value": "sapl"
+            },
+            {
+              "var": "rpl_losses",
+              "value": "trois_ou_plus"
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "rpl_finding",
+                "op": "in",
+                "values": [
+                  "sapl"
+                ]
+              },
+              {
+                "var": "rpl_losses",
+                "op": "in",
+                "values": [
+                  "trois_ou_plus"
+                ]
+              }
+            ]
+          },
+          "message": "Critères biologiques de SAPL et au moins trois pertes : aspirine à faible dose débutée avant la conception et héparine à dose préventive dès le test de grossesse positif (recommandation conditionnelle).",
+          "quote_refs": [
+            "ESHRE-RPL-2022-R45"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "rpl_finding",
+                "op": "in",
+                "values": [
+                  "sapl"
+                ]
+              },
+              {
+                "var": "rpl_losses",
+                "op": "in",
+                "values": [
+                  "deux"
+                ]
+              }
+            ]
+          },
+          "message": "SAPL et deux pertes : anticoagulation seulement dans le cadre de la recherche clinique.",
+          "quote_refs": [
+            "ESHRE-RPL-2022-R46"
+          ]
+        },
+        {
+          "when": {
+            "var": "rpl_finding",
+            "op": "in",
+            "values": [
+              "thrombophilie_hereditaire"
+            ]
+          },
+          "message": "Thrombophilie héréditaire : pas d'antithrombotique (sauf recherche ou indication de prévention de la MTEV).",
+          "quote_refs": [
+            "ESHRE-RPL-2022-R44"
+          ]
+        },
+        {
+          "when": {
+            "var": "rpl_finding",
+            "op": "in",
+            "values": [
+              "hypothyroidie_franche"
+            ]
+          },
+          "message": "Hypothyroïdie franche avant la conception ou en début de grossesse : lévothyroxine.",
+          "quote_refs": [
+            "ESHRE-RPL-2022-R47"
+          ]
+        },
+        {
+          "when": {
+            "var": "rpl_finding",
+            "op": "in",
+            "values": [
+              "hypothyroidie_infraclinique"
+            ]
+          },
+          "message": "Hypothyroïdie infraclinique : bénéfice incertain de la lévothyroxine, à mettre en balance ; nouvelle grossesse : TSH à 7-9 SA et traitement d'une hypothyroïdie.",
+          "quote_refs": [
+            "ESHRE-RPL-2022-R48",
+            "ESHRE-RPL-2022-R49"
+          ]
+        },
+        {
+          "when": {
+            "var": "rpl_finding",
+            "op": "in",
+            "values": [
+              "auto_immunite_thyroidienne_euthyroidie"
+            ]
+          },
+          "message": "Anticorps thyroïdiens en euthyroïdie : pas de lévothyroxine ; nouvelle grossesse : TSH à 7-9 SA.",
+          "quote_refs": [
+            "ESHRE-RPL-2022-R51",
+            "ESHRE-RPL-2022-R50"
+          ]
+        },
+        {
+          "when": {
+            "var": "rpl_finding",
+            "op": "in",
+            "values": [
+              "caryotype_anormal"
+            ]
+          },
+          "message": "Caryotype fœtal ou parental anormal : conseil génétique et information sur les options.",
+          "quote_refs": [
+            "ESHRE-RPL-2022-R42",
+            "ESHRE-RPL-2022-R43"
+          ]
+        },
+        {
+          "when": {
+            "var": "rpl_finding",
+            "op": "in",
+            "values": [
+              "malformation_uterine"
+            ]
+          },
+          "message": "Malformation utérine : pas de métroplastie pour un utérus bicorporéal à col normal ni de reconstruction d'un hémi-utérus ; preuves insuffisantes pour la résection de cloison (un seul petit essai sans bénéfice), des myomes sous-muqueux, des polypes ou des synéchies.",
+          "quote_refs": [
+            "ESHRE-RPL-2022-R57",
+            "ESHRE-RPL-2022-R58",
+            "ESHRE-RPL-2022-R56",
+            "ESHRE-RPL-2022-R60",
+            "ESHRE-RPL-2022-R61",
+            "ESHRE-RPL-2022-R62"
+          ]
+        },
+        {
+          "when": {
+            "var": "rpl_finding",
+            "op": "in",
+            "values": [
+              "insuffisance_cervicale"
+            ]
+          },
+          "message": "Pertes du deuxième trimestre avec insuffisance cervicale suspectée : surveillance échographique du col ; grossesse unique avec pertes récurrentes du deuxième trimestre attribuables à une insuffisance cervicale : cerclage à envisager.",
+          "quote_refs": [
+            "ESHRE-RPL-2022-R63",
+            "ESHRE-RPL-2022-R64"
+          ]
+        },
+        {
+          "when": {
+            "var": "rpl_finding",
+            "op": "in",
+            "values": [
+              "inexpliquee"
+            ]
+          },
+          "message": "Pertes inexpliquées : ni héparine, ni aspirine, ni corticoïdes, ni immunisation lymphocytaire, ni intralipides, ni G-CSF, ni grattage endométrial ; l'acide folique prévient les anomalies du tube neural mais pas les pertes ; progestérone vaginale à envisager si au moins trois pertes et saignements dans la grossesse suivante.",
+          "quote_refs": [
+            "ESHRE-RPL-2022-R71",
+            "ESHRE-RPL-2022-R70",
+            "ESHRE-RPL-2022-R68",
+            "ESHRE-RPL-2022-R74",
+            "ESHRE-RPL-2022-R75",
+            "ESHRE-RPL-2022-R76",
+            "ESHRE-RPL-2022-R72",
+            "ESHRE-RPL-2022-R73"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "5332c18359c5213e090bfa472276e81e1120e87f3b2a962b53ecf1abb27b2258",
+      "review_note": "Validation du 09/12/2026 (lots 31 à 34 : cholestase RCOG GTG 43, pertes de grossesse répétées ESHRE 2022, CMV HAS 2025 et varicelle RCOG GTG 13, herpès ACOG PB 220 ; points signalés acceptés tels qu'implémentés)"
+    }
+  ]
+}
