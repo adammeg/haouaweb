@@ -6,18 +6,17 @@ Pour chaque règle : cocher **OK**, ou noter la correction voulue. Toute correct
 
 | Gravité | urgence | alerte | critère diagnostique | recommandation | information | Total |
 |---|---|---|---|---|---|---|
-| critique | 8 | 6 | 0 | 0 | 0 | 14 |
-| élevée | 1 | 31 | 1 | 53 | 0 | 86 |
+| critique | 9 | 6 | 0 | 0 | 0 | 15 |
+| élevée | 1 | 30 | 1 | 53 | 0 | 85 |
 
 **100 règles**, dont **11** avec au moins un point à vérifier repéré automatiquement. Couverture par le dossier de l'application calculée depuis l'adaptateur.
 
-## Propositions de correction (à décider en premier)
+## Corrections (à signer en premier)
 
-- **4. `OB-HPP-001`** (à corriger) : (1) La branche « dans les autres cas » répète mot pour mot le message général : en cas d'HPP non sévère, le médecin lit deux fois la même phrase. Proposition : supprimer cette branche (affichage seulement, aucun changement de déclenchement). (2) La perte sanguine mesurée n'est pas recueillie dans le dossier : aujourd'hui, seul le diagnostic « HPP » saisi déclenche la règle, et la branche « HPP sévère ≥ 1000 ml » ne peut jamais s'afficher. Proposition : ajouter un champ « perte sanguine mesurée (mL) » à l'accouchement.
-- **10. `GY-HYSTERO-FLUID-001`** (à corriger) : La règle se déclenche avec la gravité « critique » dès que le déficit et le milieu sont saisis, même pour un déficit de 200 mL : le message de surveillance s'affiche comme une alerte critique. Proposition : réserver la gravité critique au seuil atteint, en séparant (a) une information de surveillance (déficit et milieu renseignés) et (b) l'alerte critique « arrêt immédiat » quand le seuil est atteint (1 000 / 2 500 mL, ou 750 / 1 500 mL si patiente âgée ou comorbide). Seuils et ancres inchangés ; la valeur exactement au maximum déclenche l'arrêt, ce qui est la bonne lecture de « maximum fluid deficit ».
-- **14. `OB-PE-SEV-001`** (à corriger) : (1) Le moteur n'affiche que la première branche vraie. La branche « œdème aigu du poumon » est en tête : en cas d'OAP, la conduite selon le terme (avant 34 SA, 34 à 36+6, à terme) n'est plus affichée, alors que c'est précisément la situation où la décision de naissance compte le plus. Proposition : mettre les branches du terme en premier et faire figurer l'OAP dans le message général (« si œdème aigu du poumon associé : trinitrine IV »), ou faire de l'OAP une règle séparée. (2) Type « alerte » alors que le message commence par « URGENCE » : proposition de passer le type en « urgence » (gravité déjà critique), pour que l'affichage soit cohérent avec OB-HTA-SEV-001.
-- **19. `GY-TURNER-PREG-001`** (à discuter) : La source écrit « ASI < 2.0 » pour le groupe à moindre risque ; la règle range 2,0 exactement dans ce groupe (≤ 2,0). Proposition, par prudence : ranger 2,0 exactement dans le groupe le plus surveillé (suivi péripartum en centre expert), c'est-à-dire utiliser « < 2,0 » comme la source.
-- **31. `OB-HTA-SEV-PP-001`** (à corriger) : La source (NICE NG133) écrit « over 160 mmHg systolic or over 110 mmHg diastolic », donc la règle exige > 160 / > 110. Conséquence : en post-partum, une PA d'exactement 160/110 ne déclenche pas cette règle, et OB-HTA-001 ne s'applique que pendant la grossesse : aucune alerte. Pendant la grossesse, la même valeur est une urgence critique (≥ 160 / ≥ 110, ESC). Proposition, par prudence et par cohérence : seuils inclusifs (≥ 160 / ≥ 110) avec l'écart consigné, comme pour les seuils d'hCG, et gravité critique comme en grossesse (l'HTA sévère du post-partum expose au même risque d'AVC).
+- **6. `OB-PE-SEV-001`** (corrigé, à signer) : Corrigé en version 1.1.0 (10/12/2026, en attente de signature) : branche « œdème aigu du poumon » retirée (la trinitrine IV figure déjà dans le message général), conduite selon le terme toujours affichée ; type « urgence ». Constat initial : (1) Le moteur n'affiche que la première branche vraie. La branche « œdème aigu du poumon » est en tête : en cas d'OAP, la conduite selon le terme (avant 34 SA, 34 à 36+6, à terme) n'est plus affichée, alors que c'est précisément la situation où la décision de naissance compte le plus. Proposition : mettre les branches du terme en premier et faire figurer l'OAP dans le message général (« si œdème aigu du poumon associé : trinitrine IV »), ou faire de l'OAP une règle séparée. (2) Type « alerte » alors que le message commence par « URGENCE » : proposition de passer le type en « urgence » (gravité déjà critique), pour que l'affichage soit cohérent avec OB-HTA-SEV-001.
+- **11. `GY-HYSTERO-FLUID-001`** (corrigé, à signer) : Corrigé en version 1.1.0 (10/12/2026, en attente de signature) : alerte critique au seuil seulement ; surveillance déplacée dans la nouvelle règle GY-HYSTERO-FLUID-SURV-001 (information, gravité modérée). Constat initial : La règle se déclenche avec la gravité « critique » dès que le déficit et le milieu sont saisis, même pour un déficit de 200 mL : le message de surveillance s'affiche comme une alerte critique. Proposition : réserver la gravité critique au seuil atteint, en séparant (a) une information de surveillance (déficit et milieu renseignés) et (b) l'alerte critique « arrêt immédiat » quand le seuil est atteint (1 000 / 2 500 mL, ou 750 / 1 500 mL si patiente âgée ou comorbide). Seuils et ancres inchangés ; la valeur exactement au maximum déclenche l'arrêt, ce qui est la bonne lecture de « maximum fluid deficit ».
+- **14. `OB-HTA-SEV-PP-001`** (corrigé, à signer) : Corrigé en version 1.1.0 (10/12/2026, en attente de signature) : seuils ≥ 160 / ≥ 110, gravité critique. Constat initial : La source (NICE NG133) écrit « over 160 mmHg systolic or over 110 mmHg diastolic », donc la règle exige > 160 / > 110. Conséquence : en post-partum, une PA d'exactement 160/110 ne déclenche pas cette règle, et OB-HTA-001 ne s'applique que pendant la grossesse : aucune alerte. Pendant la grossesse, la même valeur est une urgence critique (≥ 160 / ≥ 110, ESC). Proposition, par prudence et par cohérence : seuils inclusifs (≥ 160 / ≥ 110) avec l'écart consigné, comme pour les seuils d'hCG, et gravité critique comme en grossesse (l'HTA sévère du post-partum expose au même risque d'AVC).
+- **20. `GY-TURNER-PREG-001`** (corrigé, à signer) : Corrigé en version 1.1.0 (10/12/2026, en attente de signature) : ASI ≥ 2,0 → suivi péripartum en centre expert ; < 2,0 → faible risque. Constat initial : La source écrit « ASI < 2.0 » pour le groupe à moindre risque ; la règle range 2,0 exactement dans ce groupe (≤ 2,0). Proposition, par prudence : ranger 2,0 exactement dans le groupe le plus surveillé (suivi péripartum en centre expert), c'est-à-dire utiliser « < 2,0 » comme la source.
 
 Les autres avis proposés (« OK ») figurent dans chaque fiche. Les règles sans avis n'ont pas été commentées individuellement : relecture du relecteur seulement.
 
@@ -28,34 +27,34 @@ Les autres avis proposés (« OK ») figurent dans chaque fiche. Les règles san
 | 1 | `OB-ECLAMP-001` Éclampsie (OMS 2011) | urgence | critique | — | OK |
 | 2 | `OB-GDG-HEMO-001` Début de grossesse : instabilité hémodynamique ou douleur / saignement | urgence | critique | — | OK, lacune à combler |
 | 3 | `OB-HAN-COMP-001` Hémorragie anténatale avec retentissement maternel et/ou fœtal (RCOG G | urgence | critique | — | OK |
-| 4 | `OB-HPP-001` Hémorragie du post-partum (NICE NG235, OMS 2023) | urgence | critique | Message de branche identique au message général | à corriger |
+| 4 | `OB-HPP-001` Hémorragie du post-partum (NICE NG235, OMS 2023) | urgence | critique | — | OK (corrigé dans l'application) |
 | 5 | `OB-HTA-SEV-001` Hypertension sévère pendant la grossesse (PAS ≥ 160 ou PAD ≥ 110 mmHg) | urgence | critique | — | OK |
-| 6 | `OB-PROCID-001` Procidence du cordon (RCOG GTG 50) | urgence | critique | — | OK |
-| 7 | `OB-SEPSIS-001` Sepsis maternel : infection avec dysfonction d'organe (définition OMS  | urgence | critique | — | OK |
-| 8 | `PM-SHO-CRIT-001` SHO critique : au moins un critère « critical » du tableau 3 RCOG GTG  | urgence | critique | Urgence ou alerte critique qu'aucune donnée du dossier de l'application ne peut déclencher aujourd'hui | OK |
-| 9 | `GY-AGRSEX-001` Agression sexuelle : soutien, examen complet ; contraception d'urgence | alerte | critique | Urgence ou alerte critique qu'aucune donnée du dossier de l'application ne peut déclencher aujourd'hui | OK |
-| 10 | `GY-HYSTERO-FLUID-001` Hystéroscopie opératoire : arrêt immédiat si déficit liquidien ≥ 1 000 | alerte | critique | Urgence ou alerte critique qu'aucune donnée du dossier de l'application ne peut déclencher aujourd'hui | à corriger |
-| 11 | `OB-ACR-001` Arrêt cardiaque pendant la grossesse : réanimation standard (compressi | alerte | critique | Urgence ou alerte critique qu'aucune donnée du dossier de l'application ne peut déclencher aujourd'hui | OK |
-| 12 | `OB-DE-ACC-001` Dystocie des épaules : prévenir l'obstétricien, McRoberts avec ou sans | alerte | critique | Urgence ou alerte critique qu'aucune donnée du dossier de l'application ne peut déclencher aujourd'hui | OK |
-| 13 | `OB-PALU-001` Paludisme pendant la grossesse : grave, artésunate IV ou IM à tous les | alerte | critique | Urgence ou alerte critique qu'aucune donnée du dossier de l'application ne peut déclencher aujourd'hui | OK |
-| 14 | `OB-PE-SEV-001` Prééclampsie sévère : sulfate de magnésium pour prévenir l'éclampsie,  | alerte | critique | — | à corriger |
-| 15 | `GY-TORSION-001` Torsion d'annexe suspectée (ACOG CO 783) | urgence | élevée | Type « urgence » avec une gravité « élevée » | OK |
-| 16 | `GY-IGH-GRAV-001` IGH compliquée avec signes de gravité : prise en charge chirurgicale à | alerte | élevée | — | — |
-| 17 | `GY-IST-DAB-ORIENT-001` Douleur abdominale basse chez une femme sexuellement active : situatio | alerte | élevée | — | — |
-| 18 | `GY-THM-SAIGN-001` Saignement non programmé sous THM systémique au-delà des délais attend | alerte | élevée | — | — |
-| 19 | `GY-TURNER-PREG-001` Syndrome de Turner et projet de grossesse ou d'AMP : imagerie cardiova | alerte | élevée | Seuil inclusif | à discuter |
-| 20 | `GY-VIOL-001` Violences conjugales révélées : soutien de première ligne (écoute sans | alerte | élevée | — | — |
-| 21 | `EC-PRAEVIA-001` Placenta prævia : prævia majeur ou utérus cicatriciel, échographie ver | alerte | élevée | — | — |
-| 22 | `OB-CARDIO-AORTE-001` Aortopathie et grossesse : voie vaginale si aorte < 40 mm ; 40-45 mm,  | alerte | élevée | — | — |
-| 23 | `OB-CARDIO-VALVE-001` Valve cardiaque mécanique et grossesse : plan d'anticoagulation écrit, | alerte | élevée | — | — |
-| 24 | `OB-CHIR-001` Appendicite ou pathologie biliaire pendant la grossesse : appendicecto | alerte | élevée | — | — |
-| 25 | `OB-DECL-CI-001` Déclenchement et situations particulières : pas de déclenchement en ca | alerte | élevée | — | — |
-| 26 | `OB-DPG-CETO-001` Diabète antérieur, grossesse : cétonémie capillaire si glycémie ≥ 2 g/ | alerte | élevée | — | — |
-| 27 | `OB-DPG-PRECONC-TERATO-001` Diabète antérieur, projet de grossesse : statine, IEC/ARA II ou antidi | alerte | élevée | — | — |
-| 28 | `OB-GEM-STT-001` Syndrome transfuseur-transfusé : laser aux stades II à IV ; stade I :  | alerte | élevée | — | — |
-| 29 | `OB-GEU-SUSP-001` Test de grossesse positif avec sensibilité abdominale, pelvienne ou à  | alerte | élevée | — | — |
-| 30 | `OB-HTA-001` Hypertension non sévère pendant la grossesse (PA ≥ 140/90 mmHg, < 160/ | alerte | élevée | Seuil inclusif | OK |
-| 31 | `OB-HTA-SEV-PP-001` Post-partum : PA répondant à la définition NICE NG133 de l'HTA sévère  | alerte | élevée | — | à corriger |
+| 6 | `OB-PE-SEV-001` Prééclampsie sévère : sulfate de magnésium pour prévenir l'éclampsie,  | urgence | critique | — | corrigé, à signer |
+| 7 | `OB-PROCID-001` Procidence du cordon (RCOG GTG 50) | urgence | critique | — | OK |
+| 8 | `OB-SEPSIS-001` Sepsis maternel : infection avec dysfonction d'organe (définition OMS  | urgence | critique | — | OK |
+| 9 | `PM-SHO-CRIT-001` SHO critique : au moins un critère « critical » du tableau 3 RCOG GTG  | urgence | critique | Urgence ou alerte critique qu'aucune donnée du dossier de l'application ne peut déclencher aujourd'hui | OK |
+| 10 | `GY-AGRSEX-001` Agression sexuelle : soutien, examen complet ; contraception d'urgence | alerte | critique | Urgence ou alerte critique qu'aucune donnée du dossier de l'application ne peut déclencher aujourd'hui | OK |
+| 11 | `GY-HYSTERO-FLUID-001` Hystéroscopie opératoire : arrêt immédiat si déficit liquidien ≥ 1 000 | alerte | critique | Urgence ou alerte critique qu'aucune donnée du dossier de l'application ne peut déclencher aujourd'hui | corrigé, à signer |
+| 12 | `OB-ACR-001` Arrêt cardiaque pendant la grossesse : réanimation standard (compressi | alerte | critique | Urgence ou alerte critique qu'aucune donnée du dossier de l'application ne peut déclencher aujourd'hui | OK |
+| 13 | `OB-DE-ACC-001` Dystocie des épaules : prévenir l'obstétricien, McRoberts avec ou sans | alerte | critique | Urgence ou alerte critique qu'aucune donnée du dossier de l'application ne peut déclencher aujourd'hui | OK |
+| 14 | `OB-HTA-SEV-PP-001` Post-partum : PA répondant à la définition NICE NG133 de l'HTA sévère  | alerte | critique | Seuil inclusif; Seuil inclusif; Les notes mentionnent « choix clinique » | corrigé, à signer |
+| 15 | `OB-PALU-001` Paludisme pendant la grossesse : grave, artésunate IV ou IM à tous les | alerte | critique | Urgence ou alerte critique qu'aucune donnée du dossier de l'application ne peut déclencher aujourd'hui | OK |
+| 16 | `GY-TORSION-001` Torsion d'annexe suspectée (ACOG CO 783) | urgence | élevée | Type « urgence » avec une gravité « élevée » | OK |
+| 17 | `GY-IGH-GRAV-001` IGH compliquée avec signes de gravité : prise en charge chirurgicale à | alerte | élevée | — | — |
+| 18 | `GY-IST-DAB-ORIENT-001` Douleur abdominale basse chez une femme sexuellement active : situatio | alerte | élevée | — | — |
+| 19 | `GY-THM-SAIGN-001` Saignement non programmé sous THM systémique au-delà des délais attend | alerte | élevée | — | — |
+| 20 | `GY-TURNER-PREG-001` Syndrome de Turner et projet de grossesse ou d'AMP : imagerie cardiova | alerte | élevée | Seuil inclusif; Les notes mentionnent « choix clinique » | corrigé, à signer |
+| 21 | `GY-VIOL-001` Violences conjugales révélées : soutien de première ligne (écoute sans | alerte | élevée | — | — |
+| 22 | `EC-PRAEVIA-001` Placenta prævia : prævia majeur ou utérus cicatriciel, échographie ver | alerte | élevée | — | — |
+| 23 | `OB-CARDIO-AORTE-001` Aortopathie et grossesse : voie vaginale si aorte < 40 mm ; 40-45 mm,  | alerte | élevée | — | — |
+| 24 | `OB-CARDIO-VALVE-001` Valve cardiaque mécanique et grossesse : plan d'anticoagulation écrit, | alerte | élevée | — | — |
+| 25 | `OB-CHIR-001` Appendicite ou pathologie biliaire pendant la grossesse : appendicecto | alerte | élevée | — | — |
+| 26 | `OB-DECL-CI-001` Déclenchement et situations particulières : pas de déclenchement en ca | alerte | élevée | — | — |
+| 27 | `OB-DPG-CETO-001` Diabète antérieur, grossesse : cétonémie capillaire si glycémie ≥ 2 g/ | alerte | élevée | — | — |
+| 28 | `OB-DPG-PRECONC-TERATO-001` Diabète antérieur, projet de grossesse : statine, IEC/ARA II ou antidi | alerte | élevée | — | — |
+| 29 | `OB-GEM-STT-001` Syndrome transfuseur-transfusé : laser aux stades II à IV ; stade I :  | alerte | élevée | — | — |
+| 30 | `OB-GEU-SUSP-001` Test de grossesse positif avec sensibilité abdominale, pelvienne ou à  | alerte | élevée | — | — |
+| 31 | `OB-HTA-001` Hypertension non sévère pendant la grossesse (PA ≥ 140/90 mmHg, < 160/ | alerte | élevée | Seuil inclusif | OK |
 | 32 | `OB-MFIU-GEM-001` Mort fœtale d'un jumeau : évaluation du jumeau survivant ; monochorial | alerte | élevée | — | — |
 | 33 | `OB-PER-LOSA-REP-001` Lésion du sphincter anal (3e ou 4e degré) : réparation par un opérateu | alerte | élevée | — | — |
 | 34 | `OB-PLI-HCG-003` Grossesse de localisation indéterminée : hCG en baisse de moins de 50  | alerte | élevée | Seuil inclusif; Seuil inclusif; Les notes mentionnent « choix clinique » | OK |
@@ -270,12 +269,11 @@ Urgence · gravité **critique** · priorité 100 · version 1.1.0 · signée le
 
 **Cas de test embarqués :** HPP → remplie ; pas d'HPP diagnostiquée, perte non mesurée → indéterminée ; perte mesurée 500 mL → remplie ; perte 450 mL sans diagnostic → non remplie ; pas d'HPP, perte mesurée 300 mL → non remplie ; HPP sévère 1200 mL → remplie
 
-**Données depuis le dossier de l'application :** partielle (manquent : `postpartum_blood_loss_ml`)
+**Données depuis le dossier de l'application :** complète
 
-**Points à vérifier :** 
-- ⚠ Message de branche identique au message général : affiché deux fois (« général — branche »).
+**Points à vérifier :** aucun repéré automatiquement.
 
-**Avis proposé (expert, à confirmer par le relecteur) : à corriger.** (1) La branche « dans les autres cas » répète mot pour mot le message général : en cas d'HPP non sévère, le médecin lit deux fois la même phrase. Proposition : supprimer cette branche (affichage seulement, aucun changement de déclenchement). (2) La perte sanguine mesurée n'est pas recueillie dans le dossier : aujourd'hui, seul le diagnostic « HPP » saisi déclenche la règle, et la branche « HPP sévère ≥ 1000 ml » ne peut jamais s'afficher. Proposition : ajouter un champ « perte sanguine mesurée (mL) » à l'accouchement.
+**Avis proposé (expert, à confirmer par le relecteur) : OK (corrigé dans l'application).** Avis initial rectifié : le moteur n'affiche pas deux fois un message de branche identique au message général (il compare les deux), et la branche « autres cas » évite l'affichage « aucune variante ne correspond » : elle est gardée. Le vrai manque était dans l'application : la perte sanguine saisie à l'accouchement (champ « Perte sanguine (mL) », mesurée ou estimée) n'était pas transmise au moteur. Corrigé le 10/12/2026 : transmise une fois l'accouchement validé, datée du jour de la naissance ; la branche « HPP sévère ≥ 1000 ml » peut maintenant s'afficher. Règle inchangée, signature intacte.
 
 **Décision du relecteur :** ☐ OK  ☐ À corriger : ……………………………………………………
 
@@ -324,7 +322,64 @@ Urgence · gravité **critique** · priorité 100 · version 1.1.0 · signée le
 
 ---
 
-### 6. `OB-PROCID-001` — Procidence du cordon (RCOG GTG 50)
+### 6. `OB-PE-SEV-001` — Prééclampsie sévère : sulfate de magnésium pour prévenir l'éclampsie, antihypertenseur, naissance selon le terme (avant 34 SA, expectative si surveillable ; 34 à 36+6 SA, expectative possible ; à terme, naissance rapide) (OMS 2011, ESC 2025)
+
+Urgence · gravité **critique** · priorité 95 · version 1.1.0 · **statut : pending_validation** · domaine obstetrique (hypertension et grossesse) · fichier `hta_preeclampsie.json`
+
+**S'applique si :**
+- Grossesse en cours (`pregnant`) = oui
+
+**Se déclenche si :**
+- Prééclampsie sévère (définition NICE NG133 : HTA sévère résistante au traitement ou associée à céphalées, scotomes, nausées ou vomissements, douleur épigastrique, oligurie, aggravation biologique, retentissement fœtal) (`preeclampsia_severe`) = oui
+
+**Seuils et ancrage mot pour mot dans la source :**
+- `ga_weeks` < 34 weeks — « before 34 weeks of gestation »
+- `ga_completed_weeks` ≤ 36 weeks — « between 34 and 36 (plus 6 days) weeks »
+- `ga_completed_weeks` > 36 weeks — « between 34 and 36 (plus 6 days) weeks »
+
+**Message affiché :**
+> URGENCE : prééclampsie sévère : sulfate de magnésium en prévention de l'éclampsie, de préférence aux autres anticonvulsivants, selon le schéma complet IV ou IM (dose de charge puis transfert si le schéma complet est impossible) ; traitement antihypertenseur de l'HTA sévère (labétalol IV, urapidil, nicardipine, nifédipine orale d'action courte ou méthyldopa ; hydralazine IV en deuxième intention), molécule selon l'expérience et la disponibilité ; HELLP : pas de corticoïdes dans le seul but de le traiter ; œdème aigu du poumon : trinitrine IV ; après l'accouchement, poursuivre l'antihypertenseur.
+>
+> *Branche (si **toutes** les conditions suivantes :; Fœtus considéré comme viable (`fetus_viable`) renseigné(e); Fœtus considéré comme viable (`fetus_viable`) = non)* : Fœtus non viable ou ne pouvant l'être dans une à deux semaines : déclenchement du travail.
+>
+> *Branche (si **toutes** les conditions suivantes :; Âge gestationnel (semaines décimales, dérivé) (`ga_weeks`) renseigné(e); Âge gestationnel (semaines décimales, dérivé) (`ga_weeks`) < 34 weeks)* : Avant 34 SA, fœtus viable : expectative si l'HTA est contrôlée, sans aggravation des dysfonctions d'organe ni souffrance fœtale, et si la surveillance est possible.
+>
+> *Branche (si **toutes** les conditions suivantes :; Âge gestationnel (semaines révolues, dérivé) (`ga_completed_weeks`) renseigné(e); Âge gestationnel (semaines révolues, dérivé) (`ga_completed_weeks`) ≤ 36 weeks)* : 34 à 36+6 SA, fœtus viable : expectative possible dans les mêmes conditions.
+>
+> *Branche (si **toutes** les conditions suivantes :; Âge gestationnel (semaines révolues, dérivé) (`ga_completed_weeks`) renseigné(e); Âge gestationnel (semaines révolues, dérivé) (`ga_completed_weeks`) > 36 weeks)* : À terme : naissance rapide.
+
+**Sources citées :**
+- `WHO-PE-ECLAMPSIA-2011-R06` (OMS (WHO), WHO recommendations for prevention and treatment of pre-eclampsia and eclampsia (2011), p. 10 (pages du PDF), forte (« Strong ») ; High (qualité des preuves GRADE), recommandation) : « Magnesium sulfate is recommended for the prevention of eclampsia in women with severe pre-eclampsia in preference to other anticonvulsants. »
+- `WHO-PE-ECLAMPSIA-2011-R08` (OMS (WHO), WHO recommendations for prevention and treatment of pre-eclampsia and eclampsia (2011), p. 10 (pages du PDF), forte (« Strong ») ; Moderate (qualité des preuves GRADE), recommandation) : « The full intravenous or intramuscular magnesium sulfate regimens are recommended for the prevention and treatment of eclampsia. »
+- `WHO-PE-ECLAMPSIA-2011-R09` (OMS (WHO), WHO recommendations for prevention and treatment of pre-eclampsia and eclampsia (2011), p. 10 (pages du PDF), faible (« Weak ») ; Very low (qualité des preuves GRADE), recommandation) : « For settings where it is not possible to administer the full magnesium sulfate regimen, the use of magnesium sulfate loading dose followed by immediate transfer to a higher level health-care facility is recommended for women with severe pre-eclampsia and eclampsia. »
+- `WHO-PE-ECLAMPSIA-2011-R04` (OMS (WHO), WHO recommendations for prevention and treatment of pre-eclampsia and eclampsia (2011), p. 10 (pages du PDF), forte (« Strong ») ; Very low (qualité des preuves GRADE), recommandation) : « Women with severe hypertension during pregnancy should receive treatment with antihypertensive drugs. »
+- `ESC-CVD-PREG-2025-RT13-07` (ESC (European Society of Cardiology), endorsed by ESG, 2025 ESC Guidelines for the management of cardiovascular disease and pregnancy (2025), p. 4521 (Recommendation Table 13), Classe I - preuves et/ou accord général sur le bénéfice, l'utilité, l'efficacité (« is recommended ») ; Niveau C - consensus d'experts et/ou petites études, études rétrospectives, registres, recommandation) : « In severe hypertension, drug treatment with i.v. labetalol, urapidil, nicardipine, or oral short acting nifedipine or methyldopa is recommended for acute reduction in blood pressure. Intravenous hydralazine is a second-line option. »
+- `WHO-PE-ECLAMPSIA-2011-R05` (OMS (WHO), WHO recommendations for prevention and treatment of pre-eclampsia and eclampsia (2011), p. 10 (pages du PDF), faible (« Weak ») ; Very low (qualité des preuves GRADE), recommandation) : « The choice and route of administration of an antihypertensive drug for severe hypertension during pregnancy, in preference to others, should be based primarily on the prescribing clinician's experience with that particular drug, its cost and local availability. »
+- `WHO-PE-ECLAMPSIA-2011-R23` (OMS (WHO), WHO recommendations for prevention and treatment of pre-eclampsia and eclampsia (2011), p. 11 (pages du PDF), faible (« Weak ») ; Very low (qualité des preuves GRADE), recommandation) : « The use of corticosteroids for the specific purpose of treating women with HELLP syndrome is not recommended. »
+- `ESC-CVD-PREG-2025-RT13-08` (ESC (European Society of Cardiology), endorsed by ESG, 2025 ESC Guidelines for the management of cardiovascular disease and pregnancy (2025), p. 4521 (Recommendation Table 13), Classe I - preuves et/ou accord général sur le bénéfice, l'utilité, l'efficacité (« is recommended ») ; Niveau C - consensus d'experts et/ou petites études, études rétrospectives, registres, recommandation) : « In pre-eclampsia associated with pulmonary oedema, nitroglycerine given as an i.v. infusion is recommended. »
+- `WHO-PE-ECLAMPSIA-2011-R15` (OMS (WHO), WHO recommendations for prevention and treatment of pre-eclampsia and eclampsia (2011), p. 10 (pages du PDF), forte (« Strong ») ; Very low (qualité des preuves GRADE), recommandation) : « In women treated with antihypertensive drugs antenatally, continued antihypertensive treatment postpartum is recommended. »
+- `WHO-PE-ECLAMPSIA-2011-R10` (OMS (WHO), WHO recommendations for prevention and treatment of pre-eclampsia and eclampsia (2011), p. 10 (pages du PDF), forte (« Strong ») ; Very low (qualité des preuves GRADE), recommandation) : « Induction of labour is recommended for women with severe pre-eclampsia at a gestational age when the fetus is not viable or unlikely to achieve viability within one or two weeks. »
+- `WHO-PE-ECLAMPSIA-2011-R11` (OMS (WHO), WHO recommendations for prevention and treatment of pre-eclampsia and eclampsia (2011), p. 10 (pages du PDF), faible (« Weak ») ; Very low (qualité des preuves GRADE), recommandation) : « In women with severe pre-eclampsia, a viable fetus and before 34 weeks of gestation, a policy of expectant management is recommended, provided that uncontrolled maternal hypertension, increasing maternal organ dysfunction or fetal distress are absent and can be monitored. »
+- `WHO-PE-ECLAMPSIA-2011-R12` (OMS (WHO), WHO recommendations for prevention and treatment of pre-eclampsia and eclampsia (2011), p. 10 (pages du PDF), faible (« Weak ») ; Very low (qualité des preuves GRADE), recommandation) : « In women with severe pre-eclampsia, a viable fetus and between 34 and 36 (plus 6 days) weeks of gestation, a policy of expectant management may be recommended, provided that uncontrolled maternal hypertension, increasing maternal organ dysfunction or fetal distress are absent and can be monitored. »
+- `WHO-PE-ECLAMPSIA-2011-R13` (OMS (WHO), WHO recommendations for prevention and treatment of pre-eclampsia and eclampsia (2011), p. 10 (pages du PDF), forte (« Strong ») ; Low (qualité des preuves GRADE), recommandation) : « In women with severe pre-eclampsia at term, early delivery is recommended. »
+
+**Notes d'interprétation :** Prééclampsie sévère saisie par le médecin (définition NICE NG133) ; terme calculé ; seuils de terme : « before 34 weeks » (strict) et « between 34 and 36 (plus 6 days) » (34 SA révolues à 36 SA révolues) ; aucune dose (la source n'en imprime pas). Version 1.1.0 (10/12/2026) : la branche « œdème aigu du poumon » est retirée (le message général cite déjà la trinitrine IV ; placée en tête, elle masquait la conduite selon le terme) ; type « urgence », cohérent avec le message.
+
+**Limites :** NICE NG133 (2023) et NG201 (2021), ESC 2025 (RT13), OMS 2011 ; aucune RPC française sur l'HTA de la grossesse dans la base ; molécules citées sans dose ; l'HTA sévère relève de OB-HTA-SEV-001.
+
+**Cas de test embarqués :** 31 SA → remplie ; œdème aigu du poumon à 31 SA : conduite selon le terme conservée → remplie ; pas de prééclampsie sévère → non remplie
+
+**Données depuis le dossier de l'application :** complète
+
+**Points à vérifier :** aucun repéré automatiquement.
+
+**Avis proposé (expert, à confirmer par le relecteur) : corrigé, à signer.** Corrigé en version 1.1.0 (10/12/2026, en attente de signature) : branche « œdème aigu du poumon » retirée (la trinitrine IV figure déjà dans le message général), conduite selon le terme toujours affichée ; type « urgence ». Constat initial : (1) Le moteur n'affiche que la première branche vraie. La branche « œdème aigu du poumon » est en tête : en cas d'OAP, la conduite selon le terme (avant 34 SA, 34 à 36+6, à terme) n'est plus affichée, alors que c'est précisément la situation où la décision de naissance compte le plus. Proposition : mettre les branches du terme en premier et faire figurer l'OAP dans le message général (« si œdème aigu du poumon associé : trinitrine IV »), ou faire de l'OAP une règle séparée. (2) Type « alerte » alors que le message commence par « URGENCE » : proposition de passer le type en « urgence » (gravité déjà critique), pour que l'affichage soit cohérent avec OB-HTA-SEV-001.
+
+**Décision du relecteur :** ☐ OK  ☐ À corriger : ……………………………………………………
+
+---
+
+### 7. `OB-PROCID-001` — Procidence du cordon (RCOG GTG 50)
 
 Urgence · gravité **critique** · priorité 100 · version 1.0.0 · signée le 2026-12-05 · domaine obstetrique (procidence du cordon) · fichier `urgences.json`
 
@@ -357,7 +412,7 @@ Urgence · gravité **critique** · priorité 100 · version 1.0.0 · signée le
 
 ---
 
-### 7. `OB-SEPSIS-001` — Sepsis maternel : infection avec dysfonction d'organe (définition OMS 2017)
+### 8. `OB-SEPSIS-001` — Sepsis maternel : infection avec dysfonction d'organe (définition OMS 2017)
 
 Urgence · gravité **critique** · priorité 100 · version 1.0.0 · signée le 2026-12-05 · domaine obstetrique (sepsis maternel) · fichier `urgences.json`
 
@@ -392,7 +447,7 @@ Urgence · gravité **critique** · priorité 100 · version 1.0.0 · signée le
 
 ---
 
-### 8. `PM-SHO-CRIT-001` — SHO critique : au moins un critère « critical » du tableau 3 RCOG GTG 5
+### 9. `PM-SHO-CRIT-001` — SHO critique : au moins un critère « critical » du tableau 3 RCOG GTG 5
 
 Urgence · gravité **critique** · priorité 95 · version 1.0.0 · signée le 2026-12-05 · domaine pma (syndrome d'hyperstimulation ovarienne) · fichier `urgences.json`
 
@@ -435,7 +490,7 @@ Urgence · gravité **critique** · priorité 95 · version 1.0.0 · signée le 
 
 ---
 
-### 9. `GY-AGRSEX-001` — Agression sexuelle : soutien, examen complet ; contraception d'urgence jusqu'à 5 jours ; prophylaxie VIH si dans les 72 h ; prophylaxie des IST ; vaccination contre l'hépatite B ; suivi psychologique (OMS 2013)
+### 10. `GY-AGRSEX-001` — Agression sexuelle : soutien, examen complet ; contraception d'urgence jusqu'à 5 jours ; prophylaxie VIH si dans les 72 h ; prophylaxie des IST ; vaccination contre l'hépatite B ; suivi psychologique (OMS 2013)
 
 Alerte · gravité **critique** · priorité 90 · version 1.0.0 · signée le 2026-12-10 · domaine gynecologie (violences) · fichier `violences.json`
 
@@ -496,72 +551,69 @@ Alerte · gravité **critique** · priorité 90 · version 1.0.0 · signée le 2
 
 ---
 
-### 10. `GY-HYSTERO-FLUID-001` — Hystéroscopie opératoire : arrêt immédiat si déficit liquidien ≥ 1 000 mL (milieu hypotonique) ou ≥ 2 500 mL (isotonique) ; seuils plus bas (750 et 1 500 mL) si patiente âgée ou comorbide ; embolie gazeuse si désaturation brutale (BSGE/ESGE 2016)
+### 11. `GY-HYSTERO-FLUID-001` — Hystéroscopie opératoire : arrêt immédiat si déficit liquidien ≥ 1 000 mL (milieu hypotonique) ou ≥ 2 500 mL (isotonique) ; seuils plus bas (750 et 1 500 mL) si patiente âgée ou comorbide (BSGE/ESGE 2016)
 
-Alerte · gravité **critique** · priorité 90 · version 1.0.0 · signée le 2026-12-10 · domaine gynecologie (hystéroscopie) · fichier `hysteroscopie.json`
+Alerte · gravité **critique** · priorité 90 · version 1.1.0 · **statut : pending_validation** · domaine gynecologie (hystéroscopie) · fichier `hysteroscopie.json`
 
 **S'applique si :**
 - toujours
 
 **Se déclenche si :**
-- **toutes** les conditions suivantes :
-  - Déficit liquidien en cours d'hystéroscopie opératoire (mL) (`hysteroscopy_fluid_deficit_ml`) renseigné(e)
-  - Milieu de distension en hystéroscopie opératoire (`hysteroscopy_distension_medium`) renseigné(e)
+- **au moins une** des conditions suivantes :
+  - **toutes** les conditions suivantes :
+    - Milieu de distension en hystéroscopie opératoire (`hysteroscopy_distension_medium`) ∈ {hypotonique}
+    - Déficit liquidien en cours d'hystéroscopie opératoire (mL) (`hysteroscopy_fluid_deficit_ml`) ≥ 1000 mL
+  - **toutes** les conditions suivantes :
+    - Milieu de distension en hystéroscopie opératoire (`hysteroscopy_distension_medium`) ∈ {isotonique}
+    - Déficit liquidien en cours d'hystéroscopie opératoire (mL) (`hysteroscopy_fluid_deficit_ml`) ≥ 2500 mL
+  - **toutes** les conditions suivantes :
+    - **toutes** les conditions suivantes :
+      - Patiente âgée ou avec comorbidité cardiovasculaire, rénale ou autre (`hysteroscopy_high_risk_patient`) renseigné(e)
+      - Patiente âgée ou avec comorbidité cardiovasculaire, rénale ou autre (`hysteroscopy_high_risk_patient`) = oui
+    - Milieu de distension en hystéroscopie opératoire (`hysteroscopy_distension_medium`) ∈ {hypotonique}
+    - Déficit liquidien en cours d'hystéroscopie opératoire (mL) (`hysteroscopy_fluid_deficit_ml`) ≥ 750 mL
+  - **toutes** les conditions suivantes :
+    - **toutes** les conditions suivantes :
+      - Patiente âgée ou avec comorbidité cardiovasculaire, rénale ou autre (`hysteroscopy_high_risk_patient`) renseigné(e)
+      - Patiente âgée ou avec comorbidité cardiovasculaire, rénale ou autre (`hysteroscopy_high_risk_patient`) = oui
+    - Milieu de distension en hystéroscopie opératoire (`hysteroscopy_distension_medium`) ∈ {isotonique}
+    - Déficit liquidien en cours d'hystéroscopie opératoire (mL) (`hysteroscopy_fluid_deficit_ml`) ≥ 1500 mL
 
 **Seuils et ancrage mot pour mot dans la source :**
 - `hysteroscopy_fluid_deficit_ml` ≥ 1000 mL — « maximum fluid deficit of 1000 ml »
 - `hysteroscopy_fluid_deficit_ml` ≥ 2500 mL — « maximum fluid deficit of 2500 ml »
 - `hysteroscopy_fluid_deficit_ml` ≥ 750 mL — « 750 ml for hypotonic solutions »
 - `hysteroscopy_fluid_deficit_ml` ≥ 1500 mL — « 1500 ml for isotonic solutions »
-- `hysteroscopy_fluid_deficit_ml` ≥ 500 mL — « absorption of 500–1000 ml of a hypotonic solution »
-- `hysteroscopy_fluid_deficit_ml` < 1000 mL — « maximum fluid deficit of 1000 ml »
 
 **Message affiché :**
-> Hystéroscopie opératoire : déficit liquidien mesuré au moins toutes les 10 minutes (systèmes fermés) ; seuil convenu avec l'anesthésiste ; milieux isotoniques plus sûrs (sérum physiologique avec instruments mécaniques ou bipolaires ; glycine ou sorbitol seulement en monopolaire) ; pas de CO2 en hystéroscopie opératoire ; pression intra-utérine la plus basse possible ; désaturation brutale ou collapsus : évoquer une embolie gazeuse.
->
-> *Branche (si **au moins une** des conditions suivantes :; **toutes** les conditions suivantes :; Milieu de distension en hystéroscopie opératoire (`hysteroscopy_distension_medium`) ∈ {hypotonique}; Déficit liquidien en cours d'hystéroscopie opératoire (mL) (`hysteroscopy_fluid_deficit_ml`) ≥ 1000 mL; **toutes** les conditions suivantes :; Milieu de distension en hystéroscopie opératoire (`hysteroscopy_distension_medium`) ∈ {isotonique}; Déficit liquidien en cours d'hystéroscopie opératoire (mL) (`hysteroscopy_fluid_deficit_ml`) ≥ 2500 mL; **toutes** les conditions suivantes :; **toutes** les conditions suivantes :; Patiente âgée ou avec comorbidité cardiovasculaire, rénale ou autre (`hysteroscopy_high_risk_patient`) renseigné(e); Patiente âgée ou avec comorbidité cardiovasculaire, rénale ou autre (`hysteroscopy_high_risk_patient`) = oui; Milieu de distension en hystéroscopie opératoire (`hysteroscopy_distension_medium`) ∈ {hypotonique}; Déficit liquidien en cours d'hystéroscopie opératoire (mL) (`hysteroscopy_fluid_deficit_ml`) ≥ 750 mL; **toutes** les conditions suivantes :; **toutes** les conditions suivantes :; Patiente âgée ou avec comorbidité cardiovasculaire, rénale ou autre (`hysteroscopy_high_risk_patient`) renseigné(e); Patiente âgée ou avec comorbidité cardiovasculaire, rénale ou autre (`hysteroscopy_high_risk_patient`) = oui; Milieu de distension en hystéroscopie opératoire (`hysteroscopy_distension_medium`) ∈ {isotonique}; Déficit liquidien en cours d'hystéroscopie opératoire (mL) (`hysteroscopy_fluid_deficit_ml`) ≥ 1500 mL)* : ALERTE : seuil de déficit liquidien atteint, arrêt immédiat de l'intervention ; bilan entrées-sorties strict, sonde urinaire, ionogramme ; hypervolémie asymptomatique : restriction hydrique avec ou sans diurétique ; hyponatrémie symptomatique : prise en charge pluridisciplinaire en soins intensifs.
->
-> *Branche (si **toutes** les conditions suivantes :; Milieu de distension en hystéroscopie opératoire (`hysteroscopy_distension_medium`) ∈ {hypotonique}; Déficit liquidien en cours d'hystéroscopie opératoire (mL) (`hysteroscopy_fluid_deficit_ml`) ≥ 500 mL; Déficit liquidien en cours d'hystéroscopie opératoire (mL) (`hysteroscopy_fluid_deficit_ml`) < 1000 mL)* : Milieu hypotonique, déficit de 500 à 1 000 mL : symptômes légers possibles (hyponatrémie) ; surveillance rapprochée.
+> ALERTE : seuil de déficit liquidien atteint, arrêt immédiat de l'intervention ; bilan entrées-sorties strict, sonde urinaire, ionogramme ; hypervolémie asymptomatique : restriction hydrique avec ou sans diurétique ; hyponatrémie symptomatique : prise en charge pluridisciplinaire en soins intensifs.
 
 **Sources citées :**
-- `BSGE-ESGE-HYSTERO-2016-R34` (BSGE / ESGE, BSGE/ESGE guideline on management of fluid distension media in operative hysteroscopy (2016), texte intégral XML (pas de pagination), Good practice point (GPP), recommandation) : « Measurement of the fluid deficit should be done at a minimum of 10 min intervals during hysteroscopic surgery. [GPP] »
-- `BSGE-ESGE-HYSTERO-2016-R31` (BSGE / ESGE, BSGE/ESGE guideline on management of fluid distension media in operative hysteroscopy (2016), texte intégral XML (pas de pagination), Good practice point (GPP), recommandation) : « Closed systems should be used as they allow more accurate measurement of the fluid output. [GPP] »
-- `BSGE-ESGE-HYSTERO-2016-R20` (BSGE / ESGE, BSGE/ESGE guideline on management of fluid distension media in operative hysteroscopy (2016), texte intégral XML (pas de pagination), Good practice point (GPP), recommandation) : « The fluid deficit threshold should be agreed with the anaesthetist pre-operatively and the overall fluid deficit and estimated intravascular component should be communicated to the anaesthetist at the end of the procedure to guide post-operative care. [GPP] »
-- `BSGE-ESGE-HYSTERO-2016-R15` (BSGE / ESGE, BSGE/ESGE guideline on management of fluid distension media in operative hysteroscopy (2016), texte intégral XML (pas de pagination), Grade A (convention SIGN de l'article), recommandation) : « Isotonic media are safer than hypotonic media as fluid absorption does not cause hyponatraemia. [A] »
-- `BSGE-ESGE-HYSTERO-2016-R22` (BSGE / ESGE, BSGE/ESGE guideline on management of fluid distension media in operative hysteroscopy (2016), texte intégral XML (pas de pagination), Grade D (convention SIGN de l'article), recommandation) : « Isotonic electrolyte-containing distension media such as normal saline should be used with mechanical instrumentation and bipolar electrosurgery because they are less likely to cause hyponatraemia if fluid overload occurs. [D] »
-- `BSGE-ESGE-HYSTERO-2016-R23` (BSGE / ESGE, BSGE/ESGE guideline on management of fluid distension media in operative hysteroscopy (2016), texte intégral XML (pas de pagination), Grade D (convention SIGN de l'article), recommandation) : « Hypotonic, electrolyte-free distension media such as glycine and sorbitol should only be used with monopolar electrosurgical instruments. [D] »
-- `BSGE-ESGE-HYSTERO-2016-R24` (BSGE / ESGE, BSGE/ESGE guideline on management of fluid distension media in operative hysteroscopy (2016), texte intégral XML (pas de pagination), Good practice point (GPP), recommandation) : « Carbon dioxide gaseous media should not be used for operative hysteroscopy. [GPP] »
-- `BSGE-ESGE-HYSTERO-2016-R27` (BSGE / ESGE, BSGE/ESGE guideline on management of fluid distension media in operative hysteroscopy (2016), texte intégral XML (pas de pagination), Grade B (convention SIGN de l'article), recommandation) : « The intrauterine pressure needed for distension should be maintained as low as possible to allow adequate visualisation and kept below the mean arterial pressure. [B] »
-- `BSGE-ESGE-HYSTERO-2016-R21` (BSGE / ESGE, BSGE/ESGE guideline on management of fluid distension media in operative hysteroscopy (2016), texte intégral XML (pas de pagination), Grade D (convention SIGN de l'article), recommandation) : « Clinically significant gas or air embolism is a rare complication of hysteroscopy. However this diagnosis should be considered if the patient develops sudden oxygen desaturation or cardiovascular collapse during the procedure. [D] »
-- `BSGE-ESGE-HYSTERO-2016-R17` (BSGE / ESGE, BSGE/ESGE guideline on management of fluid distension media in operative hysteroscopy (2016), texte intégral XML (pas de pagination), Grade C (convention SIGN de l'article), recommandation) : « A maximum fluid deficit of 1000 ml should be set when using a hypotonic solution in a healthy woman and surgery immediately stopped on reaching this limit [C] »
-- `BSGE-ESGE-HYSTERO-2016-R18` (BSGE / ESGE, BSGE/ESGE guideline on management of fluid distension media in operative hysteroscopy (2016), texte intégral XML (pas de pagination), Good practice point (GPP), recommandation) : « A maximum fluid deficit of 2500 ml should be set when using an isotonic solution in a healthy woman and surgery immediately stopped on reaching this limit [GPP] »
-- `BSGE-ESGE-HYSTERO-2016-R19` (BSGE / ESGE, BSGE/ESGE guideline on management of fluid distension media in operative hysteroscopy (2016), texte intégral XML (pas de pagination), Good practice point (GPP), recommandation) : « Lower thresholds for fluid deficit should be considered in the elderly and women with cardiovascular, renal or other co-morbidities. Suggested upper limits are 750 ml for hypotonic solutions and 1500 ml for isotonic solutions although these limits may need to be reduced depending upon the clinical condition of the woman during surgery. [GPP] »
-- `BSGE-ESGE-HYSTERO-2016-R09` (BSGE / ESGE, BSGE/ESGE guideline on management of fluid distension media in operative hysteroscopy (2016), texte intégral XML (pas de pagination), Good practice point (GPP), recommandation) : « Where excessive systemic absorption of fluid distension media is suspected, strict fluid balance monitoring should be commenced, a urinary catheter inserted and serum electrolytes measured. If the patient develops signs of cardiac failure or pulmonary oedema a cardiac echocardiogram and chest X-ray should be undertaken. [GPP] »
-- `BSGE-ESGE-HYSTERO-2016-R10` (BSGE / ESGE, BSGE/ESGE guideline on management of fluid distension media in operative hysteroscopy (2016), texte intégral XML (pas de pagination), Good practice point (GPP), recommandation) : « Asymptomatic hypervolemia with or without hyponatraemia should be managed by fluid restriction with or without diuretics. [GPP] »
-- `BSGE-ESGE-HYSTERO-2016-R11` (BSGE / ESGE, BSGE/ESGE guideline on management of fluid distension media in operative hysteroscopy (2016), texte intégral XML (pas de pagination), Good practice point (GPP), recommandation) : « The management of symptomatic hypervolemic hyponatraemia requires multidisciplinary involvement including anaesthetists, physicians and intensivists in a high dependency or intensive care unit. Initial treatment with 3 % hypertonic sodium chloride infusion is indicated to restore serum sodium concentrations to safe levels. [GPP] »
-- `BSGE-ESGE-HYSTERO-2016-R13` (BSGE / ESGE, BSGE/ESGE guideline on management of fluid distension media in operative hysteroscopy (2016), texte intégral XML (pas de pagination), Grade C (convention SIGN de l'article), recommandation) : « Mild symptoms can develop even with absorption of 500–1000 ml of a hypotonic solution. [C] »
-- `BSGE-ESGE-HYSTERO-2016-R12` (BSGE / ESGE, BSGE/ESGE guideline on management of fluid distension media in operative hysteroscopy (2016), texte intégral XML (pas de pagination), Grade D (convention SIGN de l'article), recommandation) : « Fluid absorption of over 1000 ml of hypotonic solution can cause clinical hyponatraemia. [D] »
+- `BSGE-ESGE-HYSTERO-2016-R17` (BSGE / ESGE, BSGE/ESGE guideline on management of fluid distension media in operative hysteroscopy (2016), texte intégral XML (pas de pagination), Grade C (convention SIGN de l'article), seuil et conduite) : « A maximum fluid deficit of 1000 ml should be set when using a hypotonic solution in a healthy woman and surgery immediately stopped on reaching this limit [C] »
+- `BSGE-ESGE-HYSTERO-2016-R18` (BSGE / ESGE, BSGE/ESGE guideline on management of fluid distension media in operative hysteroscopy (2016), texte intégral XML (pas de pagination), Good practice point (GPP), seuil et conduite) : « A maximum fluid deficit of 2500 ml should be set when using an isotonic solution in a healthy woman and surgery immediately stopped on reaching this limit [GPP] »
+- `BSGE-ESGE-HYSTERO-2016-R19` (BSGE / ESGE, BSGE/ESGE guideline on management of fluid distension media in operative hysteroscopy (2016), texte intégral XML (pas de pagination), Good practice point (GPP), seuil et conduite) : « Lower thresholds for fluid deficit should be considered in the elderly and women with cardiovascular, renal or other co-morbidities. Suggested upper limits are 750 ml for hypotonic solutions and 1500 ml for isotonic solutions although these limits may need to be reduced depending upon the clinical condition of the woman during surgery. [GPP] »
+- `BSGE-ESGE-HYSTERO-2016-R09` (BSGE / ESGE, BSGE/ESGE guideline on management of fluid distension media in operative hysteroscopy (2016), texte intégral XML (pas de pagination), Good practice point (GPP), seuil et conduite) : « Where excessive systemic absorption of fluid distension media is suspected, strict fluid balance monitoring should be commenced, a urinary catheter inserted and serum electrolytes measured. If the patient develops signs of cardiac failure or pulmonary oedema a cardiac echocardiogram and chest X-ray should be undertaken. [GPP] »
+- `BSGE-ESGE-HYSTERO-2016-R10` (BSGE / ESGE, BSGE/ESGE guideline on management of fluid distension media in operative hysteroscopy (2016), texte intégral XML (pas de pagination), Good practice point (GPP), seuil et conduite) : « Asymptomatic hypervolemia with or without hyponatraemia should be managed by fluid restriction with or without diuretics. [GPP] »
+- `BSGE-ESGE-HYSTERO-2016-R11` (BSGE / ESGE, BSGE/ESGE guideline on management of fluid distension media in operative hysteroscopy (2016), texte intégral XML (pas de pagination), Good practice point (GPP), seuil et conduite) : « The management of symptomatic hypervolemic hyponatraemia requires multidisciplinary involvement including anaesthetists, physicians and intensivists in a high dependency or intensive care unit. Initial treatment with 3 % hypertonic sodium chloride infusion is indicated to restore serum sodium concentrations to safe levels. [GPP] »
 
-**Notes d'interprétation :** Déficit en mL ; seuils de 1 000, 2 500, 750 et 1 500 mL inclus (« on reaching this limit ») ; la catégorie « patiente à risque » est saisie par le médecin.
+**Notes d'interprétation :** Déficit en mL ; seuils de 1 000, 2 500, 750 et 1 500 mL inclus (« on reaching this limit ») ; la catégorie « patiente à risque » est saisie par le médecin. Version 1.1.0 (10/12/2026) : la gravité critique est réservée au seuil atteint ; la surveillance (déficit et milieu renseignés, sous le seuil) relève de GY-HYSTERO-FLUID-SURV-001.
 
 **Limites :** BSGE/ESGE 2016 (gestion des milieux de distension) ; aucune dose.
 
-**Cas de test embarqués :** hypotonique 1000 → remplie
+**Cas de test embarqués :** hypotonique 1000 → remplie ; isotonique 200 : pas d'alerte critique → non remplie ; isotonique 2500 → remplie ; patiente à risque, isotonique 1500 → remplie
 
-**Données depuis le dossier de l'application :** aucune (manquent : `hysteroscopy_distension_medium`, `hysteroscopy_fluid_deficit_ml`)
-
-*Point technique (pas de décision clinique demandée) : cas de test embarqués incomplets : aucun cas « non remplie » ni « non applicable ».*
+**Données depuis le dossier de l'application :** aucune (manquent : `hysteroscopy_distension_medium`, `hysteroscopy_fluid_deficit_ml`, `hysteroscopy_high_risk_patient`)
 
 **Points à vérifier :** 
 - ⚠ Urgence ou alerte critique qu'aucune donnée du dossier de l'application ne peut déclencher aujourd'hui.
 
-**Avis proposé (expert, à confirmer par le relecteur) : à corriger.** La règle se déclenche avec la gravité « critique » dès que le déficit et le milieu sont saisis, même pour un déficit de 200 mL : le message de surveillance s'affiche comme une alerte critique. Proposition : réserver la gravité critique au seuil atteint, en séparant (a) une information de surveillance (déficit et milieu renseignés) et (b) l'alerte critique « arrêt immédiat » quand le seuil est atteint (1 000 / 2 500 mL, ou 750 / 1 500 mL si patiente âgée ou comorbide). Seuils et ancres inchangés ; la valeur exactement au maximum déclenche l'arrêt, ce qui est la bonne lecture de « maximum fluid deficit ».
+**Avis proposé (expert, à confirmer par le relecteur) : corrigé, à signer.** Corrigé en version 1.1.0 (10/12/2026, en attente de signature) : alerte critique au seuil seulement ; surveillance déplacée dans la nouvelle règle GY-HYSTERO-FLUID-SURV-001 (information, gravité modérée). Constat initial : La règle se déclenche avec la gravité « critique » dès que le déficit et le milieu sont saisis, même pour un déficit de 200 mL : le message de surveillance s'affiche comme une alerte critique. Proposition : réserver la gravité critique au seuil atteint, en séparant (a) une information de surveillance (déficit et milieu renseignés) et (b) l'alerte critique « arrêt immédiat » quand le seuil est atteint (1 000 / 2 500 mL, ou 750 / 1 500 mL si patiente âgée ou comorbide). Seuils et ancres inchangés ; la valeur exactement au maximum déclenche l'arrêt, ce qui est la bonne lecture de « maximum fluid deficit ».
 
 **Décision du relecteur :** ☐ OK  ☐ À corriger : ……………………………………………………
 
 ---
 
-### 11. `OB-ACR-001` — Arrêt cardiaque pendant la grossesse : réanimation standard (compressions, défibrillation), déplacement utérin manuel à gauche à partir de 20 SA, voie veineuse au-dessus du diaphragme, aucun médicament refusé ; césarienne sur place si pas de RACS après 4 minutes et fœtus viable (ESC 2025)
+### 12. `OB-ACR-001` — Arrêt cardiaque pendant la grossesse : réanimation standard (compressions, défibrillation), déplacement utérin manuel à gauche à partir de 20 SA, voie veineuse au-dessus du diaphragme, aucun médicament refusé ; césarienne sur place si pas de RACS après 4 minutes et fœtus viable (ESC 2025)
 
 Alerte · gravité **critique** · priorité 100 · version 1.0.0 · signée le 2026-12-10 · domaine obstetrique (urgences vitales) · fichier `arret_cardiaque_maternel.json`
 
@@ -606,7 +658,7 @@ Alerte · gravité **critique** · priorité 100 · version 1.0.0 · signée le 
 
 ---
 
-### 12. `OB-DE-ACC-001` — Dystocie des épaules : prévenir l'obstétricien, McRoberts avec ou sans pression sus-pubienne, puis Wood inversée ou Jacquemier ; ni traction excessive, ni expression utérine, ni rotation paradoxale ; gazométrie, pédiatre, vérification du sphincter anal (CNGOF 2015)
+### 13. `OB-DE-ACC-001` — Dystocie des épaules : prévenir l'obstétricien, McRoberts avec ou sans pression sus-pubienne, puis Wood inversée ou Jacquemier ; ni traction excessive, ni expression utérine, ni rotation paradoxale ; gazométrie, pédiatre, vérification du sphincter anal (CNGOF 2015)
 
 Alerte · gravité **critique** · priorité 95 · version 1.0.0 · signée le 2026-12-09 · domaine obstetrique (dystocie des épaules) · fichier `dystocie_epaules.json`
 
@@ -659,7 +711,51 @@ Alerte · gravité **critique** · priorité 95 · version 1.0.0 · signée le 2
 
 ---
 
-### 13. `OB-PALU-001` — Paludisme pendant la grossesse : grave, artésunate IV ou IM à tous les trimestres ; P. falciparum non compliqué, artéméther-luméfantrine au premier trimestre, CTA ensuite ; pas de primaquine pendant la grossesse ; chimioprévention et moustiquaires en zone d'endémie (OMS 2026)
+### 14. `OB-HTA-SEV-PP-001` — Post-partum : PA répondant à la définition NICE NG133 de l'HTA sévère (> 160 ou > 110 mmHg)
+
+Alerte · gravité **critique** · priorité 90 · version 1.1.0 · **statut : pending_validation** · domaine obstetrique (troubles hypertensifs) · fichier `obstetrique.json`
+
+**S'applique si :**
+- `phase` (variable inconnue) = postnatal
+
+**Se déclenche si :**
+- **au moins une** des conditions suivantes :
+  - Pression artérielle systolique (`sbp`) ≥ 160 mmHg
+  - Pression artérielle diastolique (`dbp`) ≥ 110 mmHg
+
+**Seuils et ancrage mot pour mot dans la source :**
+- `sbp` ≥ 160 mmHg — « Blood pressure over 160 mmHg systolic »
+- `dbp` ≥ 110 mmHg — « over 110 mmHg diastolic »
+
+**Message affiché :**
+> ALERTE : pression artérielle répondant à la définition NICE NG133 de l'HTA sévère, en post-partum. La base ne contient pas de conduite chiffrée propre au post-partum pour ce seuil : évaluation médicale ; en cas de prééclampsie, rechercher céphalées sévères et douleur épigastrique (NICE NG133 1.5.15).
+
+**Sources citées :**
+- `NICE-NG133-2023-DEF-SEVHTN` (NICE, Hypertension in pregnancy: diagnosis and management (NICE guideline NG133) (2023), PDF p. 53, Définition (« Terms used in this guideline »), non gradée, définition) : « Blood pressure over 160 mmHg systolic or over 110 mmHg diastolic. »
+- `NICE-NG133-2023-1.5.15` (NICE, Hypertension in pregnancy: diagnosis and management (NICE guideline NG133) (2023), PDF p. 34, Recommandation NICE - verbe « ask » (force non qualifiée par la convention offer/consider), symptômes à rechercher après une prééclampsie) : « Ask women with pre-eclampsia who have given birth about severe headache and epigastric pain each time blood pressure is measured. [2010] »
+
+**Divergences entre sources :** Seuil strict « over » (NICE NG133) ; l'ESC (« ≥ ») ne vise que la grossesse.
+
+**Notes d'interprétation :** Définition générale de NICE NG133 appliquée au post-partum. La source écrit « over » (strictement supérieur) ; seuils inclus (≥ 160 / ≥ 110) par prudence et par cohérence avec la règle anténatale OB-HTA-SEV-001 (ESC 2025 : ≥ 160 / ≥ 110), choix clinique du relecteur (10/12/2026) : sans cela, une PA d'exactement 160/110 en post-partum ne déclenchait aucune alerte.
+
+**Limites :** Définition, pas une conduite à tenir : aucune source vérifiée de la base ne fixe de conduite d'urgence propre au post-partum pour ce seuil.
+
+**Cas de test embarqués :** PAS 161 post-partum → remplie ; PAS 160 exactement (incluse par prudence) → remplie ; PAD 111 → remplie ; pendant la grossesse : hors champ → non applicable ; statut obstétrical inconnu → indéterminée ; PAS 159 et PAD 109 → non remplie ; PAD 110 exactement (incluse par prudence) → remplie
+
+**Données depuis le dossier de l'application :** partielle (manquent : `phase`)
+
+**Points à vérifier :** 
+- ⚠ Seuil inclusif (≥ 160) alors que l'ancre est stricte : « Blood pressure over 160 mmHg systolic ».
+- ⚠ Seuil inclusif (≥ 110) alors que l'ancre est stricte : « over 110 mmHg diastolic ».
+- ⚠ Les notes mentionnent « choix clinique » : choix non tiré de la source, à confirmer.
+
+**Avis proposé (expert, à confirmer par le relecteur) : corrigé, à signer.** Corrigé en version 1.1.0 (10/12/2026, en attente de signature) : seuils ≥ 160 / ≥ 110, gravité critique. Constat initial : La source (NICE NG133) écrit « over 160 mmHg systolic or over 110 mmHg diastolic », donc la règle exige > 160 / > 110. Conséquence : en post-partum, une PA d'exactement 160/110 ne déclenche pas cette règle, et OB-HTA-001 ne s'applique que pendant la grossesse : aucune alerte. Pendant la grossesse, la même valeur est une urgence critique (≥ 160 / ≥ 110, ESC). Proposition, par prudence et par cohérence : seuils inclusifs (≥ 160 / ≥ 110) avec l'écart consigné, comme pour les seuils d'hCG, et gravité critique comme en grossesse (l'HTA sévère du post-partum expose au même risque d'AVC).
+
+**Décision du relecteur :** ☐ OK  ☐ À corriger : ……………………………………………………
+
+---
+
+### 15. `OB-PALU-001` — Paludisme pendant la grossesse : grave, artésunate IV ou IM à tous les trimestres ; P. falciparum non compliqué, artéméther-luméfantrine au premier trimestre, CTA ensuite ; pas de primaquine pendant la grossesse ; chimioprévention et moustiquaires en zone d'endémie (OMS 2026)
 
 Alerte · gravité **critique** · priorité 85 · version 1.0.0 · signée le 2026-12-10 · domaine obstetrique (paludisme) · fichier `paludisme.json`
 
@@ -707,68 +803,7 @@ Alerte · gravité **critique** · priorité 85 · version 1.0.0 · signée le 2
 
 ---
 
-### 14. `OB-PE-SEV-001` — Prééclampsie sévère : sulfate de magnésium pour prévenir l'éclampsie, antihypertenseur, naissance selon le terme (avant 34 SA, expectative si surveillable ; 34 à 36+6 SA, expectative possible ; à terme, naissance rapide) (OMS 2011, ESC 2025)
-
-Alerte · gravité **critique** · priorité 95 · version 1.0.0 · signée le 2026-12-10 · domaine obstetrique (hypertension et grossesse) · fichier `hta_preeclampsie.json`
-
-**S'applique si :**
-- Grossesse en cours (`pregnant`) = oui
-
-**Se déclenche si :**
-- Prééclampsie sévère (définition NICE NG133 : HTA sévère résistante au traitement ou associée à céphalées, scotomes, nausées ou vomissements, douleur épigastrique, oligurie, aggravation biologique, retentissement fœtal) (`preeclampsia_severe`) = oui
-
-**Seuils et ancrage mot pour mot dans la source :**
-- `ga_weeks` < 34 weeks — « before 34 weeks of gestation »
-- `ga_completed_weeks` ≤ 36 weeks — « between 34 and 36 (plus 6 days) weeks »
-- `ga_completed_weeks` > 36 weeks — « between 34 and 36 (plus 6 days) weeks »
-
-**Message affiché :**
-> URGENCE : prééclampsie sévère : sulfate de magnésium en prévention de l'éclampsie, de préférence aux autres anticonvulsivants, selon le schéma complet IV ou IM (dose de charge puis transfert si le schéma complet est impossible) ; traitement antihypertenseur de l'HTA sévère (labétalol IV, urapidil, nicardipine, nifédipine orale d'action courte ou méthyldopa ; hydralazine IV en deuxième intention), molécule selon l'expérience et la disponibilité ; HELLP : pas de corticoïdes dans le seul but de le traiter ; œdème aigu du poumon : trinitrine IV ; après l'accouchement, poursuivre l'antihypertenseur.
->
-> *Branche (si **toutes** les conditions suivantes :; Œdème aigu du poumon (`pulmonary_oedema`) renseigné(e); Œdème aigu du poumon (`pulmonary_oedema`) = oui)* : Œdème aigu du poumon associé : trinitrine en perfusion IV.
->
-> *Branche (si **toutes** les conditions suivantes :; Fœtus considéré comme viable (`fetus_viable`) renseigné(e); Fœtus considéré comme viable (`fetus_viable`) = non)* : Fœtus non viable ou ne pouvant l'être dans une à deux semaines : déclenchement du travail.
->
-> *Branche (si **toutes** les conditions suivantes :; Âge gestationnel (semaines décimales, dérivé) (`ga_weeks`) renseigné(e); Âge gestationnel (semaines décimales, dérivé) (`ga_weeks`) < 34 weeks)* : Avant 34 SA, fœtus viable : expectative si l'HTA est contrôlée, sans aggravation des dysfonctions d'organe ni souffrance fœtale, et si la surveillance est possible.
->
-> *Branche (si **toutes** les conditions suivantes :; Âge gestationnel (semaines révolues, dérivé) (`ga_completed_weeks`) renseigné(e); Âge gestationnel (semaines révolues, dérivé) (`ga_completed_weeks`) ≤ 36 weeks)* : 34 à 36+6 SA, fœtus viable : expectative possible dans les mêmes conditions.
->
-> *Branche (si **toutes** les conditions suivantes :; Âge gestationnel (semaines révolues, dérivé) (`ga_completed_weeks`) renseigné(e); Âge gestationnel (semaines révolues, dérivé) (`ga_completed_weeks`) > 36 weeks)* : À terme : naissance rapide.
-
-**Sources citées :**
-- `WHO-PE-ECLAMPSIA-2011-R06` (OMS (WHO), WHO recommendations for prevention and treatment of pre-eclampsia and eclampsia (2011), p. 10 (pages du PDF), forte (« Strong ») ; High (qualité des preuves GRADE), recommandation) : « Magnesium sulfate is recommended for the prevention of eclampsia in women with severe pre-eclampsia in preference to other anticonvulsants. »
-- `WHO-PE-ECLAMPSIA-2011-R08` (OMS (WHO), WHO recommendations for prevention and treatment of pre-eclampsia and eclampsia (2011), p. 10 (pages du PDF), forte (« Strong ») ; Moderate (qualité des preuves GRADE), recommandation) : « The full intravenous or intramuscular magnesium sulfate regimens are recommended for the prevention and treatment of eclampsia. »
-- `WHO-PE-ECLAMPSIA-2011-R09` (OMS (WHO), WHO recommendations for prevention and treatment of pre-eclampsia and eclampsia (2011), p. 10 (pages du PDF), faible (« Weak ») ; Very low (qualité des preuves GRADE), recommandation) : « For settings where it is not possible to administer the full magnesium sulfate regimen, the use of magnesium sulfate loading dose followed by immediate transfer to a higher level health-care facility is recommended for women with severe pre-eclampsia and eclampsia. »
-- `WHO-PE-ECLAMPSIA-2011-R04` (OMS (WHO), WHO recommendations for prevention and treatment of pre-eclampsia and eclampsia (2011), p. 10 (pages du PDF), forte (« Strong ») ; Very low (qualité des preuves GRADE), recommandation) : « Women with severe hypertension during pregnancy should receive treatment with antihypertensive drugs. »
-- `ESC-CVD-PREG-2025-RT13-07` (ESC (European Society of Cardiology), endorsed by ESG, 2025 ESC Guidelines for the management of cardiovascular disease and pregnancy (2025), p. 4521 (Recommendation Table 13), Classe I - preuves et/ou accord général sur le bénéfice, l'utilité, l'efficacité (« is recommended ») ; Niveau C - consensus d'experts et/ou petites études, études rétrospectives, registres, recommandation) : « In severe hypertension, drug treatment with i.v. labetalol, urapidil, nicardipine, or oral short acting nifedipine or methyldopa is recommended for acute reduction in blood pressure. Intravenous hydralazine is a second-line option. »
-- `WHO-PE-ECLAMPSIA-2011-R05` (OMS (WHO), WHO recommendations for prevention and treatment of pre-eclampsia and eclampsia (2011), p. 10 (pages du PDF), faible (« Weak ») ; Very low (qualité des preuves GRADE), recommandation) : « The choice and route of administration of an antihypertensive drug for severe hypertension during pregnancy, in preference to others, should be based primarily on the prescribing clinician's experience with that particular drug, its cost and local availability. »
-- `WHO-PE-ECLAMPSIA-2011-R23` (OMS (WHO), WHO recommendations for prevention and treatment of pre-eclampsia and eclampsia (2011), p. 11 (pages du PDF), faible (« Weak ») ; Very low (qualité des preuves GRADE), recommandation) : « The use of corticosteroids for the specific purpose of treating women with HELLP syndrome is not recommended. »
-- `ESC-CVD-PREG-2025-RT13-08` (ESC (European Society of Cardiology), endorsed by ESG, 2025 ESC Guidelines for the management of cardiovascular disease and pregnancy (2025), p. 4521 (Recommendation Table 13), Classe I - preuves et/ou accord général sur le bénéfice, l'utilité, l'efficacité (« is recommended ») ; Niveau C - consensus d'experts et/ou petites études, études rétrospectives, registres, recommandation) : « In pre-eclampsia associated with pulmonary oedema, nitroglycerine given as an i.v. infusion is recommended. »
-- `WHO-PE-ECLAMPSIA-2011-R15` (OMS (WHO), WHO recommendations for prevention and treatment of pre-eclampsia and eclampsia (2011), p. 10 (pages du PDF), forte (« Strong ») ; Very low (qualité des preuves GRADE), recommandation) : « In women treated with antihypertensive drugs antenatally, continued antihypertensive treatment postpartum is recommended. »
-- `WHO-PE-ECLAMPSIA-2011-R10` (OMS (WHO), WHO recommendations for prevention and treatment of pre-eclampsia and eclampsia (2011), p. 10 (pages du PDF), forte (« Strong ») ; Very low (qualité des preuves GRADE), recommandation) : « Induction of labour is recommended for women with severe pre-eclampsia at a gestational age when the fetus is not viable or unlikely to achieve viability within one or two weeks. »
-- `WHO-PE-ECLAMPSIA-2011-R11` (OMS (WHO), WHO recommendations for prevention and treatment of pre-eclampsia and eclampsia (2011), p. 10 (pages du PDF), faible (« Weak ») ; Very low (qualité des preuves GRADE), recommandation) : « In women with severe pre-eclampsia, a viable fetus and before 34 weeks of gestation, a policy of expectant management is recommended, provided that uncontrolled maternal hypertension, increasing maternal organ dysfunction or fetal distress are absent and can be monitored. »
-- `WHO-PE-ECLAMPSIA-2011-R12` (OMS (WHO), WHO recommendations for prevention and treatment of pre-eclampsia and eclampsia (2011), p. 10 (pages du PDF), faible (« Weak ») ; Very low (qualité des preuves GRADE), recommandation) : « In women with severe pre-eclampsia, a viable fetus and between 34 and 36 (plus 6 days) weeks of gestation, a policy of expectant management may be recommended, provided that uncontrolled maternal hypertension, increasing maternal organ dysfunction or fetal distress are absent and can be monitored. »
-- `WHO-PE-ECLAMPSIA-2011-R13` (OMS (WHO), WHO recommendations for prevention and treatment of pre-eclampsia and eclampsia (2011), p. 10 (pages du PDF), forte (« Strong ») ; Low (qualité des preuves GRADE), recommandation) : « In women with severe pre-eclampsia at term, early delivery is recommended. »
-
-**Notes d'interprétation :** Prééclampsie sévère saisie par le médecin (définition NICE NG133) ; terme calculé ; seuils de terme : « before 34 weeks » (strict) et « between 34 and 36 (plus 6 days) » (34 SA révolues à 36 SA révolues) ; aucune dose (la source n'en imprime pas).
-
-**Limites :** NICE NG133 (2023) et NG201 (2021), ESC 2025 (RT13), OMS 2011 ; aucune RPC française sur l'HTA de la grossesse dans la base ; molécules citées sans dose ; l'HTA sévère relève de OB-HTA-SEV-001.
-
-**Cas de test embarqués :** 31 SA → remplie
-
-**Données depuis le dossier de l'application :** complète
-
-*Point technique (pas de décision clinique demandée) : cas de test embarqués incomplets : aucun cas « non remplie » ni « non applicable ».*
-
-**Points à vérifier :** aucun repéré automatiquement.
-
-**Avis proposé (expert, à confirmer par le relecteur) : à corriger.** (1) Le moteur n'affiche que la première branche vraie. La branche « œdème aigu du poumon » est en tête : en cas d'OAP, la conduite selon le terme (avant 34 SA, 34 à 36+6, à terme) n'est plus affichée, alors que c'est précisément la situation où la décision de naissance compte le plus. Proposition : mettre les branches du terme en premier et faire figurer l'OAP dans le message général (« si œdème aigu du poumon associé : trinitrine IV »), ou faire de l'OAP une règle séparée. (2) Type « alerte » alors que le message commence par « URGENCE » : proposition de passer le type en « urgence » (gravité déjà critique), pour que l'affichage soit cohérent avec OB-HTA-SEV-001.
-
-**Décision du relecteur :** ☐ OK  ☐ À corriger : ……………………………………………………
-
----
-
-### 15. `GY-TORSION-001` — Torsion d'annexe suspectée (ACOG CO 783)
+### 16. `GY-TORSION-001` — Torsion d'annexe suspectée (ACOG CO 783)
 
 Urgence · gravité **élevée** · priorité 90 · version 1.0.1 · signée le 2026-12-05 · domaine gynecologie (torsion d'annexe) · fichier `urgences.json`
 
@@ -800,7 +835,7 @@ Urgence · gravité **élevée** · priorité 90 · version 1.0.1 · signée le 
 
 ---
 
-### 16. `GY-IGH-GRAV-001` — IGH compliquée avec signes de gravité : prise en charge chirurgicale à envisager rapidement après antibiothérapie probabiliste et mise en condition (CNGOF/SPILF 2018)
+### 17. `GY-IGH-GRAV-001` — IGH compliquée avec signes de gravité : prise en charge chirurgicale à envisager rapidement après antibiothérapie probabiliste et mise en condition (CNGOF/SPILF 2018)
 
 Alerte · gravité **élevée** · priorité 75 · version 1.0.0 · signée le 2026-12-06 · domaine gynecologie (infections génitales hautes) · fichier `infections.json`
 
@@ -838,7 +873,7 @@ Alerte · gravité **élevée** · priorité 75 · version 1.0.0 · signée le 2
 
 ---
 
-### 17. `GY-IST-DAB-ORIENT-001` — Douleur abdominale basse chez une femme sexuellement active : situations imposant une évaluation chirurgicale ou gynécologique (OMS 2021)
+### 18. `GY-IST-DAB-ORIENT-001` — Douleur abdominale basse chez une femme sexuellement active : situations imposant une évaluation chirurgicale ou gynécologique (OMS 2021)
 
 Alerte · gravité **élevée** · priorité 70 · version 1.0.0 · signée le 2026-12-06 · domaine gynecologie (IST) · fichier `infections.json`
 
@@ -878,7 +913,7 @@ Alerte · gravité **élevée** · priorité 70 · version 1.0.0 · signée le 2
 
 ---
 
-### 18. `GY-THM-SAIGN-001` — Saignement non programmé sous THM systémique au-delà des délais attendus (NICE NG23 1.8.4)
+### 19. `GY-THM-SAIGN-001` — Saignement non programmé sous THM systémique au-delà des délais attendus (NICE NG23 1.8.4)
 
 Alerte · gravité **élevée** · priorité 70 · version 1.0.0 · signée le 2026-12-06 · domaine gynecologie (ménopause) · fichier `gynecologie.json`
 
@@ -918,9 +953,9 @@ Alerte · gravité **élevée** · priorité 70 · version 1.0.0 · signée le 2
 
 ---
 
-### 19. `GY-TURNER-PREG-001` — Syndrome de Turner et projet de grossesse ou d'AMP : imagerie cardiovasculaire dans les 2 ans, avis cardiologue et médecine fœtale ; ASI > 2,5 cm/m2 : grossesse à éviter ; ASI > 2,0 ou autre facteur de risque : suivi péripartum en centre expert ; pression artérielle < 130/80 (Turner 2024)
+### 20. `GY-TURNER-PREG-001` — Syndrome de Turner et projet de grossesse ou d'AMP : imagerie cardiovasculaire dans les 2 ans, avis cardiologue et médecine fœtale ; ASI > 2,5 cm/m2 : grossesse à éviter ; ASI > 2,0 ou autre facteur de risque : suivi péripartum en centre expert ; pression artérielle < 130/80 (Turner 2024)
 
-Alerte · gravité **élevée** · priorité 65 · version 1.0.0 · signée le 2026-12-10 · domaine gynecologie (syndrome de Turner) · fichier `turner.json`
+Alerte · gravité **élevée** · priorité 65 · version 1.1.0 · **statut : pending_validation** · domaine gynecologie (syndrome de Turner) · fichier `turner.json`
 
 **S'applique si :**
 - toujours
@@ -938,17 +973,17 @@ Alerte · gravité **élevée** · priorité 65 · version 1.0.0 · signée le 2
 
 **Seuils et ancrage mot pour mot dans la source :**
 - `aortic_size_index` > 2.5 cm/m2 — « ASI > 2.5 cm m−2 »
-- `aortic_size_index` > 2.0 cm/m2 — « ASI > 2.0 cm m−2 »
-- `aortic_size_index` ≤ 2.0 cm/m2 — « ASI <2.0 cm m−2 »
+- `aortic_size_index` ≥ 2.0 cm/m2 — « ASI > 2.0 cm m−2 »
+- `aortic_size_index` < 2.0 cm/m2 — « ASI <2.0 cm m−2 »
 
 **Message affiché :**
 > Syndrome de Turner, grossesse envisagée ou en cours : bilan cardiaque complet et conseil par un spécialiste de médecine fœtale et un cardiologue expert avant la grossesse (surtout en cas de don d'ovocytes ou d'embryons) ; IRM ou scanner cardiovasculaire au moins dans les 2 ans précédant la grossesse ou l'AMP ; pression artérielle < 130/80 mmHg en péripartum ; aspirine et antihypertenseurs selon les recommandations usuelles ; diagnostic prénatal si mosaïque enceinte spontanément ; consulter en urgence devant une douleur évocatrice de dissection.
 >
 > *Branche (si **toutes** les conditions suivantes :; Index de taille aortique (ASI, cm/m2) – syndrome de Turner (adulte et adolescente ≥ 15 ans) (`aortic_size_index`) renseigné(e); Index de taille aortique (ASI, cm/m2) – syndrome de Turner (adulte et adolescente ≥ 15 ans) (`aortic_size_index`) > 2.5 cm/m2)* : Dilatation aortique sévère (ASI > 2,5 cm/m2) : AMP et conception spontanée à éviter, surtout avec un autre facteur de risque de dissection.
 >
-> *Branche (si **au moins une** des conditions suivantes :; **toutes** les conditions suivantes :; Autre facteur de risque de dissection aortique (bicuspidie, coarctation, HTA, croissance aortique rapide, antécédent de chirurgie ou de dissection aortique) (`turner_dissection_risk_factor`) renseigné(e); Autre facteur de risque de dissection aortique (bicuspidie, coarctation, HTA, croissance aortique rapide, antécédent de chirurgie ou de dissection aortique) (`turner_dissection_risk_factor`) = oui; **toutes** les conditions suivantes :; Index de taille aortique (ASI, cm/m2) – syndrome de Turner (adulte et adolescente ≥ 15 ans) (`aortic_size_index`) renseigné(e); Index de taille aortique (ASI, cm/m2) – syndrome de Turner (adulte et adolescente ≥ 15 ans) (`aortic_size_index`) > 2.0 cm/m2)* : Dilatation aortique (ASI > 2,0 cm/m2) ou autre facteur de risque de dissection : prise en charge cardiovasculaire péripartum individualisée par une équipe pluridisciplinaire, de préférence dans un centre ayant une expertise en chirurgie aortique et en syndrome de Turner.
+> *Branche (si **au moins une** des conditions suivantes :; **toutes** les conditions suivantes :; Autre facteur de risque de dissection aortique (bicuspidie, coarctation, HTA, croissance aortique rapide, antécédent de chirurgie ou de dissection aortique) (`turner_dissection_risk_factor`) renseigné(e); Autre facteur de risque de dissection aortique (bicuspidie, coarctation, HTA, croissance aortique rapide, antécédent de chirurgie ou de dissection aortique) (`turner_dissection_risk_factor`) = oui; **toutes** les conditions suivantes :; Index de taille aortique (ASI, cm/m2) – syndrome de Turner (adulte et adolescente ≥ 15 ans) (`aortic_size_index`) renseigné(e); Index de taille aortique (ASI, cm/m2) – syndrome de Turner (adulte et adolescente ≥ 15 ans) (`aortic_size_index`) ≥ 2.0 cm/m2)* : Dilatation aortique (ASI > 2,0 cm/m2) ou autre facteur de risque de dissection : prise en charge cardiovasculaire péripartum individualisée par une équipe pluridisciplinaire, de préférence dans un centre ayant une expertise en chirurgie aortique et en syndrome de Turner.
 >
-> *Branche (si **toutes** les conditions suivantes :; Index de taille aortique (ASI, cm/m2) – syndrome de Turner (adulte et adolescente ≥ 15 ans) (`aortic_size_index`) renseigné(e); Index de taille aortique (ASI, cm/m2) – syndrome de Turner (adulte et adolescente ≥ 15 ans) (`aortic_size_index`) ≤ 2.0 cm/m2; Autre facteur de risque de dissection aortique (bicuspidie, coarctation, HTA, croissance aortique rapide, antécédent de chirurgie ou de dissection aortique) (`turner_dissection_risk_factor`) = non)* : Faible risque : échographie cardiaque au moins une fois pendant la grossesse, idéalement vers 20 SA.
+> *Branche (si **toutes** les conditions suivantes :; Index de taille aortique (ASI, cm/m2) – syndrome de Turner (adulte et adolescente ≥ 15 ans) (`aortic_size_index`) renseigné(e); Index de taille aortique (ASI, cm/m2) – syndrome de Turner (adulte et adolescente ≥ 15 ans) (`aortic_size_index`) < 2.0 cm/m2; Autre facteur de risque de dissection aortique (bicuspidie, coarctation, HTA, croissance aortique rapide, antécédent de chirurgie ou de dissection aortique) (`turner_dissection_risk_factor`) = non)* : Faible risque : échographie cardiaque au moins une fois pendant la grossesse, idéalement vers 20 SA.
 
 **Sources citées :**
 - `TURNER-2024-R6.5` (International Turner Syndrome Consensus Group (ESE, PES et sociétés partenaires), Clinical practice guidelines for the care of girls and women with Turner syndrome (2024), texte intégral XML (pas de pagination), forte (« recommend » = strong recommendation, convention imprimée dans le résumé) ; ⨁⨁⨁⨁ (qualité des preuves, échelle ⨁○○○ à ⨁⨁⨁⨁), recommandation) : « We recommend thorough cardiac screening and appropriate counselling by a maternal–fetal medicine specialists and cardiologists with expertise in managing women with TS prior to planning a pregnancy, especially if oocyte or embryo donation is considered. (⨁⨁⨁⨁) »
@@ -960,7 +995,7 @@ Alerte · gravité **élevée** · priorité 65 · version 1.0.0 · signée le 2
 - `TURNER-2024-R4.33` (International Turner Syndrome Consensus Group (ESE, PES et sociétés partenaires), Clinical practice guidelines for the care of girls and women with Turner syndrome (2024), texte intégral XML (pas de pagination), forte (« recommend » = strong recommendation, convention imprimée dans le résumé) ; ⨁○○○ (qualité des preuves, échelle ⨁○○○ à ⨁⨁⨁⨁), recommandation) : « In the presence of aortic dilation (AHI > 20 mm m−1, ASI > 2.0 cm m−2, or Z > 2.5) or at least one other risk factor for dissection (BAV, aortic coarctation, hypertension, rapid aortic diameter increase), we recommend informed, individualized peripartum cardiovascular care by a multidisciplinary team that ideally should include a maternal–fetal medicine specialist and a cardiologist with expertise in managing women with TS, preferably in a center with expertise in aortic surgery and TS (⨁○○○). »
 - `TURNER-2024-R4.36` (International Turner Syndrome Consensus Group (ESE, PES et sociétés partenaires), Clinical practice guidelines for the care of girls and women with Turner syndrome (2024), texte intégral XML (pas de pagination), forte (« recommend » = strong recommendation, convention imprimée dans le résumé) ; ⨁⨁○○ (qualité des preuves, échelle ⨁○○○ à ⨁⨁⨁⨁), recommandation) : « We recommend obtaining a TTE at least once during pregnancies in low-risk women (AHI < 20 mm m−1, Z < 2.5, ASI <2.0 cm m−2 and no BAV, aortic coarctation, hypertension, or rapid aortic diameter increase), ideally around 20 weeks of gestation (⨁⨁○○). »
 
-**Notes d'interprétation :** ASI en cm/m2 ; seuils stricts (> 2,0 et > 2,5) ; la source ne classe pas une valeur exactement égale à 2,0, rangée ici avec le faible risque.
+**Notes d'interprétation :** ASI en cm/m2 ; seuils stricts (> 2,0 et > 2,5) ; la source ne classe pas une valeur exactement égale à 2,0, rangée ici avec le faible risque. ASI exactement 2,0 cm/m2 rangée dans le groupe « suivi péripartum en centre expert » (≥ 2,0 ; source : « > 2.0 » et « < 2.0 », valeur égale non classée) : choix clinique du relecteur par prudence (10/12/2026).
 
 **Limites :** Guideline internationale du syndrome de Turner 2024 ; prise en charge par une équipe experte ; aucune dose.
 
@@ -971,15 +1006,16 @@ Alerte · gravité **élevée** · priorité 65 · version 1.0.0 · signée le 2
 *Point technique (pas de décision clinique demandée) : cas de test embarqués incomplets : aucun cas « non remplie » ni « non applicable ».*
 
 **Points à vérifier :** 
-- ⚠ Seuil inclusif (≤ 2.0) alors que l'ancre est stricte : « ASI <2.0 cm m−2 ».
+- ⚠ Seuil inclusif (≥ 2.0) alors que l'ancre est stricte : « ASI > 2.0 cm m−2 ».
+- ⚠ Les notes mentionnent « choix clinique » : choix non tiré de la source, à confirmer.
 
-**Avis proposé (expert, à confirmer par le relecteur) : à discuter.** La source écrit « ASI < 2.0 » pour le groupe à moindre risque ; la règle range 2,0 exactement dans ce groupe (≤ 2,0). Proposition, par prudence : ranger 2,0 exactement dans le groupe le plus surveillé (suivi péripartum en centre expert), c'est-à-dire utiliser « < 2,0 » comme la source.
+**Avis proposé (expert, à confirmer par le relecteur) : corrigé, à signer.** Corrigé en version 1.1.0 (10/12/2026, en attente de signature) : ASI ≥ 2,0 → suivi péripartum en centre expert ; < 2,0 → faible risque. Constat initial : La source écrit « ASI < 2.0 » pour le groupe à moindre risque ; la règle range 2,0 exactement dans ce groupe (≤ 2,0). Proposition, par prudence : ranger 2,0 exactement dans le groupe le plus surveillé (suivi péripartum en centre expert), c'est-à-dire utiliser « < 2,0 » comme la source.
 
 **Décision du relecteur :** ☐ OK  ☐ À corriger : ……………………………………………………
 
 ---
 
-### 20. `GY-VIOL-001` — Violences conjugales révélées : soutien de première ligne (écoute sans jugement, sécurité, ressources), consultation en privé et confidentielle ; pas de dépistage universel ; pendant la grossesse, accompagnement renforcé ; pas de signalement obligatoire à la police (OMS 2013)
+### 21. `GY-VIOL-001` — Violences conjugales révélées : soutien de première ligne (écoute sans jugement, sécurité, ressources), consultation en privé et confidentielle ; pas de dépistage universel ; pendant la grossesse, accompagnement renforcé ; pas de signalement obligatoire à la police (OMS 2013)
 
 Alerte · gravité **élevée** · priorité 70 · version 1.0.0 · signée le 2026-12-10 · domaine gynecologie (violences) · fichier `violences.json`
 
@@ -1021,7 +1057,7 @@ Alerte · gravité **élevée** · priorité 70 · version 1.0.0 · signée le 2
 
 ---
 
-### 21. `EC-PRAEVIA-001` — Placenta prævia : prævia majeur ou utérus cicatriciel, échographie vers 28 SA ; voie vaginale si prævia postérieur ; prævia et antécédent de césarienne ou de chirurgie utérine : spectre du placenta accreta à rechercher, prise en charge en centre expert ; vasa prævia : examen endovaginal ciblé (ISUOG 2024)
+### 22. `EC-PRAEVIA-001` — Placenta prævia : prævia majeur ou utérus cicatriciel, échographie vers 28 SA ; voie vaginale si prævia postérieur ; prævia et antécédent de césarienne ou de chirurgie utérine : spectre du placenta accreta à rechercher, prise en charge en centre expert ; vasa prævia : examen endovaginal ciblé (ISUOG 2024)
 
 Alerte · gravité **élevée** · priorité 60 · version 1.0.0 · signée le 2026-12-10 · domaine obstetrique (placenta) · fichier `echographie_t3.json`
 
@@ -1075,7 +1111,7 @@ Alerte · gravité **élevée** · priorité 60 · version 1.0.0 · signée le 2
 
 ---
 
-### 22. `OB-CARDIO-AORTE-001` — Aortopathie et grossesse : voie vaginale si aorte < 40 mm ; 40-45 mm, voie vaginale avec péridurale et deuxième stade raccourci (césarienne possible) ; ≥ 45 mm ou dissection, césarienne ; pas d'ergométrine (ESC 2025)
+### 23. `OB-CARDIO-AORTE-001` — Aortopathie et grossesse : voie vaginale si aorte < 40 mm ; 40-45 mm, voie vaginale avec péridurale et deuxième stade raccourci (césarienne possible) ; ≥ 45 mm ou dissection, césarienne ; pas d'ergométrine (ESC 2025)
 
 Alerte · gravité **élevée** · priorité 60 · version 1.0.0 · signée le 2026-12-09 · domaine obstetrique (cardiopathies) · fichier `cardiopathies_grossesse.json`
 
@@ -1130,7 +1166,7 @@ Alerte · gravité **élevée** · priorité 60 · version 1.0.0 · signée le 2
 
 ---
 
-### 23. `OB-CARDIO-VALVE-001` — Valve cardiaque mécanique et grossesse : plan d'anticoagulation écrit, équipe « cœur et grossesse », INR chaque semaine ou au moins toutes les 2 semaines sous AVK, anti-Xa sous HBPM ; relais par HBPM ou HNF à 36 SA ; césarienne si travail sous AVK (ESC 2025)
+### 24. `OB-CARDIO-VALVE-001` — Valve cardiaque mécanique et grossesse : plan d'anticoagulation écrit, équipe « cœur et grossesse », INR chaque semaine ou au moins toutes les 2 semaines sous AVK, anti-Xa sous HBPM ; relais par HBPM ou HNF à 36 SA ; césarienne si travail sous AVK (ESC 2025)
 
 Alerte · gravité **élevée** · priorité 70 · version 1.0.0 · signée le 2026-12-09 · domaine obstetrique (cardiopathies) · fichier `cardiopathies_grossesse.json`
 
@@ -1182,7 +1218,7 @@ Alerte · gravité **élevée** · priorité 70 · version 1.0.0 · signée le 2
 
 ---
 
-### 24. `OB-CHIR-001` — Appendicite ou pathologie biliaire pendant la grossesse : appendicectomie (cœlioscopie si le fond utérin est sous l'ombilic), cholécystectomie cœlioscopique pour la cholécystite, CPRE pour la lithiase de la voie biliaire principale (SAGES 2024)
+### 25. `OB-CHIR-001` — Appendicite ou pathologie biliaire pendant la grossesse : appendicectomie (cœlioscopie si le fond utérin est sous l'ombilic), cholécystectomie cœlioscopique pour la cholécystite, CPRE pour la lithiase de la voie biliaire principale (SAGES 2024)
 
 Alerte · gravité **élevée** · priorité 65 · version 1.0.0 · signée le 2026-12-10 · domaine obstetrique (chirurgie et grossesse) · fichier `chirurgie_grossesse.json`
 
@@ -1234,7 +1270,7 @@ Alerte · gravité **élevée** · priorité 65 · version 1.0.0 · signée le 2
 
 ---
 
-### 25. `OB-DECL-CI-001` — Déclenchement et situations particulières : pas de déclenchement en cas de RCIU avec retentissement fœtal confirmé (césarienne) ; siège : déclenchement non recommandé en général (NICE NG207)
+### 26. `OB-DECL-CI-001` — Déclenchement et situations particulières : pas de déclenchement en cas de RCIU avec retentissement fœtal confirmé (césarienne) ; siège : déclenchement non recommandé en général (NICE NG207)
 
 Alerte · gravité **élevée** · priorité 72 · version 1.0.0 · signée le 2026-12-09 · domaine obstetrique (déclenchement du travail) · fichier `declenchement.json`
 
@@ -1276,7 +1312,7 @@ Alerte · gravité **élevée** · priorité 72 · version 1.0.0 · signée le 2
 
 ---
 
-### 26. `OB-DPG-CETO-001` — Diabète antérieur, grossesse : cétonémie capillaire si glycémie ≥ 2 g/L (11 mmol/L) ou signes évocateurs d'acidocétose (CNGOF/SFD 2025)
+### 27. `OB-DPG-CETO-001` — Diabète antérieur, grossesse : cétonémie capillaire si glycémie ≥ 2 g/L (11 mmol/L) ou signes évocateurs d'acidocétose (CNGOF/SFD 2025)
 
 Alerte · gravité **élevée** · priorité 75 · version 1.0.0 · signée le 2026-12-06 · domaine obstetrique (diabète antérieur à la grossesse) · fichier `diabete.json`
 
@@ -1314,7 +1350,7 @@ Alerte · gravité **élevée** · priorité 75 · version 1.0.0 · signée le 2
 
 ---
 
-### 27. `OB-DPG-PRECONC-TERATO-001` — Diabète antérieur, projet de grossesse : statine, IEC/ARA II ou antidiabétique autre que metformine/insuline à interrompre et remplacer (CNGOF/SFD 2025)
+### 28. `OB-DPG-PRECONC-TERATO-001` — Diabète antérieur, projet de grossesse : statine, IEC/ARA II ou antidiabétique autre que metformine/insuline à interrompre et remplacer (CNGOF/SFD 2025)
 
 Alerte · gravité **élevée** · priorité 70 · version 1.0.0 · signée le 2026-12-06 · domaine obstetrique (diabète antérieur à la grossesse) · fichier `diabete.json`
 
@@ -1352,7 +1388,7 @@ Alerte · gravité **élevée** · priorité 70 · version 1.0.0 · signée le 2
 
 ---
 
-### 28. `OB-GEM-STT-001` — Syndrome transfuseur-transfusé : laser aux stades II à IV ; stade I : surveillance rapprochée possible si asymptomatique et col > 15 mm ; discordance de liquide sans STT : contrôle hebdomadaire (ISUOG 2025)
+### 29. `OB-GEM-STT-001` — Syndrome transfuseur-transfusé : laser aux stades II à IV ; stade I : surveillance rapprochée possible si asymptomatique et col > 15 mm ; discordance de liquide sans STT : contrôle hebdomadaire (ISUOG 2025)
 
 Alerte · gravité **élevée** · priorité 76 · version 1.0.0 · signée le 2026-12-09 · domaine obstetrique (grossesse gémellaire) · fichier `gemellaire.json`
 
@@ -1402,7 +1438,7 @@ Alerte · gravité **élevée** · priorité 76 · version 1.0.0 · signée le 2
 
 ---
 
-### 29. `OB-GEU-SUSP-001` — Test de grossesse positif avec sensibilité abdominale, pelvienne ou à la mobilisation cervicale → consultation spécialisée immédiate (NICE NG126)
+### 30. `OB-GEU-SUSP-001` — Test de grossesse positif avec sensibilité abdominale, pelvienne ou à la mobilisation cervicale → consultation spécialisée immédiate (NICE NG126)
 
 Alerte · gravité **élevée** · priorité 80 · version 1.0.0 · signée le 2026-12-05 · domaine obstetrique (grossesse extra-utérine) · fichier `urgences.json`
 
@@ -1433,7 +1469,7 @@ Alerte · gravité **élevée** · priorité 80 · version 1.0.0 · signée le 2
 
 ---
 
-### 30. `OB-HTA-001` — Hypertension non sévère pendant la grossesse (PA ≥ 140/90 mmHg, < 160/110) : après 20 SA, première hypertension adressée pour être vue dans les 24 h ; traitement dès 140/90 dans l'HTA gravidique, cible < 140/90 ; prééclampsie sans signe de sévérité : naissance à 37 SA ; HTA gravidique : naissance à 39 SA (NICE, ESC 2025)
+### 31. `OB-HTA-001` — Hypertension non sévère pendant la grossesse (PA ≥ 140/90 mmHg, < 160/110) : après 20 SA, première hypertension adressée pour être vue dans les 24 h ; traitement dès 140/90 dans l'HTA gravidique, cible < 140/90 ; prééclampsie sans signe de sévérité : naissance à 37 SA ; HTA gravidique : naissance à 39 SA (NICE, ESC 2025)
 
 Alerte · gravité **élevée** · priorité 70 · version 1.0.0 · signée le 2026-12-10 · domaine obstetrique (hypertension et grossesse) · fichier `hta_preeclampsie.json`
 
@@ -1510,47 +1546,6 @@ Alerte · gravité **élevée** · priorité 70 · version 1.0.0 · signée le 2
 - ⚠ Seuil inclusif (≥ 20) alors que l'ancre est stricte : « over 20+0 weeks ».
 
 **Avis proposé (expert, à confirmer par le relecteur) : OK.** « over 20+0 weeks » lu comme « à partir de 20+0 SA » : c'est la convention usuelle de l'hypertension gravidique (après 20 SA), l'écart à la virgule près n'a pas de conséquence clinique.
-
-**Décision du relecteur :** ☐ OK  ☐ À corriger : ……………………………………………………
-
----
-
-### 31. `OB-HTA-SEV-PP-001` — Post-partum : PA répondant à la définition NICE NG133 de l'HTA sévère (> 160 ou > 110 mmHg)
-
-Alerte · gravité **élevée** · priorité 90 · version 1.0.0 · signée le 2026-12-05 · domaine obstetrique (troubles hypertensifs) · fichier `obstetrique.json`
-
-**S'applique si :**
-- `phase` (variable inconnue) = postnatal
-
-**Se déclenche si :**
-- **au moins une** des conditions suivantes :
-  - Pression artérielle systolique (`sbp`) > 160 mmHg
-  - Pression artérielle diastolique (`dbp`) > 110 mmHg
-
-**Seuils et ancrage mot pour mot dans la source :**
-- `sbp` > 160 mmHg — « Blood pressure over 160 mmHg systolic »
-- `dbp` > 110 mmHg — « over 110 mmHg diastolic »
-
-**Message affiché :**
-> ALERTE : pression artérielle répondant à la définition NICE NG133 de l'HTA sévère, en post-partum. La base ne contient pas de conduite chiffrée propre au post-partum pour ce seuil : évaluation médicale ; en cas de prééclampsie, rechercher céphalées sévères et douleur épigastrique (NICE NG133 1.5.15).
-
-**Sources citées :**
-- `NICE-NG133-2023-DEF-SEVHTN` (NICE, Hypertension in pregnancy: diagnosis and management (NICE guideline NG133) (2023), PDF p. 53, Définition (« Terms used in this guideline »), non gradée, définition) : « Blood pressure over 160 mmHg systolic or over 110 mmHg diastolic. »
-- `NICE-NG133-2023-1.5.15` (NICE, Hypertension in pregnancy: diagnosis and management (NICE guideline NG133) (2023), PDF p. 34, Recommandation NICE - verbe « ask » (force non qualifiée par la convention offer/consider), symptômes à rechercher après une prééclampsie) : « Ask women with pre-eclampsia who have given birth about severe headache and epigastric pain each time blood pressure is measured. [2010] »
-
-**Divergences entre sources :** Seuil strict « over » (NICE NG133) ; l'ESC (« ≥ ») ne vise que la grossesse.
-
-**Notes d'interprétation :** Définition générale de NICE NG133 appliquée au post-partum ; « over » lu comme strictement supérieur (160 et 110 exclus).
-
-**Limites :** Définition, pas une conduite à tenir : aucune source vérifiée de la base ne fixe de conduite d'urgence propre au post-partum pour ce seuil.
-
-**Cas de test embarqués :** PAS 161 post-partum → remplie ; PAS 160 exactement (non incluse) → non remplie ; PAD 111 → remplie ; pendant la grossesse : hors champ → non applicable ; statut obstétrical inconnu → indéterminée
-
-**Données depuis le dossier de l'application :** partielle (manquent : `phase`)
-
-**Points à vérifier :** aucun repéré automatiquement.
-
-**Avis proposé (expert, à confirmer par le relecteur) : à corriger.** La source (NICE NG133) écrit « over 160 mmHg systolic or over 110 mmHg diastolic », donc la règle exige > 160 / > 110. Conséquence : en post-partum, une PA d'exactement 160/110 ne déclenche pas cette règle, et OB-HTA-001 ne s'applique que pendant la grossesse : aucune alerte. Pendant la grossesse, la même valeur est une urgence critique (≥ 160 / ≥ 110, ESC). Proposition, par prudence et par cohérence : seuils inclusifs (≥ 160 / ≥ 110) avec l'écart consigné, comme pour les seuils d'hCG, et gravité critique comme en grossesse (l'HTA sévère du post-partum expose au même risque d'AVC).
 
 **Décision du relecteur :** ☐ OK  ☐ À corriger : ……………………………………………………
 

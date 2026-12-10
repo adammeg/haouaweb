@@ -3,8 +3,8 @@
   "rules": [
     {
       "rule_id": "GY-HYSTERO-FLUID-001",
-      "version": "1.0.0",
-      "title": "Hystéroscopie opératoire : arrêt immédiat si déficit liquidien ≥ 1 000 mL (milieu hypotonique) ou ≥ 2 500 mL (isotonique) ; seuils plus bas (750 et 1 500 mL) si patiente âgée ou comorbide ; embolie gazeuse si désaturation brutale (BSGE/ESGE 2016)",
+      "version": "1.1.0",
+      "title": "Hystéroscopie opératoire : arrêt immédiat si déficit liquidien ≥ 1 000 mL (milieu hypotonique) ou ≥ 2 500 mL (isotonique) ; seuils plus bas (750 et 1 500 mL) si patiente âgée ou comorbide (BSGE/ESGE 2016)",
       "domain": "gynecologie",
       "subdomain": "hystéroscopie",
       "pathology_ids": [
@@ -17,6 +17,249 @@
       "kind": "alert",
       "severity": "critical",
       "priority": 90,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "any": [
+          {
+            "all": [
+              {
+                "var": "hysteroscopy_distension_medium",
+                "op": "in",
+                "values": [
+                  "hypotonique"
+                ]
+              },
+              {
+                "var": "hysteroscopy_fluid_deficit_ml",
+                "op": ">=",
+                "value": 1000,
+                "unit": "mL",
+                "anchor": "maximum fluid deficit of 1000 ml"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "var": "hysteroscopy_distension_medium",
+                "op": "in",
+                "values": [
+                  "isotonique"
+                ]
+              },
+              {
+                "var": "hysteroscopy_fluid_deficit_ml",
+                "op": ">=",
+                "value": 2500,
+                "unit": "mL",
+                "anchor": "maximum fluid deficit of 2500 ml"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "all": [
+                  {
+                    "var": "hysteroscopy_high_risk_patient",
+                    "op": "known"
+                  },
+                  {
+                    "var": "hysteroscopy_high_risk_patient",
+                    "op": "is_true"
+                  }
+                ]
+              },
+              {
+                "var": "hysteroscopy_distension_medium",
+                "op": "in",
+                "values": [
+                  "hypotonique"
+                ]
+              },
+              {
+                "var": "hysteroscopy_fluid_deficit_ml",
+                "op": ">=",
+                "value": 750,
+                "unit": "mL",
+                "anchor": "750 ml for hypotonic solutions"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "all": [
+                  {
+                    "var": "hysteroscopy_high_risk_patient",
+                    "op": "known"
+                  },
+                  {
+                    "var": "hysteroscopy_high_risk_patient",
+                    "op": "is_true"
+                  }
+                ]
+              },
+              {
+                "var": "hysteroscopy_distension_medium",
+                "op": "in",
+                "values": [
+                  "isotonique"
+                ]
+              },
+              {
+                "var": "hysteroscopy_fluid_deficit_ml",
+                "op": ">=",
+                "value": 1500,
+                "unit": "mL",
+                "anchor": "1500 ml for isotonic solutions"
+              }
+            ]
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "hysteroscopy_fluid_deficit_ml",
+        "hysteroscopy_distension_medium"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "alert",
+        "message": "ALERTE : seuil de déficit liquidien atteint, arrêt immédiat de l'intervention ; bilan entrées-sorties strict, sonde urinaire, ionogramme ; hypervolémie asymptomatique : restriction hydrique avec ou sans diurétique ; hyponatrémie symptomatique : prise en charge pluridisciplinaire en soins intensifs.",
+        "quote_refs": [
+          "BSGE-ESGE-HYSTERO-2016-R17",
+          "BSGE-ESGE-HYSTERO-2016-R18",
+          "BSGE-ESGE-HYSTERO-2016-R19",
+          "BSGE-ESGE-HYSTERO-2016-R09",
+          "BSGE-ESGE-HYSTERO-2016-R10",
+          "BSGE-ESGE-HYSTERO-2016-R11"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "BSGE-ESGE-HYSTERO-2016-R17",
+          "role": "seuil et conduite"
+        },
+        {
+          "ref": "BSGE-ESGE-HYSTERO-2016-R18",
+          "role": "seuil et conduite"
+        },
+        {
+          "ref": "BSGE-ESGE-HYSTERO-2016-R19",
+          "role": "seuil et conduite"
+        },
+        {
+          "ref": "BSGE-ESGE-HYSTERO-2016-R09",
+          "role": "seuil et conduite"
+        },
+        {
+          "ref": "BSGE-ESGE-HYSTERO-2016-R10",
+          "role": "seuil et conduite"
+        },
+        {
+          "ref": "BSGE-ESGE-HYSTERO-2016-R11",
+          "role": "seuil et conduite"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Déficit en mL ; seuils de 1 000, 2 500, 750 et 1 500 mL inclus (« on reaching this limit ») ; la catégorie « patiente à risque » est saisie par le médecin. Version 1.1.0 (10/12/2026) : la gravité critique est réservée au seuil atteint ; la surveillance (déficit et milieu renseignés, sous le seuil) relève de GY-HYSTERO-FLUID-SURV-001.",
+      "limitations": "BSGE/ESGE 2016 (gestion des milieux de distension) ; aucune dose.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "pending_validation",
+      "tests": [
+        {
+          "name": "hypotonique 1000",
+          "observations": [
+            {
+              "var": "hysteroscopy_distension_medium",
+              "value": "hypotonique"
+            },
+            {
+              "var": "hysteroscopy_fluid_deficit_ml",
+              "value": 1000
+            },
+            {
+              "var": "hysteroscopy_high_risk_patient",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "isotonique 200 : pas d'alerte critique",
+          "observations": [
+            {
+              "var": "hysteroscopy_distension_medium",
+              "value": "isotonique"
+            },
+            {
+              "var": "hysteroscopy_fluid_deficit_ml",
+              "value": 200
+            },
+            {
+              "var": "hysteroscopy_high_risk_patient",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        },
+        {
+          "name": "isotonique 2500",
+          "observations": [
+            {
+              "var": "hysteroscopy_distension_medium",
+              "value": "isotonique"
+            },
+            {
+              "var": "hysteroscopy_fluid_deficit_ml",
+              "value": 2500
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "patiente à risque, isotonique 1500",
+          "observations": [
+            {
+              "var": "hysteroscopy_distension_medium",
+              "value": "isotonique"
+            },
+            {
+              "var": "hysteroscopy_fluid_deficit_ml",
+              "value": 1500
+            },
+            {
+              "var": "hysteroscopy_high_risk_patient",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ]
+    },
+    {
+      "rule_id": "GY-HYSTERO-FLUID-SURV-001",
+      "version": "1.0.0",
+      "title": "Hystéroscopie opératoire : surveillance du déficit liquidien et des milieux de distension ; milieu hypotonique, déficit de 500 à 1 000 mL : surveillance rapprochée (BSGE/ESGE 2016)",
+      "domain": "gynecologie",
+      "subdomain": "hystéroscopie",
+      "pathology_ids": [
+        "GY-15"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "hysteroscopy_fluid_deficit_ml"
+      ],
+      "kind": "information",
+      "severity": "moderate",
+      "priority": 60,
       "applicability": {
         "always": true
       },
@@ -42,7 +285,7 @@
       ],
       "contraindication_checks": [],
       "action": {
-        "type": "alert",
+        "type": "information",
         "message": "Hystéroscopie opératoire : déficit liquidien mesuré au moins toutes les 10 minutes (systèmes fermés) ; seuil convenu avec l'anesthésiste ; milieux isotoniques plus sûrs (sérum physiologique avec instruments mécaniques ou bipolaires ; glycine ou sorbitol seulement en monopolaire) ; pas de CO2 en hystéroscopie opératoire ; pression intra-utérine la plus basse possible ; désaturation brutale ou collapsus : évoquer une embolie gazeuse.",
         "quote_refs": [
           "BSGE-ESGE-HYSTERO-2016-R34",
@@ -59,213 +302,88 @@
       "evidence": [
         {
           "ref": "BSGE-ESGE-HYSTERO-2016-R34",
-          "role": "recommandation"
+          "role": "surveillance"
         },
         {
           "ref": "BSGE-ESGE-HYSTERO-2016-R31",
-          "role": "recommandation"
+          "role": "surveillance"
         },
         {
           "ref": "BSGE-ESGE-HYSTERO-2016-R20",
-          "role": "recommandation"
+          "role": "surveillance"
         },
         {
           "ref": "BSGE-ESGE-HYSTERO-2016-R15",
-          "role": "recommandation"
+          "role": "surveillance"
         },
         {
           "ref": "BSGE-ESGE-HYSTERO-2016-R22",
-          "role": "recommandation"
+          "role": "surveillance"
         },
         {
           "ref": "BSGE-ESGE-HYSTERO-2016-R23",
-          "role": "recommandation"
+          "role": "surveillance"
         },
         {
           "ref": "BSGE-ESGE-HYSTERO-2016-R24",
-          "role": "recommandation"
+          "role": "surveillance"
         },
         {
           "ref": "BSGE-ESGE-HYSTERO-2016-R27",
-          "role": "recommandation"
+          "role": "surveillance"
         },
         {
           "ref": "BSGE-ESGE-HYSTERO-2016-R21",
-          "role": "recommandation"
-        },
-        {
-          "ref": "BSGE-ESGE-HYSTERO-2016-R17",
-          "role": "recommandation"
-        },
-        {
-          "ref": "BSGE-ESGE-HYSTERO-2016-R18",
-          "role": "recommandation"
-        },
-        {
-          "ref": "BSGE-ESGE-HYSTERO-2016-R19",
-          "role": "recommandation"
-        },
-        {
-          "ref": "BSGE-ESGE-HYSTERO-2016-R09",
-          "role": "recommandation"
-        },
-        {
-          "ref": "BSGE-ESGE-HYSTERO-2016-R10",
-          "role": "recommandation"
-        },
-        {
-          "ref": "BSGE-ESGE-HYSTERO-2016-R11",
-          "role": "recommandation"
+          "role": "surveillance"
         },
         {
           "ref": "BSGE-ESGE-HYSTERO-2016-R13",
-          "role": "recommandation"
+          "role": "surveillance"
         },
         {
           "ref": "BSGE-ESGE-HYSTERO-2016-R12",
-          "role": "recommandation"
+          "role": "surveillance"
+        },
+        {
+          "ref": "BSGE-ESGE-HYSTERO-2016-R17",
+          "role": "limite de 1 000 mL (milieu hypotonique)"
         }
       ],
       "divergences": null,
-      "interpretation_notes": "Déficit en mL ; seuils de 1 000, 2 500, 750 et 1 500 mL inclus (« on reaching this limit ») ; la catégorie « patiente à risque » est saisie par le médecin.",
+      "interpretation_notes": "Règle issue de la séparation de GY-HYSTERO-FLUID-001 (10/12/2026) : message de surveillance affiché dès que le déficit et le milieu sont renseignés ; l'alerte critique « arrêt immédiat » au seuil reste dans GY-HYSTERO-FLUID-001.",
       "limitations": "BSGE/ESGE 2016 (gestion des milieux de distension) ; aucune dose.",
       "conflicts_with": [],
       "depends_on": [],
       "supersedes": null,
       "effective_date": "2026-12-10",
-      "status": "validated",
+      "status": "pending_validation",
       "tests": [
         {
-          "name": "hypotonique 1000",
+          "name": "isotonique 200",
           "observations": [
             {
               "var": "hysteroscopy_distension_medium",
-              "value": "hypotonique"
+              "value": "isotonique"
             },
             {
               "var": "hysteroscopy_fluid_deficit_ml",
-              "value": 1000
-            },
-            {
-              "var": "hysteroscopy_high_risk_patient",
-              "value": false
+              "value": 200
             }
           ],
           "expect": "met"
+        },
+        {
+          "name": "milieu non renseigné",
+          "observations": [
+            {
+              "var": "hysteroscopy_fluid_deficit_ml",
+              "value": 200
+            }
+          ],
+          "expect": "not_met"
         }
       ],
       "action_branches": [
-        {
-          "when": {
-            "any": [
-              {
-                "all": [
-                  {
-                    "var": "hysteroscopy_distension_medium",
-                    "op": "in",
-                    "values": [
-                      "hypotonique"
-                    ]
-                  },
-                  {
-                    "var": "hysteroscopy_fluid_deficit_ml",
-                    "op": ">=",
-                    "value": 1000,
-                    "unit": "mL",
-                    "anchor": "maximum fluid deficit of 1000 ml"
-                  }
-                ]
-              },
-              {
-                "all": [
-                  {
-                    "var": "hysteroscopy_distension_medium",
-                    "op": "in",
-                    "values": [
-                      "isotonique"
-                    ]
-                  },
-                  {
-                    "var": "hysteroscopy_fluid_deficit_ml",
-                    "op": ">=",
-                    "value": 2500,
-                    "unit": "mL",
-                    "anchor": "maximum fluid deficit of 2500 ml"
-                  }
-                ]
-              },
-              {
-                "all": [
-                  {
-                    "all": [
-                      {
-                        "var": "hysteroscopy_high_risk_patient",
-                        "op": "known"
-                      },
-                      {
-                        "var": "hysteroscopy_high_risk_patient",
-                        "op": "is_true"
-                      }
-                    ]
-                  },
-                  {
-                    "var": "hysteroscopy_distension_medium",
-                    "op": "in",
-                    "values": [
-                      "hypotonique"
-                    ]
-                  },
-                  {
-                    "var": "hysteroscopy_fluid_deficit_ml",
-                    "op": ">=",
-                    "value": 750,
-                    "unit": "mL",
-                    "anchor": "750 ml for hypotonic solutions"
-                  }
-                ]
-              },
-              {
-                "all": [
-                  {
-                    "all": [
-                      {
-                        "var": "hysteroscopy_high_risk_patient",
-                        "op": "known"
-                      },
-                      {
-                        "var": "hysteroscopy_high_risk_patient",
-                        "op": "is_true"
-                      }
-                    ]
-                  },
-                  {
-                    "var": "hysteroscopy_distension_medium",
-                    "op": "in",
-                    "values": [
-                      "isotonique"
-                    ]
-                  },
-                  {
-                    "var": "hysteroscopy_fluid_deficit_ml",
-                    "op": ">=",
-                    "value": 1500,
-                    "unit": "mL",
-                    "anchor": "1500 ml for isotonic solutions"
-                  }
-                ]
-              }
-            ]
-          },
-          "message": "ALERTE : seuil de déficit liquidien atteint, arrêt immédiat de l'intervention ; bilan entrées-sorties strict, sonde urinaire, ionogramme ; hypervolémie asymptomatique : restriction hydrique avec ou sans diurétique ; hyponatrémie symptomatique : prise en charge pluridisciplinaire en soins intensifs.",
-          "quote_refs": [
-            "BSGE-ESGE-HYSTERO-2016-R17",
-            "BSGE-ESGE-HYSTERO-2016-R18",
-            "BSGE-ESGE-HYSTERO-2016-R19",
-            "BSGE-ESGE-HYSTERO-2016-R09",
-            "BSGE-ESGE-HYSTERO-2016-R10",
-            "BSGE-ESGE-HYSTERO-2016-R11"
-          ]
-        },
         {
           "when": {
             "all": [
@@ -295,14 +413,28 @@
           "message": "Milieu hypotonique, déficit de 500 à 1 000 mL : symptômes légers possibles (hyponatrémie) ; surveillance rapprochée.",
           "quote_refs": [
             "BSGE-ESGE-HYSTERO-2016-R13",
-            "BSGE-ESGE-HYSTERO-2016-R12"
+            "BSGE-ESGE-HYSTERO-2016-R12",
+            "BSGE-ESGE-HYSTERO-2016-R17"
+          ]
+        },
+        {
+          "when": {
+            "always": true
+          },
+          "message": "Hystéroscopie opératoire : déficit liquidien mesuré au moins toutes les 10 minutes (systèmes fermés) ; seuil convenu avec l'anesthésiste ; milieux isotoniques plus sûrs (sérum physiologique avec instruments mécaniques ou bipolaires ; glycine ou sorbitol seulement en monopolaire) ; pas de CO2 en hystéroscopie opératoire ; pression intra-utérine la plus basse possible ; désaturation brutale ou collapsus : évoquer une embolie gazeuse.",
+          "quote_refs": [
+            "BSGE-ESGE-HYSTERO-2016-R34",
+            "BSGE-ESGE-HYSTERO-2016-R31",
+            "BSGE-ESGE-HYSTERO-2016-R20",
+            "BSGE-ESGE-HYSTERO-2016-R15",
+            "BSGE-ESGE-HYSTERO-2016-R22",
+            "BSGE-ESGE-HYSTERO-2016-R23",
+            "BSGE-ESGE-HYSTERO-2016-R24",
+            "BSGE-ESGE-HYSTERO-2016-R27",
+            "BSGE-ESGE-HYSTERO-2016-R21"
           ]
         }
-      ],
-      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
-      "reviewed_at": "2026-12-10",
-      "validated_sha256": "05ccbee2e4eea010c7c1ae707aa139e7bfd571341050cab72b4768a95db8885d",
-      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 72 à 75)"
+      ]
     }
   ]
 }

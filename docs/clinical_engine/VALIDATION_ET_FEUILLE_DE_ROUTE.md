@@ -1424,3 +1424,21 @@ annulée par la modification ; nouvelle version signée par le relecteur le 10/1
 - **D8, date des mesures de consultation** : la date de sauvegarde du dossier reste utilisée, mais l'observation porte
   `date_approximate: true` (schéma d'observation) ; le moteur la signale dans le contexte patient et dans les limites de
   l'évaluation, sans rien corriger. À terme : dater la consultation dans le formulaire. Tests : `TestApproximateDate`.
+
+### Corrections issues de la relecture des règles critiques et élevées (10/12/2026) — EN ATTENTE DE SIGNATURE
+
+Dossier : `RELECTURE_REGLES_CRITIQUES_ELEVEES.md` (généré par `scripts/relecture_regles.py`, avis dans
+`relecture_avis_expert.json`). Corrections décidées par le relecteur (« Oui, applique les 5 ») :
+
+- `OB-HTA-SEV-PP-001` 1.1.0 : seuils ≥ 160 / ≥ 110 (la source écrit « over ») et gravité critique ; une PA d'exactement
+  160/110 en post-partum ne déclenchait aucune alerte.
+- `OB-PE-SEV-001` 1.1.0 : branche « œdème aigu du poumon » retirée (trinitrine IV déjà dans le message général ; placée en
+  tête, elle masquait la conduite selon le terme) ; type « urgence ».
+- `GY-HYSTERO-FLUID-001` 1.1.0 : alerte critique au seuil seulement ; nouvelle règle `GY-HYSTERO-FLUID-SURV-001` 1.0.0
+  (information, gravité modérée) pour la surveillance et le déficit de 500 à 1 000 mL en milieu hypotonique.
+- `GY-TURNER-PREG-001` 1.1.0 : ASI exactement 2,0 rangée dans le groupe « suivi péripartum en centre expert ».
+- `OB-HPP-001` : règle inchangée (le message identique de la branche n'est pas affiché deux fois : avis initial rectifié) ;
+  l'adaptateur de l'application transmet désormais la perte sanguine de l'accouchement validé (mesurée ou estimée).
+
+Lacune relevée, non corrigée faute de source : instabilité hémodynamique hors début de grossesse sans hémorragie déclarée
+(source à déposer, par exemple RCOG GTG 56, collapse maternel).

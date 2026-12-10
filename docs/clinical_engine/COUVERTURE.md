@@ -19,12 +19,12 @@ Généré par `python -m hawaemd_rag.engine coverage` le 2026-12-10. Recommandat
 | OB-13 | Interruption médicale de grossesse (IMG) et soins palliatifs périnataux | Obstétrique | 13 | 3 | 1 | 0 | règles/scores validés |
 | OB-14 | Fausse couche spontanée du premier trimestre | Obstétrique | 81 | 19 | 2 | 0 | règles/scores validés |
 | OB-15 | Fausses couches à répétition | Obstétrique | 81 | 21 | 4 | 0 | règles/scores validés |
-| OB-16 | Grossesse extra-utérine et grossesse de localisation indéterminée | Obstétrique | 72 | 49 | 5 | 0 | règles/scores en attente de validation |
+| OB-16 | Grossesse extra-utérine et grossesse de localisation indéterminée | Obstétrique | 72 | 49 | 5 | 0 | règles/scores validés |
 | OB-17 | Môle hydatiforme et néoplasie trophoblastique gestationnelle | Obstétrique | 0 | 0 | 0 | 0 | MISSING (aucune source) |
 | OB-18 | Nausées et vomissements de la grossesse, hyperémèse gravidique | Obstétrique | 9 | 1 | 1 | 0 | règles/scores validés |
-| OB-19 | HTA chronique et HTA gestationnelle | Obstétrique | 26 | 9 | 4 | 0 | règles/scores validés |
-| OB-20 | Prééclampsie, éclampsie et HELLP syndrome | Obstétrique | 42 | 10 | 8 | 1 | règles/scores validés |
-| OB-21 | Diabète gestationnel | Obstétrique | 18 | 3 | 2 | 0 | règles/scores en attente de validation |
+| OB-19 | HTA chronique et HTA gestationnelle | Obstétrique | 26 | 9 | 4 | 0 | règles/scores en attente de validation |
+| OB-20 | Prééclampsie, éclampsie et HELLP syndrome | Obstétrique | 42 | 10 | 8 | 1 | règles/scores en attente de validation |
+| OB-21 | Diabète gestationnel | Obstétrique | 18 | 3 | 2 | 0 | règles/scores validés |
 | OB-22 | Diabète prégestationnel (type 1 et type 2) | Obstétrique | 25 | 9 | 11 | 0 | règles/scores validés |
 | OB-23 | Dysthyroïdies et grossesse | Obstétrique | 96 | 32 | 9 | 0 | règles/scores validés |
 | OB-24 | Autres endocrinopathies maternelles | Obstétrique | 24 | 6 | 1 | 0 | règles/scores validés |
@@ -80,7 +80,7 @@ Généré par `python -m hawaemd_rag.engine coverage` le 2026-12-10. Recommandat
 | OB-74 | Rétention placentaire, inversion utérine, rupture utérine | Obstétrique | 40 | 1 | 2 | 0 | règles/scores validés |
 | OB-75 | Embolie amniotique, collapsus maternel et arrêt cardiaque | Obstétrique | 6 | 0 | 1 | 0 | règles/scores validés |
 | OB-76 | Réanimation maternelle, near-miss et mortalité maternelle | Obstétrique | 0 | 6 | 0 | 0 | MISSING (sources disponibles, aucune règle) |
-| OB-77 | Suites de couches et sortie de maternité | Obstétrique | 174 | 64 | 6 | 0 | règles/scores validés |
+| OB-77 | Suites de couches et sortie de maternité | Obstétrique | 174 | 65 | 6 | 0 | règles/scores validés |
 | OB-78 | Allaitement maternel | Obstétrique | 31 | 4 | 1 | 0 | règles/scores validés |
 | OB-79 | Complications du post-partum | Obstétrique | 159 | 4 | 3 | 0 | règles/scores validés |
 | OB-80 | Rééducation périnéale et plancher pelvien du post-partum | Obstétrique | 99 | 0 | 1 | 0 | règles/scores validés |
@@ -95,14 +95,14 @@ Généré par `python -m hawaemd_rag.engine coverage` le 2026-12-10. Recommandat
 | GY-05 | Syndrome des ovaires polykystiques (SOPK) | Gynécologie | 266 | 72 | 6 | 0 | règles/scores validés |
 | GY-06 | Hyperandrogénie, hirsutisme et hyperplasie congénitale des surrénales | Gynécologie | 0 | 0 | 0 | 0 | MISSING (aucune source) |
 | GY-07 | Insuffisance ovarienne prématurée (IOP) et ménopause précoce | Gynécologie | 387 | 15 | 3 | 0 | règles/scores validés |
-| GY-08 | Syndrome de Turner, dysgénésies gonadiques et variations du développement sexuel (DSD) | Gynécologie | 141 | 53 | 2 | 0 | règles/scores validés |
+| GY-08 | Syndrome de Turner, dysgénésies gonadiques et variations du développement sexuel (DSD) | Gynécologie | 141 | 53 | 2 | 0 | règles/scores en attente de validation |
 | GY-09 | Puberté précoce/retardée et gynécologie de l’enfant et de l’adolescente | Gynécologie | 9 | 1 | 1 | 0 | règles/scores validés |
 | GY-10 | Malformations müllériennes et anomalies congénitales de l’appareil génital | Gynécologie | 0 | 28 | 0 | 0 | MISSING (sources disponibles, aucune règle) |
 | GY-11 | Fibromes utérins | Gynécologie | 71 | 1 | 1 | 0 | règles/scores validés |
 | GY-12 | Adénomyose | Gynécologie | 9 | 5 | 0 | 0 | MISSING (sources disponibles, aucune règle) |
 | GY-13 | Polypes et hyperplasie de l’endomètre | Gynécologie | 63 | 17 | 1 | 0 | règles/scores validés |
 | GY-14 | Synéchies utérines, endométrite chronique et cicatrice de césarienne (niche) | Gynécologie | 42 | 0 | 0 | 0 | MISSING (sources disponibles, aucune règle) |
-| GY-15 | Hystéroscopie et hystérectomie | Gynécologie | 55 | 20 | 1 | 0 | règles/scores validés |
+| GY-15 | Hystéroscopie et hystérectomie | Gynécologie | 55 | 20 | 2 | 0 | règles/scores en attente de validation |
 | GY-16 | Endométriose | Gynécologie | 236 | 93 | 12 | 0 | règles/scores validés |
 | GY-17 | Douleurs pelviennes chroniques et dyspareunie | Gynécologie | 27 | 14 | 1 | 0 | règles/scores validés |
 | GY-18 | Vulvodynie, vestibulodynie et vaginisme | Gynécologie | 13 | 2 | 1 | 0 | règles/scores validés |
@@ -174,4 +174,4 @@ Généré par `python -m hawaemd_rag.engine coverage` le 2026-12-10. Recommandat
 | EC-07 | Échographie gynécologique | Échographie et imagerie | 0 | 0 | 0 | 0 | MISSING (aucune source) |
 | EC-08 | Imagerie pelvienne (IRM, scanner) en gynécologie-obstétrique | Échographie et imagerie | 72 | 0 | 1 | 0 | règles/scores validés |
 
-Synthèse : MISSING (aucune source) : 3 ; MISSING (sources disponibles, aucune règle) : 14 ; règles/scores en attente de validation : 2 ; règles/scores validés : 150
+Synthèse : MISSING (aucune source) : 3 ; MISSING (sources disponibles, aucune règle) : 14 ; règles/scores en attente de validation : 4 ; règles/scores validés : 148
