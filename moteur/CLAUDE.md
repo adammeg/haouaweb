@@ -2,6 +2,22 @@
 
 Guide de travail pour Claude Code dans ce dépôt. À lire avant toute modification.
 
+## 0. Moteur partagé avec l'application : synchroniser avant et après (décision du 10/12/2026)
+
+Ce dépôt existe en deux copies : `hawaemd_rag` (branche `feat/kb-sources-scores-obstetrique`) et le dossier `moteur/` de
+l'application `haouaweb` (branche `refonte/ui`, `C:\Users\ben khessib iskander\haouaweb\moteur`). Le travail peut se faire
+dans l'une ou l'autre, depuis n'importe quelle conversation, à condition de :
+
+1. **avant de modifier** le moteur : `bash scripts/sync_moteur.sh` (récupère les changements de l'autre copie) ;
+2. modifier, tester, **commiter** dans la copie où l'on travaille ;
+3. **après le commit** : `bash scripts/sync_moteur.sh` (les deux copies redeviennent identiques ; contrôle final du script).
+   Pousser `refonte/ui` (`--push`) seulement si l'utilisateur le demande.
+
+Le script fonctionne depuis les deux copies, respecte les fichiers non commités (il s'arrête si un fichier de `moteur/` est
+en cours de modification dans `haouaweb`) et s'arrête sur un conflit en laissant la fusion ouverte : résoudre (garder les
+deux contenus quand les deux côtés ont ajouté), relancer les contrôles du moteur, commiter, puis relancer le script.
+Ne jamais copier des fichiers à la main d'une copie à l'autre, ni utiliser `git push --force`.
+
 ## 1. Le projet en deux parties
 
 1. **Moteur RAG « référentiel »** (`src/hawaemd_rag/`, voir `README.md`) : répond uniquement à partir du PDF
