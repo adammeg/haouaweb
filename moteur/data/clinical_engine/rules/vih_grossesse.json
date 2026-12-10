@@ -1,0 +1,448 @@
+{
+  "_comment": "Règles du VIH pendant la grossesse (OMS 2021) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "OB-VIH-DEP-001",
+      "version": "1.0.0",
+      "title": "Dépistage du VIH, de la syphilis et de l'AgHBs au moins une fois et le plus tôt possible pendant la grossesse (OMS 2021, HAS 2016)",
+      "domain": "obstetrique",
+      "subdomain": "VIH",
+      "pathology_ids": [
+        "OB-45"
+      ],
+      "trigger": "grossesse et accouchement",
+      "trigger_variables": [
+        "hiv_test_done_pregnancy"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 45,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "hiv_test_done_pregnancy",
+            "op": "is_false"
+          },
+          {
+            "not": {
+              "all": [
+                {
+                  "var": "hiv_positive",
+                  "op": "known"
+                },
+                {
+                  "var": "hiv_positive",
+                  "op": "is_true"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "hiv_test_done_pregnancy"
+      ],
+      "optional_variables": [
+        "hiv_positive"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Dépistage du VIH non réalisé pendant cette grossesse : sérologie VIH à proposer, avec la syphilis et l'AgHBs, le plus tôt possible ; information sur la transmission mère-enfant.",
+        "quote_refs": [
+          "WHO-HIV-CONSOLIDATED-2021-S023",
+          "WHO-HIV-CONSOLIDATED-2021-S006",
+          "HAS-SUIVI-GROSSESSE-2016-E4-2"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "WHO-HIV-CONSOLIDATED-2021-S023",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-HIV-CONSOLIDATED-2021-S006",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-SUIVI-GROSSESSE-2016-E4-2",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Une infection par le VIH déjà connue rend le dépistage sans objet.",
+      "limitations": "Lignes directrices consolidées de l'OMS 2021 (contextes à ressources variées) ; aucune recommandation française VIH et grossesse dans la base (notamment sur l'allaitement) ; prise en charge avec le service référent VIH ; aucune dose dans les messages.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "non dépistée",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "hiv_test_done_pregnancy",
+              "value": false
+            },
+            {
+              "var": "hiv_positive",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "b63dee77ca5616af599f502cca34ac3c94f0f5ba825378d7ed0dde21c681d80a",
+      "review_note": "Validé en conversation le 09/12/2026 (« Oui, je valide », lots 39 à 42)"
+    },
+    {
+      "rule_id": "OB-VIH-TTT-001",
+      "version": "1.0.0",
+      "title": "VIH pendant la grossesse : traitement antirétroviral en urgence quel que soit le terme ou le taux de CD4, schéma à base de dolutégravir de préférence, suivi de la charge virale ; cotrimoxazole si CD4 ≤ 350/mm3 ; traitement préventif de la tuberculose (OMS 2021)",
+      "domain": "obstetrique",
+      "subdomain": "VIH",
+      "pathology_ids": [
+        "OB-45"
+      ],
+      "trigger": "grossesse et accouchement",
+      "trigger_variables": [
+        "hiv_positive",
+        "cd4_count"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 75,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "hiv_positive",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "hiv_positive"
+      ],
+      "optional_variables": [
+        "cd4_count"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "VIH et grossesse : traitement antirétroviral à débuter en urgence (y compris en fin de grossesse), le jour même si la femme est prête, quel que soit le stade ou le taux de CD4 ; schéma de première ligne préféré : dolutégravir avec deux INTI ; suivi par la charge virale ; co-infection VHB : schéma contenant du ténofovir et vaccination du nouveau-né dès la naissance ; tuberculose active éliminée : traitement préventif de la tuberculose ; dépistage de la syphilis ; service référent VIH.",
+        "quote_refs": [
+          "WHO-HIV-CONSOLIDATED-2021-S010",
+          "WHO-HIV-CONSOLIDATED-2021-S014",
+          "WHO-HIV-CONSOLIDATED-2021-G012",
+          "WHO-HIV-CONSOLIDATED-2021-G013",
+          "WHO-HIV-CONSOLIDATED-2021-G018",
+          "WHO-HIV-CONSOLIDATED-2021-G025",
+          "WHO-HIV-CONSOLIDATED-2021-S024",
+          "WHO-HIV-CONSOLIDATED-2021-S018",
+          "WHO-TB-TPT-2024-R1",
+          "WHO-HIV-CONSOLIDATED-2021-S026"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "WHO-HIV-CONSOLIDATED-2021-S010",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-HIV-CONSOLIDATED-2021-S014",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-HIV-CONSOLIDATED-2021-G012",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-HIV-CONSOLIDATED-2021-G013",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-HIV-CONSOLIDATED-2021-G018",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-HIV-CONSOLIDATED-2021-G025",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-HIV-CONSOLIDATED-2021-S024",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-HIV-CONSOLIDATED-2021-S018",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-TB-TPT-2024-R1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-HIV-CONSOLIDATED-2021-S026",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-HIV-CONSOLIDATED-2021-S015",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-HIV-CONSOLIDATED-2021-S016",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "CD4 en cellules/mm3 ; seuil inclus (« ≤350 »).",
+      "limitations": "Lignes directrices consolidées de l'OMS 2021 (contextes à ressources variées) ; aucune recommandation française VIH et grossesse dans la base (notamment sur l'allaitement) ; prise en charge avec le service référent VIH ; aucune dose dans les messages.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "CD4 200",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "hiv_positive",
+              "value": true
+            },
+            {
+              "var": "cd4_count",
+              "value": 200
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "cd4_count",
+                "op": "known"
+              },
+              {
+                "var": "cd4_count",
+                "op": "<=",
+                "value": 350,
+                "unit": "cells/mm3",
+                "anchor": "CD4 cell count ≤350 cells/mm3"
+              }
+            ]
+          },
+          "message": "CD4 ≤ 350/mm3 : prophylaxie par cotrimoxazole (y compris pendant la grossesse).",
+          "quote_refs": [
+            "WHO-HIV-CONSOLIDATED-2021-S015"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "cd4_count",
+                "op": "known"
+              },
+              {
+                "var": "cd4_count",
+                "op": ">",
+                "value": 350,
+                "unit": "cells/mm3",
+                "anchor": "CD4 cell count ≤350 cells/mm3"
+              }
+            ]
+          },
+          "message": "CD4 > 350/mm3 : cotrimoxazole seulement si maladie avancée (stade 3 ou 4 de l'OMS).",
+          "quote_refs": [
+            "WHO-HIV-CONSOLIDATED-2021-S015",
+            "WHO-HIV-CONSOLIDATED-2021-S016"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "a7498d52a210004f42bc5ba5461c894ced614a31e704b4b759f948e78a515cf7",
+      "review_note": "Validé en conversation le 09/12/2026 (« Oui, je valide », lots 39 à 42)"
+    },
+    {
+      "rule_id": "OB-VIH-NN-001",
+      "version": "1.0.0",
+      "title": "Nouveau-né de mère vivant avec le VIH : prophylaxie (AZT et NVP pendant six semaines si haut risque, NVP sinon) ; cotrimoxazole à partir de 4 à 6 semaines ; dépistage de l'enfant (OMS 2021)",
+      "domain": "obstetrique",
+      "subdomain": "VIH",
+      "pathology_ids": [
+        "OB-45"
+      ],
+      "trigger": "grossesse et accouchement",
+      "trigger_variables": [
+        "hiv_positive",
+        "infant_hiv_high_risk"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 70,
+      "applicability": {
+        "all": [
+          {
+            "var": "phase",
+            "op": "==",
+            "value": "postnatal"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "hiv_positive",
+            "op": "is_true"
+          },
+          {
+            "var": "infant_hiv_high_risk",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "hiv_positive",
+        "infant_hiv_high_risk"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Mère vivant avec le VIH, après la naissance : traitement antirétroviral maternel poursuivi ; prophylaxie de l'enfant ; cotrimoxazole chez l'enfant exposé à partir de 4 à 6 semaines jusqu'à l'exclusion de l'infection après l'arrêt de l'allaitement ; dépistage de l'enfant ; allaitement : l'OMS recommande l'allaitement sous traitement antirétroviral maternel (au moins 12 mois), position propre aux contextes de l'OMS, à discuter avec le service référent.",
+        "quote_refs": [
+          "WHO-HIV-CONSOLIDATED-2021-S010",
+          "WHO-HIV-CONSOLIDATED-2021-S017",
+          "WHO-HIV-CONSOLIDATED-2021-S002",
+          "WHO-HIV-CONSOLIDATED-2021-S027",
+          "WHO-HIV-CONSOLIDATED-2021-S028"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "WHO-HIV-CONSOLIDATED-2021-S010",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-HIV-CONSOLIDATED-2021-S017",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-HIV-CONSOLIDATED-2021-S002",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-HIV-CONSOLIDATED-2021-S027",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-HIV-CONSOLIDATED-2021-S028",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-HIV-CONSOLIDATED-2021-S011",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-HIV-CONSOLIDATED-2021-S012",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-HIV-CONSOLIDATED-2021-S013",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": "L'OMS recommande l'allaitement sous traitement antirétroviral (contextes à forte prévalence) ; aucune recommandation française n'est dans la base pour le comparer : décision avec le service référent.",
+      "interpretation_notes": "Haut risque de l'enfant apprécié par le médecin (charge virale maternelle, diagnostic tardif).",
+      "limitations": "Lignes directrices consolidées de l'OMS 2021 (contextes à ressources variées) ; aucune recommandation française VIH et grossesse dans la base (notamment sur l'allaitement) ; prise en charge avec le service référent VIH ; aucune dose dans les messages.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "haut risque",
+          "observations": [
+            {
+              "var": "postpartum",
+              "value": true
+            },
+            {
+              "var": "hiv_positive",
+              "value": true
+            },
+            {
+              "var": "infant_hiv_high_risk",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "infant_hiv_high_risk",
+            "op": "is_true"
+          },
+          "message": "Enfant à haut risque : double prophylaxie zidovudine et névirapine les six premières semaines, prolongée de six semaines en cas d'allaitement.",
+          "quote_refs": [
+            "WHO-HIV-CONSOLIDATED-2021-S011",
+            "WHO-HIV-CONSOLIDATED-2021-S012"
+          ]
+        },
+        {
+          "when": {
+            "var": "infant_hiv_high_risk",
+            "op": "is_false"
+          },
+          "message": "Enfant hors haut risque, mère sous traitement : prophylaxie par névirapine pendant six semaines en cas d'allaitement (quatre à six semaines sinon).",
+          "quote_refs": [
+            "WHO-HIV-CONSOLIDATED-2021-S013"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "2a96f39a85c1e8c01f1a51f167a39b51c94a93bddf6a0098f161201a49b1d62b",
+      "review_note": "Validé en conversation le 09/12/2026 (« Oui, je valide », lots 39 à 42)"
+    }
+  ]
+}

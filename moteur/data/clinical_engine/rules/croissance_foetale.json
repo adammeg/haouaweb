@@ -1,0 +1,1635 @@
+{
+  "_comment": "Règles de la croissance fœtale (PAG, RCIU ; CNGOF 2013) ; mêmes principes (ancrage, signature).",
+  "rules": [
+    {
+      "rule_id": "OB-RCIU-PAG-001",
+      "version": "1.0.0",
+      "title": "Petit poids pour l'âge gestationnel : EPF < 10e percentile (sévère < 3e) ; RCIU à évoquer devant un défaut de croissance ou des signes d'altération du bien-être fœtal (CNGOF 2013)",
+      "domain": "obstetrique",
+      "subdomain": "croissance fœtale",
+      "pathology_ids": [
+        "OB-52"
+      ],
+      "trigger": "échographie de croissance",
+      "trigger_variables": [
+        "efw_percentile"
+      ],
+      "kind": "diagnostic_criterion",
+      "severity": "moderate",
+      "priority": 45,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "efw_percentile",
+            "op": "<",
+            "value": 10,
+            "unit": "percentile",
+            "anchor": "au 10e percentile"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "efw_percentile"
+      ],
+      "optional_variables": [
+        "growth_arrest_or_decline",
+        "decreased_fetal_movements",
+        "oligohydramnios",
+        "umbilical_artery_doppler"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "diagnostic_criterion_met",
+        "message": "Estimation du poids fœtal inférieure au 10e percentile : petit poids pour l'âge gestationnel (PAG). Le RCIU correspond le plus souvent à un PAG avec arrêt ou infléchissement de la croissance (au moins 2 mesures à 3 semaines d'intervalle) ; devant un PAG sur une mesure isolée, diminution des mouvements fœtaux, anomalie du Doppler ou oligoamnios font évoquer un RCIU (ce n'est pas un diagnostic posé par le moteur).",
+        "quote_refs": [
+          "CNGOF-RCIU-2013-S001",
+          "CNGOF-RCIU-2013-S002",
+          "CNGOF-RCIU-2013-S003",
+          "CNGOF-RCIU-2013-S005",
+          "CNGOF-RCIU-2013-S042"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-RCIU-2013-S001",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-RCIU-2013-S002",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-RCIU-2013-S003",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-RCIU-2013-S005",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-RCIU-2013-S042",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "10e et 3e percentiles exclus (« inférieur au »). Percentile lu sur une courbe ajustée (taille, poids maternels, parité, sexe fœtal), saisi par le médecin. Termes « hypotrophe », « RCIU symétrique/asymétrique » à ne plus utiliser (S007).",
+      "limitations": "CNGOF 2013, RPC « Le retard de croissance intra-utérin » (source française la plus récente de la base ; FIGO 2021 inaccessible) ; décision du médecin et de l'équipe. Aucune molécule nouvelle ni dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "EPF 8e percentile",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "efw_percentile",
+              "value": 8,
+              "unit": "percentile"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "EPF 10e percentile",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "efw_percentile",
+              "value": 10,
+              "unit": "percentile"
+            }
+          ],
+          "expect": "not_met"
+        },
+        {
+          "name": "EPF 2e percentile",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "efw_percentile",
+              "value": 2,
+              "unit": "percentile"
+            },
+            {
+              "var": "growth_arrest_or_decline",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "efw_percentile",
+                "op": "<",
+                "value": 3,
+                "unit": "percentile",
+                "anchor": "un PAG inférieur au 3e percentile"
+              },
+              {
+                "any": [
+                  {
+                    "var": "growth_arrest_or_decline",
+                    "op": "is_true"
+                  },
+                  {
+                    "var": "decreased_fetal_movements",
+                    "op": "is_true"
+                  },
+                  {
+                    "var": "oligohydramnios",
+                    "op": "is_true"
+                  },
+                  {
+                    "var": "umbilical_artery_doppler",
+                    "op": "in",
+                    "values": [
+                      "anormal_diastole_positive",
+                      "diastole_nulle",
+                      "reverse_flow"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "message": "PAG sévère (< 3e percentile) avec défaut de croissance ou signe d'altération du bien-être fœtal : évoquer un RCIU.",
+          "quote_refs": [
+            "CNGOF-RCIU-2013-S002",
+            "CNGOF-RCIU-2013-S003",
+            "CNGOF-RCIU-2013-S005"
+          ]
+        },
+        {
+          "when": {
+            "var": "efw_percentile",
+            "op": "<",
+            "value": 3,
+            "unit": "percentile",
+            "anchor": "un PAG inférieur au 3e percentile"
+          },
+          "message": "PAG sévère (< 3e percentile).",
+          "quote_refs": [
+            "CNGOF-RCIU-2013-S002"
+          ]
+        },
+        {
+          "when": {
+            "any": [
+              {
+                "var": "growth_arrest_or_decline",
+                "op": "is_true"
+              },
+              {
+                "var": "decreased_fetal_movements",
+                "op": "is_true"
+              },
+              {
+                "var": "oligohydramnios",
+                "op": "is_true"
+              },
+              {
+                "var": "umbilical_artery_doppler",
+                "op": "in",
+                "values": [
+                  "anormal_diastole_positive",
+                  "diastole_nulle",
+                  "reverse_flow"
+                ]
+              }
+            ]
+          },
+          "message": "PAG avec défaut de croissance ou signe d'altération du bien-être fœtal : évoquer un RCIU.",
+          "quote_refs": [
+            "CNGOF-RCIU-2013-S003",
+            "CNGOF-RCIU-2013-S005"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "5c550006d62e227f2e098ebb61e63da5897b18a8b71c94971ed115e163afff48",
+      "review_note": "Validation du 09/12/2026 (PAG/RCIU, RPC CNGOF 2013 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-RCIU-CROISS-001",
+      "version": "1.0.0",
+      "title": "Fœtus non PAG avec croissance insuffisante entre deux examens : avis référent (CNGOF 2013)",
+      "domain": "obstetrique",
+      "subdomain": "croissance fœtale",
+      "pathology_ids": [
+        "OB-52"
+      ],
+      "trigger": "échographie de croissance",
+      "trigger_variables": [
+        "growth_arrest_or_decline"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          },
+          {
+            "var": "efw_percentile",
+            "op": ">=",
+            "value": 10,
+            "unit": "percentile",
+            "anchor": "au 10e percentile"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "growth_arrest_or_decline",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "efw_percentile",
+        "growth_arrest_or_decline"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Fœtus non PAG avec croissance insuffisante entre deux examens (par exemple EPF inchangée à 3 semaines d'intervalle) : avis référent ; un RCIU peut plus rarement correspondre à un poids proche du 10e percentile sans être PAG.",
+        "quote_refs": [
+          "CNGOF-RCIU-2013-S050",
+          "CNGOF-RCIU-2013-S004",
+          "CNGOF-RCIU-2013-S051"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-RCIU-2013-S050",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-RCIU-2013-S004",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-RCIU-2013-S051",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-RCIU-2013-S001",
+          "role": "définition"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Intervalle minimal de 3 semaines entre deux biométries (S051), saisi dans la variable.",
+      "limitations": "CNGOF 2013, RPC « Le retard de croissance intra-utérin » (source française la plus récente de la base ; FIGO 2021 inaccessible) ; décision du médecin et de l'équipe. Aucune molécule nouvelle ni dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "15e percentile, croissance arrêtée",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "efw_percentile",
+              "value": 15,
+              "unit": "percentile"
+            },
+            {
+              "var": "growth_arrest_or_decline",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "PAG",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "efw_percentile",
+              "value": 5,
+              "unit": "percentile"
+            },
+            {
+              "var": "growth_arrest_or_decline",
+              "value": true
+            }
+          ],
+          "expect": "not_applicable"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "c51d62312574bf17f87d5f34b089aac4785ba52e9c2be887a647a7bfbcc27a76",
+      "review_note": "Validation du 09/12/2026 (PAG/RCIU, RPC CNGOF 2013 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-RCIU-BILAN-001",
+      "version": "1.0.0",
+      "title": "EPF < 10e percentile (à défaut PA < 10e) ou RCIU : bilan selon le contexte, Doppler ombilical et RCF en première ligne, Doppler cérébral, concertation CPDPN, maternité adaptée (CNGOF 2013)",
+      "domain": "obstetrique",
+      "subdomain": "croissance fœtale",
+      "pathology_ids": [
+        "OB-52"
+      ],
+      "trigger": "échographie de croissance",
+      "trigger_variables": [
+        "efw_percentile",
+        "ac_percentile",
+        "fgr_diagnosed"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 42,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "any": [
+          {
+            "var": "efw_percentile",
+            "op": "<",
+            "value": 10,
+            "unit": "percentile",
+            "anchor": "< 10e percentile"
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "var": "efw_percentile",
+                  "op": "known"
+                }
+              },
+              {
+                "var": "ac_percentile",
+                "op": "<",
+                "value": 10,
+                "unit": "percentile",
+                "anchor": "< 10e percentile"
+              }
+            ]
+          },
+          {
+            "var": "fgr_diagnosed",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant"
+      ],
+      "optional_variables": [
+        "efw_percentile",
+        "ac_percentile",
+        "fgr_diagnosed"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Bilan à envisager selon le contexte (terme, sévérité, autres données échographiques, souhait des parents), s'il peut modifier la prise en charge : anamnèse et clinique, échographie (biométrie, morphologie, liquide amniotique, placenta, Doppler) ; Doppler ombilical et RCF en première ligne de surveillance ; Doppler cérébral proposé systématiquement ; concertation avec le CPDPN et le réseau ; orientation vers une maternité adaptée.",
+        "quote_refs": [
+          "CNGOF-RCIU-2013-S055",
+          "CNGOF-RCIU-2013-S053",
+          "CNGOF-RCIU-2013-S054",
+          "CNGOF-RCIU-2013-S058",
+          "CNGOF-RCIU-2013-S060",
+          "CNGOF-RCIU-2013-S065",
+          "CNGOF-RCIU-2013-S066",
+          "CNGOF-RCIU-2013-S056",
+          "CNGOF-RCIU-2013-S090"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-RCIU-2013-S055",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-RCIU-2013-S053",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-RCIU-2013-S054",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-RCIU-2013-S058",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-RCIU-2013-S060",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-RCIU-2013-S065",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-RCIU-2013-S066",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-RCIU-2013-S056",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-RCIU-2013-S090",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Le périmètre abdominal ne sert qu'à défaut d'EPF (« à défaut lorsque le périmètre abdominal est < 10e percentile »).",
+      "limitations": "CNGOF 2013, RPC « Le retard de croissance intra-utérin » (source française la plus récente de la base ; FIGO 2021 inaccessible) ; décision du médecin et de l'équipe. Aucune molécule nouvelle ni dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "EPF 7e percentile",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "efw_percentile",
+              "value": 7,
+              "unit": "percentile"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "PA 8e percentile sans EPF",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "ac_percentile",
+              "value": 8,
+              "unit": "percentile"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "EPF 30e percentile",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "efw_percentile",
+              "value": 30,
+              "unit": "percentile"
+            },
+            {
+              "var": "fgr_diagnosed",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "0dd7ef5b3889fd7d8f32fbd42c551c650f45577d51d37fb7e0eedd03baf91f8f",
+      "review_note": "Validation du 09/12/2026 (PAG/RCIU, RPC CNGOF 2013 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-RCIU-URG-001",
+      "version": "1.0.0",
+      "title": "PAG/RCIU avec symptomatologie vasculaire maternelle ou diastole ombilicale nulle/reverse flow : prise en charge en urgence ; orientation vers une maternité de type IIb ou III (CNGOF 2013)",
+      "domain": "obstetrique",
+      "subdomain": "croissance fœtale",
+      "pathology_ids": [
+        "OB-52"
+      ],
+      "trigger": "échographie de croissance",
+      "trigger_variables": [
+        "umbilical_artery_doppler",
+        "ductus_venosus_abnormal",
+        "fgr_diagnosed"
+      ],
+      "kind": "alert",
+      "severity": "high",
+      "priority": 80,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          },
+          {
+            "any": [
+              {
+                "var": "efw_percentile",
+                "op": "<",
+                "value": 10,
+                "unit": "percentile",
+                "anchor": "au 10e percentile"
+              },
+              {
+                "var": "fgr_diagnosed",
+                "op": "is_true"
+              }
+            ]
+          }
+        ]
+      },
+      "criteria": {
+        "any": [
+          {
+            "var": "maternal_vascular_symptoms",
+            "op": "is_true"
+          },
+          {
+            "var": "umbilical_artery_doppler",
+            "op": "in",
+            "values": [
+              "diastole_nulle",
+              "reverse_flow"
+            ]
+          },
+          {
+            "var": "ductus_venosus_abnormal",
+            "op": "is_true"
+          },
+          {
+            "var": "efw_g",
+            "op": "<",
+            "value": 1500,
+            "unit": "g",
+            "anchor": "de poids estimé < 1 500 g"
+          },
+          {
+            "var": "fetal_pathology_associated",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant"
+      ],
+      "optional_variables": [
+        "maternal_vascular_symptoms",
+        "umbilical_artery_doppler",
+        "ductus_venosus_abnormal",
+        "efw_g",
+        "fetal_pathology_associated"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "alert",
+        "message": "Prise en charge (et bilan) en urgence en cas de symptomatologie vasculaire maternelle ou de diastole ombilicale nulle ou de reverse flow ; orientation vers une maternité de type IIb ou III si poids estimé < 1 500 g, naissance prévisible avant 32-34 SA (diastole nulle ou reverse, anomalie du Doppler veineux) ou pathologie fœtale associée.",
+        "quote_refs": [
+          "CNGOF-RCIU-2013-S057",
+          "CNGOF-RCIU-2013-S091"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-RCIU-2013-S057",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-RCIU-2013-S091",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-RCIU-2013-S001",
+          "role": "définition"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Alerte, pas une décision d'extraction. 1 500 g exclu (« < 1 500 g »). « Symptomatologie vasculaire maternelle » : appréciation du médecin (les règles HTA et prééclampsie restent indépendantes). Déclenchement par le Doppler ou un RCIU retenu : une PA ou un poids estimé seuls ne déclenchent pas l'alerte.",
+      "limitations": "CNGOF 2013, RPC « Le retard de croissance intra-utérin » (source française la plus récente de la base ; FIGO 2021 inaccessible) ; décision du médecin et de l'équipe. Aucune molécule nouvelle ni dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "reverse flow",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "efw_percentile",
+              "value": 2,
+              "unit": "percentile"
+            },
+            {
+              "var": "umbilical_artery_doppler",
+              "value": "reverse_flow"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "Doppler normal, 2 000 g",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "efw_percentile",
+              "value": 6,
+              "unit": "percentile"
+            },
+            {
+              "var": "umbilical_artery_doppler",
+              "value": "normal"
+            },
+            {
+              "var": "maternal_vascular_symptoms",
+              "value": false
+            },
+            {
+              "var": "ductus_venosus_abnormal",
+              "value": false
+            },
+            {
+              "var": "efw_g",
+              "value": 2000,
+              "unit": "g"
+            },
+            {
+              "var": "fetal_pathology_associated",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "any": [
+              {
+                "var": "maternal_vascular_symptoms",
+                "op": "is_true"
+              },
+              {
+                "var": "umbilical_artery_doppler",
+                "op": "in",
+                "values": [
+                  "diastole_nulle",
+                  "reverse_flow"
+                ]
+              }
+            ]
+          },
+          "message": "Symptomatologie vasculaire maternelle ou diastole ombilicale nulle/reverse flow : prise en charge en urgence.",
+          "quote_refs": [
+            "CNGOF-RCIU-2013-S057"
+          ]
+        },
+        {
+          "when": {
+            "any": [
+              {
+                "var": "ductus_venosus_abnormal",
+                "op": "is_true"
+              },
+              {
+                "var": "efw_g",
+                "op": "<",
+                "value": 1500,
+                "unit": "g",
+                "anchor": "de poids estimé < 1 500 g"
+              },
+              {
+                "var": "fetal_pathology_associated",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Poids estimé < 1 500 g, anomalie du Doppler veineux ou pathologie fœtale associée : orientation vers une maternité de type IIb ou III.",
+          "quote_refs": [
+            "CNGOF-RCIU-2013-S091"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "5cfd9ecea310ff298b391996997ebc1eacb164ce3c53352841c869478aee8656",
+      "review_note": "Validation du 09/12/2026 (PAG/RCIU, RPC CNGOF 2013 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-RCIU-NAISS-001",
+      "version": "1.0.0",
+      "title": "RCIU : indications de naissance selon le terme (avant 32 SA : traitement conservateur ; après 32 SA : naissance ou expectative ; diastole nulle ou reverse permanents après 34 SA : accouchement à envisager) (CNGOF 2013)",
+      "domain": "obstetrique",
+      "subdomain": "croissance fœtale",
+      "pathology_ids": [
+        "OB-52"
+      ],
+      "trigger": "échographie de croissance",
+      "trigger_variables": [
+        "fgr_diagnosed",
+        "umbilical_aredf_persistent"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 60,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          },
+          {
+            "var": "fgr_diagnosed",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "ga_weeks",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "fgr_diagnosed",
+        "ga_days"
+      ],
+      "optional_variables": [
+        "umbilical_aredf_persistent"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Indications de naissance du RCIU selon le terme, la sévérité et les explorations ; arrêt de croissance isolé (Doppler fœtaux et RCF normaux) : pas en soi une indication d'extraction ; information conjointe obstétrico-pédiatrique du couple.",
+        "quote_refs": [
+          "CNGOF-RCIU-2013-S077",
+          "CNGOF-RCIU-2013-S083",
+          "CNGOF-RCIU-2013-S084",
+          "CNGOF-RCIU-2013-S087"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-RCIU-2013-S077",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-RCIU-2013-S083",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-RCIU-2013-S084",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-RCIU-2013-S087",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-RCIU-2013-S076",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-RCIU-2013-S078",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-RCIU-2013-S063",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-RCIU-2013-S080",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-RCIU-2013-S079",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-RCIU-2013-S081",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "« Avant 32 SA » : < 32 SA ; « Après 32 SA » : ≥ 32 SA ; « après 34 SA » lu ≥ 34 SA. La branche « après 34 SA » exige la permanence de la diastole nulle ou du reverse flow (« permanente »), donnée saisie par le médecin.",
+      "limitations": "CNGOF 2013, RPC « Le retard de croissance intra-utérin » (source française la plus récente de la base ; FIGO 2021 inaccessible) ; décision du médecin et de l'équipe. Aucune molécule nouvelle ni dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "30 SA",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "fgr_diagnosed",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": "30+0"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas de RCIU retenu",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "fgr_diagnosed",
+              "value": false
+            },
+            {
+              "var": "ga_days",
+              "value": "30+0"
+            }
+          ],
+          "expect": "not_applicable"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "ga_weeks",
+            "op": "<",
+            "value": 32,
+            "unit": "weeks",
+            "anchor": "Avant 32 SA"
+          },
+          "message": "Avant 32 SA : traitement conservateur à envisager même si le Doppler ombilical est pathologique ; accouchement à envisager si les Doppler fœtaux ou le RCF sont anormaux de manière persistante ; la variabilité à court terme peut aider à la décision.",
+          "quote_refs": [
+            "CNGOF-RCIU-2013-S076",
+            "CNGOF-RCIU-2013-S077",
+            "CNGOF-RCIU-2013-S078",
+            "CNGOF-RCIU-2013-S063"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "ga_weeks",
+                "op": ">=",
+                "value": 34,
+                "unit": "weeks",
+                "anchor": "après 34 SA"
+              },
+              {
+                "var": "umbilical_aredf_persistent",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Après 34 SA, diastole nulle ou reverse flow permanents : accouchement à envisager.",
+          "quote_refs": [
+            "CNGOF-RCIU-2013-S080"
+          ]
+        },
+        {
+          "when": {
+            "var": "ga_weeks",
+            "op": ">=",
+            "value": 32,
+            "unit": "weeks",
+            "anchor": "Après 32 SA"
+          },
+          "message": "Après 32 SA : naissance ou expectative (surveillance ambulatoire possible).",
+          "quote_refs": [
+            "CNGOF-RCIU-2013-S079",
+            "CNGOF-RCIU-2013-S081"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "196a39ed1814ee39023d3fd2b222a3bf339168100f144c4fb82650375b927de7",
+      "review_note": "Validation du 09/12/2026 (PAG/RCIU, RPC CNGOF 2013 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-RCIU-CORT-001",
+      "version": "1.0.0",
+      "title": "RCIU avec extraction envisagée avant 34 SA : cure de corticoïdes ; sulfate de magnésium avant 32-33 SA comme pour tout accouchement prématuré (CNGOF 2013)",
+      "domain": "obstetrique",
+      "subdomain": "croissance fœtale",
+      "pathology_ids": [
+        "OB-52",
+        "OB-60"
+      ],
+      "trigger": "échographie de croissance",
+      "trigger_variables": [
+        "extraction_considered_before_34"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 62,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          },
+          {
+            "var": "fgr_diagnosed",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "extraction_considered_before_34",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "fgr_diagnosed",
+        "extraction_considered_before_34"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [
+        "antenatal_treatment_contraindication"
+      ],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Extraction envisagée avant 34 SA : cure de corticoïdes recommandée ; sulfate de magnésium en cas d'accouchement avant 32-33 SA, sans attitude différente en cas de RCIU. Aucune molécule ni dose proposée par le moteur.",
+        "quote_refs": [
+          "CNGOF-RCIU-2013-S069",
+          "CNGOF-RCIU-2013-S070",
+          "CNGOF-RCIU-2013-S071"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-RCIU-2013-S069",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-RCIU-2013-S070",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-RCIU-2013-S071",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Recommandation médicamenteuse : suspendue tant que la contre-indication n'est pas documentée.",
+      "limitations": "CNGOF 2013, RPC « Le retard de croissance intra-utérin » (source française la plus récente de la base ; FIGO 2021 inaccessible) ; décision du médecin et de l'équipe. Aucune molécule nouvelle ni dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "extraction envisagée",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "fgr_diagnosed",
+              "value": true
+            },
+            {
+              "var": "extraction_considered_before_34",
+              "value": true
+            },
+            {
+              "var": "antenatal_treatment_contraindication",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas d'extraction envisagée",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "fgr_diagnosed",
+              "value": true
+            },
+            {
+              "var": "extraction_considered_before_34",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "4a9da0a3b09828e4a0a6a73d0b6879d75e8ec8daf43a5f3bac5b87a5dbdf1a3a",
+      "review_note": "Validation du 09/12/2026 (PAG/RCIU, RPC CNGOF 2013 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-RCIU-SURV-001",
+      "version": "1.0.0",
+      "title": "RCIU : surveillance (croissance à au moins 15 jours, idéalement 3 semaines ; RCF quotidien ; ambulatoire possible) et voie d'accouchement (pas de césarienne systématique) (CNGOF 2013)",
+      "domain": "obstetrique",
+      "subdomain": "croissance fœtale",
+      "pathology_ids": [
+        "OB-52"
+      ],
+      "trigger": "échographie de croissance",
+      "trigger_variables": [
+        "fgr_diagnosed"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          },
+          {
+            "var": "fgr_diagnosed",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "always": true
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "fgr_diagnosed"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Surveillance adaptée à la sévérité, au terme et aux Doppler : croissance à au moins 15 jours d'intervalle (idéalement 3 semaines), RCF quotidien, ambulatoire possible. Voie d'accouchement : pas de césarienne systématique ; en cas de voie basse, RCF continu pendant le travail et délai d'intervention plus court ; déclenchement non contre-indiqué ; pas de test à l'ocytocine ; ni extraction instrumentale ni épisiotomie systématiques.",
+        "quote_refs": [
+          "CNGOF-RCIU-2013-S059",
+          "CNGOF-RCIU-2013-S072",
+          "CNGOF-RCIU-2013-S073",
+          "CNGOF-RCIU-2013-S074",
+          "CNGOF-RCIU-2013-S075",
+          "CNGOF-RCIU-2013-S092",
+          "CNGOF-RCIU-2013-S093",
+          "CNGOF-RCIU-2013-S095",
+          "CNGOF-RCIU-2013-S098",
+          "CNGOF-RCIU-2013-S099",
+          "CNGOF-RCIU-2013-S094"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-RCIU-2013-S059",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-RCIU-2013-S072",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-RCIU-2013-S073",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-RCIU-2013-S074",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-RCIU-2013-S075",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-RCIU-2013-S092",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-RCIU-2013-S093",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-RCIU-2013-S095",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-RCIU-2013-S098",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-RCIU-2013-S099",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-RCIU-2013-S094",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Rappel sans seuil. Césarienne habituelle à terme précoce ou en cas de diastole nulle ou reverse (S094).",
+      "limitations": "CNGOF 2013, RPC « Le retard de croissance intra-utérin » (source française la plus récente de la base ; FIGO 2021 inaccessible) ; décision du médecin et de l'équipe. Aucune molécule nouvelle ni dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "RCIU",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "fgr_diagnosed",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas de RCIU",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "fgr_diagnosed",
+              "value": false
+            }
+          ],
+          "expect": "not_applicable"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "9761ef99196cca703230c74db5c796333406350e4ca1f4b1f0a54866ce79d39a",
+      "review_note": "Validation du 09/12/2026 (PAG/RCIU, RPC CNGOF 2013 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-RCIU-NN-001",
+      "version": "1.0.0",
+      "title": "PAG sévère : appel pédiatrique anténatal ; poids de naissance ≤ 3e percentile : examen du placenta (CNGOF 2013)",
+      "domain": "obstetrique",
+      "subdomain": "croissance fœtale",
+      "pathology_ids": [
+        "OB-52",
+        "OB-82"
+      ],
+      "trigger": "échographie de croissance",
+      "trigger_variables": [
+        "efw_percentile",
+        "birth_weight_percentile"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 45,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "any": [
+          {
+            "all": [
+              {
+                "var": "pregnant",
+                "op": "is_true"
+              },
+              {
+                "var": "efw_percentile",
+                "op": "<",
+                "value": 3,
+                "unit": "percentile",
+                "anchor": "PAG sévère (< 3e percentile)"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "var": "phase",
+                "op": "==",
+                "value": "postnatal"
+              },
+              {
+                "var": "birth_weight_percentile",
+                "op": "<=",
+                "value": 3,
+                "unit": "percentile",
+                "anchor": "inférieur ou égal au 3e percentile"
+              }
+            ]
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [],
+      "optional_variables": [
+        "efw_percentile",
+        "birth_weight_percentile"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "PAG sévère : appel pédiatrique anténatal (mauvaise adaptation à la vie extra-utérine ; l'EPF reste une estimation) ; nouveau-né PAG : chaîne du chaud, ventilation si besoin, glycémie capillaire rapprochée ; RCIU ≤ 3e percentile : examen anatomopathologique du placenta.",
+        "quote_refs": [
+          "CNGOF-RCIU-2013-S106",
+          "CNGOF-RCIU-2013-S107",
+          "CNGOF-RCIU-2013-S109"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-RCIU-2013-S106",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-RCIU-2013-S107",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-RCIU-2013-S109",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "EPF < 3e percentile (exclu) ; poids de naissance ≤ 3e percentile (inclus), comme écrit dans la source.",
+      "limitations": "CNGOF 2013, RPC « Le retard de croissance intra-utérin » (source française la plus récente de la base ; FIGO 2021 inaccessible) ; décision du médecin et de l'équipe. Aucune molécule nouvelle ni dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "EPF 2e percentile",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "efw_percentile",
+              "value": 2,
+              "unit": "percentile"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "naissance au 3e percentile",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "postpartum",
+              "value": true
+            },
+            {
+              "var": "birth_weight_percentile",
+              "value": 3,
+              "unit": "percentile"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "EPF 5e percentile",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "efw_percentile",
+              "value": 5,
+              "unit": "percentile"
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "cb9f3a4e190d24ef5c8cda0beb54ca029fa7354a16d26c75476077188703c6dd",
+      "review_note": "Validation du 09/12/2026 (PAG/RCIU, RPC CNGOF 2013 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-RCIU-ATCD-001",
+      "version": "1.0.0",
+      "title": "Grossesse après RCIU sévère (< 3e percentile) avec naissance avant 34 SA : recherche d'antiphospholipides ; pas d'autre thrombophilie (CNGOF 2013)",
+      "domain": "obstetrique",
+      "subdomain": "croissance fœtale",
+      "pathology_ids": [
+        "OB-52",
+        "OB-27"
+      ],
+      "trigger": "échographie de croissance",
+      "trigger_variables": [
+        "prior_fgr_lt3_birth_lt34"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 35,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "prior_fgr_lt3_birth_lt34",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "prior_fgr_lt3_birth_lt34"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Antécédent de RCIU sévère (< 3e percentile) ayant entraîné une naissance avant 34 SA : recherche d'antiphospholipides (anticardiolipines, anticoagulant circulant, anti-bêta2-GP1) ; pas d'argument pour rechercher d'autres thrombophilies.",
+        "quote_refs": [
+          "CNGOF-RCIU-2013-S120",
+          "CNGOF-RCIU-2013-S121"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-RCIU-2013-S120",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-RCIU-2013-S121",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Antécédent saisi comme une donnée oui/non (seuils de la source dans le libellé de la variable).",
+      "limitations": "CNGOF 2013, RPC « Le retard de croissance intra-utérin » (source française la plus récente de la base ; FIGO 2021 inaccessible) ; décision du médecin et de l'équipe. Aucune molécule nouvelle ni dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "antécédent",
+          "observations": [
+            {
+              "var": "prior_fgr_lt3_birth_lt34",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas d'antécédent",
+          "observations": [
+            {
+              "var": "prior_fgr_lt3_birth_lt34",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "229c3a23c00926b0c1715764d74ae1620551676a20ae344616ec1b18e3e001cf",
+      "review_note": "Validation du 09/12/2026 (PAG/RCIU, RPC CNGOF 2013 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-RCIU-ASP-001",
+      "version": "1.0.0",
+      "title": "Antécédent de prééclampsie < 34 SA et/ou de RCIU < 5e percentile d'origine vasculaire probable : aspirine, le soir, avant 16 SA (CNGOF 2013)",
+      "domain": "obstetrique",
+      "subdomain": "croissance fœtale",
+      "pathology_ids": [
+        "OB-52",
+        "OB-20"
+      ],
+      "trigger": "échographie de croissance",
+      "trigger_variables": [
+        "prior_pe_lt34_or_fgr_lt5_vascular"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 50,
+      "applicability": {
+        "any": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          },
+          {
+            "var": "preconception_context",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "prior_pe_lt34_or_fgr_lt5_vascular",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "prior_pe_lt34_or_fgr_lt5_vascular"
+      ],
+      "optional_variables": [
+        "ga_days"
+      ],
+      "contraindication_checks": [
+        "aspirin_contraindication"
+      ],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Aspirine recommandée (antécédent de prééclampsie < 34 SA et/ou de RCIU < 5e percentile d'origine vasculaire probable), prise le soir ou au moins 8 heures après le réveil, avant 16 SA. Dose : voir la source ; aucune dose proposée par le moteur. Pas d'aspirine pour les seules pathologies chroniques à risque (HTA chronique, diabète, lupus, néphropathie, drépanocytose).",
+        "quote_refs": [
+          "CNGOF-RCIU-2013-S122",
+          "CNGOF-RCIU-2013-S123",
+          "CNGOF-RCIU-2013-S124"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-RCIU-2013-S122",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-RCIU-2013-S123",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-RCIU-2013-S124",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Recommandation médicamenteuse : suspendue tant que la contre-indication à l'aspirine n'est pas documentée.",
+      "limitations": "CNGOF 2013, RPC « Le retard de croissance intra-utérin » (source française la plus récente de la base ; FIGO 2021 inaccessible) ; décision du médecin et de l'équipe. Aucune molécule nouvelle ni dose proposée par le moteur.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "antécédent, enceinte à 12 SA",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": "12+0"
+            },
+            {
+              "var": "prior_pe_lt34_or_fgr_lt5_vascular",
+              "value": true
+            },
+            {
+              "var": "aspirin_contraindication",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas d'antécédent",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "prior_pe_lt34_or_fgr_lt5_vascular",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "ga_weeks",
+            "op": "<",
+            "value": 16,
+            "unit": "weeks",
+            "anchor": "avant 16 SA"
+          },
+          "message": "Avant 16 SA : à débuter dans la fenêtre de la source.",
+          "quote_refs": [
+            "CNGOF-RCIU-2013-S123"
+          ]
+        },
+        {
+          "when": {
+            "var": "ga_weeks",
+            "op": ">=",
+            "value": 16,
+            "unit": "weeks",
+            "anchor": "avant 16 SA"
+          },
+          "message": "16 SA ou plus : au-delà de la fenêtre de début indiquée par la source (« avant 16 SA ») ; décision du médecin.",
+          "quote_refs": [
+            "CNGOF-RCIU-2013-S123"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "849aced505d7bbbfa696aa095953bcf07df3f44418115bca4ddf2774154c1d32",
+      "review_note": "Validation du 09/12/2026 (PAG/RCIU, RPC CNGOF 2013 ; points signalés acceptés tels qu'implémentés)"
+    }
+  ]
+}

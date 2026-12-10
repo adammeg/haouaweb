@@ -1,0 +1,221 @@
+{
+  "_comment": "Règle du système nerveux central fœtal (ISUOG 2020-2023) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "EC-SNC-001",
+      "version": "1.0.0",
+      "title": "Système nerveux central fœtal : coupes transventriculaire et transcérébelleuse, rachis ; atrium < 10 mm ; suspicion d'anomalie (atrium ≥ 10 mm compris) : neurosonographie ciblée, IRM fœtale selon l'expert (ISUOG)",
+      "domain": "obstetrique",
+      "subdomain": "échographie",
+      "pathology_ids": [
+        "EC-06",
+        "OB-11"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "fetal_atrial_width_mm",
+        "fetal_cns_anomaly_suspected"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "any": [
+          {
+            "var": "fetal_atrial_width_mm",
+            "op": "known"
+          },
+          {
+            "all": [
+              {
+                "var": "fetal_cns_anomaly_suspected",
+                "op": "known"
+              },
+              {
+                "var": "fetal_cns_anomaly_suspected",
+                "op": "is_true"
+              }
+            ]
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant"
+      ],
+      "optional_variables": [
+        "fetal_atrial_width_mm",
+        "fetal_cns_anomaly_suspected"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Dépistage du SNC : voie abdominale ; coupe transventriculaire (atrium, cavum du septum pellucidum), coupe transcérébelleuse (cervelet, grande citerne), rachis en coupe longitudinale si possible ; mesures de l'atrium et du diamètre transverse du cervelet ; signe de la banane dans presque tous les spina bifida ouverts.",
+        "quote_refs": [
+          "ISUOG-CNS1-2020-R02",
+          "ISUOG-CNS1-2020-R03",
+          "ISUOG-CNS1-2020-R04",
+          "ISUOG-CNS1-2020-R05",
+          "ISUOG-CNS1-2020-R07",
+          "ISUOG-CNS1-2020-R06"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ISUOG-CNS1-2020-R02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-CNS1-2020-R03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-CNS1-2020-R04",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-CNS1-2020-R05",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-CNS1-2020-R07",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-CNS1-2020-R06",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-CNS1-2020-R08",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-CNS1-2020-R10",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-CNS2-2021-R01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-CNS2-2021-R08",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-CNS1-2020-R11",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-CNS2-2021-R09",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-MRI-2023-R01",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Atrium mesuré bord interne à bord interne, en mm ; seuil de 10 mm (normal si strictement inférieur).",
+      "limitations": "ISUOG 2020 (dépistage du SNC), 2021 (neurosonographie) et 2023 (IRM fœtale) ; la conduite détaillée d'une ventriculomégalie n'est pas dans les énoncés de la base ; aucune dose.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "atrium 11",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "fetal_atrial_width_mm",
+              "value": 11
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "any": [
+              {
+                "all": [
+                  {
+                    "var": "fetal_cns_anomaly_suspected",
+                    "op": "known"
+                  },
+                  {
+                    "var": "fetal_cns_anomaly_suspected",
+                    "op": "is_true"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "var": "fetal_atrial_width_mm",
+                    "op": "known"
+                  },
+                  {
+                    "var": "fetal_atrial_width_mm",
+                    "op": ">=",
+                    "value": 10,
+                    "unit": "mm",
+                    "anchor": "should be <10 mm throughout pregnancy"
+                  }
+                ]
+              }
+            ]
+          },
+          "message": "Atrium ≥ 10 mm ou suspicion d'anomalie cérébrale ou rachidienne : neurosonographie fœtale ciblée (voie vaginale de préférence, 3D) ; IRM cérébrale fœtale demandée par l'expert pour une question précise, pas sur la seule suspicion du dépistage.",
+          "quote_refs": [
+            "ISUOG-CNS1-2020-R08",
+            "ISUOG-CNS1-2020-R10",
+            "ISUOG-CNS2-2021-R01",
+            "ISUOG-CNS2-2021-R08",
+            "ISUOG-CNS1-2020-R11",
+            "ISUOG-CNS2-2021-R09",
+            "ISUOG-MRI-2023-R01"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "fetal_atrial_width_mm",
+                "op": "known"
+              },
+              {
+                "var": "fetal_atrial_width_mm",
+                "op": "<",
+                "value": 10,
+                "unit": "mm",
+                "anchor": "should be <10 mm throughout pregnancy"
+              }
+            ]
+          },
+          "message": "Atrium < 10 mm : valeur normale.",
+          "quote_refs": [
+            "ISUOG-CNS1-2020-R08"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "f588ad44ed1f8b75361ee42a53b6d646b37e1fb8b6674da80244200df72ad4e6",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 96 à 98)"
+    }
+  ]
+}

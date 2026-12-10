@@ -1,0 +1,528 @@
+{
+  "_comment": "Règles du suivi de la grossesse normale (HAS 2016, NICE NG201) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "OB-SUIVI-HAS-001",
+      "version": "1.0.0",
+      "title": "Suivi de grossesse : examens par consultation selon le calendrier HAS (première consultation avant 10 SA, 2e consultation, consultations du 4e au 8e mois, 9e mois) (HAS 2016)",
+      "domain": "obstetrique",
+      "subdomain": "suivi de grossesse",
+      "pathology_ids": [
+        "OB-02"
+      ],
+      "trigger": "consultation prénatale",
+      "trigger_variables": [
+        "prenatal_visit"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 25,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "prenatal_visit",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "prenatal_visit"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Suivi de grossesse : première consultation prénatale avant 10 SA ; examens selon la consultation ; les règles dédiées précisent la conduite (toxoplasmose, rhésus, infections urinaires, VIH, streptocoque B).",
+        "quote_refs": [
+          "HAS-SUIVI-GROSSESSE-2016-R4"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "HAS-SUIVI-GROSSESSE-2016-R4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-SUIVI-GROSSESSE-2016-E4-1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-SUIVI-GROSSESSE-2016-E4-2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-SUIVI-GROSSESSE-2016-E4-3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-SUIVI-GROSSESSE-2016-E6-1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-SUIVI-GROSSESSE-2016-E8-01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-SUIVI-GROSSESSE-2016-E8-04",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-SUIVI-GROSSESSE-2016-E8-09",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-SUIVI-GROSSESSE-2016-E8-10",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-SUIVI-GROSSESSE-2016-E8-06",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-SUIVI-GROSSESSE-2016-E8-05",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-SUIVI-GROSSESSE-2016-E8-03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-SUIVI-GROSSESSE-2016-E8-07",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-SUIVI-GROSSESSE-2016-E8-02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-SUIVI-GROSSESSE-2016-E8-08",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-SUIVI-GROSSESSE-2016-E10-1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-SUIVI-GROSSESSE-2016-E10-2",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Consultation saisie par le médecin ; les fenêtres échographiques sont citées sans être évaluées.",
+      "limitations": "HAS 2016 (suivi et orientation des femmes enceintes) ; complète les règles OB-TOXO, OB-RH, OB-IU, OB-VIH déjà validées.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "1re",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "prenatal_visit",
+              "value": "premiere"
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "prenatal_visit",
+            "op": "in",
+            "values": [
+              "premiere"
+            ]
+          },
+          "message": "1re consultation, obligatoires : glycosurie et protéinurie, toxoplasmose et rubéole, syphilis, groupe sanguin (ABO, phénotypes rhésus complet et Kell), RAI, AgHBs ; à proposer : échographie entre 11 et 13 SA + 6 jours, sérologie VIH ; éventuellement : ECBU, hémogramme si facteurs de risque, frottis s'il date de plus de 2 à 3 ans.",
+          "quote_refs": [
+            "HAS-SUIVI-GROSSESSE-2016-E4-1",
+            "HAS-SUIVI-GROSSESSE-2016-E4-2",
+            "HAS-SUIVI-GROSSESSE-2016-E4-3"
+          ]
+        },
+        {
+          "when": {
+            "var": "prenatal_visit",
+            "op": "in",
+            "values": [
+              "deuxieme"
+            ]
+          },
+          "message": "2e consultation : glycosurie et protéinurie ; toxoplasmose si négative ; rubéole si négative (jusqu'à 18 SA).",
+          "quote_refs": [
+            "HAS-SUIVI-GROSSESSE-2016-E6-1"
+          ]
+        },
+        {
+          "when": {
+            "var": "prenatal_visit",
+            "op": "in",
+            "values": [
+              "mois_4"
+            ]
+          },
+          "message": "4e mois : glycosurie et protéinurie, toxoplasmose si négative, bandelette urinaire (ECBU si antécédent, diabète ou bandelette positive).",
+          "quote_refs": [
+            "HAS-SUIVI-GROSSESSE-2016-E8-01",
+            "HAS-SUIVI-GROSSESSE-2016-E8-04",
+            "HAS-SUIVI-GROSSESSE-2016-E8-09",
+            "HAS-SUIVI-GROSSESSE-2016-E8-10"
+          ]
+        },
+        {
+          "when": {
+            "var": "prenatal_visit",
+            "op": "in",
+            "values": [
+              "mois_5"
+            ]
+          },
+          "message": "5e mois : mêmes examens qu'au 4e mois ; 2e échographie entre 20 et 25 SA.",
+          "quote_refs": [
+            "HAS-SUIVI-GROSSESSE-2016-E8-01",
+            "HAS-SUIVI-GROSSESSE-2016-E8-04",
+            "HAS-SUIVI-GROSSESSE-2016-E8-09",
+            "HAS-SUIVI-GROSSESSE-2016-E8-06"
+          ]
+        },
+        {
+          "when": {
+            "var": "prenatal_visit",
+            "op": "in",
+            "values": [
+              "mois_6"
+            ]
+          },
+          "message": "6e mois : glycosurie, protéinurie, toxoplasmose si négative, bandelette ; hémogramme ; RAI si rhésus D négatif (ou positif avec passé transfusionnel).",
+          "quote_refs": [
+            "HAS-SUIVI-GROSSESSE-2016-E8-01",
+            "HAS-SUIVI-GROSSESSE-2016-E8-04",
+            "HAS-SUIVI-GROSSESSE-2016-E8-09",
+            "HAS-SUIVI-GROSSESSE-2016-E8-05",
+            "HAS-SUIVI-GROSSESSE-2016-E8-03"
+          ]
+        },
+        {
+          "when": {
+            "var": "prenatal_visit",
+            "op": "in",
+            "values": [
+              "mois_7"
+            ]
+          },
+          "message": "7e mois : glycosurie, protéinurie, toxoplasmose si négative, bandelette ; 3e échographie entre 30 et 35 SA.",
+          "quote_refs": [
+            "HAS-SUIVI-GROSSESSE-2016-E8-01",
+            "HAS-SUIVI-GROSSESSE-2016-E8-04",
+            "HAS-SUIVI-GROSSESSE-2016-E8-09",
+            "HAS-SUIVI-GROSSESSE-2016-E8-07"
+          ]
+        },
+        {
+          "when": {
+            "var": "prenatal_visit",
+            "op": "in",
+            "values": [
+              "mois_8"
+            ]
+          },
+          "message": "8e mois : glycosurie, protéinurie, toxoplasmose si négative, bandelette ; 2e détermination du groupe si non faite ; RAI selon le rhésus (sauf anti-D à 28 SA) ; prélèvement vaginal pour streptocoque B entre 35 et 38 SA.",
+          "quote_refs": [
+            "HAS-SUIVI-GROSSESSE-2016-E8-01",
+            "HAS-SUIVI-GROSSESSE-2016-E8-04",
+            "HAS-SUIVI-GROSSESSE-2016-E8-09",
+            "HAS-SUIVI-GROSSESSE-2016-E8-02",
+            "HAS-SUIVI-GROSSESSE-2016-E8-03",
+            "HAS-SUIVI-GROSSESSE-2016-E8-08"
+          ]
+        },
+        {
+          "when": {
+            "var": "prenatal_visit",
+            "op": "in",
+            "values": [
+              "mois_9"
+            ]
+          },
+          "message": "9e mois : toxoplasmose si négative, glycosurie et protéinurie ; ECBU si antécédents ou diabète.",
+          "quote_refs": [
+            "HAS-SUIVI-GROSSESSE-2016-E10-1",
+            "HAS-SUIVI-GROSSESSE-2016-E10-2"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "4d84d0d86ffde012d8c049c3d0309fadf30d1ab34f8736e4d1a863a5a963024b",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 86 à 88)"
+    },
+    {
+      "rule_id": "OB-SUIVI-NICE-001",
+      "version": "1.0.0",
+      "title": "Suivi de grossesse (repères NICE) : pression artérielle et protéinurie à chaque consultation, évaluation des risques (thrombose, diabète gestationnel, prééclampsie, retard de croissance) ; hauteur utérine après 24 SA ; mouvements fœtaux ; pas d'échographie systématique après 28 SA ; présentation après 36 SA (NICE NG201)",
+      "domain": "obstetrique",
+      "subdomain": "suivi de grossesse",
+      "pathology_ids": [
+        "OB-02"
+      ],
+      "trigger": "consultation prénatale",
+      "trigger_variables": [
+        "prenatal_visit"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 22,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "prenatal_visit",
+            "op": "known"
+          },
+          {
+            "var": "ga_weeks",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "prenatal_visit"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "À chaque consultation : bien-être, santé mentale, pression artérielle avec un appareil validé, protéinurie à la bandelette ; risques thromboembolique, de diabète gestationnel, de prééclampsie (aspirine si risque) et de retard de croissance au début et au 2e trimestre ; violences conjugales abordées seule ; respect des décisions de la femme.",
+        "quote_refs": [
+          "NICE-NG201-2021-1.2.10",
+          "NICE-NG201-2021-1.2.24",
+          "NICE-NG201-2021-1.2.28",
+          "NICE-NG201-2021-1.2.18",
+          "NICE-NG201-2021-1.2.21",
+          "NICE-NG201-2021-1.2.23",
+          "NICE-NG201-2021-1.2.29",
+          "NICE-NG201-2021-1.2.5",
+          "NICE-NG201-2021-1.3.3"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG201-2021-1.2.10",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG201-2021-1.2.24",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG201-2021-1.2.28",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG201-2021-1.2.18",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG201-2021-1.2.21",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG201-2021-1.2.23",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG201-2021-1.2.29",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG201-2021-1.2.5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG201-2021-1.3.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG201-2021-1.2.36",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG201-2021-1.2.37",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG201-2021-1.2.38",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG201-2021-1.3.17",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG201-2021-1.3.25",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG201-2021-1.3.26",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG201-2021-1.2.33",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG201-2021-1.2.30",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG201-2021-1.2.32",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG201-2021-1.2.34",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG201-2021-1.3.15",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG201-2021-1.2.14",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG201-2021-1.2.15",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG201-2021-1.2.13",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Terme calculé ; seuils inclus (« after 36+0 », « after 28 », « after 24+0 »).",
+      "limitations": "NICE NG201 (2021, soins prénatals) ; organisation britannique (sage-femme, nombre de consultations) ; l'HTA relève des règles dédiées.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "37 SA",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "prenatal_visit",
+              "value": "mois_9"
+            },
+            {
+              "var": "ga_days",
+              "value": "37+0"
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "ga_weeks",
+            "op": ">=",
+            "value": 36,
+            "unit": "weeks",
+            "anchor": "Offer abdominal palpation at all appointments after 36+0 weeks"
+          },
+          "message": "À partir de 36 SA : palpation abdominale pour la présentation ; siège suspecté : échographie ; siège confirmé : discussion des options ; grossesse prolongée abordée à partir de 38 SA.",
+          "quote_refs": [
+            "NICE-NG201-2021-1.2.36",
+            "NICE-NG201-2021-1.2.37",
+            "NICE-NG201-2021-1.2.38",
+            "NICE-NG201-2021-1.3.17"
+          ]
+        },
+        {
+          "when": {
+            "var": "ga_weeks",
+            "op": ">=",
+            "value": 28,
+            "unit": "weeks",
+            "anchor": "Advise women to avoid going to sleep on their back after 28 weeks"
+          },
+          "message": "À partir de 28 SA : éviter de s'endormir sur le dos ; pas d'échographie systématique pour une grossesse unique non compliquée ; hauteur utérine (échographie si discordance) ; mouvements fœtaux ; préparation à la naissance.",
+          "quote_refs": [
+            "NICE-NG201-2021-1.3.25",
+            "NICE-NG201-2021-1.3.26",
+            "NICE-NG201-2021-1.2.33",
+            "NICE-NG201-2021-1.2.30",
+            "NICE-NG201-2021-1.2.32",
+            "NICE-NG201-2021-1.2.34",
+            "NICE-NG201-2021-1.3.15"
+          ]
+        },
+        {
+          "when": {
+            "var": "ga_weeks",
+            "op": ">=",
+            "value": 24,
+            "unit": "weeks",
+            "anchor": "after 24+0 weeks"
+          },
+          "message": "À partir de 24 SA : hauteur utérine à chaque consultation (pas plus souvent que toutes les 2 semaines) ; interroger sur les mouvements fœtaux.",
+          "quote_refs": [
+            "NICE-NG201-2021-1.2.30",
+            "NICE-NG201-2021-1.2.34"
+          ]
+        },
+        {
+          "when": {
+            "var": "ga_weeks",
+            "op": "<",
+            "value": 24,
+            "unit": "weeks",
+            "anchor": "after 24+0 weeks"
+          },
+          "message": "Avant 24 SA : échographies de datation (11+2 à 14+1 SA) et morphologique (18+0 à 20+6 SA selon NICE) ; dépistages proposés à la première consultation.",
+          "quote_refs": [
+            "NICE-NG201-2021-1.2.14",
+            "NICE-NG201-2021-1.2.15",
+            "NICE-NG201-2021-1.2.13"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "112e55ca6fbebb62e45a976c6b1d4081c70410a89cd72428b21bde873ed1352b",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 86 à 88)"
+    }
+  ]
+}

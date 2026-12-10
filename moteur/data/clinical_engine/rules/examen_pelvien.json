@@ -1,0 +1,318 @@
+{
+  "_comment": "Règles des indications de l'examen pelvien (CNGOF 2023) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "GY-EXAMEN-001",
+      "version": "1.0.0",
+      "title": "Examen pelvien selon le motif de consultation : indiqué en cas de symptôme (saignement, douleur, leucorrhées, incontinence, prolapsus, masse, infertilité, endométriose) et avant la pose d'un DIU ; pas systématique chez la femme asymptomatique (contraception hormonale, dépistage de l'ovaire), ni de toucher vaginal systématique pendant la grossesse (CNGOF 2023)",
+      "domain": "gynecologie",
+      "subdomain": "examen clinique",
+      "pathology_ids": [
+        "GY-41"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "pelvic_exam_context"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 20,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "pelvic_exam_context",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pelvic_exam_context"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Examen pelvien : expliquer, proposer des positions alternatives à la position gynécologique standard si l'examen reste de qualité, lubrifiant aqueux pour le spéculum.",
+        "quote_refs": [
+          "CNGOF-EXAMEN-PELVIEN-2023-R6",
+          "CNGOF-EXAMEN-PELVIEN-2023-R3"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-EXAMEN-PELVIEN-2023-R6",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-EXAMEN-PELVIEN-2023-R3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-EXAMEN-PELVIEN-2023-R23",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-EXAMEN-PELVIEN-2023-R24",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-EXAMEN-PELVIEN-2023-R25",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-EXAMEN-PELVIEN-2023-R22",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-EXAMEN-PELVIEN-2023-R26",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-EXAMEN-PELVIEN-2023-R15",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-EXAMEN-PELVIEN-2023-R18",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-EXAMEN-PELVIEN-2023-R17",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-EXAMEN-PELVIEN-2023-R20",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-EXAMEN-PELVIEN-2023-R13",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-EXAMEN-PELVIEN-2023-R14",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-EXAMEN-PELVIEN-2023-R34",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-EXAMEN-PELVIEN-2023-R35",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-EXAMEN-PELVIEN-2023-R36",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-EXAMEN-PELVIEN-2023-R37",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-EXAMEN-PELVIEN-2023-R38",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-EXAMEN-PELVIEN-2023-R39",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-EXAMEN-PELVIEN-2023-R40",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-EXAMEN-PELVIEN-2023-R27",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-EXAMEN-PELVIEN-2023-R28",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-EXAMEN-PELVIEN-2023-R29",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-EXAMEN-PELVIEN-2023-R31",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-EXAMEN-PELVIEN-2023-R32",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-EXAMEN-PELVIEN-2023-R33",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Motif saisi par le médecin.",
+      "limitations": "RPC CNGOF 2023 (examen pelvien) ; consentement de la patiente à l'examen.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "contraception",
+          "observations": [
+            {
+              "var": "pelvic_exam_context",
+              "value": "contraception_hormonale"
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "pelvic_exam_context",
+            "op": "in",
+            "values": [
+              "suivi_asymptomatique"
+            ]
+          },
+          "message": "Suivi asymptomatique : spéculum pour le dépistage du cancer du col (25 à 65 ans, tous les 3 à 5 ans selon l'âge ; auto-prélèvement HPV si hors dépistage) ; pas de toucher vaginal systématique pour l'ovaire ni d'échographie de dépistage ; IST par auto-prélèvement vaginal ou prélèvement sous spéculum ; examen des seins régulier après 40 ans.",
+          "quote_refs": [
+            "CNGOF-EXAMEN-PELVIEN-2023-R23",
+            "CNGOF-EXAMEN-PELVIEN-2023-R24",
+            "CNGOF-EXAMEN-PELVIEN-2023-R25",
+            "CNGOF-EXAMEN-PELVIEN-2023-R22",
+            "CNGOF-EXAMEN-PELVIEN-2023-R26"
+          ]
+        },
+        {
+          "when": {
+            "var": "pelvic_exam_context",
+            "op": "in",
+            "values": [
+              "contraception_hormonale"
+            ]
+          },
+          "message": "Contraception hormonale chez une femme asymptomatique : pas d'examen pelvien systématique pour l'initier ou pour le suivi.",
+          "quote_refs": [
+            "CNGOF-EXAMEN-PELVIEN-2023-R15",
+            "CNGOF-EXAMEN-PELVIEN-2023-R18"
+          ]
+        },
+        {
+          "when": {
+            "var": "pelvic_exam_context",
+            "op": "in",
+            "values": [
+              "pose_diu"
+            ]
+          },
+          "message": "Pose de DIU : spéculum et toucher vaginal préalables ; vérification des fils lors du suivi.",
+          "quote_refs": [
+            "CNGOF-EXAMEN-PELVIEN-2023-R17",
+            "CNGOF-EXAMEN-PELVIEN-2023-R20"
+          ]
+        },
+        {
+          "when": {
+            "var": "pelvic_exam_context",
+            "op": "in",
+            "values": [
+              "urgence_saignement_douleur",
+              "leucorrhees_symptomes_vulvaires",
+              "incontinence_prolapsus",
+              "douleur_pelvienne_chronique",
+              "suspicion_endometriose",
+              "bilan_infertilite",
+              "masse_pelvienne",
+              "saignements_chroniques"
+            ]
+          },
+          "message": "Motif symptomatique : examen pelvien recommandé (inspection, spéculum, toucher vaginal selon le motif) pour orienter le diagnostic et les examens.",
+          "quote_refs": [
+            "CNGOF-EXAMEN-PELVIEN-2023-R13",
+            "CNGOF-EXAMEN-PELVIEN-2023-R14",
+            "CNGOF-EXAMEN-PELVIEN-2023-R34",
+            "CNGOF-EXAMEN-PELVIEN-2023-R35",
+            "CNGOF-EXAMEN-PELVIEN-2023-R36",
+            "CNGOF-EXAMEN-PELVIEN-2023-R37",
+            "CNGOF-EXAMEN-PELVIEN-2023-R38",
+            "CNGOF-EXAMEN-PELVIEN-2023-R39",
+            "CNGOF-EXAMEN-PELVIEN-2023-R40"
+          ]
+        },
+        {
+          "when": {
+            "var": "pelvic_exam_context",
+            "op": "in",
+            "values": [
+              "grossesse_suivi"
+            ]
+          },
+          "message": "Grossesse asymptomatique sans facteur de risque d'accouchement prématuré : pas de toucher vaginal systématique ni de mesure systématique du col à l'échographie endovaginale.",
+          "quote_refs": [
+            "CNGOF-EXAMEN-PELVIEN-2023-R27",
+            "CNGOF-EXAMEN-PELVIEN-2023-R28"
+          ]
+        },
+        {
+          "when": {
+            "var": "pelvic_exam_context",
+            "op": "in",
+            "values": [
+              "grossesse_t1_saignement_douleur"
+            ]
+          },
+          "message": "Saignement ou douleur au premier trimestre : examen au spéculum ; toucher vaginal si échographie non contributive ou impossible.",
+          "quote_refs": [
+            "CNGOF-EXAMEN-PELVIEN-2023-R29"
+          ]
+        },
+        {
+          "when": {
+            "var": "pelvic_exam_context",
+            "op": "in",
+            "values": [
+              "grossesse_t2t3_douleur"
+            ]
+          },
+          "message": "Douleur abdominopelvienne aux 2e-3e trimestres : examen pelvien pour éliminer un accouchement imminent.",
+          "quote_refs": [
+            "CNGOF-EXAMEN-PELVIEN-2023-R31"
+          ]
+        },
+        {
+          "when": {
+            "var": "pelvic_exam_context",
+            "op": "in",
+            "values": [
+              "grossesse_perte_liquide"
+            ]
+          },
+          "message": "Perte de liquide aux 2e-3e trimestres : examen au spéculum ; pas de toucher vaginal systématique.",
+          "quote_refs": [
+            "CNGOF-EXAMEN-PELVIEN-2023-R32"
+          ]
+        },
+        {
+          "when": {
+            "var": "pelvic_exam_context",
+            "op": "in",
+            "values": [
+              "post_partum_6_8_semaines"
+            ]
+          },
+          "message": "Consultation à 6-8 semaines du post-partum, asymptomatique : pas d'examen pelvien systématique dans le seul but de réduire les troubles pelvi-périnéaux.",
+          "quote_refs": [
+            "CNGOF-EXAMEN-PELVIEN-2023-R33"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "2a1f04a54418e811053877fc90b5376eadf7666eeee487785cb1427106c01317",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 65 à 68 et leurs posologies)"
+    }
+  ]
+}

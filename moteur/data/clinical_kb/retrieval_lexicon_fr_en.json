@@ -1,0 +1,2759 @@
+{
+ "_note": "Lexique de RECHERCHE français -> anglais (et sigles). Il sert uniquement à retrouver les passages anglais à partir d'une question en français ; il n'entre jamais dans le texte d'une réponse (les réponses citent les recommandations telles que publiées et passent le contrôle d'ancrage). Clés en minuscules sans accents ; une clé de plusieurs mots est cherchée telle quelle dans la question repliée.",
+ "aspirine": [
+  "aspirin",
+  "asa",
+  "aspirine"
+ ],
+ "preeclampsie": [
+  "pre-eclampsia",
+  "preeclampsia"
+ ],
+ "pre eclampsie": [
+  "pre-eclampsia",
+  "preeclampsia"
+ ],
+ "eclampsie": [
+  "eclampsia"
+ ],
+ "prevenir": [
+  "prevent",
+  "prevention"
+ ],
+ "prevention": [
+  "prevention",
+  "prevent",
+  "prophylaxis"
+ ],
+ "grossesse": [
+  "pregnancy",
+  "pregnant"
+ ],
+ "enceinte": [
+  "pregnant",
+  "pregnancy",
+  "grossesse"
+ ],
+ "preconception": [
+  "preconception",
+  "planning pregnancy"
+ ],
+ "preconceptionnel": [
+  "preconception"
+ ],
+ "accouchement": [
+  "birth",
+  "delivery",
+  "labour"
+ ],
+ "cesarienne": [
+  "caesarean birth",
+  "caesarean",
+  "cesarean"
+ ],
+ "voie basse": [
+  "vaginal delivery",
+  "vaginal birth"
+ ],
+ "post-partum": [
+  "postpartum",
+  "post-partum"
+ ],
+ "post partum": [
+  "postpartum",
+  "post-partum"
+ ],
+ "allaitement": [
+  "breastfeeding",
+  "lactation",
+  "lactating",
+  "allaitent",
+  "allaiter"
+ ],
+ "thyroide": [
+  "thyroid"
+ ],
+ "thyroidien": [
+  "thyroid"
+ ],
+ "hypothyroidie": [
+  "hypothyroidism"
+ ],
+ "hypothyroidie infraclinique": [
+  "subclinical hypothyroidism"
+ ],
+ "hyperthyroidie": [
+  "hyperthyroidism",
+  "thyrotoxicosis"
+ ],
+ "hypothyroxinemie": [
+  "hypothyroxinemia"
+ ],
+ "basedow": [
+  "graves"
+ ],
+ "levothyroxine": [
+  "levothyroxine",
+  "lt4"
+ ],
+ "antithyroidiens": [
+  "atd",
+  "methimazole",
+  "propylthiouracil",
+  "mmi",
+  "ptu"
+ ],
+ "iode": [
+  "iodine"
+ ],
+ "anticorps": [
+  "antibodies",
+  "tpoab",
+  "tgab",
+  "trab"
+ ],
+ "tsh": [
+  "tsh"
+ ],
+ "menopause": [
+  "menopause",
+  "menopausal",
+  "postmenopausal"
+ ],
+ "bouffees de chaleur": [
+  "vasomotor",
+  "hot flushes",
+  "vms"
+ ],
+ "bouffees": [
+  "vasomotor",
+  "hot flushes",
+  "vms"
+ ],
+ "traitement hormonal": [
+  "hrt",
+  "mht",
+  "hormone therapy",
+  "hormone replacement therapy",
+  "ht"
+ ],
+ "thm": [
+  "hrt",
+  "mht"
+ ],
+ "osteoporose": [
+  "osteoporosis",
+  "fracture",
+  "bone"
+ ],
+ "testosterone": [
+  "testosterone"
+ ],
+ "libido": [
+  "sexual desire",
+  "hsdd",
+  "low sexual desire"
+ ],
+ "desir sexuel": [
+  "sexual desire",
+  "hsdd"
+ ],
+ "secheresse vaginale": [
+  "vaginal dryness",
+  "genitourinary",
+  "gsm"
+ ],
+ "atrophie vaginale": [
+  "vulvovaginal atrophy",
+  "genitourinary",
+  "gsm"
+ ],
+ "syndrome genito-urinaire": [
+  "genitourinary",
+  "gsm"
+ ],
+ "estrogene": [
+  "estrogen",
+  "oestrogen",
+  "estradiol"
+ ],
+ "oestrogene": [
+  "estrogen",
+  "oestrogen",
+  "estradiol"
+ ],
+ "progestatif": [
+  "progestogen",
+  "progesterone",
+  "progestin"
+ ],
+ "progesterone": [
+  "progesterone"
+ ],
+ "fezolinetant": [
+  "fezolinetant"
+ ],
+ "elinzanetant": [
+  "elinzanetant"
+ ],
+ "tcc": [
+  "cbt",
+  "cognitive behavioural therapy",
+  "cognitive behavioral therapy"
+ ],
+ "therapie cognitive": [
+  "cbt",
+  "cognitive behavioural therapy"
+ ],
+ "demence": [
+  "dementia"
+ ],
+ "insuffisance ovarienne prematuree": [
+  "premature ovarian insufficiency",
+  "poi"
+ ],
+ "iop": [
+  "poi",
+  "premature ovarian insufficiency"
+ ],
+ "menopause precoce": [
+  "early menopause"
+ ],
+ "cancer du sein": [
+  "breast cancer"
+ ],
+ "sein": [
+  "breast"
+ ],
+ "endometre": [
+  "endometrial",
+  "endometrium"
+ ],
+ "cancer de l'endometre": [
+  "endometrial carcinoma",
+  "endometrial cancer"
+ ],
+ "col": [
+  "cervical",
+  "cervix"
+ ],
+ "cancer du col": [
+  "cervical cancer",
+  "col"
+ ],
+ "ovaire": [
+  "ovarian",
+  "ovary"
+ ],
+ "ovarien": [
+  "ovarian"
+ ],
+ "sopk": [
+  "pcos",
+  "polycystic ovary syndrome"
+ ],
+ "fiv": [
+  "ivf",
+  "in vitro fertilisation"
+ ],
+ "icsi": [
+  "icsi"
+ ],
+ "pma": [
+  "art",
+  "assisted reproduction",
+  "ivf"
+ ],
+ "amp": [
+  "art",
+  "assisted reproduction",
+  "ivf"
+ ],
+ "stimulation ovarienne": [
+  "ovarian stimulation"
+ ],
+ "stimulation": [
+  "stimulation"
+ ],
+ "declenchement": [
+  "trigger",
+  "triggering",
+  "final oocyte maturation"
+ ],
+ "embryon": [
+  "embryo"
+ ],
+ "embryons": [
+  "embryos",
+  "embryo"
+ ],
+ "transfert": [
+  "transfer"
+ ],
+ "transfert d'un seul embryon": [
+  "single embryo transfer"
+ ],
+ "ovocyte": [
+  "oocyte",
+  "egg"
+ ],
+ "ovocytes": [
+  "oocytes",
+  "oocyte"
+ ],
+ "sperme": [
+  "sperm",
+  "semen"
+ ],
+ "spermatozoides": [
+  "sperm",
+  "spermatozoa"
+ ],
+ "spermogramme": [
+  "semen analysis",
+  "sperm"
+ ],
+ "infertilite": [
+  "infertility",
+  "fertility problems"
+ ],
+ "fertilite": [
+  "fertility"
+ ],
+ "reserve ovarienne": [
+  "ovarian reserve",
+  "amh",
+  "afc"
+ ],
+ "amh": [
+  "amh",
+  "anti-mullerian hormone"
+ ],
+ "fausse couche": [
+  "miscarriage"
+ ],
+ "fausses couches": [
+  "miscarriage",
+  "recurrent pregnancy loss"
+ ],
+ "insemination": [
+  "insemination",
+  "iui"
+ ],
+ "don d'ovocytes": [
+  "oocyte donation",
+  "donor eggs"
+ ],
+ "laboratoire": [
+  "laboratory",
+  "lab"
+ ],
+ "cryoconservation": [
+  "cryopreservation",
+  "vitrification"
+ ],
+ "congelation": [
+  "cryopreservation",
+  "vitrification",
+  "freezing"
+ ],
+ "vitrification": [
+  "vitrification"
+ ],
+ "jumeaux": [
+  "twin",
+  "twins"
+ ],
+ "gemellaire": [
+  "twin",
+  "twins"
+ ],
+ "chorionicite": [
+  "chorionicity"
+ ],
+ "monochoriale": [
+  "monochorionic"
+ ],
+ "transfusion foeto-foetale": [
+  "twin-twin transfusion",
+  "ttts"
+ ],
+ "echographie": [
+  "ultrasound",
+  "scan",
+  "sonography",
+  "ultrasound scanning"
+ ],
+ "echographie morphologique": [
+  "anomaly scan",
+  "20 + 2",
+  "planes"
+ ],
+ "trimestre": [
+  "trimester"
+ ],
+ "premier trimestre": [
+  "first trimester"
+ ],
+ "hypertension": [
+  "hypertension",
+  "hypertensive"
+ ],
+ "hta": [
+  "hypertension",
+  "hypertensive"
+ ],
+ "tension arterielle": [
+  "blood pressure",
+  "bp"
+ ],
+ "pression arterielle": [
+  "blood pressure",
+  "bp"
+ ],
+ "hellp": [
+  "hellp"
+ ],
+ "anticoagulation": [
+  "anticoagulation",
+  "anticoagulant"
+ ],
+ "anticoagulant": [
+  "anticoagulant",
+  "anticoagulation"
+ ],
+ "hbpm": [
+  "lmwh",
+  "low-molecular-weight heparin",
+  "heparin"
+ ],
+ "heparine": [
+  "heparin",
+  "lmwh"
+ ],
+ "enoxaparine": [
+  "enoxaparin",
+  "lmwh"
+ ],
+ "avk": [
+  "vka",
+  "vitamin k antagonist"
+ ],
+ "aod": [
+  "doac",
+  "direct oral anticoagulants"
+ ],
+ "thrombose": [
+  "thrombosis",
+  "vte",
+  "thromboembolism"
+ ],
+ "mtev": [
+  "vte",
+  "venous thromboembolism"
+ ],
+ "embolie pulmonaire": [
+  "pulmonary embolism",
+  "pe"
+ ],
+ "thromboprophylaxie": [
+  "thromboprophylaxis",
+  "prophylactic",
+  "lmwh"
+ ],
+ "thrombophilie": [
+  "thrombophilia"
+ ],
+ "antithrombine": [
+  "antithrombin"
+ ],
+ "facteur v leiden": [
+  "factor v leiden"
+ ],
+ "prothrombine": [
+  "prothrombin"
+ ],
+ "antiphospholipides": [
+  "antiphospholipid"
+ ],
+ "valve mecanique": [
+  "mechanical valve",
+  "mhv",
+  "mechanical heart valve"
+ ],
+ "valvulopathie": [
+  "valve disease",
+  "valvular"
+ ],
+ "cardiopathie": [
+  "heart disease",
+  "cvd",
+  "cardiac"
+ ],
+ "cardiopathie congenitale": [
+  "congenital heart disease",
+  "chd"
+ ],
+ "cardiomyopathie": [
+  "cardiomyopathy"
+ ],
+ "cardiomyopathie du peripartum": [
+  "peripartum cardiomyopathy",
+  "ppcm"
+ ],
+ "insuffisance cardiaque": [
+  "heart failure"
+ ],
+ "aorte": [
+  "aortic",
+  "aorta"
+ ],
+ "marfan": [
+  "marfan"
+ ],
+ "arythmie": [
+  "arrhythmia",
+  "arrhythmias"
+ ],
+ "tachycardie": [
+  "tachycardia"
+ ],
+ "qt long": [
+  "lqts",
+  "long qt"
+ ],
+ "statine": [
+  "statin",
+  "statins"
+ ],
+ "statines": [
+  "statins",
+  "statin"
+ ],
+ "syndrome coronarien": [
+  "acs",
+  "acute coronary syndrome"
+ ],
+ "hypertension pulmonaire": [
+  "pulmonary hypertension",
+  "pah"
+ ],
+ "diabete": [
+  "diabetes",
+  "diabetic"
+ ],
+ "diabete gestationnel": [
+  "gestational diabetes",
+  "gdm"
+ ],
+ "insuline": [
+  "insulin"
+ ],
+ "glycemie": [
+  "glucose",
+  "glycaemic",
+  "glycemia",
+  "hba1c"
+ ],
+ "hemoglobine glyquee": [
+  "hba1c"
+ ],
+ "metformine": [
+  "metformin"
+ ],
+ "dose": [
+  "dose",
+  "dosing",
+  "mg",
+  "daily"
+ ],
+ "posologie": [
+  "dose",
+  "dosing",
+  "mg",
+  "daily"
+ ],
+ "seuil": [
+  "threshold",
+  "cut-off",
+  "reference interval",
+  "cutoff",
+  "cutoffs"
+ ],
+ "cible": [
+  "target"
+ ],
+ "depistage": [
+  "screening",
+  "screen"
+ ],
+ "diagnostic": [
+  "diagnosis",
+  "diagnose"
+ ],
+ "surveillance": [
+  "monitoring",
+  "follow-up",
+  "surveillance"
+ ],
+ "suivi": [
+  "follow-up",
+  "monitoring"
+ ],
+ "chirurgie": [
+  "surgery",
+  "surgical",
+  "chirurgicale",
+  "intervention chirurgicale"
+ ],
+ "hysterectomie": [
+  "hysterectomy"
+ ],
+ "annexectomie": [
+  "salpingo-oophorectomy",
+  "bso"
+ ],
+ "ganglion sentinelle": [
+  "sentinel lymph node",
+  "sln"
+ ],
+ "curage": [
+  "lymphadenectomy"
+ ],
+ "radiotherapie": [
+  "radiotherapy",
+  "ebrt"
+ ],
+ "curietherapie": [
+  "brachytherapy"
+ ],
+ "chimiotherapie": [
+  "chemotherapy"
+ ],
+ "immunotherapie": [
+  "immune checkpoint inhibitor",
+  "ici",
+  "immunotherapy"
+ ],
+ "recidive": [
+  "recurrence",
+  "recurrent",
+  "relapse"
+ ],
+ "groupe de risque": [
+  "risk group"
+ ],
+ "risque": [
+  "risk"
+ ],
+ "classification moleculaire": [
+  "molecular classification",
+  "polemut",
+  "mmrd",
+  "nsmp",
+  "p53abn"
+ ],
+ "lynch": [
+  "lynch"
+ ],
+ "preservation de la fertilite": [
+  "fertility preservation",
+  "fertility-sparing"
+ ],
+ "contraception": [
+  "contraception",
+  "contraceptive"
+ ],
+ "sterilet": [
+  "iud",
+  "intrauterine device"
+ ],
+ "diu": [
+  "iud",
+  "intrauterine device",
+  "intra-utérine",
+  "intra-utérin",
+  "dispositif intra-utérin"
+ ],
+ "implant": [
+  "implant"
+ ],
+ "pilule": [
+  "oral contraceptive",
+  "coc",
+  "pill"
+ ],
+ "contraception d'urgence": [
+  "emergency contraception"
+ ],
+ "conisation": [
+  "conization",
+  "cone"
+ ],
+ "hpv": [
+  "hpv"
+ ],
+ "frottis": [
+  "cytology",
+  "screening"
+ ],
+ "vaccination": [
+  "vaccination",
+  "vaccine"
+ ],
+ "calcium": [
+  "calcium"
+ ],
+ "vitamine d": [
+  "vitamin d"
+ ],
+ "acide folique": [
+  "folic acid",
+  "folate"
+ ],
+ "tabac": [
+  "smoking",
+  "tobacco"
+ ],
+ "alcool": [
+  "alcohol"
+ ],
+ "obesite": [
+  "obesity",
+  "bmi"
+ ],
+ "poids": [
+  "weight",
+  "bmi"
+ ],
+ "age": [
+  "age"
+ ],
+ "preventive": [
+  "prophylactic",
+  "prevention",
+  "prophylaxis"
+ ],
+ "preventif": [
+  "prophylactic",
+  "prevention",
+  "prophylaxis"
+ ],
+ "prophylactique": [
+  "prophylactic",
+  "prophylaxis"
+ ],
+ "curative": [
+  "therapeutic",
+  "treatment"
+ ],
+ "curatif": [
+  "therapeutic",
+  "treatment"
+ ],
+ "therapeutique": [
+  "therapeutic",
+  "treatment"
+ ],
+ "traitement": [
+  "treatment",
+  "therapy",
+  "treated",
+  "management"
+ ],
+ "recommande": [
+  "recommended"
+ ],
+ "contre-indique": [
+  "contraindicated",
+  "not recommended"
+ ],
+ "contre indication": [
+  "contraindication",
+  "contraindicated"
+ ],
+ "semaines": [
+  "weeks"
+ ],
+ "sa": [
+  "weeks",
+  "gestation"
+ ],
+ "terme": [
+  "gestation",
+  "weeks"
+ ],
+ "nouveau-ne": [
+  "baby",
+  "newborn"
+ ],
+ "foetus": [
+  "fetal",
+  "foetal",
+  "fetus"
+ ],
+ "foetal": [
+  "fetal",
+  "foetal",
+  "baby"
+ ],
+ "neonatal": [
+  "neonatal"
+ ],
+ "mortalite": [
+  "mortality"
+ ],
+ "enfant": [
+  "child",
+  "infant"
+ ],
+ "femme": [
+  "women",
+  "woman"
+ ],
+ "femmes": [
+  "women"
+ ],
+ "risque eleve": [
+  "high risk"
+ ],
+ "facteurs de risque": [
+  "risk factors"
+ ],
+ "definition": [
+  "definition",
+  "defined"
+ ],
+ "classification": [
+  "classification",
+  "class"
+ ],
+ "anormal": [
+  "abnormal"
+ ],
+ "anormale": [
+  "abnormal"
+ ],
+ "normal": [
+  "normal"
+ ],
+ "exploration": [
+  "investigation",
+  "assessment",
+  "evaluation"
+ ],
+ "tubaire": [
+  "tubal"
+ ],
+ "trompes": [
+  "tubal",
+  "fallopian tube"
+ ],
+ "hysterosalpingographie": [
+  "hysterosalpingogram",
+  "hsg",
+  "hysterosalpingo"
+ ],
+ "identification": [
+  "identification",
+  "identity"
+ ],
+ "gametes": [
+  "gametes",
+  "reproductive cells",
+  "oocytes",
+  "sperm"
+ ],
+ "regles": [
+  "rules"
+ ],
+ "ponction": [
+  "oocyte retrieval",
+  "retrieval",
+  "pick-up"
+ ],
+ "ponction ovocytaire": [
+  "oocyte retrieval"
+ ],
+ "azoospermie": [
+  "azoospermia"
+ ],
+ "jour": [
+  "day"
+ ],
+ "objectif": [
+  "target",
+  "obtain"
+ ],
+ "diabetique": [
+  "diabetes",
+  "diabetic",
+  "diabete"
+ ],
+ "diabetiques": [
+  "diabetes",
+  "diabetic",
+  "diabete"
+ ],
+ "type 1": [
+  "type 1"
+ ],
+ "frequence": [
+  "frequency",
+  "every"
+ ],
+ "syndrome transfuseur-transfuse": [
+  "ttts",
+  "twin-twin transfusion syndrome"
+ ],
+ "transfuseur": [
+  "ttts",
+  "twin-twin transfusion"
+ ],
+ "monochoriaux": [
+  "monochorionic"
+ ],
+ "dichoriale": [
+  "dichorionic"
+ ],
+ "magistrales": [
+  "compounded"
+ ],
+ "magistral": [
+  "compounded"
+ ],
+ "bioidentiques": [
+  "bioidentical",
+  "cbht"
+ ],
+ "bioidentique": [
+  "bioidentical",
+  "cbht"
+ ],
+ "hormones": [
+  "hormone",
+  "hormones"
+ ],
+ "intervalle de reference": [
+  "reference interval"
+ ],
+ "intervalle": [
+  "interval"
+ ],
+ "plan": [
+  "plane"
+ ],
+ "plans": [
+  "planes",
+  "plane"
+ ],
+ "obtenir": [
+  "achieved",
+  "obtain"
+ ],
+ "vaginal": [
+  "vaginal"
+ ],
+ "vaginaux": [
+  "vaginal"
+ ],
+ "vaginale": [
+  "vaginal"
+ ],
+ "symptomes": [
+  "symptoms"
+ ],
+ "symptome": [
+  "symptom",
+  "symptoms"
+ ],
+ "genito-urinaire": [
+  "genitourinary",
+  "gsm"
+ ],
+ "genito-urinaires": [
+  "genitourinary",
+  "gsm"
+ ],
+ "marqueurs": [
+  "markers",
+  "predictors",
+  "amh",
+  "afc"
+ ],
+ "predire": [
+  "predict",
+  "predicting",
+  "prediction"
+ ],
+ "reponse": [
+  "response"
+ ],
+ "oestrogenes": [
+  "estrogen",
+  "oestrogen",
+  "estradiol"
+ ],
+ "estrogenes": [
+  "estrogen",
+  "oestrogen"
+ ],
+ "autorise": [
+  "recommended",
+  "not recommended"
+ ],
+ "autorises": [
+  "recommended",
+  "not recommended"
+ ],
+ "prise de poids": [
+  "weight gain"
+ ],
+ "sport": [
+  "exercise",
+  "physical activity"
+ ],
+ "activite physique": [
+  "physical activity",
+  "exercise"
+ ],
+ "depister": [
+  "screen",
+  "screening",
+  "detect",
+  "detection",
+  "depistage"
+ ],
+ "echographies": [
+  "ultrasound",
+  "scan",
+  "scanned",
+  "scans",
+  "scanning"
+ ],
+ "echographique": [
+  "ultrasound",
+  "scan"
+ ],
+ "controle": [
+  "follow-up",
+  "monitoring",
+  "scan"
+ ],
+ "endometriose": [
+  "endometriosis"
+ ],
+ "endometriome": [
+  "endometrioma",
+  "ovarian endometrioma"
+ ],
+ "adenomyose": [
+  "adenomyosis"
+ ],
+ "menorragies": [
+  "heavy menstrual bleeding",
+  "hmb"
+ ],
+ "menorragie": [
+  "heavy menstrual bleeding",
+  "hmb"
+ ],
+ "saignements": [
+  "bleeding"
+ ],
+ "regles abondantes": [
+  "heavy menstrual bleeding",
+  "hmb"
+ ],
+ "fibrome": [
+  "fibroids",
+  "fibroid"
+ ],
+ "fibromes": [
+  "fibroids"
+ ],
+ "myomes": [
+  "fibroids"
+ ],
+ "hysteroscopie": [
+  "hysteroscopy"
+ ],
+ "embolisation": [
+  "embolisation",
+  "embolization",
+  "uae"
+ ],
+ "diu au levonorgestrel": [
+  "lng-ius",
+  "levonorgestrel-releasing intrauterine system"
+ ],
+ "levonorgestrel": [
+  "levonorgestrel",
+  "lng-ius"
+ ],
+ "pose": [
+  "fitting",
+  "insertion"
+ ],
+ "examen clinique": [
+  "physical examination",
+  "examination"
+ ],
+ "examen": [
+  "examination"
+ ],
+ "echographie endovaginale": [
+  "transvaginal ultrasound",
+  "transvaginal"
+ ],
+ "endovaginale": [
+  "transvaginal"
+ ],
+ "incontinence": [
+  "incontinence"
+ ],
+ "incontinence urinaire": [
+  "urinary incontinence"
+ ],
+ "effort": [
+  "stress"
+ ],
+ "urgenturie": [
+  "urgency",
+  "overactive bladder"
+ ],
+ "vessie hyperactive": [
+  "overactive bladder",
+  "oab"
+ ],
+ "plancher pelvien": [
+  "pelvic floor"
+ ],
+ "reeducation": [
+  "training",
+  "rehabilitation"
+ ],
+ "reeducation perineale": [
+  "pelvic floor muscle training"
+ ],
+ "perinee": [
+  "perineal",
+  "perineum"
+ ],
+ "perineal": [
+  "perineal"
+ ],
+ "prolapsus": [
+  "prolapse",
+  "pelvic organ prolapse"
+ ],
+ "pessaire": [
+  "pessary"
+ ],
+ "bandelette": [
+  "mesh",
+  "sling",
+  "tape"
+ ],
+ "prothese": [
+  "mesh"
+ ],
+ "grossesse extra-uterine": [
+  "ectopic pregnancy"
+ ],
+ "geu": [
+  "ectopic pregnancy"
+ ],
+ "extra-uterine": [
+  "ectopic"
+ ],
+ "methotrexate": [
+  "methotrexate"
+ ],
+ "coelioscopie": [
+  "laparoscopy"
+ ],
+ "salpingectomie": [
+  "salpingectomy"
+ ],
+ "mifepristone": [
+  "mifepristone"
+ ],
+ "misoprostol": [
+  "misoprostol"
+ ],
+ "aspiration": [
+  "vacuum aspiration",
+  "surgical management"
+ ],
+ "hcg": [
+  "hcg",
+  "human chorionic gonadotrophin"
+ ],
+ "anti-d": [
+  "anti-d",
+  "rhd"
+ ],
+ "rhesus": [
+  "rhd",
+  "rhesus"
+ ],
+ "immunoglobuline": [
+  "immunoglobulin"
+ ],
+ "rupture prematuree des membranes": [
+  "p-prom",
+  "prelabour rupture of membranes",
+  "pprom"
+ ],
+ "rpm": [
+  "p-prom",
+  "prelabour rupture of membranes"
+ ],
+ "rupture des membranes": [
+  "rupture of membranes"
+ ],
+ "accouchement premature": [
+  "preterm birth",
+  "preterm labour"
+ ],
+ "menace d'accouchement premature": [
+  "preterm labour",
+  "threatened preterm labour"
+ ],
+ "prematurite": [
+  "preterm"
+ ],
+ "premature": [
+  "preterm"
+ ],
+ "tocolyse": [
+  "tocolysis",
+  "tocolytic"
+ ],
+ "corticotherapie": [
+  "corticosteroids",
+  "corticosteroid"
+ ],
+ "corticoides": [
+  "corticosteroids"
+ ],
+ "sulfate de magnesium": [
+  "magnesium sulfate"
+ ],
+ "neuroprotection": [
+  "neuroprotection"
+ ],
+ "cerclage": [
+  "cerclage",
+  "cervical cerclage"
+ ],
+ "erythromycine": [
+  "erythromycin"
+ ],
+ "antibiotique": [
+  "antibiotic",
+  "antibiotics"
+ ],
+ "antibiotiques": [
+  "antibiotics",
+  "antibiotic"
+ ],
+ "antibioprophylaxie": [
+  "prophylactic antibiotics",
+  "antibiotic prophylaxis"
+ ],
+ "travail": [
+  "labour",
+  "labor"
+ ],
+ "delivrance": [
+  "third stage",
+  "placenta"
+ ],
+ "delivrance dirigee": [
+  "active management of the third stage",
+  "active third stage",
+  "uterotonic"
+ ],
+ "uterotonique": [
+  "uterotonic",
+  "uterotonics"
+ ],
+ "ocytocine": [
+  "oxytocin"
+ ],
+ "carbetocine": [
+  "carbetocin"
+ ],
+ "hemorragie du post-partum": [
+  "postpartum haemorrhage",
+  "pph"
+ ],
+ "hpp": [
+  "postpartum haemorrhage",
+  "pph"
+ ],
+ "hemorragie": [
+  "haemorrhage",
+  "hemorrhage",
+  "bleeding"
+ ],
+ "atonie uterine": [
+  "uterine atony",
+  "atony"
+ ],
+ "peridurale": [
+  "epidural",
+  "regional analgesia"
+ ],
+ "analgesie": [
+  "analgesia",
+  "pain relief"
+ ],
+ "anesthesie": [
+  "anaesthesia",
+  "anesthesia"
+ ],
+ "declenchement du travail": [
+  "induction of labour",
+  "inducing labour"
+ ],
+ "declencher": [
+  "induction",
+  "induce"
+ ],
+ "depassement de terme": [
+  "prolonged pregnancy",
+  "41+0 weeks",
+  "beyond 41"
+ ],
+ "rythme cardiaque foetal": [
+  "fetal heart rate",
+  "fhr"
+ ],
+ "rcf": [
+  "fetal heart rate",
+  "cardiotocography",
+  "ctg"
+ ],
+ "enregistrement continu": [
+  "continuous ctg",
+  "continuous cardiotocography",
+  "continuous monitoring"
+ ],
+ "monitoring": [
+  "monitoring",
+  "cardiotocography",
+  "ctg"
+ ],
+ "cardiotocographie": [
+  "cardiotocography",
+  "ctg"
+ ],
+ "auscultation intermittente": [
+  "intermittent auscultation"
+ ],
+ "ph au scalp": [
+  "fetal blood sampling"
+ ],
+ "cesariennes": [
+  "caesarean birth",
+  "caesarean"
+ ],
+ "cicatrice uterine": [
+  "previous caesarean",
+  "uterine scar"
+ ],
+ "avac": [
+  "vaginal birth after caesarean",
+  "vbac"
+ ],
+ "suivi de grossesse": [
+  "antenatal care"
+ ],
+ "consultation prenatale": [
+  "antenatal appointment",
+  "antenatal care"
+ ],
+ "prenatal": [
+  "antenatal"
+ ],
+ "prenatale": [
+  "antenatal"
+ ],
+ "anemie": [
+  "anaemia",
+  "anemia"
+ ],
+ "vitamine": [
+  "vitamin"
+ ],
+ "nausees": [
+  "nausea",
+  "vomiting"
+ ],
+ "vomissements": [
+  "vomiting"
+ ],
+ "brulures d'estomac": [
+  "heartburn"
+ ],
+ "constipation": [
+  "constipation"
+ ],
+ "lombalgies": [
+  "back pain"
+ ],
+ "sante mentale": [
+  "mental health"
+ ],
+ "depression": [
+  "depression"
+ ],
+ "anxiete": [
+  "anxiety"
+ ],
+ "psychiatrique": [
+  "mental health",
+  "mental health problem"
+ ],
+ "trouble psychiatrique": [
+  "mental health problem"
+ ],
+ "psychose": [
+  "psychosis"
+ ],
+ "bipolaire": [
+  "bipolar"
+ ],
+ "antidepresseur": [
+  "antidepressant"
+ ],
+ "valproate": [
+  "valproate"
+ ],
+ "lithium": [
+  "lithium"
+ ],
+ "suites de couches": [
+  "postnatal care",
+  "postnatal"
+ ],
+ "post-natal": [
+  "postnatal"
+ ],
+ "postnatal": [
+  "postnatal"
+ ],
+ "bebe": [
+  "baby"
+ ],
+ "allaiter": [
+  "breastfeeding",
+  "breastfeed"
+ ],
+ "foetale": [
+  "fetal",
+  "foetal",
+  "baby"
+ ],
+ "avant terme": [
+  "preterm",
+  "p-prom"
+ ],
+ "femme enceinte": [
+  "pregnant women",
+  "pregnancy",
+  "grossesse"
+ ],
+ "procidence": [
+  "cord prolapse",
+  "prolapse"
+ ],
+ "procidence du cordon": [
+  "cord prolapse",
+  "umbilical cord prolapse"
+ ],
+ "cordon": [
+  "cord",
+  "umbilical cord"
+ ],
+ "varicelle": [
+  "chickenpox",
+  "varicella"
+ ],
+ "zona": [
+  "shingles",
+  "herpes zoster"
+ ],
+ "dechirure": [
+  "tear",
+  "tears"
+ ],
+ "dechirures": [
+  "tears",
+  "tear"
+ ],
+ "sphincter": [
+  "sphincter"
+ ],
+ "sphincter anal": [
+  "anal sphincter",
+  "oasis"
+ ],
+ "lesions obstetricales du perinee": [
+  "oasis",
+  "obstetric anal sphincter injury"
+ ],
+ "oasis": [
+  "oasis",
+  "obstetric anal sphincter injury"
+ ],
+ "mutilation": [
+  "fgm",
+  "female genital mutilation"
+ ],
+ "mutilations": [
+  "fgm",
+  "female genital mutilation"
+ ],
+ "mutilations sexuelles": [
+  "fgm",
+  "female genital mutilation"
+ ],
+ "excision": [
+  "fgm",
+  "female genital mutilation"
+ ],
+ "msf": [
+  "fgm"
+ ],
+ "desinfibulation": [
+  "de-infibulation",
+  "deinfibulation"
+ ],
+ "infibulation": [
+  "infibulation",
+  "type 3 fgm"
+ ],
+ "hyperplasie": [
+  "hyperplasia"
+ ],
+ "hyperplasie endometriale": [
+  "endometrial hyperplasia"
+ ],
+ "atypie": [
+  "atypia",
+  "atypical"
+ ],
+ "atypies": [
+  "atypia",
+  "atypical"
+ ],
+ "kyste": [
+  "cyst"
+ ],
+ "kystes": [
+  "cysts",
+  "cyst"
+ ],
+ "kyste ovarien": [
+  "ovarian cyst",
+  "ovarian cysts"
+ ],
+ "masse annexielle": [
+  "adnexal mass",
+  "ovarian mass"
+ ],
+ "masses annexielles": [
+  "adnexal masses",
+  "ovarian masses"
+ ],
+ "masse ovarienne": [
+  "ovarian mass",
+  "adnexal mass"
+ ],
+ "douleur pelvienne": [
+  "pelvic pain"
+ ],
+ "douleurs pelviennes": [
+  "pelvic pain",
+  "lower abdominal pain"
+ ],
+ "metrorragies": [
+  "bleeding",
+  "vaginal bleeding",
+  "haemorrhage"
+ ],
+ "hemorragie antepartum": [
+  "antepartum haemorrhage",
+  "aph"
+ ],
+ "menopausee": [
+  "postmenopausal"
+ ],
+ "menopausees": [
+  "postmenopausal"
+ ],
+ "non menopausee": [
+  "premenopausal",
+  "pre-menopausal"
+ ],
+ "immunoglobulines": [
+  "immunoglobulin",
+  "vzig",
+  "ig"
+ ],
+ "laxatifs": [
+  "laxatives"
+ ],
+ "ca 125": [
+  "ca125"
+ ],
+ "ca125": [
+  "ca125"
+ ],
+ "anti d": [
+  "anti-d"
+ ],
+ "rhesus negatif": [
+  "rhd-negative",
+  "rhesus d"
+ ],
+ "siu": [
+  "lng-ius"
+ ],
+ "sterilet hormonal": [
+  "lng-ius"
+ ],
+ "delai": [
+  "within",
+  "minutes",
+  "interval",
+  "time"
+ ],
+ "categorie": [
+  "category"
+ ],
+ "premiere intention": [
+  "first-line",
+  "first line",
+  "1re intention"
+ ],
+ "premiere ligne": [
+  "first-line",
+  "first line"
+ ],
+ "cyclique": [
+  "cyclical",
+  "cyclic"
+ ],
+ "epreuve": [
+  "trial"
+ ],
+ "traitement d epreuve": [
+  "therapeutic trial",
+  "trial"
+ ],
+ "douleur": [
+  "pain"
+ ],
+ "douleurs": [
+  "pain"
+ ],
+ "chronique": [
+  "chronic"
+ ],
+ "adolescente": [
+  "adolescentes",
+  "adolescent",
+  "adolescents"
+ ],
+ "stade": [
+  "stage",
+  "staging"
+ ],
+ "stades": [
+  "stage",
+  "staging"
+ ],
+ "stadification": [
+  "staging",
+  "stage"
+ ],
+ "score pronostique": [
+  "risk score",
+  "prognostic",
+  "scoring system"
+ ],
+ "facteurs pronostiques": [
+  "prognostic factor",
+  "prognostic factors"
+ ],
+ "neoplasie trophoblastique": [
+  "gestational trophoblastic neoplasia",
+  "gtn"
+ ],
+ "neoplasies trophoblastiques": [
+  "gestational trophoblastic neoplasia",
+  "gtn"
+ ],
+ "tumeur trophoblastique": [
+  "gestational trophoblastic",
+  "gtn"
+ ],
+ "mole hydatiforme": [
+  "hydatidiform mole",
+  "molar pregnancy"
+ ],
+ "vulve": [
+  "vulva",
+  "vulvar"
+ ],
+ "vagin": [
+  "vagina",
+  "vaginal"
+ ],
+ "syphilis": [
+  "syphilis",
+  "treponema pallidum"
+ ],
+ "penicilline": [
+  "penicillin"
+ ],
+ "benzathine": [
+  "benzathine"
+ ],
+ "tenofovir": [
+  "tenofovir"
+ ],
+ "hepatite b": [
+  "hepatitis b",
+  "hbv",
+  "hbsag"
+ ],
+ "hemoglobine": [
+  "haemoglobin",
+  "hemoglobin"
+ ],
+ "altitude": [
+  "elevation",
+  "altitude"
+ ],
+ "cervicite": [
+  "cervicitis",
+  "cervical infection"
+ ],
+ "pertes vaginales": [
+  "vaginal discharge"
+ ],
+ "ecoulement uretral": [
+  "urethral discharge"
+ ],
+ "ulceration genitale": [
+  "genital ulcer"
+ ],
+ "gonocoque": [
+  "gonorrhoeae",
+  "gonorrhoea"
+ ],
+ "chlamydia": [
+  "chlamydia",
+  "trachomatis"
+ ],
+ "infection genitale haute": [
+  "pelvic inflammatory disease"
+ ],
+ "deuxieme": [
+  "second"
+ ],
+ "premier": [
+  "first"
+ ],
+ "premiere": [
+  "first"
+ ],
+ "troisieme": [
+  "third"
+ ],
+ "definit": [
+  "define",
+  "defined",
+  "definition"
+ ],
+ "definir": [
+  "define",
+  "defined"
+ ],
+ "seuils": [
+  "cutoffs",
+  "thresholds"
+ ],
+ "syndromique": [
+  "syndromic",
+  "syndromically"
+ ],
+ "severe": [
+  "severe"
+ ],
+ "ivg": [
+  "abortion",
+  "induced abortion"
+ ],
+ "interruption volontaire de grossesse": [
+  "abortion",
+  "induced abortion"
+ ],
+ "avortement": [
+  "abortion"
+ ],
+ "ivg medicamenteuse": [
+  "medical abortion"
+ ],
+ "ivg chirurgicale": [
+  "surgical abortion",
+  "vacuum aspiration"
+ ],
+ "antalgie": [
+  "pain management",
+  "pain medication"
+ ],
+ "bloc paracervical": [
+  "paracervical block"
+ ],
+ "fausse couche incomplete": [
+  "incomplete abortion"
+ ],
+ "obligatoire": [
+  "prerequisite",
+  "mandatory",
+  "required"
+ ],
+ "clomifène": [
+  "clomiphene",
+  "clomifene",
+  "clomiphene citrate"
+ ],
+ "citrate de clomifène": [
+  "clomiphene citrate"
+ ],
+ "diagnostiquer": [
+  "diagnose",
+  "diagnosis",
+  "diagnosing",
+  "diagnostic"
+ ],
+ "utiliser": [
+  "use",
+  "used",
+  "using"
+ ],
+ "biomarqueur": [
+  "biomarker",
+  "biomarkers",
+  "marker"
+ ],
+ "biomarqueurs": [
+  "biomarker",
+  "biomarkers",
+  "markers"
+ ],
+ "sanguin": [
+  "blood",
+  "serum"
+ ],
+ "sanguins": [
+  "blood",
+  "serum"
+ ],
+ "jusqu'à": [
+  "until"
+ ],
+ "donneur": [
+  "donor",
+  "donors"
+ ],
+ "donneuse": [
+  "donor",
+  "donors"
+ ],
+ "donneurs": [
+  "donor",
+  "donors"
+ ],
+ "utilisation": [
+  "use",
+  "used"
+ ],
+ "jeter": [
+  "discard",
+  "discarded"
+ ],
+ "mosaïque": [
+  "mosaic",
+  "mosaicism"
+ ],
+ "mosaïques": [
+  "mosaic",
+  "mosaicism"
+ ],
+ "mosaïcisme": [
+  "mosaicism",
+  "mosaic"
+ ],
+ "bas niveau": [
+  "low-range",
+  "low range",
+  "low-level"
+ ],
+ "arrêter": [
+  "discontinue",
+  "discontinuing",
+  "stop",
+  "drop out",
+  "dropout",
+  "stopped"
+ ],
+ "arrêtent": [
+  "discontinue",
+  "discontinuing",
+  "stop",
+  "drop out",
+  "dropout"
+ ],
+ "arrêt": [
+  "discontinuation",
+  "stopping",
+  "dropout",
+  "stopped"
+ ],
+ "cicatrice": [
+  "scar"
+ ],
+ "terminologie": [
+  "terminology",
+  "term",
+  "terms"
+ ],
+ "cloisonné": [
+  "septate",
+  "septum"
+ ],
+ "utérus cloisonné": [
+  "septate uterus"
+ ],
+ "épisiotomie": [
+  "episiotomy"
+ ],
+ "systématique": [
+  "routine",
+  "routinely",
+  "systematic",
+  "universal"
+ ],
+ "kangourou": [
+  "kangaroo",
+  "KMC"
+ ],
+ "méthode kangourou": [
+  "kangaroo mother care",
+  "KMC"
+ ],
+ "accompagnant": [
+  "companion",
+  "companionship"
+ ],
+ "choix": [
+  "choice",
+  "chosen"
+ ],
+ "nouveau-né": [
+  "newborn",
+  "neonate",
+  "infant"
+ ],
+ "nouveau-nés": [
+  "newborns",
+  "neonates",
+  "infants"
+ ],
+ "faible poids": [
+  "low-birth-weight",
+  "low birth weight",
+  "LBW"
+ ],
+ "agression sexuelle": [
+  "sexual assault",
+  "rape"
+ ],
+ "sondage": [
+  "catheter",
+  "catheterization"
+ ],
+ "sondage vésical": [
+  "bladder catheterization",
+  "catheterization"
+ ],
+ "vésical": [
+  "bladder"
+ ],
+ "fistule": [
+  "fistula"
+ ],
+ "fistules": [
+  "fistula"
+ ],
+ "fistule obstétricale": [
+  "obstetric fistula"
+ ],
+ "immunodéprimé": [
+  "immunocompromised"
+ ],
+ "immunodéprimée": [
+  "immunocompromised"
+ ],
+ "immunodéprimés": [
+  "immunocompromised"
+ ],
+ "immunodéprimées": [
+  "immunocompromised"
+ ],
+ "vih": [
+  "hiv"
+ ],
+ "vivant avec le vih": [
+  "living with hiv",
+  "hiv-infected"
+ ],
+ "liste de contrôle": [
+  "checklist"
+ ],
+ "expulsion": [
+  "pushing"
+ ],
+ "sepsis maternel": [
+  "maternal sepsis"
+ ],
+ "dysfonction": [
+  "dysfunction"
+ ],
+ "durée": [
+  "duration"
+ ],
+ "réparation": [
+  "repair"
+ ],
+ "schéma": [
+  "schedule",
+  "regimen"
+ ],
+ "une dose": [
+  "single-dose",
+  "single dose"
+ ],
+ "near-miss": [
+  "near-miss"
+ ],
+ "taux": [
+  "level",
+  "concentration",
+  "rate"
+ ],
+ "autoprélèvement": [
+  "self-collected",
+  "self-sampling"
+ ],
+ "auto-prélèvement": [
+  "self-collected",
+  "self-sampling"
+ ],
+ "triage": [
+  "triage"
+ ],
+ "génotypage": [
+  "genotyping"
+ ],
+ "étendu": [
+  "extended"
+ ],
+ "capacité de suivi": [
+  "follow-up capacity"
+ ],
+ "refaire": [
+  "retested",
+  "repeat"
+ ],
+ "retester": [
+  "retested"
+ ],
+ "adénocarcinome in situ": [
+  "adenocarcinoma in situ",
+  "ais"
+ ],
+ "différer": [
+  "deferral",
+  "defer",
+  "delay"
+ ],
+ "traiter": [
+  "treat",
+  "treatment",
+  "treated"
+ ],
+ "antirétroviral": [
+  "antiretroviral",
+  "art",
+  "arv"
+ ],
+ "antirétroviraux": [
+  "antiretroviral",
+  "art",
+  "arv"
+ ],
+ "traitement antirétroviral": [
+  "art",
+  "antiretroviral therapy"
+ ],
+ "débuter": [
+  "initiated",
+  "initiate",
+  "start",
+  "starting"
+ ],
+ "commencer": [
+  "start",
+  "starting",
+  "initiate"
+ ],
+ "tuberculose": [
+  "tuberculosis",
+  "tb"
+ ],
+ "multirésistante": [
+  "mdr",
+  "rr-tb",
+  "drug-resistant",
+  "multidrug-resistant"
+ ],
+ "tuberculose multirésistante": [
+  "mdr/rr-tb",
+  "mdr-tb",
+  "drug-resistant tb"
+ ],
+ "mère": [
+  "mother",
+  "mothers",
+  "maternal"
+ ],
+ "prophylaxie": [
+  "prophylaxis"
+ ],
+ "paludisme": [
+  "malaria"
+ ],
+ "hépatite b": [
+  "hepatitis b",
+  "hbv",
+  "hbsag"
+ ],
+ "dolutégravir": [
+  "dtg",
+  "dolutegravir"
+ ],
+ "première ligne": [
+  "first-line"
+ ],
+ "deuxième ligne": [
+  "second-line"
+ ],
+ "sensible": [
+  "drug-susceptible",
+  "ds-tb",
+  "susceptible"
+ ],
+ "tuberculose sensible": [
+  "drug-susceptible tb",
+  "ds-tb"
+ ],
+ "charge virale": [
+  "viral load"
+ ],
+ "contrôler": [
+  "monitor",
+  "monitoring"
+ ],
+ "pulmonaire": [
+  "pulmonary"
+ ],
+ "lupus": [
+  "sle",
+  "systemic lupus erythematosus",
+  "lupus"
+ ],
+ "hydroxychloroquine": [
+  "hcq",
+  "hydroxychloroquine"
+ ],
+ "appendicite": [
+  "appendicitis"
+ ],
+ "appendicectomie": [
+  "appendectomy"
+ ],
+ "cholécystite": [
+  "cholecystitis"
+ ],
+ "cholécystectomie": [
+  "cholecystectomy"
+ ],
+ "cœlioscopique": [
+  "laparoscopic"
+ ],
+ "coelioscopique": [
+  "laparoscopic"
+ ],
+ "cœlioscopie": [
+  "laparoscopy",
+  "laparoscopic"
+ ],
+ "irm": [
+  "mri",
+  "magnetic resonance imaging"
+ ],
+ "transgenre": [
+  "transgender",
+  "gender diverse",
+  "tgd"
+ ],
+ "transgenres": [
+  "transgender",
+  "gender diverse",
+  "tgd"
+ ],
+ "hormone de croissance": [
+  "growth hormone",
+  "gh"
+ ],
+ "contraception hormonale combinée": [
+  "combined hormonal contraceptives"
+ ],
+ "adénomyose": [
+  "adenomyosis"
+ ],
+ "lithiase biliaire": [
+  "biliary disease",
+  "choledocholithiasis"
+ ],
+ "turner": [
+  "turner syndrome",
+  "ts"
+ ],
+ "morcellement": [
+  "morcellation",
+  "morcellator"
+ ],
+ "sarcome": [
+  "sarcoma"
+ ],
+ "sarcomes": [
+  "sarcomas",
+  "sarcoma"
+ ],
+ "léiomyosarcome": [
+  "leiomyosarcoma",
+  "lms",
+  "ulms"
+ ],
+ "stroma endométrial": [
+  "endometrial stromal",
+  "ess"
+ ],
+ "chorionicité": [
+  "chorionicity"
+ ],
+ "cmv": [
+  "cmv",
+  "cytomegalovirus"
+ ],
+ "valaciclovir": [
+  "valaciclovir",
+  "valacyclovir"
+ ],
+ "myome": [
+  "fibroid",
+  "leiomyoma",
+  "uterine mass"
+ ],
+ "willebrand": [
+  "willebrand",
+  "vwd",
+  "vwf"
+ ],
+ "tranexamique": [
+  "tranexamic"
+ ],
+ "acide tranexamique": [
+  "tranexamic acid"
+ ],
+ "desmopressine": [
+  "desmopressin"
+ ],
+ "doppler": [
+  "doppler"
+ ],
+ "artere": [
+  "artery"
+ ],
+ "arteres": [
+  "arteries"
+ ],
+ "cerebrale moyenne": [
+  "middle cerebral artery",
+  "mca"
+ ],
+ "ombilical": [
+  "umbilical"
+ ],
+ "ombilicale": [
+  "umbilical"
+ ],
+ "troisieme trimestre": [
+  "third-trimester",
+  "third trimester"
+ ],
+ "praevia": [
+  "previa"
+ ],
+ "placenta praevia": [
+  "placenta previa"
+ ],
+ "vasa praevia": [
+  "vasa previa"
+ ],
+ "oligoamnios": [
+  "oligohydramnios"
+ ],
+ "index amniotique": [
+  "afi"
+ ],
+ "plus grande citerne": [
+  "dvp"
+ ],
+ "cardiaque": [
+  "cardiac",
+  "heart"
+ ],
+ "coeur": [
+  "heart",
+  "cardiac"
+ ],
+ "neurosonographie": [
+  "neurosonography",
+  "neurosonographic"
+ ],
+ "atrium": [
+  "atrial width",
+  "atrium"
+ ],
+ "cerebrale": [
+  "brain",
+  "cerebral"
+ ],
+ "voie vaginale": [
+  "transvaginal"
+ ],
+ "uterus cicatriciel": [
+  "uterine scar",
+  "prior cesarean"
+ ],
+ "ventricule lateral": [
+  "lateral ventricle"
+ ],
+ "largeur": [
+  "width"
+ ],
+ "mesurer": [
+  "measure",
+  "measured",
+  "measurement",
+  "measurements"
+ ],
+ "mesure": [
+  "measure",
+  "measured",
+  "measurement",
+  "measurements"
+ ],
+ "endroit": [
+  "site",
+  "sites"
+ ],
+ "atriale": [
+  "atrial"
+ ],
+ "realiser": [
+  "perform",
+  "performed",
+  "performing"
+ ],
+ "herpes": [
+  "herpes",
+  "hsv"
+ ],
+ "herpetique": [
+  "herpes",
+  "hsv"
+ ],
+ "suppressif": [
+  "suppressive",
+  "suppression"
+ ],
+ "primo-infection": [
+  "first clinical episode",
+  "first-episode"
+ ],
+ "antiviral": [
+  "antiviral"
+ ],
+ "gonococcie": [
+  "gonococcal",
+  "gonorrhea"
+ ],
+ "vaginose": [
+  "vaginosis"
+ ],
+ "vaginose bacterienne": [
+  "bacterial vaginosis"
+ ],
+ "trichomonase": [
+  "trichomoniasis"
+ ],
+ "candidose": [
+  "candidiasis"
+ ],
+ "denosumab": [
+  "denosumab"
+ ],
+ "porteurs": [
+  "carrier",
+  "carriers"
+ ],
+ "depistage des porteurs": [
+  "carrier screening"
+ ],
+ "elargi": [
+  "expanded"
+ ],
+ "avant la grossesse": [
+  "preconceptionally",
+  "preconception"
+ ],
+ "intramusculaire": [
+  "intramuscular",
+  "im"
+ ],
+ "voie orale": [
+  "oral",
+  "orally"
+ ],
+ "fin de grossesse": [
+  "36 weeks"
+ ],
+ "interruption medicale de grossesse": [
+  "termination of pregnancy"
+ ],
+ "interruption medicale": [
+  "termination"
+ ],
+ "img": [
+  "termination of pregnancy"
+ ],
+ "foeticide": [
+  "feticide"
+ ],
+ "feticide": [
+  "feticide"
+ ],
+ "anomalie foetale": [
+  "fetal abnormality"
+ ],
+ "anomalies foetales": [
+  "fetal abnormalities"
+ ],
+ "naissance vivante": [
+  "live birth"
+ ],
+ "substituts nicotiniques": [
+  "tns",
+  "traitements nicotiniques de substitution",
+  "nicotine replacement"
+ ],
+ "substitut nicotinique": [
+  "tns",
+  "traitements nicotiniques de substitution",
+  "nicotine replacement"
+ ],
+ "fumer": [
+  "tabac",
+  "smoking",
+  "smoke"
+ ],
+ "sevrage tabagique": [
+  "arret du tabac",
+  "smoking cessation"
+ ],
+ "cystite": [
+  "cystitis",
+  "cystite"
+ ],
+ "cystites": [
+  "cystitis",
+  "cystites"
+ ],
+ "cystites recidivantes": [
+  "recurrent cystitis",
+  "cystite récidivante"
+ ],
+ "pyelonephrite": [
+  "pyelonephritis",
+  "pna"
+ ],
+ "bacteriurie asymptomatique": [
+  "asymptomatic bacteriuria",
+  "colonisation urinaire"
+ ],
+ "ecbu": [
+  "urine culture",
+  "ecbu"
+ ],
+ "canneberge": [
+  "cranberry"
+ ],
+ "post-coitale": [
+  "postcoital"
+ ],
+ "postcoitale": [
+  "postcoital"
+ ],
+ "oestrogenes vaginaux": [
+  "vaginal oestrogen",
+  "vaginal estrogen"
+ ],
+ "gravidique": [
+  "pregnant",
+  "gravidique",
+  "pregnancy"
+ ],
+ "infection urinaire": [
+  "urinary tract infection",
+  "uti",
+  "iu"
+ ],
+ "bandelette urinaire": [
+  "dipstick",
+  "bu",
+  "bandelette urinaire"
+ ],
+ "lichen sclereux": [
+  "lichen sclerosus",
+  "ls"
+ ],
+ "lichen": [
+  "lichen"
+ ],
+ "pommade": [
+  "ointment",
+  "ointments"
+ ],
+ "creme": [
+  "cream",
+  "creams"
+ ],
+ "dermocorticoide": [
+  "corticosteroid",
+  "corticosteroids"
+ ],
+ "dermocorticoides": [
+  "corticosteroids"
+ ],
+ "locale": [
+  "topical"
+ ],
+ "hysteroscopie operatoire": [
+  "operative hysteroscopy",
+  "hysteroscopic surgery"
+ ],
+ "deficit liquidien": [
+  "fluid deficit"
+ ],
+ "surcharge": [
+  "overload"
+ ],
+ "chirurgie bariatrique": [
+  "bariatric surgery",
+  "chirurgie bariatrique"
+ ],
+ "bariatrique": [
+  "bariatric",
+  "bariatrique"
+ ],
+ "sterilisation": [
+  "sterilisation",
+  "sterilization",
+  "stérilisation"
+ ],
+ "vasectomie": [
+  "vasectomy",
+  "vasectomie"
+ ],
+ "delai de reflexion": [
+  "délai de réflexion"
+ ],
+ "perdre du poids": [
+  "perte de poids",
+  "weight loss",
+  "lose weight"
+ ],
+ "depakine": [
+  "valproate"
+ ],
+ "beta-hcg": [
+  "hcg",
+  "ß-hcg"
+ ],
+ "mastodynie": [
+  "breast pain"
+ ],
+ "douleur mammaire": [
+  "breast pain"
+ ],
+ "diffuse": [
+  "diffuse",
+  "nonfocal"
+ ],
+ "imagerie": [
+  "imaging"
+ ],
+ "imagerie mammaire": [
+  "breast imaging",
+  "mammography",
+  "us breast"
+ ],
+ "aciclovir": [
+  "acyclovir",
+  "aciclovir"
+ ],
+ "gingembre": [
+  "ginger"
+ ],
+ "non immunisee": [
+  "not immune",
+  "non-immune"
+ ],
+ "exposee": [
+  "exposed",
+  "exposure"
+ ],
+ "lesions d herpes genital": [
+  "genital lesions",
+  "active genital lesions"
+ ],
+ "lesions herpetiques": [
+  "genital lesions",
+  "herpetic lesions"
+ ],
+ "pendant le travail": [
+  "at delivery",
+  "during labor",
+  "in labour"
+ ],
+ "cholestase gravidique": [
+  "intrahepatic cholestasis of pregnancy",
+  "icp"
+ ],
+ "acides biliaires": [
+  "bile acids",
+  "bile acid"
+ ],
+ "acide ursodesoxycholique": [
+  "ursodeoxycholic acid"
+ ],
+ "syndrome premenstruel": [
+  "premenstrual syndrome",
+  "pms"
+ ],
+ "isrs": [
+  "ssris",
+  "ssri"
+ ],
+ "pheochromocytome": [
+  "pheochromocytoma",
+  "ppgl"
+ ],
+ "prolactinome": [
+  "prolactinoma",
+  "prolactinomas"
+ ],
+ "agoniste dopaminergique": [
+  "dopamine agonist"
+ ],
+ "galactorrhee": [
+  "galactorrhoea",
+  "galactorrhea"
+ ],
+ "hyperprolactinemie": [
+  "hyperprolactinaemia",
+  "hyperprolactinemia"
+ ],
+ "flibanserine": [
+  "flibanserin"
+ ],
+ "placenta accreta": [
+  "placenta accreta spectrum",
+  "pas"
+ ],
+ "premiere consultation": [
+  "initial reproductive health visit"
+ ],
+ "tumeur germinale": [
+  "germ cell tumour",
+  "mogct"
+ ],
+ "chirurgie conservatrice de la fertilite": [
+  "fertility sparing surgery",
+  "fss"
+ ],
+ "clampage retarde": [
+  "deferring clamping",
+  "deferred cord clamping"
+ ],
+ "thalassemie": [
+  "thalassaemia",
+  "tdt"
+ ],
+ "chimiotherapie neoadjuvante": [
+  "neoadjuvant chemotherapy"
+ ],
+ "arretent": [
+  "discontinuing",
+  "stopping"
+ ],
+ "blocage preoperatoire": [
+  "preoperative blockade"
+ ],
+ "baisse du desir": [
+  "hypoactive sexual desire"
+ ],
+ "sante reproductive": [
+  "reproductive health visit"
+ ],
+ "pourquoi": [
+  "reasons",
+  "why"
+ ],
+ "fenetre": [
+  "gate",
+  "window"
+ ]
+}

@@ -1,0 +1,345 @@
+{
+  "_comment": "Règle des cancers gynécologiques pendant la grossesse (ESGO 2025) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "ON-PREG-001",
+      "version": "1.0.0",
+      "title": "Cancer gynécologique pendant la grossesse : équipe pluridisciplinaire et centre spécialisé, traitement aussi proche que possible du standard ; pas de chimiothérapie avant 12 SA, ni après 35 SA (toutes les 3 semaines) ou 36 SA (hebdomadaire) ; naissance au moins 3 ou 2 semaines après la dernière cure ; pas de naissance prématurée iatrogène inutile (ESGO 2025)",
+      "domain": "oncologie",
+      "subdomain": "cancer et grossesse",
+      "pathology_ids": [
+        "ON-13"
+      ],
+      "trigger": "consultation prénatale",
+      "trigger_variables": [
+        "gyn_cancer_in_pregnancy"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 65,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "gyn_cancer_in_pregnancy",
+            "op": "is_true"
+          },
+          {
+            "var": "chemotherapy_schedule",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "gyn_cancer_in_pregnancy",
+        "chemotherapy_schedule"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Cancer pendant la grossesse : RCP avec périnatalogie et néonatologie, centre spécialisé ; information du couple ; traitement aussi proche que possible du standard, la grossesse n'aggravant pas le pronostic ; échographie de datation et morphologique avant le traitement, croissance fœtale sériée ; échographie et IRM sans gadolinium pour le bilan, pas de tablier plombé ; anesthésie locorégionale préférée, chirurgie non reportée si nécessaire, inclinaison latérale gauche après 20 SA ; prophylaxie thromboembolique (HBPM après chirurgie, post-partum au moins 10 jours) ; éviter une naissance prématurée iatrogène ; césarienne pour cancer invasif du col (incision corporéale) ou cancer vulvo-vaginal présent ; placenta envoyé en anatomopathologie ; pas d'allaitement si traitement systémique après l'accouchement ; soutien psychologique ; examen néonatal et suivi de l'enfant exposé.",
+        "quote_refs": [
+          "ESGO-INCIP-PREG-POCKET-2025-R001",
+          "ESGO-INCIP-PREG-POCKET-2025-R002",
+          "ESGO-INCIP-PREG-POCKET-2025-R003",
+          "ESGO-INCIP-PREG-POCKET-2025-R005",
+          "ESGO-INCIP-PREG-POCKET-2025-R011",
+          "ESGO-INCIP-PREG-POCKET-2025-R065",
+          "ESGO-INCIP-PREG-POCKET-2025-R068",
+          "ESGO-INCIP-PREG-POCKET-2025-R069",
+          "ESGO-INCIP-PREG-POCKET-2025-R012",
+          "ESGO-INCIP-PREG-POCKET-2025-R019",
+          "ESGO-INCIP-PREG-POCKET-2025-R020",
+          "ESGO-INCIP-PREG-POCKET-2025-R022",
+          "ESGO-INCIP-PREG-POCKET-2025-R028",
+          "ESGO-INCIP-PREG-POCKET-2025-R029",
+          "ESGO-INCIP-PREG-POCKET-2025-R030",
+          "ESGO-INCIP-PREG-POCKET-2025-R061",
+          "ESGO-INCIP-PREG-POCKET-2025-R062",
+          "ESGO-INCIP-PREG-POCKET-2025-R073",
+          "ESGO-INCIP-PREG-POCKET-2025-R077",
+          "ESGO-INCIP-PREG-POCKET-2025-R027",
+          "ESGO-INCIP-PREG-POCKET-2025-R083",
+          "ESGO-INCIP-PREG-POCKET-2025-R092",
+          "ESGO-INCIP-PREG-POCKET-2025-R094",
+          "ESGO-INCIP-PREG-POCKET-2025-R079"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ESGO-INCIP-PREG-POCKET-2025-R001",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-INCIP-PREG-POCKET-2025-R002",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-INCIP-PREG-POCKET-2025-R003",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-INCIP-PREG-POCKET-2025-R005",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-INCIP-PREG-POCKET-2025-R011",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-INCIP-PREG-POCKET-2025-R065",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-INCIP-PREG-POCKET-2025-R068",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-INCIP-PREG-POCKET-2025-R069",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-INCIP-PREG-POCKET-2025-R012",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-INCIP-PREG-POCKET-2025-R019",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-INCIP-PREG-POCKET-2025-R020",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-INCIP-PREG-POCKET-2025-R022",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-INCIP-PREG-POCKET-2025-R028",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-INCIP-PREG-POCKET-2025-R029",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-INCIP-PREG-POCKET-2025-R030",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-INCIP-PREG-POCKET-2025-R061",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-INCIP-PREG-POCKET-2025-R062",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-INCIP-PREG-POCKET-2025-R073",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-INCIP-PREG-POCKET-2025-R077",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-INCIP-PREG-POCKET-2025-R027",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-INCIP-PREG-POCKET-2025-R083",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-INCIP-PREG-POCKET-2025-R092",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-INCIP-PREG-POCKET-2025-R094",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-INCIP-PREG-POCKET-2025-R079",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-INCIP-PREG-POCKET-2025-R053",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-INCIP-PREG-POCKET-2025-R074",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-INCIP-PREG-POCKET-2025-R050",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-INCIP-PREG-POCKET-2025-R054",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-INCIP-PREG-POCKET-2025-R070",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESGO-INCIP-PREG-POCKET-2025-R072",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Terme calculé ; seuils de 12, 35 et 36 SA (« before the 12th week », « after 35 weeks », « after 36 weeks ») ; schéma de chimiothérapie saisi par le médecin.",
+      "limitations": "ESGO/INCIP 2025 (cancers gynécologiques pendant la grossesse, version de poche) ; aucune dose (la posologie de chimiothérapie est celle des femmes non enceintes, au poids réel).",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "chimio 10 SA",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "gyn_cancer_in_pregnancy",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": "10+0"
+            },
+            {
+              "var": "chemotherapy_schedule",
+              "value": "toutes_3_semaines"
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "chemotherapy_schedule",
+                "op": "in",
+                "values": [
+                  "hebdomadaire",
+                  "toutes_3_semaines"
+                ]
+              },
+              {
+                "var": "ga_weeks",
+                "op": "known"
+              },
+              {
+                "var": "ga_weeks",
+                "op": "<",
+                "value": 12,
+                "unit": "weeks",
+                "anchor": "Chemotherapy is not recommended before the 12th week"
+              }
+            ]
+          },
+          "message": "Avant 12 SA : chimiothérapie non recommandée.",
+          "quote_refs": [
+            "ESGO-INCIP-PREG-POCKET-2025-R053"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "chemotherapy_schedule",
+                "op": "in",
+                "values": [
+                  "toutes_3_semaines"
+                ]
+              },
+              {
+                "var": "ga_weeks",
+                "op": "known"
+              },
+              {
+                "var": "ga_weeks",
+                "op": ">",
+                "value": 35,
+                "unit": "weeks",
+                "anchor": "Three-weekly chemotherapy should not be given after 35 weeks"
+              }
+            ]
+          },
+          "message": "Après 35 SA : pas de chimiothérapie toutes les 3 semaines ; naissance au moins 3 semaines après la dernière cure.",
+          "quote_refs": [
+            "ESGO-INCIP-PREG-POCKET-2025-R053",
+            "ESGO-INCIP-PREG-POCKET-2025-R074"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "chemotherapy_schedule",
+                "op": "in",
+                "values": [
+                  "hebdomadaire"
+                ]
+              },
+              {
+                "var": "ga_weeks",
+                "op": "known"
+              },
+              {
+                "var": "ga_weeks",
+                "op": ">",
+                "value": 36,
+                "unit": "weeks",
+                "anchor": "Weekly chemotherapy should not be given after 36 weeks"
+              }
+            ]
+          },
+          "message": "Après 36 SA : pas de chimiothérapie hebdomadaire ; naissance au moins 2 semaines après la dernière cure.",
+          "quote_refs": [
+            "ESGO-INCIP-PREG-POCKET-2025-R053",
+            "ESGO-INCIP-PREG-POCKET-2025-R074"
+          ]
+        },
+        {
+          "when": {
+            "var": "chemotherapy_schedule",
+            "op": "in",
+            "values": [
+              "hebdomadaire",
+              "toutes_3_semaines"
+            ]
+          },
+          "message": "Chimiothérapie dans la fenêtre autorisée : évaluation obstétricale avant chaque cure (col, menace d'accouchement prématuré), Doppler de l'ACM si agents hématotoxiques ; posologie identique à celle d'une femme non enceinte, au poids réel ; naissance au moins 3 semaines (toutes les 3 semaines) ou 2 semaines (hebdomadaire) après la dernière cure.",
+          "quote_refs": [
+            "ESGO-INCIP-PREG-POCKET-2025-R050",
+            "ESGO-INCIP-PREG-POCKET-2025-R054",
+            "ESGO-INCIP-PREG-POCKET-2025-R070",
+            "ESGO-INCIP-PREG-POCKET-2025-R072",
+            "ESGO-INCIP-PREG-POCKET-2025-R074"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "b953faf6e43bdd4c89725eb295d30ebf43f34f66276bc538752fcd4c387bb085",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 86 à 88)"
+    }
+  ]
+}

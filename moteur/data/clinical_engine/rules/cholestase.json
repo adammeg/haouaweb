@@ -1,0 +1,629 @@
+{
+  "_comment": "Règles de la cholestase intrahépatique gravidique (RCOG GTG 43 2022) ; mêmes principes (ancrage, signature).",
+  "rules": [
+    {
+      "rule_id": "OB-PIG-DIAG-001",
+      "version": "1.0.0",
+      "title": "Prurit sur peau normale pendant la grossesse : acides biliaires ≥ 19 µmol/L, cholestase gravidique à évoquer ; bilan normal et prurit persistant : contrôle (RCOG GTG 43)",
+      "domain": "obstetrique",
+      "subdomain": "cholestase gravidique",
+      "pathology_ids": [
+        "OB-32"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "pruritus_normal_skin",
+        "bile_acids_peak_umol_l"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "pruritus_normal_skin",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "pruritus_normal_skin"
+      ],
+      "optional_variables": [
+        "bile_acids_peak_umol_l"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Prurit sur peau d'aspect normal : interrogatoire et examen structurés pour éliminer les autres causes de prurit et d'atteinte hépatique ; bilan hépatique et acides biliaires ; avis hépatologique si présentation sévère, très précoce ou atypique ; examens complémentaires seulement au cas par cas.",
+        "quote_refs": [
+          "RCOG-GTG43-2022-R002",
+          "RCOG-GTG43-2022-R006",
+          "RCOG-GTG43-2022-R005"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "RCOG-GTG43-2022-R002",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG43-2022-R006",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG43-2022-R005",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG43-2022-R001",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG43-2022-R007",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG43-2022-R003",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG43-2022-R004",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Diagnostic confirmé après l'accouchement (au moins 4 semaines, normalisation du prurit et du bilan).",
+      "limitations": "RCOG GTG 43 (2022, cholestase intrahépatique gravidique) ; décision partagée ; aucune RPC française sur ce thème dans la base ; la source ne donne aucune dose.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "acides biliaires 25",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "pruritus_normal_skin",
+              "value": true
+            },
+            {
+              "var": "bile_acids_peak_umol_l",
+              "value": 25
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas de prurit",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "pruritus_normal_skin",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "bile_acids_peak_umol_l",
+                "op": "known"
+              },
+              {
+                "var": "bile_acids_peak_umol_l",
+                "op": ">=",
+                "value": 19,
+                "unit": "µmol/L",
+                "anchor": "19 micromol/L or more"
+              }
+            ]
+          },
+          "message": "Acides biliaires ≥ 19 µmol/L : cholestase intrahépatique gravidique à évoquer (diagnostic plus probable si prurit et acides biliaires se normalisent après l'accouchement).",
+          "quote_refs": [
+            "RCOG-GTG43-2022-R001",
+            "RCOG-GTG43-2022-R007"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "bile_acids_peak_umol_l",
+                "op": "known"
+              },
+              {
+                "var": "bile_acids_peak_umol_l",
+                "op": "<",
+                "value": 19,
+                "unit": "µmol/L",
+                "anchor": "19 micromol/L or more"
+              }
+            ]
+          },
+          "message": "Acides biliaires < 19 µmol/L : si le prurit persiste sans autre cause, répéter bilan hépatique et acides biliaires selon le terme ; normalisation pendant la grossesse : diagnostic peu probable.",
+          "quote_refs": [
+            "RCOG-GTG43-2022-R003",
+            "RCOG-GTG43-2022-R004"
+          ]
+        },
+        {
+          "when": {
+            "not": {
+              "var": "bile_acids_peak_umol_l",
+              "op": "known"
+            }
+          },
+          "message": "Doser les acides biliaires totaux et faire un bilan hépatique.",
+          "quote_refs": [
+            "RCOG-GTG43-2022-R001",
+            "RCOG-GTG43-2022-R002"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "0a228c59522ed3f9ffe49ffd0133a5a9bcbf225028e3b394bf3c7d5a0d123094",
+      "review_note": "Validation du 09/12/2026 (lots 31 à 34 : cholestase RCOG GTG 43, pertes de grossesse répétées ESHRE 2022, CMV HAS 2025 et varicelle RCOG GTG 13, herpès ACOG PB 220 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-PIG-PEC-001",
+      "version": "1.0.0",
+      "title": "Cholestase gravidique : prise en charge selon le pic d'acides biliaires (19-39 : naissance programmée à 40 SA à discuter ; 40-99 : à 38-39 SA ; ≥ 100 : à 35-36 SA et monitorage continu) ; pas d'acide ursodésoxycholique systématique (RCOG GTG 43)",
+      "domain": "obstetrique",
+      "subdomain": "cholestase gravidique",
+      "pathology_ids": [
+        "OB-32"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "icp_diagnosed",
+        "bile_acids_peak_umol_l"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 55,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "icp_diagnosed",
+            "op": "is_true"
+          },
+          {
+            "var": "bile_acids_peak_umol_l",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "icp_diagnosed",
+        "bile_acids_peak_umol_l"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Cholestase gravidique : suivi dans une maternité avec obstétricien ; bilan hépatique et acides biliaires à 1 semaine puis selon la situation ; surveillance de la pression artérielle, des urines et dépistage du diabète gestationnel ; surveillance des mouvements fœtaux (consulter en cas d'inquiétude), l'échographie et l'enregistrement du RCF ne prédisant pas la mort fœtale ; aucun traitement n'améliore l'issue de la grossesse ; émollients et antihistaminique le soir pour le prurit ; pas d'acide ursodésoxycholique en routine ; vitamine K seulement si stéatorrhée ou TP anormal ; comorbidités (diabète gestationnel, pré-éclampsie, grossesse multiple) : risque accru, à intégrer dans la date de naissance ; voie d'accouchement et analgésie habituelles.",
+        "quote_refs": [
+          "RCOG-GTG43-2022-R016",
+          "RCOG-GTG43-2022-R017",
+          "RCOG-GTG43-2022-R009",
+          "RCOG-GTG43-2022-R019",
+          "RCOG-GTG43-2022-R018",
+          "RCOG-GTG43-2022-R020",
+          "RCOG-GTG43-2022-R021",
+          "RCOG-GTG43-2022-R022",
+          "RCOG-GTG43-2022-R023",
+          "RCOG-GTG43-2022-R025",
+          "RCOG-GTG43-2022-R011",
+          "RCOG-GTG43-2022-R029",
+          "RCOG-GTG43-2022-R030",
+          "RCOG-GTG43-2022-R032"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "RCOG-GTG43-2022-R016",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG43-2022-R017",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG43-2022-R009",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG43-2022-R019",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG43-2022-R018",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG43-2022-R020",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG43-2022-R021",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG43-2022-R022",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG43-2022-R023",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG43-2022-R025",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG43-2022-R011",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG43-2022-R029",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG43-2022-R030",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG43-2022-R032",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG43-2022-R010",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG43-2022-R028",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG43-2022-R031",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG43-2022-R027",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG43-2022-R026",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Pic d'acides biliaires saisi en µmol/L ; seuils de la source (19, 40, 100) inclus.",
+      "limitations": "RCOG GTG 43 (2022, cholestase intrahépatique gravidique) ; décision partagée ; aucune RPC française sur ce thème dans la base ; la source ne donne aucune dose.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "acides biliaires 120",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "icp_diagnosed",
+              "value": true
+            },
+            {
+              "var": "bile_acids_peak_umol_l",
+              "value": 120
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "bile_acids_peak_umol_l",
+            "op": ">=",
+            "value": 100,
+            "unit": "µmol/L",
+            "anchor": "peak bile acids 100 micromol/L or more"
+          },
+          "message": "Cholestase sévère (pic ≥ 100 µmol/L) : risque de mort fœtale supérieur au risque de base ; naissance programmée à 35-36 SA à envisager ; monitorage fœtal continu pendant le travail.",
+          "quote_refs": [
+            "RCOG-GTG43-2022-R010",
+            "RCOG-GTG43-2022-R028",
+            "RCOG-GTG43-2022-R031"
+          ]
+        },
+        {
+          "when": {
+            "var": "bile_acids_peak_umol_l",
+            "op": ">=",
+            "value": 40,
+            "unit": "µmol/L",
+            "anchor": "peak bile acids 40–99 micromol/L"
+          },
+          "message": "Cholestase modérée (pic 40-99 µmol/L) sans autre facteur de risque : risque comparable au risque de base jusqu'à 38-39 SA ; naissance programmée à 38-39 SA à envisager.",
+          "quote_refs": [
+            "RCOG-GTG43-2022-R010",
+            "RCOG-GTG43-2022-R027"
+          ]
+        },
+        {
+          "when": {
+            "var": "bile_acids_peak_umol_l",
+            "op": ">=",
+            "value": 19,
+            "unit": "µmol/L",
+            "anchor": "peak bile acids 19–39 micromol/L"
+          },
+          "message": "Cholestase légère (pic 19-39 µmol/L) sans autre facteur de risque : risque comparable au risque de base ; naissance programmée à 40 SA ou suivi habituel.",
+          "quote_refs": [
+            "RCOG-GTG43-2022-R010",
+            "RCOG-GTG43-2022-R026"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "0e394a32bad1f5ac74d56530cfcae45523ef9ae0be7ca78f425ebce5ecbb55a3",
+      "review_note": "Validation du 09/12/2026 (lots 31 à 34 : cholestase RCOG GTG 43, pertes de grossesse répétées ESHRE 2022, CMV HAS 2025 et varicelle RCOG GTG 13, herpès ACOG PB 220 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-PIG-PP-001",
+      "version": "1.0.0",
+      "title": "Après une cholestase gravidique : contrôle au moins 4 semaines après l'accouchement ; contraception progestative ou non hormonale si cholestase antérieure sous œstroprogestatif ; récidive possible (RCOG GTG 43)",
+      "domain": "obstetrique",
+      "subdomain": "cholestase gravidique",
+      "pathology_ids": [
+        "OB-32"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "icp_diagnosed",
+        "icp_history"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 28,
+      "applicability": {
+        "all": [
+          {
+            "var": "phase",
+            "op": "==",
+            "value": "postnatal"
+          }
+        ]
+      },
+      "criteria": {
+        "any": [
+          {
+            "var": "icp_diagnosed",
+            "op": "is_true"
+          },
+          {
+            "var": "icp_history",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [],
+      "optional_variables": [
+        "cholestasis_on_combined_contraception"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Après une cholestase gravidique : consultation au moins 4 semaines après l'accouchement pour confirmer la normalisation (prurit, bilan hépatique, acides biliaires) ; la cholestase ne modifie pas en soi le choix de la contraception ni du traitement hormonal de la ménopause ; risque de récidive lors des grossesses suivantes.",
+        "quote_refs": [
+          "RCOG-GTG43-2022-R034",
+          "RCOG-GTG43-2022-R007",
+          "RCOG-GTG43-2022-R035",
+          "RCOG-GTG43-2022-R037",
+          "RCOG-GTG43-2022-R038"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "RCOG-GTG43-2022-R034",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG43-2022-R007",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG43-2022-R035",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG43-2022-R037",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG43-2022-R038",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG43-2022-R036",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Rappel du post-partum.",
+      "limitations": "RCOG GTG 43 (2022, cholestase intrahépatique gravidique) ; décision partagée ; aucune RPC française sur ce thème dans la base ; la source ne donne aucune dose.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "post-partum",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "postpartum",
+              "value": true
+            },
+            {
+              "var": "icp_diagnosed",
+              "value": true
+            },
+            {
+              "var": "cholestasis_on_combined_contraception",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "cholestasis_on_combined_contraception",
+            "op": "is_true"
+          },
+          "message": "Antécédent de cholestase sous contraception œstroprogestative : contraception progestative seule ou non hormonale.",
+          "quote_refs": [
+            "RCOG-GTG43-2022-R036"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "ef0b5ab9e45d7a54fff6549acdf6fc3eefc1c6d451e413ec095b32856fce9563",
+      "review_note": "Validation du 09/12/2026 (lots 31 à 34 : cholestase RCOG GTG 43, pertes de grossesse répétées ESHRE 2022, CMV HAS 2025 et varicelle RCOG GTG 13, herpès ACOG PB 220 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-PIG-ATCD-001",
+      "version": "1.0.0",
+      "title": "Grossesse après une cholestase gravidique : bilan hépatique et acides biliaires de référence au premier bilan ; risque de récidive (RCOG GTG 43)",
+      "domain": "obstetrique",
+      "subdomain": "cholestase gravidique",
+      "pathology_ids": [
+        "OB-32"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "icp_history"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 26,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "icp_history",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "icp_history"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Antécédent de cholestase gravidique : bilan hépatique et acides biliaires de référence avec le premier bilan de grossesse ; risque accru de récidive.",
+        "quote_refs": [
+          "RCOG-GTG43-2022-R039",
+          "RCOG-GTG43-2022-R038"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "RCOG-GTG43-2022-R039",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG43-2022-R038",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Rappel.",
+      "limitations": "RCOG GTG 43 (2022, cholestase intrahépatique gravidique) ; décision partagée ; aucune RPC française sur ce thème dans la base ; la source ne donne aucune dose.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "antécédent",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "icp_history",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "ebcdb0b2d471aa9c93faa8075fe91b536b7c77f32160830c65045d5b75d32105",
+      "review_note": "Validation du 09/12/2026 (lots 31 à 34 : cholestase RCOG GTG 43, pertes de grossesse répétées ESHRE 2022, CMV HAS 2025 et varicelle RCOG GTG 13, herpès ACOG PB 220 ; points signalés acceptés tels qu'implémentés)"
+    }
+  ]
+}

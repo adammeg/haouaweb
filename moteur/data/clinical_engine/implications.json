@@ -1,0 +1,23 @@
+{
+  "_comment": "Relations entre variables (défaut D5 de la batterie de cas, 10/12/2026). « implies » : implications logiques sûres, du plus précis vers le plus général (la donnée précise vraie rend la donnée générale vraie) ; appliquées seulement si la donnée générale n'est pas saisie, tracées comme dérivées ; une donnée générale saisie « non » est conservée et signalée comme contradiction. « ask » : questions liées à poser quand la donnée de départ est vraie, sans rien en déduire (affichées dans les données à compléter). Toute modification relève du relecteur clinique.",
+  "version": "1.0.0",
+  "status": "validated",
+  "validated": "Gynécologue-obstétricien responsable du projet HawaeMD, 10/12/2026 (« oui je valide »)",
+  "implies": [
+    {"if": "pain_and_abdominal_tenderness", "then": ["abdominal_or_pelvic_pain", "abdominal_tenderness"]},
+    {"if": "vaginal_bleeding_with_abdominal_pain", "then": ["vaginal_bleeding", "abdominal_or_pelvic_pain"]},
+    {"if": "sudden_onset_abdominal_pain", "then": ["abdominal_or_pelvic_pain"]},
+    {"if": "abdominal_guarding_or_rebound", "then": ["abdominal_tenderness"]},
+    {"if": "adnexal_tenderness", "then": ["pelvic_tenderness"]},
+    {"if": "cervical_motion_tenderness", "then": ["pelvic_tenderness"]},
+    {"if": "uterine_tenderness", "then": ["pelvic_tenderness"]}
+  ],
+  "ask": [
+    {"if": "sexual_assault", "ask": ["unprotected_sex", "hours_since_unprotected_sex"],
+     "reason": "contraception d'urgence (GY-CU-001) : préciser s'il y a eu rapport non protégé et le délai"},
+    {"if": "pelvic_tenderness", "ask": ["abdominal_or_pelvic_pain"],
+     "reason": "sensibilité pelvienne à l'examen : préciser la douleur spontanée"},
+    {"if": "abdominal_tenderness", "ask": ["abdominal_or_pelvic_pain"],
+     "reason": "sensibilité abdominale à l'examen : préciser la douleur spontanée"}
+  ]
+}

@@ -1,0 +1,319 @@
+{
+  "_comment": "Règles de l'herpès génital pendant la grossesse (ACOG PB 220) ; mêmes principes (ancrage, signature).",
+  "rules": [
+    {
+      "rule_id": "OB-HSV-001",
+      "version": "1.0.0",
+      "title": "Herpès génital pendant la grossesse : confirmation par test spécifique de type ; traitement antiviral de l'épisode ; traitement suppressif à partir de 36 SA en cas d'antécédent ; forme sévère : aciclovir intraveineux (ACOG PB 220)",
+      "domain": "obstetrique",
+      "subdomain": "infections virales",
+      "pathology_ids": [
+        "OB-43"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "hsv_situation"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 50,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "hsv_situation",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "hsv_situation"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Herpès génital et grossesse : pas de dépistage systématique ni de prélèvements systématiques chez une femme asymptomatique avec récurrences ; doses plus élevées qu'en dehors de la grossesse (clairance rénale augmentée) ; rupture prématurée des membranes avec herpès et attitude expectative : traitement antiviral.",
+        "quote_refs": [
+          "ACOG-PB-220-2020-R05",
+          "ACOG-PB-220-2020-R03",
+          "ACOG-PB-220-2020-R08"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ACOG-PB-220-2020-R05",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-PB-220-2020-R03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-PB-220-2020-R08",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-PB-220-2020-R02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-PB-220-2020-R01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-PB-220-2020-T1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-PB-220-2020-R06",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Situation saisie par le médecin ; doses du tableau 1, chacune affichée pour sa situation.",
+      "limitations": "ACOG Practice Bulletin 220 (2020, herpès génital pendant la grossesse ; doses issues des recommandations CDC 2015) ; aucune RPC française sur ce thème dans la base ; décision du médecin.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "antécédent",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "hsv_situation",
+              "value": "antecedent_herpes_genital"
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "hsv_situation",
+            "op": "in",
+            "values": [
+              "antecedent_herpes_genital"
+            ]
+          },
+          "message": "Antécédent d'herpès génital : traitement suppressif à partir de 36 SA jusqu'à l'accouchement ; pas de nouveau test si le diagnostic a été confirmé biologiquement.",
+          "quote_refs": [
+            "ACOG-PB-220-2020-R02",
+            "ACOG-PB-220-2020-R01",
+            "ACOG-PB-220-2020-T1"
+          ]
+        },
+        {
+          "when": {
+            "var": "hsv_situation",
+            "op": "in",
+            "values": [
+              "primo_ou_premier_episode"
+            ]
+          },
+          "message": "Primo-infection ou premier épisode : confirmation par un test spécifique de type ; traitement antiviral ; au troisième trimestre, poursuite jusqu'à l'accouchement à envisager et césarienne pouvant être proposée (excrétion virale prolongée).",
+          "quote_refs": [
+            "ACOG-PB-220-2020-R01",
+            "ACOG-PB-220-2020-R02",
+            "ACOG-PB-220-2020-R06",
+            "ACOG-PB-220-2020-T1"
+          ]
+        },
+        {
+          "when": {
+            "var": "hsv_situation",
+            "op": "in",
+            "values": [
+              "recurrence_symptomatique"
+            ]
+          },
+          "message": "Récurrence symptomatique : traitement antiviral de l'épisode, puis traitement suppressif à partir de 36 SA.",
+          "quote_refs": [
+            "ACOG-PB-220-2020-R02",
+            "ACOG-PB-220-2020-T1"
+          ]
+        },
+        {
+          "when": {
+            "var": "hsv_situation",
+            "op": "in",
+            "values": [
+              "forme_severe"
+            ]
+          },
+          "message": "Forme sévère ou disséminée : aciclovir intraveineux puis relais oral.",
+          "quote_refs": [
+            "ACOG-PB-220-2020-T1"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "fff7b81beb62ffa67bbb199e049a53871a4f2fcf2dbafe97ed87ba56a09caacb",
+      "review_note": "Validation du 09/12/2026 (lots 31 à 34 : cholestase RCOG GTG 43, pertes de grossesse répétées ESHRE 2022, CMV HAS 2025 et varicelle RCOG GTG 13, herpès ACOG PB 220 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-HSV-ACC-001",
+      "version": "1.0.0",
+      "title": "Herpès et accouchement : césarienne si lésions génitales ou prodromes au travail ; pas de césarienne pour un simple antécédent ni pour des lésions non génitales (ACOG PB 220)",
+      "domain": "obstetrique",
+      "subdomain": "infections virales",
+      "pathology_ids": [
+        "OB-43"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "hsv_lesions_or_prodrome_at_labour",
+        "hsv_nongenital_lesions_only"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 65,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "any": [
+          {
+            "var": "hsv_lesions_or_prodrome_at_labour",
+            "op": "known"
+          },
+          {
+            "var": "hsv_nongenital_lesions_only",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant"
+      ],
+      "optional_variables": [
+        "hsv_lesions_or_prodrome_at_labour",
+        "hsv_nongenital_lesions_only"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Herpès au moment de l'accouchement : la voie dépend des lésions et des prodromes.",
+        "quote_refs": [
+          "ACOG-PB-220-2020-R04",
+          "ACOG-PB-220-2020-R06"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ACOG-PB-220-2020-R04",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-PB-220-2020-R06",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-PB-220-2020-R07",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Constat au travail saisi par le médecin.",
+      "limitations": "ACOG Practice Bulletin 220 (2020, herpès génital pendant la grossesse ; doses issues des recommandations CDC 2015) ; aucune RPC française sur ce thème dans la base ; décision du médecin.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "lésions au travail",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "hsv_lesions_or_prodrome_at_labour",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "hsv_lesions_or_prodrome_at_labour",
+            "op": "is_true"
+          },
+          "message": "Lésions génitales actives ou prodromes (douleur, brûlure vulvaire) : césarienne indiquée.",
+          "quote_refs": [
+            "ACOG-PB-220-2020-R04"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "hsv_lesions_or_prodrome_at_labour",
+                "op": "is_false"
+              },
+              {
+                "var": "hsv_nongenital_lesions_only",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Lésions non génitales seulement : pas de césarienne ; lésions couvertes par un pansement occlusif, accouchement par voie vaginale.",
+          "quote_refs": [
+            "ACOG-PB-220-2020-R07"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "hsv_lesions_or_prodrome_at_labour",
+                "op": "is_false"
+              },
+              {
+                "not": {
+                  "var": "hsv_nongenital_lesions_only",
+                  "op": "is_true"
+                }
+              }
+            ]
+          },
+          "message": "Antécédent d'herpès sans lésion génitale ni prodrome au travail : pas de césarienne pour ce motif.",
+          "quote_refs": [
+            "ACOG-PB-220-2020-R06"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "14f80baf062020d22a65a7d271f8a5b4eac797599f2ee1b4eb5b26418cc8cddf",
+      "review_note": "Validation du 09/12/2026 (lots 31 à 34 : cholestase RCOG GTG 43, pertes de grossesse répétées ESHRE 2022, CMV HAS 2025 et varicelle RCOG GTG 13, herpès ACOG PB 220 ; points signalés acceptés tels qu'implémentés)"
+    }
+  ]
+}

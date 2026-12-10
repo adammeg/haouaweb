@@ -1,0 +1,1453 @@
+{
+  "_comment": "Règles du périnée obstétrical (CNGOF 2018, RCOG GTG 29, NICE NG235) ; mêmes principes (ancrage, signature).",
+  "rules": [
+    {
+      "rule_id": "OB-PER-ATCD-LOSA-001",
+      "version": "1.0.0",
+      "title": "Grossesse après une lésion du sphincter anal (LOSA) : examen du périnée, information sur le risque de récidive, voie d'accouchement discutée ; pas de césarienne systématique ; pas d'épisiotomie systématique (CNGOF 2018, RCOG, NICE)",
+      "domain": "obstetrique",
+      "subdomain": "périnée",
+      "pathology_ids": [
+        "OB-70"
+      ],
+      "trigger": "accouchement et suites",
+      "trigger_variables": [
+        "previous_oasis",
+        "oasis_sequelae"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "previous_oasis",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "previous_oasis"
+      ],
+      "optional_variables": [
+        "oasis_sequelae"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Antécédent de LOSA : examen clinique prénatal du périnée ; répondre aux questions sur le risque de récidive (de l'ordre de 5 à 8 %) et de séquelles ; discuter la voie d'accouchement (symptômes, degré et réparation de la lésion antérieure, retentissement psychologique) et la consigner ; pas d'épisiotomie systématique, seulement si elle est cliniquement indiquée.",
+        "quote_refs": [
+          "CNGOF-PREVENTION-PERINEALE-2018-S005",
+          "CNGOF-PREVENTION-PERINEALE-2018-S088",
+          "CNGOF-PREVENTION-PERINEALE-2018-S090",
+          "CNGOF-PREVENTION-PERINEALE-2018-S092",
+          "NICE-NG235-2026-1.9.19",
+          "NICE-NG235-2026-1.9.18",
+          "RCOG-GTG29-2015-R033",
+          "RCOG-GTG29-2015-R034"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-PREVENTION-PERINEALE-2018-S005",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-PREVENTION-PERINEALE-2018-S088",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-PREVENTION-PERINEALE-2018-S090",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-PREVENTION-PERINEALE-2018-S092",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.9.19",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.9.18",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG29-2015-R033",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG29-2015-R034",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG29-2015-R035",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-PREVENTION-PERINEALE-2018-S089",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": "RCOG GTG 29 : informer de l'option d'une césarienne programmée si la LOSA antérieure est symptomatique ou si l'échographie endoanale ou la manométrie sont anormales ; CNGOF 2018 : pas de césarienne systématique en prévention de l'incontinence anale, voie d'accouchement discutée avec la femme.",
+      "interpretation_notes": "Les séquelles (symptômes, échographie endoanale, manométrie) sont saisies par le médecin.",
+      "limitations": "CNGOF 2018 (prévention et protection périnéale en obstétrique), RCOG GTG 29 (2015, lésions du sphincter anal) et NICE NG235 (2026, soins pendant le travail) ; décision du médecin et choix de la femme.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "LOSA sans séquelle",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "previous_oasis",
+              "value": true
+            },
+            {
+              "var": "oasis_sequelae",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas d'antécédent",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "previous_oasis",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "oasis_sequelae",
+            "op": "is_true"
+          },
+          "message": "LOSA antérieure symptomatique ou avec anomalie à l'échographie endoanale ou à la manométrie : informer de l'option d'une césarienne programmée (RCOG).",
+          "quote_refs": [
+            "RCOG-GTG29-2015-R035"
+          ]
+        },
+        {
+          "when": {
+            "var": "oasis_sequelae",
+            "op": "is_false"
+          },
+          "message": "LOSA antérieure sans séquelle : pas de césarienne systématique pour prévenir l'incontinence anale (grade B) ; pas de sur-risque d'incontinence anale rapporté après un second accouchement vaginal.",
+          "quote_refs": [
+            "CNGOF-PREVENTION-PERINEALE-2018-S092",
+            "CNGOF-PREVENTION-PERINEALE-2018-S089"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "702663256990c277902748201bc23193c08da65947afb799062a6b36ca16c02c",
+      "review_note": "Validation du 09/12/2026 (lésions périnéales obstétricales, CNGOF 2018 / RCOG GTG 29 / NICE NG235 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-PER-MSF-001",
+      "version": "1.0.0",
+      "title": "Mutilation sexuelle de type III (infibulation) : désinfibulation recommandée avant l'accouchement ; examen prénatal du périnée (CNGOF 2018, NICE)",
+      "domain": "obstetrique",
+      "subdomain": "périnée",
+      "pathology_ids": [
+        "OB-70"
+      ],
+      "trigger": "accouchement et suites",
+      "trigger_variables": [
+        "fgm_type3"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 45,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "fgm_type3",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "fgm_type3"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Infibulation : désinfibulation recommandée avant l'accouchement (diminution du risque de LOSA, grade C) ; examen clinique prénatal du périnée ; informer des difficultés possibles (toucher vaginal, sondage, électrode de scalp), du risque de deuxième stade prolongé et de déchirure, et d'une éventuelle désinfibulation pendant le travail.",
+        "quote_refs": [
+          "CNGOF-PREVENTION-PERINEALE-2018-S004",
+          "CNGOF-PREVENTION-PERINEALE-2018-S005",
+          "NICE-NG235-2026-1.9.20"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-PREVENTION-PERINEALE-2018-S004",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-PREVENTION-PERINEALE-2018-S005",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.9.20",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Rappel ; prise en charge globale des mutilations (fiche GY-31) non encodée.",
+      "limitations": "CNGOF 2018 (prévention et protection périnéale en obstétrique), RCOG GTG 29 (2015, lésions du sphincter anal) et NICE NG235 (2026, soins pendant le travail) ; décision du médecin et choix de la femme.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "infibulation",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "fgm_type3",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "sans",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "fgm_type3",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "cb2f88b106fd78b11ce1fdf40a25fff20666bd149314db418e36e7ba420442e8",
+      "review_note": "Validation du 09/12/2026 (lésions périnéales obstétricales, CNGOF 2018 / RCOG GTG 29 / NICE NG235 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-PER-PERIANAL-001",
+      "version": "1.0.0",
+      "title": "Maladie de Crohn ou lésion périanale pendant la grossesse : examen prénatal du périnée ; césarienne programmée si lésions périanales symptomatiques ; voie discutée si guéries ; pas de césarienne pour un Crohn sans atteinte périanale (CNGOF 2018)",
+      "domain": "obstetrique",
+      "subdomain": "périnée",
+      "pathology_ids": [
+        "OB-70"
+      ],
+      "trigger": "accouchement et suites",
+      "trigger_variables": [
+        "crohn_disease",
+        "perianal_lesion"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 44,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "any": [
+          {
+            "var": "crohn_disease",
+            "op": "is_true"
+          },
+          {
+            "var": "perianal_lesion",
+            "op": "in",
+            "values": [
+              "symptomatique",
+              "guerie"
+            ]
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant"
+      ],
+      "optional_variables": [
+        "crohn_disease",
+        "perianal_lesion"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Maladie de Crohn ou lésion périanale : examen clinique prénatal du périnée ; une lésion périanale augmente le risque de déchirure du 4e degré.",
+        "quote_refs": [
+          "CNGOF-PREVENTION-PERINEALE-2018-S005",
+          "CNGOF-PREVENTION-PERINEALE-2018-S002"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-PREVENTION-PERINEALE-2018-S005",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-PREVENTION-PERINEALE-2018-S002",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-PREVENTION-PERINEALE-2018-S098",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-PREVENTION-PERINEALE-2018-S099",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-PREVENTION-PERINEALE-2018-S096",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-PREVENTION-PERINEALE-2018-S097",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-PREVENTION-PERINEALE-2018-S003",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Lésion périanale saisie par le médecin.",
+      "limitations": "CNGOF 2018 (prévention et protection périnéale en obstétrique), RCOG GTG 29 (2015, lésions du sphincter anal) et NICE NG235 (2026, soins pendant le travail) ; décision du médecin et choix de la femme.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "Crohn sans atteinte périanale",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "crohn_disease",
+              "value": true
+            },
+            {
+              "var": "perianal_lesion",
+              "value": "aucune"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "ni Crohn ni lésion",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "crohn_disease",
+              "value": false
+            },
+            {
+              "var": "perianal_lesion",
+              "value": "aucune"
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "perianal_lesion",
+            "op": "in",
+            "values": [
+              "symptomatique"
+            ]
+          },
+          "message": "Lésions périanales symptomatiques : proposer une césarienne programmée (grade C).",
+          "quote_refs": [
+            "CNGOF-PREVENTION-PERINEALE-2018-S098"
+          ]
+        },
+        {
+          "when": {
+            "var": "perianal_lesion",
+            "op": "in",
+            "values": [
+              "guerie"
+            ]
+          },
+          "message": "Lésions périanales guéries : voie d'accouchement à discuter avec la femme.",
+          "quote_refs": [
+            "CNGOF-PREVENTION-PERINEALE-2018-S099"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "crohn_disease",
+                "op": "is_true"
+              },
+              {
+                "var": "perianal_lesion",
+                "op": "in",
+                "values": [
+                  "aucune"
+                ]
+              }
+            ]
+          },
+          "message": "Maladie de Crohn sans manifestation périanale : pas de contre-indication à l'accouchement vaginal ; pas de césarienne programmée au motif de la protection périnéale (grade B).",
+          "quote_refs": [
+            "CNGOF-PREVENTION-PERINEALE-2018-S096",
+            "CNGOF-PREVENTION-PERINEALE-2018-S097",
+            "CNGOF-PREVENTION-PERINEALE-2018-S003"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "681c69a07c5e2a8cfefd318015513745f83a8c53c94fb48e5057bfca3df830e2",
+      "review_note": "Validation du 09/12/2026 (lésions périnéales obstétricales, CNGOF 2018 / RCOG GTG 29 / NICE NG235 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-PER-INSTR-001",
+      "version": "1.0.0",
+      "title": "Naissance avec instrument : ventouse de préférence si plusieurs instruments sont possibles ; épisiotomie médio-latérale à 60° à envisager ; antibioprophylaxie par amoxicilline-acide clavulanique IV en dose unique dans les 6 heures (CNGOF 2018, RCOG, NICE)",
+      "domain": "obstetrique",
+      "subdomain": "périnée",
+      "pathology_ids": [
+        "OB-70"
+      ],
+      "trigger": "accouchement et suites",
+      "trigger_variables": [
+        "instrumental_vaginal_birth"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 50,
+      "applicability": {
+        "any": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          },
+          {
+            "var": "phase",
+            "op": "==",
+            "value": "postnatal"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "instrumental_vaginal_birth",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "instrumental_vaginal_birth"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [
+        "penicillin_allergy"
+      ],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Naissance avec instrument : si plusieurs instruments sont possibles, ventouse de préférence (moins de LOSA) ; forceps ou spatules retirés juste avant la déflexion céphalique ; épisiotomie médio-latérale à envisager pour éviter une LOSA, angle d'incision de 60° ; analgésie efficace avant le geste.",
+        "quote_refs": [
+          "CNGOF-PREVENTION-PERINEALE-2018-S057",
+          "CNGOF-PREVENTION-PERINEALE-2018-S058",
+          "CNGOF-PREVENTION-PERINEALE-2018-S056",
+          "RCOG-GTG29-2015-R007",
+          "CNGOF-PREVENTION-PERINEALE-2018-S067",
+          "RCOG-GTG29-2015-R008",
+          "NICE-NG235-2026-1.9.23"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-PREVENTION-PERINEALE-2018-S057",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-PREVENTION-PERINEALE-2018-S058",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-PREVENTION-PERINEALE-2018-S056",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG29-2015-R007",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-PREVENTION-PERINEALE-2018-S067",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG29-2015-R008",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.9.23",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.9.43",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": "Angle de l'épisiotomie médio-latérale : 60° au moment de l'incision (CNGOF 2018, RCOG) ; NICE NG235 : entre 45 et 60° par rapport à l'axe vertical.",
+      "interpretation_notes": "Recommandation médicamenteuse (antibioprophylaxie) : suspendue tant que l'allergie à la pénicilline n'est pas documentée. La source ne donne pas la dose d'amoxicilline-acide clavulanique.",
+      "limitations": "CNGOF 2018 (prévention et protection périnéale en obstétrique), RCOG GTG 29 (2015, lésions du sphincter anal) et NICE NG235 (2026, soins pendant le travail) ; décision du médecin et choix de la femme.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "ventouse",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "postpartum",
+              "value": true
+            },
+            {
+              "var": "instrumental_vaginal_birth",
+              "value": true
+            },
+            {
+              "var": "penicillin_allergy",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "sans instrument",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "postpartum",
+              "value": true
+            },
+            {
+              "var": "instrumental_vaginal_birth",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "penicillin_allergy",
+            "op": "is_true"
+          },
+          "message": "Allergie à la pénicilline : antibioprophylaxie par une alternative définie localement, en dose unique dans les 6 heures après le clampage du cordon.",
+          "quote_refs": [
+            "NICE-NG235-2026-1.9.43"
+          ]
+        },
+        {
+          "when": {
+            "var": "penicillin_allergy",
+            "op": "is_false"
+          },
+          "message": "Antibioprophylaxie : amoxicilline-acide clavulanique intraveineuse en dose unique dans les 6 heures après le clampage du cordon.",
+          "quote_refs": [
+            "NICE-NG235-2026-1.9.43"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "9bd0f82c55edde3e3f2c9a0d2c06e99401d998b1b3dd7f864b08aa3a4e520f6b",
+      "review_note": "Validation du 09/12/2026 (lésions périnéales obstétricales, CNGOF 2018 / RCOG GTG 29 / NICE NG235 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-PER-EXAM-001",
+      "version": "1.0.0",
+      "title": "Après tout accouchement vaginal : examen systématique du périnée avec toucher rectal pour rechercher une LOSA ; second avis en cas de doute ; classer au degré supérieur si doute (CNGOF 2018, RCOG, NICE)",
+      "domain": "obstetrique",
+      "subdomain": "périnée",
+      "pathology_ids": [
+        "OB-70"
+      ],
+      "trigger": "accouchement et suites",
+      "trigger_variables": [
+        "vaginal_birth_current"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 48,
+      "applicability": {
+        "all": [
+          {
+            "var": "phase",
+            "op": "==",
+            "value": "postnatal"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "vaginal_birth_current",
+            "op": "is_true"
+          },
+          {
+            "not": {
+              "var": "perineal_tear_degree",
+              "op": "known"
+            }
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "vaginal_birth_current"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Juste après l'accouchement : examen systématique du périnée, avec toucher rectal, à la recherche d'une LOSA ou d'une déchirure en boutonnière, avant toute suture (explication, analgésie, bon éclairage, position adaptée) ; second avis en cas de doute ; en cas de doute sur le degré d'une déchirure du 3e degré, retenir le degré supérieur ; documenter l'examen.",
+        "quote_refs": [
+          "CNGOF-PREVENTION-PERINEALE-2018-S015",
+          "RCOG-GTG29-2015-R011",
+          "NICE-NG235-2026-1.12.5",
+          "NICE-NG235-2026-1.12.7",
+          "CNGOF-PREVENTION-PERINEALE-2018-S016",
+          "RCOG-GTG29-2015-R003",
+          "NICE-NG235-2026-1.12.11"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-PREVENTION-PERINEALE-2018-S015",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG29-2015-R011",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.12.5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.12.7",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-PREVENTION-PERINEALE-2018-S016",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG29-2015-R003",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.12.11",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Rappel affiché tant que le degré de la lésion n'est pas saisi.",
+      "limitations": "CNGOF 2018 (prévention et protection périnéale en obstétrique), RCOG GTG 29 (2015, lésions du sphincter anal) et NICE NG235 (2026, soins pendant le travail) ; décision du médecin et choix de la femme.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "accouchement, lésion non saisie",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "postpartum",
+              "value": true
+            },
+            {
+              "var": "vaginal_birth_current",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "lésion saisie",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "postpartum",
+              "value": true
+            },
+            {
+              "var": "vaginal_birth_current",
+              "value": true
+            },
+            {
+              "var": "perineal_tear_degree",
+              "value": "2"
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "8035cb5b4f45c46a20c577d467912f905ef401e25cd4c40ade5bb402cccfbdcc",
+      "review_note": "Validation du 09/12/2026 (lésions périnéales obstétricales, CNGOF 2018 / RCOG GTG 29 / NICE NG235 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-PER-SUTURE-001",
+      "version": "1.0.0",
+      "title": "Déchirure du 1er ou du 2e degré ou épisiotomie : suture en surjet continu au fil synthétique résorbable ; 1er degré affronté qui ne saigne pas : suture non obligatoire ; anesthésie locale efficace ; AINS par voie rectale sauf contre-indication (CNGOF 2018, NICE)",
+      "domain": "obstetrique",
+      "subdomain": "périnée",
+      "pathology_ids": [
+        "OB-70"
+      ],
+      "trigger": "accouchement et suites",
+      "trigger_variables": [
+        "perineal_tear_degree"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 35,
+      "applicability": {
+        "all": [
+          {
+            "var": "phase",
+            "op": "==",
+            "value": "postnatal"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "perineal_tear_degree",
+            "op": "in",
+            "values": [
+              "1",
+              "2"
+            ]
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "perineal_tear_degree"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Réparation du périnée le plus tôt possible, sous analgésie efficace (infiltration de lidocaïne ou complément de péridurale) ; asepsie, compte des compresses et aiguilles, toucher rectal après la réparation ; informer la femme (étendue, antalgie, hygiène, rééducation du plancher pelvien) ; AINS par voie rectale après la réparation sauf contre-indication.",
+        "quote_refs": [
+          "NICE-NG235-2026-1.12.13",
+          "NICE-NG235-2026-1.12.14",
+          "NICE-NG235-2026-1.12.23",
+          "NICE-NG235-2026-1.12.22"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG235-2026-1.12.13",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.12.14",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.12.23",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.12.22",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.12.16",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-PREVENTION-PERINEALE-2018-S070",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.12.17",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.12.18",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.12.19",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.12.20",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-PREVENTION-PERINEALE-2018-S073",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-PREVENTION-PERINEALE-2018-S071",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Les AINS sont proposés « provided these drugs are not contraindicated » : vérification laissée au médecin (pas de variable dédiée).",
+      "limitations": "CNGOF 2018 (prévention et protection périnéale en obstétrique), RCOG GTG 29 (2015, lésions du sphincter anal) et NICE NG235 (2026, soins pendant le travail) ; décision du médecin et choix de la femme.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "2e degré",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "postpartum",
+              "value": true
+            },
+            {
+              "var": "perineal_tear_degree",
+              "value": "2"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "3b",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "postpartum",
+              "value": true
+            },
+            {
+              "var": "perineal_tear_degree",
+              "value": "3b"
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "perineal_tear_degree",
+            "op": "in",
+            "values": [
+              "1"
+            ]
+          },
+          "message": "1er degré : suture conseillée sauf berges bien affrontées qui ne saignent pas (grade B).",
+          "quote_refs": [
+            "NICE-NG235-2026-1.12.16",
+            "CNGOF-PREVENTION-PERINEALE-2018-S070"
+          ]
+        },
+        {
+          "when": {
+            "var": "perineal_tear_degree",
+            "op": "in",
+            "values": [
+              "2"
+            ]
+          },
+          "message": "2e degré ou épisiotomie : suture du muscle en surjet continu non passé (grade A), au fil synthétique résorbable standard ou à absorption rapide ; peau en surjet intradermique seulement si elle n'est pas affrontée.",
+          "quote_refs": [
+            "NICE-NG235-2026-1.12.17",
+            "NICE-NG235-2026-1.12.18",
+            "NICE-NG235-2026-1.12.19",
+            "NICE-NG235-2026-1.12.20",
+            "CNGOF-PREVENTION-PERINEALE-2018-S073",
+            "CNGOF-PREVENTION-PERINEALE-2018-S071"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "03a3c807c1821f0297e2e349bb78259eb5ea37959f83cc1f840e8ce61eab0b25",
+      "review_note": "Validation du 09/12/2026 (lésions périnéales obstétricales, CNGOF 2018 / RCOG GTG 29 / NICE NG235 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-PER-LOSA-REP-001",
+      "version": "1.0.0",
+      "title": "Lésion du sphincter anal (3e ou 4e degré) : réparation par un opérateur formé, au bloc sous anesthésie locorégionale ou générale ; technique selon le degré ; toucher rectal après ; compte rendu détaillé (RCOG, CNGOF 2018)",
+      "domain": "obstetrique",
+      "subdomain": "périnée",
+      "pathology_ids": [
+        "OB-70"
+      ],
+      "trigger": "accouchement et suites",
+      "trigger_variables": [
+        "perineal_tear_degree"
+      ],
+      "kind": "alert",
+      "severity": "high",
+      "priority": 70,
+      "applicability": {
+        "all": [
+          {
+            "var": "phase",
+            "op": "==",
+            "value": "postnatal"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "perineal_tear_degree",
+            "op": "in",
+            "values": [
+              "3a",
+              "3b",
+              "3c",
+              "4"
+            ]
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "perineal_tear_degree"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "alert",
+        "message": "LOSA : réparation par un praticien formé (ou un interne supervisé), au bloc opératoire, sous anesthésie locorégionale ou générale, avec bon éclairage et instruments adaptés (en salle de naissance seulement après avis d'un senior) ; en cas de saignement abondant, méchage vaginal et bloc au plus vite ; en cas de difficulté, réparation différable de quelques heures ; éviter les points en X ; toucher rectal après la réparation (retirer tout fil transfixiant) ; compte rendu détaillé des structures atteintes, de la technique et du matériel.",
+        "quote_refs": [
+          "RCOG-GTG29-2015-R012",
+          "RCOG-GTG29-2015-R013",
+          "CNGOF-PREVENTION-PERINEALE-2018-S079",
+          "RCOG-GTG29-2015-R014",
+          "RCOG-GTG29-2015-R015",
+          "CNGOF-PREVENTION-PERINEALE-2018-S074",
+          "RCOG-GTG29-2015-R037"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "RCOG-GTG29-2015-R012",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG29-2015-R013",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-PREVENTION-PERINEALE-2018-S079",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG29-2015-R014",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG29-2015-R015",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-PREVENTION-PERINEALE-2018-S074",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG29-2015-R037",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG29-2015-R019",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG29-2015-R018",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-PREVENTION-PERINEALE-2018-S077",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG29-2015-R021",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG29-2015-R022",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG29-2015-R016",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG29-2015-R020",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG29-2015-R017",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-PREVENTION-PERINEALE-2018-S012",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Alerte non masquable ; le degré est saisi par le médecin (degré supérieur en cas de doute).",
+      "limitations": "CNGOF 2018 (prévention et protection périnéale en obstétrique), RCOG GTG 29 (2015, lésions du sphincter anal) et NICE NG235 (2026, soins pendant le travail) ; décision du médecin et choix de la femme.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "3b",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "postpartum",
+              "value": true
+            },
+            {
+              "var": "perineal_tear_degree",
+              "value": "3b"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "2e degré",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "postpartum",
+              "value": true
+            },
+            {
+              "var": "perineal_tear_degree",
+              "value": "2"
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "perineal_tear_degree",
+            "op": "in",
+            "values": [
+              "3a"
+            ]
+          },
+          "message": "3a (rupture partielle du sphincter externe) : suture bout-à-bout.",
+          "quote_refs": [
+            "RCOG-GTG29-2015-R019"
+          ]
+        },
+        {
+          "when": {
+            "var": "perineal_tear_degree",
+            "op": "in",
+            "values": [
+              "3b"
+            ]
+          },
+          "message": "3b : sphincter externe en paletot ou bout-à-bout si la rupture est complète (résultats équivalents), bout-à-bout si elle est partielle ; fil monofilament 3-0 PDS ou tressé 2-0 polyglactine ; noeuds enfouis sous les muscles superficiels.",
+          "quote_refs": [
+            "RCOG-GTG29-2015-R018",
+            "RCOG-GTG29-2015-R019",
+            "CNGOF-PREVENTION-PERINEALE-2018-S077",
+            "RCOG-GTG29-2015-R021",
+            "RCOG-GTG29-2015-R022"
+          ]
+        },
+        {
+          "when": {
+            "var": "perineal_tear_degree",
+            "op": "in",
+            "values": [
+              "3c",
+              "4"
+            ]
+          },
+          "message": "3c ou 4 : muqueuse anorectale suturée (polyglactine 3-0) si elle est atteinte ; sphincter interne réparé séparément par points séparés ou en U, sans chevauchement ; sphincter externe en paletot ou bout-à-bout ; pronostic fonctionnel moins bon que pour 3a-3b.",
+          "quote_refs": [
+            "RCOG-GTG29-2015-R016",
+            "RCOG-GTG29-2015-R020",
+            "RCOG-GTG29-2015-R017",
+            "RCOG-GTG29-2015-R018",
+            "CNGOF-PREVENTION-PERINEALE-2018-S012"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "20256714985b59c79c98f239d750056b5b516f900c14bfb5f2acf098531d21f8",
+      "review_note": "Validation du 09/12/2026 (lésions périnéales obstétricales, CNGOF 2018 / RCOG GTG 29 / NICE NG235 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-PER-LOSA-SUITES-001",
+      "version": "1.0.0",
+      "title": "Après réparation d'une LOSA : antibiotiques à large spectre, laxatifs sans agent de lest systématique, kinésithérapie, revue à 6-12 semaines ; avis spécialisé si incontinence ou douleur (RCOG)",
+      "domain": "obstetrique",
+      "subdomain": "périnée",
+      "pathology_ids": [
+        "OB-70"
+      ],
+      "trigger": "accouchement et suites",
+      "trigger_variables": [
+        "perineal_tear_degree"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 55,
+      "applicability": {
+        "all": [
+          {
+            "var": "phase",
+            "op": "==",
+            "value": "postnatal"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "perineal_tear_degree",
+            "op": "in",
+            "values": [
+              "3a",
+              "3b",
+              "3c",
+              "4"
+            ]
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "perineal_tear_degree"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [
+        "antibiotic_allergy_history"
+      ],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Après réparation d'une LOSA : antibiotiques à large spectre (infection, désunion) ; laxatifs, sans agent de lest systématique ; kinésithérapie possible ; information complète, écrite, sur la lésion ; revue habituellement 6 à 12 semaines après l'accouchement, si possible par un clinicien spécialisé ; incontinence ou douleur : avis d'un gynécologue spécialisé ou d'un chirurgien colorectal ; 60 à 80 % des femmes sont asymptomatiques à 12 mois.",
+        "quote_refs": [
+          "RCOG-GTG29-2015-R025",
+          "RCOG-GTG29-2015-R026",
+          "RCOG-GTG29-2015-R027",
+          "RCOG-GTG29-2015-R029",
+          "RCOG-GTG29-2015-R038",
+          "RCOG-GTG29-2015-R030",
+          "RCOG-GTG29-2015-R031",
+          "RCOG-GTG29-2015-R032"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "RCOG-GTG29-2015-R025",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG29-2015-R026",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG29-2015-R027",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG29-2015-R029",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG29-2015-R038",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG29-2015-R030",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG29-2015-R031",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG29-2015-R032",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Recommandation médicamenteuse : suspendue tant que l'allergie aux antibiotiques n'est pas documentée ; molécule et dose non précisées par la source (protocole local, R028).",
+      "limitations": "CNGOF 2018 (prévention et protection périnéale en obstétrique), RCOG GTG 29 (2015, lésions du sphincter anal) et NICE NG235 (2026, soins pendant le travail) ; décision du médecin et choix de la femme.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "LOSA 4",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "postpartum",
+              "value": true
+            },
+            {
+              "var": "perineal_tear_degree",
+              "value": "4"
+            },
+            {
+              "var": "antibiotic_allergy_history",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "1er degré",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "postpartum",
+              "value": true
+            },
+            {
+              "var": "perineal_tear_degree",
+              "value": "1"
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "83dbd5a1462305e72f2dc7000df00108408d3196a02949987b24b86033820f60",
+      "review_note": "Validation du 09/12/2026 (lésions périnéales obstétricales, CNGOF 2018 / RCOG GTG 29 / NICE NG235 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-PER-CS-PREV-001",
+      "version": "1.0.0",
+      "title": "Demande de césarienne programmée pour protéger le périnée : non recommandée en prévention primaire de l'incontinence urinaire ou anale, du prolapsus ou des troubles sexuels (CNGOF 2018)",
+      "domain": "obstetrique",
+      "subdomain": "périnée",
+      "pathology_ids": [
+        "OB-70"
+      ],
+      "trigger": "accouchement et suites",
+      "trigger_variables": [
+        "cs_request_perineal_protection"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 30,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "cs_request_perineal_protection",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "cs_request_perineal_protection"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Césarienne programmée pour protéger le périnée : non recommandée en prévention primaire de l'incontinence urinaire ou anale postnatale (grade B), du prolapsus génital (accord professionnel), pour protéger la fonction sexuelle (grade C), ni en prévention secondaire d'une incontinence urinaire opérée ou non (grade C) ; en discuter avec la femme.",
+        "quote_refs": [
+          "CNGOF-PREVENTION-PERINEALE-2018-S082",
+          "CNGOF-PREVENTION-PERINEALE-2018-S084",
+          "CNGOF-PREVENTION-PERINEALE-2018-S087",
+          "CNGOF-PREVENTION-PERINEALE-2018-S095"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-PREVENTION-PERINEALE-2018-S082",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-PREVENTION-PERINEALE-2018-S084",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-PREVENTION-PERINEALE-2018-S087",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-PREVENTION-PERINEALE-2018-S095",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Rappel ; les situations particulières (antécédent de LOSA, lésions périanales) ont leurs règles.",
+      "limitations": "CNGOF 2018 (prévention et protection périnéale en obstétrique), RCOG GTG 29 (2015, lésions du sphincter anal) et NICE NG235 (2026, soins pendant le travail) ; décision du médecin et choix de la femme.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "demande",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "cs_request_perineal_protection",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas de demande",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "cs_request_perineal_protection",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "73c8e1a0bd2ec8844267b85e323eeb91de4bf21399f2419c207f596ab449bcda",
+      "review_note": "Validation du 09/12/2026 (lésions périnéales obstétricales, CNGOF 2018 / RCOG GTG 29 / NICE NG235 ; points signalés acceptés tels qu'implémentés)"
+    }
+  ]
+}

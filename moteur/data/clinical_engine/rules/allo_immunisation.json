@@ -1,0 +1,977 @@
+{
+  "_comment": "Règles de l'allo-immunisation et de la prévention anti-D (HAS 2016, CNGOF 2024, NICE, RCOG) ; mêmes principes (ancrage, signature).",
+  "rules": [
+    {
+      "rule_id": "OB-RH-SURV-001",
+      "version": "1.0.0",
+      "title": "Femme enceinte rhésus D négatif non immunisée : RAI au 6e et au 8e mois (sauf anti-D à 28 SA) ; prophylaxie anti-D à 28 SA (HAS 2016, NICE NG201)",
+      "domain": "obstetrique",
+      "subdomain": "allo-immunisation",
+      "pathology_ids": [
+        "OB-56"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "rhd_negative",
+        "anti_d_28_given"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "rhd_negative",
+            "op": "is_true"
+          },
+          {
+            "var": "rhd_sensitised",
+            "op": "is_false"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "rhd_negative",
+        "rhd_sensitised"
+      ],
+      "optional_variables": [
+        "anti_d_28_given"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Rhésus D négatif non immunisée : groupe sanguin complet (deux déterminations), RAI au 6e mois et au 8e mois (8e mois non nécessaire si une injection anti-D a été faite à 28 SA) ; RAI positive : identification et titrage obligatoires.",
+        "quote_refs": [
+          "HAS-SUIVI-GROSSESSE-2016-E4-1",
+          "HAS-SUIVI-GROSSESSE-2016-E8-02",
+          "HAS-SUIVI-GROSSESSE-2016-E8-03"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "HAS-SUIVI-GROSSESSE-2016-E4-1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-SUIVI-GROSSESSE-2016-E8-02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-SUIVI-GROSSESSE-2016-E8-03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG201-2021-1.2.16",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": "OMS 2016 (soins prénatals) : prophylaxie anti-D anténatale systématique à 28 et 34 SA recommandée seulement dans le cadre d'une recherche rigoureuse ; HAS et NICE : prophylaxie à 28 SA.",
+      "interpretation_notes": "Prophylaxie de 28 SA : la source NICE renvoie à une évaluation technologique (TA156) non intégrée ; dose non disponible dans la base.",
+      "limitations": "HAS 2016 (suivi de grossesse), CNGOF 2024 (anti-RH1 avant 12 SA), NICE NG126 (2026) et NG201 (2021), RCOG GTG 63 (2011) ; la RPC complète du CNGOF sur la prévention de l'allo-immunisation RH1 (28 SA, doses) n'est pas dans la base. Posologies : seulement celles que la source imprime.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "30 SA sans anti-D",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": "30+0"
+            },
+            {
+              "var": "rhd_negative",
+              "value": true
+            },
+            {
+              "var": "rhd_sensitised",
+              "value": false
+            },
+            {
+              "var": "anti_d_28_given",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "rhésus positif",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "rhd_negative",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "ga_weeks",
+            "op": "<",
+            "value": 28,
+            "unit": "weeks",
+            "anchor": "At the antenatal appointment at 28 weeks"
+          },
+          "message": "Avant 28 SA : RAI au 6e mois ; prévoir la prophylaxie anti-D à la consultation de 28 SA (avec numération, groupe et recherche d'anticorps).",
+          "quote_refs": [
+            "HAS-SUIVI-GROSSESSE-2016-E8-03",
+            "NICE-NG201-2021-1.2.16"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "ga_weeks",
+                "op": ">=",
+                "value": 28,
+                "unit": "weeks",
+                "anchor": "At the antenatal appointment at 28 weeks"
+              },
+              {
+                "var": "anti_d_28_given",
+                "op": "is_false"
+              }
+            ]
+          },
+          "message": "À partir de 28 SA sans prophylaxie faite : proposer la prophylaxie anti-D (femme non immunisée).",
+          "quote_refs": [
+            "NICE-NG201-2021-1.2.16"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "ga_weeks",
+                "op": ">=",
+                "value": 28,
+                "unit": "weeks",
+                "anchor": "At the antenatal appointment at 28 weeks"
+              },
+              {
+                "var": "anti_d_28_given",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Anti-D faite à 28 SA : RAI du 8e mois non nécessaire.",
+          "quote_refs": [
+            "HAS-SUIVI-GROSSESSE-2016-E8-03"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "e10ca82b4077f371c3e06d43ef6871d0348b178ed5efb703af038d4782c108d6",
+      "review_note": "Validation du 09/12/2026 (allo-immunisation et prévention anti-D, HAS 2016 / CNGOF 2024 / NICE / RCOG ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-RH-T1-001",
+      "version": "1.0.0",
+      "title": "Rhésus D négatif avant 12 SA (métrorragies, fausse couche, IVG, grossesse arrêtée) : pas d'immunoglobulines anti-D ; grossesse extra-utérine : données insuffisantes (CNGOF 2024, NICE, OMS)",
+      "domain": "obstetrique",
+      "subdomain": "allo-immunisation",
+      "pathology_ids": [
+        "OB-56"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "rh_sensitising_event"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 42,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "rhd_negative",
+            "op": "is_true"
+          },
+          {
+            "var": "rh_sensitising_event",
+            "op": "known"
+          },
+          {
+            "var": "ga_weeks",
+            "op": "<",
+            "value": 12,
+            "unit": "weeks",
+            "anchor": "avant 12 semaines d’aménorrhée"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "rhd_negative",
+        "rh_sensitising_event",
+        "ga_days"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Avant 12 SA : la datation échographique prime sur la date des dernières règles en cas de discordance.",
+        "quote_refs": [
+          "NICE-NG126-2026-1.18.1"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG126-2026-1.18.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-ANTI-RH1-2024-R1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-ANTI-RH1-2024-R2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-ABORTION-CARE-2022-R8",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-ANTI-RH1-2024-R3",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": "CNGOF 2024 : données insuffisantes pour l'anti-D en cas de grossesse extra-utérine ; NICE NG126 : pas d'anti-D jusqu'à 11+6 SA, anti-D à 12+0-12+6 SA en cas de traitement médical ou chirurgical.",
+      "interpretation_notes": "Terme saisi (ga_days) ; le test de Kleihauer n'est pas utilisé pour quantifier l'hémorragie fœto-maternelle à ce stade (NICE).",
+      "limitations": "HAS 2016 (suivi de grossesse), CNGOF 2024 (anti-RH1 avant 12 SA), NICE NG126 (2026) et NG201 (2021), RCOG GTG 63 (2011) ; la RPC complète du CNGOF sur la prévention de l'allo-immunisation RH1 (28 SA, doses) n'est pas dans la base. Posologies : seulement celles que la source imprime.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "fausse couche 9 SA",
+          "observations": [
+            {
+              "var": "ga_days",
+              "value": "9+0"
+            },
+            {
+              "var": "rhd_negative",
+              "value": true
+            },
+            {
+              "var": "rh_sensitising_event",
+              "value": "fausse_couche_ivg_grossesse_arretee"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "13 SA",
+          "observations": [
+            {
+              "var": "ga_days",
+              "value": "13+0"
+            },
+            {
+              "var": "rhd_negative",
+              "value": true
+            },
+            {
+              "var": "rh_sensitising_event",
+              "value": "metrorragies"
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "rh_sensitising_event",
+            "op": "in",
+            "values": [
+              "fausse_couche_ivg_grossesse_arretee",
+              "metrorragies"
+            ]
+          },
+          "message": "Avant 12 SA (fausse couche, IVG, grossesse arrêtée, métrorragies sur grossesse évolutive) : ne pas administrer d'immunoglobulines anti-D (CNGOF, OMS pour l'avortement, NICE jusqu'à 11+6 SA).",
+          "quote_refs": [
+            "CNGOF-ANTI-RH1-2024-R1",
+            "CNGOF-ANTI-RH1-2024-R2",
+            "WHO-ABORTION-CARE-2022-R8",
+            "NICE-NG126-2026-1.18.1"
+          ]
+        },
+        {
+          "when": {
+            "var": "rh_sensitising_event",
+            "op": "in",
+            "values": [
+              "grossesse_extra_uterine"
+            ]
+          },
+          "message": "Grossesse extra-utérine avant 12 SA : données insuffisantes pour l'anti-D selon le CNGOF ; NICE ne la propose pas jusqu'à 11+6 SA.",
+          "quote_refs": [
+            "CNGOF-ANTI-RH1-2024-R3",
+            "NICE-NG126-2026-1.18.1"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "870dd7495787c1304dc1e0164bb448a2310deca9cc54bdb6a6787371c64a1567",
+      "review_note": "Validation du 09/12/2026 (allo-immunisation et prévention anti-D, HAS 2016 / CNGOF 2024 / NICE / RCOG ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-RH-12SA-001",
+      "version": "1.0.0",
+      "title": "Rhésus D négatif à 12+0-12+6 SA : anti-D (au moins 250 UI) en cas de traitement médical ou chirurgical d'une fausse couche ou d'une GEU ; à envisager en cas de menace avec saignement abondant ou récidivant (NICE NG126)",
+      "domain": "obstetrique",
+      "subdomain": "allo-immunisation",
+      "pathology_ids": [
+        "OB-56"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "rh_sensitising_event"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 44,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "all": [
+              {
+                "var": "rhd_negative",
+                "op": "is_true"
+              },
+              {
+                "var": "rhd_sensitised",
+                "op": "is_false"
+              }
+            ]
+          },
+          {
+            "var": "rh_sensitising_event",
+            "op": "in",
+            "values": [
+              "fausse_couche_ivg_grossesse_arretee",
+              "grossesse_extra_uterine",
+              "metrorragies"
+            ]
+          },
+          {
+            "var": "ga_completed_weeks",
+            "op": "between",
+            "min": 12,
+            "max": 12,
+            "unit": "weeks",
+            "anchor": "12+0 to 12+6 completed weeks"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "rhd_negative",
+        "rhd_sensitised",
+        "rh_sensitising_event",
+        "ga_days"
+      ],
+      "optional_variables": [
+        "medical_or_surgical_management",
+        "heavy_or_recurrent_bleeding"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Anti-D : produit dérivé du plasma, sans cellules sanguines (produit sanguin filtré) ; en discuter avec la femme.",
+        "quote_refs": [
+          "NICE-NG126-2026-1.18.4"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG126-2026-1.18.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG126-2026-1.18.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG126-2026-1.18.3",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Terme en semaines révolues (12 = 12+0 à 12+6).",
+      "limitations": "HAS 2016 (suivi de grossesse), CNGOF 2024 (anti-RH1 avant 12 SA), NICE NG126 (2026) et NG201 (2021), RCOG GTG 63 (2011) ; la RPC complète du CNGOF sur la prévention de l'allo-immunisation RH1 (28 SA, doses) n'est pas dans la base. Posologies : seulement celles que la source imprime.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "GEU opérée 12+3",
+          "observations": [
+            {
+              "var": "ga_days",
+              "value": "12+3"
+            },
+            {
+              "var": "rhd_negative",
+              "value": true
+            },
+            {
+              "var": "rhd_sensitised",
+              "value": false
+            },
+            {
+              "var": "rh_sensitising_event",
+              "value": "grossesse_extra_uterine"
+            },
+            {
+              "var": "medical_or_surgical_management",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "11+6",
+          "observations": [
+            {
+              "var": "ga_days",
+              "value": "11+6"
+            },
+            {
+              "var": "rhd_negative",
+              "value": true
+            },
+            {
+              "var": "rhd_sensitised",
+              "value": false
+            },
+            {
+              "var": "rh_sensitising_event",
+              "value": "grossesse_extra_uterine"
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "rh_sensitising_event",
+                "op": "in",
+                "values": [
+                  "fausse_couche_ivg_grossesse_arretee",
+                  "grossesse_extra_uterine"
+                ]
+              },
+              {
+                "var": "medical_or_surgical_management",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Traitement médical ou chirurgical d'une fausse couche ou d'une GEU : proposer l'anti-D.",
+          "quote_refs": [
+            "NICE-NG126-2026-1.18.2"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "rh_sensitising_event",
+                "op": "in",
+                "values": [
+                  "metrorragies"
+                ]
+              },
+              {
+                "var": "heavy_or_recurrent_bleeding",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Menace de fausse couche avec saignement abondant ou récidivant : envisager l'anti-D.",
+          "quote_refs": [
+            "NICE-NG126-2026-1.18.3"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "6ea2312dbe8ef09e6c25303acc09b1e9aeaa43e02c0665cba97ab180c3da8b02",
+      "review_note": "Validation du 09/12/2026 (allo-immunisation et prévention anti-D, HAS 2016 / CNGOF 2024 / NICE / RCOG ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-RH-SAIGN-T2-001",
+      "version": "1.0.0",
+      "title": "Rhésus D négatif, saignement vaginal de 13+0 à 19+6 SA : immunoglobulines anti-D (NICE NG201, RCOG)",
+      "domain": "obstetrique",
+      "subdomain": "allo-immunisation",
+      "pathology_ids": [
+        "OB-56"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "rh_sensitising_event"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 46,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "all": [
+              {
+                "var": "rhd_negative",
+                "op": "is_true"
+              },
+              {
+                "var": "rhd_sensitised",
+                "op": "is_false"
+              }
+            ]
+          },
+          {
+            "var": "rh_sensitising_event",
+            "op": "in",
+            "values": [
+              "metrorragies"
+            ]
+          },
+          {
+            "var": "ga_weeks",
+            "op": ">=",
+            "value": 13,
+            "unit": "weeks",
+            "anchor": "after 13 weeks of pregnancy"
+          },
+          {
+            "var": "ga_weeks",
+            "op": "<",
+            "value": 20,
+            "unit": "weeks",
+            "anchor": "after 20+0 weeks of gestation"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "rhd_negative",
+        "rhd_sensitised",
+        "rh_sensitising_event",
+        "ga_days"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Saignement vaginal après 13 SA chez une femme rhésus D négatif à risque d'immunisation : proposer l'anti-D, que la prophylaxie de routine ait été faite ou non ; à partir de 20+0 SA, règle propre (dose).",
+        "quote_refs": [
+          "NICE-NG201-2021-1.4.16",
+          "RCOG-GTG63-2011-R043",
+          "RCOG-GTG63-2011-R045"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG201-2021-1.4.16",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG63-2011-R043",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG63-2011-R045",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Aucune dose pour cette période dans les sources de la base.",
+      "limitations": "HAS 2016 (suivi de grossesse), CNGOF 2024 (anti-RH1 avant 12 SA), NICE NG126 (2026) et NG201 (2021), RCOG GTG 63 (2011) ; la RPC complète du CNGOF sur la prévention de l'allo-immunisation RH1 (28 SA, doses) n'est pas dans la base. Posologies : seulement celles que la source imprime.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "16 SA",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": "16+0"
+            },
+            {
+              "var": "rhd_negative",
+              "value": true
+            },
+            {
+              "var": "rhd_sensitised",
+              "value": false
+            },
+            {
+              "var": "rh_sensitising_event",
+              "value": "metrorragies"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "22 SA",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": "22+0"
+            },
+            {
+              "var": "rhd_negative",
+              "value": true
+            },
+            {
+              "var": "rhd_sensitised",
+              "value": false
+            },
+            {
+              "var": "rh_sensitising_event",
+              "value": "metrorragies"
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "89f1512a52404327f9225655c2974f6af51f44edcff7da8e8011e5ab31775e7e",
+      "review_note": "Validation du 09/12/2026 (allo-immunisation et prévention anti-D, HAS 2016 / CNGOF 2024 / NICE / RCOG ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-RH-SAIGN-20-001",
+      "version": "1.0.0",
+      "title": "Rhésus D négatif, saignement à partir de 20+0 SA : au moins 500 UI d'anti-D puis recherche d'une hémorragie fœto-maternelle > 4 mL (Kleihauer), doses supplémentaires si besoin ; saignements récidivants : au moins toutes les 6 semaines (RCOG)",
+      "domain": "obstetrique",
+      "subdomain": "allo-immunisation",
+      "pathology_ids": [
+        "OB-56"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "rh_sensitising_event"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 52,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "all": [
+              {
+                "var": "rhd_negative",
+                "op": "is_true"
+              },
+              {
+                "var": "rhd_sensitised",
+                "op": "is_false"
+              }
+            ]
+          },
+          {
+            "var": "rh_sensitising_event",
+            "op": "in",
+            "values": [
+              "metrorragies"
+            ]
+          },
+          {
+            "var": "ga_weeks",
+            "op": ">=",
+            "value": 20,
+            "unit": "weeks",
+            "anchor": "after 20+0 weeks of gestation"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "rhd_negative",
+        "rhd_sensitised",
+        "rh_sensitising_event",
+        "ga_days"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "À partir de 20+0 SA : anti-D après toute hémorragie anténatale, que la prophylaxie de routine ait été faite ou non ; test de Kleihauer pour quantifier l'hémorragie fœto-maternelle et adapter la dose ; saignements récidivants : anti-D au moins toutes les 6 semaines.",
+        "quote_refs": [
+          "RCOG-GTG63-2011-R045",
+          "RCOG-GTG63-2011-R043",
+          "RCOG-GTG63-2011-R013",
+          "RCOG-GTG63-2011-R044"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "RCOG-GTG63-2011-R045",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG63-2011-R043",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG63-2011-R013",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG63-2011-R044",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Divergence apparente sur le Kleihauer : NICE NG126 le déconseille pour la quantification en début de grossesse ; le RCOG le recommande au-delà de 20 SA.",
+      "limitations": "HAS 2016 (suivi de grossesse), CNGOF 2024 (anti-RH1 avant 12 SA), NICE NG126 (2026) et NG201 (2021), RCOG GTG 63 (2011) ; la RPC complète du CNGOF sur la prévention de l'allo-immunisation RH1 (28 SA, doses) n'est pas dans la base. Posologies : seulement celles que la source imprime.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "hémorragie 30 SA",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": "30+0"
+            },
+            {
+              "var": "rhd_negative",
+              "value": true
+            },
+            {
+              "var": "rhd_sensitised",
+              "value": false
+            },
+            {
+              "var": "rh_sensitising_event",
+              "value": "metrorragies"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "immunisée",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": "30+0"
+            },
+            {
+              "var": "rhd_negative",
+              "value": true
+            },
+            {
+              "var": "rhd_sensitised",
+              "value": true
+            },
+            {
+              "var": "rh_sensitising_event",
+              "value": "metrorragies"
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "84c7727227fe3ac0c93143c2e9d5ab83cb08dd40d50a8ce9b421ebc38cf916e5",
+      "review_note": "Validation du 09/12/2026 (allo-immunisation et prévention anti-D, HAS 2016 / CNGOF 2024 / NICE / RCOG ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-RH-ALLO-001",
+      "version": "1.0.0",
+      "title": "RAI positive ou allo-immunisation anti-D connue : identification et titrage des anticorps obligatoires ; pas de prophylaxie anti-D en cas d'immunisation anti-D (HAS 2016, NICE)",
+      "domain": "obstetrique",
+      "subdomain": "allo-immunisation",
+      "pathology_ids": [
+        "OB-56"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "rai_positive",
+        "rhd_sensitised"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 58,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "any": [
+          {
+            "var": "rai_positive",
+            "op": "is_true"
+          },
+          {
+            "var": "rhd_sensitised",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "RAI positive : identification et titrage des anticorps obligatoires ; allo-immunisation anti-D connue : la prophylaxie anti-D ne concerne que les femmes non immunisées ; prise en charge spécialisée de l'allo-immunisation.",
+        "quote_refs": [
+          "HAS-SUIVI-GROSSESSE-2016-E4-1",
+          "HAS-SUIVI-GROSSESSE-2016-E8-03",
+          "NICE-NG201-2021-1.2.16"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "HAS-SUIVI-GROSSESSE-2016-E4-1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "HAS-SUIVI-GROSSESSE-2016-E8-03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG201-2021-1.2.16",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "La surveillance de l'anémie fœtale (Doppler de l'artère cérébrale moyenne) n'a pas de source spécifique à l'allo-immunisation dans la base : non encodée.",
+      "limitations": "HAS 2016 (suivi de grossesse), CNGOF 2024 (anti-RH1 avant 12 SA), NICE NG126 (2026) et NG201 (2021), RCOG GTG 63 (2011) ; la RPC complète du CNGOF sur la prévention de l'allo-immunisation RH1 (28 SA, doses) n'est pas dans la base. Posologies : seulement celles que la source imprime.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "RAI positive",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "rai_positive",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "RAI négative",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "rai_positive",
+              "value": false
+            },
+            {
+              "var": "rhd_sensitised",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "6bd5449d0a3f09a2ef3b2b6b333ed0b0b768c6096cb2198cc7bc95da29644ad7",
+      "review_note": "Validation du 09/12/2026 (allo-immunisation et prévention anti-D, HAS 2016 / CNGOF 2024 / NICE / RCOG ; points signalés acceptés tels qu'implémentés)"
+    }
+  ]
+}

@@ -1,0 +1,389 @@
+{
+  "_comment": "Règles des cystites de la femme hors grossesse (SPILF 2018, EAU 2026) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "GY-CYST-001",
+      "version": "1.0.0",
+      "title": "Cystite aiguë de la femme hors grossesse : simple, fosfomycine-trométamol en dose unique puis pivmécillinam 5 jours ; à risque de complication, ECBU et antibiothérapie différée adaptée à l'antibiogramme (SPILF 2018)",
+      "domain": "gynecologie",
+      "subdomain": "infections urinaires",
+      "pathology_ids": [
+        "GY-39"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "cystitis_suspected"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 45,
+      "applicability": {
+        "all": [
+          {
+            "not": {
+              "all": [
+                {
+                  "var": "pregnant",
+                  "op": "known"
+                },
+                {
+                  "var": "pregnant",
+                  "op": "is_true"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "cystitis_suspected",
+            "op": "is_true"
+          },
+          {
+            "var": "cystitis_complication_risk",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "cystitis_suspected",
+        "cystitis_complication_risk"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Cystite : diagnostic sur les signes urinaires bas (brûlures, pollakiurie, impériosités) sans pertes vaginales ; bandelette urinaire ; ni fluoroquinolone ni céfixime en probabiliste ; bactériurie asymptomatique : ni dépistage ni traitement hors situations particulières.",
+        "quote_refs": [
+          "EAU-UTI-2026-R005",
+          "EAU-UTI-2026-R025",
+          "SPILF-IU-2018-R008",
+          "EAU-UTI-2026-R001"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "EAU-UTI-2026-R005",
+          "role": "recommandation"
+        },
+        {
+          "ref": "EAU-UTI-2026-R025",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SPILF-IU-2018-R008",
+          "role": "recommandation"
+        },
+        {
+          "ref": "EAU-UTI-2026-R001",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SPILF-IU-2018-R004",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SPILF-IU-2018-R005",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SPILF-IU-2018-R006",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SPILF-IU-2018-R007",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SPILF-IU-2018-R001",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SPILF-IU-2018-R002",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SPILF-IU-2018-R003",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Risque de complication saisi par le médecin.",
+      "limitations": "SPILF 2018 (infections urinaires communautaires de l'adulte) et EAU 2026 ; hors grossesse (règles OB-IU) ; antibiotiques nommés sans dose, la SPILF ne les imprimant pas dans ces énoncés.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "simple",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "cystitis_suspected",
+              "value": true
+            },
+            {
+              "var": "cystitis_complication_risk",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "cystitis_complication_risk",
+            "op": "is_true"
+          },
+          "message": "Cystite à risque de complication : ECBU systématique ; antibiothérapie différée et adaptée à l'antibiogramme (amoxicilline, puis pivmécillinam, nitrofurantoïne, fosfomycine-trométamol en 3 prises, triméthoprime) ; si le traitement ne peut attendre : nitrofurantoïne (sauf clairance < 40 mL/min) ou fosfomycine-trométamol.",
+          "quote_refs": [
+            "SPILF-IU-2018-R004",
+            "SPILF-IU-2018-R005",
+            "SPILF-IU-2018-R006",
+            "SPILF-IU-2018-R007"
+          ]
+        },
+        {
+          "when": {
+            "var": "cystitis_complication_risk",
+            "op": "is_false"
+          },
+          "message": "Cystite simple : fosfomycine-trométamol en dose unique en première intention, pivmécillinam pendant 5 jours en deuxième ; ni fluoroquinolone ni nitrofurantoïne ; ECBU si aucune des deux n'est possible.",
+          "quote_refs": [
+            "SPILF-IU-2018-R001",
+            "SPILF-IU-2018-R002",
+            "SPILF-IU-2018-R003"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "ed9d3b9b4cb74282837b9d03c4607a13b01b8e95fb334b20449df5c81ecf5fcb",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 50 à 52 et leurs posologies)"
+    },
+    {
+      "rule_id": "GY-CYST-REC-001",
+      "version": "1.0.0",
+      "title": "Cystites récidivantes hors grossesse : ECBU, bilan limité si examen normal avant la ménopause ; mesures non antibiotiques, œstrogènes vaginaux après la ménopause, auto-traitement ; antibioprophylaxie seulement après échec, sans nitrofurantoïne (SPILF 2018, EAU 2026)",
+      "domain": "gynecologie",
+      "subdomain": "infections urinaires",
+      "pathology_ids": [
+        "GY-39"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "recurrent_cystitis_history"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "all": [
+          {
+            "not": {
+              "all": [
+                {
+                  "var": "pregnant",
+                  "op": "known"
+                },
+                {
+                  "var": "pregnant",
+                  "op": "is_true"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "recurrent_cystitis_history",
+            "op": "is_true"
+          },
+          {
+            "var": "postmenopausal",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "recurrent_cystitis_history",
+        "postmenopausal"
+      ],
+      "optional_variables": [
+        "non_antibiotic_prevention_failed"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Cystites récidivantes : diagnostic par ECBU (premiers épisodes de récidive) ; mesures non antibiotiques (apports hydriques, mictions non retenues, transit, arrêt des spermicides, canneberge, D-mannose ou méthénamine selon l'EAU) ; auto-traitement après éducation (bandelette puis antibiotique), réévalué deux fois par an ; antibioprophylaxie au long cours à éviter au maximum, envisagée seulement après échec des autres mesures ; pas de nitrofurantoïne en prophylaxie ; bêtalactamines et fluoroquinolones épargnées ; triméthoprime ou fosfomycine-trométamol possibles.",
+        "quote_refs": [
+          "EAU-UTI-2026-R012",
+          "SPILF-IU-2018-R010",
+          "SPILF-IU-2018-R013",
+          "EAU-UTI-2026-R014",
+          "EAU-UTI-2026-R019",
+          "EAU-UTI-2026-R020",
+          "EAU-UTI-2026-R021",
+          "SPILF-IU-2018-R014",
+          "SPILF-IU-2018-R015",
+          "SPILF-IU-2018-R016",
+          "SPILF-IU-2018-R017"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "EAU-UTI-2026-R012",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SPILF-IU-2018-R010",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SPILF-IU-2018-R013",
+          "role": "recommandation"
+        },
+        {
+          "ref": "EAU-UTI-2026-R014",
+          "role": "recommandation"
+        },
+        {
+          "ref": "EAU-UTI-2026-R019",
+          "role": "recommandation"
+        },
+        {
+          "ref": "EAU-UTI-2026-R020",
+          "role": "recommandation"
+        },
+        {
+          "ref": "EAU-UTI-2026-R021",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SPILF-IU-2018-R014",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SPILF-IU-2018-R015",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SPILF-IU-2018-R016",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SPILF-IU-2018-R017",
+          "role": "recommandation"
+        },
+        {
+          "ref": "EAU-UTI-2026-R023",
+          "role": "recommandation"
+        },
+        {
+          "ref": "EAU-UTI-2026-R015",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SPILF-IU-2018-R012",
+          "role": "recommandation"
+        },
+        {
+          "ref": "SPILF-IU-2018-R011",
+          "role": "recommandation"
+        },
+        {
+          "ref": "EAU-UTI-2026-R013",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": "L'EAU 2026 place la nitrofurantoïne parmi les traitements de première ligne de la cystite ; la SPILF 2018 ne la recommande pas en France pour la cystite simple ni en prophylaxie. Le moteur suit la SPILF.",
+      "interpretation_notes": "Statut ménopausique saisi par le médecin ; la définition chiffrée des cystites récidivantes n'est pas dans les énoncés de la base : le diagnostic est saisi par le médecin.",
+      "limitations": "SPILF 2018 (infections urinaires communautaires de l'adulte) et EAU 2026 ; hors grossesse (règles OB-IU) ; antibiotiques nommés sans dose, la SPILF ne les imprimant pas dans ces énoncés.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "ménopausée",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "recurrent_cystitis_history",
+              "value": true
+            },
+            {
+              "var": "postmenopausal",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "non_antibiotic_prevention_failed",
+                "op": "known"
+              },
+              {
+                "var": "non_antibiotic_prevention_failed",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Échec des mesures non antibiotiques : antibioprophylaxie continue ou post-coïtale à discuter (effets indésirables, résistances, rechutes à l'arrêt).",
+          "quote_refs": [
+            "EAU-UTI-2026-R023",
+            "SPILF-IU-2018-R013"
+          ]
+        },
+        {
+          "when": {
+            "var": "postmenopausal",
+            "op": "is_true"
+          },
+          "message": "Femme ménopausée : œstrogènes vaginaux pour prévenir les récidives (après avis gynécologique) ; bilan urologique à discuter (échographie avec résidu post-mictionnel, selon le contexte).",
+          "quote_refs": [
+            "EAU-UTI-2026-R015",
+            "SPILF-IU-2018-R013",
+            "SPILF-IU-2018-R012"
+          ]
+        },
+        {
+          "when": {
+            "var": "postmenopausal",
+            "op": "is_false"
+          },
+          "message": "Femme non ménopausée : examen clinique (pelvien, urétral) et calendrier mictionnel ; s'ils sont normaux, pas d'autre investigation ; pas de bilan extensif avant 40 ans sans facteur de risque.",
+          "quote_refs": [
+            "SPILF-IU-2018-R011",
+            "EAU-UTI-2026-R013"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "f91494eccc07af68daa16f6893c8dfa255a33f9e85bc98e40e0c70938fed7693",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 50 à 52 et leurs posologies)"
+    }
+  ]
+}

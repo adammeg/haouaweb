@@ -1,0 +1,350 @@
+{
+  "_comment": "Règles du deuxième stade du travail et de l'extraction instrumentale (NICE NG235) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "OB-T2-DUREE-001",
+      "version": "1.0.0",
+      "title": "Deuxième stade du travail : naissance attendue en 3 h (nullipare) ou 2 h (multipare) de phase active ; réévaluation après 1 h (nullipare) ou 30 min (multipare) d'efforts ; avis senior si la naissance n'est pas imminente après 2 h (nullipare) ou 1 h (multipare) d'efforts expulsifs (NICE NG235)",
+      "domain": "obstetrique",
+      "subdomain": "deuxième stade du travail",
+      "pathology_ids": [
+        "OB-62",
+        "OB-67"
+      ],
+      "trigger": "grossesse et accouchement",
+      "trigger_variables": [
+        "active_pushing_hours"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 60,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "second_stage_active",
+            "op": "is_true"
+          },
+          {
+            "var": "active_pushing_hours",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "second_stage_active",
+        "active_pushing_hours",
+        "parity"
+      ],
+      "optional_variables": [
+        "epidural_in_place"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Deuxième stade : toucher vaginal toutes les heures en phase active (position, descente, bosse et chevauchement) ; réévaluation après 1 h d'efforts chez la nullipare, 30 min chez la multipare ; absence de progression : toucher vaginal, amniotomie à envisager, puis diagnostic de stagnation et avis senior ; péridurale : phase passive possible jusqu'à 2 h (nullipare) ou 1 h (multipare) avant les efforts ; épisiotomie non systématique.",
+        "quote_refs": [
+          "NICE-NG235-2026-1.9.3",
+          "NICE-NG235-2026-1.9.25",
+          "NICE-NG235-2026-1.9.26",
+          "NICE-NG235-2026-1.9.27",
+          "NICE-NG235-2026-1.9.28",
+          "NICE-NG235-2026-1.9.1",
+          "NICE-NG235-2026-1.9.16"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG235-2026-1.9.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.9.25",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.9.26",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.9.27",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.9.28",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.9.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.9.16",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Durée des efforts expulsifs en heures ; parité saisie (0 = nullipare) ; seuils inclus.",
+      "limitations": "NICE NG235 (2026, soins pendant le travail) ; organisation britannique (soins par sage-femme, transfert) ; décision de l'équipe.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "nullipare 2 h",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "second_stage_active",
+              "value": true
+            },
+            {
+              "var": "active_pushing_hours",
+              "value": 2
+            },
+            {
+              "var": "parity",
+              "value": 0
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "parity",
+                "op": "in",
+                "values": [
+                  0
+                ]
+              },
+              {
+                "var": "active_pushing_hours",
+                "op": ">=",
+                "value": 2,
+                "unit": "hours",
+                "anchor": "if birth is not imminent after 2 hours of pushing"
+              }
+            ]
+          },
+          "message": "Nullipare, 2 h d'efforts ou plus sans naissance imminente : avis senior et décision sur le lieu et le mode d'accouchement.",
+          "quote_refs": [
+            "NICE-NG235-2026-1.9.25"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "not": {
+                  "var": "parity",
+                  "op": "in",
+                  "values": [
+                    0
+                  ]
+                }
+              },
+              {
+                "var": "active_pushing_hours",
+                "op": ">=",
+                "value": 1,
+                "unit": "hours",
+                "anchor": "if birth is not imminent after 1 hour of pushing"
+              }
+            ]
+          },
+          "message": "Multipare, 1 h d'efforts ou plus sans naissance imminente : avis senior et décision sur le lieu et le mode d'accouchement.",
+          "quote_refs": [
+            "NICE-NG235-2026-1.9.26"
+          ]
+        },
+        {
+          "when": {
+            "any": [
+              {
+                "all": [
+                  {
+                    "var": "parity",
+                    "op": "in",
+                    "values": [
+                      0
+                    ]
+                  },
+                  {
+                    "var": "active_pushing_hours",
+                    "op": "<",
+                    "value": 2,
+                    "unit": "hours",
+                    "anchor": "if birth is not imminent after 2 hours of pushing"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "not": {
+                      "var": "parity",
+                      "op": "in",
+                      "values": [
+                        0
+                      ]
+                    }
+                  },
+                  {
+                    "var": "active_pushing_hours",
+                    "op": "<",
+                    "value": 1,
+                    "unit": "hours",
+                    "anchor": "if birth is not imminent after 1 hour of pushing"
+                  }
+                ]
+              }
+            ]
+          },
+          "message": "Durée des efforts sous le seuil d'avis senior : réévaluation régulière de la progression.",
+          "quote_refs": [
+            "NICE-NG235-2026-1.9.25",
+            "NICE-NG235-2026-1.9.26"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "350ea54f2ab7584ea8b37d34188ed59321283d78ca28bf9e30774eaeb2142d09",
+      "review_note": "Validé en conversation le 09/12/2026 (« Oui, je valide », lots 39 à 42)"
+    },
+    {
+      "rule_id": "OB-EXTR-001",
+      "version": "1.0.0",
+      "title": "Extraction instrumentale (forceps ou ventouse) : indication (inquiétude fœtale, deuxième stade prolongé, demande de la femme), évaluation préalable, information, analgésie ; volet périnéal et antibioprophylaxie dans OB-PER-INSTR-001 (NICE NG235)",
+      "domain": "obstetrique",
+      "subdomain": "extraction instrumentale",
+      "pathology_ids": [
+        "OB-67"
+      ],
+      "trigger": "grossesse et accouchement",
+      "trigger_variables": [
+        "instrumental_vaginal_birth"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 45,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "instrumental_vaginal_birth",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "instrumental_vaginal_birth"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Forceps ou ventouse : proposés si inquiétude sur l'état fœtal, deuxième stade prolongé ou demande de la femme ; évaluation de l'urgence, de l'examen abdominal et vaginal, de la difficulté attendue, du lieu et de l'analgésie ; explication à la femme ; heure de la décision notée ; instrument choisi selon la situation et l'expérience ; analgésie acceptable avant la pose ; refus : discuter les options restantes ; césarienne si la voie vaginale est impossible ; épisiotomie et antibioprophylaxie : voir la règle de prévention périnéale (OB-PER-INSTR-001).",
+        "quote_refs": [
+          "NICE-NG235-2026-1.9.38",
+          "NICE-NG235-2026-1.9.34",
+          "NICE-NG235-2026-1.9.35",
+          "NICE-NG235-2026-1.9.37",
+          "NICE-NG235-2026-1.9.40",
+          "NICE-NG235-2026-1.9.42",
+          "NICE-NG235-2026-1.9.39",
+          "NICE-NG235-2026-1.9.44"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG235-2026-1.9.38",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.9.34",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.9.35",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.9.37",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.9.40",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.9.42",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.9.39",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.9.44",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Situation saisie par le médecin ; complète OB-PER-INSTR-001 sans la répéter.",
+      "limitations": "NICE NG235 (2026, soins pendant le travail) ; organisation britannique (soins par sage-femme, transfert) ; décision de l'équipe.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "ventouse",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "instrumental_vaginal_birth",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "90f5d08fd4c7683fe25fb3b27becb59028e664798f7bbd6af636af4fa9f032f1",
+      "review_note": "Validé en conversation le 09/12/2026 (« Oui, je valide », lots 39 à 42)"
+    }
+  ]
+}

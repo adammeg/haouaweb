@@ -1,0 +1,1408 @@
+{
+  "_comment": "Règles obstétricales encodées à partir de recommandations VERIFIED de la base clinique. Chaque seuil porte un ancrage textuel contrôlé au chargement. Statut pending_validation : aucune règle n'est validée tant que le relecteur clinique ne l'a pas signée (python -m hawaemd_rag.engine sign-rule).",
+  "rules": [
+    {
+      "rule_id": "OB-HTA-SEV-001",
+      "version": "1.1.0",
+      "title": "Hypertension sévère pendant la grossesse (PAS ≥ 160 ou PAD ≥ 110 mmHg)",
+      "domain": "obstetrique",
+      "subdomain": "troubles hypertensifs",
+      "pathology_ids": [
+        "OB-19",
+        "OB-20"
+      ],
+      "trigger": "nouvelle mesure de pression artérielle",
+      "trigger_variables": [
+        "sbp",
+        "dbp"
+      ],
+      "kind": "emergency",
+      "severity": "critical",
+      "priority": 100,
+      "applicability": {
+        "var": "pregnant",
+        "op": "is_true"
+      },
+      "criteria": {
+        "any": [
+          {
+            "var": "sbp",
+            "op": ">=",
+            "value": 160,
+            "unit": "mmHg",
+            "anchor": "Systolic BP ≥160 mmHg"
+          },
+          {
+            "var": "dbp",
+            "op": ">=",
+            "value": 110,
+            "unit": "mmHg",
+            "anchor": "diastolic BP ≥110 mmHg"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "sbp",
+        "dbp"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "emergency_escalation",
+        "message": "URGENCE : critère d'hypertension sévère de la source atteint. Escalade immédiate ; la conduite à tenir est celle des recommandations citées.",
+        "quote_refs": [
+          "ESC-CVD-PREG-2025-RT13-02",
+          "NICE-NG201-2021-1.2.27"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ESC-CVD-PREG-2025-RT13-02",
+          "role": "seuil et caractère d'urgence"
+        },
+        {
+          "ref": "NICE-NG201-2021-1.2.27",
+          "role": "orientation urgente (soins prénatals)"
+        },
+        {
+          "ref": "NICE-NG133-2023-DEF-SEVHTN",
+          "role": "définition NICE (« over 160 / over 110 »)"
+        },
+        {
+          "ref": "NICE-NG133-2023-1.5.2",
+          "role": "prééclampsie : hospitalisation si PAS ≥ 160 « soutenue »"
+        }
+      ],
+      "divergences": "ESC 2025 : traitement en milieu hospitalier ; NICE NG201 : adressage urgent le jour même. Seuil : « ≥ 160 / ≥ 110 » (ESC, NG201) contre « over 160 / over 110 » (NICE NG133, définition). Répétition : NICE NG133 1.5.2 retient une PAS ≥ 160 « sustained » (prééclampsie) ; l'ESC ne demande pas de mesure répétée. Toutes les positions sont citées, sans arbitrage automatique.",
+      "interpretation_notes": "« or » de l'ESC : une seule composante suffit (OU logique). Une seule mesure actuelle déclenche l'alerte (choix le plus prudent, validé par le relecteur le 05/12/2026) ; NICE NG133 parle de mesure « soutenue » pour l'hospitalisation en cas de prééclampsie : voir les divergences.",
+      "limitations": "Grossesse seulement (le texte ESC dit « in a pregnant woman ») ; le post-partum est couvert par OB-HTA-SEV-PP-001 (définition NICE NG133). Une mesure de plus d'un jour est considérée comme périmée (paramètre validé le 05/12/2026).",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-05",
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-05",
+      "validated_sha256": "1d3c46e5666da4afa7b4533830677c70bb1bfc4ce5dc9ca06ce010a0962ecce6",
+      "tests": [
+        {
+          "name": "positif typique",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "sbp",
+              "value": 165,
+              "unit": "mmHg"
+            },
+            {
+              "var": "dbp",
+              "value": 95,
+              "unit": "mmHg"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "limite exacte PAS 160",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "sbp",
+              "value": 160,
+              "unit": "mmHg"
+            },
+            {
+              "var": "dbp",
+              "value": 90,
+              "unit": "mmHg"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "limite exacte PAD 110",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "sbp",
+              "value": 140,
+              "unit": "mmHg"
+            },
+            {
+              "var": "dbp",
+              "value": 110,
+              "unit": "mmHg"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "négatif typique",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "sbp",
+              "value": 159,
+              "unit": "mmHg"
+            },
+            {
+              "var": "dbp",
+              "value": 109,
+              "unit": "mmHg"
+            }
+          ],
+          "expect": "not_met"
+        },
+        {
+          "name": "PAD manquante, PAS sous le seuil",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "sbp",
+              "value": 150,
+              "unit": "mmHg"
+            }
+          ],
+          "expect": "indeterminate"
+        },
+        {
+          "name": "urgence sans statut de grossesse",
+          "observations": [
+            {
+              "var": "sbp",
+              "value": 170,
+              "unit": "mmHg"
+            }
+          ],
+          "expect": "possible"
+        },
+        {
+          "name": "hors champ : pas de grossesse",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "sbp",
+              "value": 170,
+              "unit": "mmHg"
+            }
+          ],
+          "expect": "not_applicable"
+        }
+      ],
+      "review_note": "Validation du 05/12/2026 (lacunes comblées : NICE NG133, CNGOF HPP 2014, CNGOF pertes de grossesse 2014)"
+    },
+    {
+      "rule_id": "OB-DG-HGPO-001",
+      "version": "1.0.1",
+      "title": "Diabète gestationnel : critères diagnostiques de l'HGPO 75 g entre 24 et 28 SA (CNGOF-SFD 2010)",
+      "domain": "obstetrique",
+      "subdomain": "diabète gestationnel",
+      "pathology_ids": [
+        "OB-21"
+      ],
+      "trigger": "résultat d'HGPO 75 g",
+      "trigger_variables": [
+        "ogtt_75g_fasting",
+        "ogtt_75g_1h",
+        "ogtt_75g_2h"
+      ],
+      "kind": "diagnostic_criterion",
+      "severity": "moderate",
+      "priority": 50,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          },
+          {
+            "var": "ogtt_75g_ga_completed_weeks",
+            "op": "between",
+            "min": 24,
+            "max": 28,
+            "anchor": "entre 24 et 28 SA"
+          }
+        ]
+      },
+      "criteria": {
+        "any": [
+          {
+            "var": "ogtt_75g_fasting",
+            "op": ">=",
+            "by_unit": {
+              "g/L": {
+                "value": 0.92,
+                "anchor": "≥ 0,92 g/l"
+              },
+              "mmol/L": {
+                "value": 5.1,
+                "anchor": "5,1 mmol/l"
+              }
+            }
+          },
+          {
+            "var": "ogtt_75g_1h",
+            "op": ">=",
+            "by_unit": {
+              "g/L": {
+                "value": 1.8,
+                "anchor": "≥ 1,80 g/l"
+              },
+              "mmol/L": {
+                "value": 10.0,
+                "anchor": "10,0 mmol/l"
+              }
+            }
+          },
+          {
+            "var": "ogtt_75g_2h",
+            "op": ">=",
+            "by_unit": {
+              "g/L": {
+                "value": 1.53,
+                "anchor": "≥ 1,53 g/l"
+              },
+              "mmol/L": {
+                "value": 8.5,
+                "anchor": "8,5 mmol/l"
+              }
+            }
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "ogtt_75g_ga_completed_weeks",
+        "ogtt_75g_fasting",
+        "ogtt_75g_1h",
+        "ogtt_75g_2h"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "diagnostic_criterion_met",
+        "message": "Critère diagnostique de la source atteint (« et/ou » : une valeur suffit). Ce n'est pas un diagnostic posé : décision du médecin.",
+        "quote_refs": [
+          "CNGOF-SFD-DG-2010-R07"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-SFD-DG-2010-R07",
+          "role": "seuils et fenêtre de réalisation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Seuils comparés dans l'unité saisie, avec la valeur imprimée par la source pour cette unité (aucune conversion : 5,1 mmol/l et 0,92 g/l ne sont pas strictement équivalents). « entre 24 et 28 SA » lu en semaines révolues, 24+0 à 28+6 inclus : interprétation confirmée par le relecteur clinique le 05/12/2026.",
+      "limitations": "Source de 2010 (accord professionnel). Hors fenêtre 24-28 SA : règle non applicable (aucune conclusion, ni positive ni négative).",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-05",
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-05",
+      "validated_sha256": "26077373c9867ef72aef94c2d27e41a0a55fbda97ac30e049da31007e5604290",
+      "tests": [
+        {
+          "name": "positif sur la seule glycémie à jeun (g/L)",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "ogtt_75g_ga_completed_weeks",
+              "value": 26
+            },
+            {
+              "var": "ogtt_75g_fasting",
+              "value": 0.92,
+              "unit": "g/L"
+            },
+            {
+              "var": "ogtt_75g_1h",
+              "value": 1.2,
+              "unit": "g/L"
+            },
+            {
+              "var": "ogtt_75g_2h",
+              "value": 1.1,
+              "unit": "g/L"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "positif en mmol/L à 2 h",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "ogtt_75g_ga_completed_weeks",
+              "value": 25
+            },
+            {
+              "var": "ogtt_75g_fasting",
+              "value": 4.5,
+              "unit": "mmol/L"
+            },
+            {
+              "var": "ogtt_75g_1h",
+              "value": 7.0,
+              "unit": "mmol/L"
+            },
+            {
+              "var": "ogtt_75g_2h",
+              "value": 8.5,
+              "unit": "mmol/L"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "négatif complet",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "ogtt_75g_ga_completed_weeks",
+              "value": 27
+            },
+            {
+              "var": "ogtt_75g_fasting",
+              "value": 0.91,
+              "unit": "g/L"
+            },
+            {
+              "var": "ogtt_75g_1h",
+              "value": 1.79,
+              "unit": "g/L"
+            },
+            {
+              "var": "ogtt_75g_2h",
+              "value": 1.52,
+              "unit": "g/L"
+            }
+          ],
+          "expect": "not_met"
+        },
+        {
+          "name": "incomplet : 2 h manquante",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "ogtt_75g_ga_completed_weeks",
+              "value": 27
+            },
+            {
+              "var": "ogtt_75g_fasting",
+              "value": 0.85,
+              "unit": "g/L"
+            },
+            {
+              "var": "ogtt_75g_1h",
+              "value": 1.5,
+              "unit": "g/L"
+            }
+          ],
+          "expect": "indeterminate"
+        },
+        {
+          "name": "hors fenêtre (32 SA)",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "ogtt_75g_ga_completed_weeks",
+              "value": 32
+            },
+            {
+              "var": "ogtt_75g_fasting",
+              "value": 1.0,
+              "unit": "g/L"
+            }
+          ],
+          "expect": "not_applicable"
+        }
+      ],
+      "review_note": "Validation du 05/12/2026 ; points ouverts acceptés tels qu'implémentés (voir VALIDATION_ET_FEUILLE_DE_ROUTE.md)"
+    },
+    {
+      "rule_id": "OB-MTEV-IMC50-001",
+      "version": "1.0.0",
+      "title": "IMC ≥ 50 kg/m² à la déclaration : thromboprophylaxie par HBPM à proposer (RCOG, position 2026)",
+      "domain": "obstetrique",
+      "subdomain": "maladie thromboembolique veineuse",
+      "pathology_ids": [
+        "OB-26",
+        "OB-36"
+      ],
+      "trigger": "IMC de début de grossesse",
+      "trigger_variables": [
+        "bmi_booking"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 60,
+      "applicability": {
+        "var": "pregnant",
+        "op": "is_true"
+      },
+      "criteria": {
+        "var": "bmi_booking",
+        "op": ">=",
+        "value": 50,
+        "unit": "kg/m2",
+        "anchor": "BMI of 50 kg/m2 or more"
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "bmi_booking"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [
+        "bleeding_risk_identified"
+      ],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Recommandation de la source applicable. Traitement médicamenteux : vérification des contre-indications obligatoire avant toute décision du médecin ; aucune dose n'est proposée par le moteur.",
+        "quote_refs": [
+          "RCOG-GTG37A-PS-R1",
+          "RCOG-GTG37A-PS-RA6"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "RCOG-GTG37A-PS-R1",
+          "role": "seuil et recommandation"
+        },
+        {
+          "ref": "RCOG-GTG37A-PS-RA6",
+          "role": "risque hémorragique identifié"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Utilise l'IMC de la déclaration (bmi_booking), pas l'IMC actuel.",
+      "limitations": "Position statement RCOG alignée sur le NHS England Maternal Care Bundle (contexte britannique).",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-05",
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-05",
+      "validated_sha256": "cc615ba21c1077c2fcba6145dcfa35164858f5b8fca2ed31be17db87118f8a7d",
+      "tests": [
+        {
+          "name": "limite exacte 50",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "bmi_booking",
+              "value": 50,
+              "unit": "kg/m2"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "négatif 49,9",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "bmi_booking",
+              "value": 49.9,
+              "unit": "kg/m2"
+            }
+          ],
+          "expect": "not_met"
+        },
+        {
+          "name": "IMC de déclaration manquant",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "bmi_booking",
+              "status": "unknown"
+            }
+          ],
+          "expect": "indeterminate"
+        }
+      ],
+      "review_note": "Validation du 05/12/2026 ; points ouverts acceptés tels qu'implémentés (voir VALIDATION_ET_FEUILLE_DE_ROUTE.md)"
+    },
+    {
+      "rule_id": "OB-MTEV-HOSP-AN-001",
+      "version": "1.0.0",
+      "title": "Hospitalisation pendant la grossesse : envisager une thromboprophylaxie (RCOG, annexe I amendée)",
+      "domain": "obstetrique",
+      "subdomain": "maladie thromboembolique veineuse",
+      "pathology_ids": [
+        "OB-26"
+      ],
+      "trigger": "hospitalisation anténatale",
+      "trigger_variables": [
+        "admitted_antenatal"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 55,
+      "applicability": {
+        "var": "pregnant",
+        "op": "is_true"
+      },
+      "criteria": {
+        "var": "admitted_antenatal",
+        "op": "is_true"
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "admitted_antenatal"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [
+        "bleeding_risk_identified"
+      ],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Recommandation de la source applicable (« consider »). Vérification des contre-indications obligatoire ; décision du médecin.",
+        "quote_refs": [
+          "RCOG-GTG37A-PS-RA4",
+          "RCOG-GTG37A-PS-RA6"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "RCOG-GTG37A-PS-RA4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG37A-PS-RA6",
+          "role": "risque hémorragique identifié"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": null,
+      "limitations": "Contexte britannique (NHS MCB).",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-05",
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-05",
+      "validated_sha256": "afe7e78d20878aa15525cf8153fb8c11f5d0896c96033a43c0b50fca207589a9",
+      "tests": [
+        {
+          "name": "hospitalisée",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "admitted_antenatal",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "non hospitalisée (négatif documenté)",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "admitted_antenatal",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        },
+        {
+          "name": "non documenté",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "admitted_antenatal",
+              "status": "unknown"
+            }
+          ],
+          "expect": "indeterminate"
+        }
+      ],
+      "review_note": "Validation du 05/12/2026 ; points ouverts acceptés tels qu'implémentés (voir VALIDATION_ET_FEUILLE_DE_ROUTE.md)"
+    },
+    {
+      "rule_id": "OB-MTEV-REHOSP-PP-001",
+      "version": "1.0.0",
+      "title": "Réhospitalisation pendant le puerpérium : envisager une thromboprophylaxie (RCOG, annexe I amendée)",
+      "domain": "obstetrique",
+      "subdomain": "maladie thromboembolique veineuse",
+      "pathology_ids": [
+        "OB-26"
+      ],
+      "trigger": "réhospitalisation du post-partum",
+      "trigger_variables": [
+        "readmitted_puerperium"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 55,
+      "applicability": {
+        "var": "postpartum",
+        "op": "is_true"
+      },
+      "criteria": {
+        "var": "readmitted_puerperium",
+        "op": "is_true"
+      },
+      "exclusions": [],
+      "required_variables": [
+        "postpartum",
+        "readmitted_puerperium"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [
+        "bleeding_risk_identified"
+      ],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Recommandation de la source applicable (« consider »). Vérification des contre-indications obligatoire ; décision du médecin.",
+        "quote_refs": [
+          "RCOG-GTG37A-PS-RA5",
+          "RCOG-GTG37A-PS-RA6"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "RCOG-GTG37A-PS-RA5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG37A-PS-RA6",
+          "role": "risque hémorragique identifié"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": null,
+      "limitations": "Contexte britannique (NHS MCB).",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-05",
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-05",
+      "validated_sha256": "e92a0919e7210030c8c00e815335880db84e5bc2ed8240b8c4194e4753320f74",
+      "tests": [
+        {
+          "name": "réhospitalisée",
+          "observations": [
+            {
+              "var": "postpartum",
+              "value": true
+            },
+            {
+              "var": "readmitted_puerperium",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pendant la grossesse : hors champ",
+          "observations": [
+            {
+              "var": "postpartum",
+              "value": false
+            },
+            {
+              "var": "readmitted_puerperium",
+              "value": true
+            }
+          ],
+          "expect": "not_applicable"
+        }
+      ],
+      "review_note": "Validation du 05/12/2026 ; points ouverts acceptés tels qu'implémentés (voir VALIDATION_ET_FEUILLE_DE_ROUTE.md)"
+    },
+    {
+      "trigger": "saisie clinique",
+      "exclusions": [],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-05",
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-05",
+      "validated_sha256": "bfc63930d8df0de92db81bf6105d308c2895bbf54475f7a4d52ef019b9e20a1f",
+      "rule_id": "OB-HTA-SEV-PP-001",
+      "version": "1.0.0",
+      "title": "Post-partum : PA répondant à la définition NICE NG133 de l'HTA sévère (> 160 ou > 110 mmHg)",
+      "domain": "obstetrique",
+      "subdomain": "troubles hypertensifs",
+      "pathology_ids": [
+        "OB-19",
+        "OB-20"
+      ],
+      "trigger_variables": [
+        "sbp",
+        "dbp"
+      ],
+      "kind": "alert",
+      "severity": "high",
+      "priority": 90,
+      "applicability": {
+        "var": "phase",
+        "op": "==",
+        "value": "postnatal"
+      },
+      "criteria": {
+        "any": [
+          {
+            "var": "sbp",
+            "op": ">",
+            "value": 160,
+            "unit": "mmHg",
+            "anchor": "Blood pressure over 160 mmHg systolic"
+          },
+          {
+            "var": "dbp",
+            "op": ">",
+            "value": 110,
+            "unit": "mmHg",
+            "anchor": "over 110 mmHg diastolic"
+          }
+        ]
+      },
+      "required_variables": [
+        "phase",
+        "sbp",
+        "dbp"
+      ],
+      "action": {
+        "type": "alert",
+        "message": "ALERTE : pression artérielle répondant à la définition NICE NG133 de l'HTA sévère, en post-partum. La base ne contient pas de conduite chiffrée propre au post-partum pour ce seuil : évaluation médicale ; en cas de prééclampsie, rechercher céphalées sévères et douleur épigastrique (NICE NG133 1.5.15).",
+        "quote_refs": [
+          "NICE-NG133-2023-DEF-SEVHTN",
+          "NICE-NG133-2023-1.5.15"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG133-2023-DEF-SEVHTN",
+          "role": "définition"
+        },
+        {
+          "ref": "NICE-NG133-2023-1.5.15",
+          "role": "symptômes à rechercher après une prééclampsie"
+        }
+      ],
+      "divergences": "Seuil strict « over » (NICE NG133) ; l'ESC (« ≥ ») ne vise que la grossesse.",
+      "interpretation_notes": "Définition générale de NICE NG133 appliquée au post-partum ; « over » lu comme strictement supérieur (160 et 110 exclus).",
+      "limitations": "Définition, pas une conduite à tenir : aucune source vérifiée de la base ne fixe de conduite d'urgence propre au post-partum pour ce seuil.",
+      "tests": [
+        {
+          "name": "PAS 161 post-partum",
+          "observations": [
+            {
+              "var": "postpartum",
+              "value": true
+            },
+            {
+              "value": 161,
+              "unit": "mmHg",
+              "var": "sbp"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "PAS 160 exactement (non incluse)",
+          "observations": [
+            {
+              "var": "postpartum",
+              "value": true
+            },
+            {
+              "value": 160,
+              "unit": "mmHg",
+              "var": "sbp"
+            },
+            {
+              "value": 100,
+              "unit": "mmHg",
+              "var": "dbp"
+            }
+          ],
+          "expect": "not_met"
+        },
+        {
+          "name": "PAD 111",
+          "observations": [
+            {
+              "var": "postpartum",
+              "value": true
+            },
+            {
+              "value": 150,
+              "unit": "mmHg",
+              "var": "sbp"
+            },
+            {
+              "value": 111,
+              "unit": "mmHg",
+              "var": "dbp"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pendant la grossesse : hors champ",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "postpartum",
+              "value": false
+            },
+            {
+              "var": "sbp",
+              "value": 170,
+              "unit": "mmHg"
+            }
+          ],
+          "expect": "not_applicable"
+        },
+        {
+          "name": "statut obstétrical inconnu",
+          "observations": [
+            {
+              "var": "sbp",
+              "value": 170,
+              "unit": "mmHg"
+            }
+          ],
+          "expect": "indeterminate"
+        }
+      ],
+      "review_note": "Validation du 05/12/2026 (lacunes comblées : NICE NG133, CNGOF HPP 2014, CNGOF pertes de grossesse 2014)"
+    },
+    {
+      "trigger": "saisie clinique",
+      "exclusions": [],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-05",
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-05",
+      "validated_sha256": "1bcd7d8c3d8acde96db36cacc5c61d8e57bed6cc7bb8261d9ee77e8fbe52b025",
+      "rule_id": "OB-HTA-PP-TTT-001",
+      "version": "1.0.0",
+      "title": "Post-partum après prééclampsie, sans traitement : PA ≥ 150/100 mmHg → débuter un antihypertenseur (NICE NG133 1.5.14)",
+      "domain": "obstetrique",
+      "subdomain": "troubles hypertensifs",
+      "pathology_ids": [
+        "OB-20"
+      ],
+      "trigger_variables": [
+        "sbp",
+        "dbp"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 60,
+      "applicability": {
+        "all": [
+          {
+            "var": "phase",
+            "op": "==",
+            "value": "postnatal"
+          },
+          {
+            "var": "preeclampsia_current",
+            "op": "is_true"
+          },
+          {
+            "var": "antihypertensive_treatment",
+            "op": "is_false"
+          }
+        ]
+      },
+      "criteria": {
+        "any": [
+          {
+            "var": "sbp",
+            "op": ">=",
+            "value": 150,
+            "unit": "mmHg",
+            "anchor": "150/100 mmHg or higher"
+          },
+          {
+            "var": "dbp",
+            "op": ">=",
+            "value": 100,
+            "unit": "mmHg",
+            "anchor": "150/100 mmHg or higher"
+          }
+        ]
+      },
+      "required_variables": [
+        "phase",
+        "preeclampsia_current",
+        "antihypertensive_treatment",
+        "sbp",
+        "dbp"
+      ],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Recommandation de la source applicable (débuter un traitement antihypertenseur). Aucun médicament ni dose n'est proposé par le moteur ; décision du médecin.",
+        "quote_refs": [
+          "NICE-NG133-2023-1.5.14",
+          "NICE-NG133-2023-1.5.15"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG133-2023-1.5.14",
+          "role": "seuil et recommandation"
+        },
+        {
+          "ref": "NICE-NG133-2023-1.5.15",
+          "role": "symptômes à rechercher"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "« 150/100 mmHg or higher » lu comme PAS ≥ 150 OU PAD ≥ 100.",
+      "limitations": "Femmes ayant eu une prééclampsie, non traitées, après l'accouchement (champ de la recommandation NICE). Contexte britannique.",
+      "tests": [
+        {
+          "name": "PAS 150 exactement",
+          "observations": [
+            {
+              "var": "postpartum",
+              "value": true
+            },
+            {
+              "var": "preeclampsia_current",
+              "value": true
+            },
+            {
+              "var": "antihypertensive_treatment",
+              "value": false
+            },
+            {
+              "value": 150,
+              "unit": "mmHg",
+              "var": "sbp"
+            },
+            {
+              "value": 90,
+              "unit": "mmHg",
+              "var": "dbp"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "déjà traitée : hors champ",
+          "observations": [
+            {
+              "var": "postpartum",
+              "value": true
+            },
+            {
+              "var": "preeclampsia_current",
+              "value": true
+            },
+            {
+              "var": "antihypertensive_treatment",
+              "value": true
+            },
+            {
+              "value": 160,
+              "unit": "mmHg",
+              "var": "sbp"
+            }
+          ],
+          "expect": "not_applicable"
+        },
+        {
+          "name": "PA 145/95",
+          "observations": [
+            {
+              "var": "postpartum",
+              "value": true
+            },
+            {
+              "var": "preeclampsia_current",
+              "value": true
+            },
+            {
+              "var": "antihypertensive_treatment",
+              "value": false
+            },
+            {
+              "value": 145,
+              "unit": "mmHg",
+              "var": "sbp"
+            },
+            {
+              "value": 95,
+              "unit": "mmHg",
+              "var": "dbp"
+            }
+          ],
+          "expect": "not_met"
+        },
+        {
+          "name": "enceinte : hors champ",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "preeclampsia_current",
+              "value": true
+            },
+            {
+              "var": "antihypertensive_treatment",
+              "value": false
+            },
+            {
+              "var": "sbp",
+              "value": 155,
+              "unit": "mmHg"
+            }
+          ],
+          "expect": "not_applicable"
+        }
+      ],
+      "review_note": "Validation du 05/12/2026 (lacunes comblées : NICE NG133, CNGOF HPP 2014, CNGOF pertes de grossesse 2014)"
+    },
+    {
+      "trigger": "saisie clinique",
+      "exclusions": [],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-05",
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-05",
+      "validated_sha256": "6d75d0630b4720462865eb5ec997cc5d8ffd65ef544335b6b61552bf94fbee61",
+      "rule_id": "OB-GIU-INCERT-001",
+      "version": "1.0.0",
+      "title": "Grossesse intra-utérine d'évolution incertaine : délai avant d'affirmer l'arrêt (CNGOF 2014)",
+      "domain": "obstetrique",
+      "subdomain": "début de grossesse",
+      "pathology_ids": [
+        "OB-14"
+      ],
+      "trigger_variables": [
+        "gestational_sac_mean_mm",
+        "embryo_crl_mm",
+        "embryo_visible"
+      ],
+      "kind": "information",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "var": "pregnant",
+        "op": "is_true"
+      },
+      "criteria": {
+        "any": [
+          {
+            "all": [
+              {
+                "var": "gestational_sac_mean_mm",
+                "op": "<",
+                "value": 25,
+                "unit": "mm",
+                "anchor": "sac gestationnel < 25 mm sans embryon"
+              },
+              {
+                "var": "embryo_visible",
+                "op": "is_false"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "var": "embryo_crl_mm",
+                "op": "<",
+                "value": 7,
+                "unit": "mm",
+                "anchor": "image d’embryon < 7 mm sans activité cardiaque"
+              },
+              {
+                "var": "fetal_cardiac_activity",
+                "op": "is_false"
+              }
+            ]
+          }
+        ]
+      },
+      "required_variables": [
+        "pregnant",
+        "gestational_sac_mean_mm",
+        "embryo_visible",
+        "embryo_crl_mm",
+        "fetal_cardiac_activity"
+      ],
+      "action": {
+        "type": "information",
+        "message": "Grossesse intra-utérine d'évolution incertaine (définition CNGOF 2014) : ne pas affirmer l'arrêt de grossesse avant le délai indiqué par la source ; nouvelle échographie.",
+        "quote_refs": [
+          "CNGOF-PERTES-GROSSESSE-2014-DEF-GIU-INCERT",
+          "CNGOF-PERTES-GROSSESSE-2014-R-DELAI14",
+          "CNGOF-PERTES-GROSSESSE-2014-R-DELAI11",
+          "CNGOF-PERTES-GROSSESSE-2014-R-DELAI7"
+        ]
+      },
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "embryo_visible",
+                "op": "is_false"
+              },
+              {
+                "var": "yolk_sac_visible",
+                "op": "is_false"
+              }
+            ]
+          },
+          "message": "Sac gestationnel sans vésicule vitelline : délai d'au moins 14 jours avant d'affirmer l'arrêt de grossesse (CNGOF 2014, grade C).",
+          "quote_refs": [
+            "CNGOF-PERTES-GROSSESSE-2014-DEF-GIU-INCERT",
+            "CNGOF-PERTES-GROSSESSE-2014-R-DELAI14"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "embryo_visible",
+                "op": "is_false"
+              },
+              {
+                "var": "yolk_sac_visible",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Vésicule vitelline sans embryon visible : délai d'au moins 11 jours avant d'affirmer l'arrêt de grossesse (CNGOF 2014, grade C).",
+          "quote_refs": [
+            "CNGOF-PERTES-GROSSESSE-2014-DEF-GIU-INCERT",
+            "CNGOF-PERTES-GROSSESSE-2014-R-DELAI11"
+          ]
+        },
+        {
+          "when": {
+            "var": "embryo_visible",
+            "op": "is_true"
+          },
+          "message": "Embryon de moins de 7 mm sans activité cardiaque : délai d'au moins 7 jours avant d'affirmer l'arrêt de grossesse (CNGOF 2014, grade C).",
+          "quote_refs": [
+            "CNGOF-PERTES-GROSSESSE-2014-DEF-GIU-INCERT",
+            "CNGOF-PERTES-GROSSESSE-2014-R-DELAI7"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "ref": "CNGOF-PERTES-GROSSESSE-2014-DEF-GIU-INCERT",
+          "role": "définition"
+        },
+        {
+          "ref": "CNGOF-PERTES-GROSSESSE-2014-R-DELAI14",
+          "role": "délai"
+        },
+        {
+          "ref": "CNGOF-PERTES-GROSSESSE-2014-R-DELAI11",
+          "role": "délai"
+        },
+        {
+          "ref": "CNGOF-PERTES-GROSSESSE-2014-R-DELAI7",
+          "role": "délai"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Mesures en échographie endovaginale (moyenne de 3 mesures orthogonales pour le sac). Garde contre un diagnostic d'arrêt de grossesse prématuré.",
+      "limitations": "Grossesse intra-utérine présumée (la localisation doit être établie par ailleurs). Le moteur n'interprète pas les images.",
+      "tests": [
+        {
+          "name": "sac 18 mm sans embryon ni vésicule",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "value": 18,
+              "unit": "mm",
+              "var": "gestational_sac_mean_mm"
+            },
+            {
+              "var": "embryo_visible",
+              "value": false
+            },
+            {
+              "var": "yolk_sac_visible",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "embryon 5 mm sans activité",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "embryo_visible",
+              "value": true
+            },
+            {
+              "value": 5,
+              "unit": "mm",
+              "var": "embryo_crl_mm"
+            },
+            {
+              "var": "fetal_cardiac_activity",
+              "value": false
+            },
+            {
+              "value": 20,
+              "unit": "mm",
+              "var": "gestational_sac_mean_mm"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "embryon 8 mm avec activité",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "embryo_visible",
+              "value": true
+            },
+            {
+              "value": 8,
+              "unit": "mm",
+              "var": "embryo_crl_mm"
+            },
+            {
+              "var": "fetal_cardiac_activity",
+              "value": true
+            },
+            {
+              "value": 30,
+              "unit": "mm",
+              "var": "gestational_sac_mean_mm"
+            }
+          ],
+          "expect": "not_met"
+        },
+        {
+          "name": "sac 25 mm sans embryon (hors définition)",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "value": 25,
+              "unit": "mm",
+              "var": "gestational_sac_mean_mm"
+            },
+            {
+              "var": "embryo_visible",
+              "value": false
+            },
+            {
+              "status": "not_applicable",
+              "var": "embryo_crl_mm"
+            },
+            {
+              "status": "not_applicable",
+              "var": "fetal_cardiac_activity"
+            }
+          ],
+          "expect": "indeterminate"
+        }
+      ],
+      "review_note": "Validation du 05/12/2026 (lacunes comblées : NICE NG133, CNGOF HPP 2014, CNGOF pertes de grossesse 2014)"
+    }
+  ]
+}

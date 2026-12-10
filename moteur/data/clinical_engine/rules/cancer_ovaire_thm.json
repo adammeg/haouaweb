@@ -1,0 +1,96 @@
+{
+  "_comment": "Règle du THM après cancer de l'ovaire (IMS 2025) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "ON-OV-THM-001",
+      "version": "1.0.0",
+      "title": "Ménopause et cancer de l'ovaire : risque très légèrement accru avec le THM ; après un cancer épithélial traité, le THM n'est habituellement pas contre-indiqué, options non hormonales à envisager d'abord hors ménopause précoce (IMS 2025)",
+      "domain": "oncologie",
+      "subdomain": "cancer de l'ovaire",
+      "pathology_ids": [
+        "ON-06"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "ovarian_cancer_history_treated"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 35,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "ovarian_cancer_history_treated",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "ovarian_cancer_history_treated"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Antécédent de cancer épithélial de l'ovaire traité : THM habituellement non contre-indiqué, discussion des bénéfices et des risques ; données limitées sans augmentation des récidives ; options non hormonales possibles en premier, notamment en l'absence de ménopause précoce ; l'utilisation antérieure du THM ne semble pas aggraver le pronostic.",
+        "quote_refs": [
+          "IMS-MENOPAUSE-2025-S14-04",
+          "IMS-MENOPAUSE-2025-S14-05",
+          "IMS-MENOPAUSE-2025-S14-03",
+          "IMS-MENOPAUSE-2025-S14-01",
+          "IMS-MENOPAUSE-2025-S14-02"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "IMS-MENOPAUSE-2025-S14-04",
+          "role": "recommandation"
+        },
+        {
+          "ref": "IMS-MENOPAUSE-2025-S14-05",
+          "role": "recommandation"
+        },
+        {
+          "ref": "IMS-MENOPAUSE-2025-S14-03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "IMS-MENOPAUSE-2025-S14-01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "IMS-MENOPAUSE-2025-S14-02",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Antécédent saisi par le médecin.",
+      "limitations": "IMS 2025 ; les règles THM générales (GY-THM-*) s'appliquent ; aucune dose ; le score O-RADS du moteur couvre la classification des masses annexielles.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "antécédent",
+          "observations": [
+            {
+              "var": "ovarian_cancer_history_treated",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "d98aafade3d127200461adc9fd098dc7624b2f8e3f35cdfb156730cda559c4ee",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 92 à 95)"
+    }
+  ]
+}

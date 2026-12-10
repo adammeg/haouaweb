@@ -1,0 +1,171 @@
+{
+  "_comment": "Règles de la grossesse après césarienne (NICE NG192) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "OB-AVAC-001",
+      "version": "1.0.0",
+      "title": "Grossesse après césarienne : information sur la voie d'accouchement (risque de rupture utérine plus élevé en cas de voie basse) ; voie basse : monitorage électronique continu, maternité avec césarienne immédiate et transfusion sur place (NICE NG192)",
+      "domain": "obstetrique",
+      "subdomain": "utérus cicatriciel",
+      "pathology_ids": [
+        "OB-69"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "previous_caesarean",
+        "number_of_caesareans"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 45,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          },
+          {
+            "not": {
+              "all": [
+                {
+                  "var": "stillbirth_current",
+                  "op": "known"
+                },
+                {
+                  "var": "stillbirth_current",
+                  "op": "is_true"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "previous_caesarean",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "previous_caesarean"
+      ],
+      "optional_variables": [
+        "number_of_caesareans",
+        "previous_vaginal_birth"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Antécédent de césarienne : décision partagée sur la voie d'accouchement (préférences, bénéfices et risques de la césarienne programmée et de la tentative de voie basse, dont la césarienne en urgence) ; un accouchement vaginal antérieur augmente les chances de voie basse ; tentative de voie basse : monitorage fœtal électronique pendant le travail, dans une maternité avec accès immédiat à la césarienne et à la transfusion ; déclenchement : surveillance rapprochée (risque accru de rupture utérine).",
+        "quote_refs": [
+          "NICE-NG192-2025-1.8.1",
+          "NICE-NG192-2025-1.8.5",
+          "NICE-NG192-2025-1.8.3",
+          "NICE-NG192-2025-1.8.4"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG192-2025-1.8.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG192-2025-1.8.5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG192-2025-1.8.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG192-2025-1.8.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG192-2025-1.8.2",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Nombre de césariennes saisi ; seuil inclus (« up to and including 4 ») ; mort fœtale : règles OB-MFIU et OB-DECL-MFIU.",
+      "limitations": "NICE NG192 (2025, césarienne) ; aucune RPC française sur l'utérus cicatriciel dans la base ; décision de l'équipe.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "1 césarienne",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "previous_caesarean",
+              "value": true
+            },
+            {
+              "var": "number_of_caesareans",
+              "value": 1
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "number_of_caesareans",
+                "op": "known"
+              },
+              {
+                "var": "number_of_caesareans",
+                "op": "<=",
+                "value": 4,
+                "unit": "count",
+                "anchor": "up to and including 4 caesarean births"
+              }
+            ]
+          },
+          "message": "Jusqu'à 4 césariennes : les risques de fièvre, de plaie vésicale et de lésion chirurgicale ne varient pas selon la voie prévue, mais le risque de rupture utérine est plus élevé en cas de voie basse.",
+          "quote_refs": [
+            "NICE-NG192-2025-1.8.2"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "number_of_caesareans",
+                "op": "known"
+              },
+              {
+                "var": "number_of_caesareans",
+                "op": ">",
+                "value": 4,
+                "unit": "count",
+                "anchor": "up to and including 4 caesarean births"
+              }
+            ]
+          },
+          "message": "Plus de 4 césariennes : la source ne donne pas de comparaison des risques ; décision au cas par cas.",
+          "quote_refs": [
+            "NICE-NG192-2025-1.8.1"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "160c9d69bbc3f152995809f03ba777968b2a6e90e09a3d8112dc4dba64665e6a",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 43 à 45)"
+    }
+  ]
+}

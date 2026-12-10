@@ -1,0 +1,26 @@
+{
+  "_comment": "Cas fictif de démonstration (aucune donnée réelle).",
+  "patient_ref": "DEMO-0001",
+  "reference_date": "2026-12-05",
+  "observations": [
+    {"var": "pregnant", "value": true, "observed_at": "2026-12-05", "source": "consultation"},
+    {"var": "postpartum", "value": false, "observed_at": "2026-12-05", "source": "consultation"},
+    {"var": "birth_date", "value": "1988-03-14", "source": "dossier administratif"},
+    {"var": "ga_days", "value": "32+2", "observed_at": "2026-11-21", "source": "échographie T1 (datation)", "dating_reference": true},
+    {"var": "parity", "value": 0, "source": "dossier"},
+    {"var": "gravidity", "value": 1, "source": "dossier"},
+    {"var": "weight_kg", "value": 92, "unit": "kg", "observed_at": "2026-12-05", "source": "consultation"},
+    {"var": "height_cm", "value": 165, "unit": "cm", "source": "dossier"},
+    {"var": "bmi_booking", "value": 31.2, "unit": "kg/m2", "source": "déclaration de grossesse"},
+    {"var": "sbp", "value": 168, "unit": "mmHg", "observed_at": "2026-12-05", "source": "consultation"},
+    {"var": "dbp", "value": 104, "unit": "mmHg", "observed_at": "2026-12-05", "source": "consultation"},
+    {"var": "urine_dipstick_protein", "value": "3+", "observed_at": "2026-12-05", "source": "bandelette"},
+    {"var": "hdp_diagnosis", "value": true, "observed_at": "2026-12-05", "source": "médecin"},
+    {"var": "preeclampsia_current", "value": true, "observed_at": "2026-12-05", "source": "médecin"},
+    {"var": "vaginal_bleeding_with_abdominal_pain", "value": false, "observed_at": "2026-12-05"},
+    {"var": "headache_or_visual_changes", "value": true, "observed_at": "2026-12-05"},
+    {"var": "chest_pain_or_dyspnoea", "value": false, "observed_at": "2026-12-05"},
+    {"var": "admitted_antenatal", "value": true, "observed_at": "2026-12-05"},
+    {"var": "smoker", "status": "unknown", "observed_at": "2026-12-05"}
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "doc_id": "NICE-NG23-2026",
+  "code": "NG23",
+  "short_name": "NICE NG23 (2015, mise à jour 2026)",
+  "source_society": "NICE",
+  "document_title": "Menopause: identification and management (NICE guideline NG23)",
+  "document_version": "NG23, publiée le 12 novembre 2015, dernière mise à jour le 15 avril 2026 (PDF NICE, 105 p.)",
+  "publication_date": "2026-04-15",
+  "pages_total": 105,
+  "access_date": "2026-11-15",
+  "current_year": "2026",
+  "review_tags": ["2024", "2026"],
+  "specialty": "Gynécologie / ménopause",
+  "domain": "Gynécologie",
+  "source_url": "https://www.nice.org.uk/guidance/ng23/resources/menopause-identification-and-management-pdf-1837330217413",
+  "landing_url": "https://www.nice.org.uk/guidance/ng23/chapter/Recommendations",
+  "supersedes": "NG23 version 2015 (mises à jour 2024 et avril 2026)",
+  "referential_annex_a_entry": "Ménopause (Royaume-Uni) - NICE NG23 (actualisé en avril 2026) (Vérifié)",
+  "licence_note": "© NICE 2026, droits réservés (Notice of rights) ; réutilisation commerciale soumise à la licence NICE (annexe D).",
+  "pathology_names": {
+    "GY-32": "Ménopause, périménopause et traitement hormonal",
+    "GY-07": "Insuffisance ovarienne prématurée (IOP) et ménopause précoce"
+  },
+  "section_pathology": {
+    "1.1": ["GY-32", []], "1.2": ["GY-32", []], "1.3": ["GY-32", []], "1.4": ["GY-32", []], "1.5": ["GY-32", []],
+    "1.6": ["GY-32", []], "1.7": ["GY-07", ["GY-32"]], "1.8": ["GY-32", ["GY-07"]], "1.9": ["GY-32", []]
+  },
+  "struct": {},
+  "divergences": {},
+  "cross_reference_sections": {},
+  "removed_sections": {}
+}

@@ -1,0 +1,308 @@
+{
+  "_comment": "Règle du déficit liquidien en hystéroscopie opératoire (BSGE/ESGE 2016) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "GY-HYSTERO-FLUID-001",
+      "version": "1.0.0",
+      "title": "Hystéroscopie opératoire : arrêt immédiat si déficit liquidien ≥ 1 000 mL (milieu hypotonique) ou ≥ 2 500 mL (isotonique) ; seuils plus bas (750 et 1 500 mL) si patiente âgée ou comorbide ; embolie gazeuse si désaturation brutale (BSGE/ESGE 2016)",
+      "domain": "gynecologie",
+      "subdomain": "hystéroscopie",
+      "pathology_ids": [
+        "GY-15"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "hysteroscopy_fluid_deficit_ml"
+      ],
+      "kind": "alert",
+      "severity": "critical",
+      "priority": 90,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "hysteroscopy_fluid_deficit_ml",
+            "op": "known"
+          },
+          {
+            "var": "hysteroscopy_distension_medium",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "hysteroscopy_fluid_deficit_ml",
+        "hysteroscopy_distension_medium"
+      ],
+      "optional_variables": [
+        "hysteroscopy_high_risk_patient"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "alert",
+        "message": "Hystéroscopie opératoire : déficit liquidien mesuré au moins toutes les 10 minutes (systèmes fermés) ; seuil convenu avec l'anesthésiste ; milieux isotoniques plus sûrs (sérum physiologique avec instruments mécaniques ou bipolaires ; glycine ou sorbitol seulement en monopolaire) ; pas de CO2 en hystéroscopie opératoire ; pression intra-utérine la plus basse possible ; désaturation brutale ou collapsus : évoquer une embolie gazeuse.",
+        "quote_refs": [
+          "BSGE-ESGE-HYSTERO-2016-R34",
+          "BSGE-ESGE-HYSTERO-2016-R31",
+          "BSGE-ESGE-HYSTERO-2016-R20",
+          "BSGE-ESGE-HYSTERO-2016-R15",
+          "BSGE-ESGE-HYSTERO-2016-R22",
+          "BSGE-ESGE-HYSTERO-2016-R23",
+          "BSGE-ESGE-HYSTERO-2016-R24",
+          "BSGE-ESGE-HYSTERO-2016-R27",
+          "BSGE-ESGE-HYSTERO-2016-R21"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "BSGE-ESGE-HYSTERO-2016-R34",
+          "role": "recommandation"
+        },
+        {
+          "ref": "BSGE-ESGE-HYSTERO-2016-R31",
+          "role": "recommandation"
+        },
+        {
+          "ref": "BSGE-ESGE-HYSTERO-2016-R20",
+          "role": "recommandation"
+        },
+        {
+          "ref": "BSGE-ESGE-HYSTERO-2016-R15",
+          "role": "recommandation"
+        },
+        {
+          "ref": "BSGE-ESGE-HYSTERO-2016-R22",
+          "role": "recommandation"
+        },
+        {
+          "ref": "BSGE-ESGE-HYSTERO-2016-R23",
+          "role": "recommandation"
+        },
+        {
+          "ref": "BSGE-ESGE-HYSTERO-2016-R24",
+          "role": "recommandation"
+        },
+        {
+          "ref": "BSGE-ESGE-HYSTERO-2016-R27",
+          "role": "recommandation"
+        },
+        {
+          "ref": "BSGE-ESGE-HYSTERO-2016-R21",
+          "role": "recommandation"
+        },
+        {
+          "ref": "BSGE-ESGE-HYSTERO-2016-R17",
+          "role": "recommandation"
+        },
+        {
+          "ref": "BSGE-ESGE-HYSTERO-2016-R18",
+          "role": "recommandation"
+        },
+        {
+          "ref": "BSGE-ESGE-HYSTERO-2016-R19",
+          "role": "recommandation"
+        },
+        {
+          "ref": "BSGE-ESGE-HYSTERO-2016-R09",
+          "role": "recommandation"
+        },
+        {
+          "ref": "BSGE-ESGE-HYSTERO-2016-R10",
+          "role": "recommandation"
+        },
+        {
+          "ref": "BSGE-ESGE-HYSTERO-2016-R11",
+          "role": "recommandation"
+        },
+        {
+          "ref": "BSGE-ESGE-HYSTERO-2016-R13",
+          "role": "recommandation"
+        },
+        {
+          "ref": "BSGE-ESGE-HYSTERO-2016-R12",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Déficit en mL ; seuils de 1 000, 2 500, 750 et 1 500 mL inclus (« on reaching this limit ») ; la catégorie « patiente à risque » est saisie par le médecin.",
+      "limitations": "BSGE/ESGE 2016 (gestion des milieux de distension) ; aucune dose.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "hypotonique 1000",
+          "observations": [
+            {
+              "var": "hysteroscopy_distension_medium",
+              "value": "hypotonique"
+            },
+            {
+              "var": "hysteroscopy_fluid_deficit_ml",
+              "value": 1000
+            },
+            {
+              "var": "hysteroscopy_high_risk_patient",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "any": [
+              {
+                "all": [
+                  {
+                    "var": "hysteroscopy_distension_medium",
+                    "op": "in",
+                    "values": [
+                      "hypotonique"
+                    ]
+                  },
+                  {
+                    "var": "hysteroscopy_fluid_deficit_ml",
+                    "op": ">=",
+                    "value": 1000,
+                    "unit": "mL",
+                    "anchor": "maximum fluid deficit of 1000 ml"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "var": "hysteroscopy_distension_medium",
+                    "op": "in",
+                    "values": [
+                      "isotonique"
+                    ]
+                  },
+                  {
+                    "var": "hysteroscopy_fluid_deficit_ml",
+                    "op": ">=",
+                    "value": 2500,
+                    "unit": "mL",
+                    "anchor": "maximum fluid deficit of 2500 ml"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "all": [
+                      {
+                        "var": "hysteroscopy_high_risk_patient",
+                        "op": "known"
+                      },
+                      {
+                        "var": "hysteroscopy_high_risk_patient",
+                        "op": "is_true"
+                      }
+                    ]
+                  },
+                  {
+                    "var": "hysteroscopy_distension_medium",
+                    "op": "in",
+                    "values": [
+                      "hypotonique"
+                    ]
+                  },
+                  {
+                    "var": "hysteroscopy_fluid_deficit_ml",
+                    "op": ">=",
+                    "value": 750,
+                    "unit": "mL",
+                    "anchor": "750 ml for hypotonic solutions"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "all": [
+                      {
+                        "var": "hysteroscopy_high_risk_patient",
+                        "op": "known"
+                      },
+                      {
+                        "var": "hysteroscopy_high_risk_patient",
+                        "op": "is_true"
+                      }
+                    ]
+                  },
+                  {
+                    "var": "hysteroscopy_distension_medium",
+                    "op": "in",
+                    "values": [
+                      "isotonique"
+                    ]
+                  },
+                  {
+                    "var": "hysteroscopy_fluid_deficit_ml",
+                    "op": ">=",
+                    "value": 1500,
+                    "unit": "mL",
+                    "anchor": "1500 ml for isotonic solutions"
+                  }
+                ]
+              }
+            ]
+          },
+          "message": "ALERTE : seuil de déficit liquidien atteint, arrêt immédiat de l'intervention ; bilan entrées-sorties strict, sonde urinaire, ionogramme ; hypervolémie asymptomatique : restriction hydrique avec ou sans diurétique ; hyponatrémie symptomatique : prise en charge pluridisciplinaire en soins intensifs.",
+          "quote_refs": [
+            "BSGE-ESGE-HYSTERO-2016-R17",
+            "BSGE-ESGE-HYSTERO-2016-R18",
+            "BSGE-ESGE-HYSTERO-2016-R19",
+            "BSGE-ESGE-HYSTERO-2016-R09",
+            "BSGE-ESGE-HYSTERO-2016-R10",
+            "BSGE-ESGE-HYSTERO-2016-R11"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "hysteroscopy_distension_medium",
+                "op": "in",
+                "values": [
+                  "hypotonique"
+                ]
+              },
+              {
+                "var": "hysteroscopy_fluid_deficit_ml",
+                "op": ">=",
+                "value": 500,
+                "unit": "mL",
+                "anchor": "absorption of 500–1000 ml of a hypotonic solution"
+              },
+              {
+                "var": "hysteroscopy_fluid_deficit_ml",
+                "op": "<",
+                "value": 1000,
+                "unit": "mL",
+                "anchor": "maximum fluid deficit of 1000 ml"
+              }
+            ]
+          },
+          "message": "Milieu hypotonique, déficit de 500 à 1 000 mL : symptômes légers possibles (hyponatrémie) ; surveillance rapprochée.",
+          "quote_refs": [
+            "BSGE-ESGE-HYSTERO-2016-R13",
+            "BSGE-ESGE-HYSTERO-2016-R12"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "05ccbee2e4eea010c7c1ae707aa139e7bfd571341050cab72b4768a95db8885d",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 72 à 75)"
+    }
+  ]
+}

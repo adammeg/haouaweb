@@ -1,0 +1,137 @@
+{
+  "_comment": "Règle de l'arrêt cardiaque pendant la grossesse (ESC 2025) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "OB-ACR-001",
+      "version": "1.0.0",
+      "title": "Arrêt cardiaque pendant la grossesse : réanimation standard (compressions, défibrillation), déplacement utérin manuel à gauche à partir de 20 SA, voie veineuse au-dessus du diaphragme, aucun médicament refusé ; césarienne sur place si pas de RACS après 4 minutes et fœtus viable (ESC 2025)",
+      "domain": "obstetrique",
+      "subdomain": "urgences vitales",
+      "pathology_ids": [
+        "OB-75"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "maternal_cardiac_arrest"
+      ],
+      "kind": "alert",
+      "severity": "critical",
+      "priority": 100,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "maternal_cardiac_arrest",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "maternal_cardiac_arrest"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "alert",
+        "message": "ALERTE : arrêt cardiaque pendant la grossesse : compressions thoraciques et défibrillation comme hors grossesse (électrode latérale sous le sein, position antéro-latérale) ; voie veineuse au-dessus du diaphragme ; aucun médicament refusé par crainte de tératogénicité ; sans retour à une circulation spontanée après 4 minutes, fœtus viable : césarienne immédiate sur place à préparer.",
+        "quote_refs": [
+          "ESC-CVD-PREG-2025-RT16-03",
+          "ESC-CVD-PREG-2025-RT16-04",
+          "ESC-CVD-PREG-2025-RT16-02",
+          "ESC-CVD-PREG-2025-RT16-05",
+          "ESC-CVD-PREG-2025-RT16-06"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ESC-CVD-PREG-2025-RT16-03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT16-04",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT16-02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT16-05",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT16-06",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESC-CVD-PREG-2025-RT16-01",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Terme calculé ; seuil de 20 SA inclus (« ≥20 weeks »).",
+      "limitations": "ESC 2025 (maladies cardiovasculaires et grossesse) ; protocole local de réanimation maternelle ; aucune dose.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "30 SA",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "maternal_cardiac_arrest",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": "30+0"
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "ga_weeks",
+                "op": "known"
+              },
+              {
+                "var": "ga_weeks",
+                "op": ">=",
+                "value": 20,
+                "unit": "weeks",
+                "anchor": "(≥20 weeks)"
+              }
+            ]
+          },
+          "message": "À partir de 20 SA : déplacement manuel continu de l'utérus vers la gauche pendant la réanimation.",
+          "quote_refs": [
+            "ESC-CVD-PREG-2025-RT16-01"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "e30442e82e543831a87f1533bdbe61d7cd4266b5f8ef37842d4ea39f35e20921",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 92 à 95)"
+    }
+  ]
+}

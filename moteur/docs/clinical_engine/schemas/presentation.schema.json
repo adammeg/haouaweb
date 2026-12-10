@@ -1,0 +1,171 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "hawaemd/engine/presentation.schema.json",
+  "title": "Présentation clinique (diagnostic différentiel)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "presentation_id",
+    "version",
+    "title",
+    "pathology_ids",
+    "trigger",
+    "scope_note",
+    "hypotheses",
+    "status",
+    "tests"
+  ],
+  "properties": {
+    "presentation_id": {
+      "type": "string",
+      "pattern": "^DDX-[A-Z0-9-]+-\\d{3}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 5
+    },
+    "pathology_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^(OB|GY|ON|PM|EC)-\\d{2}$"
+      }
+    },
+    "trigger": {
+      "type": "object"
+    },
+    "scope_note": {
+      "type": "string",
+      "minLength": 20
+    },
+    "hypotheses": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label",
+          "must_not_miss",
+          "evidence",
+          "supporting",
+          "against"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 3
+          },
+          "must_not_miss": {
+            "type": "boolean"
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "ref"
+              ]
+            }
+          },
+          "reassurance_guard_ref": {
+            "type": "string"
+          },
+          "supporting": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "evidence_ref"
+              ],
+              "description": "feuille {var, op, value?, unit?, anchor, evidence_ref} ou groupe {any: [...], label, evidence_ref}"
+            }
+          },
+          "against": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "evidence_ref"
+              ],
+              "description": "feuille {var, op, value?, unit?, anchor, evidence_ref} ou groupe {any: [...], label, evidence_ref}"
+            }
+          },
+          "investigations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "related_rules": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limitations": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "pending_validation",
+        "validated",
+        "deprecated",
+        "superseded"
+      ]
+    },
+    "reviewer": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reviewed_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "validated_sha256": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "review_note": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "tests": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "observations",
+          "expect"
+        ]
+      }
+    }
+  }
+}

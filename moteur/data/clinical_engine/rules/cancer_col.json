@@ -1,0 +1,586 @@
+{
+  "_comment": "Règles du cancer du col de l'utérus (CNGOF 2025) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "ON-COL-001",
+      "version": "1.0.0",
+      "title": "Cancer du col de l'utérus : traitement dans les 3 mois ; TEP-TDM à partir du stade IB1 ; IA, hystérectomie simple ; IB1 à bas risque, hystérectomie simple ; IB1 non à bas risque et IB2, chirurgie élargie aux paramètres par laparotomie ; IB3 à IVA, radio-chimiothérapie et curiethérapie (CNGOF 2025)",
+      "domain": "oncologie",
+      "subdomain": "cancer du col",
+      "pathology_ids": [
+        "ON-03"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "cervical_cancer_figo_stage"
+      ],
+      "kind": "alert",
+      "severity": "high",
+      "priority": 60,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "cervical_cancer_figo_stage",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "cervical_cancer_figo_stage"
+      ],
+      "optional_variables": [
+        "cervical_cancer_low_risk_ib1",
+        "cervical_cancer_lvsi"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "alert",
+        "message": "Cancer du col : traitement débuté dans les 3 mois suivant le diagnostic histologique ; IRM lombo-pelvienne avec diffusion pour la stadification ; examen clinique en consultation ; décision en RCP ; hystérectomie élargie par laparotomie (pas de voie mini-invasive) ; conservation ovarienne en cas de chirurgie exclusive ; ganglion sentinelle avec curage pelvien (sentinelle seul possible pour les équipes entraînées) ; extemporané ganglionnaire positif : pas d'hystérectomie.",
+        "quote_refs": [
+          "CNGOF-COL-2025-PICO006-1",
+          "CNGOF-COL-2025-PICO005-1",
+          "CNGOF-COL-2025-PICO002-1",
+          "CNGOF-COL-2025-PICO051-1",
+          "CNGOF-COL-2025-PICO053-1",
+          "CNGOF-COL-2025-PICO048-1",
+          "CNGOF-COL-2025-PICO042-1",
+          "CNGOF-COL-2025-PICO041-1"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-COL-2025-PICO006-1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-COL-2025-PICO005-1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-COL-2025-PICO002-1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-COL-2025-PICO051-1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-COL-2025-PICO053-1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-COL-2025-PICO048-1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-COL-2025-PICO042-1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-COL-2025-PICO041-1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-COL-2025-PICO007-1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-COL-2025-PICO011-1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-COL-2025-PICO045-1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-COL-2025-PICO015-1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-COL-2025-PICO008-1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-COL-2025-PICO012-1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-COL-2025-PICO046-1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-COL-2025-PICO009-1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-COL-2025-PICO046-2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-COL-2025-PICO047-1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-COL-2025-PICO062-1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-COL-2025-PICO034-1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-COL-2025-PICO062-2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-COL-2025-PICO063-1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-COL-2025-PICO063-2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-COL-2025-PICO064-1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-COL-2025-PICO064-2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-COL-2025-PICO068-1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-COL-2025-PICO010-1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-COL-2025-PICO066-1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-COL-2025-PICO023-1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-COL-2025-PICO033-1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-COL-2025-PICO035-1",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Stade et facteurs de risque saisis par le médecin.",
+      "limitations": "RPC CNGOF/FRANCOGYN 2025 (cancer du col) ; décision en réunion de concertation pluridisciplinaire ; aucune dose (radio-chimiothérapie, immunothérapie).",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "IIB",
+          "observations": [
+            {
+              "var": "cervical_cancer_figo_stage",
+              "value": "IIB"
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "cervical_cancer_figo_stage",
+            "op": "in",
+            "values": [
+              "IA1",
+              "IA2"
+            ]
+          },
+          "message": "IA1-IA2 : pas de TEP-TDM ; conisation diagnostique (IA2) ; si hystérectomie, hystérectomie simple extra-fasciale, pas élargie aux paramètres ; emboles : risque ganglionnaire et paramétrial accru.",
+          "quote_refs": [
+            "CNGOF-COL-2025-PICO007-1",
+            "CNGOF-COL-2025-PICO011-1",
+            "CNGOF-COL-2025-PICO045-1",
+            "CNGOF-COL-2025-PICO015-1"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "cervical_cancer_figo_stage",
+                "op": "in",
+                "values": [
+                  "IB1"
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "var": "cervical_cancer_low_risk_ib1",
+                    "op": "known"
+                  },
+                  {
+                    "var": "cervical_cancer_low_risk_ib1",
+                    "op": "is_true"
+                  }
+                ]
+              }
+            ]
+          },
+          "message": "IB1 à bas risque : TEP-TDM ; conisation diagnostique ; hystérectomie simple extra-fasciale, pas élargie aux paramètres.",
+          "quote_refs": [
+            "CNGOF-COL-2025-PICO008-1",
+            "CNGOF-COL-2025-PICO011-1",
+            "CNGOF-COL-2025-PICO012-1",
+            "CNGOF-COL-2025-PICO046-1"
+          ]
+        },
+        {
+          "when": {
+            "any": [
+              {
+                "var": "cervical_cancer_figo_stage",
+                "op": "in",
+                "values": [
+                  "IB2"
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "var": "cervical_cancer_figo_stage",
+                    "op": "in",
+                    "values": [
+                      "IB1"
+                    ]
+                  },
+                  {
+                    "var": "cervical_cancer_low_risk_ib1",
+                    "op": "is_false"
+                  }
+                ]
+              }
+            ]
+          },
+          "message": "IB1 non à bas risque ou IB2 : TEP-TDM ; chirurgie élargie aux paramètres si chirurgie seule ; pas de chirurgie d'emblée si une irradiation est prévisible ; pas de curage lombo-aortique si TEP négative (IB2).",
+          "quote_refs": [
+            "CNGOF-COL-2025-PICO008-1",
+            "CNGOF-COL-2025-PICO009-1",
+            "CNGOF-COL-2025-PICO046-2",
+            "CNGOF-COL-2025-PICO047-1",
+            "CNGOF-COL-2025-PICO062-1",
+            "CNGOF-COL-2025-PICO034-1"
+          ]
+        },
+        {
+          "when": {
+            "var": "cervical_cancer_figo_stage",
+            "op": "in",
+            "values": [
+              "IB3",
+              "IIA1",
+              "IIA2",
+              "IIB"
+            ]
+          },
+          "message": "IB3 à IIB : TEP-TDM ; pas d'hystérectomie (y compris après chimiothérapie néoadjuvante) ; radio-chimiothérapie complétée par une curiethérapie guidée par l'image ; pas de curage lombo-aortique si TEP négative ; pas de chirurgie de clôture.",
+          "quote_refs": [
+            "CNGOF-COL-2025-PICO009-1",
+            "CNGOF-COL-2025-PICO062-2",
+            "CNGOF-COL-2025-PICO063-1",
+            "CNGOF-COL-2025-PICO063-2",
+            "CNGOF-COL-2025-PICO064-1",
+            "CNGOF-COL-2025-PICO064-2",
+            "CNGOF-COL-2025-PICO034-1",
+            "CNGOF-COL-2025-PICO068-1"
+          ]
+        },
+        {
+          "when": {
+            "var": "cervical_cancer_figo_stage",
+            "op": "in",
+            "values": [
+              "IIIA",
+              "IIIB",
+              "IIIC1",
+              "IIIC2",
+              "IVA"
+            ]
+          },
+          "message": "IIIA à IVA : TEP-TDM ; radio-chimiothérapie concomitante avec curiethérapie, associée au pembrolizumab (IIIA, IIIB, IIIC si T3, IVA) ; IIIC1 : curage lombo-aortique s'il modifie le traitement, pas de lymphadénectomie pelvienne ; IIIC2 isolé : pas de curage lombo-aortique.",
+          "quote_refs": [
+            "CNGOF-COL-2025-PICO010-1",
+            "CNGOF-COL-2025-PICO066-1",
+            "CNGOF-COL-2025-PICO023-1",
+            "CNGOF-COL-2025-PICO033-1",
+            "CNGOF-COL-2025-PICO035-1"
+          ]
+        },
+        {
+          "when": {
+            "var": "cervical_cancer_figo_stage",
+            "op": "in",
+            "values": [
+              "IVB"
+            ]
+          },
+          "message": "IVB : maladie métastatique, prise en charge en RCP (hors du champ des énoncés encodés).",
+          "quote_refs": [
+            "CNGOF-COL-2025-PICO006-1"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "3f3313df13c36c99fa4450c4102bba9d0c84c7e2cb4854940b11ccca7b360630",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 69 à 71)"
+    },
+    {
+      "rule_id": "ON-COL-FERT-001",
+      "version": "1.0.0",
+      "title": "Cancer du col et préservation de la fertilité : conisation en marges saines (IA1, IA2 sans emboles, IA1 avec emboles), trachélectomie simple (IB1 sans emboles) ; pas de chimiothérapie néoadjuvante pour permettre la préservation (CNGOF 2025)",
+      "domain": "oncologie",
+      "subdomain": "cancer du col",
+      "pathology_ids": [
+        "ON-03",
+        "ON-14"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "fertility_sparing_wished",
+        "cervical_cancer_figo_stage"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 55,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "fertility_sparing_wished",
+            "op": "is_true"
+          },
+          {
+            "var": "cervical_cancer_figo_stage",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "fertility_sparing_wished",
+        "cervical_cancer_figo_stage"
+      ],
+      "optional_variables": [
+        "cervical_cancer_lvsi"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Préservation de la fertilité : critères initiaux à respecter ; pas de chimiothérapie néoadjuvante pour rendre possible un traitement conservateur ; après trachélectomie, pas d'hystérectomie complémentaire systématique une fois le projet parental terminé ; transposition ovarienne non recommandée si adénocarcinome ou atteinte lombo-aortique.",
+        "quote_refs": [
+          "CNGOF-COL-2025-PICO089-1",
+          "CNGOF-COL-2025-PICO091-1",
+          "CNGOF-COL-2025-PICO090-1"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "CNGOF-COL-2025-PICO089-1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-COL-2025-PICO091-1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-COL-2025-PICO090-1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-COL-2025-PICO084-1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-COL-2025-PICO085-1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-COL-2025-PICO085-2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-COL-2025-PICO086-1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-COL-2025-PICO086-2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-COL-2025-PICO088-1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "CNGOF-COL-2025-PICO087-1",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Emboles saisis par le médecin.",
+      "limitations": "RPC CNGOF/FRANCOGYN 2025 (cancer du col) ; décision en réunion de concertation pluridisciplinaire ; aucune dose (radio-chimiothérapie, immunothérapie).",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "IB1 sans embole",
+          "observations": [
+            {
+              "var": "fertility_sparing_wished",
+              "value": true
+            },
+            {
+              "var": "cervical_cancer_figo_stage",
+              "value": "IB1"
+            },
+            {
+              "var": "cervical_cancer_lvsi",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "any": [
+              {
+                "all": [
+                  {
+                    "var": "cervical_cancer_figo_stage",
+                    "op": "in",
+                    "values": [
+                      "IA1",
+                      "IA2"
+                    ]
+                  },
+                  {
+                    "var": "cervical_cancer_lvsi",
+                    "op": "is_false"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "var": "cervical_cancer_figo_stage",
+                    "op": "in",
+                    "values": [
+                      "IA1"
+                    ]
+                  },
+                  {
+                    "var": "cervical_cancer_lvsi",
+                    "op": "is_true"
+                  }
+                ]
+              }
+            ]
+          },
+          "message": "IA1-IA2 sans emboles ou IA1 avec emboles : conisation en marges saines plutôt que trachélectomie simple.",
+          "quote_refs": [
+            "CNGOF-COL-2025-PICO084-1",
+            "CNGOF-COL-2025-PICO085-1"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "cervical_cancer_figo_stage",
+                "op": "in",
+                "values": [
+                  "IA2"
+                ]
+              },
+              {
+                "var": "cervical_cancer_lvsi",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "IA2 avec emboles : pas de recommandation entre trachélectomie et conisation en marges saines.",
+          "quote_refs": [
+            "CNGOF-COL-2025-PICO085-2"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "cervical_cancer_figo_stage",
+                "op": "in",
+                "values": [
+                  "IB1"
+                ]
+              },
+              {
+                "var": "cervical_cancer_lvsi",
+                "op": "is_false"
+              }
+            ]
+          },
+          "message": "IB1 sans emboles : trachélectomie simple plutôt qu'élargie, de préférence par voie vaginale ; pas de recommandation sur le cerclage.",
+          "quote_refs": [
+            "CNGOF-COL-2025-PICO086-1",
+            "CNGOF-COL-2025-PICO086-2",
+            "CNGOF-COL-2025-PICO088-1"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "cervical_cancer_figo_stage",
+                "op": "in",
+                "values": [
+                  "IB1"
+                ]
+              },
+              {
+                "var": "cervical_cancer_lvsi",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "IB1 avec emboles : pas de recommandation entre trachélectomie élargie et simple.",
+          "quote_refs": [
+            "CNGOF-COL-2025-PICO087-1"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "9176de921ef1dfc576f29704efde346828d7f59ad349dd9419d64ca301516522",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 69 à 71)"
+    }
+  ]
+}

@@ -1,0 +1,365 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "hawaemd/engine/rule.schema.json",
+  "title": "Règle clinique du moteur HawaeMD",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "rule_id",
+    "version",
+    "title",
+    "domain",
+    "subdomain",
+    "pathology_ids",
+    "kind",
+    "severity",
+    "priority",
+    "applicability",
+    "criteria",
+    "required_variables",
+    "action",
+    "evidence",
+    "status",
+    "limitations",
+    "effective_date",
+    "tests"
+  ],
+  "properties": {
+    "rule_id": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}-[A-Z0-9-]+-\\d{3}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 5
+    },
+    "domain": {
+      "type": "string",
+      "enum": [
+        "obstetrique",
+        "gynecologie",
+        "oncologie",
+        "pma",
+        "senologie",
+        "echographie",
+        "transversal"
+      ]
+    },
+    "subdomain": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pathology_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^(OB|GY|ON|PM|EC)-\\d{2}$"
+      }
+    },
+    "trigger": {
+      "type": "string"
+    },
+    "trigger_variables": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "emergency",
+        "alert",
+        "diagnostic_criterion",
+        "risk",
+        "recommendation",
+        "information"
+      ]
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "critical",
+        "high",
+        "moderate",
+        "low",
+        "info"
+      ]
+    },
+    "priority": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "applicability": {
+      "type": "object",
+      "description": "{all|any|not|always} ou feuille {var, op, value|min|max|values|days, unit, anchor|by_unit} ; op : >= > <= < == != between is_true is_false in known observed_within rising falling"
+    },
+    "criteria": {
+      "type": "object",
+      "description": "{all|any|not|always} ou feuille {var, op, value|min|max|values|days, unit, anchor|by_unit} ; op : >= > <= < == != between is_true is_false in known observed_within rising falling"
+    },
+    "exclusions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "description": "{all|any|not|always} ou feuille {var, op, value|min|max|values|days, unit, anchor|by_unit} ; op : >= > <= < == != between is_true is_false in known observed_within rising falling"
+      }
+    },
+    "required_variables": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "optional_variables": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "contraindication_checks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "action": {
+      "type": "object",
+      "required": [
+        "type",
+        "message",
+        "quote_refs"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 10
+        },
+        "quote_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "ref"
+        ],
+        "properties": {
+          "ref": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "divergences": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "interpretation_notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "limitations": {
+      "type": "string",
+      "minLength": 5
+    },
+    "conflicts_with": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "depends_on": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "action_branches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "when",
+          "message",
+          "quote_refs"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "when": {
+            "type": "object",
+            "description": "{all|any|not|always} ou feuille {var, op, value|min|max|values|days, unit, anchor|by_unit} ; op : >= > <= < == != between is_true is_false in known observed_within rising falling"
+          },
+          "message": {
+            "type": "string",
+            "minLength": 10
+          },
+          "quote_refs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "supersedes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "effective_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "pending_validation",
+        "validated",
+        "deprecated",
+        "superseded"
+      ]
+    },
+    "reviewer": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reviewed_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "validated_sha256": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "review_note": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "tests": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "observations",
+          "expect"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "observations": {
+            "type": "array",
+            "items": {
+              "title": "Observation datée d'une patiente",
+              "type": "object",
+              "required": [
+                "var"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "var": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+$",
+                  "maxLength": 64
+                },
+                "value": {
+                  "description": "type selon variables.json (booléen, nombre, liste, date, « 24+3 » pour ga_days)"
+                },
+                "unit": {
+                  "type": "string",
+                  "maxLength": 20
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "recorded",
+                    "unknown",
+                    "not_documented",
+                    "not_performed",
+                    "not_applicable"
+                  ]
+                },
+                "observed_at": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                "source": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "dating_reference": {
+                  "type": "boolean"
+                },
+                "provenance": {
+                  "type": "string",
+                  "enum": [
+                    "manual",
+                    "ehr",
+                    "fhir",
+                    "device",
+                    "llm_extraction"
+                  ]
+                },
+                "confirmed_by_clinician": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "expect": {
+            "type": "string",
+            "enum": [
+              "not_triggered",
+              "not_applicable",
+              "excluded",
+              "not_met",
+              "met",
+              "possible",
+              "indeterminate"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

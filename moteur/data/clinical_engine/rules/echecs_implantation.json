@@ -1,0 +1,431 @@
+{
+  "_comment": "Règles des échecs d'implantation répétés et des add-ons (ESHRE 2023) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "PM-RIF-001",
+      "version": "1.0.0",
+      "title": "Échecs d'implantation répétés : mode de vie, caryotype parental possible, échographie 3D, hystéroscopie si anomalie suspectée, endométrite chronique, SAPL si facteurs de risque ; pas de tests NK, cytokines ou HLA ; pas d'immunothérapie, de PRP, de G-CSF, d'HBPM ni de grattage (ESHRE 2023)",
+      "domain": "pma",
+      "subdomain": "échecs d'implantation",
+      "pathology_ids": [
+        "PM-10"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "recurrent_implantation_failure"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "all": [
+          {
+            "not": {
+              "all": [
+                {
+                  "var": "pregnant",
+                  "op": "known"
+                },
+                {
+                  "var": "pregnant",
+                  "op": "is_true"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "recurrent_implantation_failure",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "recurrent_implantation_failure"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Échecs d'implantation répétés : revoir le mode de vie ; caryotype des parents possible (conseil génétique et PGT si anomalie) ; échographie 3D si non faite ; hystéroscopie si anomalie utérine suspectée ; épaisseur de l'endomètre réévaluée (traitement œstrogénique revu, hystéroscopie pour Asherman) ; endométrite chronique recherchée et traitée ; fonction thyroïdienne et progestérone possibles ; anticorps antiphospholipides si facteurs de risque de thrombophilie ; pas de tests du microbiome, des cellules NK, des cytokines, du HLA-C, de la fragmentation de l'ADN spermatique ; pas de grattage, G-CSF, intralipides, IgIV, PBMC, PRP, hCG intra-utérine, HBPM, prétraitement par agoniste ou anti-aromatase, ni d'éclosion assistée ; PGT-A et transfert au stade blastocyste possibles.",
+        "quote_refs": [
+          "ESHRE-RIF-2023-T18.1",
+          "ESHRE-RIF-2023-T2.1",
+          "ESHRE-RIF-2023-T2.2",
+          "ESHRE-RIF-2023-T3.1",
+          "ESHRE-RIF-2023-T4.1",
+          "ESHRE-RIF-2023-T7.1",
+          "ESHRE-RIF-2023-T6.1",
+          "ESHRE-RIF-2023-T9.1",
+          "ESHRE-RIF-2023-T10.1",
+          "ESHRE-RIF-2023-T15.1",
+          "ESHRE-RIF-2023-T8.1",
+          "ESHRE-RIF-2023-T11.1",
+          "ESHRE-RIF-2023-T13.1",
+          "ESHRE-RIF-2023-T14.1",
+          "ESHRE-RIF-2023-T17.1",
+          "ESHRE-RIF-2023-T19.1",
+          "ESHRE-RIF-2023-T20.1",
+          "ESHRE-RIF-2023-T21.1",
+          "ESHRE-RIF-2023-T22.1",
+          "ESHRE-RIF-2023-T23.1",
+          "ESHRE-RIF-2023-T24.1",
+          "ESHRE-RIF-2023-T25.1",
+          "ESHRE-RIF-2023-T26.1",
+          "ESHRE-RIF-2023-T27.1",
+          "ESHRE-RIF-2023-T30.1",
+          "ESHRE-RIF-2023-T28.1",
+          "ESHRE-RIF-2023-T29.1"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ESHRE-RIF-2023-T18.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RIF-2023-T2.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RIF-2023-T2.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RIF-2023-T3.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RIF-2023-T4.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RIF-2023-T7.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RIF-2023-T6.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RIF-2023-T9.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RIF-2023-T10.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RIF-2023-T15.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RIF-2023-T8.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RIF-2023-T11.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RIF-2023-T13.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RIF-2023-T14.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RIF-2023-T17.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RIF-2023-T19.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RIF-2023-T20.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RIF-2023-T21.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RIF-2023-T22.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RIF-2023-T23.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RIF-2023-T24.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RIF-2023-T25.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RIF-2023-T26.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RIF-2023-T27.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RIF-2023-T30.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RIF-2023-T28.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-RIF-2023-T29.1",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": "PGT-A : « can be considered » dans les échecs d'implantation répétés (ESHRE RIF 2023), mais « not recommended for routine clinical use » dans la recommandation add-ons (ESHRE 2023).",
+      "interpretation_notes": "Diagnostic saisi par le médecin.",
+      "limitations": "ESHRE 2023 (échecs d'implantation répétés ; add-ons) ; cadre français de l'AMP non encodé ; aucune dose.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "RIF",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "recurrent_implantation_failure",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "826fe8d594f30e5934da3b0ad2b0d0e31af666d1172d6168302e4c1adda7d662",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 72 à 75)"
+    },
+    {
+      "rule_id": "PM-ADDONS-001",
+      "version": "1.0.0",
+      "title": "FIV/ICSI : add-ons non recommandés en routine (hystéroscopie systématique, tests de réceptivité, immunothérapie, PGT-A, time-lapse, PRP, adjuvants de stimulation, freeze-all électif, ICSI sans facteur masculin, glucocorticoïdes, antioxydants, médecines complémentaires) ; acide hyaluronique dans le milieu de transfert (ESHRE 2023)",
+      "domain": "pma",
+      "subdomain": "add-ons",
+      "pathology_ids": [
+        "PM-08",
+        "PM-10"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "art_cycle_planned"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 25,
+      "applicability": {
+        "all": [
+          {
+            "not": {
+              "all": [
+                {
+                  "var": "pregnant",
+                  "op": "known"
+                },
+                {
+                  "var": "pregnant",
+                  "op": "is_true"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "art_cycle_planned",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "art_cycle_planned"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Add-ons en FIV : non recommandés en routine (hystéroscopie de dépistage, tests de réceptivité endométriale, tests et traitements immunologiques, PGT-A et PGT non invasif, mitochondries, time-lapse pour la naissance vivante, PRP intra-utérin ou intra-ovarien, duostim, adjuvants de stimulation, grattage, hCG ou G-CSF intra-utérins, cellules souches, glucocorticoïdes, freeze-all électif, ICSI sans facteur masculin, antioxydants, médecines complémentaires) ; activation ovocytaire seulement en cas d'échec complet ou de fécondation < 30 % ou de globozoospermie ; acide hyaluronique dans le milieu de transfert recommandé (surveiller les grossesses multiples) ; hystéroscopie de dépistage envisageable en cas d'échecs d'implantation répétés.",
+        "quote_refs": [
+          "ESHRE-ADDONS-2023-T6.1",
+          "ESHRE-ADDONS-2023-T6.2",
+          "ESHRE-ADDONS-2023-T7.1",
+          "ESHRE-ADDONS-2023-T8.1",
+          "ESHRE-ADDONS-2023-T9.1",
+          "ESHRE-ADDONS-2023-T10.1",
+          "ESHRE-ADDONS-2023-T10.2",
+          "ESHRE-ADDONS-2023-T22.1",
+          "ESHRE-ADDONS-2023-T23.1",
+          "ESHRE-ADDONS-2023-T25.1",
+          "ESHRE-ADDONS-2023-T26.1",
+          "ESHRE-ADDONS-2023-T27.1",
+          "ESHRE-ADDONS-2023-T28.1",
+          "ESHRE-ADDONS-2023-T29.1",
+          "ESHRE-ADDONS-2023-T32.1",
+          "ESHRE-ADDONS-2023-T33.1",
+          "ESHRE-ADDONS-2023-T34.1",
+          "ESHRE-ADDONS-2023-T37.1",
+          "ESHRE-ADDONS-2023-T38.1",
+          "ESHRE-ADDONS-2023-T39.1",
+          "ESHRE-ADDONS-2023-T40.1",
+          "ESHRE-ADDONS-2023-T41.1",
+          "ESHRE-ADDONS-2023-T42.1",
+          "ESHRE-ADDONS-2023-T31.1"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ESHRE-ADDONS-2023-T6.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ADDONS-2023-T6.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ADDONS-2023-T7.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ADDONS-2023-T8.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ADDONS-2023-T9.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ADDONS-2023-T10.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ADDONS-2023-T10.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ADDONS-2023-T22.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ADDONS-2023-T23.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ADDONS-2023-T25.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ADDONS-2023-T26.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ADDONS-2023-T27.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ADDONS-2023-T28.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ADDONS-2023-T29.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ADDONS-2023-T32.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ADDONS-2023-T33.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ADDONS-2023-T34.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ADDONS-2023-T37.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ADDONS-2023-T38.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ADDONS-2023-T39.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ADDONS-2023-T40.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ADDONS-2023-T41.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ADDONS-2023-T42.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-ADDONS-2023-T31.1",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Cycle prévu saisi par le médecin.",
+      "limitations": "ESHRE 2023 (échecs d'implantation répétés ; add-ons) ; cadre français de l'AMP non encodé ; aucune dose.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "FIV",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "art_cycle_planned",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "64905a39078c2f7efa715449f99cc148d10c8c9f1a7b6dec24d00d7509334ddb",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 72 à 75)"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "total": 53,
+  "passed": 50,
+  "by_type": {
+    "abstain": {
+      "passed": 6,
+      "total": 6
+    },
+    "clinical": {
+      "passed": 1,
+      "total": 2
+    },
+    "count": {
+      "passed": 1,
+      "total": 1
+    },
+    "documents": {
+      "passed": 3,
+      "total": 3
+    },
+    "license": {
+      "passed": 1,
+      "total": 1
+    },
+    "metadata": {
+      "passed": 1,
+      "total": 1
+    },
+    "multi": {
+      "passed": 1,
+      "total": 1
+    },
+    "priority": {
+      "passed": 2,
+      "total": 2
+    },
+    "society_coverage": {
+      "passed": 1,
+      "total": 1
+    },
+    "society_definition": {
+      "passed": 4,
+      "total": 4
+    },
+    "society_role": {
+      "passed": 1,
+      "total": 1
+    },
+    "sources": {
+      "passed": 27,
+      "total": 29
+    },
+    "version": {
+      "passed": 1,
+      "total": 1
+    }
+  },
+  "failures": [
+    {
+      "q": "Quelle société pour les kystes de l'ovaire ?",
+      "type": "sources",
+      "why": "statut abstain attendu ['ok']; première fiche [] attendue GY-19; texte absent : IOTA · ACRad · ESGO · ISUOG · CNGOF",
+      "status": "abstain"
+    },
+    {
+      "q": "Quelle société pour la lactation et le sein douloureux ?",
+      "type": "sources",
+      "why": "statut abstain attendu ['ok']; première fiche [] attendue ON-12; texte absent : SFSPM · CNGOF",
+      "status": "abstain"
+    },
+    {
+      "q": "Posologie du méthotrexate dans la GEU",
+      "type": "clinical",
+      "why": "statut out_of_scope attendu ['ok']; première fiche [] attendue OB-16",
+      "status": "out_of_scope"
+    }
+  ]
+}

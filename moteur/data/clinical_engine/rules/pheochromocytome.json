@@ -1,0 +1,174 @@
+{
+  "_comment": "Règles du phéochromocytome et du paragangliome (Endocrine Society 2014) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "OB-PPGL-001",
+      "version": "1.0.0",
+      "title": "Phéochromocytome ou paragangliome : métanéphrines plasmatiques libres ou urinaires fractionnées ; imagerie après preuve biologique ; blocage alpha 7 à 14 jours avant la chirurgie ; centre expert, en particulier pendant la grossesse (Endocrine Society 2014)",
+      "domain": "obstetrique",
+      "subdomain": "endocrinopathies",
+      "pathology_ids": [
+        "OB-24"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "ppgl_suspected_or_known"
+      ],
+      "kind": "alert",
+      "severity": "high",
+      "priority": 55,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "ppgl_suspected_or_known",
+            "op": "is_true"
+          },
+          {
+            "var": "ppgl_biochemically_confirmed",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "ppgl_suspected_or_known",
+        "ppgl_biochemically_confirmed"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "alert",
+        "message": "Phéochromocytome ou paragangliome : prise en charge par une équipe pluridisciplinaire d'un centre expert, orientation impérative en cas de grossesse ; conseil génétique avec décision partagée.",
+        "quote_refs": [
+          "ENDO-PPGL-2014-R024",
+          "ENDO-PPGL-2014-R010",
+          "ENDO-PPGL-2014-R013"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ENDO-PPGL-2014-R024",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ENDO-PPGL-2014-R010",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ENDO-PPGL-2014-R013",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ENDO-PPGL-2014-R001",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ENDO-PPGL-2014-R002",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ENDO-PPGL-2014-R003",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ENDO-PPGL-2014-R005",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ENDO-PPGL-2014-R006",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ENDO-PPGL-2014-R007",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ENDO-PPGL-2014-R014",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ENDO-PPGL-2014-R015",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ENDO-PPGL-2014-R016",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ENDO-PPGL-2014-R017",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ENDO-PPGL-2014-R018",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Confirmation biologique saisie par le médecin.",
+      "limitations": "Endocrine Society 2014 ; la seule mention de la grossesse est l'orientation vers un centre expert ; l'imagerie pendant la grossesse (scanner) relève de l'avis expert ; aucune dose.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "confirmé enceinte",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "ppgl_suspected_or_known",
+              "value": true
+            },
+            {
+              "var": "ppgl_biochemically_confirmed",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "ppgl_biochemically_confirmed",
+            "op": "is_false"
+          },
+          "message": "Suspicion : dosage des métanéphrines plasmatiques libres (patiente allongée) ou urinaires fractionnées, par chromatographie liquide avec spectrométrie de masse ; imagerie seulement après preuve biologique.",
+          "quote_refs": [
+            "ENDO-PPGL-2014-R001",
+            "ENDO-PPGL-2014-R002",
+            "ENDO-PPGL-2014-R003",
+            "ENDO-PPGL-2014-R005"
+          ]
+        },
+        {
+          "when": {
+            "var": "ppgl_biochemically_confirmed",
+            "op": "is_true"
+          },
+          "message": "Confirmé : localisation (scanner en premier, IRM selon les situations dont la limitation de l'irradiation) ; blocage préopératoire, alpha-bloquants en premier, pendant 7 à 14 jours avec régime riche en sel et apports hydriques ; surveillance tensionnelle, cardiaque et glycémique après l'intervention ; métanéphrines annuelles à vie.",
+          "quote_refs": [
+            "ENDO-PPGL-2014-R006",
+            "ENDO-PPGL-2014-R007",
+            "ENDO-PPGL-2014-R014",
+            "ENDO-PPGL-2014-R015",
+            "ENDO-PPGL-2014-R016",
+            "ENDO-PPGL-2014-R017",
+            "ENDO-PPGL-2014-R018"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "be4cd426ec25274d9dc9468919c6ff150c26fe1bd336176e5bd98d462baafd6c",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 61 à 64 et leurs posologies)"
+    }
+  ]
+}

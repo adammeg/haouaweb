@@ -1,0 +1,195 @@
+{
+  "_comment": "Règle de la santé gynécologique des personnes trans et de genre divers (WPATH SOC8) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "GY-TRANS-001",
+      "version": "1.0.0",
+      "title": "Personne transgenre ou de genre divers : dépistage du col, du sein, de l'ovaire et de l'endomètre comme chez les femmes cisgenres selon les organes présents ; pas d'hystérectomie ni d'ovariectomie préventive sous testostérone ; contraception ; préservation de la fertilité avant les hormones ; grossesse accompagnée (WPATH SOC8)",
+      "domain": "gynecologie",
+      "subdomain": "santé des personnes trans",
+      "pathology_ids": [
+        "GY-44"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "gender_diverse_person"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 25,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "gender_diverse_person",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "gender_diverse_person"
+      ],
+      "optional_variables": [
+        "gender_affirming_testosterone",
+        "gender_affirming_estrogen"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Personne transgenre ou de genre divers : dépistage du cancer du col (col présent ou antérieurement présent), du sein et de l'ovaire ou de l'endomètre selon les recommandations locales des femmes cisgenres ; contraception discutée si les rapports peuvent entraîner une grossesse ; information sur la préservation de la fertilité avant tout traitement hormonal ou chirurgical et orientation vers un spécialiste ; projet de grossesse : soins préconceptionnels, arrêt des hormones, suivi de grossesse et d'accouchement adaptés ; IVG respectueuse de l'identité de genre ; dépistage du VIH et des IST ; suivi gynécologique après vaginoplastie.",
+        "quote_refs": [
+          "WPATH-SOC8-2022-15.10",
+          "WPATH-SOC8-2022-15.6",
+          "WPATH-SOC8-2022-15.7",
+          "WPATH-SOC8-2022-15.8",
+          "WPATH-SOC8-2022-16.6",
+          "WPATH-SOC8-2022-12.10",
+          "WPATH-SOC8-2022-16.2",
+          "WPATH-SOC8-2022-16.5",
+          "WPATH-SOC8-2022-16.7",
+          "WPATH-SOC8-2022-17.7",
+          "WPATH-SOC8-2022-13.10"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "WPATH-SOC8-2022-15.10",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WPATH-SOC8-2022-15.6",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WPATH-SOC8-2022-15.7",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WPATH-SOC8-2022-15.8",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WPATH-SOC8-2022-16.6",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WPATH-SOC8-2022-12.10",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WPATH-SOC8-2022-16.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WPATH-SOC8-2022-16.5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WPATH-SOC8-2022-16.7",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WPATH-SOC8-2022-17.7",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WPATH-SOC8-2022-13.10",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WPATH-SOC8-2022-12.17",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WPATH-SOC8-2022-15.9",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WPATH-SOC8-2022-12.7",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WPATH-SOC8-2022-12.15",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WPATH-SOC8-2022-12.14",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Traitements saisis par le médecin.",
+      "limitations": "WPATH SOC8 (2022) ; la prescription des traitements d'affirmation de genre relève d'équipes spécialisées ; aucune dose.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "testostérone",
+          "observations": [
+            {
+              "var": "gender_diverse_person",
+              "value": true
+            },
+            {
+              "var": "gender_affirming_testosterone",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "gender_affirming_testosterone",
+                "op": "known"
+              },
+              {
+                "var": "gender_affirming_testosterone",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Sous testostérone : surveillance de l'hématocrite (ou de l'hémoglobine) ; pas d'hystérectomie ni d'ovariectomie dans le seul but de prévenir un cancer à risque moyen ; progestatifs ou agoniste de la GnRH possibles contre la dysphorie liée aux règles.",
+          "quote_refs": [
+            "WPATH-SOC8-2022-12.17",
+            "WPATH-SOC8-2022-15.9",
+            "WPATH-SOC8-2022-12.7"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "gender_affirming_estrogen",
+                "op": "known"
+              },
+              {
+                "var": "gender_affirming_estrogen",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Sous œstrogènes : estradiol plutôt qu'œstrogènes conjugués, voie transdermique si risque thromboembolique (plus de 45 ans ou antécédent) ; dépistage du cancer du sein selon les recommandations locales.",
+          "quote_refs": [
+            "WPATH-SOC8-2022-12.15",
+            "WPATH-SOC8-2022-12.14",
+            "WPATH-SOC8-2022-15.6"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "f19c752c2ab115df8ed84bafbfda6a7eae8460604c3f2372cd3d2cfe63808916",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 99 à 101)"
+    }
+  ]
+}

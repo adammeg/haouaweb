@@ -1,0 +1,122 @@
+{
+  "_comment": "Règle de la santé reproductive de l'adolescente (ACOG CO 811, 651) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "GY-ADO-001",
+      "version": "1.0.0",
+      "title": "Adolescente : première consultation de santé reproductive entre 13 et 15 ans, entretien seule, confidentialité et ses limites ; pas d'examen pelvien sauf symptômes ; cycle menstruel interrogé à chaque consultation (ACOG 2020, 2015)",
+      "domain": "gynecologie",
+      "subdomain": "adolescente",
+      "pathology_ids": [
+        "GY-09",
+        "GY-02"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "adolescent_reproductive_visit"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 20,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "adolescent_reproductive_visit",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "adolescent_reproductive_visit"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Adolescente : première consultation de santé reproductive entre 13 et 15 ans ; accueil adapté ; information sur la confidentialité et ses limites ; temps d'échange seule avec le professionnel ; pas d'examen pelvien interne sauf symptômes, dépistage du col après l'adolescence ; expliquer l'examen et recueillir l'accord (examen possible lors d'une autre visite) ; décision partagée en associant les parents si l'adolescente le souhaite ; éducation sur les premières règles et la durée normale des cycles ; date des dernières règles et profil des cycles à chaque consultation (repérage précoce des anomalies).",
+        "quote_refs": [
+          "ACOG-CO-811-2020-R01",
+          "ACOG-CO-811-2020-R02",
+          "ACOG-CO-811-2020-R05",
+          "ACOG-CO-811-2020-R07",
+          "ACOG-CO-811-2020-R06",
+          "ACOG-CO-811-2020-R08",
+          "ACOG-CO-811-2020-R09",
+          "ACOG-CO-651-2015-R01",
+          "ACOG-CO-651-2015-R02",
+          "ACOG-CO-651-2015-R03"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ACOG-CO-811-2020-R01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-811-2020-R02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-811-2020-R05",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-811-2020-R07",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-811-2020-R06",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-811-2020-R08",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-811-2020-R09",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-651-2015-R01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-651-2015-R02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-651-2015-R03",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Consultation saisie par le médecin.",
+      "limitations": "ACOG CO 811 (2020) et 651 (2015) ; cadre français de la confidentialité des mineurs non encodé ; aucune dose.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "visite",
+          "observations": [
+            {
+              "var": "adolescent_reproductive_visit",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "44b746746f90005c9fe6d2ce0a296854878cd9a94686c7fc01c195f0cb5aaa9c",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 83 à 85)"
+    }
+  ]
+}

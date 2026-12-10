@@ -1,0 +1,174 @@
+{
+  "_comment": "Règles de l'âge maternel avancé (ACOG OCC 11, 2022) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "OB-AGE-001",
+      "version": "1.0.0",
+      "title": "Grossesse à 35 ans ou plus : facteur de risque à intégrer au conseil, échographie du premier trimestre et morphologique détaillée ; à 40 ans ou plus : échographie de croissance au 3e trimestre, surveillance fœtale anténatale, naissance entre 39+0 et 39+6 SA (ACOG 2022)",
+      "domain": "obstetrique",
+      "subdomain": "âge maternel",
+      "pathology_ids": [
+        "OB-03"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "pregnant"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 35,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "age_years",
+            "op": "known"
+          },
+          {
+            "var": "age_years",
+            "op": ">=",
+            "value": 35,
+            "unit": "years",
+            "anchor": "age 35 years or older"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "age_years"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Âge maternel de 35 ans ou plus : facteur de risque de complications maternelles, fœtales et néonatales à intégrer au conseil ; échographie du premier trimestre (grossesses multiples plus fréquentes) ; échographie morphologique détaillée ; aspirine à faible dose si au moins un autre facteur de risque modéré de prééclampsie ; dépistage et diagnostic prénatals proposés à toutes, quel que soit l'âge ; l'âge seul n'est pas une indication de césarienne.",
+        "quote_refs": [
+          "ACOG-OCC11-2022-R01",
+          "ACOG-OCC11-2022-R03",
+          "ACOG-OCC11-2022-R05",
+          "ACOG-OCC11-2022-R02",
+          "ACOG-OCC11-2022-R04",
+          "ACOG-OCC11-2022-R09"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ACOG-OCC11-2022-R01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-OCC11-2022-R03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-OCC11-2022-R05",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-OCC11-2022-R02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-OCC11-2022-R04",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-OCC11-2022-R09",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-OCC11-2022-R06",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-OCC11-2022-R07",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-OCC11-2022-R08",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Âge saisi en années ; la source parle de l'âge prévu à l'accouchement ; seuils inclus (« or older »).",
+      "limitations": "ACOG/SMFM Obstetric Care Consensus 11 (2022) ; aucune RPC française sur l'âge maternel dans la base ; aucune dose d'aspirine dans l'énoncé.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "41 ans",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "age_years",
+              "value": 41
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "30 ans",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "age_years",
+              "value": 30
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "age_years",
+            "op": ">=",
+            "value": 40,
+            "unit": "years",
+            "anchor": "age 40 years or older"
+          },
+          "message": "40 ans ou plus : échographie de croissance au 3e trimestre, surveillance fœtale anténatale et naissance entre 39+0 et 39+6 SA si le terme est bien daté.",
+          "quote_refs": [
+            "ACOG-OCC11-2022-R06",
+            "ACOG-OCC11-2022-R07",
+            "ACOG-OCC11-2022-R08"
+          ]
+        },
+        {
+          "when": {
+            "var": "age_years",
+            "op": "<",
+            "value": 40,
+            "unit": "years",
+            "anchor": "age 40 years or older"
+          },
+          "message": "35 à 39 ans : pas de mesure supplémentaire propre à l'âge au 3e trimestre dans la source.",
+          "quote_refs": [
+            "ACOG-OCC11-2022-R01"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "cb7e7b4d0e5a1c0d22d21975be2adbeaddb44e5ce0333179d40d21d68eb2c450",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 46 à 49 et leurs posologies)"
+    }
+  ]
+}

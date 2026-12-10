@@ -1,0 +1,234 @@
+{
+  "_comment": "Règles de l'ostéoporose post-ménopausique (ESCEO 2019) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "GY-OP-001",
+      "version": "1.0.0",
+      "title": "Ostéoporose post-ménopausique : FRAX et densitométrie selon le risque ; ostéoporose si T-score ≤ -2,5 ; après 65 ans avec fracture de fragilité, traitement sans autre bilan ; bisphosphonates oraux en première intention ; calcium, vitamine D, activité physique (ESCEO 2019)",
+      "domain": "gynecologie",
+      "subdomain": "ménopause",
+      "pathology_ids": [
+        "GY-34"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "dxa_category",
+        "prior_fragility_fracture"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 35,
+      "applicability": {
+        "all": [
+          {
+            "var": "postmenopausal",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "any": [
+          {
+            "var": "dxa_category",
+            "op": "in",
+            "values": [
+              "osteoporose",
+              "osteopenie"
+            ]
+          },
+          {
+            "var": "prior_fragility_fracture",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "postmenopausal"
+      ],
+      "optional_variables": [
+        "dxa_category",
+        "prior_fragility_fracture",
+        "age_years"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Ostéoporose post-ménopausique : facteurs de risque (âge, IMC bas, fracture de fragilité, fracture de hanche parentale, corticoïdes, tabac, alcool, causes secondaires) ; FRAX, avec densitométrie si risque intermédiaire ; ostéopénie : pas une maladie ; imagerie vertébrale si perte de taille ≥ 4 cm, cyphose, corticoïdes ou T-score ≤ -2,5 ; apports calciques et protéiques, vitamine D si risque, activité physique en charge, prévention des chutes ; traitement : bisphosphonates oraux, sinon bisphosphonates IV ou dénosumab, raloxifène ou THM ; tériparatide si risque élevé ; réévaluation après 3 à 5 ans de bisphosphonate ; pas d'arrêt du dénosumab sans relais (rebond fracturaire).",
+        "quote_refs": [
+          "ESCEO-OP-2019-R04",
+          "ESCEO-OP-2019-R07",
+          "ESCEO-OP-2019-R03",
+          "ESCEO-OP-2019-R11",
+          "ESCEO-OP-2019-R12",
+          "ESCEO-OP-2019-R13",
+          "ESCEO-OP-2019-R15",
+          "ESCEO-OP-2019-R16",
+          "ESCEO-OP-2019-R17",
+          "ESCEO-OP-2019-R18",
+          "ESCEO-OP-2019-R19"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ESCEO-OP-2019-R04",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESCEO-OP-2019-R07",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESCEO-OP-2019-R03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESCEO-OP-2019-R11",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESCEO-OP-2019-R12",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESCEO-OP-2019-R13",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESCEO-OP-2019-R15",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESCEO-OP-2019-R16",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESCEO-OP-2019-R17",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESCEO-OP-2019-R18",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESCEO-OP-2019-R19",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESCEO-OP-2019-R22",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESCEO-OP-2019-R25",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESCEO-OP-2019-R01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESCEO-OP-2019-R21",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Catégorie densitométrique saisie par le médecin ; âge saisi en années ; seuil de 65 ans strict (« over 65 »).",
+      "limitations": "ESCEO/IOF 2019 (ostéoporose post-ménopausique) ; seuils d'intervention FRAX propres à chaque pays ; aucune recommandation française dans la base ; doses de calcium et de vitamine D dans le registre des posologies.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "fracture 70 ans",
+          "observations": [
+            {
+              "var": "postmenopausal",
+              "value": true
+            },
+            {
+              "var": "prior_fragility_fracture",
+              "value": true
+            },
+            {
+              "var": "age_years",
+              "value": 70
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "all": [
+                  {
+                    "var": "prior_fragility_fracture",
+                    "op": "known"
+                  },
+                  {
+                    "var": "prior_fragility_fracture",
+                    "op": "is_true"
+                  }
+                ]
+              },
+              {
+                "var": "age_years",
+                "op": "known"
+              },
+              {
+                "var": "age_years",
+                "op": ">",
+                "value": 65,
+                "unit": "years",
+                "anchor": "Women aged over 65 years"
+              }
+            ]
+          },
+          "message": "Plus de 65 ans avec fracture de fragilité : traitement envisageable sans autre bilan ; filière fracture.",
+          "quote_refs": [
+            "ESCEO-OP-2019-R22",
+            "ESCEO-OP-2019-R25"
+          ]
+        },
+        {
+          "when": {
+            "var": "dxa_category",
+            "op": "in",
+            "values": [
+              "osteoporose"
+            ]
+          },
+          "message": "Ostéoporose densitométrique (T-score ≤ -2,5) : traitement selon le risque de fracture (FRAX) ; imagerie vertébrale à envisager.",
+          "quote_refs": [
+            "ESCEO-OP-2019-R01",
+            "ESCEO-OP-2019-R11",
+            "ESCEO-OP-2019-R21"
+          ]
+        },
+        {
+          "when": {
+            "var": "dxa_category",
+            "op": "in",
+            "values": [
+              "osteopenie",
+              "normale"
+            ]
+          },
+          "message": "Ostéopénie : catégorie descriptive, décision selon la probabilité de fracture FRAX.",
+          "quote_refs": [
+            "ESCEO-OP-2019-R03",
+            "ESCEO-OP-2019-R07"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "4e8b467190136aaae73a047d26f57b52382dfc79faf491701bafef29e4ae6bac",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 46 à 49 et leurs posologies)"
+    }
+  ]
+}

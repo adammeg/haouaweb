@@ -1,0 +1,161 @@
+{
+  "_comment": "Règle de la vulvodynie (ACOG CO 673) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "GY-VULVO-001",
+      "version": "1.0.0",
+      "title": "Vulvodynie : diagnostic d'élimination (infection, dermatose), classification, test au coton-tige, évaluation musculo-squelettique ; prise en charge pluridisciplinaire (traitements locaux, oraux, rééducation périnéale, biofeedback) ; vestibulectomie si douleur vestibulaire réfractaire (ACOG 2016)",
+      "domain": "gynecologie",
+      "subdomain": "vulve",
+      "pathology_ids": [
+        "GY-18"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "vulvodynia"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 30,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "vulvodynia",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "vulvodynia"
+      ],
+      "optional_variables": [
+        "vulvodynia_localized_vestibule_refractory"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Vulvodynie (douleur vulvaire idiopathique) : classer selon le siège, le caractère provoqué ou spontané, le début et le profil temporel ; anamnèse complète ; test au coton-tige ; examen vulvaire et vaginal, infection éliminée (examen direct, pH, culture) ; évaluation musculo-squelettique et du plancher pelvien ; explication du diagnostic et objectifs réalistes ; approche pluridisciplinaire ; traitements locaux (pommades mieux tolérées que les crèmes), oraux (antidépresseurs tricycliques, anticonvulsivants), infiltrations, blocs pudendaux, toxine botulique ; kinésithérapie et biofeedback ; neurostimulation transcutanée en émergence.",
+        "quote_refs": [
+          "ACOG-CO-673-2016-R01",
+          "ACOG-CO-673-2016-R02",
+          "ACOG-CO-673-2016-R03",
+          "ACOG-CO-673-2016-R04",
+          "ACOG-CO-673-2016-R05",
+          "ACOG-CO-673-2016-R06",
+          "ACOG-CO-673-2016-R09",
+          "ACOG-CO-673-2016-R13",
+          "ACOG-CO-673-2016-R12",
+          "ACOG-CO-673-2016-R07",
+          "ACOG-CO-673-2016-R08",
+          "ACOG-CO-673-2016-R10"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ACOG-CO-673-2016-R01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-673-2016-R02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-673-2016-R03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-673-2016-R04",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-673-2016-R05",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-673-2016-R06",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-673-2016-R09",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-673-2016-R13",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-673-2016-R12",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-673-2016-R07",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-673-2016-R08",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-673-2016-R10",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-CO-673-2016-R11",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Diagnostic saisi par le médecin ; le lichen scléreux relève de GY-LS-001.",
+      "limitations": "ACOG CO 673 (2016) ; aucune RPC française dans la base ; aucune dose.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "réfractaire",
+          "observations": [
+            {
+              "var": "vulvodynia",
+              "value": true
+            },
+            {
+              "var": "vulvodynia_localized_vestibule_refractory",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "vulvodynia_localized_vestibule_refractory",
+                "op": "known"
+              },
+              {
+                "var": "vulvodynia_localized_vestibule_refractory",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Douleur localisée au vestibule, échec des traitements non chirurgicaux : vestibulectomie à envisager.",
+          "quote_refs": [
+            "ACOG-CO-673-2016-R11"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "478bd58c6c7355963e9ea912f732534dc5017346af0b07feb1c928c1615b60ed",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 76 à 79 et leurs posologies)"
+    }
+  ]
+}

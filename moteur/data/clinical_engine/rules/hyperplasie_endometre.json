@@ -1,0 +1,296 @@
+{
+  "_comment": "Règles de l'hyperplasie de l'endomètre (RCOG GTG 67) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "GY-HYPER-001",
+      "version": "1.0.0",
+      "title": "Hyperplasie de l'endomètre : sans atypie, DIU au lévonorgestrel en première intention (progestatifs continus sinon) au moins 6 mois et biopsies tous les 6 mois ; atypique, hystérectomie totale (traitement conservateur encadré si désir de grossesse) (RCOG 2016)",
+      "domain": "gynecologie",
+      "subdomain": "endomètre",
+      "pathology_ids": [
+        "GY-13"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "endometrial_hyperplasia"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 60,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "endometrial_hyperplasia",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "endometrial_hyperplasia"
+      ],
+      "optional_variables": [
+        "wishes_to_conceive"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Hyperplasie de l'endomètre : classification OMS 2014 (sans atypie, atypique) ; diagnostic histologique ; facteurs de risque réversibles (obésité, THM) ; pas d'ablation de l'endomètre ; polype : exérèse complète et biopsie de l'endomètre ; THM : pas d'œstrogène seul si utérus, passage au progestatif continu ; tamoxifène : réévaluer avec l'oncologue.",
+        "quote_refs": [
+          "RCOG-GTG67-2016-R002",
+          "RCOG-GTG67-2016-R003",
+          "RCOG-GTG67-2016-R009",
+          "RCOG-GTG67-2016-R027",
+          "RCOG-GTG67-2016-R053",
+          "RCOG-GTG67-2016-R045",
+          "RCOG-GTG67-2016-R047",
+          "RCOG-GTG67-2016-R052"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "RCOG-GTG67-2016-R002",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG67-2016-R003",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG67-2016-R009",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG67-2016-R027",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG67-2016-R053",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG67-2016-R045",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG67-2016-R047",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG67-2016-R052",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG67-2016-R034",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG67-2016-R035",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG67-2016-R036",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG67-2016-R037",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG67-2016-R039",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG67-2016-R041",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG67-2016-R042",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG67-2016-R043",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG67-2016-R038",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG67-2016-R028",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG67-2016-R029",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG67-2016-R031",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG67-2016-R032",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG67-2016-R030",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG67-2016-R008",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG67-2016-R010",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG67-2016-R013",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG67-2016-R014",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG67-2016-R015",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG67-2016-R016",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG67-2016-R017",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG67-2016-R019",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG67-2016-R021",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG67-2016-R022",
+          "role": "recommandation"
+        },
+        {
+          "ref": "RCOG-GTG67-2016-R023",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Type d'hyperplasie et désir de grossesse saisis par le médecin.",
+      "limitations": "RCOG Green-top 67 (2016) ; aucune RPC française dans la base ; doses de progestatifs dans le registre.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "atypique",
+          "observations": [
+            {
+              "var": "endometrial_hyperplasia",
+              "value": "atypique"
+            },
+            {
+              "var": "wishes_to_conceive",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "endometrial_hyperplasia",
+                "op": "in",
+                "values": [
+                  "atypique"
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "var": "wishes_to_conceive",
+                    "op": "known"
+                  },
+                  {
+                    "var": "wishes_to_conceive",
+                    "op": "is_true"
+                  }
+                ]
+              }
+            ]
+          },
+          "message": "Atypique avec désir de grossesse : information sur le risque de cancer ; bilan excluant un cancer invasif ou ovarien, discussion pluridisciplinaire ; DIU au lévonorgestrel (progestatifs oraux sinon), biopsies tous les 3 mois jusqu'à deux négatives ; régression avant la conception, orientation en AMP ; hystérectomie une fois le projet terminé.",
+          "quote_refs": [
+            "RCOG-GTG67-2016-R034",
+            "RCOG-GTG67-2016-R035",
+            "RCOG-GTG67-2016-R036",
+            "RCOG-GTG67-2016-R037",
+            "RCOG-GTG67-2016-R039",
+            "RCOG-GTG67-2016-R041",
+            "RCOG-GTG67-2016-R042",
+            "RCOG-GTG67-2016-R043",
+            "RCOG-GTG67-2016-R038"
+          ]
+        },
+        {
+          "when": {
+            "var": "endometrial_hyperplasia",
+            "op": "in",
+            "values": [
+              "atypique"
+            ]
+          },
+          "message": "Atypique : hystérectomie totale, de préférence par cœlioscopie ; annexectomie bilatérale après la ménopause, salpingectomie à envisager avant ; pas d'examen extemporané ni de curage systématique.",
+          "quote_refs": [
+            "RCOG-GTG67-2016-R028",
+            "RCOG-GTG67-2016-R029",
+            "RCOG-GTG67-2016-R031",
+            "RCOG-GTG67-2016-R032",
+            "RCOG-GTG67-2016-R030"
+          ]
+        },
+        {
+          "when": {
+            "var": "endometrial_hyperplasia",
+            "op": "in",
+            "values": [
+              "sans_atypie"
+            ]
+          },
+          "message": "Sans atypie : risque de cancer < 5 % sur 20 ans, régression spontanée fréquente ; surveillance seule possible mais progestatifs plus efficaces ; DIU au lévonorgestrel en première intention, progestatifs continus sinon (pas cycliques), au moins 6 mois ; biopsies tous les 6 mois (deux négatives avant sortie, annuelles si IMC ≥ 35 ou progestatifs oraux) ; pas d'hystérectomie en première intention ; hystérectomie si progression, absence de régression à 12 mois, récidive ou saignements persistants.",
+          "quote_refs": [
+            "RCOG-GTG67-2016-R008",
+            "RCOG-GTG67-2016-R010",
+            "RCOG-GTG67-2016-R013",
+            "RCOG-GTG67-2016-R014",
+            "RCOG-GTG67-2016-R015",
+            "RCOG-GTG67-2016-R016",
+            "RCOG-GTG67-2016-R017",
+            "RCOG-GTG67-2016-R019",
+            "RCOG-GTG67-2016-R021",
+            "RCOG-GTG67-2016-R022",
+            "RCOG-GTG67-2016-R023"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "824b0e5704daab5ba26c4984bc08c2f022839af4aaeff74c95442d6e7fec1cff",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 65 à 68 et leurs posologies)"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "_comment": "Politique d'affichage (défaut D4 de la batterie de cas, 10/12/2026) : rappels de suivi systématique, affichés après les autres recommandations et marqués « à reprendre » quand une urgence ou une alerte critique est présente ; jamais masqués. Toute modification relève du relecteur clinique.",
+  "version": "1.0.0",
+  "status": "validated",
+  "validated": "Gynécologue-obstétricien responsable du projet HawaeMD, 10/12/2026 (« oui je valide »)",
+  "reminders": ["OB-IU-DEP-001", "OB-SYPH-VHB-DEP-001", "OB-SUIVI-HAS-001", "OB-SUIVI-NICE-001"]
+}

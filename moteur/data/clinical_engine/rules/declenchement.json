@@ -1,0 +1,1148 @@
+{
+  "_comment": "Règles du déclenchement du travail et de la grossesse prolongée (NICE NG207 2021, OMS 2022) ; mêmes principes (ancrage, signature).",
+  "rules": [
+    {
+      "rule_id": "OB-DECL-TERME-001",
+      "version": "1.0.0",
+      "title": "Grossesse sans complication à partir de 39+0 SA : décollement des membranes proposé ; pas de déclenchement systématique avant 41 SA ; déclenchement à discuter à partir de 41+0 SA ; à partir de 42 SA sans déclenchement, surveillance renforcée (NICE NG207, OMS 2022)",
+      "domain": "obstetrique",
+      "subdomain": "déclenchement du travail",
+      "pathology_ids": [
+        "OB-54",
+        "OB-63"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "ga_days",
+        "uncomplicated_pregnancy"
+      ],
+      "kind": "recommendation",
+      "severity": "low",
+      "priority": 30,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "uncomplicated_pregnancy",
+            "op": "is_true"
+          },
+          {
+            "var": "ga_weeks",
+            "op": ">=",
+            "value": 39,
+            "unit": "weeks",
+            "anchor": "after 39+0 weeks"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "uncomplicated_pregnancy",
+        "ga_days"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Grossesse sans complication : laisser toutes ses chances au travail spontané, qui débute généralement avant 42+0 SA ; proposer un décollement des membranes (consentement oral, douleur, inconfort et saignement possibles) ; vérifier l'absence de placenta bas inséré sur les échographies antérieures avant le décollement ou le déclenchement.",
+        "quote_refs": [
+          "NICE-NG207-2021-1.2.1",
+          "NICE-NG207-2021-1.2.2",
+          "NICE-NG207-2021-1.3.1",
+          "NICE-NG207-2021-1.3.2",
+          "NICE-NG207-2021-1.7.6"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG207-2021-1.2.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG207-2021-1.2.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG207-2021-1.3.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG207-2021-1.3.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG207-2021-1.7.6",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-IOL-2022-R2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG207-2021-1.3.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG207-2021-1.2.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG207-2021-1.2.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "WHO-IOL-2022-R1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG207-2021-1.2.6",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG207-2021-1.2.7",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG207-2021-1.2.8",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG207-2021-1.2.9",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Terme évalué sur l'échographie de datation (source). Préférences de la femme confirmées en fin de grossesse (1.1.2).",
+      "limitations": "NICE NG207 (2021, déclenchement du travail, Royaume-Uni) et OMS 2022 (déclenchement à terme ou au-delà) ; décision partagée avec la femme, qui peut refuser, retarder ou arrêter le déclenchement ; aucune RPC française sur ce thème dans la base.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "39+3",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": "39+3"
+            },
+            {
+              "var": "uncomplicated_pregnancy",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "38+6",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": "38+6"
+            },
+            {
+              "var": "uncomplicated_pregnancy",
+              "value": true
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "ga_weeks",
+            "op": "<",
+            "value": 41,
+            "unit": "weeks",
+            "anchor": "at less than 41 weeks"
+          },
+          "message": "Avant 41 SA : pas de déclenchement systématique (OMS) ; décollement des membranes à discuter, éventuellement répété.",
+          "quote_refs": [
+            "WHO-IOL-2022-R2",
+            "NICE-NG207-2021-1.3.2",
+            "NICE-NG207-2021-1.3.3"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "ga_weeks",
+                "op": ">=",
+                "value": 41,
+                "unit": "weeks",
+                "anchor": "from 41+0 weeks"
+              },
+              {
+                "var": "ga_weeks",
+                "op": "<",
+                "value": 42,
+                "unit": "weeks",
+                "anchor": "before 42+0 weeks"
+              }
+            ]
+          },
+          "message": "À partir de 41+0 SA : informer de l'augmentation possible des risques (césarienne, admission en réanimation néonatale, mort fœtale et néonatale) et discuter le déclenchement (recommandé par l'OMS, à envisager selon NICE), en respectant la décision de la femme.",
+          "quote_refs": [
+            "NICE-NG207-2021-1.2.3",
+            "NICE-NG207-2021-1.2.4",
+            "WHO-IOL-2022-R1",
+            "NICE-NG207-2021-1.2.6"
+          ]
+        },
+        {
+          "when": {
+            "var": "ga_weeks",
+            "op": ">=",
+            "value": 42,
+            "unit": "weeks",
+            "anchor": "from 42 weeks"
+          },
+          "message": "À partir de 42 SA sans déclenchement : proposer une surveillance fœtale supplémentaire (par exemple enregistrement du rythme cardiaque fœtal deux fois par semaine et mesure échographique de la plus grande citerne de liquide amniotique), en expliquant ses limites ; rediscuter à chaque visite.",
+          "quote_refs": [
+            "NICE-NG207-2021-1.2.7",
+            "NICE-NG207-2021-1.2.8",
+            "NICE-NG207-2021-1.2.9"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "690903d5a31f743b8606285d2148543fc673ae78db96ad4fd1f33dc9e0ead397",
+      "review_note": "Validation du 09/12/2026 (déclenchement du travail et grossesse prolongée, NICE NG207 2021 / OMS 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-DECL-RPM-TERME-001",
+      "version": "1.0.0",
+      "title": "Rupture des membranes avant travail à terme : expectative jusqu'à 24 heures ou déclenchement dès que possible ; streptocoque B positif : déclenchement immédiat ou césarienne (NICE NG207)",
+      "domain": "obstetrique",
+      "subdomain": "déclenchement du travail",
+      "pathology_ids": [
+        "OB-63",
+        "OB-59",
+        "OB-47"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "prelabour_rom_term"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 55,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "prelabour_rom_term",
+            "op": "is_true"
+          },
+          {
+            "var": "ga_weeks",
+            "op": ">=",
+            "value": 37,
+            "unit": "weeks",
+            "anchor": "at or after 37+0 weeks"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "prelabour_rom_term",
+        "ga_days"
+      ],
+      "optional_variables": [
+        "gbs_positive_pregnancy"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Rupture des membranes avant travail à terme : discuter les bénéfices et les risques des options selon la situation et les préférences de la femme.",
+        "quote_refs": [
+          "NICE-NG207-2021-1.2.13"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG207-2021-1.2.13",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG207-2021-1.2.16",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG207-2021-1.2.14",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG207-2021-1.2.15",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Le streptocoque B compte s'il a été trouvé à un moment de la grossesse actuelle (prélèvement vaginal ou ECBU). Antibiotiques per partum : renvoi de la source à la guideline NICE sur l'infection néonatale (non intégrée).",
+      "limitations": "NICE NG207 (2021, déclenchement du travail, Royaume-Uni) et OMS 2022 (déclenchement à terme ou au-delà) ; décision partagée avec la femme, qui peut refuser, retarder ou arrêter le déclenchement ; aucune RPC française sur ce thème dans la base.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "SGB négatif",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": "39+0"
+            },
+            {
+              "var": "prelabour_rom_term",
+              "value": true
+            },
+            {
+              "var": "gbs_positive_pregnancy",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "36 SA",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": "36+0"
+            },
+            {
+              "var": "prelabour_rom_term",
+              "value": true
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "gbs_positive_pregnancy",
+            "op": "is_true"
+          },
+          "message": "Streptocoque B positif pendant la grossesse : proposer un déclenchement immédiat ou une césarienne.",
+          "quote_refs": [
+            "NICE-NG207-2021-1.2.16"
+          ]
+        },
+        {
+          "when": {
+            "var": "gbs_positive_pregnancy",
+            "op": "is_false"
+          },
+          "message": "Sans streptocoque B : choix entre expectative jusqu'à 24 heures et déclenchement dès que possible ; si le travail n'a pas débuté après environ 24 heures, proposer le déclenchement ; respecter la décision d'attendre au-delà.",
+          "quote_refs": [
+            "NICE-NG207-2021-1.2.13",
+            "NICE-NG207-2021-1.2.14",
+            "NICE-NG207-2021-1.2.15"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "0b53c3dc43b7d2e702bb63e240651618f7ee3056b9f6fc1eb52a7a8fc55792b3",
+      "review_note": "Validation du 09/12/2026 (déclenchement du travail et grossesse prolongée, NICE NG207 2021 / OMS 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-DECL-RPM-PRET-001",
+      "version": "1.0.0",
+      "title": "Rupture prématurée des membranes avant 37+0 SA : pas de déclenchement avant 34+0 SA sauf indication obstétricale ; de 34+0 à 37+0 SA, expectative ou déclenchement à discuter ; streptocoque B positif : déclenchement immédiat ou césarienne (NICE NG207)",
+      "domain": "obstetrique",
+      "subdomain": "déclenchement du travail",
+      "pathology_ids": [
+        "OB-59",
+        "OB-63"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "pprom"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 54,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "pprom",
+            "op": "is_true"
+          },
+          {
+            "var": "ga_weeks",
+            "op": "<",
+            "value": 37,
+            "unit": "weeks",
+            "anchor": "before 37+0 weeks"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "pprom",
+        "ga_days"
+      ],
+      "optional_variables": [
+        "gbs_positive_pregnancy"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Rupture prématurée des membranes : terme de naissance à décider avec la femme.",
+        "quote_refs": [
+          "NICE-NG207-2021-1.2.10",
+          "NICE-NG207-2021-1.2.11"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG207-2021-1.2.10",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG207-2021-1.2.11",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG207-2021-1.2.12",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Complète les règles de la rupture prématurée des membranes (OB-RPM-*, NICE NG25).",
+      "limitations": "NICE NG207 (2021, déclenchement du travail, Royaume-Uni) et OMS 2022 (déclenchement à terme ou au-delà) ; décision partagée avec la femme, qui peut refuser, retarder ou arrêter le déclenchement ; aucune RPC française sur ce thème dans la base.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "30 SA",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": "30+0"
+            },
+            {
+              "var": "pprom",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "membranes intactes",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": "30+0"
+            },
+            {
+              "var": "pprom",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "ga_weeks",
+            "op": "<",
+            "value": 34,
+            "unit": "weeks",
+            "anchor": "before 34+0 weeks"
+          },
+          "message": "Avant 34+0 SA : pas de déclenchement sauf indication obstétricale supplémentaire (infection, retentissement fœtal) ; expectative jusqu'à 37+0 SA.",
+          "quote_refs": [
+            "NICE-NG207-2021-1.2.10"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "ga_weeks",
+                "op": ">=",
+                "value": 34,
+                "unit": "weeks",
+                "anchor": "after 34+0 weeks"
+              },
+              {
+                "var": "gbs_positive_pregnancy",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "34+0 à 37+0 SA avec streptocoque B positif pendant la grossesse : proposer un déclenchement immédiat ou une césarienne.",
+          "quote_refs": [
+            "NICE-NG207-2021-1.2.12"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "ga_weeks",
+                "op": ">=",
+                "value": 34,
+                "unit": "weeks",
+                "anchor": "after 34+0 weeks"
+              },
+              {
+                "var": "gbs_positive_pregnancy",
+                "op": "is_false"
+              }
+            ]
+          },
+          "message": "34+0 à 37+0 SA sans streptocoque B : discuter expectative jusqu'à 37+0 SA ou déclenchement (risques maternels et néonatals, disponibilité de la réanimation néonatale, préférences).",
+          "quote_refs": [
+            "NICE-NG207-2021-1.2.11"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "3bdf55a2170fc45c8f943af2b84a4785329466aed0373c2b6b4818a144df0d32",
+      "review_note": "Validation du 09/12/2026 (déclenchement du travail et grossesse prolongée, NICE NG207 2021 / OMS 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-DECL-METH-001",
+      "version": "1.0.0",
+      "title": "Déclenchement envisagé : évaluation préalable ; score de Bishop ≤ 6 : dinoprostone ou misoprostol oral faible dose, méthode mécanique si les prostaglandines ne conviennent pas ; Bishop > 6 : amniotomie et ocytocine ; utérus cicatriciel : prostaglandines contre-indiquées par leur AMM (NICE NG207)",
+      "domain": "obstetrique",
+      "subdomain": "déclenchement du travail",
+      "pathology_ids": [
+        "OB-63"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "induction_planned",
+        "bishop_score"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 50,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "induction_planned",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "induction_planned"
+      ],
+      "optional_variables": [
+        "bishop_score"
+      ],
+      "contraindication_checks": [
+        "previous_caesarean"
+      ],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Avant le déclenchement : position et stabilité de la tête fœtale au détroit supérieur, échographie si doute sur la présentation, score de Bishop, rythme cardiaque fœtal normal et absence de contractions significatives ; pas de placenta bas inséré ; enregistrement du rythme cardiaque fœtal disponible. Hyperstimulation : évaluation fœtale, arrêt des doses et retrait des dispositifs vaginaux, tocolyse à envisager. Suspicion de rupture utérine : césarienne de catégorie 1.",
+        "quote_refs": [
+          "NICE-NG207-2021-1.5.1",
+          "NICE-NG207-2021-1.5.2",
+          "NICE-NG207-2021-1.7.6",
+          "NICE-NG207-2021-1.7.1",
+          "NICE-NG207-2021-1.7.7",
+          "NICE-NG207-2021-1.7.5"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG207-2021-1.5.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG207-2021-1.5.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG207-2021-1.7.6",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG207-2021-1.7.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG207-2021-1.7.7",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG207-2021-1.7.5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG207-2021-1.2.17",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG207-2021-1.2.18",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG207-2021-1.3.8",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG207-2021-1.3.7",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG207-2021-1.3.5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG207-2021-1.3.9",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG207-2021-1.3.10",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Recommandation médicamenteuse : suspendue tant que l'antécédent de césarienne n'est pas documenté (contre-indication des prostaglandines selon leur AMM, citée par la source).",
+      "limitations": "NICE NG207 (2021, déclenchement du travail, Royaume-Uni) et OMS 2022 (déclenchement à terme ou au-delà) ; décision partagée avec la femme, qui peut refuser, retarder ou arrêter le déclenchement ; aucune RPC française sur ce thème dans la base.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "Bishop 4",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "induction_planned",
+              "value": true
+            },
+            {
+              "var": "bishop_score",
+              "value": 4
+            },
+            {
+              "var": "previous_caesarean",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas de déclenchement",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "induction_planned",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "previous_caesarean",
+            "op": "is_true"
+          },
+          "message": "Antécédent de césarienne : informer du risque accru de césarienne en urgence et de rupture utérine ; dinoprostone et misoprostol contre-indiqués par leur AMM en cas d'utérus cicatriciel ; méthode mécanique (risque infectieux) ou césarienne programmée selon le choix éclairé de la femme.",
+          "quote_refs": [
+            "NICE-NG207-2021-1.2.17",
+            "NICE-NG207-2021-1.2.18",
+            "NICE-NG207-2021-1.3.8"
+          ]
+        },
+        {
+          "when": {
+            "var": "bishop_score",
+            "op": "<=",
+            "value": 6,
+            "unit": "points",
+            "anchor": "Bishop score of 6 or less"
+          },
+          "message": "Score de Bishop ≤ 6 : dinoprostone (comprimé, gel ou dispositif vaginal à libération prolongée) ou misoprostol oral faible dose ; méthode mécanique (ballonnet, dilatateur osmotique) si les méthodes pharmacologiques ne conviennent pas ou si la femme la préfère.",
+          "quote_refs": [
+            "NICE-NG207-2021-1.3.7",
+            "NICE-NG207-2021-1.3.8",
+            "NICE-NG207-2021-1.3.5"
+          ]
+        },
+        {
+          "when": {
+            "var": "bishop_score",
+            "op": ">",
+            "value": 6,
+            "unit": "points",
+            "anchor": "Bishop score of more than 6"
+          },
+          "message": "Score de Bishop > 6 : amniotomie et perfusion intraveineuse d'ocytocine (la femme peut différer ou refuser l'ocytocine, avec un travail plus long et un risque d'infection néonatale accru).",
+          "quote_refs": [
+            "NICE-NG207-2021-1.3.9",
+            "NICE-NG207-2021-1.3.10"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "695752b42b08452cce1b580563096d091fb6d88435cc415c7eae6c9b1f01aa63",
+      "review_note": "Validation du 09/12/2026 (déclenchement du travail et grossesse prolongée, NICE NG207 2021 / OMS 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-DECL-CI-001",
+      "version": "1.0.0",
+      "title": "Déclenchement et situations particulières : pas de déclenchement en cas de RCIU avec retentissement fœtal confirmé (césarienne) ; siège : déclenchement non recommandé en général (NICE NG207)",
+      "domain": "obstetrique",
+      "subdomain": "déclenchement du travail",
+      "pathology_ids": [
+        "OB-63",
+        "OB-65"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "induction_planned"
+      ],
+      "kind": "alert",
+      "severity": "high",
+      "priority": 72,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "induction_planned",
+            "op": "is_true"
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "var": "fgr_diagnosed",
+                    "op": "is_true"
+                  },
+                  {
+                    "var": "fetal_compromise",
+                    "op": "is_true"
+                  }
+                ]
+              },
+              {
+                "var": "breech_presentation",
+                "op": "is_true"
+              }
+            ]
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "induction_planned"
+      ],
+      "optional_variables": [
+        "fgr_diagnosed",
+        "fetal_compromise",
+        "breech_presentation"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "alert",
+        "message": "Déclenchement envisagé dans une situation où la source le déconseille.",
+        "quote_refs": [
+          "NICE-NG207-2021-1.2.23",
+          "NICE-NG207-2021-1.2.21"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG207-2021-1.2.23",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG207-2021-1.2.21",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG207-2021-1.2.22",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Alerte non masquable ; la conduite reste la décision du médecin.",
+      "limitations": "NICE NG207 (2021, déclenchement du travail, Royaume-Uni) et OMS 2022 (déclenchement à terme ou au-delà) ; décision partagée avec la femme, qui peut refuser, retarder ou arrêter le déclenchement ; aucune RPC française sur ce thème dans la base.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "RCIU avec retentissement",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "induction_planned",
+              "value": true
+            },
+            {
+              "var": "fgr_diagnosed",
+              "value": true
+            },
+            {
+              "var": "fetal_compromise",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "sans contre-indication",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "induction_planned",
+              "value": true
+            },
+            {
+              "var": "fgr_diagnosed",
+              "value": false
+            },
+            {
+              "var": "breech_presentation",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "fgr_diagnosed",
+                "op": "is_true"
+              },
+              {
+                "var": "fetal_compromise",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "RCIU avec retentissement fœtal confirmé : ne pas déclencher ; proposer une césarienne.",
+          "quote_refs": [
+            "NICE-NG207-2021-1.2.23"
+          ]
+        },
+        {
+          "when": {
+            "var": "breech_presentation",
+            "op": "is_true"
+          },
+          "message": "Présentation du siège : déclenchement non recommandé en général ; à envisager seulement si la naissance doit être accélérée, que la version par manœuvre externe a échoué, est refusée ou contre-indiquée, et que la femme ne souhaite pas de césarienne programmée.",
+          "quote_refs": [
+            "NICE-NG207-2021-1.2.21",
+            "NICE-NG207-2021-1.2.22"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "397e3957f4a9bd93b0a53055229264d3d9ddd19ebce304bce4412d79a4ad18fd",
+      "review_note": "Validation du 09/12/2026 (déclenchement du travail et grossesse prolongée, NICE NG207 2021 / OMS 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-DECL-MFIU-001",
+      "version": "1.0.0",
+      "title": "Mort fœtale in utero : soutien ; rupture des membranes, infection ou saignement : déclenchement immédiat ou césarienne ; sinon options discutées ; déclenchement par mifépristone puis prostaglandine, ou méthode mécanique (NICE NG207)",
+      "domain": "obstetrique",
+      "subdomain": "déclenchement du travail",
+      "pathology_ids": [
+        "OB-83",
+        "OB-63"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "stillbirth_current"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 68,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "stillbirth_current",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "stillbirth_current"
+      ],
+      "optional_variables": [
+        "membranes_ruptured",
+        "intrauterine_infection_signs",
+        "vaginal_bleeding"
+      ],
+      "contraindication_checks": [
+        "previous_caesarean"
+      ],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Mort fœtale in utero : proposer un soutien et une information sur l'accompagnement spécialisé ; en cas de déclenchement, surveillance des contractions (de préférence manuelle) et accompagnement individuel par une sage-femme.",
+        "quote_refs": [
+          "NICE-NG207-2021-1.2.27",
+          "NICE-NG207-2021-1.2.30"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG207-2021-1.2.27",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG207-2021-1.2.30",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG207-2021-1.2.29",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG207-2021-1.2.32",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG207-2021-1.2.28",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG207-2021-1.2.31",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Recommandation médicamenteuse : suspendue tant que l'antécédent de césarienne n'est pas documenté (contre-indication des prostaglandines selon leur AMM citée par la source).",
+      "limitations": "NICE NG207 (2021, déclenchement du travail, Royaume-Uni) et OMS 2022 (déclenchement à terme ou au-delà) ; décision partagée avec la femme, qui peut refuser, retarder ou arrêter le déclenchement ; aucune RPC française sur ce thème dans la base.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "membranes intactes",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "stillbirth_current",
+              "value": true
+            },
+            {
+              "var": "membranes_ruptured",
+              "value": false
+            },
+            {
+              "var": "intrauterine_infection_signs",
+              "value": false
+            },
+            {
+              "var": "vaginal_bleeding",
+              "value": false
+            },
+            {
+              "var": "previous_caesarean",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas de mort fœtale",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "stillbirth_current",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "any": [
+              {
+                "var": "membranes_ruptured",
+                "op": "is_true"
+              },
+              {
+                "var": "intrauterine_infection_signs",
+                "op": "is_true"
+              },
+              {
+                "var": "vaginal_bleeding",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Membranes rompues, infection ou saignement : proposer un déclenchement immédiat ou une césarienne.",
+          "quote_refs": [
+            "NICE-NG207-2021-1.2.29"
+          ]
+        },
+        {
+          "when": {
+            "var": "previous_caesarean",
+            "op": "is_true"
+          },
+          "message": "Antécédent de césarienne : discuter les méthodes (risque de rupture utérine ; dinoprostone et misoprostol contre-indiqués par leur AMM en cas d'utérus cicatriciel ; méthode mécanique et risque infectieux ; césarienne).",
+          "quote_refs": [
+            "NICE-NG207-2021-1.2.32"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "membranes_ruptured",
+                "op": "is_false"
+              },
+              {
+                "var": "intrauterine_infection_signs",
+                "op": "is_false"
+              },
+              {
+                "var": "vaginal_bleeding",
+                "op": "is_false"
+              },
+              {
+                "var": "previous_caesarean",
+                "op": "is_false"
+              }
+            ]
+          },
+          "message": "Femme en bon état général, membranes intactes, sans infection ni saignement : discuter expectative, déclenchement ou césarienne et respecter sa décision ; déclenchement : mifépristone orale puis dinoprostone vaginale ou misoprostol oral ou vaginal, ou méthode mécanique.",
+          "quote_refs": [
+            "NICE-NG207-2021-1.2.28",
+            "NICE-NG207-2021-1.2.31"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "459f91db98eed48868322d2d66fe9c84eb53a67e74753307f74063ad7690994b",
+      "review_note": "Validation du 09/12/2026 (déclenchement du travail et grossesse prolongée, NICE NG207 2021 / OMS 2022 ; points signalés acceptés tels qu'implémentés)"
+    }
+  ]
+}

@@ -1,0 +1,378 @@
+{
+  "_comment": "Présentations cliniques pour le diagnostic différentiel (cadre décrit dans ARCHITECTURE_CIBLE.md § 6).",
+  "presentations": [
+    {
+      "presentation_id": "DDX-DOUL-PELV-HCG-001",
+      "version": "1.1.0",
+      "title": "Douleur abdominale ou pelvienne aiguë avec test de grossesse positif",
+      "pathology_ids": [
+        "OB-16",
+        "GY-42",
+        "GY-19"
+      ],
+      "trigger": {
+        "all": [
+          {
+            "var": "pregnancy_test_positive",
+            "op": "is_true"
+          },
+          {
+            "var": "abdominal_or_pelvic_pain",
+            "op": "is_true"
+          }
+        ]
+      },
+      "scope_note": "Liste NON exhaustive : seules figurent les hypothèses dont les éléments sont décrits par une source vérifiée de la base. La grossesse de localisation indéterminée et les causes non gynécologiques n'ont pas d'éléments sourcés : elles ne sont pas classées.",
+      "hypotheses": [
+        {
+          "id": "geu",
+          "label": "Grossesse extra-utérine",
+          "must_not_miss": true,
+          "evidence": [
+            {
+              "ref": "NICE-NG126-2026-1.4.3"
+            },
+            {
+              "ref": "NICE-NG126-2026-1.4.4"
+            },
+            {
+              "ref": "NICE-NG126-2026-1.4.8"
+            },
+            {
+              "ref": "NICE-NG126-2026-1.4.2"
+            }
+          ],
+          "reassurance_guard_ref": "NICE-NG126-2026-1.4.8",
+          "supporting": [
+            {
+              "var": "abdominal_or_pelvic_pain",
+              "op": "is_true",
+              "anchor": "abdominal or pelvic pain",
+              "evidence_ref": "NICE-NG126-2026-1.4.3"
+            },
+            {
+              "var": "amenorrhoea_or_missed_period",
+              "op": "is_true",
+              "anchor": "amenorrhoea or missed period",
+              "evidence_ref": "NICE-NG126-2026-1.4.3"
+            },
+            {
+              "var": "vaginal_bleeding",
+              "op": "is_true",
+              "anchor": "vaginal bleeding with or without clots",
+              "evidence_ref": "NICE-NG126-2026-1.4.3"
+            },
+            {
+              "var": "breast_tenderness",
+              "op": "is_true",
+              "anchor": "breast tenderness",
+              "evidence_ref": "NICE-NG126-2026-1.4.3"
+            },
+            {
+              "var": "gastrointestinal_symptoms",
+              "op": "is_true",
+              "anchor": "gastrointestinal symptoms",
+              "evidence_ref": "NICE-NG126-2026-1.4.3"
+            },
+            {
+              "var": "dizziness_fainting_syncope",
+              "op": "is_true",
+              "anchor": "dizziness, fainting or syncope",
+              "evidence_ref": "NICE-NG126-2026-1.4.3"
+            },
+            {
+              "var": "shoulder_tip_pain",
+              "op": "is_true",
+              "anchor": "shoulder tip pain",
+              "evidence_ref": "NICE-NG126-2026-1.4.3"
+            },
+            {
+              "var": "urinary_symptoms",
+              "op": "is_true",
+              "anchor": "urinary symptoms",
+              "evidence_ref": "NICE-NG126-2026-1.4.3"
+            },
+            {
+              "var": "passage_of_tissue",
+              "op": "is_true",
+              "anchor": "passage of tissue",
+              "evidence_ref": "NICE-NG126-2026-1.4.3"
+            },
+            {
+              "var": "rectal_pressure_or_dyschezia",
+              "op": "is_true",
+              "anchor": "rectal pressure or pain on defecation",
+              "evidence_ref": "NICE-NG126-2026-1.4.3"
+            },
+            {
+              "var": "pelvic_tenderness",
+              "op": "is_true",
+              "anchor": "pelvic tenderness",
+              "evidence_ref": "NICE-NG126-2026-1.4.4"
+            },
+            {
+              "var": "adnexal_tenderness",
+              "op": "is_true",
+              "anchor": "adnexal tenderness",
+              "evidence_ref": "NICE-NG126-2026-1.4.4"
+            },
+            {
+              "var": "abdominal_tenderness",
+              "op": "is_true",
+              "anchor": "abdominal tenderness",
+              "evidence_ref": "NICE-NG126-2026-1.4.4"
+            },
+            {
+              "var": "cervical_motion_tenderness",
+              "op": "is_true",
+              "anchor": "cervical motion tenderness",
+              "evidence_ref": "NICE-NG126-2026-1.4.4"
+            },
+            {
+              "var": "rebound_or_peritoneal_signs",
+              "op": "is_true",
+              "anchor": "rebound tenderness or peritoneal signs",
+              "evidence_ref": "NICE-NG126-2026-1.4.4"
+            },
+            {
+              "var": "pallor",
+              "op": "is_true",
+              "anchor": "pallor",
+              "evidence_ref": "NICE-NG126-2026-1.4.4"
+            },
+            {
+              "var": "abdominal_distension",
+              "op": "is_true",
+              "anchor": "abdominal distension",
+              "evidence_ref": "NICE-NG126-2026-1.4.4"
+            },
+            {
+              "var": "enlarged_uterus",
+              "op": "is_true",
+              "anchor": "enlarged uterus",
+              "evidence_ref": "NICE-NG126-2026-1.4.4"
+            },
+            {
+              "var": "heart_rate",
+              "op": ">",
+              "anchor": "tachycardia (more than 100 beats per minute)",
+              "evidence_ref": "NICE-NG126-2026-1.4.4",
+              "value": 100,
+              "unit": "bpm"
+            },
+            {
+              "any": [
+                {
+                  "var": "sbp",
+                  "op": "<",
+                  "anchor": "hypotension (less than 100/60 mmHg)",
+                  "evidence_ref": "NICE-NG126-2026-1.4.4",
+                  "value": 100,
+                  "unit": "mmHg"
+                },
+                {
+                  "var": "dbp",
+                  "op": "<",
+                  "anchor": "hypotension (less than 100/60 mmHg)",
+                  "evidence_ref": "NICE-NG126-2026-1.4.4",
+                  "value": 60,
+                  "unit": "mmHg"
+                }
+              ],
+              "label": "hypotension (less than 100/60 mmHg)",
+              "evidence_ref": "NICE-NG126-2026-1.4.4",
+              "interpretation_note": "« less than 100/60 » lu comme PAS < 100 OU PAD < 60 (lecture validée par le relecteur clinique le 05/12/2026)."
+            },
+            {
+              "var": "shock_or_collapse",
+              "op": "is_true",
+              "anchor": "shock or collapse",
+              "evidence_ref": "NICE-NG126-2026-1.4.4"
+            },
+            {
+              "var": "orthostatic_hypotension",
+              "op": "is_true",
+              "anchor": "orthostatic hypotension",
+              "evidence_ref": "NICE-NG126-2026-1.4.4"
+            }
+          ],
+          "against": [],
+          "investigations": [
+            "NICE-NG126-2026-1.5.1",
+            "ACR-AC-PELVIC-PAIN-T1"
+          ],
+          "related_rules": [
+            "OB-GEU-SUSP-001",
+            "OB-GDG-HEMO-001"
+          ]
+        },
+        {
+          "id": "torsion",
+          "label": "Torsion d'annexe",
+          "must_not_miss": true,
+          "evidence": [
+            {
+              "ref": "ACOG-CO-783-2019-R02"
+            },
+            {
+              "ref": "ACOG-CO-783-2019-R03"
+            },
+            {
+              "ref": "ACOG-CO-783-2019-R06"
+            }
+          ],
+          "reassurance_guard_ref": "ACOG-CO-783-2019-R03",
+          "supporting": [
+            {
+              "var": "sudden_onset_abdominal_pain",
+              "op": "is_true",
+              "anchor": "sudden-onset abdominal pain",
+              "evidence_ref": "ACOG-CO-783-2019-R02"
+            },
+            {
+              "var": "pain_intermittent_nonradiating",
+              "op": "is_true",
+              "anchor": "intermittent, nonradiating",
+              "evidence_ref": "ACOG-CO-783-2019-R02"
+            },
+            {
+              "var": "nausea_or_vomiting",
+              "op": "is_true",
+              "anchor": "nausea and vomiting",
+              "evidence_ref": "ACOG-CO-783-2019-R02"
+            }
+          ],
+          "against": [],
+          "investigations": [
+            "ACR-AC-PELVIC-PAIN-T1"
+          ],
+          "related_rules": [
+            "GY-TORSION-001"
+          ],
+          "limitations": "Source ACOG consacrée aux adolescentes ; grossesse non spécifiquement traitée par cette source."
+        },
+        {
+          "id": "fausse_couche",
+          "label": "Fausse couche précoce ou grossesse intra-utérine d'évolutivité incertaine",
+          "must_not_miss": false,
+          "evidence": [
+            {
+              "ref": "CNGOF-PERTES-GROSSESSE-2014-R-ECHO"
+            },
+            {
+              "ref": "CNGOF-PERTES-GROSSESSE-2014-DEF-FCP"
+            },
+            {
+              "ref": "CNGOF-PERTES-GROSSESSE-2014-DEF-GIU-INCERT"
+            }
+          ],
+          "supporting": [
+            {
+              "var": "vaginal_bleeding",
+              "op": "is_true",
+              "anchor": "métrorragies",
+              "evidence_ref": "CNGOF-PERTES-GROSSESSE-2014-R-ECHO"
+            },
+            {
+              "var": "abdominal_or_pelvic_pain",
+              "op": "is_true",
+              "anchor": "douleurs pelviennes",
+              "evidence_ref": "CNGOF-PERTES-GROSSESSE-2014-R-ECHO"
+            }
+          ],
+          "against": [],
+          "investigations": [
+            "CNGOF-PERTES-GROSSESSE-2014-R-ECHO"
+          ],
+          "related_rules": [
+            "OB-GIU-INCERT-001"
+          ],
+          "limitations": "Les deux éléments (métrorragies, douleurs pelviennes) sont ceux qui imposent l'échographie selon la source ; ils ne distinguent pas une fausse couche d'une GEU, qui reste « à ne pas manquer ». Diagnostic échographique."
+        }
+      ],
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-05",
+      "validated_sha256": "f630fd1835c815b797050af84eeed0640a835bc09268377a155a800e3af6f6cd",
+      "tests": [
+        {
+          "name": "GEU : signes établis",
+          "observations": {
+            "pregnancy_test_positive": true,
+            "abdominal_or_pelvic_pain": true,
+            "cervical_motion_tenderness": true,
+            "heart_rate": {
+              "value": 112,
+              "unit": "bpm"
+            }
+          },
+          "expect": {
+            "triggered": true,
+            "order": [
+              "geu",
+              "torsion",
+              "fausse_couche"
+            ],
+            "supporting_counts": {
+              "geu": 3
+            }
+          }
+        },
+        {
+          "name": "non déclenché sans test positif",
+          "observations": {
+            "pregnancy_test_positive": false,
+            "abdominal_or_pelvic_pain": true
+          },
+          "expect": {
+            "triggered": false
+          }
+        },
+        {
+          "name": "torsion mieux étayée mais GEU jamais écartée",
+          "observations": {
+            "pregnancy_test_positive": true,
+            "abdominal_or_pelvic_pain": true,
+            "sudden_onset_abdominal_pain": true,
+            "pain_intermittent_nonradiating": true,
+            "nausea_or_vomiting": true,
+            "vaginal_bleeding": false,
+            "pelvic_tenderness": false
+          },
+          "expect": {
+            "triggered": true,
+            "order": [
+              "torsion",
+              "geu",
+              "fausse_couche"
+            ],
+            "supporting_counts": {
+              "geu": 1
+            }
+          }
+        },
+        {
+          "name": "fausse couche listée après les hypothèses à ne pas manquer",
+          "observations": {
+            "pregnancy_test_positive": true,
+            "abdominal_or_pelvic_pain": true,
+            "vaginal_bleeding": true
+          },
+          "expect": {
+            "triggered": true,
+            "order": [
+              "geu",
+              "torsion",
+              "fausse_couche"
+            ],
+            "supporting_counts": {
+              "geu": 2,
+              "fausse_couche": 2
+            }
+          }
+        }
+      ],
+      "review_note": "Validation du 05/12/2026 (lacunes comblées : NICE NG133, CNGOF HPP 2014, CNGOF pertes de grossesse 2014)"
+    }
+  ]
+}

@@ -1,0 +1,313 @@
+{
+  "_comment": "Règles de la délivrance et de la rétention placentaire (NICE NG235) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "OB-DELIV-001",
+      "version": "1.0.0",
+      "title": "Délivrance : conduite dirigée (moins d'HPP et de transfusion) ou physiologique choisie et notée ; délivrance prolongée au-delà de 30 min (dirigée) ou 60 min (physiologique) : conduite de la rétention placentaire (NICE NG235)",
+      "domain": "obstetrique",
+      "subdomain": "délivrance",
+      "pathology_ids": [
+        "OB-74"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "third_stage_management",
+        "minutes_since_birth"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 65,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "third_stage_management",
+            "op": "known"
+          },
+          {
+            "var": "placenta_delivered",
+            "op": "is_false"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "third_stage_management",
+        "placenta_delivered"
+      ],
+      "optional_variables": [
+        "minutes_since_birth",
+        "excessive_bleeding_now"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Délivrance : conduite dirigée associée à moins d'hémorragie et de transfusion ; choix discuté et noté ; utérotonique juste après la naissance, avant le clampage ; clampage pas avant 1 minute (sauf cordon lésé ou enfant à moins de 60/min sans amélioration) et avant 5 minutes pour une traction contrôlée ; traction après l'ocytocine et les signes de décollement ; ocytocine-ergométrine contre-indiquée en cas d'HTA sévère, de prééclampsie, d'éclampsie ou de pathologie cardiaque, hépatique ou rénale sévère ; passer en conduite dirigée si hémorragie ou placenta non expulsé à 1 heure ; facteurs de risque d'HPP signalés dans le dossier avec un plan de délivrance.",
+        "quote_refs": [
+          "NICE-NG235-2026-1.10.6",
+          "NICE-NG235-2026-1.10.8",
+          "NICE-NG235-2026-1.10.9",
+          "NICE-NG235-2026-1.10.14",
+          "NICE-NG235-2026-1.10.15",
+          "NICE-NG235-2026-1.10.17",
+          "NICE-NG235-2026-1.10.29",
+          "NICE-NG235-2026-1.10.32"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG235-2026-1.10.6",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.10.8",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.10.9",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.10.14",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.10.15",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.10.17",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.10.29",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.10.32",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.10.24",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.10.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.10.33",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.10.20",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.10.21",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.10.22",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.10.23",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.10.25",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.10.28",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.10.27",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.10.3",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Minutes depuis la naissance ; seuils de 30 et 60 minutes atteints inclus (délivrance « not completed within »).",
+      "limitations": "NICE NG235 (2026) ; organisation britannique ; l'hémorragie du post-partum relève de la règle OB-HPP-001 (CNGOF).",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "dirigée 35 min",
+          "observations": [
+            {
+              "var": "third_stage_management",
+              "value": "active"
+            },
+            {
+              "var": "placenta_delivered",
+              "value": false
+            },
+            {
+              "var": "minutes_since_birth",
+              "value": 35
+            },
+            {
+              "var": "excessive_bleeding_now",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "excessive_bleeding_now",
+                "op": "known"
+              },
+              {
+                "var": "excessive_bleeding_now",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Placenta non expulsé et saignement abondant : ocytociques IV, appel à l'aide, transfert en unité obstétricale ; conduite de l'HPP.",
+          "quote_refs": [
+            "NICE-NG235-2026-1.10.24",
+            "NICE-NG235-2026-1.10.4",
+            "NICE-NG235-2026-1.10.33"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "minutes_since_birth",
+                "op": "known"
+              },
+              {
+                "any": [
+                  {
+                    "all": [
+                      {
+                        "var": "third_stage_management",
+                        "op": "in",
+                        "values": [
+                          "active"
+                        ]
+                      },
+                      {
+                        "var": "minutes_since_birth",
+                        "op": ">=",
+                        "value": 30,
+                        "unit": "min",
+                        "anchor": "within 30 minutes of the birth with active management"
+                      }
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "var": "third_stage_management",
+                        "op": "in",
+                        "values": [
+                          "physiologique"
+                        ]
+                      },
+                      {
+                        "var": "minutes_since_birth",
+                        "op": ">=",
+                        "value": 60,
+                        "unit": "min",
+                        "anchor": "within 60 minutes of the birth with physiological management"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "message": "Délivrance prolongée (rétention placentaire) : voie veineuse ; pas d'injection dans la veine ombilicale ni d'ocytocique IV en routine ; si inquiétude, toucher vaginal sous analgésie pour décider d'une délivrance artificielle, jamais sans anesthésie ; transfert en unité obstétricale.",
+          "quote_refs": [
+            "NICE-NG235-2026-1.10.20",
+            "NICE-NG235-2026-1.10.21",
+            "NICE-NG235-2026-1.10.22",
+            "NICE-NG235-2026-1.10.23",
+            "NICE-NG235-2026-1.10.25",
+            "NICE-NG235-2026-1.10.28",
+            "NICE-NG235-2026-1.10.27"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "minutes_since_birth",
+                "op": "known"
+              },
+              {
+                "any": [
+                  {
+                    "all": [
+                      {
+                        "var": "third_stage_management",
+                        "op": "in",
+                        "values": [
+                          "active"
+                        ]
+                      },
+                      {
+                        "var": "minutes_since_birth",
+                        "op": "<",
+                        "value": 30,
+                        "unit": "min",
+                        "anchor": "within 30 minutes of the birth with active management"
+                      }
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "var": "third_stage_management",
+                        "op": "in",
+                        "values": [
+                          "physiologique"
+                        ]
+                      },
+                      {
+                        "var": "minutes_since_birth",
+                        "op": "<",
+                        "value": 60,
+                        "unit": "min",
+                        "anchor": "within 60 minutes of the birth with physiological management"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "message": "Délivrance dans les délais attendus : observation de l'état général et des pertes sanguines.",
+          "quote_refs": [
+            "NICE-NG235-2026-1.10.3",
+            "NICE-NG235-2026-1.10.20"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "528b2824ccd12cc7c175ba36912dfda05f5bbf9d04748158d8cdbb9db33a5b11",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 46 à 49 et leurs posologies)"
+    }
+  ]
+}

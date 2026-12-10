@@ -1,0 +1,2292 @@
+{
+  "_comment": "Règles de la prématurité (menace d'accouchement prématuré, rupture prématurée des membranes, corticoïdes, sulfate de magnésium ; NICE NG25 2022) ; mêmes principes (ancrage, signature).",
+  "rules": [
+    {
+      "rule_id": "OB-MAP-PREV-001",
+      "version": "1.0.0",
+      "title": "Prévention de l'accouchement prématuré entre 16+0 et 24+0 SA : progestérone vaginale ou cerclage prophylactique selon l'antécédent et la longueur cervicale ≤ 25 mm (NICE NG25)",
+      "domain": "obstetrique",
+      "subdomain": "prématurité",
+      "pathology_ids": [
+        "OB-58"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "previous_spontaneous_preterm_birth_or_loss",
+        "cervical_length_mm",
+        "previous_pprom_or_cervical_trauma"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          },
+          {
+            "var": "ga_weeks",
+            "op": ">=",
+            "value": 16,
+            "unit": "weeks",
+            "anchor": "between 16+0 and 24+0 weeks"
+          },
+          {
+            "var": "ga_weeks",
+            "op": "<=",
+            "value": 24,
+            "unit": "weeks",
+            "anchor": "between 16+0 and 24+0 weeks"
+          }
+        ]
+      },
+      "criteria": {
+        "any": [
+          {
+            "var": "previous_spontaneous_preterm_birth_or_loss",
+            "op": "is_true"
+          },
+          {
+            "var": "cervical_length_mm",
+            "op": "<=",
+            "value": 25,
+            "unit": "mm",
+            "anchor": "cervical length of 25 mm or less"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "ga_days"
+      ],
+      "optional_variables": [
+        "previous_pprom_or_cervical_trauma"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Prévention de l'accouchement prématuré : progestérone vaginale débutée entre 16+0 et 24+0 SA et poursuivie au moins jusqu'à 34 SA, ou cerclage prophylactique selon la situation ; en cas de cerclage, plan d'ablation du fil documenté.",
+        "quote_refs": [
+          "NICE-NG25-2022-1.2.1",
+          "NICE-NG25-2022-1.2.2",
+          "NICE-NG25-2022-1.2.3",
+          "NICE-NG25-2022-1.2.4",
+          "NICE-NG25-2022-1.2.5"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG25-2022-1.2.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG25-2022-1.2.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG25-2022-1.2.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG25-2022-1.2.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG25-2022-1.2.5",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Longueur cervicale : mesure à l'échographie endovaginale entre 16+0 et 24+0 SA ; le terme courant sert de repère pour la date de la mesure. Si l'antécédent n'est pas saisi alors que le col est court, la branche reste indéterminée.",
+      "limitations": "NICE NG25 (2022, naissance prématurée et accouchement prématuré, Royaume-Uni) ; décision du médecin ; aucune source française sur ce thème dans la base. Posologies : seulement celles que la source imprime, citées mot pour mot.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "antécédent et col court",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": "20+0"
+            },
+            {
+              "var": "previous_spontaneous_preterm_birth_or_loss",
+              "value": true
+            },
+            {
+              "var": "cervical_length_mm",
+              "value": 22
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "ni antécédent ni col court",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": "20+0"
+            },
+            {
+              "var": "previous_spontaneous_preterm_birth_or_loss",
+              "value": false
+            },
+            {
+              "var": "cervical_length_mm",
+              "value": 35
+            }
+          ],
+          "expect": "not_met"
+        },
+        {
+          "name": "hors fenêtre",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": "28+0"
+            },
+            {
+              "var": "previous_spontaneous_preterm_birth_or_loss",
+              "value": true
+            }
+          ],
+          "expect": "not_applicable"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "previous_spontaneous_preterm_birth_or_loss",
+                "op": "is_true"
+              },
+              {
+                "var": "cervical_length_mm",
+                "op": "<=",
+                "value": 25,
+                "unit": "mm",
+                "anchor": "cervical length of 25 mm or less"
+              }
+            ]
+          },
+          "message": "Antécédent et col ≤ 25 mm : proposer le choix entre progestérone vaginale et cerclage prophylactique, décision partagée après discussion des bénéfices et des risques.",
+          "quote_refs": [
+            "NICE-NG25-2022-1.2.1"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "cervical_length_mm",
+                "op": "<=",
+                "value": 25,
+                "unit": "mm",
+                "anchor": "cervical length of 25 mm or less"
+              },
+              {
+                "var": "previous_pprom_or_cervical_trauma",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Col ≤ 25 mm et antécédent de rupture prématurée des membranes ou de traumatisme cervical : envisager un cerclage prophylactique.",
+          "quote_refs": [
+            "NICE-NG25-2022-1.2.4"
+          ]
+        },
+        {
+          "when": {
+            "any": [
+              {
+                "var": "previous_spontaneous_preterm_birth_or_loss",
+                "op": "is_true"
+              },
+              {
+                "var": "cervical_length_mm",
+                "op": "<=",
+                "value": 25,
+                "unit": "mm",
+                "anchor": "cervical length of 25 mm or less"
+              }
+            ]
+          },
+          "message": "Antécédent ou col ≤ 25 mm : envisager la progestérone vaginale prophylactique.",
+          "quote_refs": [
+            "NICE-NG25-2022-1.2.2",
+            "NICE-NG25-2022-1.2.3"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "455e4ceeae0ac7d481ad11bd135ba9bd64c0a28f0d540a8f7f8d628cd6323593",
+      "review_note": "Validation du 09/12/2026 (menace d'accouchement prématuré et rupture prématurée des membranes, NICE NG25 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-MAP-CERCL-URG-001",
+      "version": "1.0.0",
+      "title": "Col dilaté avec membranes exposées non rompues entre 16+0 et 27+6 SA : cerclage en urgence à envisager, jamais en cas d'infection, de saignement actif ou de contractions (NICE NG25)",
+      "domain": "obstetrique",
+      "subdomain": "prématurité",
+      "pathology_ids": [
+        "OB-58"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "dilated_cervix_exposed_membranes"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 70,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          },
+          {
+            "var": "ga_completed_weeks",
+            "op": "between",
+            "min": 16,
+            "max": 27,
+            "unit": "weeks",
+            "anchor": "between 16+0 and 27+6 weeks"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "dilated_cervix_exposed_membranes",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "ga_days",
+        "dilated_cervix_exposed_membranes"
+      ],
+      "optional_variables": [
+        "intrauterine_infection_signs",
+        "vaginal_bleeding",
+        "uterine_contractions"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Col dilaté avec membranes exposées non rompues : discuter un cerclage en urgence avec un obstétricien senior et un pédiatre senior, en tenant compte du terme (bénéfice probablement plus grand aux termes précoces) et de la dilatation ; informer des risques et de l'objectif (retarder la naissance) ; plan d'ablation du fil documenté.",
+        "quote_refs": [
+          "NICE-NG25-2022-1.6.2",
+          "NICE-NG25-2022-1.6.3",
+          "NICE-NG25-2022-1.6.4",
+          "NICE-NG25-2022-1.6.1"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG25-2022-1.6.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG25-2022-1.6.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG25-2022-1.6.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG25-2022-1.6.1",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Les trois contre-indications de la source sont vérifiées avant de proposer le geste.",
+      "limitations": "NICE NG25 (2022, naissance prématurée et accouchement prématuré, Royaume-Uni) ; décision du médecin ; aucune source française sur ce thème dans la base. Posologies : seulement celles que la source imprime, citées mot pour mot.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "sans contre-indication",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": "22+0"
+            },
+            {
+              "var": "dilated_cervix_exposed_membranes",
+              "value": true
+            },
+            {
+              "var": "intrauterine_infection_signs",
+              "value": false
+            },
+            {
+              "var": "vaginal_bleeding",
+              "value": false
+            },
+            {
+              "var": "uterine_contractions",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "au-delà de 27+6",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": "29+0"
+            },
+            {
+              "var": "dilated_cervix_exposed_membranes",
+              "value": true
+            }
+          ],
+          "expect": "not_applicable"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "any": [
+              {
+                "var": "intrauterine_infection_signs",
+                "op": "is_true"
+              },
+              {
+                "var": "vaginal_bleeding",
+                "op": "is_true"
+              },
+              {
+                "var": "uterine_contractions",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Signes d'infection, saignement vaginal actif ou contractions : ne pas proposer de cerclage en urgence.",
+          "quote_refs": [
+            "NICE-NG25-2022-1.6.1"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "intrauterine_infection_signs",
+                "op": "is_false"
+              },
+              {
+                "var": "vaginal_bleeding",
+                "op": "is_false"
+              },
+              {
+                "var": "uterine_contractions",
+                "op": "is_false"
+              }
+            ]
+          },
+          "message": "Aucune des contre-indications de la source : envisager le cerclage en urgence.",
+          "quote_refs": [
+            "NICE-NG25-2022-1.6.2"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "48ba66b116d6993fdbd3dfb8076c6a882ea4a1b229a805287bde5b989500b349",
+      "review_note": "Validation du 09/12/2026 (menace d'accouchement prématuré et rupture prématurée des membranes, NICE NG25 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-RPM-DIAG-001",
+      "version": "1.0.0",
+      "title": "Symptômes évocateurs de rupture prématurée des membranes : examen au spéculum ; sans liquide visible, test IGFBP-1 ou PAMG-1 ; pas de nitrazine (NICE NG25)",
+      "domain": "obstetrique",
+      "subdomain": "prématurité",
+      "pathology_ids": [
+        "OB-59"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "pprom_symptoms",
+        "amniotic_pooling"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 50,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "pprom_symptoms",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "pprom_symptoms"
+      ],
+      "optional_variables": [
+        "amniotic_pooling",
+        "preterm_labour_status"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Symptômes évocateurs de rupture prématurée des membranes : examen au spéculum à la recherche de liquide amniotique ; ne pas utiliser la nitrazine ; pas de test diagnostique si le travail est établi.",
+        "quote_refs": [
+          "NICE-NG25-2022-1.3.1",
+          "NICE-NG25-2022-1.3.4",
+          "NICE-NG25-2022-1.3.5"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG25-2022-1.3.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG25-2022-1.3.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG25-2022-1.3.5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG25-2022-1.3.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG25-2022-1.3.3",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Test positif : ne pas décider sur le seul test (état clinique, antécédents, terme) ; test négatif sans liquide visible : pas d'antibioprophylaxie, revenir en cas de nouveaux symptômes.",
+      "limitations": "NICE NG25 (2022, naissance prématurée et accouchement prématuré, Royaume-Uni) ; décision du médecin ; aucune source française sur ce thème dans la base. Posologies : seulement celles que la source imprime, citées mot pour mot.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "liquide visible",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "pprom_symptoms",
+              "value": true
+            },
+            {
+              "var": "amniotic_pooling",
+              "value": true
+            },
+            {
+              "var": "preterm_labour_status",
+              "value": "aucun"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas de symptôme",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "pprom_symptoms",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "preterm_labour_status",
+            "op": "in",
+            "values": [
+              "etabli"
+            ]
+          },
+          "message": "Travail établi : pas de test diagnostique de rupture des membranes.",
+          "quote_refs": [
+            "NICE-NG25-2022-1.3.5"
+          ]
+        },
+        {
+          "when": {
+            "var": "amniotic_pooling",
+            "op": "is_true"
+          },
+          "message": "Liquide amniotique visible : pas de test diagnostique ; prise en charge comme une rupture prématurée des membranes (antibioprophylaxie, surveillance de l'infection, corticoïdes).",
+          "quote_refs": [
+            "NICE-NG25-2022-1.3.1"
+          ]
+        },
+        {
+          "when": {
+            "var": "amniotic_pooling",
+            "op": "is_false"
+          },
+          "message": "Pas de liquide visible : test IGFBP-1 ou PAMG-1 du liquide vaginal ; positif, l'interpréter avec la clinique, les antécédents et le terme ; négatif, pas d'antibioprophylaxie et réévaluation si les symptômes reviennent.",
+          "quote_refs": [
+            "NICE-NG25-2022-1.3.1",
+            "NICE-NG25-2022-1.3.2",
+            "NICE-NG25-2022-1.3.3"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "e84aa42f734f3a87689e8da5d73ebde3c2d2b7cb0ff17a304fd46d9338977d1a",
+      "review_note": "Validation du 09/12/2026 (menace d'accouchement prématuré et rupture prématurée des membranes, NICE NG25 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-RPM-ATB-001",
+      "version": "1.0.0",
+      "title": "Rupture prématurée des membranes : antibioprophylaxie par érythromycine orale 10 jours au plus ; pénicilline orale si érythromycine impossible ; pas d'amoxicilline-acide clavulanique (NICE NG25)",
+      "domain": "obstetrique",
+      "subdomain": "prématurité",
+      "pathology_ids": [
+        "OB-59"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "pprom"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 60,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "pprom",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "pprom"
+      ],
+      "optional_variables": [
+        "erythromycin_contraindicated"
+      ],
+      "contraindication_checks": [
+        "antibiotic_allergy_history"
+      ],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Rupture prématurée des membranes : antibioprophylaxie de l'infection intra-utérine jusqu'à 10 jours au plus ou jusqu'au travail établi (le premier des deux) ; ne pas utiliser l'amoxicilline-acide clavulanique.",
+        "quote_refs": [
+          "NICE-NG25-2022-1.4.1",
+          "NICE-NG25-2022-1.4.2",
+          "NICE-NG25-2022-1.4.3"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG25-2022-1.4.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG25-2022-1.4.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG25-2022-1.4.3",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Recommandation médicamenteuse : suspendue tant que l'allergie aux antibiotiques n'est pas documentée. Antibiotiques per partum : renvoi de la source à la guideline NICE sur l'infection néonatale (non intégrée ici).",
+      "limitations": "NICE NG25 (2022, naissance prématurée et accouchement prématuré, Royaume-Uni) ; décision du médecin ; aucune source française sur ce thème dans la base. Posologies : seulement celles que la source imprime, citées mot pour mot.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "RPM",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "pprom",
+              "value": true
+            },
+            {
+              "var": "antibiotic_allergy_history",
+              "value": false
+            },
+            {
+              "var": "erythromycin_contraindicated",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "membranes intactes",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "pprom",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "erythromycin_contraindicated",
+            "op": "is_true"
+          },
+          "message": "Érythromycine contre-indiquée ou mal tolérée : envisager une pénicilline orale.",
+          "quote_refs": [
+            "NICE-NG25-2022-1.4.2"
+          ]
+        },
+        {
+          "when": {
+            "var": "erythromycin_contraindicated",
+            "op": "is_false"
+          },
+          "message": "Érythromycine orale.",
+          "quote_refs": [
+            "NICE-NG25-2022-1.4.1"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "70c262b2737b284967b2600f9f2afd770100f3932de164898d1b0fb2b7fba610",
+      "review_note": "Validation du 09/12/2026 (menace d'accouchement prématuré et rupture prématurée des membranes, NICE NG25 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-RPM-INF-001",
+      "version": "1.0.0",
+      "title": "Rupture prématurée des membranes : diagnostic de l'infection intra-utérine par l'association clinique, CRP, leucocytes et rythme cardiaque fœtal, jamais un seul élément (NICE NG25)",
+      "domain": "obstetrique",
+      "subdomain": "prématurité",
+      "pathology_ids": [
+        "OB-59"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "pprom"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 45,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "pprom",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "pprom"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Surveillance de l'infection intra-utérine : associer l'examen clinique, la CRP, la numération leucocytaire et l'enregistrement du rythme cardiaque fœtal ; aucun de ces éléments isolément ne confirme ni n'exclut l'infection ; en cas de résultats discordants, poursuivre la surveillance et envisager de répéter les examens.",
+        "quote_refs": [
+          "NICE-NG25-2022-1.5.1",
+          "NICE-NG25-2022-1.5.2",
+          "NICE-NG25-2022-1.5.3"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG25-2022-1.5.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG25-2022-1.5.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG25-2022-1.5.3",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Rappel sans seuil (la source ne donne pas de valeur de CRP ou de leucocytes).",
+      "limitations": "NICE NG25 (2022, naissance prématurée et accouchement prématuré, Royaume-Uni) ; décision du médecin ; aucune source française sur ce thème dans la base. Posologies : seulement celles que la source imprime, citées mot pour mot.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "RPM",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "pprom",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "membranes intactes",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "pprom",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "c583842e948d99e0c3e378582265477339881e8ebaa43266d894e06c70bc80b0",
+      "review_note": "Validation du 09/12/2026 (menace d'accouchement prématuré et rupture prématurée des membranes, NICE NG25 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-MAP-DIAG-001",
+      "version": "1.0.0",
+      "title": "Travail prématuré suspecté, membranes intactes : traitement d'emblée jusqu'à 29+6 SA ; à partir de 30+0 SA, longueur cervicale (≤ 15 mm) ou à défaut fibronectine fœtale (> 50 ng/mL) (NICE NG25)",
+      "domain": "obstetrique",
+      "subdomain": "prématurité",
+      "pathology_ids": [
+        "OB-57"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "preterm_labour_status",
+        "cervical_length_mm",
+        "fetal_fibronectin_ng_ml"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 65,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "preterm_labour_status",
+            "op": "in",
+            "values": [
+              "suspecte"
+            ]
+          },
+          {
+            "var": "pprom",
+            "op": "is_false"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "preterm_labour_status",
+        "pprom",
+        "ga_days"
+      ],
+      "optional_variables": [
+        "cervical_length_mm",
+        "fetal_fibronectin_ng_ml"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Travail prématuré suspecté, membranes intactes : évaluation clinique (anamnèse, constantes, examen au spéculum puis toucher si la dilatation ne peut être appréciée ; prélèvement pour fibronectine avant tout toucher) ; ne pas associer longueur cervicale et fibronectine pour le diagnostic.",
+        "quote_refs": [
+          "NICE-NG25-2022-1.7.2",
+          "NICE-NG25-2022-1.7.7"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG25-2022-1.7.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG25-2022-1.7.7",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG25-2022-1.7.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG25-2022-1.7.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG25-2022-1.7.5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG25-2022-1.7.6",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Mesure de la longueur cervicale par un professionnel formé à l'échographie endovaginale.",
+      "limitations": "NICE NG25 (2022, naissance prématurée et accouchement prématuré, Royaume-Uni) ; décision du médecin ; aucune source française sur ce thème dans la base. Posologies : seulement celles que la source imprime, citées mot pour mot.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "28 SA",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": "28+0"
+            },
+            {
+              "var": "preterm_labour_status",
+              "value": "suspecte"
+            },
+            {
+              "var": "pprom",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "RPM",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": "28+0"
+            },
+            {
+              "var": "preterm_labour_status",
+              "value": "suspecte"
+            },
+            {
+              "var": "pprom",
+              "value": true
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "ga_weeks",
+            "op": "<",
+            "value": 30,
+            "unit": "weeks",
+            "anchor": "30+0 weeks pregnant or more"
+          },
+          "message": "Jusqu'à 29+6 SA : traiter le travail prématuré (tocolyse et corticoïdes) sans examen complémentaire.",
+          "quote_refs": [
+            "NICE-NG25-2022-1.7.3"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "cervical_length_mm",
+                "op": "known"
+              },
+              {
+                "var": "cervical_length_mm",
+                "op": "<=",
+                "value": 15,
+                "unit": "mm",
+                "anchor": "cervical length is 15 mm or less"
+              }
+            ]
+          },
+          "message": "Longueur cervicale ≤ 15 mm : travail prématuré diagnostiqué, traitement (tocolyse et corticoïdes).",
+          "quote_refs": [
+            "NICE-NG25-2022-1.7.4"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "cervical_length_mm",
+                "op": "known"
+              },
+              {
+                "var": "cervical_length_mm",
+                "op": ">",
+                "value": 15,
+                "unit": "mm",
+                "anchor": "cervical length is more than 15 mm"
+              }
+            ]
+          },
+          "message": "Longueur cervicale > 15 mm : travail prématuré peu probable ; rechercher un autre diagnostic, discuter retour à domicile ou surveillance, revenir si les symptômes persistent ou récidivent.",
+          "quote_refs": [
+            "NICE-NG25-2022-1.7.4"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "not": {
+                  "var": "cervical_length_mm",
+                  "op": "known"
+                }
+              },
+              {
+                "var": "fetal_fibronectin_ng_ml",
+                "op": "known"
+              },
+              {
+                "var": "fetal_fibronectin_ng_ml",
+                "op": ">",
+                "value": 50,
+                "unit": "ng/mL",
+                "anchor": "concentration more than 50 ng/ml"
+              }
+            ]
+          },
+          "message": "Fibronectine fœtale > 50 ng/mL : travail prématuré diagnostiqué, traitement.",
+          "quote_refs": [
+            "NICE-NG25-2022-1.7.5"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "not": {
+                  "var": "cervical_length_mm",
+                  "op": "known"
+                }
+              },
+              {
+                "var": "fetal_fibronectin_ng_ml",
+                "op": "known"
+              },
+              {
+                "var": "fetal_fibronectin_ng_ml",
+                "op": "<=",
+                "value": 50,
+                "unit": "ng/mL",
+                "anchor": "concentration 50 ng/ml or less"
+              }
+            ]
+          },
+          "message": "Fibronectine fœtale ≤ 50 ng/mL : travail prématuré peu probable ; autre diagnostic, retour à domicile ou surveillance discutés.",
+          "quote_refs": [
+            "NICE-NG25-2022-1.7.5"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "not": {
+                  "var": "cervical_length_mm",
+                  "op": "known"
+                }
+              },
+              {
+                "not": {
+                  "var": "fetal_fibronectin_ng_ml",
+                  "op": "known"
+                }
+              }
+            ]
+          },
+          "message": "À partir de 30+0 SA : envisager la longueur cervicale (ou à défaut la fibronectine) ; sans l'un ou l'autre pour écarter le travail prématuré, traiter comme un travail prématuré diagnostiqué.",
+          "quote_refs": [
+            "NICE-NG25-2022-1.7.4",
+            "NICE-NG25-2022-1.7.5",
+            "NICE-NG25-2022-1.7.6"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "0c9dc9250f439637fc8970675aa83bec7f59c17466521cdbea6e5b4bf6b4e565",
+      "review_note": "Validation du 09/12/2026 (menace d'accouchement prématuré et rupture prématurée des membranes, NICE NG25 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-MAP-TOCO-001",
+      "version": "1.0.0",
+      "title": "Tocolyse, membranes intactes : nifédipine à envisager de 24+0 à 25+6 SA et à proposer de 26+0 à 33+6 SA ; antagoniste de l'ocytocine si nifédipine contre-indiquée ; pas de bêtamimétiques (NICE NG25)",
+      "domain": "obstetrique",
+      "subdomain": "prématurité",
+      "pathology_ids": [
+        "OB-57"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "preterm_labour_status",
+        "pprom",
+        "nifedipine_contraindicated"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 62,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "preterm_labour_status",
+            "op": "in",
+            "values": [
+              "suspecte",
+              "diagnostique"
+            ]
+          },
+          {
+            "var": "pprom",
+            "op": "is_false"
+          },
+          {
+            "any": [
+              {
+                "var": "ga_completed_weeks",
+                "op": "between",
+                "min": 24,
+                "max": 25,
+                "unit": "weeks",
+                "anchor": "between 24+0 and 25+6 weeks"
+              },
+              {
+                "var": "ga_completed_weeks",
+                "op": "between",
+                "min": 26,
+                "max": 33,
+                "unit": "weeks",
+                "anchor": "between 26+0 and 33+6 weeks"
+              }
+            ]
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "preterm_labour_status",
+        "pprom",
+        "ga_days"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [
+        "nifedipine_contraindicated"
+      ],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Décision de tocolyse selon : travail suspecté ou diagnostiqué, éléments cliniques la contre-indiquant (saignement, infection…), terme, bénéfice attendu des corticoïdes, disponibilité d'un niveau de soins néonatals adapté (transfert), préférence de la femme. Ne pas proposer de bêtamimétiques.",
+        "quote_refs": [
+          "NICE-NG25-2022-1.8.1",
+          "NICE-NG25-2022-1.8.5"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG25-2022-1.8.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG25-2022-1.8.5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG25-2022-1.8.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG25-2022-1.8.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG25-2022-1.8.2",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Recommandation médicamenteuse : suspendue tant que la contre-indication à la nifédipine n'est pas documentée. Usage hors AMM de la nifédipine selon la source (novembre 2015). La source ne donne aucune posologie de tocolytique.",
+      "limitations": "NICE NG25 (2022, naissance prématurée et accouchement prématuré, Royaume-Uni) ; décision du médecin ; aucune source française sur ce thème dans la base. Posologies : seulement celles que la source imprime, citées mot pour mot.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "30 SA",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": "30+0"
+            },
+            {
+              "var": "preterm_labour_status",
+              "value": "diagnostique"
+            },
+            {
+              "var": "pprom",
+              "value": false
+            },
+            {
+              "var": "nifedipine_contraindicated",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "34 SA",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": "34+0"
+            },
+            {
+              "var": "preterm_labour_status",
+              "value": "diagnostique"
+            },
+            {
+              "var": "pprom",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "nifedipine_contraindicated",
+            "op": "is_true"
+          },
+          "message": "Nifédipine contre-indiquée : proposer un antagoniste des récepteurs de l'ocytocine.",
+          "quote_refs": [
+            "NICE-NG25-2022-1.8.4"
+          ]
+        },
+        {
+          "when": {
+            "var": "ga_completed_weeks",
+            "op": "between",
+            "min": 26,
+            "max": 33,
+            "unit": "weeks",
+            "anchor": "between 26+0 and 33+6 weeks"
+          },
+          "message": "26+0 à 33+6 SA : proposer la nifédipine.",
+          "quote_refs": [
+            "NICE-NG25-2022-1.8.3"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "ga_completed_weeks",
+                "op": "between",
+                "min": 24,
+                "max": 25,
+                "unit": "weeks",
+                "anchor": "between 24+0 and 25+6 weeks"
+              },
+              {
+                "var": "preterm_labour_status",
+                "op": "in",
+                "values": [
+                  "suspecte"
+                ]
+              }
+            ]
+          },
+          "message": "24+0 à 25+6 SA, travail suspecté : envisager la nifédipine.",
+          "quote_refs": [
+            "NICE-NG25-2022-1.8.2"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "322c276917cc3bd4115341a5cd78272b67947fa27445c44f60304c7695cb0fc8",
+      "review_note": "Validation du 09/12/2026 (menace d'accouchement prématuré et rupture prématurée des membranes, NICE NG25 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-MAP-CORT-001",
+      "version": "1.0.0",
+      "title": "Corticothérapie anténatale : à discuter de 22+0 à 23+6 SA, à proposer de 24+0 à 33+6 SA, à envisager de 34+0 à 35+6 SA (travail prématuré, naissance prématurée programmée ou rupture prématurée des membranes) (NICE NG25)",
+      "domain": "obstetrique",
+      "subdomain": "prématurité",
+      "pathology_ids": [
+        "OB-60",
+        "OB-57",
+        "OB-59"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "preterm_labour_status",
+        "planned_preterm_birth",
+        "pprom"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 64,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "any": [
+              {
+                "var": "preterm_labour_status",
+                "op": "in",
+                "values": [
+                  "suspecte",
+                  "diagnostique",
+                  "etabli"
+                ]
+              },
+              {
+                "var": "planned_preterm_birth",
+                "op": "is_true"
+              },
+              {
+                "var": "pprom",
+                "op": "is_true"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "antenatal_corticosteroids_given",
+              "op": "is_true"
+            }
+          },
+          {
+            "any": [
+              {
+                "var": "ga_completed_weeks",
+                "op": "between",
+                "min": 22,
+                "max": 23,
+                "unit": "weeks",
+                "anchor": "between 22+0 and 23+6 weeks"
+              },
+              {
+                "var": "ga_completed_weeks",
+                "op": "between",
+                "min": 24,
+                "max": 33,
+                "unit": "weeks",
+                "anchor": "between 24+0 and 33+6 weeks"
+              },
+              {
+                "var": "ga_completed_weeks",
+                "op": "between",
+                "min": 34,
+                "max": 35,
+                "unit": "weeks",
+                "anchor": "between 34+0 and 35+6 weeks"
+              }
+            ]
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "ga_days"
+      ],
+      "optional_variables": [
+        "preterm_labour_status",
+        "planned_preterm_birth",
+        "pprom",
+        "antenatal_corticosteroids_given"
+      ],
+      "contraindication_checks": [
+        "antenatal_treatment_contraindication"
+      ],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Corticothérapie anténatale : discuter les bénéfices et les risques avec la femme ; diabète : se reporter aux recommandations propres au diabète pendant la grossesse.",
+        "quote_refs": [
+          "NICE-NG25-2022-1.9.6",
+          "NICE-NG25-2022-1.9.7"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG25-2022-1.9.6",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG25-2022-1.9.7",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG25-2022-1.9.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG25-2022-1.9.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG25-2022-1.9.1",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Recommandation médicamenteuse : suspendue tant que la contre-indication à la corticothérapie anténatale n'est pas documentée. La source ne donne ni la molécule ni la dose. Règles voisines : OB-RCIU-CORT-001 (RCIU) et OB-DPG-CORTICO-001 (diabète).",
+      "limitations": "NICE NG25 (2022, naissance prématurée et accouchement prématuré, Royaume-Uni) ; décision du médecin ; aucune source française sur ce thème dans la base. Posologies : seulement celles que la source imprime, citées mot pour mot.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "28 SA, travail suspecté",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": "28+0"
+            },
+            {
+              "var": "preterm_labour_status",
+              "value": "suspecte"
+            },
+            {
+              "var": "antenatal_corticosteroids_given",
+              "value": false
+            },
+            {
+              "var": "antenatal_treatment_contraindication",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "déjà reçue",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": "28+0"
+            },
+            {
+              "var": "pprom",
+              "value": true
+            },
+            {
+              "var": "antenatal_corticosteroids_given",
+              "value": true
+            }
+          ],
+          "expect": "not_met"
+        },
+        {
+          "name": "37 SA",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": "37+0"
+            },
+            {
+              "var": "pprom",
+              "value": true
+            },
+            {
+              "var": "antenatal_corticosteroids_given",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "ga_completed_weeks",
+            "op": "between",
+            "min": 24,
+            "max": 33,
+            "unit": "weeks",
+            "anchor": "between 24+0 and 33+6 weeks"
+          },
+          "message": "24+0 à 33+6 SA : proposer la corticothérapie anténatale.",
+          "quote_refs": [
+            "NICE-NG25-2022-1.9.2"
+          ]
+        },
+        {
+          "when": {
+            "var": "ga_completed_weeks",
+            "op": "between",
+            "min": 34,
+            "max": 35,
+            "unit": "weeks",
+            "anchor": "between 34+0 and 35+6 weeks"
+          },
+          "message": "34+0 à 35+6 SA : envisager la corticothérapie anténatale.",
+          "quote_refs": [
+            "NICE-NG25-2022-1.9.3"
+          ]
+        },
+        {
+          "when": {
+            "var": "ga_completed_weeks",
+            "op": "between",
+            "min": 22,
+            "max": 23,
+            "unit": "weeks",
+            "anchor": "between 22+0 and 23+6 weeks"
+          },
+          "message": "22+0 à 23+6 SA : discuter la corticothérapie avec la femme et l'équipe pluridisciplinaire selon sa situation.",
+          "quote_refs": [
+            "NICE-NG25-2022-1.9.1"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "ee713810413a64370b265e730ce9f2972b94d7aa34697eb696e94e65d67f32c6",
+      "review_note": "Validation du 09/12/2026 (menace d'accouchement prématuré et rupture prématurée des membranes, NICE NG25 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-MAP-CORT-REP-001",
+      "version": "1.0.0",
+      "title": "Deuxième cure de corticoïdes anténatals : à envisager avant 34+0 SA si la première date de plus de 7 jours et que la naissance est très probable dans les 48 heures ; jamais plus de 2 cures (NICE NG25)",
+      "domain": "obstetrique",
+      "subdomain": "prématurité",
+      "pathology_ids": [
+        "OB-60"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "antenatal_corticosteroids_given",
+        "birth_within_48h_very_high_risk",
+        "days_since_last_corticosteroid_course"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 55,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "antenatal_corticosteroids_given",
+            "op": "is_true"
+          },
+          {
+            "var": "birth_within_48h_very_high_risk",
+            "op": "is_true"
+          },
+          {
+            "var": "ga_weeks",
+            "op": "<",
+            "value": 34,
+            "unit": "weeks",
+            "anchor": "less than 34+0 weeks of pregnancy"
+          },
+          {
+            "var": "days_since_last_corticosteroid_course",
+            "op": ">",
+            "value": 7,
+            "unit": "days",
+            "anchor": "more than 7 days ago"
+          },
+          {
+            "var": "corticosteroid_courses_count",
+            "op": "<",
+            "value": 2,
+            "unit": "cures",
+            "anchor": "more than 2 courses"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "antenatal_corticosteroids_given",
+        "birth_within_48h_very_high_risk",
+        "days_since_last_corticosteroid_course",
+        "corticosteroid_courses_count",
+        "ga_days"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [
+        "antenatal_treatment_contraindication"
+      ],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Envisager une seule cure de rattrapage de corticoïdes anténatals ; avant 30+0 SA ou en cas de suspicion de retard de croissance, tenir compte de l'effet possible sur la croissance fœtale ; jamais plus de deux cures.",
+        "quote_refs": [
+          "NICE-NG25-2022-1.9.4",
+          "NICE-NG25-2022-1.9.5"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG25-2022-1.9.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG25-2022-1.9.5",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Recommandation médicamenteuse : suspendue tant que la contre-indication à la corticothérapie n'est pas documentée.",
+      "limitations": "NICE NG25 (2022, naissance prématurée et accouchement prématuré, Royaume-Uni) ; décision du médecin ; aucune source française sur ce thème dans la base. Posologies : seulement celles que la source imprime, citées mot pour mot.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "rattrapage",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": "30+0"
+            },
+            {
+              "var": "antenatal_corticosteroids_given",
+              "value": true
+            },
+            {
+              "var": "birth_within_48h_very_high_risk",
+              "value": true
+            },
+            {
+              "var": "days_since_last_corticosteroid_course",
+              "value": 10
+            },
+            {
+              "var": "corticosteroid_courses_count",
+              "value": 1
+            },
+            {
+              "var": "antenatal_treatment_contraindication",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "deux cures déjà",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": "30+0"
+            },
+            {
+              "var": "antenatal_corticosteroids_given",
+              "value": true
+            },
+            {
+              "var": "birth_within_48h_very_high_risk",
+              "value": true
+            },
+            {
+              "var": "days_since_last_corticosteroid_course",
+              "value": 10
+            },
+            {
+              "var": "corticosteroid_courses_count",
+              "value": 2
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "35710d912f87b0a5d85127af014a58baa0d8e44007f98b40fe9d245500696d3d",
+      "review_note": "Validation du 09/12/2026 (menace d'accouchement prématuré et rupture prématurée des membranes, NICE NG25 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-MAP-MGSO4-001",
+      "version": "1.0.0",
+      "title": "Sulfate de magnésium pour la neuroprotection fœtale (travail prématuré établi ou naissance programmée dans les 24 heures) : à discuter à 23 SA, à proposer de 24+0 à 29+6 SA, à envisager de 30+0 à 33+6 SA (NICE NG25)",
+      "domain": "obstetrique",
+      "subdomain": "prématurité",
+      "pathology_ids": [
+        "OB-60",
+        "OB-57"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "preterm_labour_status",
+        "planned_preterm_birth_within_24h"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 66,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "any": [
+              {
+                "var": "preterm_labour_status",
+                "op": "in",
+                "values": [
+                  "etabli"
+                ]
+              },
+              {
+                "var": "planned_preterm_birth_within_24h",
+                "op": "is_true"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "var": "ga_completed_weeks",
+                "op": "between",
+                "min": 23,
+                "max": 23,
+                "unit": "weeks",
+                "anchor": "between 23+0 and 23+6 weeks"
+              },
+              {
+                "var": "ga_completed_weeks",
+                "op": "between",
+                "min": 24,
+                "max": 29,
+                "unit": "weeks",
+                "anchor": "between 24+0 and 29+6 weeks"
+              },
+              {
+                "var": "ga_completed_weeks",
+                "op": "between",
+                "min": 30,
+                "max": 33,
+                "unit": "weeks",
+                "anchor": "between 30+0 and 33+6 weeks"
+              }
+            ]
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "ga_days"
+      ],
+      "optional_variables": [
+        "preterm_labour_status",
+        "planned_preterm_birth_within_24h"
+      ],
+      "contraindication_checks": [
+        "antenatal_treatment_contraindication"
+      ],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Sulfate de magnésium intraveineux pour la neuroprotection du nouveau-né ; surveiller les signes cliniques de toxicité au moins toutes les 4 heures (pouls, pression artérielle, fréquence respiratoire, réflexes ostéotendineux) ; oligurie ou insuffisance rénale : surveillance plus fréquente, réduire ou arrêter la perfusion.",
+        "quote_refs": [
+          "NICE-NG25-2022-1.10.4",
+          "NICE-NG25-2022-1.10.5",
+          "NICE-NG25-2022-1.10.6"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG25-2022-1.10.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG25-2022-1.10.5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG25-2022-1.10.6",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG25-2022-1.10.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG25-2022-1.10.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG25-2022-1.10.1",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Recommandation médicamenteuse : suspendue tant que la contre-indication au sulfate de magnésium n'est pas documentée. La pré-éclampsie a ses propres règles (sulfate de magnésium d'autre indication).",
+      "limitations": "NICE NG25 (2022, naissance prématurée et accouchement prématuré, Royaume-Uni) ; décision du médecin ; aucune source française sur ce thème dans la base. Posologies : seulement celles que la source imprime, citées mot pour mot.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "27 SA, travail établi",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": "27+0"
+            },
+            {
+              "var": "preterm_labour_status",
+              "value": "etabli"
+            },
+            {
+              "var": "antenatal_treatment_contraindication",
+              "value": false
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "35 SA",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": "35+0"
+            },
+            {
+              "var": "preterm_labour_status",
+              "value": "etabli"
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "ga_completed_weeks",
+            "op": "between",
+            "min": 24,
+            "max": 29,
+            "unit": "weeks",
+            "anchor": "between 24+0 and 29+6 weeks"
+          },
+          "message": "24+0 à 29+6 SA : proposer le sulfate de magnésium.",
+          "quote_refs": [
+            "NICE-NG25-2022-1.10.2"
+          ]
+        },
+        {
+          "when": {
+            "var": "ga_completed_weeks",
+            "op": "between",
+            "min": 30,
+            "max": 33,
+            "unit": "weeks",
+            "anchor": "between 30+0 and 33+6 weeks"
+          },
+          "message": "30+0 à 33+6 SA : envisager le sulfate de magnésium.",
+          "quote_refs": [
+            "NICE-NG25-2022-1.10.3"
+          ]
+        },
+        {
+          "when": {
+            "var": "ga_completed_weeks",
+            "op": "between",
+            "min": 23,
+            "max": 23,
+            "unit": "weeks",
+            "anchor": "between 23+0 and 23+6 weeks"
+          },
+          "message": "23+0 à 23+6 SA : discuter le sulfate de magnésium avec la femme selon sa situation.",
+          "quote_refs": [
+            "NICE-NG25-2022-1.10.1"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "41b5f5c21e439c57da42b2f895ad86012cf1622ae37059da7df76bfe46ee6c34",
+      "review_note": "Validation du 09/12/2026 (menace d'accouchement prématuré et rupture prématurée des membranes, NICE NG25 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-MAP-RCF-001",
+      "version": "1.0.0",
+      "title": "Travail prématuré établi : surveillance du rythme cardiaque fœtal (enregistrement externe ou auscultation intermittente) ; avant 34+0 SA, pas d'électrode de scalp sauf exceptions ni de prélèvement au scalp ; clampage du cordon après au moins 60 secondes (NICE NG25)",
+      "domain": "obstetrique",
+      "subdomain": "prématurité",
+      "pathology_ids": [
+        "OB-57",
+        "OB-64"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "preterm_labour_status"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 50,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "preterm_labour_status",
+            "op": "in",
+            "values": [
+              "etabli"
+            ]
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "preterm_labour_status"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Travail prématuré établi sans autre facteur de risque : proposer le choix entre enregistrement externe du rythme cardiaque fœtal et auscultation intermittente ; à la naissance, attendre au moins 60 secondes avant de clamper le cordon (sauf situation maternelle ou fœtale imposant un clampage plus précoce), nouveau-né au niveau du placenta ou en dessous.",
+        "quote_refs": [
+          "NICE-NG25-2022-1.12.5",
+          "NICE-NG25-2022-1.14.1",
+          "NICE-NG25-2022-1.14.2"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG25-2022-1.12.5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG25-2022-1.14.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG25-2022-1.14.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG25-2022-1.12.7",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG25-2022-1.12.9",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG25-2022-1.12.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG25-2022-1.12.8",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG25-2022-1.12.10",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Choix des branches selon le terme (ga_weeks).",
+      "limitations": "NICE NG25 (2022, naissance prématurée et accouchement prématuré, Royaume-Uni) ; décision du médecin ; aucune source française sur ce thème dans la base. Posologies : seulement celles que la source imprime, citées mot pour mot.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "travail établi 30 SA",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": "30+0"
+            },
+            {
+              "var": "preterm_labour_status",
+              "value": "etabli"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas de travail",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": "30+0"
+            },
+            {
+              "var": "preterm_labour_status",
+              "value": "aucun"
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "ga_weeks",
+            "op": "<",
+            "value": 34,
+            "unit": "weeks",
+            "anchor": "less than 34+0 weeks pregnant"
+          },
+          "message": "Avant 34+0 SA : pas de prélèvement sanguin fœtal au scalp ; pas d'électrode de scalp sauf si toutes les conditions de la source sont réunies (surveillance externe et auscultation impossibles, avis d'un obstétricien senior, bénéfice probable, alternatives refusées) ; de 23+0 à 25+6 SA, associer un obstétricien senior à la décision de surveiller.",
+          "quote_refs": [
+            "NICE-NG25-2022-1.12.7",
+            "NICE-NG25-2022-1.12.9",
+            "NICE-NG25-2022-1.12.2"
+          ]
+        },
+        {
+          "when": {
+            "var": "ga_completed_weeks",
+            "op": "between",
+            "min": 34,
+            "max": 36,
+            "unit": "weeks",
+            "anchor": "between 34+0 and 36+6 weeks of pregnancy"
+          },
+          "message": "34+0 à 36+6 SA : électrode de scalp à discuter si la surveillance externe et l'auscultation sont impossibles ; prélèvement au scalp à discuter si le bénéfice dépasse les risques.",
+          "quote_refs": [
+            "NICE-NG25-2022-1.12.8",
+            "NICE-NG25-2022-1.12.10"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "0ee5bb676e4a1ca8bcef30c41cdd8b7c9e2495016352c0c2d7c651ecef3928dd",
+      "review_note": "Validation du 09/12/2026 (menace d'accouchement prématuré et rupture prématurée des membranes, NICE NG25 2022 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-MAP-SIEGE-001",
+      "version": "1.0.0",
+      "title": "Travail prématuré en présentation du siège de 26+0 à 36+6 SA : césarienne à envisager (NICE NG25)",
+      "domain": "obstetrique",
+      "subdomain": "prématurité",
+      "pathology_ids": [
+        "OB-57",
+        "OB-65"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "breech_presentation",
+        "preterm_labour_status"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 52,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "preterm_labour_status",
+            "op": "in",
+            "values": [
+              "suspecte",
+              "diagnostique",
+              "etabli"
+            ]
+          },
+          {
+            "var": "breech_presentation",
+            "op": "is_true"
+          },
+          {
+            "var": "ga_completed_weeks",
+            "op": "between",
+            "min": 26,
+            "max": 36,
+            "unit": "weeks",
+            "anchor": "between 26+0 and 36+6 weeks of pregnancy"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "preterm_labour_status",
+        "breech_presentation",
+        "ga_days"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Présentation du siège et travail prématuré : envisager une césarienne ; expliquer les difficultés propres à la césarienne avant terme (incision utérine verticale plus probable et conséquences pour les grossesses suivantes).",
+        "quote_refs": [
+          "NICE-NG25-2022-1.13.4",
+          "NICE-NG25-2022-1.13.2"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG25-2022-1.13.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-NG25-2022-1.13.2",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Rappel ; la décision de voie d'accouchement reste celle du médecin.",
+      "limitations": "NICE NG25 (2022, naissance prématurée et accouchement prématuré, Royaume-Uni) ; décision du médecin ; aucune source française sur ce thème dans la base. Posologies : seulement celles que la source imprime, citées mot pour mot.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "siège 30 SA",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": "30+0"
+            },
+            {
+              "var": "preterm_labour_status",
+              "value": "etabli"
+            },
+            {
+              "var": "breech_presentation",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "siège 25 SA",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": "25+0"
+            },
+            {
+              "var": "preterm_labour_status",
+              "value": "etabli"
+            },
+            {
+              "var": "breech_presentation",
+              "value": true
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "6408b9355fa527adf4772b55cd4830151f3785d2b78aeedadc2ea627800ab59a",
+      "review_note": "Validation du 09/12/2026 (menace d'accouchement prématuré et rupture prématurée des membranes, NICE NG25 2022 ; points signalés acceptés tels qu'implémentés)"
+    }
+  ]
+}

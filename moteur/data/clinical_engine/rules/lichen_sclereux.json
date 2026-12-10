@@ -1,0 +1,350 @@
+{
+  "_comment": "Règles du lichen scléreux génital (recommandation 2026) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "GY-LS-001",
+      "version": "1.0.0",
+      "title": "Lichen scléreux génital féminin : dermocorticoïdes puissants ou très puissants en pommade et émollients ; pas d'hormones locales ; inhibiteurs de la calcineurine en deuxième intention ; suivi régulier, avis spécialisé si résistance ou lésion précancéreuse (recommandation européenne 2026)",
+      "domain": "gynecologie",
+      "subdomain": "dermatoses vulvaires",
+      "pathology_ids": [
+        "GY-24"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "lichen_sclerosus_genital"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "lichen_sclerosus_genital",
+            "op": "is_true"
+          },
+          {
+            "var": "patient_is_child",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "lichen_sclerosus_genital",
+        "patient_is_child"
+      ],
+      "optional_variables": [
+        "ls_topical_steroid_failure",
+        "ls_introital_stenosis"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Lichen scléreux génital : dermocorticoïdes puissants ou très puissants, en pommade plutôt qu'en crème ; émollients ; éviter irritants et facteurs déclenchants, produits parfumés, à base de plantes, antihistaminiques ou anesthésiques locaux ; gestion de l'incontinence ; pas de testostérone, de progestérone ni d'œstrogènes locaux comme traitement ; aggravation : vérifier l'observance, éliminer allergie de contact, infection, cancer ; suivi tous les 3 à 6 mois puis annuel une fois stable ; troubles mictionnels : avis spécialisé.",
+        "quote_refs": [
+          "LS-GUIDELINE-2026-R009",
+          "LS-GUIDELINE-2026-R001",
+          "LS-GUIDELINE-2026-R014",
+          "LS-GUIDELINE-2026-R006",
+          "LS-GUIDELINE-2026-R002",
+          "LS-GUIDELINE-2026-R003",
+          "LS-GUIDELINE-2026-R004",
+          "LS-GUIDELINE-2026-R029",
+          "LS-GUIDELINE-2026-R030",
+          "LS-GUIDELINE-2026-R031",
+          "LS-GUIDELINE-2026-R005",
+          "LS-GUIDELINE-2026-R074",
+          "LS-GUIDELINE-2026-R077"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "LS-GUIDELINE-2026-R009",
+          "role": "recommandation"
+        },
+        {
+          "ref": "LS-GUIDELINE-2026-R001",
+          "role": "recommandation"
+        },
+        {
+          "ref": "LS-GUIDELINE-2026-R014",
+          "role": "recommandation"
+        },
+        {
+          "ref": "LS-GUIDELINE-2026-R006",
+          "role": "recommandation"
+        },
+        {
+          "ref": "LS-GUIDELINE-2026-R002",
+          "role": "recommandation"
+        },
+        {
+          "ref": "LS-GUIDELINE-2026-R003",
+          "role": "recommandation"
+        },
+        {
+          "ref": "LS-GUIDELINE-2026-R004",
+          "role": "recommandation"
+        },
+        {
+          "ref": "LS-GUIDELINE-2026-R029",
+          "role": "recommandation"
+        },
+        {
+          "ref": "LS-GUIDELINE-2026-R030",
+          "role": "recommandation"
+        },
+        {
+          "ref": "LS-GUIDELINE-2026-R031",
+          "role": "recommandation"
+        },
+        {
+          "ref": "LS-GUIDELINE-2026-R005",
+          "role": "recommandation"
+        },
+        {
+          "ref": "LS-GUIDELINE-2026-R074",
+          "role": "recommandation"
+        },
+        {
+          "ref": "LS-GUIDELINE-2026-R077",
+          "role": "recommandation"
+        },
+        {
+          "ref": "LS-GUIDELINE-2026-R010",
+          "role": "recommandation"
+        },
+        {
+          "ref": "LS-GUIDELINE-2026-R020",
+          "role": "recommandation"
+        },
+        {
+          "ref": "LS-GUIDELINE-2026-R016",
+          "role": "recommandation"
+        },
+        {
+          "ref": "LS-GUIDELINE-2026-R032",
+          "role": "recommandation"
+        },
+        {
+          "ref": "LS-GUIDELINE-2026-R037",
+          "role": "recommandation"
+        },
+        {
+          "ref": "LS-GUIDELINE-2026-R042",
+          "role": "recommandation"
+        },
+        {
+          "ref": "LS-GUIDELINE-2026-R047",
+          "role": "recommandation"
+        },
+        {
+          "ref": "LS-GUIDELINE-2026-R056",
+          "role": "recommandation"
+        },
+        {
+          "ref": "LS-GUIDELINE-2026-R058",
+          "role": "recommandation"
+        },
+        {
+          "ref": "LS-GUIDELINE-2026-R066",
+          "role": "recommandation"
+        },
+        {
+          "ref": "LS-GUIDELINE-2026-R075",
+          "role": "recommandation"
+        },
+        {
+          "ref": "LS-GUIDELINE-2026-R065",
+          "role": "recommandation"
+        },
+        {
+          "ref": "LS-GUIDELINE-2026-R072",
+          "role": "recommandation"
+        },
+        {
+          "ref": "LS-GUIDELINE-2026-R076",
+          "role": "recommandation"
+        },
+        {
+          "ref": "LS-GUIDELINE-2026-R019",
+          "role": "recommandation"
+        },
+        {
+          "ref": "LS-GUIDELINE-2026-R015",
+          "role": "recommandation"
+        },
+        {
+          "ref": "LS-GUIDELINE-2026-R024",
+          "role": "recommandation"
+        },
+        {
+          "ref": "LS-GUIDELINE-2026-R036",
+          "role": "recommandation"
+        },
+        {
+          "ref": "LS-GUIDELINE-2026-R041",
+          "role": "recommandation"
+        },
+        {
+          "ref": "LS-GUIDELINE-2026-R046",
+          "role": "recommandation"
+        },
+        {
+          "ref": "LS-GUIDELINE-2026-R051",
+          "role": "recommandation"
+        },
+        {
+          "ref": "LS-GUIDELINE-2026-R062",
+          "role": "recommandation"
+        },
+        {
+          "ref": "LS-GUIDELINE-2026-R064",
+          "role": "recommandation"
+        },
+        {
+          "ref": "LS-GUIDELINE-2026-R057",
+          "role": "recommandation"
+        },
+        {
+          "ref": "LS-GUIDELINE-2026-R079",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Âge (mineure ou non) saisi par le médecin.",
+      "limitations": "Recommandation européenne 2026 sur le lichen scléreux (S3) ; aucune RPC française dans la base ; aucune dose (puissance des dermocorticoïdes sans posologie dans les énoncés).",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "adulte résistante",
+          "observations": [
+            {
+              "var": "lichen_sclerosus_genital",
+              "value": true
+            },
+            {
+              "var": "patient_is_child",
+              "value": false
+            },
+            {
+              "var": "ls_topical_steroid_failure",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "patient_is_child",
+            "op": "is_true"
+          },
+          "message": "Fille : dermocorticoïdes puissants ou très puissants ; inhibiteurs de la calcineurine en deuxième intention ; pas d'injection intralésionnelle, d'hormones locales, de PRP, d'UV, de photothérapie dynamique, de laser ni de cryothérapie ; chirurgie évitée sauf cas particulier ; suivi par un spécialiste de l'enfant.",
+          "quote_refs": [
+            "LS-GUIDELINE-2026-R010",
+            "LS-GUIDELINE-2026-R020",
+            "LS-GUIDELINE-2026-R016",
+            "LS-GUIDELINE-2026-R032",
+            "LS-GUIDELINE-2026-R037",
+            "LS-GUIDELINE-2026-R042",
+            "LS-GUIDELINE-2026-R047",
+            "LS-GUIDELINE-2026-R056",
+            "LS-GUIDELINE-2026-R058",
+            "LS-GUIDELINE-2026-R066",
+            "LS-GUIDELINE-2026-R075"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "patient_is_child",
+                "op": "is_false"
+              },
+              {
+                "all": [
+                  {
+                    "var": "ls_introital_stenosis",
+                    "op": "known"
+                  },
+                  {
+                    "var": "ls_introital_stenosis",
+                    "op": "is_true"
+                  }
+                ]
+              }
+            ]
+          },
+          "message": "Sténose introïtale persistante malgré le traitement local : chirurgie (libération des adhérences, périnéoplastie, vulvoplastie) avec traitement local avant et après.",
+          "quote_refs": [
+            "LS-GUIDELINE-2026-R065",
+            "LS-GUIDELINE-2026-R072"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "patient_is_child",
+                "op": "is_false"
+              },
+              {
+                "all": [
+                  {
+                    "var": "ls_topical_steroid_failure",
+                    "op": "known"
+                  },
+                  {
+                    "var": "ls_topical_steroid_failure",
+                    "op": "is_true"
+                  }
+                ]
+              }
+            ]
+          },
+          "message": "Résistance aux dermocorticoïdes : suivi spécialisé ; inhibiteurs de la calcineurine (hors AMM), injection intralésionnelle si forme hyperkératosique (néoplasie éliminée) ; options possibles : rétinoïdes locaux, PRP, UV, photothérapie dynamique, laser ; traitement systémique (acitrétine ou méthotrexate, tératogènes) si nécessaire ; pas de cryothérapie.",
+          "quote_refs": [
+            "LS-GUIDELINE-2026-R076",
+            "LS-GUIDELINE-2026-R019",
+            "LS-GUIDELINE-2026-R015",
+            "LS-GUIDELINE-2026-R024",
+            "LS-GUIDELINE-2026-R036",
+            "LS-GUIDELINE-2026-R041",
+            "LS-GUIDELINE-2026-R046",
+            "LS-GUIDELINE-2026-R051",
+            "LS-GUIDELINE-2026-R062",
+            "LS-GUIDELINE-2026-R064",
+            "LS-GUIDELINE-2026-R057",
+            "LS-GUIDELINE-2026-R079"
+          ]
+        },
+        {
+          "when": {
+            "var": "patient_is_child",
+            "op": "is_false"
+          },
+          "message": "Femme adulte : dermocorticoïde puissant ou très puissant en pommade et émollients au long cours ; suivi régulier.",
+          "quote_refs": [
+            "LS-GUIDELINE-2026-R009",
+            "LS-GUIDELINE-2026-R006",
+            "LS-GUIDELINE-2026-R074"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "6ec1201e81a5b04ac9f035c47d74c30fc449dc61f5bb39a3f3688fa10411de7e",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 58 à 60 et leurs posologies)"
+    }
+  ]
+}

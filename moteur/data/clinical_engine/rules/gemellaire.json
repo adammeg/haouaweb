@@ -1,0 +1,1171 @@
+{
+  "_comment": "Règles de la grossesse gémellaire (ISUOG 2025) ; mêmes principes (ancrage, signature).",
+  "rules": [
+    {
+      "rule_id": "OB-GEM-SUIVI-001",
+      "version": "1.0.0",
+      "title": "Grossesse gémellaire : datation et chorionicité avant 13+6 SA ; échographies toutes les 4 semaines si bichoriale, toutes les 2 semaines dès 16 SA si monochoriale ; monoamniotique : centre de référence, césarienne à 32-34 SA (ISUOG 2025)",
+      "domain": "obstetrique",
+      "subdomain": "grossesse gémellaire",
+      "pathology_ids": [
+        "OB-55"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "twin_pregnancy",
+        "twin_chorionicity"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          },
+          {
+            "var": "twin_pregnancy",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "always": true
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "twin_pregnancy"
+      ],
+      "optional_variables": [
+        "twin_chorionicity"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Grossesse gémellaire : datation idéalement avant 13+6 SA sur la plus grande LCC (après 14 SA, périmètre céphalique du plus grand ; FIV : âge embryonnaire et date de transfert) ; étiquetage des jumeaux fiable et documenté ; dépistage de la trisomie 21 au premier trimestre (ADN libre circulant dès 10 SA, sinon test combiné) ; échographie morphologique vers 20 SA (18-22) ; longueur cervicale mesurée à l'échographie morphologique.",
+        "quote_refs": [
+          "ISUOG-TWIN-2025-S01-01",
+          "ISUOG-TWIN-2025-S01-02",
+          "ISUOG-TWIN-2025-S01-03",
+          "ISUOG-TWIN-2025-S01-04",
+          "ISUOG-TWIN-2025-S03-01",
+          "ISUOG-TWIN-2025-S05-01",
+          "ISUOG-TWIN-2025-S05-02",
+          "ISUOG-TWIN-2025-S08-01",
+          "ISUOG-TWIN-2025-S11-02"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ISUOG-TWIN-2025-S01-01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-S01-02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-S01-03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-S01-04",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-S03-01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-S05-01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-S05-02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-S08-01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-S11-02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-S02-01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-S02-02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-S02-03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-S04-01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-S04-02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-S19-01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-S08-02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-S02-04",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-S25-01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-S25-02",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Chorionicité saisie par le médecin.",
+      "limitations": "ISUOG 2025 (rôle de l'échographie dans la grossesse gémellaire) ; décision du médecin ; aucune source française sur ce thème dans la base.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "bichoriale",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "twin_pregnancy",
+              "value": true
+            },
+            {
+              "var": "twin_chorionicity",
+              "value": "bichoriale"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "singleton",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "twin_pregnancy",
+              "value": false
+            }
+          ],
+          "expect": "not_applicable"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "not": {
+              "var": "twin_chorionicity",
+              "op": "known"
+            }
+          },
+          "message": "Chorionicité à déterminer avant 13+6 SA (signe du lambda ou du T, épaisseur de la membrane, nombre de masses placentaires), image conservée ; second avis en centre de référence si elle ne peut être établie.",
+          "quote_refs": [
+            "ISUOG-TWIN-2025-S02-01",
+            "ISUOG-TWIN-2025-S02-02",
+            "ISUOG-TWIN-2025-S02-03"
+          ]
+        },
+        {
+          "when": {
+            "var": "twin_chorionicity",
+            "op": "in",
+            "values": [
+              "bichoriale"
+            ]
+          },
+          "message": "Bichoriale non compliquée : échographie du premier trimestre, échographie morphologique, puis toutes les 4 semaines (plus souvent si complication).",
+          "quote_refs": [
+            "ISUOG-TWIN-2025-S04-01"
+          ]
+        },
+        {
+          "when": {
+            "var": "twin_chorionicity",
+            "op": "in",
+            "values": [
+              "monochoriale_biamniotique"
+            ]
+          },
+          "message": "Monochoriale biamniotique : échographie toutes les 2 semaines à partir de 16 SA pour dépister à temps un syndrome transfuseur-transfusé ; évaluation cardiaque fœtale.",
+          "quote_refs": [
+            "ISUOG-TWIN-2025-S04-02",
+            "ISUOG-TWIN-2025-S19-01",
+            "ISUOG-TWIN-2025-S08-02"
+          ]
+        },
+        {
+          "when": {
+            "var": "twin_chorionicity",
+            "op": "in",
+            "values": [
+              "monochoriale_monoamniotique"
+            ]
+          },
+          "message": "Monochoriale monoamniotique : orientation vers un centre de référence ; enchevêtrement des cordons quasi constant ; césarienne recommandée à 32-34 SA.",
+          "quote_refs": [
+            "ISUOG-TWIN-2025-S02-04",
+            "ISUOG-TWIN-2025-S25-01",
+            "ISUOG-TWIN-2025-S25-02"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "8d7eb41189e9a21846818abbd8d4b583afa6e8519bc4e8ec58f7af4294e378ac",
+      "review_note": "Validation du 09/12/2026 (grossesse gémellaire, ISUOG 2025 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-GEM-COL-001",
+      "version": "1.0.0",
+      "title": "Grossesse gémellaire avant 24 SA : longueur cervicale ≤ 25 mm, progestérone vaginale à envisager ; ≤ 15 mm, cerclage à envisager ; pas de progestérone systématique (ISUOG 2025)",
+      "domain": "obstetrique",
+      "subdomain": "grossesse gémellaire",
+      "pathology_ids": [
+        "OB-55"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "cervical_length_mm"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 45,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          },
+          {
+            "var": "twin_pregnancy",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "cervical_length_mm",
+            "op": "known"
+          },
+          {
+            "var": "ga_weeks",
+            "op": "<",
+            "value": 24,
+            "unit": "weeks",
+            "anchor": "before 24 weeks of gestation"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "twin_pregnancy",
+        "cervical_length_mm",
+        "ga_days"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Grossesse gémellaire : longueur cervicale (de préférence endovaginale) pour le dépistage de l'accouchement prématuré, seuil pragmatique de 25 mm entre 18 et 24 SA ; col dilaté asymptomatique avant 24 SA : stratégie associant cerclage, antibiotiques et tocolytiques à envisager.",
+        "quote_refs": [
+          "ISUOG-TWIN-2025-S11-01",
+          "ISUOG-TWIN-2025-S11-05"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ISUOG-TWIN-2025-S11-01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-S11-05",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-S11-06",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-S11-04",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-S11-03",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": "NICE NG25 (OB-MAP-PREV-001, grossesse unique) : choix progestérone vaginale ou cerclage si antécédent et col ≤ 25 mm ; ISUOG 2025 (jumeaux) : progestérone à envisager si col ≤ 25 mm, cerclage si col ≤ 15 mm.",
+      "interpretation_notes": "La règle NICE OB-MAP-PREV-001 (grossesse unique) peut aussi s'afficher : la recommandation propre aux jumeaux est celle-ci.",
+      "limitations": "ISUOG 2025 (rôle de l'échographie dans la grossesse gémellaire) ; décision du médecin ; aucune source française sur ce thème dans la base.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "col 20 mm à 20 SA",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "twin_pregnancy",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": "20+0"
+            },
+            {
+              "var": "cervical_length_mm",
+              "value": 20
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "25 SA",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "twin_pregnancy",
+              "value": true
+            },
+            {
+              "var": "ga_days",
+              "value": "25+0"
+            },
+            {
+              "var": "cervical_length_mm",
+              "value": 20
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "cervical_length_mm",
+            "op": "<=",
+            "value": 15,
+            "unit": "mm",
+            "anchor": "cervical length is ≤ 15 mm"
+          },
+          "message": "Col ≤ 15 mm avant 24 SA : cerclage à envisager.",
+          "quote_refs": [
+            "ISUOG-TWIN-2025-S11-06"
+          ]
+        },
+        {
+          "when": {
+            "var": "cervical_length_mm",
+            "op": "<=",
+            "value": 25,
+            "unit": "mm",
+            "anchor": "cervical length ≤ 25 mm"
+          },
+          "message": "Col ≤ 25 mm : progestérone vaginale prophylactique à envisager.",
+          "quote_refs": [
+            "ISUOG-TWIN-2025-S11-04"
+          ]
+        },
+        {
+          "when": {
+            "var": "cervical_length_mm",
+            "op": ">",
+            "value": 25,
+            "unit": "mm",
+            "anchor": "cervical length ≤ 25 mm"
+          },
+          "message": "Col > 25 mm : pas de progestérone prophylactique systématique (recommandation de grade A).",
+          "quote_refs": [
+            "ISUOG-TWIN-2025-S11-03"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "64d984597edb6f33dfc0084e50b26faef543bac2ffb5eff3f0baba022b76afd3",
+      "review_note": "Validation du 09/12/2026 (grossesse gémellaire, ISUOG 2025 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-GEM-RCIUS-001",
+      "version": "1.0.0",
+      "title": "RCIU sélectif : discordance de poids ≥ 25 % ou plus petit jumeau < 10e percentile, orientation vers un centre de médecine fœtale ; surveillance selon la chorionicité (ISUOG 2025)",
+      "domain": "obstetrique",
+      "subdomain": "grossesse gémellaire",
+      "pathology_ids": [
+        "OB-55"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "twin_efw_discordance_pct",
+        "twin_smaller_efw_percentile"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 58,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          },
+          {
+            "var": "twin_pregnancy",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "any": [
+          {
+            "var": "twin_efw_discordance_pct",
+            "op": ">=",
+            "value": 25,
+            "unit": "%",
+            "anchor": "intertwin discordance is ≥ 25%"
+          },
+          {
+            "var": "twin_smaller_efw_percentile",
+            "op": "<",
+            "value": 10,
+            "unit": "percentile",
+            "anchor": "EFW of one twin is < 10th centile"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "twin_pregnancy"
+      ],
+      "optional_variables": [
+        "twin_chorionicity",
+        "twin_efw_discordance_pct",
+        "twin_smaller_efw_percentile"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Discordance de poids ≥ 25 % ou poids estimé d'un jumeau < 10e percentile : orientation vers un centre spécialisé de médecine fœtale ; RCIU sélectif défini par un jumeau < 10e percentile avec une discordance ≥ 25 % ; une discordance de 20 % repère déjà un risque accru ; poids estimé à partir de la tête, de l'abdomen et du fémur.",
+        "quote_refs": [
+          "ISUOG-TWIN-2025-S13-02",
+          "ISUOG-TWIN-2025-S12-01",
+          "ISUOG-TWIN-2025-S12-02",
+          "ISUOG-TWIN-2025-S13-01"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ISUOG-TWIN-2025-S13-02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-S12-01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-S12-02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-S13-01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-S15-01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-S16-01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-S14-01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-S16-02",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Chorionicité saisie par le médecin.",
+      "limitations": "ISUOG 2025 (rôle de l'échographie dans la grossesse gémellaire) ; décision du médecin ; aucune source française sur ce thème dans la base.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "discordance 27 %",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "twin_pregnancy",
+              "value": true
+            },
+            {
+              "var": "twin_efw_discordance_pct",
+              "value": 27
+            },
+            {
+              "var": "twin_chorionicity",
+              "value": "bichoriale"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "discordance 10 %, 40e",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "twin_pregnancy",
+              "value": true
+            },
+            {
+              "var": "twin_efw_discordance_pct",
+              "value": 10
+            },
+            {
+              "var": "twin_smaller_efw_percentile",
+              "value": 40
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "twin_chorionicity",
+            "op": "in",
+            "values": [
+              "bichoriale"
+            ]
+          },
+          "message": "Bichoriale : surveillance comme un RCIU en grossesse unique.",
+          "quote_refs": [
+            "ISUOG-TWIN-2025-S15-01"
+          ]
+        },
+        {
+          "when": {
+            "var": "twin_chorionicity",
+            "op": "in",
+            "values": [
+              "monochoriale_biamniotique",
+              "monochoriale_monoamniotique"
+            ]
+          },
+          "message": "Monochoriale : Doppler fœtal au moins hebdomadaire (classification selon le flux diastolique ombilical) ; interruption sélective à discuter si le risque de mort d'un jumeau avant 26 SA est important.",
+          "quote_refs": [
+            "ISUOG-TWIN-2025-S16-01",
+            "ISUOG-TWIN-2025-S14-01",
+            "ISUOG-TWIN-2025-S16-02"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "f4f54dc5162a2e574a9fd15d9e06c9513bd50bffd0f97ca4c5a01867722ae2c2",
+      "review_note": "Validation du 09/12/2026 (grossesse gémellaire, ISUOG 2025 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-GEM-STT-001",
+      "version": "1.0.0",
+      "title": "Syndrome transfuseur-transfusé : laser aux stades II à IV ; stade I : surveillance rapprochée possible si asymptomatique et col > 15 mm ; discordance de liquide sans STT : contrôle hebdomadaire (ISUOG 2025)",
+      "domain": "obstetrique",
+      "subdomain": "grossesse gémellaire",
+      "pathology_ids": [
+        "OB-55"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "ttts_quintero_stage",
+        "mc_af_discordance"
+      ],
+      "kind": "alert",
+      "severity": "high",
+      "priority": 76,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          },
+          {
+            "var": "twin_pregnancy",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "any": [
+          {
+            "var": "ttts_quintero_stage",
+            "op": "known"
+          },
+          {
+            "var": "mc_af_discordance",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "twin_pregnancy"
+      ],
+      "optional_variables": [
+        "ttts_quintero_stage",
+        "mc_af_discordance"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "alert",
+        "message": "Grossesse monochoriale avec syndrome transfuseur-transfusé ou discordance de liquide : prise en charge en centre de médecine fœtale ; stadification de Quintero ; après traitement, échographie hebdomadaire puis tous les 15 jours après résolution.",
+        "quote_refs": [
+          "ISUOG-TWIN-2025-S18-01",
+          "ISUOG-TWIN-2025-S22-01",
+          "ISUOG-TWIN-2025-TABLE1"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ISUOG-TWIN-2025-S18-01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-S22-01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-TABLE1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-S21-01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-S21-03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-S21-02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-S17-01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-S22-02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-S20-01",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Stade saisi par le médecin (tableau 1). Alerte non masquable.",
+      "limitations": "ISUOG 2025 (rôle de l'échographie dans la grossesse gémellaire) ; décision du médecin ; aucune source française sur ce thème dans la base.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "stade II",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "twin_pregnancy",
+              "value": true
+            },
+            {
+              "var": "ttts_quintero_stage",
+              "value": "II"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "ni STT ni discordance",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "twin_pregnancy",
+              "value": true
+            },
+            {
+              "var": "mc_af_discordance",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "ttts_quintero_stage",
+                "op": "known"
+              },
+              {
+                "var": "ttts_quintero_stage",
+                "op": "in",
+                "values": [
+                  "II",
+                  "III",
+                  "IV"
+                ]
+              }
+            ]
+          },
+          "message": "Stades II à IV : traitement par laser (grade A) ; sans laser disponible, amnioréductions répétées acceptables après 26 SA.",
+          "quote_refs": [
+            "ISUOG-TWIN-2025-S21-01",
+            "ISUOG-TWIN-2025-S21-03"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "ttts_quintero_stage",
+                "op": "known"
+              },
+              {
+                "var": "ttts_quintero_stage",
+                "op": "in",
+                "values": [
+                  "I"
+                ]
+              }
+            ]
+          },
+          "message": "Stade I : surveillance rapprochée possible chez une femme asymptomatique dont le col mesure plus de 15 mm.",
+          "quote_refs": [
+            "ISUOG-TWIN-2025-S21-02"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "ttts_quintero_stage",
+                "op": "known"
+              },
+              {
+                "var": "ttts_quintero_stage",
+                "op": "in",
+                "values": [
+                  "V"
+                ]
+              }
+            ]
+          },
+          "message": "Stade V (mort d'un ou des deux jumeaux) : orientation vers un centre de niveau 3 ; après laser, imagerie cérébrale du survivant 4 à 6 semaines plus tard et évaluation neurodéveloppementale à 2 ans.",
+          "quote_refs": [
+            "ISUOG-TWIN-2025-S17-01",
+            "ISUOG-TWIN-2025-S22-02"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "not": {
+                  "var": "ttts_quintero_stage",
+                  "op": "known"
+                }
+              },
+              {
+                "var": "mc_af_discordance",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Discordance de liquide amniotique sans STT : contrôle hebdomadaire pour dépister une évolution vers un STT.",
+          "quote_refs": [
+            "ISUOG-TWIN-2025-S20-01"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "578847551bd10d4d606f0504e72e59f460a25314b518c78c66b018e618350a3b",
+      "review_note": "Validation du 09/12/2026 (grossesse gémellaire, ISUOG 2025 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-GEM-TAPS-001",
+      "version": "1.0.0",
+      "title": "Séquence anémie-polyglobulie (TAPS) suspectée : diagnostic sur le Doppler de l'artère cérébrale moyenne discordant, stadification, prise en charge individualisée (ISUOG 2025)",
+      "domain": "obstetrique",
+      "subdomain": "grossesse gémellaire",
+      "pathology_ids": [
+        "OB-55"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "taps_suspected"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 60,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          },
+          {
+            "var": "twin_pregnancy",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "taps_suspected",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "twin_pregnancy",
+        "taps_suspected"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "TAPS : diagnostic anténatal sur des anomalies discordantes du Doppler de l'artère cérébrale moyenne (pic systolique exprimé en multiples de la médiane, tableau 2 de stadification) ; données limitées : options individualisées et discutées avec les parents, en centre de médecine fœtale.",
+        "quote_refs": [
+          "ISUOG-TWIN-2025-S23-01",
+          "ISUOG-TWIN-2025-S23-02",
+          "ISUOG-TWIN-2025-TABLE2"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ISUOG-TWIN-2025-S23-01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-S23-02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-TABLE2",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Les seuils du tableau 2 (MoM) sont affichés par la citation, pas évalués par le moteur.",
+      "limitations": "ISUOG 2025 (rôle de l'échographie dans la grossesse gémellaire) ; décision du médecin ; aucune source française sur ce thème dans la base.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "TAPS",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "twin_pregnancy",
+              "value": true
+            },
+            {
+              "var": "taps_suspected",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas de TAPS",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "twin_pregnancy",
+              "value": true
+            },
+            {
+              "var": "taps_suspected",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "8568b1af7fd21a692d32aab09806b87c56be1718c5bc8a4ef53b9f7a0c797fcb",
+      "review_note": "Validation du 09/12/2026 (grossesse gémellaire, ISUOG 2025 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-GEM-DISC-001",
+      "version": "1.0.0",
+      "title": "Grossesse gémellaire discordante : anomalie fœtale (centre régional de médecine fœtale) ; discordance de LCC ≥ 10 % ou de clarté nucale ≥ 20 % (avis d'expert en médecine fœtale) (ISUOG 2025)",
+      "domain": "obstetrique",
+      "subdomain": "grossesse gémellaire",
+      "pathology_ids": [
+        "OB-55"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "twin_discordant_anomaly",
+        "twin_crl_discordance_pct",
+        "twin_nt_discordance_pct"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 50,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          },
+          {
+            "var": "twin_pregnancy",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "any": [
+          {
+            "var": "twin_discordant_anomaly",
+            "op": "is_true"
+          },
+          {
+            "var": "twin_crl_discordance_pct",
+            "op": ">=",
+            "value": 10,
+            "unit": "%",
+            "anchor": "CRL discordance ≥ 10%"
+          },
+          {
+            "var": "twin_nt_discordance_pct",
+            "op": ">=",
+            "value": 20,
+            "unit": "%",
+            "anchor": "NT discordance ≥ 20%"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "twin_pregnancy"
+      ],
+      "optional_variables": [
+        "twin_discordant_anomaly",
+        "twin_crl_discordance_pct",
+        "twin_nt_discordance_pct"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Discordance entre jumeaux : avis d'un expert en médecine fœtale.",
+        "quote_refs": [
+          "ISUOG-TWIN-2025-S07-01",
+          "ISUOG-TWIN-2025-S09-01"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ISUOG-TWIN-2025-S07-01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-S09-01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-S06-01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-S06-02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-S10-01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ISUOG-TWIN-2025-S10-03",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Rappel d'orientation.",
+      "limitations": "ISUOG 2025 (rôle de l'échographie dans la grossesse gémellaire) ; décision du médecin ; aucune source française sur ce thème dans la base.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "LCC 12 %",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "twin_pregnancy",
+              "value": true
+            },
+            {
+              "var": "twin_crl_discordance_pct",
+              "value": 12
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "sans discordance",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "twin_pregnancy",
+              "value": true
+            },
+            {
+              "var": "twin_discordant_anomaly",
+              "value": false
+            },
+            {
+              "var": "twin_crl_discordance_pct",
+              "value": 4
+            },
+            {
+              "var": "twin_nt_discordance_pct",
+              "value": 5
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "twin_discordant_anomaly",
+            "op": "is_true"
+          },
+          "message": "Anomalie discordante : orientation vers un centre régional de médecine fœtale ; bichoriale : choriocentèse préférée à l'amniocentèse ; monochoriale biamniotique : double amniocentèse à discuter ; fœticide sélectif selon la chorionicité (chlorure de potassium ou lidocaïne intracardiaque si bichoriale, occlusion du cordon ou ablation si monochoriale).",
+          "quote_refs": [
+            "ISUOG-TWIN-2025-S09-01",
+            "ISUOG-TWIN-2025-S06-01",
+            "ISUOG-TWIN-2025-S06-02",
+            "ISUOG-TWIN-2025-S10-01",
+            "ISUOG-TWIN-2025-S10-03"
+          ]
+        },
+        {
+          "when": {
+            "any": [
+              {
+                "var": "twin_crl_discordance_pct",
+                "op": ">=",
+                "value": 10,
+                "unit": "%",
+                "anchor": "CRL discordance ≥ 10%"
+              },
+              {
+                "var": "twin_nt_discordance_pct",
+                "op": ">=",
+                "value": 20,
+                "unit": "%",
+                "anchor": "NT discordance ≥ 20%"
+              }
+            ]
+          },
+          "message": "Discordance de LCC ≥ 10 % ou de clarté nucale ≥ 20 % : prise en charge discutée avec un expert en médecine fœtale.",
+          "quote_refs": [
+            "ISUOG-TWIN-2025-S07-01"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "cd3659896e22533cad0074e669bd407ada5f49d5dcb1eb94c17be8a0d25e404d",
+      "review_note": "Validation du 09/12/2026 (grossesse gémellaire, ISUOG 2025 ; points signalés acceptés tels qu'implémentés)"
+    }
+  ]
+}

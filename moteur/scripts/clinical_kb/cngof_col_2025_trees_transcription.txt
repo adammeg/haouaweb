@@ -1,0 +1,275 @@
+# Transcription des 17 arbres décisionnels du CFE CNGOF 2025 « Conduite à tenir devant une femme ayant une cytologie
+# cervico-utérine anormale » (GOFS 2025;53:54-75, pages 6 à 22 du PDF ; figures en image).
+# Lecture visuelle des pages rendues à 3600 px de large (19/11/2026). Le texte de chaque boîte est contrôlé par l'OCR
+# Windows (fr-FR), lecteur indépendant (build_cngof_col_trees_2025.py).
+# Notation : indentation de 2 espaces par niveau ;
+#   > boîte (étape)    ? condition (losange)    [M12] repère temporel imprimé en marge (libellé recopié)
+#   >> option (flèche en pointillés dans la figure)   => renvoi vers une étape déjà décrite plus haut (même texte)
+#   ~ note imprimée sous la figure (telle quelle)
+# Le texte est recopié tel qu'imprimé (retours à la ligne des boîtes remplacés par des espaces ; exposants écrits à plat).
+
+TREE 1 | p. 6
+> Cytologie ASC-US initiale avant 30 ans
+  > Test HPV
+    ? Négatif
+      > Test HPV à 5 ans [M60]
+    ? Positif
+      > Colposcopie, avec biopsie si anomalie
+        > Voir Arbre 2 pour la CAT dans cette situation
+
+TREE 2 | p. 7
+> Cytologie ASC-US reflexe sur test HPV+ après 30 ans
+  > Colposcopie, avec biopsie si anomalie
+    ? Colposcopie normale et jonction vue*
+      > Test HPV à 1 an [M12]
+        ? HPV négatif
+          > Test HPV à 5 ans [M72]
+        ? HPV positif
+          > Colposcopie, avec biopsie si anomalie
+    ? Lésion histologique
+      > Conduite à tenir selon recommandations (Arbres 14 à 17)
+~ * Si la jonction n’est pas vue (ZT3), un contrôle colposcopique après préparation et/ou un curetage de l’endocol doivent être proposés (en dehors de la grossesse).
+~ Une conisation diagnostique de première intention n’est pas recommandée.
+
+TREE 3 | p. 8
+> Cytologie LSIL initiale avant 30 ans
+  > Colposcopie, avec biopsie si anomalie
+    ? Colposcopie normale et jonction vue*
+      > Cytologie si < 30 ans Test HPV si ≥ 30 ans à 1 an [M12]
+        ? HPV négatif
+          > Test HPV à 5 ans [M72]
+        ? Cytologie normale
+          > Cytologie si < 30 ans Test HPV si ≥ 30 ans à 1 an [M24]
+        ? HPV positif ou cytologie anormale
+          > Colposcopie, avec biopsie si anomalie
+    ? Lésion histologique
+      > Conduite à tenir selon recommandations (Arbres 14 à 17)
+  >> Option
+    > Double immunomarquage p16INK4A/Ki67 réflexe
+      ? Positif
+        => Colposcopie, avec biopsie si anomalie
+      ? Négatif
+        => Cytologie si < 30 ans Test HPV si ≥ 30 ans à 1 an [M12]
+~ * Si la jonction n’est pas vue (ZT3), un contrôle colposcopique après préparation et/ou un curetage de l’endocol doivent être proposés (en dehors de la grossesse).
+~ Une conisation diagnostique de première intention n’est pas recommandée.
+
+TREE 4 | p. 9
+> Cytologie LSIL reflexe sur test HPV+ après 30 ans
+  > Colposcopie, avec biopsie si anomalie
+    ? Colposcopie normale et jonction vue*
+      > Test HPV à 1 an [M12]
+        ? HPV négatif
+          > Test HPV à 5 ans [M72]
+        ? HPV positif
+          > Colposcopie, avec biopsie si anomalie
+    ? Lésion histologique
+      > Conduite à tenir selon recommandations (Arbres 14 à 17)
+~ * Si la jonction n’est pas vue (ZT3), un contrôle colposcopique après préparation et/ou un curetage de l’endocol doivent être proposés (en dehors de la grossesse).
+~ Une conisation diagnostique de première intention n’est pas recommandée.
+
+TREE 5 | p. 10
+> Cytologie ASC-H initiale avant 30 ans
+  ! Conisation diagnostique non recommandée en 1ère intention
+  > Colposcopie, avec biopsie si anomalie
+    ? Colposcopie normale et jonction vue*
+      > Cytologie si < 30 ans Test HPV si ≥ 30 ans à 1 an [M12]
+        ? HPV négatif
+          > Test HPV à 3 ans [M48]
+        ? Cytologie normale
+          > Cytologie si < 30 ans Test HPV si ≥ 30 ans à 1 an [M24]
+        ? HPV positif ou cytologie anormale
+          > Colposcopie, avec biopsie si anomalie
+    ? Lésion histologique
+      > Conduite à tenir selon recommandations (Arbres 14 à 17)
+    ? Colposcopie avec jonction non vue*
+      > Voir Arbre 7 pour la conduite à tenir
+~ * L’exploration du vagin doit être systématiquement réalisée, quel que soit le résultat de la colposcopie.
+
+TREE 6 | p. 11
+> Cytologie ASC-H reflexe sur test HPV+ après 30 ans
+  ! Conisation diagnostique non recommandée en 1ère intention
+  > Colposcopie, avec biopsie si anomalie
+    ? Colposcopie normale et jonction vue*
+      > Test HPV à 1 an [M12]
+        ? HPV négatif
+          > Test HPV à 3 ans [M48]
+        ? HPV positif
+          > Colposcopie, avec biopsie si anomalie
+    ? Lésion histologique
+      > Conduite à tenir selon recommandations (Arbres 14 à 17)
+    ? Colposcopie avec jonction non vue*
+      > Voir Arbre 7 pour la conduite à tenir
+~ * L’exploration du vagin doit être systématiquement réalisée, quel que soit le résultat de la colposcopie.
+
+TREE 7 | p. 12
+> Cytologie ASC-H initiale ou reflexe sur test HPV+
+  ! Conisation diagnostique non recommandée en 1ère intention
+  > Colposcopie, avec biopsie si anomalie
+    ? Colposcopie normale et jonction vue *
+      > Voir Arbres 5 et 6 pour la conduite à tenir
+    ? Lésion histologique
+      > Conduite à tenir selon recommandations (Arbres 14 à 17)
+    ? Colposcopie avec jonction non vue*
+      > Colposcopie +/- curetage endocervical
+        ? Résultats normaux
+          > Test HPV à 6 mois [M6]
+            ? Négatif
+              > Test HPV à 3 ans [M42]
+            ? Positif
+              > Cytologie et colposcopie **
+        ? Au moins un résultat anormal
+          > Conduite à tenir selon recommandations (Arbres 14 à 17)
+~ * L’exploration du vagin doit être systématiquement réalisée, quel que soit le résultat de la colposcopie.
+~ ** En cas de persistance d’anomalie cytologique et de colposcopie non satisfaisante, la conisation diagnostique peut être proposée.
+
+TREE 8 | p. 13
+> Cytologie AGC initiale avant 30 ans
+  > Test HPV
+    ? Négatif
+      > Cytologie si < 30 ans Test HPV si ≥ 30 ans à 3 ans [M36]
+    ? Positif
+      > Colposcopie et curetage endocervical
+        ? Résultats normaux
+          > Test HPV à 1 ans [M12]
+        ? Au moins un résultat anormal
+          > Conduite à tenir selon recommandations (Arbres 14 à 17)
+
+TREE 9 | p. 14
+> Cytologie AGC reflexe sur test HPV+ après 30 ans
+  > Colposcopie et curetage endocervical
+    ? Résultats normaux
+      > Test HPV à 1 an [M12]
+        ? HPV négatif
+          > Test HPV à 3 ans [M48]
+        ? HPV positif
+          > Colposcopie +/- curetage endocervical
+    ? Au moins un résultat anormal
+      > Conduite à tenir selon recommandations (Arbres 14 à 17)
+  ? Si > 45 ans
+    > Exploration endo-utérine *
+~ * Échographie pelvienne et biopsie endométriale
+
+TREE 10 | p. 15
+> Cytologie HSIL initiale ou reflexe sur test HPV+
+  > Colposcopie
+    ? Colposcopie avec jonction vue*
+      > Biopsie si anomalie
+        > Conduite à tenir adaptée
+    ? Colposcopie avec jonction non vue*
+      > Colposcopie de contrôle et examen du vagin
+        ? Jonction non vue et examen vaginal normal
+          > Conisation diagnostique
+        ? Autres situations
+          > Conduite à tenir adaptée
+~ * L’exploration du vagin doit être systématiquement réalisée, quel que soit le résultat de la colposcopie.
+
+TREE 11 | p. 16
+> Cytologie ASC-US ou LSIL initiale en cours de grossesse avant 30 ans
+  > Cytologie si < 30 ans Test HPV si ≥ 30 ans 3 à 6 mois après l’accouchement [Post-partum ≈ M12]
+    ? HPV négatif
+      > Test HPV à 5 ans [M72]
+    ? Cytologie normale
+      > Cytologie si < 30 ans Test HPV si ≥ 30 ans à 1 an [M24]
+    ? HPV positif ou cytologie anormale
+      > Colposcopie, avec biopsie si anomalie
+
+TREE 12 | p. 17
+> Cytologie ASC-US ou LSIL reflexe sur test HPV+ en cours de grossesse après 30 ans
+  > Test HPV 3 à 6 mois après l’accouchement [Post-partum ≈ M12]
+    ? Négatif
+      > Test HPV à 5 ans [M72]
+    ? Positif
+      > Colposcopie, avec biopsie si anomalie
+
+TREE 13 | p. 18
+> Cytologie ASC-H, AGC ou HSIL initale ou reflexe sur test HPV+ en cours de grossesse
+  > Colposcopie
+    ? Colposcopie normale, jonction vue ou non
+      > Colposcopie 3 mois plus tard
+        ? Pas de suspicion d’invasion
+          > Colposcopie 3 mois après l’accouchement
+        ? Suspicion d’invasion *
+          > RCP ** ou avis d’expert
+    ? Colposcopie avec anomalie
+      > Biopsie
+        ? Lésion histologique
+          => Colposcopie 3 mois plus tard
+        ? Carcinome invasif
+          => RCP ** ou avis d’expert
+~ * Il est recommandé de réaliser une nouvelle biopsie en cas de suspicion d’invasion.
+~ ** Réunion de concertation pluridisciplinaire
+
+TREE 14 | p. 19
+> Cytologie ASC-US ou LSIL initiale ou reflexe sur test HPV+
+  > Lésion histologique malpighienne intra-épithéliale de bas grade
+    ! Un traitement ne sera discuté qu’en cas de persistance d’une lésion histologique de bas grade supérieure à 24 mois ***
+    > Cytologie si < 30 ans Test HPV si ≥ 30 ans à 1 an [M12]
+      ? HPV négatif
+        > Test HPV à 5 ans [M72]
+      ? Cytologie normale
+        > Cytologie si < 30 ans Test HPV si ≥ 30 ans à 1 an [M24]
+      ? HPV positif ou cytologie anormale
+        > Colposcopie, avec biopsie si anomalie
+          ? ≤ bas grade*
+            => Cytologie si < 30 ans Test HPV si ≥ 30 ans à 1 an [M24]
+          ? HSIL histo ou discordance **
+            > Conduite à tenir selon la lésion diagnostiquée
+~ * Colposcopie normale avec jonction vue ou lésion histologique malpighienne intra-épithéliale de bas grade
+~ ** HSIL : lésion histologique malpighienne intra-épithéliale de haut grade - Discordance : cytologie de haut grade et biopsie de bas grade (voir arbre 15)
+~ *** Une méthode de destruction sera proposée de façon préférentielle en raison de l’absence de conséquences obstétricales significatives. La conisation n’est pas systématique, il est possible de continuer la surveillance.
+
+TREE 15 | p. 20
+> Cytologie ASC-H, AGC ou HSIL initiale ou reflexe sur test HPV+
+  > Lésion histologique malpighienne intra-épithéliale ≤ bas grade et colposcopie avec jonction vue
+    > Cytologie et colposcopie et examen du vagin à 6 mois [M6]
+      ? Résultats normaux ou concordants
+        > Cytologie si < 30 ans Test HPV si ≥ 30 ans à 1 an [M18]
+      ? Lésion vaginale
+        > Traitement de la lésion vaginale
+      ? Discordance cyto / histo persistante après relecture
+        > Exérèse de la lésion cervicale **
+  > Lésion histologique malpighienne intra-épithéliale ≤ bas grade et colposcopie avec jonction non vue
+    > Colposcopie +/- curetage endocervical
+      ? ≤ bas grade *
+        => Cytologie et colposcopie et examen du vagin à 6 mois [M6]
+      ? Au moins un résultat > bas grade
+        > Exérèse de la lésion cervicale **
+~ * Colposcopie normale avec jonction vue ou lésion histologique malpighienne intra-épithéliale de bas grade.
+~ ** Electrorésection à l’anse diathermique sous colposcopie.
+
+TREE 16 | p. 21
+> Lésion histologique malpighienne intra-épithéliale de haut grade
+  ! Hystérectomie non recommandée en 1ère intention
+  ? Colposcopie avec jonction vue
+    > Electrorésection à l’anse diathermique sous colposcopie (adaptée à la zone jonctionnelle)
+      ? Marges saines ou non saines Absence d’invasion
+        > Test HPV à 6 mois [M6]
+      ? Invasion
+        > RCP **
+    >> OPTION *
+  ? Colposcopie avec jonction non vue
+    => Electrorésection à l’anse diathermique sous colposcopie (adaptée à la zone jonctionnelle)
+~ * Option : si la lésion présente un aspect colposcopique sans aucun signe d’invasion, est peu étendue et si la jonction pavimento-cylindrique est vue, une destruction ou une abstention-surveillance peut être proposée chez une patiente âgée de moins de 30 ans, consentante et acceptant le principe d’une surveillance régulière (par cytologie et colposcopie +/- biopsie tous les 6 mois pendant 2 ans maximum).
+~ ** Réunion de concertation pluridisciplinaire
+
+TREE 17 | p. 22
+> Adénocarcinome in situ (AIS)
+  > Diagnostic AIS pré-opératoire sur cytologie ou biopsie
+    > Electrorésection à l’anse diathermique sous colposcopie Curetage endocervical
+      > Diagnostic AIS histologique confirmé
+        ? Marges saines *
+          > Hystérectomie totale
+          >> Si la patiente, informée des risques de récidive : • A un projet parental • Souhaite privilégier un traitement conservateur • Accepte le principe d’une surveillance régulière
+            > Test HPV à 6 mois [M6]
+        ? Marges non saines et / ou curetage positif
+          > Electrorésection à l’anse diathermique sous colposcopie Curetage endocervical **
+            ? Marges saines et curetage négatif
+              => Hystérectomie totale
+              >> => Si la patiente, informée des risques de récidive : • A un projet parental • Souhaite privilégier un traitement conservateur • Accepte le principe d’une surveillance régulière
+            ? Marges non saines et / ou curetage positif
+              > RCP ***
+  > Diagnostic post-opératoire sur pièce d’exérèse réalisée pour une autre indication
+    => Diagnostic AIS histologique confirmé
+~ * Marge saine = absence de lésion au contact des berges (latérales, endo et exocervicales). Il n’existe pas de définition précisant la distance minimale de la lésion par rapport aux berges.
+~ ** 2ème exérèse afin d’éliminer une éventuelle lésion invasive résiduelle.
+~ *** Réunion de concertation pluridisciplinaire

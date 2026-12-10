@@ -1,0 +1,201 @@
+{
+  "_comment": "Règles des nausées et vomissements de la grossesse (ACOG PB 189) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "OB-NVG-001",
+      "version": "1.0.0",
+      "title": "Nausées et vomissements de la grossesse : traitement précoce, pyridoxine seule ou associée à la doxylamine en première ligne ; hyperemesis : réhydratation IV avec thiamine avant le glucose, nutrition entérale si échec (ACOG PB 189)",
+      "domain": "obstetrique",
+      "subdomain": "nausées et vomissements",
+      "pathology_ids": [
+        "OB-18"
+      ],
+      "trigger": "suivi de grossesse",
+      "trigger_variables": [
+        "nausea_vomiting_pregnancy",
+        "hyperemesis"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "any": [
+          {
+            "var": "hyperemesis",
+            "op": "is_true"
+          },
+          {
+            "all": [
+              {
+                "var": "nausea_vomiting_pregnancy",
+                "op": "known"
+              },
+              {
+                "var": "nausea_vomiting_pregnancy",
+                "op": "is_true"
+              }
+            ]
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant"
+      ],
+      "optional_variables": [
+        "hyperemesis",
+        "cannot_tolerate_oral_or_dehydrated"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Nausées et vomissements de la grossesse : traitement précoce pour prévenir l'évolution vers l'hyperemesis ; pyridoxine (vitamine B6) seule ou associée à la doxylamine en première ligne ; gingembre possible ; vitamines prénatales le mois précédant la conception ; anomalies thyroïdiennes liées à une thyrotoxicose gestationnelle ou à l'hyperemesis : traitement symptomatique, pas d'antithyroïdien.",
+        "quote_refs": [
+          "ACOG-PB-189-2018-R06",
+          "ACOG-PB-189-2018-R01",
+          "ACOG-PB-189-2018-R04",
+          "ACOG-PB-189-2018-R02",
+          "ACOG-PB-189-2018-R03"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ACOG-PB-189-2018-R06",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-PB-189-2018-R01",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-PB-189-2018-R04",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-PB-189-2018-R02",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-PB-189-2018-R03",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-PB-189-2018-R07",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-PB-189-2018-R08",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-PB-189-2018-R09",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ACOG-PB-189-2018-R05",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "La source ne donne aucune dose (pyridoxine, doxylamine, méthylprednisolone) ; le bilan thyroïdien relève de la règle OB-THY-HEG-001.",
+      "limitations": "ACOG PB 189 (2018) ; aucune RPC française sur ce thème dans la base ; décision du médecin.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "hyperemesis",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "hyperemesis",
+              "value": true
+            },
+            {
+              "var": "cannot_tolerate_oral_or_dehydrated",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "aucun",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "nausea_vomiting_pregnancy",
+              "value": false
+            },
+            {
+              "var": "hyperemesis",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "hyperemesis",
+                "op": "is_true"
+              },
+              {
+                "var": "cannot_tolerate_oral_or_dehydrated",
+                "op": "is_true"
+              }
+            ]
+          },
+          "message": "Hyperemesis avec intolérance orale prolongée ou déshydratation : réhydratation intraveineuse, correction de la cétose et des carences ; thiamine avant toute perfusion de glucose (encéphalopathie de Wernicke) ; nutrition entérale (sonde naso-gastrique ou naso-duodénale) si échec du traitement et perte de poids ; pas de cathéter central périphérique en routine ; méthylprednisolone en dernier recours.",
+          "quote_refs": [
+            "ACOG-PB-189-2018-R07",
+            "ACOG-PB-189-2018-R08",
+            "ACOG-PB-189-2018-R09",
+            "ACOG-PB-189-2018-R05"
+          ]
+        },
+        {
+          "when": {
+            "any": [
+              {
+                "var": "hyperemesis",
+                "op": "is_false"
+              },
+              {
+                "var": "cannot_tolerate_oral_or_dehydrated",
+                "op": "is_false"
+              }
+            ]
+          },
+          "message": "Forme sans déshydratation : traitement par voie orale (pyridoxine seule ou avec doxylamine).",
+          "quote_refs": [
+            "ACOG-PB-189-2018-R01",
+            "ACOG-PB-189-2018-R06"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "b15618c0c2a07a7b2f5ef7103bc09710c6d583d1615053140f1286e1d841a97e",
+      "review_note": "Validé en conversation le 09/12/2026 (« Oui, je valide », lots 35 à 38)"
+    }
+  ]
+}

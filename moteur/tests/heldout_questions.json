@@ -1,0 +1,592 @@
+[
+ {
+  "type": "sources",
+  "q": "Quelle société savante faut-il pour la cholestase intrahépatique ?",
+  "expect": {
+   "status": "ok",
+   "first_id": "OB-32",
+   "contains": [
+    "EASL · CNGOF · AFEF"
+   ]
+  }
+ },
+ {
+  "type": "sources",
+  "q": "Protocole pour l'hyperémèse gravidique : quelle société ?",
+  "expect": {
+   "status": "ok",
+   "first_id": "OB-18",
+   "contains": [
+    "CNGOF · RCOG"
+   ]
+  }
+ },
+ {
+  "type": "sources",
+  "q": "Qui fait référence pour les cancers de la vulve ?",
+  "expect": {
+   "status": "ok",
+   "first_id": "ON-08",
+   "contains": [
+    "ESGO · ESTRO · SIOPe"
+   ]
+  }
+ },
+ {
+  "type": "sources",
+  "q": "Sociétés pour la drépanocytose",
+  "expect": {
+   "status": "ok",
+   "first_id": "OB-29",
+   "contains": [
+    "SFH · RCOG · TIF"
+   ]
+  }
+ },
+ {
+  "type": "sources",
+  "q": "Quelle société pour la torsion d'annexe ?",
+  "expect": {
+   "status": "ok",
+   "first_id": "GY-19",
+   "contains": [
+    "IOTA · ACRad · ESGO · ISUOG · CNGOF"
+   ]
+  }
+ },
+ {
+  "type": "sources",
+  "q": "Source de référence pour les anomalies müllériennes",
+  "expect": {
+   "status": "ok",
+   "first_id": "GY-10",
+   "contains": [
+    "ESHRE · ESGE · ASRM"
+   ]
+  }
+ },
+ {
+  "type": "sources",
+  "q": "Quelles sociétés pour la ventouse et les forceps ?",
+  "expect": {
+   "status": "ok",
+   "first_id": "OB-67",
+   "contains": [
+    "CNGOF · RCOG"
+   ]
+  }
+ },
+ {
+  "type": "sources",
+  "q": "Sociétés pour l'hystérectomie",
+  "expect": {
+   "status": "ok",
+   "first_id": "GY-15",
+   "contains": [
+    "CNGOF · ESGE · ACOG"
+   ]
+  }
+ },
+ {
+  "type": "sources",
+  "q": "Sources pour le VIH pendant la grossesse",
+  "expect": {
+   "status": "ok",
+   "first_id": "OB-45",
+   "contains": [
+    "ANRS-MIE · EACS · BHIVA"
+   ]
+  }
+ },
+ {
+  "type": "sources",
+  "q": "Quelle société pour le don d'ovocytes ?",
+  "expect": {
+   "status": "ok",
+   "first_id": "PM-15",
+   "contains": [
+    "ABM · ESHRE · FFC"
+   ]
+  }
+ },
+ {
+  "type": "sources",
+  "q": "Sociétés pour les échecs d'implantation",
+  "expect": {
+   "status": "ok",
+   "first_id": "PM-10",
+   "contains": [
+    "ESHRE"
+   ]
+  }
+ },
+ {
+  "type": "sources",
+  "q": "Sources pour la santé mentale périnatale",
+  "expect": {
+   "status": "ok",
+   "first_id": "OB-37",
+   "contains": [
+    "HAS · SMF · CNGOF"
+   ]
+  }
+ },
+ {
+  "type": "sources",
+  "q": "Quelle société pour les troubles sexuels féminins ?",
+  "expect": {
+   "status": "ok",
+   "first_id": "GY-30",
+   "contains": [
+    "ISSWSH · ESSM · SFSC"
+   ]
+  }
+ },
+ {
+  "type": "sources",
+  "q": "Sources pour la chirurgie bariatrique",
+  "expect": {
+   "status": "ok",
+   "first_id": "OB-36",
+   "contains": [
+    "HAS · CNGOF"
+   ]
+  }
+ },
+ {
+  "type": "sources",
+  "q": "Sociétés pour le syndrome de Turner",
+  "expect": {
+   "status": "ok",
+   "first_id": "GY-08",
+   "contains": [
+    "ESE · SFEDP · ESPE"
+   ]
+  }
+ },
+ {
+  "type": "sources",
+  "q": "Sociétés pour la tuberculose pendant la grossesse",
+  "expect": {
+   "status": "ok",
+   "first_id": "OB-34",
+   "contains": [
+    "GINA · SPLF"
+   ]
+  }
+ },
+ {
+  "type": "sources",
+  "q": "Quelle société pour les kystes ovariens ?",
+  "expect": {
+   "status": "ok",
+   "first_id": "GY-19",
+   "contains": [
+    "IOTA · ACRad · ESGO · ISUOG · CNGOF"
+   ]
+  }
+ },
+ {
+  "type": "sources",
+  "q": "Quelle société pour les kystes de l'ovaire ?",
+  "expect": {
+   "status": "ok",
+   "first_id": "GY-19",
+   "contains": [
+    "IOTA · ACRad · ESGO · ISUOG · CNGOF"
+   ]
+  }
+ },
+ {
+  "type": "sources",
+  "q": "Sources pour la pré-éclampsie",
+  "expect": {
+   "status": "ok",
+   "first_id": "OB-20",
+   "contains": [
+    "ISSHP · CNGOF · SFAR · FIGO"
+   ]
+  }
+ },
+ {
+  "type": "sources",
+  "q": "Sources pour le cancer de l'ovaire",
+  "expect": {
+   "status": "ok",
+   "first_id": "ON-06",
+   "contains": [
+    "ESGO · ESMO · ESP · FIGO"
+   ]
+  }
+ },
+ {
+  "type": "sources",
+  "q": "Quelles sont les sources pour la grossesse prolongée ?",
+  "expect": {
+   "status": "ok",
+   "first_id": "OB-54",
+   "contains": [
+    "CNGOF · HAS"
+   ]
+  }
+ },
+ {
+  "type": "sources",
+  "q": "Sources pour le lupus et le SAPL",
+  "expect": {
+   "status": "ok",
+   "first_id": "OB-27",
+   "contains": [
+    "EULAR · ACRheum · SNFMI"
+   ]
+  }
+ },
+ {
+  "type": "sources",
+  "q": "Sociétés pour l'obésité",
+  "expect": {
+   "status": "ok",
+   "first_id": "OB-36",
+   "contains": [
+    "HAS · CNGOF"
+   ]
+  }
+ },
+ {
+  "type": "sources",
+  "q": "Quelle société pour la vasectomie ?",
+  "expect": {
+   "status": "ok",
+   "first_id": "GY-28",
+   "contains": [
+    "HAS · CNGOF · AFU"
+   ]
+  }
+ },
+ {
+  "type": "sources",
+  "q": "Quelle société pour l'allo-immunisation rhésus ?",
+  "expect": {
+   "status": "ok",
+   "first_id": "OB-56",
+   "contains": [
+    "CNGOF · RCOG"
+   ]
+  }
+ },
+ {
+  "type": "sources",
+  "q": "Sources pour le placenta accreta",
+  "expect": {
+   "status": "ok",
+   "first_id": "OB-50",
+   "contains": [
+    "CNGOF · FIGO · ACOG · SMFM"
+   ]
+  }
+ },
+ {
+  "type": "sources",
+  "q": "Quelle société pour l'accouchement du siège ?",
+  "expect": {
+   "status": "ok",
+   "first_id": "OB-65",
+   "contains": [
+    "CNGOF · RCOG"
+   ]
+  }
+ },
+ {
+  "type": "sources",
+  "q": "Sources pour la toxoplasmose",
+  "expect": {
+   "status": "ok",
+   "first_id": "OB-41",
+   "contains": [
+    "CNR · HAS · CNGOF"
+   ]
+  }
+ },
+ {
+  "type": "sources",
+  "q": "Quelle société pour la lactation et le sein douloureux ?",
+  "expect": {
+   "status": "ok",
+   "first_id": "ON-12",
+   "contains": [
+    "SFSPM · CNGOF"
+   ]
+  }
+ },
+ {
+  "type": "documents",
+  "q": "Documents de référence pour le placenta praevia",
+  "expect": {
+   "status": "ok",
+   "first_id": "OB-50",
+   "contains": [
+    "FIGO – Guidelines on placenta accreta spectrum disorders (3 parties, 2018)"
+   ]
+  }
+ },
+ {
+  "type": "documents",
+  "q": "Documents de référence pour la contraception d'urgence",
+  "expect": {
+   "status": "ok",
+   "first_id": "GY-27",
+   "contains": [
+    "HAS – Contraception d'urgence"
+   ]
+  }
+ },
+ {
+  "type": "documents",
+  "q": "Quelles références pour la mort fœtale ?",
+  "expect": {
+   "status": "ok",
+   "first_id": "OB-83",
+   "contains": [
+    "CNGOF – RPC Mort fœtale in utero (2010)"
+   ]
+  }
+ },
+ {
+  "type": "priority",
+  "q": "Priorité du syndrome prémenstruel",
+  "expect": {
+   "status": "ok",
+   "first_id": "GY-03",
+   "contains": [
+    "Priorité : P2"
+   ]
+  }
+ },
+ {
+  "type": "priority",
+  "q": "Quelle est la priorité de l'IVG ?",
+  "expect": {
+   "status": "ok",
+   "first_id": "GY-29",
+   "contains": [
+    "Priorité : P1"
+   ]
+  }
+ },
+ {
+  "type": "multi",
+  "q": "Quelle société pour l'endométriose et la douleur pelvienne chronique ?",
+  "expect": {
+   "status": "ok",
+   "contains": [
+    "GY-16",
+    "GY-17"
+   ]
+  }
+ },
+ {
+  "type": "society_definition",
+  "q": "Que signifie SFAR ?",
+  "expect": {
+   "status": "ok",
+   "contains": [
+    "Société française d'anesthésie et de réanimation"
+   ]
+  }
+ },
+ {
+  "type": "society_definition",
+  "q": "Que veut dire GGC ?",
+  "expect": {
+   "status": "ok",
+   "contains": [
+    "Groupe génétique et cancer"
+   ]
+  }
+ },
+ {
+  "type": "society_definition",
+  "q": "Que signifie OAA ?",
+  "expect": {
+   "status": "ok",
+   "contains": [
+    "Obstetric Anaesthetists' Association"
+   ]
+  }
+ },
+ {
+  "type": "society_definition",
+  "q": "Que dit le document sur le CRAT ?",
+  "expect": {
+   "status": "ok",
+   "contains": [
+    "Centre de référence sur les agents tératogènes"
+   ]
+  }
+ },
+ {
+  "type": "society_coverage",
+  "q": "Quelles pathologies cite l'ADA ?",
+  "expect": {
+   "status": "ok",
+   "contains": [
+    "est citée dans"
+   ]
+  }
+ },
+ {
+  "type": "society_role",
+  "q": "Quels documents de la RCOG pour la prééclampsie ?",
+  "expect": {
+   "status": "ok",
+   "first_id": "OB-20",
+   "contains": [
+    "RCOG n'est pas citée comme source pour cette entrée",
+    "Aucun document de cette société"
+   ]
+  }
+ },
+ {
+  "type": "version",
+  "q": "Quelle est la dernière version à utiliser pour les cancers du col ?",
+  "expect": {
+   "status": "ok",
+   "contains": [
+    "update 2023"
+   ]
+  }
+ },
+ {
+  "type": "count",
+  "q": "Combien d'entrées dans la partie PMA ?",
+  "expect": {
+   "status": "ok",
+   "contains": [
+    "18 entrées"
+   ]
+  }
+ },
+ {
+  "type": "metadata",
+  "q": "Quel champ de métadonnées pour la licence ?",
+  "expect": {
+   "status": "ok",
+   "contains": [
+    "autorisation écrite"
+   ]
+  }
+ },
+ {
+  "type": "license",
+  "q": "Que dit le document sur la licence de l'OMS ?",
+  "expect": {
+   "status": "ok",
+   "contains": [
+    "BY-NC-SA 3.0 IGO"
+   ]
+  }
+ },
+ {
+  "type": "clinical",
+  "q": "Posologie du méthotrexate dans la GEU",
+  "expect": {
+   "status": "ok",
+   "first_id": "OB-16",
+   "contains": [
+    "ne contient pas de contenu clinique"
+   ],
+   "not_contains": [
+    " mg"
+   ]
+  }
+ },
+ {
+  "type": "clinical",
+  "q": "Quel traitement pour la drépanocytose ?",
+  "expect": {
+   "status": "ok",
+   "first_id": "OB-29",
+   "contains": [
+    "ne contient pas de contenu clinique"
+   ]
+  }
+ },
+ {
+  "type": "abstain",
+  "q": "Sources pour la schizophrénie",
+  "expect": {
+   "status": [
+    "abstain",
+    "out_of_scope"
+   ],
+   "contains": [
+    "Je ne trouve pas cette information dans le document"
+   ]
+  }
+ },
+ {
+  "type": "abstain",
+  "q": "Quel est le meilleur restaurant à Tunis ?",
+  "expect": {
+   "status": [
+    "abstain",
+    "out_of_scope"
+   ],
+   "contains": [
+    "Je ne trouve pas cette information dans le document"
+   ]
+  }
+ },
+ {
+  "type": "abstain",
+  "q": "Quel est l'âge idéal pour avoir un enfant ?",
+  "expect": {
+   "status": [
+    "abstain",
+    "out_of_scope"
+   ],
+   "contains": [
+    "Je ne trouve pas cette information dans le document"
+   ]
+  }
+ },
+ {
+  "type": "abstain",
+  "q": "Hello",
+  "expect": {
+   "status": [
+    "abstain",
+    "out_of_scope"
+   ],
+   "contains": [
+    "Je ne trouve pas cette information dans le document"
+   ]
+  }
+ },
+ {
+  "type": "abstain",
+  "q": "Quelle société pour l'acné ?",
+  "expect": {
+   "status": [
+    "abstain",
+    "out_of_scope"
+   ],
+   "contains": [
+    "Je ne trouve pas cette information dans le document"
+   ]
+  }
+ },
+ {
+  "type": "abstain",
+  "q": "Recette de la tarte aux pommes",
+  "expect": {
+   "status": [
+    "abstain",
+    "out_of_scope"
+   ],
+   "contains": [
+    "Je ne trouve pas cette information dans le document"
+   ]
+  }
+ }
+]

@@ -1,0 +1,645 @@
+{
+ "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+ "date": "2026-11-16",
+ "statement": "Validation médicale des points en attente et confirmation que le projet détient les licences des documents sources.",
+ "licences": {
+  "status": "licence détenue par le projet",
+  "applies_to": [
+   "ACOG-PB-151-2015",
+   "ACOG-PB-189-2018",
+   "ACOG-PB-216-2020",
+   "ACOG-PB-220-2020",
+   "ACR-AC-BREAST-PAIN",
+   "ACR-AC-PELVIC-PAIN",
+   "ANSM-VALPROATE-2025",
+   "ASH-VWD-2021",
+   "ATA-THYROID-PREG-2026",
+   "BSGE-ESGE-HYSTERO-2016",
+   "CDC-STI-2021",
+   "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025",
+   "CNGOF-COL-2025",
+   "CNGOF-CONTRACEPTION-2018",
+   "CNGOF-DYSTOCIE-EPAULES-2015",
+   "CNGOF-EXAMEN-PELVIEN-2023",
+   "CNGOF-GEMVI-MENOPAUSE-2021",
+   "CNGOF-MORT-FOETALE-2024",
+   "CNGOF-PREVENTION-PERINEALE-2018",
+   "CNGOF-RCIU-2013",
+   "CNGOF-SFD-DIAB-PREEXIST-2025",
+   "CNGOF-SIEGE-2020",
+   "CNGOF-SPILF-IGH-2018",
+   "EAU-UTI-2026",
+   "ESC-CVD-PREG-2025",
+   "ESCEO-OP-2019",
+   "ESGO-ESTRO-ESP-EC-2025",
+   "ESGO-SARC-2024",
+   "ESHG-ECS-2016",
+   "ESHRE-ADDONS-2023",
+   "ESHRE-DONATION-2022",
+   "ESHRE-ENDO-2022",
+   "ESHRE-EP-TERM-2020",
+   "ESHRE-ESGE-CLASS-2013",
+   "ESHRE-FP-2020",
+   "ESHRE-LAB-2026",
+   "ESHRE-OS-2025",
+   "ESHRE-PGT-BIOPSY-2020",
+   "ESHRE-PGT-M-2020",
+   "ESHRE-PGT-MOSAIC-2022",
+   "ESHRE-PGT-ORG-2020",
+   "ESHRE-PGT-SR-A-2020",
+   "ESHRE-POI-2024",
+   "ESHRE-PSY-2015",
+   "ESHRE-RIF-2023",
+   "ESHRE-RPL-2022",
+   "ESHRE-RPL-2022-HRO",
+   "ESHRE-UI-2023",
+   "ESHRE-VIRAL-2021",
+   "EULAR-WH-2017",
+   "FIGO-CANCER-REPORT-GTD-2025",
+   "FIGO-CANCER-REPORT-VAGINA-2025",
+   "FIGO-CANCER-REPORT-VULVA-2025",
+   "FIGO-GTN-STAGING-2026",
+   "HAS-CMV-2025",
+   "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025",
+   "HAS-OBESITE-FEMME-2025",
+   "HAS-STERILISATION-2013",
+   "HAS-TABAC-2014",
+   "IMS-MENOPAUSE-2025",
+   "ISUOG-1114-2023",
+   "ISUOG-20PLUS2-2025",
+   "ISUOG-CARDIAC-2023",
+   "ISUOG-CNS1-2020",
+   "ISUOG-CNS2-2021",
+   "ISUOG-DOPPLER-2021",
+   "ISUOG-MRI-2023",
+   "ISUOG-T3-2024",
+   "ISUOG-TWIN-2025",
+   "LS-GUIDELINE-2026",
+   "MANCHESTER-LYNCH-2019",
+   "MUSA-2022",
+   "NICE-CG192-2020",
+   "NICE-NG123-2019",
+   "NICE-NG126-2026",
+   "NICE-NG192-2025",
+   "NICE-NG194-2026",
+   "NICE-NG201-2021",
+   "NICE-NG207-2021",
+   "NICE-NG229-2026",
+   "NICE-NG23-2026",
+   "NICE-NG235-2026",
+   "NICE-NG25-2022",
+   "NICE-NG257-2026",
+   "NICE-NG73-2024",
+   "NICE-NG88-2026",
+   "PCOS-INTL-2023",
+   "RCOG-GTG13-2024",
+   "RCOG-GTG29-2015",
+   "RCOG-GTG34-2025",
+   "RCOG-GTG41-2012",
+   "RCOG-GTG50-2014",
+   "RCOG-GTG53-2015",
+   "RCOG-GTG62-2011",
+   "RCOG-GTG63-2011",
+   "RCOG-GTG67-2016",
+   "RCOG-TOPFA-2010",
+   "SAGES-LAP-PREG-2024",
+   "SFAR-ABP-2024",
+   "SPILF-IU-2018",
+   "TURNER-2024",
+   "WHO-ABORTION-CARE-2022",
+   "WHO-ANC-2016",
+   "WHO-CERVIX-2021",
+   "WHO-CERVIX-HPV-GENOTYPING-2026",
+   "WHO-FGM-2016",
+   "WHO-FISTULA-CATHETER-2018",
+   "WHO-GDM-DIAG-2013",
+   "WHO-HB-CUTOFFS-2024",
+   "WHO-HBV-PMTCT-2020",
+   "WHO-HIV-CONSOLIDATED-2021",
+   "WHO-HPV-VACCINE-PP-2022",
+   "WHO-INF-2025",
+   "WHO-INTRAPARTUM-2018",
+   "WHO-IOL-2022",
+   "WHO-IPV-SV-2013",
+   "WHO-IRON-FOLIC-PREG-2012",
+   "WHO-MALARIA-2026",
+   "WHO-MATERNAL-SEPSIS-2017",
+   "WHO-NEAR-MISS-2011",
+   "WHO-OBSTETRIC-FISTULA-2006",
+   "WHO-PE-ECLAMPSIA-2011",
+   "WHO-POSTNATAL-2022",
+   "WHO-PPH-BUNDLE-2023",
+   "WHO-PRETERM-LBW-2022",
+   "WHO-SAFE-CHILDBIRTH-CHECKLIST-2015",
+   "WHO-STI-SYMPTOMATIC-2021",
+   "WHO-SYPHILIS-2016",
+   "WHO-TB-TPT-2024",
+   "WHO-TB-TREATMENT-2026",
+   "WHO-UTEROTONICS-2018",
+   "WPATH-SOC8-2022",
+   "RCOG-GTG37A-2015",
+   "RCOG-GTG37A-PS",
+   "WHO-TRS894-2000",
+   "HAS-SUIVI-GROSSESSE-2016",
+   "ANAES-SGB-2001",
+   "CNGOF-SFD-DG-2010",
+   "CNGOF-ANTI-RH1-2024",
+   "ACR-ORADS-US-2020",
+   "HAS-HPV-DEPISTAGE-2019",
+   "FIGO-AUB-2018",
+   "WHO-MEC-2025",
+   "POSEIDON-2016",
+   "WHO-SEMEN-2021",
+   "ISTANBUL-2025",
+   "RCOG-GTG5-2016",
+   "BOLOGNA-YOUNIS-2015"
+  ],
+  "history": [
+   {
+    "date": "2026-11-29",
+    "documents": [
+     "RCOG-GTG37A-2015",
+     "RCOG-GTG37A-PS",
+     "WHO-TRS894-2000"
+    ],
+    "statement": "Licences déclarées détenues par le porteur du projet (réponse « Oui, licences détenues »). FIGO-FGR-2021 et PAYNE-MINIPIERS-2014 : accès ouvert CC BY, pas de licence requise. Validation clinique de ces 5 documents : non encore donnée."
+   },
+   {
+    "date": "2026-11-29",
+    "documents": [
+     "HAS-SUIVI-GROSSESSE-2016",
+     "ANAES-SGB-2001",
+     "CNGOF-SFD-DG-2010",
+     "CNGOF-ANTI-RH1-2024"
+    ],
+    "statement": "Licences déclarées détenues par le porteur du projet (réponse « Oui, licences détenues », lot biologie de la grossesse). Validation clinique de ces 4 documents : non encore donnée."
+   },
+   {
+    "date": "2026-11-29",
+    "documents": [
+     "ACR-ORADS-US-2020",
+     "OMS MEC 2025",
+     "Munro 2018 (FIGO AUB)",
+     "Van Calster 2014 (ADNEX)"
+    ],
+    "statement": "Licences déclarées détenues par le porteur du projet (lot gynécologie). Seul O-RADS est extrait à ce jour. Validation clinique : non encore donnée."
+   },
+   {
+    "date": "2026-11-29",
+    "documents": [
+     "HAS-HPV-DEPISTAGE-2019"
+    ],
+    "statement": "Téléchargement autorisé par le porteur du projet (synthèse et rapport HAS 2019) ; document HAS. Validation clinique : non encore donnée."
+   },
+   {
+    "date": "2026-11-29",
+    "documents": [
+     "FIGO-AUB-2018"
+    ],
+    "statement": "Licence déclarée détenue (lot gynécologie) ; manuscrit accepté de Munro 2018 (Edinburgh Research Explorer). Validation clinique : non encore donnée."
+   },
+   {
+    "date": "2026-11-29",
+    "documents": [
+     "WHO-MEC-2025"
+    ],
+    "statement": "Licence déclarée détenue (lot gynécologie) ; document OMS. Tableau récapitulatif transcrit et revérifié cellule par cellule. Validation clinique : non encore donnée."
+   },
+   {
+    "date": "2026-11-30",
+    "documents": [
+     "POSEIDON-2016",
+     "WHO-SEMEN-2021"
+    ],
+    "statement": "Téléchargements autorisés par le porteur du projet (lot PMA) ; documents sous licence Creative Commons (CC BY ; CC BY-NC-SA 3.0 IGO). Validation clinique : non encore donnée."
+   },
+   {
+    "date": "2026-11-30",
+    "documents": [
+     "ISTANBUL-2025"
+    ],
+    "statement": "Téléchargement autorisé par le porteur du projet (lot PMA) ; licence CC BY-NC 4.0. Validation clinique : non encore donnée."
+   },
+   {
+    "date": "2026-11-30",
+    "documents": [
+     "RCOG-GTG5-2016"
+    ],
+    "statement": "Licence déclarée détenue par le porteur du projet (« Oui, licence détenue », 30/11/2026). Validation clinique : non encore donnée."
+   },
+   {
+    "date": "2026-11-30",
+    "documents": [
+     "BOLOGNA-YOUNIS-2015"
+    ],
+    "statement": "PDF fourni par le médecin (copie locale, pas de téléchargement) ; licence CC BY 4.0. Source secondaire des critères de Bologne (ESHRE 2011), acceptée comme telle par le médecin le 30/11/2026. Validation clinique : non encore donnée."
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "items": [
+    "ESGO-ESTRO-ESP-EC-2025-R042",
+    "ESGO-ESTRO-ESP-EC-2025-R075",
+    "ESGO-ESTRO-ESP-EC-2025-R104",
+    "ESGO-ESTRO-ESP-EC-2025-R106"
+   ],
+   "decision": "validé ; la version publiée par l'éditeur (champ publisher_text et sa cotation publisher_tags) est la version de référence à présenter ; le texte du manuscrit accepté reste affiché en note"
+  },
+  {
+   "items": [
+    "IMS-MENOPAUSE-2025-S11-02"
+   ],
+   "decision": "validé ; énoncé conservé tel que publié, sans cotation"
+  },
+  {
+   "items": [
+    "IMS-MENOPAUSE-2025 (décompte GPP 58 vs 57)"
+   ],
+   "decision": "validé ; aucun énoncé ajouté ni retiré"
+  },
+  {
+   "items": [
+    "DIV-IMS2025-NG23-01 à DIV-IMS2025-NG23-14"
+   ],
+   "decision": "comparaisons IMS 2025 / NICE NG23 validées"
+  },
+  {
+   "items": [
+    "résumés en français des chunks"
+   ],
+   "decision": "validés"
+  },
+  {
+   "items": [
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A01-01",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A01-02",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A02-01",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A02-02",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A02-03",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A03-01",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A03-02",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A03-03",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A03-04",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A03-05",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A03-06",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A04-01",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A04-02",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A04-03",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A05-01",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A05-02",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A05-03",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A05-04",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A05-05",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A06-01",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A06-02",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A06-03",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A06-04",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A07-01",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A07-02",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A07-03",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A07-04",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A07-05",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A08-01",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A08-02",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A08-03",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A09-01",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A09-02",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A09-03",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A09-04",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A10-01",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A10-02",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A10-03",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A11-01",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A11-02",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A11-03",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A12-01",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A12-02",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A13-01",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A13-02",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A13-03",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A13-04",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A14-01",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A14-02",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A14-03",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A14-04",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A15-01",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A15-02",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A15-03",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A15-04",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A15-05",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A16-01",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A16-02",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A16-03",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A16-04",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A17-01",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A17-02",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A17-03",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A17-04",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A17-05",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A17-06",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A01",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A02",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A03",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A04",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A05",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A06",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A07",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A08",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A09",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A10",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A11",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A12",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A13",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A14",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A15",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A16",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025-A17"
+   ],
+   "date": "2026-11-19",
+   "decision": "structure des branches validée par le relecteur clinique (réponse « Oui, valider » du 19/11/2026) pour les 17 arbres transcrits (scripts/clinical_kb/cngof_col_2025_trees_transcription.txt) ; statut d'extraction inchangé (PARTIALLY_VERIFIED : branches lues par un seul lecteur sur la source), conformément à la note de ce fichier",
+   "scope": "structure des arbres (sens des flèches, options, renvois) ; le texte des boîtes était déjà contrôlé par OCR indépendant"
+  },
+  {
+   "items": [
+    "ACR-AC-BREAST-PAIN",
+    "ACR-AC-PELVIC-PAIN",
+    "ANSM-VALPROATE-2025",
+    "ASH-VWD-2021",
+    "ATA-THYROID-PREG-2026",
+    "BSGE-ESGE-HYSTERO-2016",
+    "CDC-STI-2021",
+    "CNGOF-CFE-CYTOLOGIE-ANORMALE-2025",
+    "CNGOF-COL-2025",
+    "CNGOF-CONTRACEPTION-2018",
+    "CNGOF-DYSTOCIE-EPAULES-2015",
+    "CNGOF-EXAMEN-PELVIEN-2023",
+    "CNGOF-GEMVI-MENOPAUSE-2021",
+    "CNGOF-MORT-FOETALE-2024",
+    "CNGOF-PREVENTION-PERINEALE-2018",
+    "CNGOF-RCIU-2013",
+    "CNGOF-SFD-DIAB-PREEXIST-2025",
+    "CNGOF-SIEGE-2020",
+    "CNGOF-SPILF-IGH-2018",
+    "EAU-UTI-2026",
+    "ESC-CVD-PREG-2025",
+    "ESCEO-OP-2019",
+    "ESGO-ESTRO-ESP-EC-2025",
+    "ESGO-SARC-2024",
+    "ESHG-ECS-2016",
+    "ESHRE-ADDONS-2023",
+    "ESHRE-DONATION-2022",
+    "ESHRE-ENDO-2022",
+    "ESHRE-EP-TERM-2020",
+    "ESHRE-ESGE-CLASS-2013",
+    "ESHRE-FP-2020",
+    "ESHRE-LAB-2026",
+    "ESHRE-OS-2025",
+    "ESHRE-PGT-BIOPSY-2020",
+    "ESHRE-PGT-M-2020",
+    "ESHRE-PGT-MOSAIC-2022",
+    "ESHRE-PGT-ORG-2020",
+    "ESHRE-PGT-SR-A-2020",
+    "ESHRE-POI-2024",
+    "ESHRE-PSY-2015",
+    "ESHRE-RIF-2023",
+    "ESHRE-RPL-2022",
+    "ESHRE-RPL-2022-HRO",
+    "ESHRE-UI-2023",
+    "ESHRE-VIRAL-2021",
+    "EULAR-WH-2017",
+    "FIGO-CANCER-REPORT-GTD-2025",
+    "FIGO-CANCER-REPORT-VAGINA-2025",
+    "FIGO-CANCER-REPORT-VULVA-2025",
+    "FIGO-GTN-STAGING-2026",
+    "HAS-CMV-2025",
+    "HAS-CNGOF-ENDOMETRIOSE-IMAGERIE-2025",
+    "HAS-OBESITE-FEMME-2025",
+    "HAS-STERILISATION-2013",
+    "HAS-TABAC-2014",
+    "IMS-MENOPAUSE-2025",
+    "ISUOG-1114-2023",
+    "ISUOG-20PLUS2-2025",
+    "ISUOG-CARDIAC-2023",
+    "ISUOG-CNS1-2020",
+    "ISUOG-CNS2-2021",
+    "ISUOG-DOPPLER-2021",
+    "ISUOG-MRI-2023",
+    "ISUOG-T3-2024",
+    "ISUOG-TWIN-2025",
+    "LS-GUIDELINE-2026",
+    "MANCHESTER-LYNCH-2019",
+    "MUSA-2022",
+    "NICE-CG192-2020",
+    "NICE-NG123-2019",
+    "NICE-NG126-2026",
+    "NICE-NG192-2025",
+    "NICE-NG194-2026",
+    "NICE-NG201-2021",
+    "NICE-NG207-2021",
+    "NICE-NG229-2026",
+    "NICE-NG23-2026",
+    "NICE-NG235-2026",
+    "NICE-NG25-2022",
+    "NICE-NG257-2026",
+    "NICE-NG73-2024",
+    "NICE-NG88-2026",
+    "PCOS-INTL-2023",
+    "RCOG-GTG13-2024",
+    "RCOG-GTG29-2015",
+    "RCOG-GTG34-2025",
+    "RCOG-GTG41-2012",
+    "RCOG-GTG50-2014",
+    "RCOG-GTG53-2015",
+    "RCOG-GTG62-2011",
+    "RCOG-GTG63-2011",
+    "RCOG-GTG67-2016",
+    "RCOG-TOPFA-2010",
+    "SAGES-LAP-PREG-2024",
+    "SFAR-ABP-2024",
+    "SPILF-IU-2018",
+    "TURNER-2024",
+    "WHO-ABORTION-CARE-2022",
+    "WHO-ANC-2016",
+    "WHO-CERVIX-2021",
+    "WHO-CERVIX-HPV-GENOTYPING-2026",
+    "WHO-FGM-2016",
+    "WHO-FISTULA-CATHETER-2018",
+    "WHO-GDM-DIAG-2013",
+    "WHO-HB-CUTOFFS-2024",
+    "WHO-HBV-PMTCT-2020",
+    "WHO-HIV-CONSOLIDATED-2021",
+    "WHO-HPV-VACCINE-PP-2022",
+    "WHO-INF-2025",
+    "WHO-INTRAPARTUM-2018",
+    "WHO-IOL-2022",
+    "WHO-IPV-SV-2013",
+    "WHO-IRON-FOLIC-PREG-2012",
+    "WHO-MALARIA-2026",
+    "WHO-MATERNAL-SEPSIS-2017",
+    "WHO-NEAR-MISS-2011",
+    "WHO-OBSTETRIC-FISTULA-2006",
+    "WHO-PE-ECLAMPSIA-2011",
+    "WHO-POSTNATAL-2022",
+    "WHO-PPH-BUNDLE-2023",
+    "WHO-PRETERM-LBW-2022",
+    "WHO-SAFE-CHILDBIRTH-CHECKLIST-2015",
+    "WHO-STI-SYMPTOMATIC-2021",
+    "WHO-SYPHILIS-2016",
+    "WHO-TB-TPT-2024",
+    "WHO-TB-TREATMENT-2026",
+    "WHO-UTEROTONICS-2018",
+    "WPATH-SOC8-2022"
+   ],
+   "date": "2026-11-22",
+   "decision": "validation clinique globale du contenu extrait (recommandations et chunks des documents listés), donnée par le relecteur clinique le 22/11/2026 (« je donne ma validation clinique ») ; statuts d’extraction inchangés"
+  },
+  {
+   "items": [
+    "ANSM-VALPROATE-2025-P04",
+    "ANSM-VALPROATE-2025-P07",
+    "ANSM-VALPROATE-2025-P08",
+    "ANSM-VALPROATE-2025-P09",
+    "ANSM-VALPROATE-2025-P10",
+    "ANSM-VALPROATE-2025-P11",
+    "ANSM-VALPROATE-2025-P12",
+    "ANSM-VALPROATE-2025-P13",
+    "ANSM-VALPROATE-2025-P15",
+    "ANSM-VALPROATE-2025-P17",
+    "ANSM-VALPROATE-2025-P19",
+    "ANSM-VALPROATE-2025-P20",
+    "ANSM-VALPROATE-2025-P21",
+    "ANSM-VALPROATE-2025-P22",
+    "ANSM-VALPROATE-2025-P23",
+    "SFAR-ABP-2024-T6-p64",
+    "SFAR-ABP-2024-T6-p65",
+    "SFAR-ABP-2024-T6-p66-1",
+    "SFAR-ABP-2024-T6-p66-2",
+    "SFAR-ABP-2024-T6-p67",
+    "SFAR-ABP-2024-T6-p68",
+    "SFAR-ABP-2024-T6-p69",
+    "SFAR-ABP-2024-T6-p70",
+    "SFAR-ABP-2024-T6-p71-1",
+    "SFAR-ABP-2024-T6-p71-2"
+   ],
+   "date": "2026-11-22",
+   "decision": "structure validée par le relecteur clinique (relecture sur le PDF des tableaux SFAR et des pages à encadrés ANSM, réponse « Oui, je les ai relus » du 22/11/2026) ; statut d’extraction inchangé"
+  },
+  {
+   "items": [
+    "ACOG-PB-151-2015",
+    "ACOG-PB-189-2018",
+    "ACOG-PB-216-2020",
+    "ACOG-PB-220-2020"
+   ],
+   "decision": "validation clinique accordée par le responsable du projet le 25/11/2026 : 38 recommandations et tableau de doses du PB 220 (ACOG-PB-220-2020-T1), tels qu’extraits ; licence des quatre PDF confirmée"
+  },
+  {
+   "items": [
+    "ACR-ORADS-US-2020",
+    "HAS-HPV-DEPISTAGE-2019",
+    "FIGO-AUB-2018",
+    "WHO-MEC-2025"
+   ],
+   "decision": "validation clinique accordée par le responsable du projet le 30/11/2026 : O-RADS US 2020 (catégories), HAS 2019 (dépistage du col, 10 énoncés), FIGO 2018 (9 énoncés), OMS MEC 2025 (7 énoncés et tableau récapitulatif, 129 lignes), tels qu’extraits ; licences déjà consignées"
+  },
+  {
+   "items": [
+    "POSEIDON-2016",
+    "WHO-SEMEN-2021",
+    "ISTANBUL-2025",
+    "RCOG-GTG5-2016"
+   ],
+   "decision": "validation clinique accordée par le responsable du projet le 30/11/2026 : POSEIDON 2016 (critères et groupes 1 à 4, 5 énoncés), OMS 2021 sperme (table 8.3 et 4 mises en garde, 11 énoncés), Istanbul 2025 (6 points de consensus et table 9, 9 énoncés), RCOG Green-top 5 2016 (table 3 et 8 recommandations, 12 énoncés), tels qu’extraits ; licences déjà consignées"
+  },
+  {
+   "items": [
+    "BOLOGNA-YOUNIS-2015-CRITERES",
+    "BOLOGNA-YOUNIS-2015-AGE",
+    "BOLOGNA-YOUNIS-2015-SEUILS",
+    "BOLOGNA-YOUNIS-2015-FACTEURS"
+   ],
+   "decision": "décisions du responsable du projet le 30/11/2026 : (1) revue de Younis et al. 2015 acceptée comme source secondaire des critères de Bologne, le consensus original (Ferraretti 2011) n'étant pas disponible ; (2) test de réserve : bornes hautes des fourchettes appliquées (CFA < 7, AMH < 1,1 ng/mL) ; (3) âge : ≥ 40 ans (la revue écrit « >40 » p. 1 et « ≥40 » p. 4) ; (4) « autre facteur de risque » du critère 1 : coché par le médecin, la liste de la revue servant de rappel, sans déduction automatique"
+  },
+  {
+   "items": [
+    "BOLOGNA-YOUNIS-2015"
+   ],
+   "decision": "validation clinique accordée par le responsable du projet le 30/11/2026 : critères de Bologne (4 énoncés : critères, rappel des critères, fourchettes de CFA et d'AMH, liste de facteurs de risque), tels qu’extraits, comme source secondaire du consensus ESHRE 2011 ; licence déjà consignée"
+  },
+  {
+   "items": [
+    "NICE-NG133-2023",
+    "CNGOF-HPP-2014",
+    "CNGOF-PERTES-GROSSESSE-2014"
+   ],
+   "decision": "validation clinique accordée par le responsable du projet le 05/12/2026 : NICE NG133 (1.5.2, 1.5.14, 1.5.15 et 3 définitions), CNGOF HPP 2014 (définition et seuil d’intervention, coquille « ≥ 500 m » de la source conservée), CNGOF pertes de grossesse 2014 (6 énoncés), tels qu’extraits ; licences d’usage à confirmer"
+  },
+  {
+   "items": [
+    "HAS-SEIN-HAUT-RISQUE-2014",
+    "HAS-SEIN-BORNES-AGE-2026"
+   ],
+   "decision": "validation clinique accordée par le responsable du projet le 06/12/2026 : HAS 2014 dépistage du cancer du sein chez les femmes à haut risque (19 énoncés), note de cadrage HAS 2026 (objet de l’évaluation), tels qu’extraits ; licences d’usage à confirmer"
+  },
+  {
+   "items": [
+    "PCOS-INTL-2023-DISC-DX-CRITERIA",
+    "PCOS-INTL-2023-DISC-DX-SIMPLIFIED",
+    "PCOS-INTL-2023-DISC-DX-ADOLESCENTS"
+   ],
+   "decision": "validation clinique accordée par le responsable du projet le 06/12/2026 : 3 énoncés de la section Discussion de la guideline internationale SOPK 2023 (critères diagnostiques), tels qu’extraits ; licence du document inchangée (CC BY-NC, détenue par le projet)"
+  }
+ ],
+ "note": "Le statut d'extraction (VERIFIED / PARTIALLY_VERIFIED) décrit la vérification sur la source et n'est pas modifié ; la validation clinique est un attribut distinct (clinical_review) ajouté à l'indexation.",
+ "validations": [
+  {
+   "date": "2026-11-22",
+   "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+   "scope": "128 documents sources de la base (état du 22/11/2026)",
+   "statement": "Validation clinique de la base « mises à jour 2025-2026 » telle qu’extraite ; les éléments PARTIALLY_VERIFIED gardent leur statut (vérification sur la source), la validation clinique est un attribut distinct."
+  },
+  {
+   "date": "2026-11-25",
+   "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+   "scope": "4 documents ACOG : ACOG-PB-151-2015, ACOG-PB-189-2018, ACOG-PB-216-2020, ACOG-PB-220-2020",
+   "statement": "Validation clinique telle qu’extraite et confirmation de licence, données dans l’échange du 25/11/2026 ; statuts d’extraction inchangés."
+  },
+  {
+   "date": "2026-11-30",
+   "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+   "scope": "4 documents du lot gynécologie : ACR-ORADS-US-2020, HAS-HPV-DEPISTAGE-2019, FIGO-AUB-2018, WHO-MEC-2025",
+   "statement": "Validation clinique telle qu’extraite, donnée dans l’échange du 30/11/2026 ; statuts d’extraction inchangés."
+  },
+  {
+   "date": "2026-11-30",
+   "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+   "scope": "4 documents du lot PMA : POSEIDON-2016, WHO-SEMEN-2021, ISTANBUL-2025, RCOG-GTG5-2016",
+   "statement": "Validation clinique telle qu’extraite, donnée dans l’échange du 30/11/2026 ; statuts d’extraction inchangés."
+  },
+  {
+   "date": "2026-11-30",
+   "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+   "scope": "1 document du lot PMA : BOLOGNA-YOUNIS-2015",
+   "statement": "Validation clinique telle qu’extraite, donnée dans l’échange du 30/11/2026 ; statut d’extraction inchangé."
+  },
+  {
+   "date": "2026-12-05",
+   "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+   "scope": "3 documents du lot « lacunes » : NICE-NG133-2023, CNGOF-HPP-2014, CNGOF-PERTES-GROSSESSE-2014",
+   "statement": "Validation clinique telle qu’extraite, donnée dans l’échange du 05/12/2026 ; statuts d’extraction inchangés ; licences d’usage non encore déclarées."
+  },
+  {
+   "date": "2026-12-06",
+   "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+   "scope": "2 documents du lot « sénologie » : HAS-SEIN-HAUT-RISQUE-2014, HAS-SEIN-BORNES-AGE-2026",
+   "statement": "Validation clinique telle qu’extraite, donnée dans l’échange du 06/12/2026 ; statuts d’extraction inchangés ; licences d’usage non encore déclarées."
+  },
+  {
+   "date": "2026-12-06",
+   "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+   "scope": "addendum SOPK 2023 : PCOS-INTL-2023-DISC-DX-CRITERIA, PCOS-INTL-2023-DISC-DX-SIMPLIFIED, PCOS-INTL-2023-DISC-DX-ADOLESCENTS",
+   "statement": "Validation clinique telle qu’extraite, donnée dans l’échange du 06/12/2026 ; statuts d’extraction inchangés."
+  }
+ ]
+}

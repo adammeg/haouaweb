@@ -1,0 +1,313 @@
+# Transcription of the 23 recommendation tables of the 2025 ESC Guidelines for the management of
+# cardiovascular disease and pregnancy (Eur Heart J 2025;46(43):4462-4568, doi:10.1093/eurheartj/ehaf193).
+# The tables are published only as images (JPEG, oup.silverchair-cdn.com, files ehaf193ilt1..23.jpeg).
+# Each image was cut into strips and read; one line per recommendation, copied word for word,
+# without reference superscripts. Format:
+#   TABLE <n> | <journal page> | <caption>
+#   SUB <sub-heading as printed>
+#   REC <class> | <level> | <text>
+#   NOTE <table footnote>
+# Class a = class of recommendation; level b = level of evidence (ESC definitions).
+
+TABLE 1 | 4483 | Recommendations for counselling, pregnancy risk assessment, contraception, assisted reproductive technology, and the involvement of a Pregnancy Heart Team
+SUB Maternal risk assessment
+REC I | C | It is recommended to perform a risk assessment in all women with CVD of childbearing age using the mWHO 2.0 classification.
+REC I | C | A discussion by the Pregnancy Heart Team about the high risk of maternal mortality or morbidity and the related high foetal risk is recommended for women with mWHO 2.0 class IV conditions, including a shared decision-making process for pregnancy termination, involving psychological support.
+REC I | C | It is recommended that women with CVD of mWHO 2.0 class II–III and above are evaluated and managed by a Pregnancy Heart Team from pre-pregnancy onwards through pregnancy and post-partum.
+SUB Methods of contraception
+REC I | C | It is recommended that women with CVD of mWHO 2.0 class II and above, or those at risk of developing CVD, receive individualized advice to determine the most suitable contraception method, including emergency contraception.
+REC IIa | B | Progestin-only treatment, contraceptive implants, and/or levonorgestrel IUDs should be considered when there is any risk of thromboembolic events.
+SUB Genetic counselling
+REC I | C | Assessment by a clinical geneticist prior to pregnancy is recommended in women fulfilling diagnostic criteria for inherited cardiovascular disease to guide risk stratification and pre-natal genetic testing.
+REC I | C | Pre-conception genetic counselling is recommended in couples with heritable CVD, whether genetic testing is being considered or not. It is recommended that this counselling is provided by an appropriately trained healthcare professional within a multidisciplinary team that offers psychological support and education to encourage decision-making.
+SUB Reproductive technology
+REC I | C | It is recommended that single embryo transfer is performed in women with CVD.
+SUB Pregnancy termination
+REC I | C | It is recommended to offer women with CVD access to termination of pregnancy that is tailored to their cardiac condition to minimize the risks of the procedure.
+NOTE CVD, cardiovascular disease; IUD, intrauterine device; mWHO, modified WHO. The mWHO 2.0 classification is the updated mWHO classification from the 2018 ESC Guidelines for the management of cardiovascular diseases during pregnancy and described in Table 6.
+
+TABLE 2 | 4485 | Recommendations for diagnostic methods in pregnancy
+SUB Echocardiography
+REC I | C | Transthoracic echocardiography is recommended as first-line imaging tool in any pregnant woman with unexplained or new cardiovascular signs or symptoms.
+SUB Biomarkers
+REC IIa | B | Measurement of BNP and NT-proBNP levels should be considered prior to pregnancy in women with HF of any aetiology, including previous PPCM, cardiomyopathy, ACHD, and PAH, and be monitored during pregnancy according to the underlying disorder and in case of new-onset or worsening symptoms.
+SUB Ionizing radiation
+REC I | C | It is recommended to limit exposure to all medical ionizing radiation doses to ALARA levels.
+REC I | C | It is recommended to keep the radiation dose to the foetus as low as possible (preferably <50 mGy), particularly if the foetus is in the field of view.
+REC IIa | C | A CT scan should be considered for PE when clinical benefits outweigh the risks to the mother and foetus.
+REC IIb | C | A chest radiograph may be considered as a first-line imaging tool if other methods are not successful in clarifying the cause of dyspnoea.
+REC IIb | C | Coronary angiography with minimal radiation may be considered during pregnancy if potential benefits outweigh the risks.
+SUB Cardiovascular magnetic resonance
+REC IIa | C | Discontinuation of lactation for 24 h should be considered in women in whom i.v. gadolinium is required.
+REC IIa | C | CMR imaging without gadolinium contrast should be considered for a definitive, clinically relevant diagnosis during pregnancy, if other non-invasive diagnostic measures are not sufficient.
+NOTE ACHD, adult congenital heart disease; ALARA, as low as reasonably achievable; BNP, B-type natriuretic peptide; CMR, cardiovascular magnetic resonance; CT, computed tomography; HF, heart failure; i.v., intravenous; NT-proBNP, N-terminal pro-brain natriuretic peptide; PAH, pulmonary arterial hypertension; PE, pulmonary embolism; PPCM, peripartum cardiomyopathy.
+
+TABLE 3 | 4487 | Recommendations for timing and mode of delivery
+SUB Timing and mode of delivery
+REC I | B | Vaginal delivery is recommended in most women with CVD.
+REC IIb | C | Systemic antibiotic prophylaxis may be considered for delivery in women at high risk (footnote c).
+REC III | C | Routine induction of labour prior to 39 weeks is not recommended in women with stable CVD.
+SUB Delivery in women on anticoagulants
+REC I | C | It is recommended that the timing of delivery is planned to ensure safe and effective peripartum anticoagulation.
+REC I | C | It is recommended to discontinue VKAs and start therapeutic-dose LMWH or adjusted-dose i.v. UFH at the 36th week of gestation or 2 weeks before the planned delivery.
+REC I | C | In women at low risk (footnote d) on therapeutic-dose LMWH, neuraxial anaesthesia and vaginal delivery (or caesarean section for obstetric indications) is recommended 24 h after the last dose of LMWH.
+REC I | C | In women at high risk (footnote d), it is recommended to convert LMWH to i.v. UFH at least 36 h prior to delivery and stop the UFH infusion 4–6 h prior to anticipated delivery. The aPTT should be normal before regional anaesthesia.
+REC I | C | If delivery starts while the mother is on VKAs or <2 weeks after discontinuation of VKAs, caesarean section is recommended for foetal protection.
+REC I | C | Post-delivery, it is recommended that the decision to restart LMWH or UFH is made after discussion with the Pregnancy Heart Team and the woman who gave birth.
+REC I | C | It is recommended to postpone the switch from heparin back to oral anticoagulants until 7–14 days post-partum when the wound area has healed, in consultation with the Pregnancy Heart Team.
+REC IIa | C | In women on therapeutic-dose LMWH, planned delivery should be considered at around 39 weeks to avoid the risk of spontaneous labour while fully anticoagulated.
+REC IIa | C | In women who are on antenatal anticoagulation, active management of the third stage of labour with oxytocin should be considered.
+NOTE aPTT, activated partial thromboplastin time; CVD, cardiovascular disease; i.v., intravenous; LMWH, low-molecular-weight heparin; UFH, unfractionated heparin; VKA, vitamin K antagonist. c: Patients with prosthetic cardiac valves or a history of infective endocarditis, or cardiac transplant patients with residual valve defects. d: See Table 10.
+
+TABLE 4 | 4492 | Recommendation for direct oral anticoagulants and pregnancy
+REC III | C | DOACs are not recommended during pregnancy.
+NOTE DOAC, direct oral anticoagulants.
+
+TABLE 5 | 4496 | Recommendations for cardiomyopathies and pregnancy
+REC I | C | Clinical cardiological surveillance (ECG, echocardiogram, and Holter ECG monitoring) is recommended during pregnancy in women with CMPs, depending on individual risk.
+REC I | C | Vaginal delivery is recommended in most women with CMPs, unless there are obstetric indications for caesarean section, severe HF (EF <30% and/or NYHA class III/IV), uncontrolled arrhythmias, or severe outflow obstruction (≥50 mmHg) in women with HCM, or in women presenting in labour on VKAs.
+REC IIa | C | Continuation of beta-blockers (footnote c) should be considered during pregnancy in women with CMPs, with close follow-up of foetal growth.
+SUB Dilated cardiomyopathy
+REC I | C | In women with DCM and worsening of EF during pregnancy, counselling on the risk of recurrence during a subsequent pregnancy is recommended in all cases, even after recovery of LV function.
+SUB Arrhythmogenic right ventricular cardiomyopathy
+REC IIa | C | Flecainide, in addition to beta-blockers, should be considered as the anti-arrhythmic drug of choice in pregnant women with ARVC.
+REC IIb | C | Sotalol may be considered as an anti-arrhythmic drug in pregnant women with ARVC, with careful evaluation of QTc and while monitoring for foetal bradycardia and foetal growth and neonate hypoglycaemia.
+SUB Hypertrophic cardiomyopathy
+REC I | C | It is recommended to use the same risk stratification protocol for ventricular arrhythmias in pregnant women with HCM as for non-pregnant women with HCM.
+REC I | C | It is recommended to start beta-blockers (footnote c) in women with HCM who develop symptoms due to outflow tract obstruction or arrhythmia during pregnancy.
+REC I | C | It is recommended that women with HCM with symptomatic LV dysfunction (EF <50%) and or severe LVOTO (≥50 mmHg) wishing to become pregnant are counselled by the Pregnancy Heart Team regarding the high risk of pregnancy-related adverse events.
+REC IIa | C | Cardioversion for AF should be considered in pregnant women with HCM.
+REC IIb | C | Disopyramide may be considered in pregnant women with HCM only when the potential benefits outweigh the risk of uterine contractions.
+REC III | C | Myosin inhibitors are not recommended in women during pregnancy due to lack of safety data.
+NOTE AF, atrial fibrillation; ARVC, arrhythmogenic right ventricular cardiomyopathy; CMP, cardiomyopathy; DCM, dilated cardiomyopathy; ECG, electrocardiogram; EF, ejection fraction; HCM, hypertrophic cardiomyopathy; HF, heart failure; LV, left ventricular; LVOTO, left ventricular outflow tract obstruction; NYHA, New York Heart Association; QTc, corrected QT interval; VKA, vitamin K antagonist. c: Except for atenolol.
+
+TABLE 6 | 4497 | Recommendations for primary arrhythmia syndromes and pregnancy
+REC I | C | Monitoring and treatment of hypokalaemia and hypomagnesaemia is recommended in pregnant women with primary arrhythmia syndromes suffering from hyperemesis.
+SUB Long QT syndrome
+REC I | B | Beta-blockers (footnote c), with pre-pregnancy dose and with nadolol and propranolol as drugs of choice, are recommended during pregnancy in women with LQTS.
+REC I | B | It is recommended to continue beta-blocker therapy during lactation in women with LQTS to reduce arrhythmic risk.
+REC I | B | Pre-pregnancy beta-blocker dose of nadolol or propranolol, is recommended in women with LQT2, particularly in the post-partum period, which represents a high-risk period for life-threatening arrhythmias.
+REC IIa | C | In women carrying a LQTS P/LP variant and who are phenotype-negative, use of beta-blockers (footnote c) during pregnancy, post-partum, and lactation should be considered.
+REC IIa | C | Left cardiac sympathetic denervation should be considered before pregnancy in high-risk woman with LQTS who are not adequately protected by pharmacological therapies or who have appropriate ICD shocks despite optimal medical therapy.
+SUB Brugada syndrome
+REC IIa | C | Quinidine therapy should be considered in pregnant women with BrS who have arrhythmic events during pregnancy.
+SUB Catecholaminergic polymorphic ventricular tachycardia
+REC I | C | Beta-blockers (footnote c), with pre-pregnancy dose and with nadolol and propranolol as drugs of choice, are recommended during pregnancy and lactation in women with CPVT.
+REC I | C | Flecainide, in addition to beta-blockers, is recommended in women with CPVT who experience cardiac events such as syncope, VT, or cardiac arrest during pregnancy.
+REC I | C | It is recommended that women with CPVT who are stable on beta-blockers (nadolol or propranolol as drugs of choice) and flecainide before pregnancy, continue both drugs also during pregnancy and post-partum.
+REC IIa | C | The use of beta-blockers (footnote c) during pregnancy and lactation should be considered in phenotype-negative women with a CPVT P/LP variant.
+REC IIa | C | Left cardiac sympathetic denervation should be considered before pregnancy in high-risk women with CPVT who are not adequately protected by pharmacological therapies or with appropriate ICD shocks despite optimal medical therapy.
+SUB Short QT syndrome
+REC IIa | C | It should be considered to continue quinidine therapy in women with SQTS throughout pregnancy and the post-partum period.
+REC IIa | C | Quinidine therapy should be considered in pregnant women with SQTS and arrhythmic events during pregnancy.
+NOTE BrS, Brugada syndrome; CPVT, catecholaminergic polymorphic ventricular tachycardia; ICD, implantable cardioverter defibrillator; LQTS, long QT syndrome, LQT2, long QT syndrome type 2; P/LP, pathogenic/likely pathogenic; SQTS, short QT syndrome; VT, ventricular tachycardia. c: Except for atenolol.
+
+TABLE 7 | 4500 | Recommendations for peripartum cardiomyopathy
+REC I | C | Counselling for women with PPCM about the risk of recurrence during a subsequent pregnancy and about contraception is recommended in all cases, even after recovery of LV function (LVEF >50%).
+REC IIa | C | Adding at least prophylactic LMWH treatment to bromocriptine treatment in women with PPCM should be considered.
+REC IIa | C | Genetic counselling and testing should be considered in women with PPCM.
+REC IIa | C | When a reversible course of HF is assumed, treatment in accordance with HF guidelines should be considered for at least 12 months after complete LV recovery (normalization of LV volumes and EF).
+REC IIb | B | Bromocriptine treatment may be considered in addition to optimal HF treatment to enhance recovery of LV function in women with PPCM.
+REC IIb | C | The use of a WCD may be considered in women with PPCM and LVEF <35%.
+NOTE EF, ejection fraction; HF, heart failure; LMWH, low-molecular-weight heparin; LV, left ventricle; LVEF, left ventricular ejection fraction; PPCM, peripartum cardiomyopathy; WCD, wearable cardioverter defibrillator.
+
+TABLE 8 | 4503 | Recommendations for aortopathies, cardiac surgery, and pregnancy
+SUB Counselling
+REC I | C | It is recommended that women with aortic disease have counselling about the risk of aortic dissection in pregnancy and the post-partum period.
+REC I | C | It is recommended that women with a history of aortic dissection or -surgery have pre-pregnancy counselling about the high risk by an extended Pregnancy Heart Team (footnote c) considering the presence and type of genetic variant, aortic morphology, growth rate, and aetiology of aortic dissection.
+REC I | C | It is recommended that women with vascular Ehlers–Danlos syndrome wishing to become pregnant are counselled regarding the very high risk of pregnancy-related adverse events by a multidisciplinary team, considering family history, genetic variant, and previous vascular events.
+SUB Imaging
+REC I | C | Imaging of the entire aorta (footnote d) (CT or CMR) is recommended before pregnancy in women with known or suspected aortic disease.
+REC I | C | In women with aortic dilatation related to BAV, imaging (with TTE, and CMR/CT if needed) of the aortic root, ascending aorta, and descending aorta (to rule out coarctation) is recommended before pregnancy.
+REC I | C | In women with low-risk aortic disease (mWHO 2.0 classes II and II–III), one-time echocardiographic imaging between 20 and 30 weeks of gestation and imaging at 6 months post-partum is recommended.
+REC I | C | In women with moderate to high-risk aortic disease (mWHO 2.0 classes III and IV), repeated echocardiographic imaging every 4–12 weeks (depending on diagnosis and severity of dilatation) is recommended during pregnancy and until 6 months post-partum.
+REC I | C | CMR (without gadolinium) imaging of the entire aorta is recommended in pregnant women at risk of or with known aortic dilatation who have not had recent pre-pregnancy cross sectional imaging.
+SUB Treatment—medical
+REC I | C | When a woman with known aortic dilatation, history of dissection, or P/LP variant associated with aortic disease becomes pregnant, strict and individualized BP control is recommended.
+REC I | C | Beta-blocker therapy (footnote e) throughout pregnancy and in the post-partum period is recommended in women with MFS and other HTADs.
+REC I | C | Celiprolol is recommended in women with vascular Ehlers–Danlos syndrome during pregnancy and lactation.
+SUB Treatment—intervention/surgical
+REC I | C | It is recommended that indications for pre-pregnancy aortic root and/or ascending aortic surgery are guided by aortic morphology, underlying pathology, family history, genetic variant, previous vascular events, and patient's preference.
+REC I | C | It is recommended that centres managing pregnancies in women with moderate to high-risk aortic disease (mWHO 2.0 class III/IV) can provide cardiovascular surgery in case of peripartum adverse events.
+SUB Specific conditions
+REC I | C | In women with MFS and aortic root diameters >45 mm, surgery before pregnancy is recommended.
+REC I | C | In women with LDS with P/LP variants in TGFBR1, TGFBR2, and aortic root diameters ≥45 mm, surgery before pregnancy is recommended.
+REC I | C | In women with nsHTAD with P/LP variants in MYH11, ACTA2, PRKG1, or MYLK, and aortic root diameters ≥45 mm, surgery before pregnancy is recommended.
+REC I | C | In women with BAV and aortic root or ascending aortic diameter ≥50 mm, surgery before pregnancy is recommended.
+REC I | C | In women without an identifiable P/LP variant with aortic root or ascending aortic diameters ≥50 mm, surgery before pregnancy is recommended.
+REC IIa | C | In women with HTAD and aortic arch, descending aortic, or abdominal aortic diameters ≥50 mm, surgery before pregnancy should be considered.
+REC IIa | C | In women with LDS with P/LP variants in TGFB2, TGFB3, SMAD2, and SMAD3, and aortic root diameters ≥45 mm, surgery before pregnancy should be considered.
+REC IIa | C | In women with BAV and root phenotype or family history of aortic aneurysm or dissection, surgery before pregnancy should be considered if the aorta is ≥45 mm.
+REC IIa | C | In women without an identifiable P/LP variant with aortic root or ascending aortic aneurysm ≥45 mm, surgery before pregnancy should be considered in the presence of a family history of aortic aneurysm, aortic dissection, uncontrolled arterial hypertension, or on patient's preference.
+REC IIb | C | In women with MFS and aortic root diameters between 40 and 45 mm, surgery before pregnancy may be considered if risk factors (growth >3 mm/year, family history of aortic dissection) are present.
+REC IIb | C | In women with LDS with P/LP variants in TGFBR1 or TGFBR2 and aortic root diameters ≥40 mm, surgery before pregnancy may be considered.
+REC IIb | C | In women with nsHTAD and aortic root diameters ≥40–44 mm, surgery before pregnancy may be considered depending on the genetic variant, family history, and aortic growth rate.
+SUB Delivery
+REC I | C | In women with an aorta <40 mm, vaginal delivery is recommended.
+REC I | C | In women with vascular Ehlers–Danlos syndrome, caesarean section at 37 weeks is recommended for obstetrical reasons.
+REC IIa | C | In women with an aorta 40–45 mm, vaginal delivery with epidural anaesthesia and an expedited second stage should be considered.
+REC IIa | C | In women with an aorta ≥45 mm, caesarean section should be considered.
+REC IIa | C | In women with acute, subacute, or chronic aortic dissection, caesarean section should be considered.
+REC IIb | C | In women with an aorta 40–45 mm, caesarean section may be considered.
+REC III | C | The use of ergometrine post-delivery is not recommended in women with aortopathy.
+SUB Cardiac surgery during pregnancy
+REC IIa | C | Delivery before cardiac surgery should be considered as soon as the foetus is viable, taking gestational age, comorbidities, and the available level of neonatal care into account.
+REC IIb | C | Cardiac surgery may be considered during pregnancy when conservative and medical therapy has failed, and in situations that threaten the mother's life or that are not amenable to percutaneous treatment.
+NOTE BAV, bicuspid aortic valve; BP, blood pressure; CMR, cardiovascular magnetic resonance imaging; CT, computed tomography; HTAD, heritable thoracic aortic disease; LDS, Loeys–Dietz syndrome; MFS, Marfan syndrome; mWHO, modified World Health Organization; nsHTAD, non-syndromic heritable thoracic aortic disease; P/LP, pathogenic/likely pathogenic; TTE, transthoracic echocardiogram. c: Extended Pregnancy Heart Team: regular team + multidisciplinary aortic team—see also Section 4.1. d: In women with vascular Ehlers–Danlos syndrome and LDS, imaging should encompass the entire aorta, including supra-aortic vessels as well as iliac and femoral arteries. e: See Section 5.2.9 for beta-blocker choice.
+
+TABLE 9 | 4508 | Recommendations for congenital heart disease and pregnancy
+REC I | B | Vaginal delivery is recommended in most women with ACHD.
+REC I | C | It is recommended that all women with Fontan circulation who wish to become pregnant receive counselling from the Pregnancy Heart Team regarding the high risk of pregnancy-related adverse events.
+REC I | C | It is recommended that women with a systemic RV (Mustard/Senning or congenitally corrected TGA), in NYHA class III/IV, systemic ventricular dysfunction (EF <40%), or severe TR wishing to become pregnant are counselled by the Pregnancy Heart Team regarding the high risk of pregnancy-related adverse events.
+REC I | C | In women with significant haemodynamic lesions, discussion about guideline-directed interventions is recommended prior to pregnancy.
+NOTE ACHD, adult congenital heart disease; EF, ejection fraction; NYHA, New York Heart Association; RV, right ventricle; TGA, transposition of the great arteries; TR, tricuspid regurgitation.
+
+TABLE 10 | 4509 | Recommendations for pulmonary arterial hypertension and pregnancy
+REC I | C | It is recommended that women of childbearing potential with PAH wishing to become pregnant are counselled by a multidisciplinary team regarding the very high risk of pregnancy-related adverse events, encouraging a shared decision-making process about whether to become pregnant.
+REC I | C | It is recommended to provide clear contraceptive advice to women of childbearing potential with PAH.
+REC I | C | For women with PAH requiring pregnancy termination, it is recommended to perform this in PH centres.
+REC IIa | C | Right-heart catheterization should be considered during pregnancy if there is diagnostic uncertainty or to assist with important therapeutic decisions.
+REC III | C | Endothelin receptor antagonists, riociguat, and selexipag are not recommended during pregnancy.
+NOTE PAH, pulmonary arterial hypertension; PH, pulmonary hypertension.
+
+TABLE 11 | 4513 | Recommendations for venous thromboembolic diseases and pregnancy
+REC I | B | For pregnant or post-partum women at high risk (footnote c) of VTE, a prophylactic fixed dose of LMWH is recommended over a higher weight-adjusted dose to reduce the risk of VTE.
+REC I | B | In pregnant women or women in the post-partum period with suspicion of VTE (DVT and/or PE), an immediate formal diagnostic assessment with validated methods is recommended and should not be postponed.
+REC I | C | In pregnant women or women in the post-partum period with newly diagnosed VTE (DVT and/or PE), the involvement of the Pregnancy Heart Team, including a vascular specialist and a haematologist, is recommended.
+REC I | C | In pregnant or post-partum women with a diagnosis of VTE without haemodynamic instability, anticoagulation is recommended by using therapeutic-dose LMWH based on early pregnancy body weight.
+REC IIa | C | In pregnant women or women in the post-partum period with a strong clinical suspicion of VTE, initiation of treatment with a therapeutic dose of LMWH should be considered until the presence of VTE has been ruled out or confirmed.
+REC IIa | C | In pregnant or post-partum women with a diagnosis of acute high-risk PE (footnote d), a catheter-based reperfusion strategy or systemic thrombolysis should be considered.
+REC IIb | C | In pregnant or post-partum women with a diagnosis of acute high-risk PE (footnote d), surgical thrombectomy may be considered as an alternative to a catheter-based approach or systemic thrombolysis.
+NOTE DVT, deep vein thrombosis; LMWH, low-molecular-weight heparin; PE, pulmonary embolism; VTE, venous thromboembolism. c: See Supplementary data online, Table S5 for VTE risk factors. d: According to the Pulmonary Embolism Severity Index from the 2019 ESC Guidelines for the diagnosis and management of acute pulmonary embolism.
+
+TABLE 12 | 4516 | Recommendations for coronary artery disease and pregnancy
+REC I | C | In pregnant women with chest pain, it is recommended to exclude life-threatening cardiovascular conditions, including PE, ACS (including SCAD), and acute aortic syndrome.
+REC I | C | It is recommended to manage pregnant women with ACS in the same way as non-pregnant women, including diagnostic investigations and interventions.
+REC I | B | Low-dose ASA is recommended as the antiplatelet treatment of choice during pregnancy and lactation when single antiplatelet treatment is indicated.
+REC I | C | If DAPT is required, clopidogrel is recommended as the P2Y12 inhibitor of choice during pregnancy.
+REC I | C | The duration of DAPT (aspirin and clopidogrel) in pregnant women undergoing coronary stent implantation is recommended to be the same as in non-pregnant women, with an individual approach considering ischaemic risk and delivery-related bleeding risks.
+REC IIa | C | A vaginal delivery should be considered in most pregnant women with ACS, depending on LV function and clinical symptoms.
+REC IIb | C | Continuation of statins may be considered during pregnancy in women with established ASCVD.
+NOTE ACS, acute coronary syndrome; ASA, acetylsalicylic acid; ASCVD, atherosclerotic cardiovascular disease; DAPT, dual antiplatelet therapy; LV, left ventricular; PE, pulmonary embolism; SCAD, spontaneous coronary artery dissection.
+
+TABLE 13 | 4521 | Recommendations for hypertensive disorders and pregnancy
+REC I | B | It is recommended to aim for systolic BP <140 mmHg and diastolic BP <90 mmHg in pregnant women.
+REC I | C | Systolic BP ≥160 mmHg or diastolic BP ≥110 mmHg in a pregnant woman is an emergency, and treatment in a hospital setting is recommended.
+REC I | A | Low-dose aspirin (75–150 mg daily) is recommended in women at moderate or high risk of pre-eclampsia (i.e. at least one high-risk factor or two moderate-risk factors for pre-eclampsia) from weeks 12 to 36/37.
+REC I | B | In women with gestational hypertension, initiation of drug treatment is recommended at systolic BP ≥140 mmHg or diastolic BP ≥90 mmHg (footnote c).
+REC I | B | Methyldopa is recommended for the treatment of hypertension in pregnancy.
+REC I | C | Labetalol, metoprolol, and dihydropyridine CCBs are recommended for the treatment of hypertension in pregnancy.
+REC I | C | In severe hypertension, drug treatment with i.v. labetalol, urapidil, nicardipine, or oral short acting nifedipine or methyldopa is recommended for acute reduction in blood pressure. Intravenous hydralazine is a second-line option.
+REC I | C | In pre-eclampsia associated with pulmonary oedema, nitroglycerine given as an i.v. infusion is recommended.
+REC I | B | In women with pre-eclampsia without severe features, delivery is recommended at 37 weeks.
+REC I | C | It is recommended to expedite delivery in women with pre-eclampsia associated with adverse markers such as haemostatic disorders.
+REC I | B | In women with gestational hypertension, delivery is recommended at 39 weeks.
+REC IIa | C | Ambulatory BP or home BP monitoring should be considered to exclude white-coat and masked hypertension, which are common in pregnancy.
+REC IIb | B | Home BP monitoring may be considered as an adjunct to office BP measurements in pregnant women to detect new-onset hypertension or for monitoring BP control.
+NOTE BP, blood pressure; CCB, calcium channel blocker; i.v, intravenous. c: Office BP measurements.
+
+TABLE 14 | 4525 | Recommendations for supraventricular tachycardia and pregnancy
+SUB Acute management of SVT and AF
+REC I | C | Immediate electrical cardioversion is recommended for acute treatment of SVT with haemodynamic instability.
+REC I | C | Vagal manoeuvres and i.v. adenosine are recommended for conversion of haemodynamically stable supraventricular tachycardias.
+REC I | C | Intravenous beta-blockers (footnote c) (e.g. metoprolol) are recommended as the first-line option for acute rate control in pregnant women with AF or AF with preserved LVEF and rapid ventricular rate.
+REC IIa | C | Intravenous digoxin or verapamil (if preserved LVEF) should be considered as a second-line option for initial rate control in pregnant women with AF or AFL and rapid ventricular rate.
+REC IIb | C | Ibutilide or flecainide may be considered for termination of AF and AFL in pregnant women without structural heart disease.
+SUB Long-term management of SVT and AF
+REC I | C | Therapeutic anticoagulation with LMWH is recommended for pregnant women with persistent or permanent AF at elevated thromboembolic risk.
+REC I | C | Beta-1-selective blockers (footnote c) are recommended for rate control in pregnant women with AF, AFL, or FAT.
+REC I | C | Beta-1-selective blockers (footnote c) or verapamil are recommended for the prevention of SVT in women without pre-excitation on resting ECG.
+REC I | C | Flecainide or propafenone are recommended for the prevention of arrhythmias in pregnant women with WPW syndrome.
+REC IIa | C | Digoxin or verapamil should be considered for rate control in pregnant women with AF, AFL, or FAT when beta-blockers fail or are not tolerated.
+REC IIa | C | Flecainide, in addition to beta-blockers, should be considered for long-term AF rhythm control in pregnancy.
+REC IIb | C | Sotalol may be considered for rhythm management of AF and AFL with controlling for pro-arrhythmic risk factors as in non-pregnant women.
+REC IIb | C | Catheter ablation may be considered in pregnant women with recurrent, long symptomatic SVT, or with contraindications to pharmacological therapies.
+NOTE AF, atrial fibrillation; AFL, atrial flutter; ECG, electrocardiogram; FAT, focal atrial tachycardia; i.v., intravenous; LMWH, low-molecular-weight heparin; LVEF, left ventricular ejection fraction; SVT, supraventricular tachycardia; WPW, Wolff–Parkinson–White. c: Except for atenolol.
+
+TABLE 15 | 4528 | Recommendations for ventricular tachycardia, device implantation, catheter ablation, and pregnancy
+REC I | C | Immediate electrical cardioversion is recommended for both unstable and stable ventricular tachycardias.
+REC I | C | Beta-blockers or verapamil are recommended for the prevention of idiopathic sustained VT.
+REC I | C | If an ICD, pacemaker, or resynchronization therapy device is indicated during pregnancy, implantation is recommended with optimal radiation protection.
+REC IIa | C | In idiopathic RVOT-VT, flecainide should be considered if beta-blockers fail, to prevent recurrence.
+REC IIa | C | For acute conversion of haemodynamically stable sustained VTs during pregnancy, i.v. beta-blocker, adenosine (idiopathic RVOT-VT), verapamil (fascicular VT), procainamide, or overdrive ventricular pacing (ICD lead) should be considered.
+REC IIa | C | When performing catheter ablation during pregnancy, the use of non-fluoroscopic mapping and navigation systems should be considered.
+REC IIb | C | Catheter ablation with electro-anatomical mapping systems may be considered in experienced centres in the case of sustained drug-refractory, recurrent, and/or poorly tolerated VT if there are no other alternatives.
+NOTE ICD, implantable cardioverter defibrillator; i.v., intravenous; RVOT, right ventricular outflow tract; VT ventricular tachycardia.
+
+TABLE 16 | 4530 | Recommendations for cardiac arrest and pregnancy
+REC I | C | Continuous manual left uterine displacement during CPR in pregnant women (≥20 weeks) with cardiac arrest is recommended to relieve aortocaval compression.
+REC I | C | It is recommended to establish i.v. access above the diaphragm to ensure that the i.v. therapy is not obstructed by the gravid uterus.
+REC I | C | It is recommended to perform the same chest compressions and defibrillation protocols in pregnant as in non-pregnant women.
+REC I | C | Anterolateral defibrillator pad placement is recommended with the lateral pad placed under the breast.
+REC I | C | It is recommended that no drugs are withheld in pregnant women with cardiac arrest due to concerns of teratogenicity.
+REC IIa | C | Immediate caesarean section at the site of the arrest should be considered and immediately prepared if ROSC has not been achieved in the mother after 4 min of resuscitative efforts and if the foetus is viable, taking gestational age, comorbidities, and the available level of medical care into account.
+NOTE CPR, cardiopulmonary resuscitation; i.v, intravenous; ROSC, return of spontaneous circulation.
+
+TABLE 17 | 4530 | Recommendation for congenital atrioventricular block and pregnancy
+REC III | C | In pregnant women with asymptomatic congenital AV block, normal cardiac anatomy and function, a narrow QRS complex, and ventricular rate (≥50 b.p.m.), a prophylactic temporary pacemaker during delivery is not recommended.
+NOTE AV, atrioventricular; b.p.m., beats per minute; QRS, Q, R, and S waves.
+
+TABLE 18 | 4533 | Recommendations for native valve disease and pregnancy
+REC I | C | Intervention is recommended before pregnancy in symptomatic patients with severe aortic stenosis.
+REC I | C | Intervention is recommended before pregnancy in women with mitral stenosis and a valve area <1.5 cm2.
+REC I | C | In pregnant women with symptomatic mitral stenosis or pulmonary hypertension, restricted activities and beta-blockers are recommended.
+REC I | C | In pregnant women with mitral stenosis, diuretics are recommended when congestive symptoms persist despite beta-blockers.
+REC I | C | Full therapeutic-dose anticoagulation is recommended in women with mitral stenosis complicated by AF, left atrial thrombus, or prior embolism.
+REC I | C | Surgical treatment is recommended before pregnancy in women with severe aortic or mitral regurgitation with symptoms, impaired ventricular function, or marked ventricular dilatation.
+REC I | C | Diuretics are recommended in pregnant women with regurgitant lesions when symptoms or signs of congestion occur.
+REC IIa | C | Intervention should be considered before pregnancy in those with asymptomatic severe aortic stenosis after counselling on the risks and benefits.
+REC IIa | C | Percutaneous mitral commissurotomy for mitral stenosis should be considered in pregnant women with severe symptoms or systolic pulmonary artery pressure >50 mmHg despite medical therapy.
+REC IIa | C | Valve surgery during pregnancy should only be considered when there is a maternal mortality risk and other treatment options have failed.
+REC IIb | C | In very selected symptomatic pregnant women with severe aortic stenosis not responding to medical therapy, non-surgical options such as balloon valvuloplasty or TAVI may be considered.
+NOTE AF, atrial fibrillation; TAVI, transcatheter aortic valve implantation.
+
+TABLE 19 | 4534 | Recommendations for prosthetic valves and pregnancy
+REC I | B | A bioprosthetic valve is recommended (over a mechanical valve) in young women contemplating pregnancy requiring a valve prosthesis.
+REC I | C | It is recommended that the type of valve surgery or intervention for a woman contemplating pregnancy is chosen in consultation with the Pregnancy Heart Team.
+SUB Women with mechanical heart valves
+REC I | C | It is recommended that a care plan documenting the agreed anticoagulant strategy (including the decision to continue VKAs or converting to therapeutic-dose LMWH in the first trimester) is in place for women of childbearing age with an MHV prior to pregnancy or as soon as pregnancy is recognized.
+REC I | C | It is recommended that pregnant women with an MHV are managed by the Pregnancy Heart Team.
+REC I | C | In pregnant women on VKAs, it is recommended to perform INR monitoring weekly or at a minimum every 2 weeks.
+REC I | C | In pregnant women with MHVs on therapeutic-dose LMWH, it is recommended to check peak anti-factor Xa levels and to target levels according to individualized risk.
+REC IIa | C | During the second and third trimesters until the 36th week, continuing VKAs should be considered in women with prosthetic heart valves at higher risk of thrombosis.
+REC IIb | C | During the second and third trimesters, continuing LMWH with anti-factor Xa level monitoring and dose adjustment may be considered in women at lower risk of thrombosis.
+REC III | C | LMWH is not recommended when anti-factor Xa level monitoring is not available.
+NOTE INR, international normalized ratio; LMWH, low-molecular-weight heparin; MHV, mechanical heart valve; VKA, vitamin K antagonist.
+
+TABLE 20 | 4536 | Recommendations for chronic and acute heart failure and pregnancy
+SUB Chronic heart failure
+REC I | C | It is recommended that women with HFrEF are advised about the risk of deterioration of cardiac function during pregnancy and peripartum.
+REC I | C | In pregnant women with HFrEF, it is recommended that non-selective beta-blockers are switched to beta-1-selective blockers (metoprolol, bisoprolol) with close maternal and foetal monitoring.
+REC I | C | Anticoagulation with therapeutic doses of LMWH is recommended in pregnant women with intracardiac thrombus or decreased LV function with EF <35%.
+REC I | C | It is recommended to optimize HF guideline-directed medical therapy after delivery, taking contraindicated drugs during lactation into account (footnote c).
+REC IIb | C | Due to the high metabolic demands of lactation, avoiding lactation may be considered in women with severe HF.
+REC III | C | ACE-Is, ARBs, ARNIs, MRAs, ivabradine, and SGLT2 inhibitors are not recommended during pregnancy due to adverse foetal effects.
+SUB Acute heart failure
+REC I | C | Inotropes and/or vasopressors are recommended in pregnant women with cardiogenic shock with levosimendan, dobutamine, and milrinone as recommended agents.
+REC I | C | Urgent delivery with caesarean section is recommended in pregnant women with cardiogenic shock as soon as the foetus is viable, taking gestational age, comorbidities, and the available level of medical care into account.
+REC IIa | C | Early transfer of pregnant women in cardiogenic shock to a facility providing mechanical circulatory support should be considered.
+REC IIb | B | Preventing lactation may be considered in women with severe HF due to the high metabolic demands of lactation.
+NOTE ACE-I, angiotensin-converting enzyme inhibitor; ARB, angiotensin receptor blocker; ARNI, angiotensin receptor/neprilysin inhibitor; EF, ejection fraction; HF, heart failure; HFrEF, heart failure with reduced ejection fraction; LMWH, low-molecular-weight heparin; LV, left ventricle; MRA, mineralocorticoid receptor antagonist; SGLT2, sodium–glucose co-transporter-2. c: See Figure 6 and Supplementary data online, Table S2.
+
+TABLE 21 | 4538 | Recommendations for heart transplantation and pregnancy
+REC I | C | It is recommended to postpone pregnancy until at least 1 year after heart transplantation, taking individual risk factors into account.
+REC I | C | In women with a heart transplant, it is recommended that immunosuppression serum drug levels are monitored during pregnancy every 4 weeks until the 32nd week, then every 2 weeks until the 36th week, then weekly until delivery, and for 6–12 months after delivery to guide dosing.
+REC I | C | It is recommended to perform weekly monitoring of donor-specific antibodies for at least 6–12 months after delivery.
+REC IIa | C | Paternal HLA testing prior to conception should be considered due to the risk of developing donor-specific antibodies.
+REC III | C | Mycophenolic acid therapy is not recommended in pregnancy and should be discontinued 6 weeks before conception.
+NOTE HLA, human leucocyte antigen.
+
+TABLE 22 | 4539 | Recommendations for cardio-oncology and pregnancy
+REC I | C | It is recommended that pregnant women with cancer who require cardiotoxic cancer therapy are jointly managed by the Pregnancy Heart Team and the cardio-oncology team.
+REC IIb | C | Cardiac troponin and NP measurements may be considered at baseline and during anthracycline chemotherapy in pregnant women with cancer.
+NOTE NP, natriuretic peptide.
+
+TABLE 23 | 4542 | Recommendations for long-term effects of adverse pregnancy outcomes
+REC I | B | It is recommended to undertake a cardiovascular risk assessment in women with APOs, to recognize and document APOs when CVD risk is evaluated in women, and to provide counselling on the importance of healthy lifestyle choices that optimize cardiovascular health.
+REC I | B | In women with persistent post-partum hypertension beyond 6 weeks to 3 months post-partum, initiation of antihypertensive therapy with reference to lactating status is recommended following current guidelines.
+REC I | C | In cases where adoption of healthy lifestyle choices alone is inadequate to control post-partum glucose levels, initiation of pharmacotherapy following current guidelines is recommended.
+REC I | C | It is recommended that women with a history of GDM undergo a formal oGTT 6–12 weeks post-partum with a repeat assessment at 6–12 months and regular annual follow-up visits to screen for diabetes.
+REC I | C | Nifedipine and labetalol (metoprolol if labetalol is unavailable) are recommended as treatments for uncomplicated post-partum hypertension in the first 6 weeks after delivery.
+REC IIa | C | In women with a history of any APO, cardiovascular risk assessment should be considered at 3 months post-partum with repeat assessment at 6–12 months after implementation of appropriate lifestyle interventions, and regular long-term follow-up thereafter.
+REC IIb | C | Breastfeeding may be considered in order to lower the future cardiovascular risk in women with APOs.
+NOTE APO, adverse pregnancy outcomes; CVD, cardiovascular disease; GDM, gestational diabetes mellitus; oGTT, oral glucose tolerance test.

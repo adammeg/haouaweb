@@ -1,0 +1,1073 @@
+{
+  "_comment": "Règles de la santé mentale périnatale (NICE CG192) ; mêmes principes (ancrage, signature).",
+  "rules": [
+    {
+      "rule_id": "OB-PSY-REPERAGE-001",
+      "version": "1.0.0",
+      "title": "Repérage de la dépression et de l'anxiété pendant la grossesse et le post-partum : deux questions de Whooley et GAD-2 ; EPDS ou PHQ-9 si positif ; GAD-7 si GAD-2 ≥ 3 (NICE CG192)",
+      "domain": "obstetrique",
+      "subdomain": "santé mentale périnatale",
+      "pathology_ids": [
+        "OB-37"
+      ],
+      "trigger": "suivi de grossesse et post-partum",
+      "trigger_variables": [
+        "whooley_positive",
+        "gad2_score"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 40,
+      "applicability": {
+        "any": [
+          {
+            "var": "phase",
+            "op": "==",
+            "value": "antenatal"
+          },
+          {
+            "var": "phase",
+            "op": "==",
+            "value": "postnatal"
+          }
+        ]
+      },
+      "criteria": {
+        "any": [
+          {
+            "var": "whooley_positive",
+            "op": "known"
+          },
+          {
+            "var": "gad2_score",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [],
+      "optional_variables": [
+        "whooley_positive",
+        "gad2_score"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Repérage en début de grossesse, au début du post-partum et à chaque contact (première année) : deux questions de repérage de la dépression et GAD-2 ; dépression et troubles anxieux sont sous-repérés ; la femme peut hésiter à en parler (peur de la stigmatisation ou du placement de l'enfant).",
+        "quote_refs": [
+          "NICE-CG192-2020-1.5.4",
+          "NICE-CG192-2020-1.5.8",
+          "NICE-CG192-2020-1.5.3",
+          "NICE-CG192-2020-1.5.1"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-CG192-2020-1.5.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.5.8",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.5.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.5.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.5.6",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.5.5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.5.7",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Score GAD-2 saisi (0 à 6).",
+      "limitations": "NICE CG192 (santé mentale anténatale et postnatale, mise à jour 2020) ; décision partagée ; organisation britannique (services de santé mentale périnatale) adaptée au contexte local ; aucune dose de psychotrope dans la source.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "GAD-2 = 3",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "gad2_score",
+              "value": 3
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "all": [
+              {
+                "var": "gad2_score",
+                "op": "known"
+              },
+              {
+                "var": "gad2_score",
+                "op": ">=",
+                "value": 3,
+                "unit": "points",
+                "anchor": "scores 3 or more on the GAD‑2 scale"
+              }
+            ]
+          },
+          "message": "GAD-2 ≥ 3 : GAD-7 pour compléter l'évaluation, ou orientation vers le médecin traitant (vers un professionnel de santé mentale si un trouble sévère est suspecté).",
+          "quote_refs": [
+            "NICE-CG192-2020-1.5.6"
+          ]
+        },
+        {
+          "when": {
+            "var": "whooley_positive",
+            "op": "is_true"
+          },
+          "message": "Question de repérage de la dépression positive : EPDS ou PHQ-9 dans le cadre d'une évaluation complète, ou orientation vers le médecin traitant (professionnel de santé mentale si trouble sévère suspecté).",
+          "quote_refs": [
+            "NICE-CG192-2020-1.5.5"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "whooley_positive",
+                "op": "is_false"
+              },
+              {
+                "var": "gad2_score",
+                "op": "known"
+              },
+              {
+                "var": "gad2_score",
+                "op": "<",
+                "value": 3,
+                "unit": "points",
+                "anchor": "scores less than 3 on the GAD‑2 scale"
+              }
+            ]
+          },
+          "message": "Repérage négatif : si une inquiétude persiste sur un trouble anxieux, demander si elle évite des lieux ou des activités et si cela lui pose problème.",
+          "quote_refs": [
+            "NICE-CG192-2020-1.5.7"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "e57bd6a708fdfb8b16a4357f5da0cd881f6a2f18689d9b376962d27d5ab64f50",
+      "review_note": "Validation du 09/12/2026 (lots 27 à 30 : incontinence urinaire et prolapsus NICE NG123, suites de couches NICE NG194, santé mentale périnatale NICE CG192, hyperprolactinémie Pituitary Society 2023 / Endocrine Society 2011 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-PSY-SEVERE-001",
+      "version": "1.0.0",
+      "title": "Antécédent de maladie mentale sévère ou antécédent familial de maladie mentale périnatale sévère : orientation vers la psychiatrie périnatale, plan de soins écrit, vigilance pour une psychose du post-partum dans les 2 premières semaines (NICE CG192)",
+      "domain": "obstetrique",
+      "subdomain": "santé mentale périnatale",
+      "pathology_ids": [
+        "OB-37"
+      ],
+      "trigger": "suivi de grossesse et post-partum",
+      "trigger_variables": [
+        "severe_mental_illness_history",
+        "family_history_severe_perinatal_mental_illness"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 60,
+      "applicability": {
+        "any": [
+          {
+            "var": "phase",
+            "op": "==",
+            "value": "antenatal"
+          },
+          {
+            "var": "phase",
+            "op": "==",
+            "value": "postnatal"
+          },
+          {
+            "var": "preconception_context",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "any": [
+          {
+            "var": "severe_mental_illness_history",
+            "op": "is_true"
+          },
+          {
+            "var": "family_history_severe_perinatal_mental_illness",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "recommendation",
+        "message": "Maladie mentale sévère actuelle ou passée : orientation vers un service de psychiatrie (de préférence périnatale) pour évaluation et traitement, médecin traitant informé ; conseil préconceptionnel si projet de grossesse ; plan de soins écrit couvrant grossesse, accouchement et post-partum ; après la naissance, réévaluer le traitement psychotrope dès que la femme est stable ; vigilance pour une psychose du post-partum dans les 2 premières semaines (aussi en cas d'antécédent familial au premier degré) ; hospitalisation éventuelle dans une unité mère-bébé.",
+        "quote_refs": [
+          "NICE-CG192-2020-1.5.9",
+          "NICE-CG192-2020-1.5.10",
+          "NICE-CG192-2020-1.4.2",
+          "NICE-CG192-2020-1.6.6",
+          "NICE-CG192-2020-1.9.1",
+          "NICE-CG192-2020-1.5.11",
+          "NICE-CG192-2020-1.10.1"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-CG192-2020-1.5.9",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.5.10",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.4.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.6.6",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.9.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.5.11",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.10.1",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Antécédents saisis par le médecin.",
+      "limitations": "NICE CG192 (santé mentale anténatale et postnatale, mise à jour 2020) ; décision partagée ; organisation britannique (services de santé mentale périnatale) adaptée au contexte local ; aucune dose de psychotrope dans la source.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "antécédent familial",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "family_history_severe_perinatal_mental_illness",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "d025788247e4d50c64081bf881b411bdf77eade3e92fc6735dd6d3c20e1c0c6f",
+      "review_note": "Validation du 09/12/2026 (lots 27 à 30 : incontinence urinaire et prolapsus NICE NG123, suites de couches NICE NG194, santé mentale périnatale NICE CG192, hyperprolactinémie Pituitary Society 2023 / Endocrine Society 2011 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-PSY-URGENCE-001",
+      "version": "1.0.0",
+      "title": "Urgence psychiatrique périnatale : psychose du post-partum suspectée (évaluation spécialisée dans les 4 heures) ; risque suicidaire (aide adaptée au niveau de risque) (NICE CG192)",
+      "domain": "obstetrique",
+      "subdomain": "santé mentale périnatale",
+      "pathology_ids": [
+        "OB-37"
+      ],
+      "trigger": "suivi de grossesse et post-partum",
+      "trigger_variables": [
+        "perinatal_mh_emergency"
+      ],
+      "kind": "alert",
+      "severity": "high",
+      "priority": 90,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "perinatal_mh_emergency",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "perinatal_mh_emergency"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "alert",
+        "message": "Urgence psychiatrique périnatale : évaluation des risques avec la femme (auto-négligence, auto-agression, idées et intentions suicidaires, risque pour autrui dont le bébé) ; protection de l'enfant selon les protocoles locaux si besoin.",
+        "quote_refs": [
+          "NICE-CG192-2020-1.6.3",
+          "NICE-CG192-2020-1.6.4"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-CG192-2020-1.6.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.6.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.5.12",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.6.5",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Alerte non masquable.",
+      "limitations": "NICE CG192 (santé mentale anténatale et postnatale, mise à jour 2020) ; décision partagée ; organisation britannique (services de santé mentale périnatale) adaptée au contexte local ; aucune dose de psychotrope dans la source.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "psychose",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "postpartum",
+              "value": true
+            },
+            {
+              "var": "perinatal_mh_emergency",
+              "value": "psychose_post_partum"
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "perinatal_mh_emergency",
+            "op": "in",
+            "values": [
+              "psychose_post_partum"
+            ]
+          },
+          "message": "Symptômes d'apparition brutale évoquant une psychose du post-partum : orientation vers un service de psychiatrie (de préférence périnatale) pour une évaluation immédiate, dans les 4 heures.",
+          "quote_refs": [
+            "NICE-CG192-2020-1.5.12"
+          ]
+        },
+        {
+          "when": {
+            "var": "perinatal_mh_emergency",
+            "op": "in",
+            "values": [
+              "risque_suicidaire"
+            ]
+          },
+          "message": "Risque d'auto-agression ou suicidaire : vérifier le soutien social, organiser une aide adaptée au niveau de risque, informer les professionnels concernés, conseiller de recourir à l'aide si la situation s'aggrave.",
+          "quote_refs": [
+            "NICE-CG192-2020-1.6.5"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "54722c6017a70fd8759caf3514efc6be907c3b950252fd0834f95b5c27d8432b",
+      "review_note": "Validation du 09/12/2026 (lots 27 à 30 : incontinence urinaire et prolapsus NICE NG123, suites de couches NICE NG194, santé mentale périnatale NICE CG192, hyperprolactinémie Pituitary Society 2023 / Endocrine Society 2011 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-PSY-MED-001",
+      "version": "1.0.0",
+      "title": "Psychotropes avant, pendant et après la grossesse : seuil de prescription plus élevé, molécule au profil le moins risqué, dose minimale efficace, monothérapie ; valproate et carbamazépine à éviter ; lithium sous surveillance (NICE CG192)",
+      "domain": "obstetrique",
+      "subdomain": "santé mentale périnatale",
+      "pathology_ids": [
+        "OB-37"
+      ],
+      "trigger": "suivi de grossesse et post-partum",
+      "trigger_variables": [
+        "psychotropic_drug"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 55,
+      "applicability": {
+        "any": [
+          {
+            "var": "phase",
+            "op": "==",
+            "value": "antenatal"
+          },
+          {
+            "var": "phase",
+            "op": "==",
+            "value": "postnatal"
+          },
+          {
+            "var": "preconception_context",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "psychotropic_drug",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "psychotropic_drug"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Psychotropes en période périnatale : discuter le seuil plus élevé des traitements médicamenteux et l'intérêt d'une intervention psychologique ; si un traitement est nécessaire, avis spécialisé, molécule au profil de risque le plus bas, dose minimale efficace (une dose infra-thérapeutique expose aussi le fœtus), une seule molécule si possible ; exposition tératogène au premier trimestre : confirmer la grossesse, expliquer que l'arrêt n'efface pas le risque, proposer le dépistage des anomalies fœtales ; examen néonatal complet si traitement pendant la grossesse ; surveiller le bébé si traitement pendant l'allaitement ; arrêt décidé par la femme : discuter les risques et renforcer la surveillance.",
+        "quote_refs": [
+          "NICE-CG192-2020-1.4.10",
+          "NICE-CG192-2020-1.4.12",
+          "NICE-CG192-2020-1.4.15",
+          "NICE-CG192-2020-1.9.2",
+          "NICE-CG192-2020-1.9.11",
+          "NICE-CG192-2020-1.4.13",
+          "NICE-CG192-2020-1.4.14"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-CG192-2020-1.4.10",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.4.12",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.4.15",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.9.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.9.11",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.4.13",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.4.14",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.4.27",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.4.28",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.4.29",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.2.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.4.30",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.4.31",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.9.8",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.4.33",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.4.34",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.4.35",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.4.36",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.4.37",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.4.32",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.4.18",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.4.19",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.4.23",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.4.20",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.4.24",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.4.25",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.4.26",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.4.22",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.4.16",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.4.17",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.9.9",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Molécule saisie par le médecin.",
+      "limitations": "NICE CG192 (santé mentale anténatale et postnatale, mise à jour 2020) ; décision partagée ; organisation britannique (services de santé mentale périnatale) adaptée au contexte local ; aucune dose de psychotrope dans la source.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "lithium",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "psychotropic_drug",
+              "value": "lithium"
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "psychotropic_drug",
+            "op": "in",
+            "values": [
+              "valproate"
+            ]
+          },
+          "message": "Valproate : ne pas le prescrire pour un trouble psychique chez une femme en âge de procréer qui envisage une grossesse, est enceinte ou envisage d'allaiter ; projet de grossesse : arrêt progressif ; grossesse : arrêt (malformations et troubles du neurodéveloppement).",
+          "quote_refs": [
+            "NICE-CG192-2020-1.4.27",
+            "NICE-CG192-2020-1.4.28",
+            "NICE-CG192-2020-1.4.29",
+            "NICE-CG192-2020-1.2.3"
+          ]
+        },
+        {
+          "when": {
+            "var": "psychotropic_drug",
+            "op": "in",
+            "values": [
+              "carbamazepine"
+            ]
+          },
+          "message": "Carbamazépine : ne pas la prescrire pour un trouble psychique en cas de projet de grossesse, de grossesse ou d'allaitement ; si elle est déjà prise, discuter l'arrêt ; allaitement non encouragé.",
+          "quote_refs": [
+            "NICE-CG192-2020-1.4.30",
+            "NICE-CG192-2020-1.4.31",
+            "NICE-CG192-2020-1.9.8"
+          ]
+        },
+        {
+          "when": {
+            "var": "psychotropic_drug",
+            "op": "in",
+            "values": [
+              "lithium"
+            ]
+          },
+          "message": "Lithium : seulement si les antipsychotiques ont échoué ; risque de malformation cardiaque au premier trimestre ; grossesse chez une femme stable : arrêt progressif sur 4 semaines à envisager (risque de rechute, surtout après l'accouchement) ; si poursuivi : lithiémie toutes les 4 semaines puis chaque semaine à partir de la 36e semaine, hydratation, accouchement à l'hôpital, arrêt pendant le travail et lithiémie 12 heures après la dernière prise ; allaitement non encouragé.",
+          "quote_refs": [
+            "NICE-CG192-2020-1.4.33",
+            "NICE-CG192-2020-1.4.34",
+            "NICE-CG192-2020-1.4.35",
+            "NICE-CG192-2020-1.4.36",
+            "NICE-CG192-2020-1.4.37",
+            "NICE-CG192-2020-1.9.8"
+          ]
+        },
+        {
+          "when": {
+            "var": "psychotropic_drug",
+            "op": "in",
+            "values": [
+              "lamotrigine"
+            ]
+          },
+          "message": "Lamotrigine : dosages fréquents avant, pendant et après la grossesse (taux très variables).",
+          "quote_refs": [
+            "NICE-CG192-2020-1.4.32"
+          ]
+        },
+        {
+          "when": {
+            "var": "psychotropic_drug",
+            "op": "in",
+            "values": [
+              "benzodiazepine"
+            ]
+          },
+          "message": "Benzodiazépines : seulement pour l'anxiété ou l'agitation sévère de courte durée ; arrêt progressif à envisager en cas de projet de grossesse, de grossesse ou d'allaitement.",
+          "quote_refs": [
+            "NICE-CG192-2020-1.4.18",
+            "NICE-CG192-2020-1.4.19"
+          ]
+        },
+        {
+          "when": {
+            "var": "psychotropic_drug",
+            "op": "in",
+            "values": [
+              "antipsychotique"
+            ]
+          },
+          "message": "Antipsychotique : poursuivre si la femme est stable et à risque de rechute ; conseils alimentaires et surveillance de la prise de poids ; HGPO pour dépister un diabète gestationnel ; pas de forme retard sauf bonne réponse et antécédent de mauvaise observance ; prolactine à doser en cas de projet de grossesse sous antipsychotique hyperprolactinémiant.",
+          "quote_refs": [
+            "NICE-CG192-2020-1.4.23",
+            "NICE-CG192-2020-1.4.20",
+            "NICE-CG192-2020-1.4.24",
+            "NICE-CG192-2020-1.4.25",
+            "NICE-CG192-2020-1.4.26",
+            "NICE-CG192-2020-1.4.22"
+          ]
+        },
+        {
+          "when": {
+            "var": "psychotropic_drug",
+            "op": "in",
+            "values": [
+              "antidepresseur"
+            ]
+          },
+          "message": "Antidépresseur (tricyclique, ISRS, IRSN) : tenir compte de la réponse antérieure, du terme (risque d'hémorragie du post-partum avec ISRS et IRSN le mois précédant l'accouchement), des données de sécurité (cardiopathies, hypertension pulmonaire persistante du nouveau-né) et, en cas d'allaitement, de l'incertitude sur la sécurité pour le bébé.",
+          "quote_refs": [
+            "NICE-CG192-2020-1.4.16",
+            "NICE-CG192-2020-1.4.17",
+            "NICE-CG192-2020-1.9.9"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "70d798c8e81f145c9054c5ea8c3fd7e71c538f70f1fc9349bb18294e6c721cdc",
+      "review_note": "Validation du 09/12/2026 (lots 27 à 30 : incontinence urinaire et prolapsus NICE NG123, suites de couches NICE NG194, santé mentale périnatale NICE CG192, hyperprolactinémie Pituitary Society 2023 / Endocrine Society 2011 ; points signalés acceptés tels qu'implémentés)"
+    },
+    {
+      "rule_id": "OB-PSY-TTT-001",
+      "version": "1.0.0",
+      "title": "Trouble psychique périnatal : traitement selon le diagnostic (auto-assistance guidée, TCC, antidépresseur, antipsychotique, sevrage accompagné) ; évaluation dans les 2 semaines et intervention dans le mois (NICE CG192)",
+      "domain": "obstetrique",
+      "subdomain": "santé mentale périnatale",
+      "pathology_ids": [
+        "OB-37"
+      ],
+      "trigger": "suivi de grossesse et post-partum",
+      "trigger_variables": [
+        "perinatal_mh_diagnosis"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 50,
+      "applicability": {
+        "any": [
+          {
+            "var": "phase",
+            "op": "==",
+            "value": "antenatal"
+          },
+          {
+            "var": "phase",
+            "op": "==",
+            "value": "postnatal"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "perinatal_mh_diagnosis",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "perinatal_mh_diagnosis"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Trouble psychique pendant la grossesse ou le post-partum : évaluation complète (antécédents, santé physique, alcool et drogues, vécu de la grossesse, relation mère-bébé, soutien social) et évaluation des risques ; évaluation dans les 2 semaines suivant l'orientation et intervention psychologique dans le mois ; relation mère-bébé évaluée à chaque contact ; allaitement encouragé sauf sous carbamazépine, clozapine ou lithium.",
+        "quote_refs": [
+          "NICE-CG192-2020-1.6.1",
+          "NICE-CG192-2020-1.6.3",
+          "NICE-CG192-2020-1.7.3",
+          "NICE-CG192-2020-1.9.12",
+          "NICE-CG192-2020-1.9.8"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-CG192-2020-1.6.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.6.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.7.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.9.12",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.9.8",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.8.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.8.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.8.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.8.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.8.5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.8.6",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.8.9",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.8.8",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.8.10",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.9.5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.9.6",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.9.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.8.7",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.8.11",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.8.12",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.8.13",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.8.14",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.8.15",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.9.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.8.17",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.8.19",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.8.16",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.8.18",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.8.20",
+          "role": "recommandation"
+        },
+        {
+          "ref": "NICE-CG192-2020-1.8.22",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "Diagnostic saisi par le médecin.",
+      "limitations": "NICE CG192 (santé mentale anténatale et postnatale, mise à jour 2020) ; décision partagée ; organisation britannique (services de santé mentale périnatale) adaptée au contexte local ; aucune dose de psychotrope dans la source.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-09",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "dépression modérée",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "postpartum",
+              "value": true
+            },
+            {
+              "var": "perinatal_mh_diagnosis",
+              "value": "depression_moderee_severe"
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "perinatal_mh_diagnosis",
+            "op": "in",
+            "values": [
+              "depression_legere_moderee"
+            ]
+          },
+          "message": "Dépression légère à modérée ou symptômes infra-cliniques persistants : auto-assistance guidée ; antécédent de dépression sévère : antidépresseur à envisager ; sous antidépresseur au début de la grossesse : discuter un arrêt progressif.",
+          "quote_refs": [
+            "NICE-CG192-2020-1.8.1",
+            "NICE-CG192-2020-1.8.2",
+            "NICE-CG192-2020-1.8.4"
+          ]
+        },
+        {
+          "when": {
+            "var": "perinatal_mh_diagnosis",
+            "op": "in",
+            "values": [
+              "depression_moderee_severe"
+            ]
+          },
+          "message": "Dépression modérée ou sévère : intervention psychologique de haute intensité (TCC), antidépresseur si la femme le préfère, refuse ou ne répond pas à la psychothérapie (après information sur les risques), ou association ; sous traitement pour dépression sévère : poursuite, changement ou association discutés.",
+          "quote_refs": [
+            "NICE-CG192-2020-1.8.3",
+            "NICE-CG192-2020-1.8.5",
+            "NICE-CG192-2020-1.8.6"
+          ]
+        },
+        {
+          "when": {
+            "var": "perinatal_mh_diagnosis",
+            "op": "in",
+            "values": [
+              "anxiete"
+            ]
+          },
+          "message": "Trouble anxieux : intervention psychologique de basse ou haute intensité en première intention ; symptômes infra-cliniques persistants : auto-assistance guidée sur 2 à 3 mois.",
+          "quote_refs": [
+            "NICE-CG192-2020-1.8.9",
+            "NICE-CG192-2020-1.8.8",
+            "NICE-CG192-2020-1.8.10"
+          ]
+        },
+        {
+          "when": {
+            "var": "perinatal_mh_diagnosis",
+            "op": "in",
+            "values": [
+              "tspt_accouchement"
+            ]
+          },
+          "message": "Stress post-traumatique après un accouchement, une fausse couche, une mort fœtale ou néonatale : TCC centrée sur le trauma ou EMDR ; pas de séance unique de « reviviscence » ; peur extrême de l'accouchement : entretien avec un professionnel de la santé mentale périnatale.",
+          "quote_refs": [
+            "NICE-CG192-2020-1.9.5",
+            "NICE-CG192-2020-1.9.6",
+            "NICE-CG192-2020-1.9.4",
+            "NICE-CG192-2020-1.8.7"
+          ]
+        },
+        {
+          "when": {
+            "var": "perinatal_mh_diagnosis",
+            "op": "in",
+            "values": [
+              "trouble_alimentaire"
+            ]
+          },
+          "message": "Trouble du comportement alimentaire : intervention psychologique, surveillance rapprochée, échographies de croissance fœtale à discuter, conseils nutritionnels.",
+          "quote_refs": [
+            "NICE-CG192-2020-1.8.11"
+          ]
+        },
+        {
+          "when": {
+            "var": "perinatal_mh_diagnosis",
+            "op": "in",
+            "values": [
+              "usage_substances"
+            ]
+          },
+          "message": "Consommation d'alcool ou de drogues : intervention brève si usage à risque, service d'addictologie si usage nocif ou dépendance ; dépendance à l'alcool : sevrage accompagné (de préférence hospitalier) ; dépendance aux opioïdes : désintoxication accompagnée (risque de surdose après l'accouchement en cas de reprise) ; examen néonatal complet et suivi du bébé.",
+          "quote_refs": [
+            "NICE-CG192-2020-1.8.12",
+            "NICE-CG192-2020-1.8.13",
+            "NICE-CG192-2020-1.8.14",
+            "NICE-CG192-2020-1.8.15",
+            "NICE-CG192-2020-1.9.3"
+          ]
+        },
+        {
+          "when": {
+            "var": "perinatal_mh_diagnosis",
+            "op": "in",
+            "values": [
+              "trouble_bipolaire_ou_psychose"
+            ]
+          },
+          "message": "Trouble bipolaire ou psychose : manie ou psychose sans traitement, proposer un antipsychotique ; trouble bipolaire avec arrêt du lithium ou projet d'allaitement : antipsychotique en prophylaxie ; interventions psychologiques adaptées ; électroconvulsivothérapie si risque vital pour la mère ou le fœtus.",
+          "quote_refs": [
+            "NICE-CG192-2020-1.8.17",
+            "NICE-CG192-2020-1.8.19",
+            "NICE-CG192-2020-1.8.16",
+            "NICE-CG192-2020-1.8.18",
+            "NICE-CG192-2020-1.8.20",
+            "NICE-CG192-2020-1.8.22"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-09",
+      "validated_sha256": "014c583f38a80fce055e87f7ac1b72b4f24f0f415beb25e7dc46156d3fb5f490",
+      "review_note": "Validation du 09/12/2026 (lots 27 à 30 : incontinence urinaire et prolapsus NICE NG123, suites de couches NICE NG194, santé mentale périnatale NICE CG192, hyperprolactinémie Pituitary Society 2023 / Endocrine Society 2011 ; points signalés acceptés tels qu'implémentés)"
+    }
+  ]
+}

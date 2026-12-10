@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Source documents (PDF, XML, HTML, extracted text, renders): licensed material and ~480 MB.
+# They stay on disk; MANIFEST.json (path + SHA-256 of every file) is tracked so each copy can be checked.
+data/clinical_kb/sources/*
+!data/clinical_kb/sources/MANIFEST.json
+# PDF deposited by the project lead (copies are archived in sources/ with their SHA-256)
+data/clinical_kb/a_deposer/*.pdf
+
+# Local settings and secrets (none today)
+.env
+.env.*
+*.local.json
+.claude/settings.local.json
+
+# OS / editor
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
+
+# Clinical engine audit log (pseudonymised, local only)
+reports/engine_audit*.jsonl

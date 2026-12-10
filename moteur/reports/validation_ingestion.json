@@ -1,0 +1,350 @@
+{
+  "ok": true,
+  "checks_total": 57,
+  "errors": 0,
+  "warnings": 3,
+  "checks": [
+    {
+      "name": "effectif_pathologies = déclaré (sommaire)",
+      "ok": true,
+      "severity": "error",
+      "detail": "169 extraites / 169 déclarées"
+    },
+    {
+      "name": "effectif_pathologies = déclaré (couverture)",
+      "ok": true,
+      "severity": "error",
+      "detail": "169 / 169"
+    },
+    {
+      "name": "effectif_sociétés = déclaré (glossaire)",
+      "ok": true,
+      "severity": "error",
+      "detail": "162 / 162 / 162"
+    },
+    {
+      "name": "identifiants uniques",
+      "ok": true,
+      "severity": "error",
+      "detail": "169 ids, 169 distincts"
+    },
+    {
+      "name": "sociétés uniques",
+      "ok": true,
+      "severity": "error",
+      "detail": ""
+    },
+    {
+      "name": "partie 1 : effectif et continuité des identifiants",
+      "ok": true,
+      "severity": "error",
+      "detail": "84 extraits / 84 au sommaire"
+    },
+    {
+      "name": "partie 2 : effectif et continuité des identifiants",
+      "ok": true,
+      "severity": "error",
+      "detail": "44 extraits / 44 au sommaire"
+    },
+    {
+      "name": "partie 3 : effectif et continuité des identifiants",
+      "ok": true,
+      "severity": "error",
+      "detail": "15 extraits / 15 au sommaire"
+    },
+    {
+      "name": "partie 4 : effectif et continuité des identifiants",
+      "ok": true,
+      "severity": "error",
+      "detail": "18 extraits / 18 au sommaire"
+    },
+    {
+      "name": "partie 5 : effectif et continuité des identifiants",
+      "ok": true,
+      "severity": "error",
+      "detail": "8 extraits / 8 au sommaire"
+    },
+    {
+      "name": "sections : 22 au sommaire, toutes retrouvées",
+      "ok": true,
+      "severity": "error",
+      "detail": "écart : []"
+    },
+    {
+      "name": "section OB-A : effectif et page de début",
+      "ok": true,
+      "severity": "error",
+      "detail": "7 extraites/7 au sommaire ; page 5/5"
+    },
+    {
+      "name": "section OB-B : effectif et page de début",
+      "ok": true,
+      "severity": "error",
+      "detail": "6 extraites/6 au sommaire ; page 6/6"
+    },
+    {
+      "name": "section OB-C : effectif et page de début",
+      "ok": true,
+      "severity": "error",
+      "detail": "5 extraites/5 au sommaire ; page 7/7"
+    },
+    {
+      "name": "section OB-D : effectif et page de début",
+      "ok": true,
+      "severity": "error",
+      "detail": "21 extraites/21 au sommaire ; page 7/7"
+    },
+    {
+      "name": "section OB-E : effectif et page de début",
+      "ok": true,
+      "severity": "error",
+      "detail": "10 extraites/10 au sommaire ; page 10/10"
+    },
+    {
+      "name": "section OB-F : effectif et page de début",
+      "ok": true,
+      "severity": "error",
+      "detail": "7 extraites/7 au sommaire ; page 12/12"
+    },
+    {
+      "name": "section OB-G : effectif et page de début",
+      "ok": true,
+      "severity": "error",
+      "detail": "4 extraites/4 au sommaire ; page 13/13"
+    },
+    {
+      "name": "section OB-H : effectif et page de début",
+      "ok": true,
+      "severity": "error",
+      "detail": "12 extraites/12 au sommaire ; page 13/13"
+    },
+    {
+      "name": "section OB-I : effectif et page de début",
+      "ok": true,
+      "severity": "error",
+      "detail": "4 extraites/4 au sommaire ; page 15/15"
+    },
+    {
+      "name": "section OB-J : effectif et page de début",
+      "ok": true,
+      "severity": "error",
+      "detail": "8 extraites/8 au sommaire ; page 15/15"
+    },
+    {
+      "name": "section GY-A : effectif et page de début",
+      "ok": true,
+      "severity": "error",
+      "detail": "10 extraites/10 au sommaire ; page 17/17"
+    },
+    {
+      "name": "section GY-B : effectif et page de début",
+      "ok": true,
+      "severity": "error",
+      "detail": "9 extraites/9 au sommaire ; page 18/18"
+    },
+    {
+      "name": "section GY-C : effectif et page de début",
+      "ok": true,
+      "severity": "error",
+      "detail": "5 extraites/5 au sommaire ; page 19/19"
+    },
+    {
+      "name": "section GY-D : effectif et page de début",
+      "ok": true,
+      "severity": "error",
+      "detail": "7 extraites/7 au sommaire ; page 20/20"
+    },
+    {
+      "name": "section GY-E : effectif et page de début",
+      "ok": true,
+      "severity": "error",
+      "detail": "4 extraites/4 au sommaire ; page 21/21"
+    },
+    {
+      "name": "section GY-F : effectif et page de début",
+      "ok": true,
+      "severity": "error",
+      "detail": "5 extraites/5 au sommaire ; page 22/22"
+    },
+    {
+      "name": "section GY-G : effectif et page de début",
+      "ok": true,
+      "severity": "error",
+      "detail": "4 extraites/4 au sommaire ; page 22/22"
+    },
+    {
+      "name": "section ON-A : effectif et page de début",
+      "ok": true,
+      "severity": "error",
+      "detail": "10 extraites/10 au sommaire ; page 24/24"
+    },
+    {
+      "name": "section ON-B : effectif et page de début",
+      "ok": true,
+      "severity": "error",
+      "detail": "2 extraites/2 au sommaire ; page 25/25"
+    },
+    {
+      "name": "section ON-C : effectif et page de début",
+      "ok": true,
+      "severity": "error",
+      "detail": "3 extraites/3 au sommaire ; page 26/26"
+    },
+    {
+      "name": "section PM : effectif et page de début",
+      "ok": true,
+      "severity": "error",
+      "detail": "18 extraites/18 au sommaire ; page 27/27"
+    },
+    {
+      "name": "section EC : effectif et page de début",
+      "ok": true,
+      "severity": "error",
+      "detail": "8 extraites/8 au sommaire ; page 30/30"
+    },
+    {
+      "name": "préfixe d'identifiant cohérent avec la section",
+      "ok": true,
+      "severity": "error",
+      "detail": "[]"
+    },
+    {
+      "name": "bandeaux de section = lignes du sommaire (titre, pivots)",
+      "ok": true,
+      "severity": "error",
+      "detail": "{}"
+    },
+    {
+      "name": "priorité P1 = légende",
+      "ok": true,
+      "severity": "error",
+      "detail": "66 extraites / 66 déclarées"
+    },
+    {
+      "name": "priorité P2 = légende",
+      "ok": true,
+      "severity": "error",
+      "detail": "71 extraites / 71 déclarées"
+    },
+    {
+      "name": "priorité P3 = légende",
+      "ok": true,
+      "severity": "error",
+      "detail": "32 extraites / 32 déclarées"
+    },
+    {
+      "name": "documents ▲ = légende",
+      "ok": true,
+      "severity": "error",
+      "detail": "96 extraits / 96 déclarés"
+    },
+    {
+      "name": "schéma JSON normalisé respecté par toutes les fiches et toutes les sociétés",
+      "ok": true,
+      "severity": "error",
+      "detail": "[]"
+    },
+    {
+      "name": "champs obligatoires renseignés (titre, périmètre, source principale, documents, priorité)",
+      "ok": true,
+      "severity": "error",
+      "detail": "[]"
+    },
+    {
+      "name": "chaque document a un texte non vide",
+      "ok": true,
+      "severity": "error",
+      "detail": ""
+    },
+    {
+      "name": "toute société citée est définie dans le glossaire",
+      "ok": true,
+      "severity": "error",
+      "detail": "{}"
+    },
+    {
+      "name": "toute société du glossaire est citée au moins une fois",
+      "ok": true,
+      "severity": "error",
+      "detail": "non citées : []"
+    },
+    {
+      "name": "pivots des sections : acronymes définis dans le glossaire",
+      "ok": false,
+      "severity": "warning",
+      "detail": "non définis dans le glossaire (incohérence du document) : ['ACR']"
+    },
+    {
+      "name": "références croisées entre fiches (ex. « voir ON-09 ») valides",
+      "ok": true,
+      "severity": "error",
+      "detail": "[]"
+    },
+    {
+      "name": "aucune ligne illisible à l'extraction",
+      "ok": true,
+      "severity": "error",
+      "detail": "[]"
+    },
+    {
+      "name": "marqueurs résiduels « ^ » dans le texte du document",
+      "ok": false,
+      "severity": "warning",
+      "detail": "4 occurrences : [('GY-16', 19), ('PM-03', 27), ('PM-13', 28)]"
+    },
+    {
+      "name": "aucune page sans contenu dans le document",
+      "ok": false,
+      "severity": "warning",
+      "detail": "pages vides : [23]"
+    },
+    {
+      "name": "glossaire : portée de chaque ligne = bandeau de portée",
+      "ok": true,
+      "severity": "error",
+      "detail": ""
+    },
+    {
+      "name": "annexe A : 25 règles de version",
+      "ok": true,
+      "severity": "warning",
+      "detail": "25"
+    },
+    {
+      "name": "annexe A : statut lisible pour chaque règle",
+      "ok": true,
+      "severity": "error",
+      "detail": "Counter({'Vérifié': 21, 'À reconfirmer': 4})"
+    },
+    {
+      "name": "traçabilité : chaque champ d'une pathologie est retrouvé tel quel dans la page du PDF (extraction indépendante)",
+      "ok": true,
+      "severity": "error",
+      "detail": "0 écarts : []"
+    },
+    {
+      "name": "traçabilité : chaque ligne du glossaire est retrouvée dans la page du PDF",
+      "ok": true,
+      "severity": "error",
+      "detail": "[]"
+    },
+    {
+      "name": "traçabilité : lignes d'annexes retrouvées dans la page du PDF",
+      "ok": true,
+      "severity": "error",
+      "detail": "[]"
+    },
+    {
+      "name": "traçabilité : notes et encadrés retrouvés dans la page du PDF",
+      "ok": true,
+      "severity": "error",
+      "detail": "[]"
+    },
+    {
+      "name": "complétude : aucun mot des tableaux de pathologies n'est omis ou mal affecté",
+      "ok": true,
+      "severity": "error",
+      "detail": "écarts : {}"
+    }
+  ]
+}

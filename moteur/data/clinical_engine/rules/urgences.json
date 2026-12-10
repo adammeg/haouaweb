@@ -1,0 +1,1374 @@
+{
+  "_comment": "Règles d'urgence et d'alerte ; mêmes principes que obstetrique.json (ancrage, pending_validation, signature du relecteur).",
+  "rules": [
+    {
+      "rule_id": "OB-GDG-HEMO-001",
+      "version": "1.0.0",
+      "title": "Début de grossesse : instabilité hémodynamique ou douleur / saignement inquiétants → urgences (NICE NG126)",
+      "domain": "obstetrique",
+      "subdomain": "début de grossesse",
+      "pathology_ids": [
+        "OB-14",
+        "OB-16"
+      ],
+      "trigger": "saisie clinique",
+      "trigger_variables": [
+        "haemodynamically_unstable",
+        "significant_pain_or_bleeding_concern"
+      ],
+      "kind": "emergency",
+      "severity": "critical",
+      "priority": 95,
+      "applicability": {
+        "all": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          },
+          {
+            "var": "early_pregnancy_consultation",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "any": [
+          {
+            "var": "haemodynamically_unstable",
+            "op": "is_true"
+          },
+          {
+            "var": "significant_pain_or_bleeding_concern",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "early_pregnancy_consultation",
+        "haemodynamically_unstable",
+        "significant_pain_or_bleeding_concern"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "emergency_escalation",
+        "message": "URGENCE : critère d'orientation directe vers les urgences de la source atteint (début de grossesse).",
+        "quote_refs": [
+          "NICE-NG126-2026-1.4.1"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG126-2026-1.4.1",
+          "role": "critère et orientation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": null,
+      "limitations": "Champ de la NICE NG126 (problèmes du début de grossesse) ; « A&E » = service d'urgences britannique. Les deux critères sont des appréciations cliniques saisies par le médecin.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-05",
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-05",
+      "validated_sha256": "d48d16713b89624670f94755ea04c56a468d1eb8a6893cccb6356db1204297eb",
+      "tests": [
+        {
+          "name": "instable",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "early_pregnancy_consultation",
+              "value": true
+            },
+            {
+              "var": "haemodynamically_unstable",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "stable, sans inquiétude",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "early_pregnancy_consultation",
+              "value": true
+            },
+            {
+              "var": "haemodynamically_unstable",
+              "value": false
+            },
+            {
+              "var": "significant_pain_or_bleeding_concern",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        },
+        {
+          "name": "contexte non précisé",
+          "observations": [
+            {
+              "var": "haemodynamically_unstable",
+              "value": true
+            }
+          ],
+          "expect": "possible"
+        },
+        {
+          "name": "hors champ (pas de grossesse)",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "haemodynamically_unstable",
+              "value": true
+            }
+          ],
+          "expect": "not_applicable"
+        }
+      ],
+      "review_note": "Validation du 05/12/2026 ; points ouverts acceptés tels qu'implémentés (voir VALIDATION_ET_FEUILLE_DE_ROUTE.md)"
+    },
+    {
+      "rule_id": "OB-GEU-SUSP-001",
+      "version": "1.0.0",
+      "title": "Test de grossesse positif avec sensibilité abdominale, pelvienne ou à la mobilisation cervicale → consultation spécialisée immédiate (NICE NG126)",
+      "domain": "obstetrique",
+      "subdomain": "grossesse extra-utérine",
+      "pathology_ids": [
+        "OB-16"
+      ],
+      "trigger": "saisie clinique",
+      "trigger_variables": [
+        "pain_and_abdominal_tenderness",
+        "pelvic_tenderness",
+        "cervical_motion_tenderness"
+      ],
+      "kind": "alert",
+      "severity": "high",
+      "priority": 80,
+      "applicability": {
+        "var": "pregnancy_test_positive",
+        "op": "is_true"
+      },
+      "criteria": {
+        "any": [
+          {
+            "var": "pain_and_abdominal_tenderness",
+            "op": "is_true"
+          },
+          {
+            "var": "pelvic_tenderness",
+            "op": "is_true"
+          },
+          {
+            "var": "cervical_motion_tenderness",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnancy_test_positive",
+        "pain_and_abdominal_tenderness",
+        "pelvic_tenderness",
+        "cervical_motion_tenderness"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "alert",
+        "message": "ALERTE : critères d'orientation immédiate de la source atteints (grossesse extra-utérine à évaluer). Ce n'est pas un diagnostic.",
+        "quote_refs": [
+          "NICE-NG126-2026-1.4.7"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG126-2026-1.4.7",
+          "role": "critères et orientation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": null,
+      "limitations": "Orientation vers une consultation de début de grossesse (ou gynécologie de garde) selon l'organisation britannique.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-05",
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-05",
+      "validated_sha256": "316b580fe4dea408a6262f5a3881eacef2ab54cc1b931ffa7daf33761e66be5a",
+      "tests": [
+        {
+          "name": "sensibilité pelvienne",
+          "observations": [
+            {
+              "var": "pregnancy_test_positive",
+              "value": true
+            },
+            {
+              "var": "pelvic_tenderness",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "examen négatif documenté",
+          "observations": [
+            {
+              "var": "pregnancy_test_positive",
+              "value": true
+            },
+            {
+              "var": "pain_and_abdominal_tenderness",
+              "value": false
+            },
+            {
+              "var": "pelvic_tenderness",
+              "value": false
+            },
+            {
+              "var": "cervical_motion_tenderness",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        },
+        {
+          "name": "test négatif",
+          "observations": [
+            {
+              "var": "pregnancy_test_positive",
+              "value": false
+            },
+            {
+              "var": "pelvic_tenderness",
+              "value": true
+            }
+          ],
+          "expect": "not_applicable"
+        }
+      ],
+      "review_note": "Validation du 05/12/2026 ; points ouverts acceptés tels qu'implémentés (voir VALIDATION_ET_FEUILLE_DE_ROUTE.md)"
+    },
+    {
+      "rule_id": "OB-PROCID-001",
+      "version": "1.0.0",
+      "title": "Procidence du cordon (RCOG GTG 50)",
+      "domain": "obstetrique",
+      "subdomain": "procidence du cordon",
+      "pathology_ids": [
+        "OB-71"
+      ],
+      "trigger": "saisie clinique",
+      "trigger_variables": [
+        "cord_prolapse"
+      ],
+      "kind": "emergency",
+      "severity": "critical",
+      "priority": 100,
+      "applicability": {
+        "var": "pregnant",
+        "op": "is_true"
+      },
+      "criteria": {
+        "var": "cord_prolapse",
+        "op": "is_true"
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "cord_prolapse"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "emergency_escalation",
+        "message": "URGENCE : procidence du cordon. Conduite selon les recommandations citées.",
+        "quote_refs": [
+          "RCOG-GTG50-2014-R016",
+          "RCOG-GTG50-2014-R023"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "RCOG-GTG50-2014-R016",
+          "role": "appel immédiat et naissance en salle d'opération (avant dilatation complète)"
+        },
+        {
+          "ref": "RCOG-GTG50-2014-R023",
+          "role": "césarienne de catégorie 1 si RCF suspect ou pathologique"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": null,
+      "limitations": "R016 vise le diagnostic avant dilatation complète ; R023 dépend du rythme cardiaque fœtal. Source de 2014.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-05",
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-05",
+      "validated_sha256": "75fe9fb1355cd8572ed0c6fc3b7669a30fdada5972350b4a96035c35a3b42c5e",
+      "tests": [
+        {
+          "name": "procidence",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "cord_prolapse",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "statut de grossesse non saisi",
+          "observations": [
+            {
+              "var": "cord_prolapse",
+              "value": true
+            }
+          ],
+          "expect": "possible"
+        }
+      ],
+      "review_note": "Validation du 05/12/2026 ; points ouverts acceptés tels qu'implémentés (voir VALIDATION_ET_FEUILLE_DE_ROUTE.md)"
+    },
+    {
+      "rule_id": "OB-HAN-COMP-001",
+      "version": "1.0.0",
+      "title": "Hémorragie anténatale avec retentissement maternel et/ou fœtal (RCOG GTG 63)",
+      "domain": "obstetrique",
+      "subdomain": "hémorragies du 2e/3e trimestre",
+      "pathology_ids": [
+        "OB-51",
+        "OB-50"
+      ],
+      "trigger": "saisie clinique",
+      "trigger_variables": [
+        "antepartum_haemorrhage"
+      ],
+      "kind": "emergency",
+      "severity": "critical",
+      "priority": 100,
+      "applicability": {
+        "var": "pregnant",
+        "op": "is_true"
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "antepartum_haemorrhage",
+            "op": "is_true"
+          },
+          {
+            "any": [
+              {
+                "var": "maternal_compromise",
+                "op": "is_true"
+              },
+              {
+                "var": "fetal_compromise",
+                "op": "is_true"
+              }
+            ]
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "pregnant",
+        "antepartum_haemorrhage",
+        "maternal_compromise",
+        "fetal_compromise"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "emergency_escalation",
+        "message": "URGENCE : hémorragie anténatale avec retentissement ; la source demande une naissance immédiate.",
+        "quote_refs": [
+          "RCOG-GTG63-2011-R031"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "RCOG-GTG63-2011-R031",
+          "role": "critère et conduite"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": null,
+      "limitations": "Source de 2011 (point de bonne pratique). Le retentissement est une appréciation clinique saisie par le médecin.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-05",
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-05",
+      "validated_sha256": "d78aeb9caa44a3ec4990eef7c361e779ac5c541d21c5d843af212d9eaebb3be5",
+      "tests": [
+        {
+          "name": "retentissement fœtal",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "antepartum_haemorrhage",
+              "value": true
+            },
+            {
+              "var": "fetal_compromise",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "sans retentissement documenté",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "antepartum_haemorrhage",
+              "value": true
+            },
+            {
+              "var": "maternal_compromise",
+              "value": false
+            },
+            {
+              "var": "fetal_compromise",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        },
+        {
+          "name": "retentissement non évalué",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "antepartum_haemorrhage",
+              "value": true
+            }
+          ],
+          "expect": "indeterminate"
+        }
+      ],
+      "review_note": "Validation du 05/12/2026 ; points ouverts acceptés tels qu'implémentés (voir VALIDATION_ET_FEUILLE_DE_ROUTE.md)"
+    },
+    {
+      "rule_id": "OB-HPP-001",
+      "version": "1.1.0",
+      "title": "Hémorragie du post-partum (NICE NG235, OMS 2023)",
+      "domain": "obstetrique",
+      "subdomain": "hémorragie du post-partum",
+      "pathology_ids": [
+        "OB-73"
+      ],
+      "trigger": "saisie clinique",
+      "trigger_variables": [
+        "postpartum_haemorrhage",
+        "postpartum_blood_loss_ml"
+      ],
+      "kind": "emergency",
+      "severity": "critical",
+      "priority": 100,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "any": [
+          {
+            "var": "postpartum_haemorrhage",
+            "op": "is_true"
+          },
+          {
+            "var": "postpartum_blood_loss_ml",
+            "op": ">=",
+            "value": 500,
+            "unit": "mL",
+            "anchor": "le seuil de 500 ml de perte sanguine"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "postpartum_haemorrhage",
+        "postpartum_blood_loss_ml"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "emergency_escalation",
+        "message": "URGENCE : hémorragie du post-partum. Conduite selon les recommandations citées (aucune dose proposée par le moteur).",
+        "quote_refs": [
+          "CNGOF-HPP-2014-R1",
+          "NICE-NG235-2026-1.10.33",
+          "NICE-NG235-2026-1.10.4",
+          "WHO-PPH-BUNDLE-2023-R2"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG235-2026-1.10.33",
+          "role": "conduite immédiate"
+        },
+        {
+          "ref": "NICE-NG235-2026-1.10.4",
+          "role": "observation et transfert"
+        },
+        {
+          "ref": "WHO-PPH-BUNDLE-2023-R2",
+          "role": "paquet de soins de première ligne"
+        },
+        {
+          "ref": "CNGOF-HPP-2014-R1",
+          "role": "définition (≥ 500 ml ; sévère ≥ 1000 ml) et seuil d'intervention"
+        }
+      ],
+      "divergences": "NICE NG235 et OMS 2023 décrivent des paquets de soins proches mais non identiques ; les deux sont cités.",
+      "interpretation_notes": "Définition CNGOF 2014 : perte ≥ 500 ml (le texte imprime « ≥ 500 m », coquille ; la phrase suivante écrit « 500 ml »), HPP sévère ≥ 1000 ml. La règle se déclenche aussi sur le diagnostic saisi par le médecin : la source précise que le seuil d'intervention dépend du débit et du contexte (prise en charge possible avant 500 ml ; seuil plus élevé possible après césarienne).",
+      "limitations": "Perte sanguine mesurée (en mL) ou diagnostic posé par le médecin. Après césarienne, la source admet un seuil d'action plus élevé si la tolérance le permet : décision du médecin. La recommandation OMS citée vise les naissances par voie vaginale.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-05",
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-05",
+      "validated_sha256": "17cbaa40713adeb6864de6849ded003f01bff8ee9c9c08731c18177544a9cc6c",
+      "tests": [
+        {
+          "name": "HPP",
+          "observations": [
+            {
+              "var": "postpartum_haemorrhage",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas d'HPP diagnostiquée, perte non mesurée",
+          "observations": [
+            {
+              "var": "postpartum_haemorrhage",
+              "value": false
+            }
+          ],
+          "expect": "indeterminate"
+        },
+        {
+          "name": "perte mesurée 500 mL",
+          "observations": [
+            {
+              "value": 500,
+              "unit": "mL",
+              "var": "postpartum_blood_loss_ml"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "perte 450 mL sans diagnostic",
+          "observations": [
+            {
+              "value": 450,
+              "unit": "mL",
+              "var": "postpartum_blood_loss_ml"
+            },
+            {
+              "var": "postpartum_haemorrhage",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        },
+        {
+          "name": "pas d'HPP, perte mesurée 300 mL",
+          "observations": [
+            {
+              "var": "postpartum_haemorrhage",
+              "value": false
+            },
+            {
+              "var": "postpartum_blood_loss_ml",
+              "value": 300,
+              "unit": "mL"
+            }
+          ],
+          "expect": "not_met"
+        },
+        {
+          "name": "HPP sévère 1200 mL",
+          "observations": [
+            {
+              "var": "postpartum_blood_loss_ml",
+              "value": 1200,
+              "unit": "mL"
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "review_note": "Validation du 05/12/2026 (lacunes comblées : NICE NG133, CNGOF HPP 2014, CNGOF pertes de grossesse 2014)",
+      "action_branches": [
+        {
+          "when": {
+            "var": "postpartum_blood_loss_ml",
+            "op": ">=",
+            "value": 1000,
+            "unit": "mL",
+            "anchor": "perte sanguine ≥ 1000 ml"
+          },
+          "message": "URGENCE : HPP sévère selon la définition CNGOF 2014 (perte ≥ 1000 ml). Conduite selon les recommandations citées (aucune dose proposée par le moteur).",
+          "quote_refs": [
+            "CNGOF-HPP-2014-R1",
+            "NICE-NG235-2026-1.10.33",
+            "NICE-NG235-2026-1.10.4",
+            "WHO-PPH-BUNDLE-2023-R2"
+          ]
+        },
+        {
+          "when": {
+            "always": true
+          },
+          "message": "URGENCE : hémorragie du post-partum. Conduite selon les recommandations citées (aucune dose proposée par le moteur).",
+          "quote_refs": [
+            "CNGOF-HPP-2014-R1",
+            "NICE-NG235-2026-1.10.33",
+            "NICE-NG235-2026-1.10.4",
+            "WHO-PPH-BUNDLE-2023-R2"
+          ]
+        }
+      ]
+    },
+    {
+      "rule_id": "OB-SEPSIS-001",
+      "version": "1.0.0",
+      "title": "Sepsis maternel : infection avec dysfonction d'organe (définition OMS 2017)",
+      "domain": "obstetrique",
+      "subdomain": "sepsis maternel",
+      "pathology_ids": [
+        "OB-48"
+      ],
+      "trigger": "saisie clinique",
+      "trigger_variables": [
+        "infection_suspected_or_confirmed",
+        "organ_dysfunction"
+      ],
+      "kind": "emergency",
+      "severity": "critical",
+      "priority": 100,
+      "applicability": {
+        "any": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          },
+          {
+            "var": "postpartum",
+            "op": "is_true"
+          },
+          {
+            "var": "post_abortion",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "infection_suspected_or_confirmed",
+            "op": "is_true"
+          },
+          {
+            "var": "organ_dysfunction",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "infection_suspected_or_confirmed",
+        "organ_dysfunction"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "emergency_escalation",
+        "message": "URGENCE : définition OMS du sepsis maternel remplie (condition menaçant le pronostic vital).",
+        "quote_refs": [
+          "WHO-MATERNAL-SEPSIS-2017-DEF"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "WHO-MATERNAL-SEPSIS-2017-DEF",
+          "role": "définition"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": null,
+      "limitations": "Définition, pas une conduite à tenir : la base ne contient qu'une recommandation sur le sepsis maternel (RPC CNGOF urgences vitales 2025 introuvable). La dysfonction d'organe est appréciée par le médecin (aucun score type qSOFA n'est appliqué ici).",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-05",
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-05",
+      "validated_sha256": "01dd56b8e9108d757111a841995bd0b59a4c3d1e4b037a3b8b6fe62fbad96382",
+      "tests": [
+        {
+          "name": "sepsis post-partum",
+          "observations": [
+            {
+              "var": "postpartum",
+              "value": true
+            },
+            {
+              "var": "infection_suspected_or_confirmed",
+              "value": true
+            },
+            {
+              "var": "organ_dysfunction",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "infection sans dysfonction",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "infection_suspected_or_confirmed",
+              "value": true
+            },
+            {
+              "var": "organ_dysfunction",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        },
+        {
+          "name": "dysfonction non évaluée",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "infection_suspected_or_confirmed",
+              "value": true
+            }
+          ],
+          "expect": "indeterminate"
+        }
+      ],
+      "review_note": "Validation du 05/12/2026 ; points ouverts acceptés tels qu'implémentés (voir VALIDATION_ET_FEUILLE_DE_ROUTE.md)"
+    },
+    {
+      "rule_id": "OB-ECLAMP-001",
+      "version": "1.0.0",
+      "title": "Éclampsie (OMS 2011)",
+      "domain": "obstetrique",
+      "subdomain": "prééclampsie, éclampsie",
+      "pathology_ids": [
+        "OB-20"
+      ],
+      "trigger": "saisie clinique",
+      "trigger_variables": [
+        "eclampsia"
+      ],
+      "kind": "emergency",
+      "severity": "critical",
+      "priority": 100,
+      "applicability": {
+        "any": [
+          {
+            "var": "pregnant",
+            "op": "is_true"
+          },
+          {
+            "var": "postpartum",
+            "op": "is_true"
+          }
+        ]
+      },
+      "criteria": {
+        "var": "eclampsia",
+        "op": "is_true"
+      },
+      "exclusions": [],
+      "required_variables": [
+        "eclampsia"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "emergency_escalation",
+        "message": "URGENCE : éclampsie. Traitement selon la recommandation citée ; aucune dose ni schéma n'est proposé par le moteur.",
+        "quote_refs": [
+          "WHO-PE-ECLAMPSIA-2011-R07"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "WHO-PE-ECLAMPSIA-2011-R07",
+          "role": "traitement de référence"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": null,
+      "limitations": "Source de 2011. Diagnostic clinique saisi par le médecin.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-05",
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-05",
+      "validated_sha256": "ce2c32deec35be8b9e2c0f734fe125316e237596f1a1e504e4a00ab524d6c8da",
+      "tests": [
+        {
+          "name": "éclampsie",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": true
+            },
+            {
+              "var": "eclampsia",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "statut non saisi",
+          "observations": [
+            {
+              "var": "eclampsia",
+              "value": true
+            }
+          ],
+          "expect": "possible"
+        }
+      ],
+      "review_note": "Validation du 05/12/2026 ; points ouverts acceptés tels qu'implémentés (voir VALIDATION_ET_FEUILLE_DE_ROUTE.md)"
+    },
+    {
+      "rule_id": "GY-TORSION-001",
+      "version": "1.0.1",
+      "title": "Torsion d'annexe suspectée (ACOG CO 783)",
+      "domain": "gynecologie",
+      "subdomain": "torsion d'annexe",
+      "pathology_ids": [
+        "GY-19",
+        "GY-42"
+      ],
+      "trigger": "saisie clinique",
+      "trigger_variables": [
+        "adnexal_torsion_suspected"
+      ],
+      "kind": "emergency",
+      "severity": "high",
+      "priority": 90,
+      "applicability": {
+        "always": true
+      },
+      "criteria": {
+        "var": "adnexal_torsion_suspected",
+        "op": "is_true"
+      },
+      "exclusions": [],
+      "required_variables": [
+        "adnexal_torsion_suspected"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "emergency_escalation",
+        "message": "URGENCE : torsion d'annexe suspectée ; la source indique une intervention rapide.",
+        "quote_refs": [
+          "ACOG-CO-783-2019-R06",
+          "ACOG-CO-783-2019-R03"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ACOG-CO-783-2019-R06",
+          "role": "conduite"
+        },
+        {
+          "ref": "ACOG-CO-783-2019-R03",
+          "role": "aucun critère clinique ou d'imagerie ne confirme le diagnostic"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": null,
+      "limitations": "Document ACOG consacré aux adolescentes ; application à toutes les patientes décidée par le relecteur clinique le 05/12/2026.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-05",
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-05",
+      "validated_sha256": "48d614e8bde4df137de7a4af404f1a0e2fbd6b2cb21fe4caed032a59b4206629",
+      "tests": [
+        {
+          "name": "suspicion",
+          "observations": [
+            {
+              "var": "adnexal_torsion_suspected",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "pas de suspicion",
+          "observations": [
+            {
+              "var": "adnexal_torsion_suspected",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "review_note": "Revalidation du 05/12/2026 après mise à jour des libellés reflétant les décisions du relecteur"
+    },
+    {
+      "rule_id": "PM-SHO-CRIT-001",
+      "version": "1.0.0",
+      "title": "SHO critique : au moins un critère « critical » du tableau 3 RCOG GTG 5",
+      "domain": "pma",
+      "subdomain": "syndrome d'hyperstimulation ovarienne",
+      "pathology_ids": [
+        "PM-09"
+      ],
+      "trigger": "saisie clinique",
+      "trigger_variables": [
+        "tense_ascites_or_large_hydrothorax",
+        "haematocrit",
+        "ohss_wcc_critical",
+        "oliguria_anuria_critical",
+        "thromboembolism_current",
+        "ards"
+      ],
+      "kind": "emergency",
+      "severity": "critical",
+      "priority": 95,
+      "applicability": {
+        "var": "ovarian_stimulation_recent",
+        "op": "is_true"
+      },
+      "criteria": {
+        "any": [
+          {
+            "var": "tense_ascites_or_large_hydrothorax",
+            "op": "is_true"
+          },
+          {
+            "var": "haematocrit",
+            "op": ">",
+            "value": 0.55,
+            "unit": "L/L",
+            "anchor": "Haematocrit > 0.55"
+          },
+          {
+            "var": "ohss_wcc_critical",
+            "op": "is_true"
+          },
+          {
+            "var": "oliguria_anuria_critical",
+            "op": "is_true"
+          },
+          {
+            "var": "thromboembolism_current",
+            "op": "is_true"
+          },
+          {
+            "var": "ards",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "ovarian_stimulation_recent",
+        "haematocrit"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "emergency_escalation",
+        "message": "URGENCE : critère de SHO critique de la source atteint (« any feature » suffit).",
+        "quote_refs": [
+          "RCOG-GTG5-2016-T3-CRITIQUE",
+          "RCOG-GTG5-2016-R9.2-MULTI"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "RCOG-GTG5-2016-T3-CRITIQUE",
+          "role": "critères"
+        },
+        {
+          "ref": "RCOG-GTG5-2016-R9.2-MULTI",
+          "role": "prise en charge pluridisciplinaire"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "« Women demonstrating any feature of severe or critical OHSS should be classified in that category » (note du tableau) : une seule caractéristique suffit.",
+      "limitations": "Source de 2016. Hématocrite saisi en fraction (L/L), comme la source (0.55) ; aucune conversion depuis un pourcentage. « White cell count > 25 000/ml » : unité imprimée vraisemblablement erronée, critère laissé à l'appréciation du médecin (ohss_wcc_critical).",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-05",
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-05",
+      "validated_sha256": "69c4fd0bf63b689d603873de8830cf3a7743d8a80191a2d4e631aa74ec4f9379",
+      "tests": [
+        {
+          "name": "hématocrite 0,56",
+          "observations": [
+            {
+              "var": "ovarian_stimulation_recent",
+              "value": true
+            },
+            {
+              "value": 0.56,
+              "unit": "L/L",
+              "var": "haematocrit"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "limite 0,55 non incluse",
+          "observations": [
+            {
+              "var": "ovarian_stimulation_recent",
+              "value": true
+            },
+            {
+              "value": 0.55,
+              "unit": "L/L",
+              "var": "haematocrit"
+            },
+            {
+              "var": "tense_ascites_or_large_hydrothorax",
+              "value": false
+            },
+            {
+              "var": "ohss_wcc_critical",
+              "value": false
+            },
+            {
+              "var": "oliguria_anuria_critical",
+              "value": false
+            },
+            {
+              "var": "thromboembolism_current",
+              "value": false
+            },
+            {
+              "var": "ards",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
+        },
+        {
+          "name": "SDRA",
+          "observations": [
+            {
+              "var": "ovarian_stimulation_recent",
+              "value": true
+            },
+            {
+              "var": "ards",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "hors contexte de stimulation",
+          "observations": [
+            {
+              "var": "ovarian_stimulation_recent",
+              "value": false
+            },
+            {
+              "var": "ards",
+              "value": true
+            }
+          ],
+          "expect": "not_applicable"
+        }
+      ],
+      "review_note": "Validation du 05/12/2026 ; points ouverts acceptés tels qu'implémentés (voir VALIDATION_ET_FEUILLE_DE_ROUTE.md)"
+    },
+    {
+      "rule_id": "PM-SHO-SEV-001",
+      "version": "1.0.0",
+      "title": "SHO sévère : au moins un critère « severe » du tableau 3 RCOG GTG 5",
+      "domain": "pma",
+      "subdomain": "syndrome d'hyperstimulation ovarienne",
+      "pathology_ids": [
+        "PM-09"
+      ],
+      "trigger": "saisie clinique",
+      "trigger_variables": [
+        "clinical_ascites",
+        "urine_output_ml_day",
+        "urine_output_ml_hour",
+        "haematocrit",
+        "sodium",
+        "osmolality",
+        "potassium",
+        "albumin"
+      ],
+      "kind": "alert",
+      "severity": "high",
+      "priority": 85,
+      "applicability": {
+        "var": "ovarian_stimulation_recent",
+        "op": "is_true"
+      },
+      "criteria": {
+        "any": [
+          {
+            "var": "clinical_ascites",
+            "op": "is_true"
+          },
+          {
+            "var": "urine_output_ml_day",
+            "op": "<",
+            "value": 300,
+            "unit": "mL/day",
+            "anchor": "< 300 ml/day"
+          },
+          {
+            "var": "urine_output_ml_hour",
+            "op": "<",
+            "value": 30,
+            "unit": "mL/hour",
+            "anchor": "< 30 ml/hour"
+          },
+          {
+            "var": "haematocrit",
+            "op": ">",
+            "value": 0.45,
+            "unit": "L/L",
+            "anchor": "Haematocrit > 0.45"
+          },
+          {
+            "var": "sodium",
+            "op": "<",
+            "value": 135,
+            "unit": "mmol/L",
+            "anchor": "sodium < 135 mmol/l"
+          },
+          {
+            "var": "osmolality",
+            "op": "<",
+            "value": 282,
+            "unit": "mOsm/kg",
+            "anchor": "osmolality < 282 mOsm/kg"
+          },
+          {
+            "var": "potassium",
+            "op": ">",
+            "value": 5,
+            "unit": "mmol/L",
+            "anchor": "potassium > 5 mmol/l"
+          },
+          {
+            "var": "albumin",
+            "op": "<",
+            "value": 35,
+            "unit": "g/L",
+            "anchor": "serum albumin < 35 g/l"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "ovarian_stimulation_recent"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "alert",
+        "message": "ALERTE : critère de SHO sévère de la source atteint (« any feature » suffit). Vérifier aussi les critères de SHO critique.",
+        "quote_refs": [
+          "RCOG-GTG5-2016-T3-SEVERE",
+          "RCOG-GTG5-2016-R9.2-MULTI"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "RCOG-GTG5-2016-T3-SEVERE",
+          "role": "critères"
+        },
+        {
+          "ref": "RCOG-GTG5-2016-R9.2-MULTI",
+          "role": "prise en charge pluridisciplinaire si hémoconcentration et déshydratation persistantes"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "« any feature » : une seule caractéristique suffit ; seuils stricts (<, >) comme imprimés.",
+      "limitations": "Source de 2016. La taille ovarienne (« usually > 12 cm ») n'est pas utilisée : la source précise qu'elle peut ne pas refléter la sévérité.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-05",
+      "status": "validated",
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-05",
+      "validated_sha256": "292b95d4e890f665b168e1b641fd6d2db6914ca8d177239598995fa65bfdd46b",
+      "tests": [
+        {
+          "name": "hyponatrémie 134",
+          "observations": [
+            {
+              "var": "ovarian_stimulation_recent",
+              "value": true
+            },
+            {
+              "value": 134,
+              "unit": "mmol/L",
+              "var": "sodium"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "limite 135 non incluse, reste inconnu",
+          "observations": [
+            {
+              "var": "ovarian_stimulation_recent",
+              "value": true
+            },
+            {
+              "value": 135,
+              "unit": "mmol/L",
+              "var": "sodium"
+            }
+          ],
+          "expect": "indeterminate"
+        },
+        {
+          "name": "diurèse 25 mL/h",
+          "observations": [
+            {
+              "var": "ovarian_stimulation_recent",
+              "value": true
+            },
+            {
+              "value": 25,
+              "unit": "mL/hour",
+              "var": "urine_output_ml_hour"
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "bilan complet normal",
+          "observations": [
+            {
+              "var": "ovarian_stimulation_recent",
+              "value": true
+            },
+            {
+              "var": "clinical_ascites",
+              "value": false
+            },
+            {
+              "value": 1500,
+              "unit": "mL/day",
+              "var": "urine_output_ml_day"
+            },
+            {
+              "value": 60,
+              "unit": "mL/hour",
+              "var": "urine_output_ml_hour"
+            },
+            {
+              "value": 0.4,
+              "unit": "L/L",
+              "var": "haematocrit"
+            },
+            {
+              "value": 138,
+              "unit": "mmol/L",
+              "var": "sodium"
+            },
+            {
+              "value": 290,
+              "unit": "mOsm/kg",
+              "var": "osmolality"
+            },
+            {
+              "value": 4.2,
+              "unit": "mmol/L",
+              "var": "potassium"
+            },
+            {
+              "value": 40,
+              "unit": "g/L",
+              "var": "albumin"
+            }
+          ],
+          "expect": "not_met"
+        }
+      ],
+      "review_note": "Validation du 05/12/2026 ; points ouverts acceptés tels qu'implémentés (voir VALIDATION_ET_FEUILLE_DE_ROUTE.md)"
+    }
+  ]
+}

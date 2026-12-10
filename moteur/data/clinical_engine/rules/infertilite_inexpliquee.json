@@ -1,0 +1,241 @@
+{
+  "_comment": "Règles de l'infertilité inexpliquée (ESHRE 2023) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "PM-INF-INEXP-001",
+      "version": "1.0.0",
+      "title": "Infertilité inexpliquée : examens inutiles à éviter (réserve ovarienne, prolactine, thrombophilie, anticorps, fragmentation de l'ADN si sperme normal) ; IIU avec stimulation ovarienne en première intention, FIV au cas par cas, pas d'ICSI ni de grattage de l'endomètre (ESHRE 2023)",
+      "domain": "pma",
+      "subdomain": "infertilité",
+      "pathology_ids": [
+        "PM-05",
+        "PM-01"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "unexplained_infertility"
+      ],
+      "kind": "recommendation",
+      "severity": "moderate",
+      "priority": 35,
+      "applicability": {
+        "all": [
+          {
+            "not": {
+              "all": [
+                {
+                  "var": "pregnant",
+                  "op": "known"
+                },
+                {
+                  "var": "pregnant",
+                  "op": "is_true"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "unexplained_infertility",
+            "op": "is_true"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "unexplained_infertility"
+      ],
+      "optional_variables": [],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Infertilité inexpliquée : pas de confirmation de l'ovulation ni de dosage de réserve ovarienne en routine si cycles réguliers ; hystérosalpingographie ou HyCoSy ; échographie (3D de préférence) pour l'utérus, pas d'IRM ni de cœlioscopie ni d'hystéroscopie systématiques ; pas de test post-coïtal ; sperme normal : pas d'autres tests du sperme ni de dosages hormonaux ; pas d'anticorps antithyroïdiens, de thrombophilie, de vitamine D, de prolactine ni de tests génétiques ; TSH et IMC en préconception ; maladie cœliaque possible ; IIU avec stimulation ovarienne en première intention, gonadotrophines à faible dose avec surveillance ; FIV non préférée à l'IIU, décision individualisée ; pas d'ICSI ; pas de grattage de l'endomètre, d'antioxydants, d'acupuncture ni d'inositol ; soutien psychologique, mode de vie.",
+        "quote_refs": [
+          "ESHRE-UI-2023-T1.1",
+          "ESHRE-UI-2023-T3.1",
+          "ESHRE-UI-2023-T4.1",
+          "ESHRE-UI-2023-T5.1",
+          "ESHRE-UI-2023-T5.2",
+          "ESHRE-UI-2023-T6.1",
+          "ESHRE-UI-2023-T13.1",
+          "ESHRE-UI-2023-T7.1",
+          "ESHRE-UI-2023-T9.1",
+          "ESHRE-UI-2023-T9.2",
+          "ESHRE-UI-2023-T9.5",
+          "ESHRE-UI-2023-T10.3",
+          "ESHRE-UI-2023-T10.6",
+          "ESHRE-UI-2023-T10.10",
+          "ESHRE-UI-2023-T10.11",
+          "ESHRE-UI-2023-T10.9",
+          "ESHRE-UI-2023-T10.4",
+          "ESHRE-UI-2023-T10.12",
+          "ESHRE-UI-2023-T10.2",
+          "ESHRE-UI-2023-T12.1",
+          "ESHRE-UI-2023-T12.2",
+          "ESHRE-UI-2023-T12.3",
+          "ESHRE-UI-2023-T12.4",
+          "ESHRE-UI-2023-T12.5",
+          "ESHRE-UI-2023-T13.3",
+          "ESHRE-UI-2023-T14.1",
+          "ESHRE-UI-2023-T14.3",
+          "ESHRE-UI-2023-T14.4",
+          "ESHRE-UI-2023-T14.5",
+          "ESHRE-UI-2023-T14.6"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "ESHRE-UI-2023-T1.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-UI-2023-T3.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-UI-2023-T4.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-UI-2023-T5.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-UI-2023-T5.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-UI-2023-T6.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-UI-2023-T13.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-UI-2023-T7.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-UI-2023-T9.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-UI-2023-T9.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-UI-2023-T9.5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-UI-2023-T10.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-UI-2023-T10.6",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-UI-2023-T10.10",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-UI-2023-T10.11",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-UI-2023-T10.9",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-UI-2023-T10.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-UI-2023-T10.12",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-UI-2023-T10.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-UI-2023-T12.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-UI-2023-T12.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-UI-2023-T12.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-UI-2023-T12.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-UI-2023-T12.5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-UI-2023-T13.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-UI-2023-T14.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-UI-2023-T14.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-UI-2023-T14.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-UI-2023-T14.5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-UI-2023-T14.6",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": "NICE NG257 (PM-INF-FIV-001) propose la FIV après 2 ans d'infertilité inexpliquée ; l'ESHRE 2023 recommande l'IIU avec stimulation ovarienne en première intention et ne préfère pas la FIV à l'IIU. Les deux positions sont affichées.",
+      "interpretation_notes": "Diagnostic saisi par le médecin ; complète PM-INF-FIV-001 (NICE).",
+      "limitations": "ESHRE 2023 (infertilité inexpliquée) ; cadre français de l'AMP non encodé ; aucune dose.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "inexpliquée",
+          "observations": [
+            {
+              "var": "pregnant",
+              "value": false
+            },
+            {
+              "var": "unexplained_infertility",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "194639984b01907e36d3988b06a12ca731e3b1c47452c08d65515a808a8cf748",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 65 à 68 et leurs posologies)"
+    }
+  ]
+}

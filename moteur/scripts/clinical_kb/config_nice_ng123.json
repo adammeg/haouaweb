@@ -1,0 +1,86 @@
+{
+  "doc_id": "NICE-NG123-2019",
+  "code": "NG123",
+  "short_name": "NICE NG123 (2019, mise à jour 2019)",
+  "source_society": "NICE",
+  "document_title": "Urinary incontinence and pelvic organ prolapse in women: management (NICE guideline NG123)",
+  "document_version": "NG123, publiée le 2 April 2019, dernière mise à jour le 24 June 2019 (PDF NICE, 85 p.)",
+  "publication_date": "2019-06-24",
+  "pages_total": 85,
+  "access_date": "2026-11-16",
+  "current_year": "2019",
+  "review_tags": [
+    "2019"
+  ],
+  "specialty": "Gynécologie",
+  "domain": "Gynécologie",
+  "source_url": "https://www.nice.org.uk/guidance/ng123/resources/urinary-incontinence-and-pelvic-organ-prolapse-in-women-management-pdf-66141657205189",
+  "landing_url": "https://www.nice.org.uk/guidance/ng123/chapter/Recommendations",
+  "supersedes": null,
+  "referential_annex_a_entry": "Document cité par le référentiel HawaeMD : GY-36 « NICE NG123 – Urinary incontinence and pelvic organ prolapse in women : management (2019) » ; GY-37 « NICE NG123 (2019) »",
+  "licence_note": "© NICE 2019 ; licence détenue par le projet HawaeMD (clinical_review.json).",
+  "pathology_names": {
+    "GY-36": "Incontinence urinaire d’effort, d’urgence et mixte",
+    "GY-37": "Prolapsus des organes pelviens"
+  },
+  "section_pathology": {
+    "1.1": [
+      "GY-36",
+      [
+        "GY-37"
+      ]
+    ],
+    "1.2": [
+      "GY-36",
+      [
+        "GY-37"
+      ]
+    ],
+    "1.3": [
+      "GY-36",
+      []
+    ],
+    "1.4": [
+      "GY-36",
+      []
+    ],
+    "1.5": [
+      "GY-36",
+      []
+    ],
+    "1.6": [
+      "GY-37",
+      []
+    ],
+    "1.7": [
+      "GY-37",
+      []
+    ],
+    "1.8": [
+      "GY-37",
+      []
+    ],
+    "1.9": [
+      "GY-36",
+      [
+        "GY-37"
+      ]
+    ],
+    "1.10": [
+      "GY-36",
+      [
+        "GY-37"
+      ]
+    ],
+    "1.11": [
+      "GY-36",
+      [
+        "GY-37"
+      ]
+    ]
+  },
+  "struct": {},
+  "divergences": {},
+  "cross_reference_sections": {},
+  "removed_sections": {}
+}

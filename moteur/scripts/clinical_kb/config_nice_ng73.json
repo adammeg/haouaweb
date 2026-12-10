@@ -1,0 +1,72 @@
+{
+  "doc_id": "NICE-NG73-2024",
+  "code": "NG73",
+  "short_name": "NICE NG73 (2017, mise à jour 2024)",
+  "source_society": "NICE",
+  "document_title": "Endometriosis: diagnosis and management (NICE guideline NG73)",
+  "document_version": "NG73, publiée le 6 September 2017, dernière mise à jour le 11 November 2024 (PDF NICE, 33 p.)",
+  "publication_date": "2024-11-11",
+  "pages_total": 33,
+  "access_date": "2026-11-16",
+  "current_year": "2024",
+  "review_tags": [
+    "2017",
+    "2024"
+  ],
+  "specialty": "Gynécologie",
+  "domain": "Gynécologie",
+  "source_url": "https://www.nice.org.uk/guidance/ng73/resources/endometriosis-diagnosis-and-management-pdf-1837632548293",
+  "landing_url": "https://www.nice.org.uk/guidance/ng73/chapter/Recommendations",
+  "supersedes": null,
+  "referential_annex_a_entry": "Document cité par le référentiel HawaeMD : GY-16 « NICE NG73 – Endometriosis : diagnosis and management (2017, actualisé en novembre 2024) »",
+  "licence_note": "© NICE 2024 ; licence détenue par le projet HawaeMD (clinical_review.json).",
+  "pathology_names": {
+    "GY-16": "Endométriose"
+  },
+  "section_pathology": {
+    "1.1": [
+      "GY-16",
+      []
+    ],
+    "1.2": [
+      "GY-16",
+      []
+    ],
+    "1.3": [
+      "GY-16",
+      []
+    ],
+    "1.4": [
+      "GY-16",
+      []
+    ],
+    "1.5": [
+      "GY-16",
+      []
+    ],
+    "1.6": [
+      "GY-16",
+      []
+    ],
+    "1.7": [
+      "GY-16",
+      []
+    ],
+    "1.8": [
+      "GY-16",
+      []
+    ],
+    "1.9": [
+      "GY-16",
+      []
+    ],
+    "1.10": [
+      "GY-16",
+      []
+    ]
+  },
+  "struct": {},
+  "divergences": {},
+  "cross_reference_sections": {},
+  "removed_sections": {}
+}

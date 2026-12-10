@@ -1,0 +1,258 @@
+{
+  "_comment": "Règles de la préservation de la fertilité (ESHRE 2020) ; mêmes principes.",
+  "rules": [
+    {
+      "rule_id": "ON-FP-001",
+      "version": "1.0.0",
+      "title": "Traitement gonadotoxique prévu : information sur la fertilité et la préservation, évaluation du risque gonadotoxique et de la réserve ovarienne, vitrification ovocytaire ou embryonnaire, cryoconservation de tissu ovarien si non faisable ; orientation accélérée (ESHRE 2020, NICE NG257)",
+      "domain": "oncologie",
+      "subdomain": "onco-fertilité",
+      "pathology_ids": [
+        "ON-14",
+        "PM-14"
+      ],
+      "trigger": "consultation",
+      "trigger_variables": [
+        "gonadotoxic_treatment_planned"
+      ],
+      "kind": "recommendation",
+      "severity": "high",
+      "priority": 60,
+      "applicability": {
+        "all": [
+          {
+            "not": {
+              "all": [
+                {
+                  "var": "pregnant",
+                  "op": "known"
+                },
+                {
+                  "var": "pregnant",
+                  "op": "is_true"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "criteria": {
+        "all": [
+          {
+            "var": "gonadotoxic_treatment_planned",
+            "op": "is_true"
+          },
+          {
+            "var": "poi_diagnosed",
+            "op": "known"
+          }
+        ]
+      },
+      "exclusions": [],
+      "required_variables": [
+        "gonadotoxic_treatment_planned",
+        "poi_diagnosed"
+      ],
+      "optional_variables": [
+        "amh",
+        "hormone_sensitive_cancer_history"
+      ],
+      "contraindication_checks": [],
+      "action": {
+        "type": "consider_treatment",
+        "message": "Traitement gonadotoxique prévu : orientation accélérée vers un spécialiste de la fertilité ; information sur l'impact de la maladie et des traitements sur la fonction ovarienne et la fertilité et sur les options de préservation ; aides à la décision et soutien psychologique ; évaluation individuelle en équipe pluridisciplinaire ; risque gonadotoxique selon le traitement, la patiente et la maladie ; AMH avant traitement (cancer du sein, hémopathie) pour prédire la récupération, pas la fertilité ultérieure.",
+        "quote_refs": [
+          "NICE-NG257-2026-1.16.9",
+          "ESHRE-FP-2020-T1.1",
+          "ESHRE-FP-2020-T2.1",
+          "ESHRE-FP-2020-T3.1",
+          "ESHRE-FP-2020-T5.1",
+          "ESHRE-FP-2020-T5.2",
+          "ESHRE-FP-2020-T6.2",
+          "ESHRE-FP-2020-T7.2",
+          "ESHRE-FP-2020-T7.3",
+          "ESHRE-FP-2020-T7.4"
+        ]
+      },
+      "evidence": [
+        {
+          "ref": "NICE-NG257-2026-1.16.9",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-FP-2020-T1.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-FP-2020-T2.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-FP-2020-T3.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-FP-2020-T5.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-FP-2020-T5.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-FP-2020-T6.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-FP-2020-T7.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-FP-2020-T7.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-FP-2020-T7.4",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-FP-2020-T5.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-FP-2020-T7.9",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-FP-2020-T12.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-FP-2020-T9.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-FP-2020-T9.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-FP-2020-T11.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-FP-2020-T11.2",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-FP-2020-T8.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-FP-2020-T8.3",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-FP-2020-T8.5",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-FP-2020-T12.1",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-FP-2020-T12.7",
+          "role": "recommandation"
+        },
+        {
+          "ref": "ESHRE-FP-2020-T9.3",
+          "role": "recommandation"
+        }
+      ],
+      "divergences": null,
+      "interpretation_notes": "AMH en ng/mL ; seuil de 0,5 strict (« < 0.5 »).",
+      "limitations": "ESHRE 2020 (préservation de la fertilité féminine) ; cadre réglementaire français de l'AMP et de l'autoconservation non encodé ; aucune dose.",
+      "conflicts_with": [],
+      "depends_on": [],
+      "supersedes": null,
+      "effective_date": "2026-12-10",
+      "status": "validated",
+      "tests": [
+        {
+          "name": "AMH 2",
+          "observations": [
+            {
+              "var": "gonadotoxic_treatment_planned",
+              "value": true
+            },
+            {
+              "var": "poi_diagnosed",
+              "value": false
+            },
+            {
+              "var": "amh",
+              "value": 2
+            }
+          ],
+          "expect": "met"
+        }
+      ],
+      "action_branches": [
+        {
+          "when": {
+            "var": "poi_diagnosed",
+            "op": "is_true"
+          },
+          "message": "Insuffisance ovarienne prématurée avérée : préservation de la fertilité non recommandée.",
+          "quote_refs": [
+            "ESHRE-FP-2020-T5.3"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "var": "amh",
+                "op": "known"
+              },
+              {
+                "var": "amh",
+                "op": "<",
+                "value": 0.5,
+                "unit": "ng/mL",
+                "anchor": "AMH < 0.5 ng/ml"
+              }
+            ]
+          },
+          "message": "AMH < 0,5 ng/mL : réserve basse, conseil individualisé, bénéfice de la préservation incertain ; cryoconservation de tissu ovarien probablement pas proposée (efficacité discutable après 36 ans).",
+          "quote_refs": [
+            "ESHRE-FP-2020-T7.9",
+            "ESHRE-FP-2020-T12.2"
+          ]
+        },
+        {
+          "when": {
+            "var": "poi_diagnosed",
+            "op": "is_false"
+          },
+          "message": "Options : vitrification ovocytaire (ou partage ovocytes et embryons si couple), cryoconservation embryonnaire (perte d'autonomie reproductive possible) ; stimulation en protocole antagoniste, démarrage à tout moment du cycle si urgence, létrozole associé si maladie hormonosensible ; cryoconservation de tissu ovarien si traitement à risque modéré ou élevé et vitrification non faisable ; transposition ovarienne possible avant irradiation pelvienne ; taux de succès propres au centre, possiblement plus bas en contexte de cancer.",
+          "quote_refs": [
+            "ESHRE-FP-2020-T9.1",
+            "ESHRE-FP-2020-T9.2",
+            "ESHRE-FP-2020-T11.1",
+            "ESHRE-FP-2020-T11.2",
+            "ESHRE-FP-2020-T8.1",
+            "ESHRE-FP-2020-T8.3",
+            "ESHRE-FP-2020-T8.5",
+            "ESHRE-FP-2020-T12.1",
+            "ESHRE-FP-2020-T12.7",
+            "ESHRE-FP-2020-T9.3"
+          ]
+        }
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "03ec9e9f48eb3d092548f39730a3c6029bcf40429bde6d60a2f6073d77e03c03",
+      "review_note": "Validé en conversation le 10/12/2026 (« Oui, je valide », lots 61 à 64 et leurs posologies)"
+    }
+  ]
+}
