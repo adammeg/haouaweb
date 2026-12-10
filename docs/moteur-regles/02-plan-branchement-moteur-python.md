@@ -82,8 +82,8 @@ Spécification initiale :
 
 Réalisé : `src/lib/moteur/adaptateur.ts` (`casDepuisDossier`, 57 correspondances déclaratives `CORRESPONDANCES`),
 `tests/moteur-adaptateur.test.mjs` (7), matrice générée `docs/moteur-regles/03-couverture-adaptateur.md`
-(`scripts/moteur-couverture.mjs`). Couverture : 58 variables sur 636 alimentées ; **22 règles sur 318 complètes,
-162 partielles, 134 sans aucune donnée du dossier** (une règle partielle peut quand même conclure quand ses critères
+(`scripts/moteur-couverture.mjs`). Couverture : 59 variables sur 636 alimentées (53 directement, 6 dérivées par le moteur, dont la
+phase) ; **26 règles sur 318 complètes, 177 partielles, 115 sans aucune donnée du dossier** (une règle partielle peut quand même conclure quand ses critères
 sont en « ou »). Essai sur le vrai moteur (mode strict, 7 dossiers synthétiques) : aucun cas refusé ; HTA sévère →
 OB-HTA-SEV-001 critique ; 150/95 → OB-HTA-001 ; HGPO 0,95 g/L → OB-DG-HGPO-001 ; post-partum 170/105 →
 OB-HTA-SEV-PP-001 ; anémie → abstention (D6). Choix de l'adaptateur : âge transmis par une date reconstruite (la
