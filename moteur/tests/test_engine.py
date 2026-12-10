@@ -2961,6 +2961,47 @@ class TestHttp(unittest.TestCase):
             httpd.shutdown()
             httpd.server_close()
 
+    def test_engine_service_token_and_no_cors(self):
+        """Jeton de service exigé sur /engine/* (401 sinon, sans évaluer) ; aucun en-tête CORS ; /health reste ouvert."""
+        import threading
+        import urllib.error
+        import urllib.request
+        from http.server import ThreadingHTTPServer
+        from hawaemd_rag.server import make_handler
+        token = "t" * 40
+        svc = type("Svc", (), {"kb": type("Kb", (), {"doc_label": "test"})()})()
+        httpd = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(svc, allow_origin=None, engine=engine(), engine_token=token))
+        threading.Thread(target=httpd.serve_forever, daemon=True).start()
+        base = "http://127.0.0.1:%d" % httpd.server_port
+        body = json.dumps(case(pregnant=True, sbp=170)).encode("utf-8")
+        try:
+            for headers in ({}, {"Authorization": "Bearer " + "x" * 40}, {"Authorization": token}):
+                for req in (urllib.request.Request(base + "/engine/assess", data=body, headers=headers),
+                            urllib.request.Request(base + "/engine/acknowledge", data=b'{"alert_id": "a"}', headers=headers),
+                            urllib.request.Request(base + "/engine/status", headers=headers)):
+                    with self.assertRaises(urllib.error.HTTPError) as cm:
+                        urllib.request.urlopen(req)
+                    self.assertEqual(cm.exception.code, 401)
+            ok = {"Authorization": "Bearer " + token}
+            resp = urllib.request.urlopen(urllib.request.Request(base + "/engine/assess", data=body, headers=ok))
+            self.assertIsNone(resp.headers.get("Access-Control-Allow-Origin"))
+            self.assertEqual([a["rule_id"] for a in json.loads(resp.read())["alerts"]], ["OB-HTA-SEV-001"])
+            self.assertEqual(urllib.request.urlopen(base + "/health").status, 200)
+        finally:
+            httpd.shutdown()
+            httpd.server_close()
+
+    def test_serve_refuses_production_without_token(self):
+        import os
+        from unittest import mock
+        from hawaemd_rag.engine.__main__ import main
+        with mock.patch.dict(os.environ, {"HAWAEMD_ENGINE_TOKEN": ""}), mock.patch("hawaemd_rag.server.serve") as srv:
+            self.assertEqual(main(["serve", "--strict"]), 2)
+            self.assertEqual(main(["serve", "--host", "0.0.0.0"]), 2)
+        with mock.patch.dict(os.environ, {"HAWAEMD_ENGINE_TOKEN": "court"}), mock.patch("hawaemd_rag.server.serve") as srv:
+            self.assertEqual(main(["serve", "--strict"]), 2)
+        srv.assert_not_called()
+
 
 if __name__ == "__main__":
     unittest.main()

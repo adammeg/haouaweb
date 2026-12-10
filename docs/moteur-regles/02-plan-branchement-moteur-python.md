@@ -1,0 +1,135 @@
+# Plan : brancher le moteur clinique Python sur l'application (10/12/2026)
+
+Contexte : audit du 10/12/2026. L'application évalue 12 règles TypeScript (`src/lib/rules/`) ; le moteur Python intégré
+dans `moteur/` (318 règles signées, 79 posologies, scores, différentiel, validateur indépendant) n'est appelé par
+aucune route. Objectif : **un seul moteur de règles, le moteur Python**, sans période où une alerte disparaît.
+
+## 1. Cible
+
+```
+Dossier (MongoDB) ──► Next.js, côté serveur uniquement
+                        │ src/lib/moteur/adaptateur.ts : dossier → cas (observations datées, unité saisie, statut)
+                        │ src/lib/moteur/client.ts     : POST /engine/assess (délai court, secret partagé)
+                        ▼
+                 Service Python  moteur/ : serve --strict (127.0.0.1:8766, jamais exposé)
+                        │ évaluation structurée : alerts, rules, scores, recommendations,
+                        │ missing_information, contradictions, differential, assessment_sha256
+                        ▼
+  Tiroir Hawae · bande d'alertes · contexte du chat IA · accusés de lecture (/engine/acknowledge)
+```
+
+Ce qui ne change pas : le RAG TypeScript (recherche, parité testée), Assist pendant la transition, le contrôle d'accès
+au dossier (`requireDoctor`, lecture dans l'espace du médecin). Le navigateur n'appelle jamais le service Python.
+
+## 2. Décisions à prendre avant de coder
+
+| # | Décision | Options | Proposition |
+|---|---|---|---|
+| D1 | Où tourne le service Python en production | (a) même machine que Next.js, processus à côté ; (b) conteneur séparé sur le même réseau privé ; (c) hébergement serverless (Vercel) : **impossible tel quel**, il faut alors un hôte à part | **Décidé le 10/12/2026 : (a), même serveur que Next.js**, écoute sur 127.0.0.1, sur l'hébergement HDS du dossier |
+| D2 | Authentification Next → Python | aujourd'hui aucune (rôle fixé au démarrage, écoute sur 127.0.0.1) | **Fait (phase 1)** : jeton de service `HAWAEMD_ENGINE_TOKEN` exigé sur `/engine/*`, aucun en-tête CORS |
+| D3 | Sort des 12 règles TypeScript | supprimer d'emblée ; garder en filet de sécurité ; garder pour toujours | les garder en **mode fantôme** pendant la phase 3, puis les retirer règle par règle quand l'équivalent Python est signé |
+| D4 | Diabète gestationnel : quelle source | TS : OMS 2013 (mmol/L) ; Python : CNGOF-SFD 2010 R07 (g/L, fenêtre 24-28 SA) | décision du relecteur (la politique de preuves met HAS/CNGOF en premier) |
+| D5 | Règles en attente affichées ? | `--strict` (signées seulement) ou mode développement | `--strict` en production ; les 318 sont signées aujourd'hui |
+
+## 3. Écarts de couverture entre les deux moteurs (mesurés le 10/12/2026)
+
+| Règle TypeScript | Source | Équivalent Python |
+|---|---|---|
+| OBS-HTA-001 urgence ≥ 160/110 | ESC 2025 RT13-02 | OB-HTA-001, OB-HTA-SEV-001 |
+| OBS-HTA-002 traitement ≥ 140/90 | ESC 2025 RT13-04 | OB-HTA-001 |
+| OBS-URG-001 instabilité hémodynamique | NICE NG126 1.4.1 | OB-GDG-HEMO-001 |
+| OBS-BCF-001 BCF non perçus en travail | NICE NG229 1.2.9 | OB-RCF-AI-001 |
+| OBS-COL-001 col ≤ 25 mm | NICE NG25 1.2.2 | OB-MAP-PREV-001 |
+| OBS-ANE-001 / 002 anémie | OMS 2024 T2/T3 | score `who_anaemia_2024` (pas une règle : vérifier qu'il produit une alerte) |
+| OBS-DG-001 diabète gestationnel | OMS 2013 R3 | OB-DG-HGPO-001, **autre source** (CNGOF 2010) : D4 |
+| OBS-DG-002 diabète avéré | OMS 2013 R2 | **aucun** |
+| EP-PUL-001 / 002 / 003 hCG à 48 h | NICE NG126 1.8.5-1.8.9 | **aucun** (les opérateurs `rising` / `falling` existent, la règle est à écrire) |
+
+À écrire et faire signer côté Python avant de retirer le TypeScript : diabète avéré, hCG à 48 h (3 règles), et une
+alerte d'anémie si le score ne suffit pas. Ce sont des règles déjà sourcées dans la base : seulement à porter.
+
+Doublons Assist / moteur Python (phase 6) : IMC, MTEV (RCOG), miniPIERS, O-RADS, POSEIDON, Bologne existent des deux côtés.
+
+## 4. Étapes
+
+### Phase 1 : le service — FAITE le 10/12/2026
+
+Réalisé : `server.py` (jeton `Authorization: Bearer`, comparaison à temps constant, 401 sans évaluer ; `allow_origin=None`
+= aucun en-tête CORS) ; `serve` refuse de démarrer avec `--strict` ou hors de 127.0.0.1 sans jeton, ou avec un jeton de
+moins de 32 caractères ; `src/lib/moteur/client.ts` + `types.ts` (serveur seulement, erreurs typées
+`MoteurIndisponible`) ; `npm run moteur` (`scripts/moteur-serve.mjs`, lit le jeton dans `.env.local`), entrée
+`moteur` de `.claude/launch.json` ; variables dans `.env.example`. Tests : `moteur/tests/test_engine.py` (TestHttp, 2
+nouveaux), `tests/moteur-client.test.mjs` (4). Essai réel : démarrage en 36 s (chargement de la base et contrôles
+d'ancrage), 318 règles en mode strict, cas de démonstration évalué en 140 ms, mauvais jeton refusé.
+
+À faire au déploiement : lancer `npm run moteur -- --strict` sous un superviseur (redémarrage automatique) ; Next.js
+doit tolérer les 36 s de démarrage (alerte « moteur indisponible » pendant ce temps) ; `reports/engine_audit.jsonl`
+sur un volume sauvegardé.
+
+Spécification initiale :
+- `server.py` : en-tête `Authorization: Bearer <HAWAEMD_ENGINE_TOKEN>` exigé sur `/engine/*` ; `allow_origin` fermé par
+  défaut ; tests dans `moteur/tests/test_server.py`.
+- Lancement : `PYTHONPATH=src python -m hawaemd_rag.engine serve --port 8766 --strict` ; `HAWAEMD_AUDIT_KEY` défini ;
+  `reports/engine_audit.jsonl` sur un volume sauvegardé. Entrée `.claude/launch.json` pour le développement.
+- `src/lib/moteur/client.ts` (serveur seulement) : délai de 2 s, une seule tentative, erreur typée. Moteur injoignable =
+  alerte « danger » explicite (« moteur clinique indisponible »), jamais de silence (même principe que `alertesDesRegles`).
+- Variables : `HAWAEMD_ENGINE_URL`, `HAWAEMD_ENGINE_TOKEN` dans `.env.example`.
+
+### Phase 2 : l'adaptateur dossier → cas (2 à 4 jours, le cœur du travail)
+- `src/lib/moteur/adaptateur.ts` : `PatientSnapshot` + consultations + examens datés → `{ reference_date, observations[] }`
+  conforme à `moteur/docs/clinical_engine/schemas/case.schema.json`.
+- Règles de l'adaptateur, alignées sur les invariants du moteur :
+  - un champ vide n'est **pas envoyé** (le moteur le classe `not_documented`) ; jamais de `false` par défaut ;
+  - l'unité saisie est transmise telle quelle ; le moteur ne convertit pas (`by_unit`) : une unité ambiguë part avec
+    `status: "invalid"` et apparaît dans les données à vérifier ;
+  - chaque observation garde sa date et sa source (`consultation`, `examen importé non validé`…) ;
+  - aucune donnée d'identité : `patient_ref` = identifiant interne du dossier (le moteur le pseudonymise dans l'audit).
+- Premier livrable : **matrice de couverture** générée (variable du moteur → champ du dossier ou « non recueillie »).
+  Le dossier a environ 240 champs, le moteur 636 variables : la matrice dit combien des 318 règles sont réellement
+  évaluables depuis le dossier, et quels champs ajouter en priorité.
+- Tests : cas synthétiques de `moteur/tests/vignettes/batterie_cas_cliniques.json` rejoués depuis des dossiers
+  synthétiques ; même `assessment_sha256` à chaque rejeu.
+
+### Phase 3 : mode fantôme (1 à 2 semaines d'usage)
+- `/api/rules/evaluate` appelle les deux moteurs ; l'affichage reste celui du TypeScript.
+- Journal des désaccords sur les 9 couples du § 3 (identifiants de règles et résultats seulement, aucune valeur
+  clinique ni identité), consultable dans la console d'administration.
+- Critère de sortie : aucun désaccord inexpliqué sur les règles CRITICAL / HIGH ; les règles manquantes du § 3 écrites
+  et signées.
+
+### Phase 4 : l'affichage (2 à 3 jours)
+- Tiroir Hawae : section « Moteur clinique » (urgences, alertes, recommandations avec citations et posologies citées,
+  différentiel, contradictions, données manquantes), en remplacement de « Règles cliniques ».
+- Bande d'alertes (`ml-alerts.ts`) : alertes issues de l'évaluation Python.
+- Accusé de lecture : route Next `/api/moteur/acknowledge` → `/engine/acknowledge`, en gardant le contrôle actuel
+  (seule une alerte présente dans l'évaluation du dossier enregistré peut être acquittée).
+- Contexte du chat IA : `buildRulesContextBlock` lit l'évaluation Python (même format de bloc, même consigne au prompt).
+- Vérification dans un navigateur, avec une base et une session.
+
+### Phase 5 : retrait du moteur TypeScript
+- Retirer `src/lib/rules/catalog/*`, `engine.ts`, `registry.ts`, `governance*.ts` et leurs tests, règle par règle,
+  une fois l'équivalent Python signé et vérifié en mode fantôme. Garder `rag-link.ts` s'il sert encore à afficher les
+  preuves.
+- Mettre à jour `docs/moteur-regles/01-architecture.md`.
+
+### Phase 6 : Assist
+- Scores en double (§ 3) : garder ceux du moteur Python (contrôlés contre le texte des sources au démarrage), retirer
+  les versions TypeScript d'Assist ; Assist garde ce que le moteur n'a pas (FMF, ROMA, ADNEX, POP-Q…), à rapatrier
+  ensuite dans le moteur quand leur source est dans la base.
+
+## 5. Risques
+
+| Risque | Parade |
+|---|---|
+| Une alerte disparaît pendant la transition | mode fantôme, retrait règle par règle, moteur injoignable = alerte explicite |
+| Adaptateur qui fabrique un négatif (case vide lue comme « non ») | un champ vide n'est jamais envoyé ; test dédié |
+| Unités : le dossier saisit en g/dL, mmHg, g/L… | le moteur ne convertit pas : l'adaptateur transmet l'unité saisie ; les règles sans `by_unit` pour cette unité restent indéterminées et le disent |
+| Données de santé vers un second service | même hôte HDS, réseau privé, secret partagé, journaux sans valeur clinique |
+| Latence | ≈ 4 ms mesurés par évaluation ; un appel local par ouverture du tiroir |
+| `history` et `--rules-rev` utilisent git | non nécessaires en production ; le déploiement embarque l'empreinte `ruleset_sha256` |
+| Validation des règles faite en peu de jours (318 signatures du 05 au 10/12) | relecture règle par règle des règles CRITICAL / HIGH avant la phase 4 |
+
+## 6. Ordre recommandé
+
+D1 et D2 → phase 1 → matrice de couverture (début de la phase 2) → règles manquantes côté Python → adaptateur →
+mode fantôme → affichage → retrait du TypeScript → Assist.
