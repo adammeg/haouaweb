@@ -6,12 +6,12 @@
       "texte": "Avis initial rectifié : le moteur n'affiche pas deux fois un message de branche identique au message général (il compare les deux), et la branche « autres cas » évite l'affichage « aucune variante ne correspond » : elle est gardée. Le vrai manque était dans l'application : la perte sanguine saisie à l'accouchement (champ « Perte sanguine (mL) », mesurée ou estimée) n'était pas transmise au moteur. Corrigé le 10/12/2026 : transmise une fois l'accouchement validé, datée du jour de la naissance ; la branche « HPP sévère ≥ 1000 ml » peut maintenant s'afficher. Règle inchangée, signature intacte."
     },
     "OB-PE-SEV-001": {
-      "proposition": "corrigé, à signer",
-      "texte": "Corrigé en version 1.1.0 (10/12/2026, en attente de signature) : branche « œdème aigu du poumon » retirée (la trinitrine IV figure déjà dans le message général), conduite selon le terme toujours affichée ; type « urgence ». Constat initial : (1) Le moteur n'affiche que la première branche vraie. La branche « œdème aigu du poumon » est en tête : en cas d'OAP, la conduite selon le terme (avant 34 SA, 34 à 36+6, à terme) n'est plus affichée, alors que c'est précisément la situation où la décision de naissance compte le plus. Proposition : mettre les branches du terme en premier et faire figurer l'OAP dans le message général (« si œdème aigu du poumon associé : trinitrine IV »), ou faire de l'OAP une règle séparée. (2) Type « alerte » alors que le message commence par « URGENCE » : proposition de passer le type en « urgence » (gravité déjà critique), pour que l'affichage soit cohérent avec OB-HTA-SEV-001."
+      "proposition": "corrigé et signé",
+      "texte": "Corrigé en version 1.1.0 (signée le 10/12/2026) : branche « œdème aigu du poumon » retirée (la trinitrine IV figure déjà dans le message général), conduite selon le terme toujours affichée ; type « urgence ». Constat initial : (1) Le moteur n'affiche que la première branche vraie. La branche « œdème aigu du poumon » est en tête : en cas d'OAP, la conduite selon le terme (avant 34 SA, 34 à 36+6, à terme) n'est plus affichée, alors que c'est précisément la situation où la décision de naissance compte le plus. Proposition : mettre les branches du terme en premier et faire figurer l'OAP dans le message général (« si œdème aigu du poumon associé : trinitrine IV »), ou faire de l'OAP une règle séparée. (2) Type « alerte » alors que le message commence par « URGENCE » : proposition de passer le type en « urgence » (gravité déjà critique), pour que l'affichage soit cohérent avec OB-HTA-SEV-001."
     },
     "GY-HYSTERO-FLUID-001": {
-      "proposition": "corrigé, à signer",
-      "texte": "Corrigé en version 1.1.0 (10/12/2026, en attente de signature) : alerte critique au seuil seulement ; surveillance déplacée dans la nouvelle règle GY-HYSTERO-FLUID-SURV-001 (information, gravité modérée). Constat initial : La règle se déclenche avec la gravité « critique » dès que le déficit et le milieu sont saisis, même pour un déficit de 200 mL : le message de surveillance s'affiche comme une alerte critique. Proposition : réserver la gravité critique au seuil atteint, en séparant (a) une information de surveillance (déficit et milieu renseignés) et (b) l'alerte critique « arrêt immédiat » quand le seuil est atteint (1 000 / 2 500 mL, ou 750 / 1 500 mL si patiente âgée ou comorbide). Seuils et ancres inchangés ; la valeur exactement au maximum déclenche l'arrêt, ce qui est la bonne lecture de « maximum fluid deficit »."
+      "proposition": "corrigé et signé",
+      "texte": "Corrigé en version 1.1.0 (signée le 10/12/2026) : alerte critique au seuil seulement ; surveillance déplacée dans la nouvelle règle GY-HYSTERO-FLUID-SURV-001 (information, gravité modérée). Constat initial : La règle se déclenche avec la gravité « critique » dès que le déficit et le milieu sont saisis, même pour un déficit de 200 mL : le message de surveillance s'affiche comme une alerte critique. Proposition : réserver la gravité critique au seuil atteint, en séparant (a) une information de surveillance (déficit et milieu renseignés) et (b) l'alerte critique « arrêt immédiat » quand le seuil est atteint (1 000 / 2 500 mL, ou 750 / 1 500 mL si patiente âgée ou comorbide). Seuils et ancres inchangés ; la valeur exactement au maximum déclenche l'arrêt, ce qui est la bonne lecture de « maximum fluid deficit »."
     },
     "OB-GDG-HEMO-001": {
       "proposition": "OK, lacune à combler",
@@ -58,16 +58,16 @@
       "texte": "Conforme (CNGOF 2015), même remarque : situation gérée en salle, pas saisie en temps réel."
     },
     "OB-HTA-SEV-PP-001": {
-      "proposition": "corrigé, à signer",
-      "texte": "Corrigé en version 1.1.0 (10/12/2026, en attente de signature) : seuils ≥ 160 / ≥ 110, gravité critique. Constat initial : La source (NICE NG133) écrit « over 160 mmHg systolic or over 110 mmHg diastolic », donc la règle exige > 160 / > 110. Conséquence : en post-partum, une PA d'exactement 160/110 ne déclenche pas cette règle, et OB-HTA-001 ne s'applique que pendant la grossesse : aucune alerte. Pendant la grossesse, la même valeur est une urgence critique (≥ 160 / ≥ 110, ESC). Proposition, par prudence et par cohérence : seuils inclusifs (≥ 160 / ≥ 110) avec l'écart consigné, comme pour les seuils d'hCG, et gravité critique comme en grossesse (l'HTA sévère du post-partum expose au même risque d'AVC)."
+      "proposition": "corrigé et signé",
+      "texte": "Corrigé en version 1.1.0 (signée le 10/12/2026) : seuils ≥ 160 / ≥ 110, gravité critique. Constat initial : La source (NICE NG133) écrit « over 160 mmHg systolic or over 110 mmHg diastolic », donc la règle exige > 160 / > 110. Conséquence : en post-partum, une PA d'exactement 160/110 ne déclenche pas cette règle, et OB-HTA-001 ne s'applique que pendant la grossesse : aucune alerte. Pendant la grossesse, la même valeur est une urgence critique (≥ 160 / ≥ 110, ESC). Proposition, par prudence et par cohérence : seuils inclusifs (≥ 160 / ≥ 110) avec l'écart consigné, comme pour les seuils d'hCG, et gravité critique comme en grossesse (l'HTA sévère du post-partum expose au même risque d'AVC)."
     },
     "GY-TORSION-001": {
       "proposition": "OK",
       "texte": "Type « urgence » avec gravité « élevée » : cohérent. La torsion est une urgence chirurgicale pour sauver l'ovaire, rarement une menace vitale immédiate ; la gravité critique est réservée aux menaces vitales."
     },
     "GY-TURNER-PREG-001": {
-      "proposition": "corrigé, à signer",
-      "texte": "Corrigé en version 1.1.0 (10/12/2026, en attente de signature) : ASI ≥ 2,0 → suivi péripartum en centre expert ; < 2,0 → faible risque. Constat initial : La source écrit « ASI < 2.0 » pour le groupe à moindre risque ; la règle range 2,0 exactement dans ce groupe (≤ 2,0). Proposition, par prudence : ranger 2,0 exactement dans le groupe le plus surveillé (suivi péripartum en centre expert), c'est-à-dire utiliser « < 2,0 » comme la source."
+      "proposition": "corrigé et signé",
+      "texte": "Corrigé en version 1.1.0 (signée le 10/12/2026) : ASI ≥ 2,0 → suivi péripartum en centre expert ; < 2,0 → faible risque. Constat initial : La source écrit « ASI < 2.0 » pour le groupe à moindre risque ; la règle range 2,0 exactement dans ce groupe (≤ 2,0). Proposition, par prudence : ranger 2,0 exactement dans le groupe le plus surveillé (suivi péripartum en centre expert), c'est-à-dire utiliser « < 2,0 » comme la source."
     },
     "OB-HTA-001": {
       "proposition": "OK",

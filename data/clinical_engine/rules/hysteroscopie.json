@@ -172,7 +172,7 @@
       "depends_on": [],
       "supersedes": null,
       "effective_date": "2026-12-10",
-      "status": "pending_validation",
+      "status": "validated",
       "tests": [
         {
           "name": "hypotonique 1000",
@@ -242,7 +242,11 @@
           ],
           "expect": "met"
         }
-      ]
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "3b31b4258d8511060da038b268c73edf622de0e085ec60e7d1d3b421e7062c71",
+      "review_note": "Corrections de la relecture des règles critiques et élevées, validées le 10/12/2026"
     },
     {
       "rule_id": "GY-HYSTERO-FLUID-SURV-001",
@@ -356,7 +360,7 @@
       "depends_on": [],
       "supersedes": null,
       "effective_date": "2026-12-10",
-      "status": "pending_validation",
+      "status": "validated",
       "tests": [
         {
           "name": "isotonique 200",
@@ -434,7 +438,11 @@
             "BSGE-ESGE-HYSTERO-2016-R21"
           ]
         }
-      ]
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "bae4fba56dd136bbad57f1a877196c89d52199f5e583e37d05556dbd2d33b50f",
+      "review_note": "Corrections de la relecture des règles critiques et élevées, validées le 10/12/2026"
     }
   ]
 }

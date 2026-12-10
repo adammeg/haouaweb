@@ -1425,7 +1425,7 @@ annulée par la modification ; nouvelle version signée par le relecteur le 10/1
   `date_approximate: true` (schéma d'observation) ; le moteur la signale dans le contexte patient et dans les limites de
   l'évaluation, sans rien corriger. À terme : dater la consultation dans le formulaire. Tests : `TestApproximateDate`.
 
-### Corrections issues de la relecture des règles critiques et élevées (10/12/2026) — EN ATTENTE DE SIGNATURE
+### Corrections issues de la relecture des règles critiques et élevées (10/12/2026) — SIGNÉES le 10/12/2026
 
 Dossier : `RELECTURE_REGLES_CRITIQUES_ELEVEES.md` (généré par `scripts/relecture_regles.py`, avis dans
 `relecture_avis_expert.json`). Corrections décidées par le relecteur (« Oui, applique les 5 ») :

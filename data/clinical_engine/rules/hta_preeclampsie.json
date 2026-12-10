@@ -497,7 +497,7 @@
       "depends_on": [],
       "supersedes": null,
       "effective_date": "2026-12-10",
-      "status": "pending_validation",
+      "status": "validated",
       "tests": [
         {
           "name": "31 SA",
@@ -644,7 +644,11 @@
             "WHO-PE-ECLAMPSIA-2011-R13"
           ]
         }
-      ]
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "478e38bff05e49c78462770c113df1c614eaee8881a27f1ce837702baa6368dc",
+      "review_note": "Corrections de la relecture des règles critiques et élevées, validées le 10/12/2026"
     },
     {
       "rule_id": "OB-PE-ASP-001",
