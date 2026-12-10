@@ -29,7 +29,7 @@ Ce rapport est un outil de relecture : les attendus sont des hypothèses de l'é
 | V18-saignement-thm | 1 | 2 | 0 | 0 | 0 |
 | V19-hpv-positif | 0 | 3 | 0 | 0 | 0 |
 | V20-contraception-migraine-aura | 0 | 1 | 0 | 0 | 0 |
-| V21-cystite-simple | 0 | 2 | 0 | 1 | 0 |
+| V21-cystite-simple | 0 | 1 | 0 | 0 | 1 |
 | V22-igh | 0 | 3 | 0 | 0 | 0 |
 | V23-infertilite-couple | 0 | 3 | 0 | 0 | 1 |
 | V24-sopk-infertilite | 0 | 3 | 0 | 0 | 0 |
@@ -40,11 +40,11 @@ Ce rapport est un outil de relecture : les attendus sont des hypothèses de l'é
 | V29-adolescente | 0 | 2 | 0 | 0 | 0 |
 | V30-valve-mecanique-avk | 1 | 4 | 0 | 0 | 0 |
 
-Total : 30 cas, 96 éléments affichés, 1 attendus non déclenchés, 4 déclenchements non attendus (rappels de suivi exclus), 0 cas avec erreur de saisie.
+Total : 30 cas, 95 éléments affichés, 1 attendus non déclenchés, 3 déclenchements non attendus (rappels de suivi exclus), 0 cas avec erreur de saisie.
 
 Éléments affichés avec une branche dont le message général de la règle n'est pas affiché : 0.
 
-Règles les plus souvent déclenchées hors attendus : `OB-DECL-RPM-PRET-001` (1), `OB-PER-EXAM-001` (1), `OB-PP-6SEM-001` (1), `GY-ENDO-SUSP-001` (1).
+Règles les plus souvent déclenchées hors attendus : `OB-DECL-RPM-PRET-001` (1), `OB-PER-EXAM-001` (1), `OB-PP-6SEM-001` (1).
 
 ## V01-premiere-consultation — Première consultation à 9 SA, fumeuse, rhésus négatif, toxoplasmose négative
 
@@ -489,16 +489,15 @@ Règles les plus souvent déclenchées hors attendus : `OB-DECL-RPM-PRET-001` (1
 
 **Situation.** Femme de 30 ans non enceinte, brûlures mictionnelles et pollakiurie, sans facteur de risque de complication.
 
-**Phase** : None ; **2 élément(s) affiché(s)**.
+**Phase** : None ; **1 élément(s) affiché(s)**.
 
 - [reco] `GY-CYST-001` (branche 1) : Cystite : diagnostic sur les signes urinaires bas (brûlures, pollakiurie, impériosités) sans pertes vaginales ; bandelette urinaire ; ni fluoroquinolone ni céfixime en probabiliste ; bactériurie asymptomatique : ni dépistage ni traitement hors situations particulières. — Cystite simple : fosfomycine-trométamol en dose unique en première intention, pivmécillinam pendant 5 jours en deuxième ; ni fluoroquinolone ni nitrofurantoïne ; ECBU si aucune des deux n'est possible.
-- [reco] `GY-ENDO-SUSP-001` : Au moins un signe ou symptôme listé par l'ESHRE : envisager le diagnostic d'endométriose.
 
 **Contrôle**
 
 - Attendus non déclenchés : aucun
-- Déclenchements non attendus : GY-ENDO-SUSP-001
-- Règles indéterminées (données manquantes) : aucune
+- Déclenchements non attendus : aucun
+- Règles indéterminées (données manquantes) : GY-ENDO-SUSP-001
 - Règles affichées avec branche indéterminée : aucune
 - Posologies affichées : aucune
 - Informations obligatoires manquantes : aucune

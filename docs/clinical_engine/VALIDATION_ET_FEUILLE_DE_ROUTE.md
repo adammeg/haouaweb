@@ -1353,3 +1353,12 @@ test de grossesse à documenter) dans l'IGH et l'endométrite du post-partum, du
 Diagnostic différentiel : un élément établi seulement par une donnée déduite d'une autre donnée déjà comptée pour la même hypothèse n'est pas compté deux fois (champ `supporting_deduced`) ; ex. douleur à la mobilisation cervicale et sensibilité pelvienne déduite, GEU : 3 éléments, comme avant.
 
 Points validés tels qu'implémentés le 10/12/2026 : la liste des 4 rappels ; les 7 implications ; les 3 questions liées.
+
+### GY-ENDO-SUSP-001 version 1.1.0 : dysurie et cystite suspectée (10/12/2026, signée)
+
+Défaut D6 de la batterie (cas V21), décision du relecteur « Exclure si cystite » : la dysurie ne compte plus parmi les signes
+de l'ESHRE 2022 (T1.1) quand une cystite est suspectée (`cystitis_suspected`, cause alternative notée par le médecin) ; tout
+autre signe de la liste suffit toujours. Choix clinique non tiré de la source, consigné dans les notes d'interprétation.
+Cystite suspectée avec dysurie seule : règle « indéterminée » (non affichée) tant que les autres signes ne sont pas
+renseignés, « non remplie » s'ils sont tous absents. Cystite non renseignée : comportement inchangé. Signature précédente
+annulée par la modification ; nouvelle version signée par le relecteur le 10/12/2026.

@@ -2141,6 +2141,120 @@
     }
    }
   },
+  "cystite_simple_dysurie": {
+   "case": {
+    "observations": [
+     {
+      "observed_at": "2026-12-05",
+      "value": false,
+      "var": "pregnant"
+     },
+     {
+      "observed_at": "2026-12-05",
+      "unit": "years",
+      "value": 30,
+      "var": "age_years"
+     },
+     {
+      "observed_at": "2026-12-05",
+      "value": true,
+      "var": "cystitis_suspected"
+     },
+     {
+      "observed_at": "2026-12-05",
+      "value": false,
+      "var": "cystitis_complication_risk"
+     },
+     {
+      "observed_at": "2026-12-05",
+      "value": true,
+      "var": "dysuria"
+     }
+    ],
+    "reference_date": "2026-12-05"
+   },
+   "expected": {
+    "alerts": [],
+    "cited_dosing": [],
+    "contradictions": [],
+    "diagnostic_criteria": [],
+    "differential": [],
+    "input_errors": 0,
+    "recommendations": [
+     [
+      "GY-CYST-001",
+      false,
+      1
+     ]
+    ],
+    "rule_status": [
+     "validated"
+    ],
+    "rules": {
+     "EC-T1-001": "not_applicable",
+     "GY-CYST-001": "met",
+     "GY-ENDO-SUSP-001": "indeterminate",
+     "OB-AGE-001": "not_applicable",
+     "OB-DPG-SUIVI-001": "not_applicable",
+     "OB-IU-CYST-001": "not_applicable"
+    },
+    "scores": {
+     "bologna_2011": {
+      "conclusions": [],
+      "status": "not_triggered",
+      "validation_status": "validated"
+     },
+     "esgo_ec_risk_2025": {
+      "conclusions": [],
+      "status": "not_triggered",
+      "validation_status": "validated"
+     },
+     "figo_gtn_2026": {
+      "conclusions": [],
+      "status": "not_triggered",
+      "validation_status": "validated"
+     },
+     "minipiers_2014": {
+      "conclusions": [],
+      "status": "not_triggered",
+      "validation_status": "validated"
+     },
+     "orads_us_2020": {
+      "conclusions": [],
+      "status": "not_triggered",
+      "validation_status": "validated"
+     },
+     "poseidon_2016": {
+      "conclusions": [],
+      "status": "not_triggered",
+      "validation_status": "validated"
+     },
+     "rcog_vte_2026": {
+      "conclusions": [
+       "abstention"
+      ],
+      "max": 52,
+      "min": 0,
+      "validation_status": "validated"
+     },
+     "who_anaemia_2024": {
+      "conclusions": [],
+      "status": "not_triggered",
+      "validation_status": "validated"
+     },
+     "who_bmi_2000": {
+      "conclusions": [],
+      "status": "not_triggered",
+      "validation_status": "validated"
+     },
+     "who_mec_2025": {
+      "conclusions": [],
+      "status": "not_triggered",
+      "validation_status": "validated"
+     }
+    }
+   }
+  },
   "cystites_recidivantes_menopause": {
    "case": {
     "observations": [
