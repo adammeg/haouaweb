@@ -466,6 +466,11 @@ export interface PatientSnapshot {
   etatsChamps?: Record<string, EtatValeur>;
   /** Longueur cranio-caudale (mm), écho de datation. */
   o_lcc?: string;
+  /**
+   * Signes d'urgence évalués au poste (lib/workflow/signes-urgence.ts) : réponse et horodatage de la saisie, retenue
+   * par les moteurs pendant une durée courte (voir ce module).
+   */
+  ec_signes_urgence?: Record<string, { v: "oui" | "non"; le: string }>;
 }
 
 export type SocleLogEntry = { date: string; text: string };

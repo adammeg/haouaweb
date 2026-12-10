@@ -10,6 +10,7 @@
 import type { ConsultationEntry, ExamEntry, PatientSnapshot } from "@/types/domain";
 import { clinicalBoolean } from "@/lib/clinical/parse";
 import { termeA } from "@/lib/workflow/terme";
+import { signeDuJour } from "@/lib/workflow/signes-urgence";
 import type { DataIssue, Fact, FactSnapshot, FactValue, SeriesPoint } from "./types";
 import { glucoseToMmol, hbToGL, readBloodPressure, type Normalized } from "./units";
 import { CONVENTIONS, THRESHOLDS } from "./thresholds";
@@ -231,8 +232,13 @@ export function buildFactSnapshot(
   put(sd == null ? notAssessed("bleeding_or_pain", "o_saignement_douleur")
     : { id: "bleeding_or_pain", value: sd, status: sd ? "confirmed" : "excluded", source: { kind: "field", ref: "o_saignement_douleur" }, validated: true });
 
+  // Instabilité hémodynamique : signe d'urgence du dossier, seulement s'il a été saisi le jour de l'évaluation (une
+  // réponse plus ancienne n'est pas actuelle). La saisie au poste (opts.extra) reste prioritaire.
+  const instable = signeDuJour(d, "haemodynamically_unstable", asOf);
+  put(instable == null ? notAssessed("haemodynamic_instability", "ec_signes_urgence")
+    : { id: "haemodynamic_instability", value: instable === "oui", status: instable === "oui" ? "confirmed" : "excluded", source: { kind: "field", ref: "ec_signes_urgence" }, observedAt: asOf, validated: true });
+
   // Données non recueillies par le dossier à ce jour : toujours « non évaluées », jamais « exclues ».
-  put(notAssessed("haemodynamic_instability", "non recueilli"));
   put(notAssessed("in_labour", "non recueilli"));
   put(notAssessed("gestational_hypertension", "non recueilli"));
   put(notAssessed("pregnancy_unknown_location", "non recueilli"));

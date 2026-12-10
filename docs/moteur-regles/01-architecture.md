@@ -89,8 +89,10 @@ La variation est dérivée des deux derniers dosages d'hCG datés, seulement s'i
 1.8.5 : 48 h, jamais moins ; l'heure n'est pas recueillie). Autre intervalle : variation non calculée, signalée. Valeur
 exactement à +63 % ou −50 % : non couverte par la source, anomalie de données à arbitrer.
 
-Données non recueillies par le dossier (saisissables au poste via l'API) : instabilité hémodynamique, travail établi,
-diagnostic d'HTA gravidique, grossesse de localisation indéterminée.
+Données non recueillies par le dossier (saisissables au poste via l'API) : travail établi, diagnostic d'HTA gravidique,
+grossesse de localisation indéterminée. L'instabilité hémodynamique est recueillie depuis le 10/12/2026 par la carte
+« Signes d'urgence » (`ec_signes_urgence`), prise en compte seulement si elle a été saisie le jour de l'évaluation ;
+la saisie au poste reste prioritaire.
 
 ## 4. Gouvernance clinique
 

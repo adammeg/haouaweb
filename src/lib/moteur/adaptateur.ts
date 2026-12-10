@@ -18,6 +18,7 @@ import type { ExamEntry, PatientSnapshot } from "@/types/domain";
 import { ageYears, clinicalBoolean, clinicalInteger, clinicalNumber } from "@/lib/clinical/parse";
 import { socleValue } from "@/lib/dossier/socle";
 import { termeA } from "@/lib/workflow/terme";
+import { SIGNES_URGENCE, jourDe } from "@/lib/workflow/signes-urgence";
 import { buildFactSnapshot } from "@/lib/rules/facts";
 import type { Fact } from "@/lib/rules/types";
 import type { MoteurCase, MoteurObservation } from "./types";
@@ -294,6 +295,12 @@ export function casDepuisDossier(
     for (const l of Array.isArray(lus) ? lus : [lus]) {
       if (l && l.value !== undefined && l.value !== null) observations.push({ var: m.var, ...l });
     }
+  }
+  // Signes d'urgence du dossier : réponse datée de sa saisie (le moteur applique la durée de validité de 1 jour).
+  for (const s of SIGNES_URGENCE) {
+    const r = d.ec_signes_urgence?.[s.id];
+    if (!r || (r.v !== "oui" && r.v !== "non") || !/^\d{4}-\d{2}-\d{2}/.test(r.le) || jourDe(r.le) > asOf) continue;
+    observations.push({ var: s.id, value: r.v === "oui", observed_at: jourDe(r.le), source: "signe d'urgence saisi au dossier" });
   }
   for (const [fait, saisie] of Object.entries(opts.poste ?? {})) {
     const v = POSTE_VERS_MOTEUR[fait];

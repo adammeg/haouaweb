@@ -93,8 +93,13 @@ OB-HTA-SEV-PP-001 ; anémie → abstention (D6). Choix de l'adaptateur : âge tr
 date de naissance ne sort pas du dossier) ; glycémie à jeun isolée ≠ HGPO à jeun (seul l'examen daté « HGPO à jeun »
 alimente `ogtt_75g_fasting`) ; examens importés non validés jamais transmis.
 
-Reste : recueillir au dossier les variables classées en tête de la matrice (urgences d'abord : instabilité
-hémodynamique, hémorragie anténatale, procidence, éclampsie, sepsis, torsion) ; décisions D6 à D8.
+Signes d'urgence (10/12/2026) : carte « Signes d'urgence » du dossier (onglet Examen clinique, et Surveillance en
+obstétrique), 13 signes selon le contexte (grossesse, post-partum, hors grossesse), réponses Oui / Non horodatées
+(`ec_signes_urgence`, `src/lib/workflow/signes-urgence.ts`), transmises au moteur avec leur date (validité de 1 jour, 2
+pour la prééclampsie sévère). Les 9 urgences du moteur et 2 alertes critiques (prééclampsie sévère, HPP) se déclenchent
+maintenant depuis le dossier (essai sur le vrai moteur, mode strict). Côté TypeScript, l'instabilité du jour alimente
+OBS-URG-001 (alerte critique affichée tout de suite). Restent hors dossier : arrêt cardiaque, dystocie des épaules,
+hystéroscopie, paludisme, SHO, agression sexuelle. Décisions D6 à D9 en attente.
 
 Spécification initiale :
 - `src/lib/moteur/adaptateur.ts` : `PatientSnapshot` + consultations + examens datés → `{ reference_date, observations[] }`

@@ -5,6 +5,7 @@ import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
 import { CORRESPONDANCES } from "../src/lib/moteur/adaptateur.ts";
+import { SIGNES_URGENCE } from "../src/lib/workflow/signes-urgence.ts";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const engineDir = resolve(root, "moteur/data/clinical_engine");
@@ -21,7 +22,8 @@ function varsDe(cond, out = []) {
 export function couverture() {
   const variables = JSON.parse(readFileSync(resolve(engineDir, "variables.json"), "utf8")).variables;
   const byId = new Map(variables.map((v) => [v.id, v]));
-  const direct = new Set(CORRESPONDANCES.map((c) => c.var));
+  // Correspondances déclaratives + signes d'urgence saisis au dossier (carte « Signes d'urgence »).
+  const direct = new Set([...CORRESPONDANCES.map((c) => c.var), ...SIGNES_URGENCE.map((s) => s.id)]);
   // Variables dérivées par le moteur (âge, IMC, semaines…) : disponibles si toutes leurs sources le sont.
   const dispo = new Set(direct);
   // `phase` (antenatal / postnatal / none) est calculée par le moteur à partir de `pregnant` et `postpartum`.
@@ -96,6 +98,7 @@ function markdown({ variables, byId, direct, dispo, rules }) {
 
   lignes.push("", "## Correspondances actuelles", "", "| Variable du moteur | Champ(s) du dossier | Note |", "|---|---|---|");
   for (const c of CORRESPONDANCES) lignes.push(`| \`${c.var}\` | ${c.champs.map((x) => `\`${x}\``).join(", ")} | ${c.note ?? ""} |`);
+  for (const s of SIGNES_URGENCE) lignes.push(`| \`${s.id}\` | \`ec_signes_urgence\` | signe d'urgence « ${s.libelle} », réponse horodatée |`);
   lignes.push("");
   return lignes.join("\n");
 }
