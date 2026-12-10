@@ -1384,3 +1384,11 @@ Questions pour le relecteur avant signature :
 4. **Durée de validité** de `serum_hcg`, `pregnancy_unknown_location` et des variations : 7 jours (paramètre, non sourcé).
 5. Le 3e critère de l'OMS (glycémie au hasard ≥ 11,1 mmol/l avec symptômes) n'est pas évalué (pas de variable).
 
+### GY-ENDO-SUSP-001 version 1.1.0 : dysurie et cystite suspectée (10/12/2026, signée)
+
+Défaut D6 de la batterie (cas V21), décision du relecteur « Exclure si cystite » : la dysurie ne compte plus parmi les signes
+de l'ESHRE 2022 (T1.1) quand une cystite est suspectée (`cystitis_suspected`, cause alternative notée par le médecin) ; tout
+autre signe de la liste suffit toujours. Choix clinique non tiré de la source, consigné dans les notes d'interprétation.
+Cystite suspectée avec dysurie seule : règle « indéterminée » (non affichée) tant que les autres signes ne sont pas
+renseignés, « non remplie » s'ils sont tous absents. Cystite non renseignée : comportement inchangé. Signature précédente
+annulée par la modification ; nouvelle version signée par le relecteur le 10/12/2026.

@@ -2451,7 +2451,7 @@
     },
     {
       "rule_id": "GY-ENDO-SUSP-001",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "title": "Endométriose : signes et symptômes qui doivent faire envisager le diagnostic (ESHRE 2022, T1.1)",
       "domain": "gynecologie",
       "subdomain": "endométriose",
@@ -2489,8 +2489,26 @@
             "op": "is_true"
           },
           {
-            "var": "dysuria",
-            "op": "is_true"
+            "all": [
+              {
+                "var": "dysuria",
+                "op": "is_true"
+              },
+              {
+                "not": {
+                  "all": [
+                    {
+                      "var": "cystitis_suspected",
+                      "op": "known"
+                    },
+                    {
+                      "var": "cystitis_suspected",
+                      "op": "is_true"
+                    }
+                  ]
+                }
+              }
+            ]
           },
           {
             "var": "dyschezia",
@@ -2539,7 +2557,8 @@
         "cyclical_cough_haemoptysis_chest_pain",
         "cyclical_scar_swelling_pain",
         "fatigue",
-        "infertility"
+        "infertility",
+        "cystitis_suspected"
       ],
       "contraindication_checks": [],
       "action": {
@@ -2556,7 +2575,7 @@
         }
       ],
       "divergences": null,
-      "interpretation_notes": "Liste reprise telle quelle (signes cycliques et non cycliques) ; un seul élément suffit selon la source, y compris la fatigue ou l'infertilité isolées. La douleur de la pointe de l'épaule a sa propre variable pour ne pas se mêler au tableau de grossesse extra-utérine.",
+      "interpretation_notes": "Liste reprise telle quelle (signes cycliques et non cycliques) ; un seul élément suffit selon la source, y compris la fatigue ou l'infertilité isolées. La douleur de la pointe de l'épaule a sa propre variable pour ne pas se mêler au tableau de grossesse extra-utérine. Décision du relecteur (10/12/2026, défaut D6 de la batterie) : une dysurie ne compte pas quand une cystite est suspectée (cause alternative documentée par le médecin) ; tout autre signe de la liste suffit toujours. Choix clinique, non tiré de la source.",
       "limitations": "ESHRE endométriose 2022 ; décision du médecin. Aucune molécule ni dose proposée par le moteur.",
       "conflicts_with": [],
       "depends_on": [],
@@ -2623,12 +2642,108 @@
             }
           ],
           "expect": "not_met"
+        },
+        {
+          "name": "dysurie avec cystite suspectée, autres signes non renseignés : non affichée",
+          "observations": [
+            {
+              "var": "dysuria",
+              "value": true
+            },
+            {
+              "var": "cystitis_suspected",
+              "value": true
+            }
+          ],
+          "expect": "indeterminate"
+        },
+        {
+          "name": "dysurie + dysménorrhée avec cystite suspectée",
+          "observations": [
+            {
+              "var": "dysuria",
+              "value": true
+            },
+            {
+              "var": "cystitis_suspected",
+              "value": true
+            },
+            {
+              "var": "dysmenorrhoea",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "dysurie, cystite non renseignée",
+          "observations": [
+            {
+              "var": "dysuria",
+              "value": true
+            }
+          ],
+          "expect": "met"
+        },
+        {
+          "name": "dysurie seule avec cystite suspectée, autres signes absents",
+          "observations": [
+            {
+              "var": "dysuria",
+              "value": true
+            },
+            {
+              "var": "cystitis_suspected",
+              "value": true
+            },
+            {
+              "var": "dysmenorrhoea",
+              "value": false
+            },
+            {
+              "var": "deep_dyspareunia",
+              "value": false
+            },
+            {
+              "var": "dyschezia",
+              "value": false
+            },
+            {
+              "var": "painful_rectal_bleeding_or_haematuria",
+              "value": false
+            },
+            {
+              "var": "endometriosis_shoulder_tip_pain",
+              "value": false
+            },
+            {
+              "var": "catamenial_pneumothorax",
+              "value": false
+            },
+            {
+              "var": "cyclical_cough_haemoptysis_chest_pain",
+              "value": false
+            },
+            {
+              "var": "cyclical_scar_swelling_pain",
+              "value": false
+            },
+            {
+              "var": "fatigue",
+              "value": false
+            },
+            {
+              "var": "infertility",
+              "value": false
+            }
+          ],
+          "expect": "not_met"
         }
       ],
+      "reviewed_at": "2026-12-10",
+      "review_note": "Version 1.1.0 (dysurie exclue si cystite suspectée, défaut D6) validée le 10/12/2026 (« Oui, je valide »)",
       "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
-      "reviewed_at": "2026-12-06",
-      "validated_sha256": "a8404283e51fb7bc5196b665607b837c1e5ca50df76569694de94ff3a4075159",
-      "review_note": "Validation du 06/12/2026 (SOPK 2023 et endométriose ESHRE 2022 ; points signalés acceptés tels qu'implémentés)"
+      "validated_sha256": "06a8937222708558abdab79640b06bf8853854dc7c5298fce3b27e1c44f92ef1"
     },
     {
       "rule_id": "GY-ENDO-BILAN-001",

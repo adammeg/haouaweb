@@ -71,7 +71,7 @@ la base (NICE NG133 2023 : 6 énoncés ; NICE NG201 1.2.26 : adressage sous 24 h
   Proposition : relations d'implication déclarées dans `variables.json` (par exemple agression sexuelle ⇒ rapport non
   protégé) et regroupement des variables de douleur dans l'interface de saisie.
 
-### D6 — mineur : déclenchements discutables
+### D6 — mineur : déclenchements discutables (GY-ENDO-SUSP-001 corrigée le 10/12/2026 ; les deux autres laissées telles quelles)
 
 `GY-ENDO-SUSP-001` déclenchée par une cystite simple (dysurie, V21) ; `OB-DECL-RPM-PRET-001` à côté de la conduite de la
 RPM (V06) ; `OB-PER-EXAM-001` affichée au cours de l'HPP (V11). Conformes aux sources, à arbitrer pour l'affichage.

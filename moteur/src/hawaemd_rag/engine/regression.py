@@ -264,6 +264,8 @@ CASES = {
                                    preeclampsia_current=True, preeclampsia_severe=True, fetus_viable=True),
     "risque_preeclampsie_14sa": _o(pregnant=True, ga_days="14+0", preeclampsia_risk_high=True,
                                    aspirin_contraindication=False),
+    "cystite_simple_dysurie": _o(pregnant=False, age_years=U(30, "years"), cystitis_suspected=True,
+                                 cystitis_complication_risk=False, dysuria=True),
     "minipiers": _o(pregnant=True, hdp_diagnosis=True, parity=1, ga_days="30+0", sbp=U(165, "mmHg"),
                     urine_dipstick_protein="4+", vaginal_bleeding_with_abdominal_pain=False,
                     headache_or_visual_changes=True, chest_pain_or_dyspnoea=True),
