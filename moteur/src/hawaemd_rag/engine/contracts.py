@@ -31,6 +31,7 @@ OBSERVATION_SCHEMA = {
         "observed_at": {"type": "string", "pattern": DATE},
         "source": {"type": "string", "maxLength": 200},
         "dating_reference": {"type": "boolean"},
+        "date_approximate": {"type": "boolean", "description": "date de mesure non recueillie (ex. date de sauvegarde du dossier)"},
         "provenance": {"type": "string", "enum": PROVENANCES},
         "confirmed_by_clinician": {"type": "boolean"},
     },

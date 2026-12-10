@@ -1407,3 +1407,20 @@ autre signe de la liste suffit toujours. Choix clinique non tiré de la source, 
 Cystite suspectée avec dysurie seule : règle « indéterminée » (non affichée) tant que les autres signes ne sont pas
 renseignés, « non remplie » s'ils sont tous absents. Cystite non renseignée : comportement inchangé. Signature précédente
 annulée par la modification ; nouvelle version signée par le relecteur le 10/12/2026.
+
+### Décisions D4, D6, D7 et D8 du plan de branchement de l'application (10/12/2026, décidées par le relecteur)
+
+- **D4, source du diabète gestationnel** : CNGOF/SFD 2010 (R07, g/l) retenu dans `OB-DG-HGPO-001` ; seuils identiques à ceux de
+  l'OMS 2013 (0,92 / 1,80 / 1,53 g/l = 5,1 / 10,0 / 8,5 mmol/l). Limite : règle applicable entre 24 et 28 SA ; une HGPO faite
+  plus tard (dépistage tardif admis par R04) n'est pas interprétée, la source n'imprimant pas de seuil pour cette période.
+- **D6, trimestre** : déduit du terme quand il n'est pas saisi (`context.py`, grossesse en cours seulement), convention
+  validée le 04/12/2026 (1er trimestre jusqu'à 13+6 SA, 2e de 14+0 à 27+6, 3e à partir de 28+0), sans définition sourcée ;
+  un trimestre saisi reste prioritaire ; valeur marquée « dérivé du terme ». Le score d'anémie OMS 2024 ne s'abstient plus
+  (Hb 8,9 g/dl à 19 SA → anémie modérée) ; sa limite « trimestre saisi » est remplacée hors du code signé (`engine.py`),
+  signature du score inchangée. Tests : `TestTrimesterFromGa`.
+- **D7, durée du post-partum** : 42 jours, désormais sourcée : OMS 2022, soins postnatals, résumé d'orientation p. 8
+  (« extending up to six weeks (42 days) »), chunk `WHO-POSTNATAL-2022-DEF01` (`build_who_mca_recs.py`, contrôle pdftotext +
+  pdfplumber, témoin négatif « 40 days » rejeté). Après un avortement : même durée, par convention.
+- **D8, date des mesures de consultation** : la date de sauvegarde du dossier reste utilisée, mais l'observation porte
+  `date_approximate: true` (schéma d'observation) ; le moteur la signale dans le contexte patient et dans les limites de
+  l'évaluation, sans rien corriger. À terme : dater la consultation dans le formulaire. Tests : `TestApproximateDate`.
