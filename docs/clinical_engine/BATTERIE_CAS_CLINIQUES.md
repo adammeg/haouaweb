@@ -16,7 +16,7 @@ Ce rapport est un outil de relecture : les attendus sont des hypothèses de l'é
 | V05-map-30sa | 0 | 5 | 0 | 0 | 0 |
 | V06-rpm-32sa | 0 | 5 | 0 | 1 | 2 |
 | V07-diabete-type1-10sa | 0 | 4 | 0 | 0 | 1 |
-| V08-hgpo-26sa | 0 | 3 | 0 | 0 | 0 |
+| V08-hgpo-26sa | 0 | 3 | 0 | 0 | 1 |
 | V09-travail-stagnation | 1 | 5 | 0 | 0 | 1 |
 | V10-deuxieme-stade-ventouse | 0 | 5 | 0 | 0 | 1 |
 | V11-hpp | 1 | 2 | 0 | 1 | 0 |
@@ -227,10 +227,10 @@ Règles les plus souvent déclenchées hors attendus : `OB-DECL-RPM-PRET-001` (1
 
 - Attendus non déclenchés : aucun
 - Déclenchements non attendus : aucun
-- Règles indéterminées (données manquantes) : aucune
+- Règles indéterminées (données manquantes) : OB-DG-AVERE-001
 - Règles affichées avec branche indéterminée : OB-IU-DEP-001
 - Posologies affichées : aucune
-- Informations obligatoires manquantes : bleeding_risk_identified
+- Informations obligatoires manquantes : bleeding_risk_identified, plasma_glucose_fasting
 - Données déduites par implication : aucune
 - Questions liées proposées : aucune
 
