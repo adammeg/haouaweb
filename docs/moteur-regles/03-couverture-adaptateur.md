@@ -6,26 +6,29 @@ ses conditions d'applicabilité et de ses critères) peuvent venir du dossier
 (directement ou par une variable que le moteur dérive), « partielle » quand une partie seulement, « aucune » sinon.
 Complète ne veut pas dire déclenchable : le moteur reste indéterminé si la donnée n'est pas saisie pour la patiente.
 
-Variables du moteur : 640 · alimentées par le dossier : 68 directement, 8 de plus par dérivation.
+Variables du moteur : 640 · alimentées par le dossier : 89 directement, 8 de plus par dérivation.
 
 ## Règles
 
 | Périmètre | Règles | Complètes | Partielles | Aucune |
 |---|---|---|---|---|
-| Toutes | 323 | 36 (11 %) | 173 | 114 |
+| Toutes | 323 | 73 (23 %) | 151 | 99 |
 | Urgences (`emergency`) | 10 | 9 (90 %) | 0 | 1 |
-| Alertes (`alert`) | 39 | 2 (5 %) | 20 | 17 |
-| Domaine gynecologie | 102 | 2 (2 %) | 25 | 75 |
-| Domaine obstetrique | 182 | 34 (19 %) | 134 | 14 |
+| Alertes (`alert`) | 39 | 8 (21 %) | 19 | 12 |
+| Domaine gynecologie | 102 | 14 (14 %) | 25 | 63 |
+| Domaine obstetrique | 182 | 57 (31 %) | 113 | 12 |
 | Domaine oncologie | 12 | 0 (0 %) | 3 | 9 |
-| Domaine pma | 16 | 0 (0 %) | 6 | 10 |
+| Domaine pma | 16 | 2 (13 %) | 5 | 9 |
 | Domaine senologie | 11 | 0 (0 %) | 5 | 6 |
 
 ## Urgences et alertes
 
 | Règle | Type | Gravité | État | Variables manquantes |
 |---|---|---|---|---|
+| GY-AGRSEX-001 Agression sexuelle : soutien, examen complet ; contraception d'urgence | alert | critical | complète | — |
 | GY-TORSION-001 Torsion d'annexe suspectée (ACOG CO 783) | emergency | high | complète | — |
+| GY-VIOL-001 Violences conjugales révélées : soutien de première ligne (écoute sans | alert | high | complète | — |
+| OB-DPG-CORTICO-001 Diabète antérieur : corticothérapie anténatale mêmes indications, surv | alert | moderate | complète | — |
 | OB-ECLAMP-001 Éclampsie (OMS 2011) | emergency | critical | complète | — |
 | OB-GDG-HEMO-001 Début de grossesse : instabilité hémodynamique ou douleur / saignement | emergency | critical | complète | — |
 | OB-HAN-COMP-001 Hémorragie anténatale avec retentissement maternel et/ou fœtal (RCOG G | emergency | critical | complète | — |
@@ -34,38 +37,35 @@ Variables du moteur : 640 · alimentées par le dossier : 68 directement, 8 de p
 | OB-HTA-SEV-001 Hypertension sévère pendant la grossesse (PAS ≥ 160 ou PAD ≥ 110 mmHg) | emergency | critical | complète | — |
 | OB-HTA-SEV-PP-001 Post-partum : PA répondant à la définition NICE NG133 de l'HTA sévère  | alert | critical | complète | — |
 | OB-PE-SEV-001 Prééclampsie sévère : sulfate de magnésium pour prévenir l'éclampsie,  | emergency | critical | complète | — |
+| OB-PER-LOSA-REP-001 Lésion du sphincter anal (3e ou 4e degré) : réparation par un opérateu | alert | high | complète | — |
+| OB-PP-ALERTE-001 Signe d'alerte du post-partum : avis médical sans délai (saignement, i | alert | high | complète | — |
+| OB-PP-NN-001 Nouveau-né : signe de gravité, évaluation immédiate en urgence ; absen | alert | high | complète | — |
 | OB-PROCID-001 Procidence du cordon (RCOG GTG 50) | emergency | critical | complète | — |
 | OB-SEPSIS-001 Sepsis maternel : infection avec dysfonction d'organe (définition OMS  | emergency | critical | complète | — |
 | EC-PRAEVIA-001 Placenta prævia : prævia majeur ou utérus cicatriciel, échographie ver | alert | high | partielle | `placenta_previa`, `vasa_previa_risk` |
+| GY-IGH-COMPL-001 IGH suspectée : éléments évoquant une forme compliquée ou un diagnosti | alert | moderate | partielle | `leukocytosis`, `crp_elevated`, `rectal_syndrome`, `pelvic_collection_on_imaging` |
+| GY-IGH-GRAV-001 IGH compliquée avec signes de gravité : prise en charge chirurgicale à | alert | high | partielle | `igh_severity_signs`, `igh_clinically_probable`, `tubo_ovarian_abscess` |
 | GY-TURNER-PREG-001 Syndrome de Turner et projet de grossesse ou d'AMP : imagerie cardiova | alert | high | partielle | `turner_syndrome`, `pregnancy_or_art_planned` |
 | OB-ACR-001 Arrêt cardiaque pendant la grossesse : réanimation standard (compressi | alert | critical | partielle | `maternal_cardiac_arrest` |
 | OB-CARDIO-AORTE-001 Aortopathie et grossesse : voie vaginale si aorte < 40 mm ; 40-45 mm,  | alert | high | partielle | `aortopathy` |
 | OB-CHIR-001 Appendicite ou pathologie biliaire pendant la grossesse : appendicecto | alert | high | partielle | `acute_appendicitis`, `biliary_disease_type` |
-| OB-DECL-CI-001 Déclenchement et situations particulières : pas de déclenchement en ca | alert | high | partielle | `induction_planned`, `fgr_diagnosed`, `breech_presentation` |
+| OB-DECL-CI-001 Déclenchement et situations particulières : pas de déclenchement en ca | alert | high | partielle | `breech_presentation` |
 | OB-DPG-CETO-001 Diabète antérieur, grossesse : cétonémie capillaire si glycémie ≥ 2 g/ | alert | high | partielle | `blood_glucose_current`, `dka_suggestive_signs` |
-| OB-DPG-CORTICO-001 Diabète antérieur : corticothérapie anténatale mêmes indications, surv | alert | moderate | partielle | `antenatal_corticosteroids_given` |
-| OB-DPG-PRECONC-TERATO-001 Diabète antérieur, projet de grossesse : statine, IEC/ARA II ou antidi | alert | high | partielle | `preconception_context`, `statin_current`, `acei_or_arb_current`, `other_antidiabetic_current` |
+| OB-DPG-PRECONC-TERATO-001 Diabète antérieur, projet de grossesse : statine, IEC/ARA II ou antidi | alert | high | partielle | `statin_current`, `acei_or_arb_current`, `other_antidiabetic_current` |
+| OB-ENDOM-PP-IMG-001 Endométrite du post-partum sans réponse après 72 heures d'antibiothéra | alert | moderate | partielle | `no_improvement_on_antibiotics`, `antibiotic_duration_hours`, `persistent_fever_on_antibiotics` |
 | OB-GEM-STT-001 Syndrome transfuseur-transfusé : laser aux stades II à IV ; stade I :  | alert | high | partielle | `ttts_quintero_stage`, `mc_af_discordance` |
 | OB-MFIU-GEM-001 Mort fœtale d'un jumeau : évaluation du jumeau survivant ; monochorial | alert | high | partielle | `twin_single_fetal_death` |
 | OB-PALU-001 Paludisme pendant la grossesse : grave, artésunate IV ou IM à tous les | alert | critical | partielle | `malaria_pregnancy` |
-| OB-PER-LOSA-REP-001 Lésion du sphincter anal (3e ou 4e degré) : réparation par un opérateu | alert | high | partielle | `perineal_tear_degree` |
 | OB-PLI-HCG-003 Grossesse de localisation indéterminée : hCG en baisse de moins de 50  | alert | high | partielle | `pregnancy_unknown_location` |
-| OB-PP-ALERTE-001 Signe d'alerte du post-partum : avis médical sans délai (saignement, i | alert | high | partielle | `pp_warning_sign` |
-| OB-PP-NN-001 Nouveau-né : signe de gravité, évaluation immédiate en urgence ; absen | alert | high | partielle | `newborn_concern` |
 | OB-RCF-BRADY-001 Bradycardie aiguë ou décélération prolongée de 3 minutes ou plus : rev | alert | high | partielle | `prolonged_deceleration_3min` |
 | OB-RCF-CTG-001 Enregistrement du RCF pendant le travail : classification NICE (normal | alert | high | partielle | `fhr_baseline_bpm`, `contractions_per_10min`, `ctg_variability_category`, `ctg_deceleration_category` |
-| OB-RCIU-URG-001 PAG/RCIU avec symptomatologie vasculaire maternelle ou diastole ombili | alert | high | partielle | `efw_percentile`, `fgr_diagnosed`, `maternal_vascular_symptoms`, `umbilical_artery_doppler`, `ductus_venosus_abnormal`, `efw_g`, `fetal_pathology_associated` |
+| OB-RCIU-URG-001 PAG/RCIU avec symptomatologie vasculaire maternelle ou diastole ombili | alert | high | partielle | `efw_percentile`, `maternal_vascular_symptoms`, `umbilical_artery_doppler`, `ductus_venosus_abnormal`, `fetal_pathology_associated` |
 | OB-SYPH-ECHO-001 Syphilis pendant la grossesse avec signes échographiques de syphilis f | alert | high | partielle | `fetal_syphilis_us_signs` |
-| GY-AGRSEX-001 Agression sexuelle : soutien, examen complet ; contraception d'urgence | alert | critical | aucune | `sexual_assault` |
 | GY-HYSTERO-FLUID-001 Hystéroscopie opératoire : arrêt immédiat si déficit liquidien ≥ 1 000 | alert | critical | aucune | `hysteroscopy_fluid_deficit_ml`, `hysteroscopy_distension_medium`, `hysteroscopy_high_risk_patient` |
-| GY-IGH-COMPL-001 IGH suspectée : éléments évoquant une forme compliquée ou un diagnosti | alert | moderate | aucune | `igh_suspected`, `leukocytosis`, `crp_elevated`, `rectal_syndrome`, `pelvic_collection_on_imaging` |
-| GY-IGH-GRAV-001 IGH compliquée avec signes de gravité : prise en charge chirurgicale à | alert | high | aucune | `igh_severity_signs`, `igh_suspected`, `igh_clinically_probable`, `tubo_ovarian_abscess` |
 | GY-IST-DAB-ORIENT-001 Douleur abdominale basse chez une femme sexuellement active : situatio | alert | high | aucune | `sexually_active`, `abdominal_or_pelvic_pain`, `missed_or_overdue_period`, `recent_delivery_abortion_or_miscarriage`, `abdominal_guarding_or_rebound`, `abnormal_bleeding_beyond_spotting`, `abdominal_mass`, `suspected_cervical_lesion` |
 | GY-THM-SAIGN-001 Saignement non programmé sous THM systémique au-delà des délais attend | alert | high | aucune | `menopause_context`, `systemic_hrt_current`, `total_hysterectomy`, `unscheduled_vaginal_bleeding`, `systemic_hrt_months`, `months_since_hrt_change` |
-| GY-VIOL-001 Violences conjugales révélées : soutien de première ligne (écoute sans | alert | high | aucune | `intimate_partner_violence_disclosed` |
 | OB-CARDIO-VALVE-001 Valve cardiaque mécanique et grossesse : plan d'anticoagulation écrit, | alert | high | aucune | `mechanical_heart_valve` |
 | OB-DE-ACC-001 Dystocie des épaules : prévenir l'obstétricien, McRoberts avec ou sans | alert | critical | aucune | `shoulder_dystocia_current` |
-| OB-ENDOM-PP-IMG-001 Endométrite du post-partum sans réponse après 72 heures d'antibiothéra | alert | moderate | aucune | `postpartum_endometritis`, `no_improvement_on_antibiotics`, `antibiotic_duration_hours`, `persistent_fever_on_antibiotics` |
 | OB-GEU-SUSP-001 Test de grossesse positif avec sensibilité abdominale, pelvienne ou à  | alert | high | aucune | `pregnancy_test_positive`, `pain_and_abdominal_tenderness`, `pelvic_tenderness`, `cervical_motion_tenderness` |
 | OB-PPGL-001 Phéochromocytome ou paragangliome : métanéphrines plasmatiques libres  | alert | high | aucune | `ppgl_suspected_or_known`, `ppgl_biochemically_confirmed` |
 | OB-PSY-URGENCE-001 Urgence psychiatrique périnatale : psychose du post-partum suspectée ( | alert | high | aucune | `perinatal_mh_emergency` |
@@ -81,29 +81,15 @@ Classement : nombre de règles qu'une variable rendrait complètes à elle seule
 
 | Variable | Libellé | Débloque seule | Urgences / alertes | Règles concernées |
 |---|---|---|---|---|
-| `abortion_method` | Interruption volontaire de grossesse envisagée : méthode choisie | 4 | 0 | 4 |
-| `perineal_tear_degree` | Lésion périnéale après l'accouchement (classification NICE/RCOG : 1 = peau ; 2 = muscles du périnée ; 3a = moins de 50 % du sphincter externe ; 3b = plus de 50 % ; 3c = sphincter interne ; 4 = muqueuse anale ; épisiotomie suturée comme un 2e degré) | 3 | 1 | 4 |
 | `pregnancy_unknown_location` | Grossesse de localisation indéterminée (diagnostic posé par le médecin) | 3 | 1 | 3 |
-| `pprom` | Rupture prématurée des membranes avant terme (P-PROM) retenue | 3 | 0 | 6 |
-| `fgr_diagnosed` | RCIU retenu par le médecin | 2 | 2 | 6 |
-| `gyn_procedure` | Geste gynécologique ou obstétrical prévu | 2 | 0 | 4 |
-| `instrumental_vaginal_birth` | Naissance avec forceps, spatules ou ventouse (envisagée ou réalisée) | 2 | 0 | 2 |
+| `breech_presentation` | Présentation du siège | 2 | 1 | 2 |
 | `pcos_diagnosed` | SOPK diagnostiqué (diagnostic posé par le médecin) | 2 | 0 | 2 |
-| `abnormal_vaginal_discharge` | Leucorrhées anormales | 2 | 0 | 2 |
-| `anogenital_ulcer` | Ulcération anogénitale confirmée à l'examen | 2 | 0 | 2 |
 | `syphilis_previously_adequately_treated` | Syphilis antérieure dont le traitement adéquat est documenté dans le dossier, avec décroissance des titres, sans signe de réinfection ni d'échec | 2 | 0 | 2 |
-| `unexplained_infertility` | Infertilité inexpliquée après bilan | 2 | 0 | 2 |
 | `reflex_cytology_result` | Cytologie réflexe après test HPV positif | 2 | 0 | 2 |
-| `prenatal_visit` | Consultation prénatale (1re, 2e, puis mois de grossesse selon le calendrier HAS) | 2 | 0 | 2 |
-| `igh_suspected` | Infection génitale haute suspectée (appréciation du médecin) | 1 | 2 | 4 |
-| `preconception_context` | Consultation préconceptionnelle (projet de grossesse) | 1 | 1 | 7 |
+| `prolactinoma` | Prolactinome (microadénome ou macroadénome) | 2 | 0 | 2 |
 | `efw_percentile` | Estimation du poids fœtal : percentile (courbe ajustée) | 1 | 1 | 5 |
-| `antenatal_corticosteroids_given` | Corticothérapie anténatale administrée | 1 | 1 | 3 |
 | `igh_clinically_probable` | Diagnostic clinique d'infection génitale haute probable (appréciation du médecin) | 1 | 1 | 3 |
 | `cervical_cancer_figo_stage` | Cancer du col de l'utérus : stade FIGO 2018 | 1 | 1 | 2 |
-| `efw_g` | Estimation du poids fœtal (g) | 1 | 1 | 2 |
-| `induction_planned` | Déclenchement du travail envisagé ou décidé | 1 | 1 | 2 |
-| `postpartum_endometritis` | Endométrite du post-partum diagnostiquée (diagnostic du médecin) | 1 | 1 | 2 |
 | `maternal_cardiac_arrest` | Arrêt cardiaque maternel | 1 | 1 | 1 |
 | `mechanical_heart_valve` | Valve cardiaque mécanique | 1 | 1 | 1 |
 | `aortopathy` | Aortopathie (dilatation aortique, maladie héréditaire de l'aorte, antécédent de dissection) | 1 | 1 | 1 |
@@ -111,16 +97,30 @@ Classement : nombre de règles qu'une variable rendrait complètes à elle seule
 | `fetal_syphilis_us_signs` | Signes échographiques de syphilis fœtale ou placentaire (hépatomégalie, ascite, anasarque, anémie fœtale, placenta épaissi) | 1 | 1 | 1 |
 | `twin_single_fetal_death` | Grossesse gémellaire : mort fœtale d'un des jumeaux, l'autre vivant | 1 | 1 | 1 |
 | `malaria_pregnancy` | Paludisme pendant la grossesse (P. falciparum non compliqué ; grave ; P. vivax ou ovale) | 1 | 1 | 1 |
-| `pp_warning_sign` | Signe d'alerte du post-partum (saignement brutal, abondant ou qui augmente ; douleur, fièvre, frissons, pertes malodorantes ; jambe gonflée et douloureuse ou essoufflement ; douleur thoracique ; céphalée persistante ou sévère ; sein rouge et gonflé depuis plus de 24 h malgré les mesures simples) | 1 | 1 | 1 |
-| `newborn_concern` | Nouveau-né : signe de gravité (« red flag » NICE) ou absence d'émission de méconium à 24 h | 1 | 1 | 1 |
 | `prolonged_deceleration_3min` | Bradycardie aiguë ou décélération prolongée unique de 3 minutes ou plus | 1 | 1 | 1 |
 | `perinatal_mh_emergency` | Urgence psychiatrique périnatale : symptômes d'apparition brutale évoquant une psychose du post-partum ; risque d'auto-agression ou suicidaire | 1 | 1 | 1 |
 | `aya_ovarian_mass_suspicious` | Masse ovarienne suspecte (tumeur non épithéliale possible) chez une adolescente ou une jeune adulte | 1 | 1 | 1 |
-| `intimate_partner_violence_disclosed` | Violences conjugales ou intrafamiliales révélées | 1 | 1 | 1 |
-| `sexual_assault` | Agression sexuelle | 1 | 1 | 1 |
 | `breast_screening_context` | Consultation de prévention ou de dépistage du cancer du sein | 1 | 0 | 10 |
-| `preterm_labour_status` | Travail prématuré, terminologie NICE (suspecté : évaluation clinique évocatrice ; diagnostiqué : confirmé par la longueur cervicale ou la fibronectine ; établi) — appréciation du médecin | 1 | 0 | 6 |
 | `rhd_sensitised` | Allo-immunisation anti-D (RH1) connue | 1 | 0 | 5 |
+| `endometriosis_suspected` | Endométriose suspectée (appréciation du médecin) | 1 | 0 | 5 |
+| `rh_sensitising_event` | Situation à risque d'allo-immunisation (métrorragies, dont hémorragie anténatale ; fausse couche, IVG ou grossesse arrêtée ; grossesse extra-utérine) | 1 | 0 | 4 |
+| `heavy_menstrual_bleeding` | Règles abondantes (ménorragies) ayant un retentissement pour la femme | 1 | 0 | 4 |
+| `pyelonephritis_suspected` | Pyélonéphrite suspectée (appréciation du médecin) | 1 | 0 | 3 |
+| `thyroid_status` | Bilan thyroïdien interprété par le médecin selon les intervalles de référence (ATA, encadré 1 : franche = TSH élevée et FT4 basse ; infraclinique = TSH élevée et FT4 normale ; hypothyroxinémie isolée = FT4 basse et TSH normale ; hyperthyroïdie franche = TSH basse et FT4 et/ou (F)T3 élevées ; infraclinique = TSH basse, FT4 et (F)T3 normales) | 1 | 0 | 3 |
+| `icp_history` | Antécédent de cholestase intrahépatique gravidique | 1 | 0 | 2 |
+| `recurrent_cystitis_history` | Antécédent de cystite récidivante | 1 | 0 | 2 |
+| `endometriosis_surgery_planned` | Chirurgie de l'endométriose envisagée | 1 | 0 | 2 |
+| `vzv_immunity` | Immunité contre la varicelle (antécédent de varicelle ou de zona, vaccination, ou sérologie IgG) | 1 | 0 | 2 |
+| `fertility_concern` | Consultation pour difficulté à concevoir | 1 | 0 | 2 |
+| `levothyroxine_treatment` | Traitement par lévothyroxine en cours | 1 | 0 | 2 |
+| `urinary_incontinence` | Incontinence urinaire | 1 | 0 | 2 |
+| `von_willebrand_disease` | Maladie de Willebrand ou taux bas de facteur Willebrand | 1 | 0 | 2 |
+| `breastfeeding` | Allaitement maternel en cours | 1 | 0 | 1 |
+| `opioid_use_disorder` | Trouble de l'usage des opioïdes | 1 | 0 | 1 |
+| `adolescent_reproductive_visit` | Consultation de santé reproductive d'une adolescente | 1 | 0 | 1 |
+| `mar_viral_infection` | Infection virale chez au moins un partenaire avant AMP | 1 | 0 | 1 |
+| `labour_analgesia_requested` | Analgésie demandée pendant le travail | 1 | 0 | 1 |
+| `surgical_antibioprophylaxis_planned` | Antibioprophylaxie chirurgicale prévue (chirurgie gynécologique ou interventionnelle) | 1 | 0 | 1 |
 
 ## Correspondances actuelles
 
@@ -129,6 +129,14 @@ Classement : nombre de règles qu'une variable rendrait complètes à elle seule
 | `pregnant` | `specialite`, `o_accouchement`, `o_episode_cloture` | dossier obstétrical ouvert, sans accouchement validé ni clôture = grossesse (dérivation validée le 04/12/2026) |
 | `postpartum` | `o_accouchement.naissance`, `o_episode_cloture` | post-partum = 42 jours après une naissance validée (OMS 2022, période postnatale ; D7 décidé le 10/12/2026) |
 | `postpartum_blood_loss_ml` | `o_accouchement.perteSanguineMl`, `o_accouchement.perteMesuree` | perte de l'accouchement validé, datée du jour de la naissance ; mesurée ou estimée (l'estimation visuelle sous-estime : transmise aussi, décision du 10/12/2026) |
+| `perineal_tear_degree` | `o_accouchement.perinee` | degré NICE NG235 1.12.3 saisi à l'accouchement validé, daté de la naissance |
+| `instrumental_vaginal_birth` | `o_accouchement.mode` | ventouse, forceps ou spatules = oui ; autre mode saisi = non |
+| `postpartum_haemorrhage` | `o_accouchement.complicationsMaternelles` | « Hémorragie du post-partum » cochée = oui ; non cochée = non transmis (une liste non cochée n'est pas un « non ») |
+| `eclampsia` | `o_accouchement.complicationsMaternelles` | « Éclampsie » cochée = oui ; non cochée = non transmis |
+| `unexplained_infertility` | `i_cause_inf` | « Inexpliquée » = oui ; autre cause établie = non ; « non établie » = non transmis |
+| `intimate_partner_violence_disclosed` | `o_violences` | question posée : oui / non ; « non posée » et « refus de répondre » = non transmis |
+| `abnormal_vaginal_discharge` | `g_leuco` | purulentes, malodorantes ou caséeuses = oui ; physiologiques ou absentes = non ; « abondantes » seules = non transmis (abondance possiblement physiologique) |
+| `efw_g` | `examen pfe`, `t2_pfe`, `o_pfe` | examen daté d'abord ; sinon échographie du 2e/3e trimestre datée (t2_date) ; sinon champ de consultation |
 | `stillbirth_current` | `o_episode_cloture.issue` |  |
 | `post_abortion` | `o_episode_cloture.issue` | même durée de 42 jours, par convention (la définition OMS 2022 vise la naissance ; D7 décidé le 10/12/2026) |
 | `ga_days` | `o_terme_obst`, `o_terme` |  |
@@ -194,3 +202,18 @@ Classement : nombre de règles qu'une variable rendrait complètes à elle seule
 | `infection_suspected_or_confirmed` | `ec_signes_urgence` | signe d'urgence « Infection suspectée ou confirmée », réponse horodatée |
 | `organ_dysfunction` | `ec_signes_urgence` | signe d'urgence « Dysfonction d'organe », réponse horodatée |
 | `adnexal_torsion_suspected` | `ec_signes_urgence` | signe d'urgence « Torsion d'annexe suspectée », réponse horodatée |
+| `prenatal_visit` | `ec_situations` | situation clinique « Consultation prénatale (calendrier HAS) », réponse horodatée |
+| `preterm_labour_status` | `ec_situations` | situation clinique « Travail prématuré (terminologie NICE) », réponse horodatée |
+| `pprom` | `ec_situations` | situation clinique « Rupture prématurée des membranes avant terme retenue », réponse horodatée |
+| `fgr_diagnosed` | `ec_situations` | situation clinique « RCIU retenu », réponse horodatée |
+| `antenatal_corticosteroids_given` | `ec_situations` | situation clinique « Corticothérapie anténatale administrée », réponse horodatée |
+| `induction_planned` | `ec_situations` | situation clinique « Déclenchement du travail envisagé ou décidé », réponse horodatée |
+| `pp_warning_sign` | `ec_situations` | situation clinique « Signe d'alerte du post-partum », réponse horodatée |
+| `postpartum_endometritis` | `ec_situations` | situation clinique « Endométrite du post-partum diagnostiquée », réponse horodatée |
+| `newborn_concern` | `ec_situations` | situation clinique « Nouveau-né : motif d'inquiétude », réponse horodatée |
+| `preconception_context` | `ec_situations` | situation clinique « Consultation préconceptionnelle (projet de grossesse) », réponse horodatée |
+| `abortion_method` | `ec_situations` | situation clinique « IVG envisagée : méthode choisie », réponse horodatée |
+| `gyn_procedure` | `ec_situations` | situation clinique « Geste gynécologique ou obstétrical prévu », réponse horodatée |
+| `igh_suspected` | `ec_situations` | situation clinique « Infection génitale haute suspectée », réponse horodatée |
+| `anogenital_ulcer` | `ec_situations` | situation clinique « Ulcération anogénitale confirmée à l'examen », réponse horodatée |
+| `sexual_assault` | `ec_situations` | situation clinique « Agression sexuelle », réponse horodatée |

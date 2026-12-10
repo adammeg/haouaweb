@@ -30,6 +30,7 @@ import { ExamsCard } from "@/components/dossier/exams-card";
 import { ObstTermeCard } from "@/components/dossier/obst-terme-card";
 import { ObstConsultationCard } from "@/components/dossier/obst-consultation-card";
 import { SignesUrgenceCard } from "@/components/dossier/signes-urgence-card";
+import { SituationsCliniquesCard } from "@/components/dossier/situations-cliniques-card";
 import { ObstBiologieCard } from "@/components/dossier/obst-biologie-card";
 import { ObstAccretaCard } from "@/components/dossier/obst-accreta-card";
 import { ObstAccouchementCard } from "@/components/dossier/obst-accouchement-card";
@@ -309,6 +310,7 @@ export function ObstAnamnese({
       {sub === "surv" && <ObstBiologieCard draft={draft} />}
       {sub === "surv" && <ObstConsultationCard draft={draft} onField={onField} patchDraft={patchDraft} />}
       {sub === "surv" && <SignesUrgenceCard draft={draft} patchDraft={patchDraft} />}
+      {sub === "surv" && <SituationsCliniquesCard draft={draft} patchDraft={patchDraft} />}
     </div>
   );
 }

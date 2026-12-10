@@ -117,3 +117,29 @@ test("delivery blood loss is sent with the birth date, measured or estimated, on
   assert.equal(obs(casDepuisDossier(obst({ o_accouchement: { naissance: "2026-12-10", perteSanguineMl: "1100" } }), ASOF), "postpartum_blood_loss_ml"), undefined);
   assert.equal(obs(casDepuisDossier(obst(acc({ perteSanguineMl: "beaucoup" })), ASOF), "postpartum_blood_loss_ml"), undefined);
 });
+
+test("fields already in the dossier are sent: perineum, instrumental birth, delivery complications, infertility, violence, discharge, EFW", () => {
+  const acc = { naissance: "2026-12-09", valideLe: "2026-12-09", perinee: "d3b", mode: "ventouse", complicationsMaternelles: ["hpp", "eclampsie"] };
+  let r = casDepuisDossier(obst({ o_accouchement: acc, o_violences: "oui", t2_pfe: "1450", t2_date: "2026-12-01" }), ASOF);
+  assert.deepEqual([obs(r, "perineal_tear_degree").value, obs(r, "perineal_tear_degree").observed_at], ["3b", "2026-12-09"]);
+  assert.equal(obs(r, "instrumental_vaginal_birth").value, true);
+  assert.equal(obs(r, "postpartum_haemorrhage").value, true);
+  assert.equal(obs(r, "eclampsia").value, true);
+  assert.equal(obs(r, "intimate_partner_violence_disclosed").value, true);
+  assert.equal(obs(r, "intimate_partner_violence_disclosed").date_approximate, true);
+  assert.deepEqual([obs(r, "efw_g").value, obs(r, "efw_g").observed_at], [1450, "2026-12-01"]);
+  // une liste de complications non cochée n'est pas un « non » ; la carte d'urgence fait foi quand elle est renseignée
+  r = casDepuisDossier(obst({ o_accouchement: { ...acc, complicationsMaternelles: ["hpp"] }, ec_signes_urgence: { postpartum_haemorrhage: { v: "non", le: "2026-12-09T10:00:00Z" } } }), ASOF);
+  assert.equal(r.cas.observations.filter((o) => o.var === "postpartum_haemorrhage").length, 1);
+  assert.equal(obs(r, "postpartum_haemorrhage").source, "signe d'urgence saisi au dossier");
+  assert.equal(obs(r, "eclampsia"), undefined);
+  // accouchement non validé : rien n'est transmis
+  r = casDepuisDossier(obst({ o_accouchement: { ...acc, valideLe: undefined } }), ASOF);
+  assert.equal(obs(r, "perineal_tear_degree"), undefined);
+  // valeurs ambiguës non transmises
+  r = casDepuisDossier(obst({ o_violences: "refus", g_leuco: "Abondantes", i_cause_inf: "" }), ASOF);
+  for (const v of ["intimate_partner_violence_disclosed", "abnormal_vaginal_discharge", "unexplained_infertility"]) assert.equal(obs(r, v), undefined, v);
+  r = casDepuisDossier(obst({ g_leuco: "Purulentes", i_cause_inf: "inexpliquee" }), ASOF);
+  assert.equal(obs(r, "abnormal_vaginal_discharge").value, true);
+  assert.equal(obs(r, "unexplained_infertility").value, true);
+});

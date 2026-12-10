@@ -471,6 +471,8 @@ export interface PatientSnapshot {
    * par les moteurs pendant une durée courte (voir ce module).
    */
   ec_signes_urgence?: Record<string, { v: "oui" | "non"; le: string }>;
+  /** Situations cliniques retenues (lib/workflow/situations-cliniques.ts) : valeur du dictionnaire du moteur, horodatée. */
+  ec_situations?: Record<string, { v: string; le: string }>;
 }
 
 export type SocleLogEntry = { date: string; text: string };

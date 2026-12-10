@@ -20,6 +20,7 @@ import { ageYears, clinicalBoolean, clinicalInteger, clinicalNumber } from "@/li
 import { socleValue } from "@/lib/dossier/socle";
 import { termeA } from "@/lib/workflow/terme";
 import { SIGNES_URGENCE, jourDe } from "@/lib/workflow/signes-urgence";
+import { SITUATION_PAR_ID, valeurAdmise } from "@/lib/workflow/situations-cliniques";
 import { buildFactSnapshot } from "@/lib/rules/facts";
 import type { Fact } from "@/lib/rules/types";
 import type { MoteurCase, MoteurObservation } from "./types";
@@ -132,6 +133,58 @@ export const CORRESPONDANCES: Correspondance[] = [
       if (!n || ml == null) return null;
       const mode = c.d.o_accouchement?.perteMesuree === "mesuree" ? "mesurée" : c.d.o_accouchement?.perteMesuree === "estimee" ? "estimée" : "mode non précisé";
       return { value: ml, unit: "mL", observed_at: n, source: `accouchement du ${n} (perte ${mode})` };
+    } },
+  // ── Données déjà saisies, transmises depuis le 11/12/2026 (aucun champ ajouté) ─────────────────────────────────────
+  { var: "perineal_tear_degree", champs: ["o_accouchement.perinee"], note: "degré NICE NG235 1.12.3 saisi à l'accouchement validé, daté de la naissance",
+    lire: (c) => {
+      const n = naissance(c);
+      if (!n) return null;
+      const l = table(c, "o_accouchement.perinee", "perineal_tear_degree", txt(c.d.o_accouchement?.perinee),
+        { intact: "aucune", d1: "1", d2: "2", d3a: "3a", d3b: "3b", d3c: "3c", d4: "4" });
+      return datee(l, n, `accouchement du ${n}`);
+    } },
+  { var: "instrumental_vaginal_birth", champs: ["o_accouchement.mode"], note: "ventouse, forceps ou spatules = oui ; autre mode saisi = non",
+    lire: (c) => {
+      const n = naissance(c);
+      if (!n) return null;
+      const l = table(c, "o_accouchement.mode", "instrumental_vaginal_birth", txt(c.d.o_accouchement?.mode),
+        { ventouse: true, forceps: true, spatules: true, vb_spontanee: false, cesarienne_travail: false, cesarienne_avant_travail: false });
+      return datee(l, n, `accouchement du ${n}`);
+    } },
+  { var: "postpartum_haemorrhage", champs: ["o_accouchement.complicationsMaternelles"], note: "« Hémorragie du post-partum » cochée = oui ; non cochée = non transmis (une liste non cochée n'est pas un « non »)",
+    lire: (c) => {
+      const n = naissance(c);
+      // La carte « Signes d'urgence » fait foi si elle est renseignée : deux sources contradictoires le même jour
+      // rendraient la donnée « en conflit » et masqueraient l'urgence.
+      if (c.d.ec_signes_urgence?.["postpartum_haemorrhage"]) return null;
+      return n && c.d.o_accouchement?.complicationsMaternelles?.includes("hpp") ? { value: true, observed_at: n, source: `accouchement du ${n} (complication cochée)` } : null;
+    } },
+  { var: "eclampsia", champs: ["o_accouchement.complicationsMaternelles"], note: "« Éclampsie » cochée = oui ; non cochée = non transmis",
+    lire: (c) => {
+      const n = naissance(c);
+      // La carte « Signes d'urgence » fait foi si elle est renseignée : deux sources contradictoires le même jour
+      // rendraient la donnée « en conflit » et masqueraient l'urgence.
+      if (c.d.ec_signes_urgence?.["eclampsia"]) return null;
+      return n && c.d.o_accouchement?.complicationsMaternelles?.includes("eclampsie") ? { value: true, observed_at: n, source: `accouchement du ${n} (complication cochée)` } : null;
+    } },
+  { var: "unexplained_infertility", champs: ["i_cause_inf"], note: "« Inexpliquée » = oui ; autre cause établie = non ; « non établie » = non transmis",
+    lire: (c) => datee(table(c, "i_cause_inf", "unexplained_infertility", txt(c.d.i_cause_inf),
+      { inexpliquee: true, tubaire: false, ovulatoire: false, uterine: false, endometriose: false, masculine: false, mixte: false }), c.saisie, "champ i_cause_inf") },
+  { var: "intimate_partner_violence_disclosed", champs: ["o_violences"], note: "question posée : oui / non ; « non posée » et « refus de répondre » = non transmis",
+    lire: (c) => datee(table(c, "o_violences", "intimate_partner_violence_disclosed", txt(c.d.o_violences), { oui: true, non: false }, ["non_posee", "refus"]), c.saisie, "champ o_violences") },
+  { var: "abnormal_vaginal_discharge", champs: ["g_leuco"], note: "purulentes, malodorantes ou caséeuses = oui ; physiologiques ou absentes = non ; « abondantes » seules = non transmis (abondance possiblement physiologique)",
+    lire: (c) => datee(table(c, "g_leuco", "abnormal_vaginal_discharge", txt(c.d.g_leuco),
+      { Purulentes: true, Malodorantes: true, "Caséeuses (mycose)": true, Physiologiques: false, Absentes: false }, ["Abondantes"]), c.saisie, "champ g_leuco") },
+  { var: "efw_g", champs: ["examen pfe", "t2_pfe", "o_pfe"], note: "examen daté d'abord ; sinon échographie du 2e/3e trimestre datée (t2_date) ; sinon champ de consultation",
+    lire: (c) => {
+      if (examen(c, "pfe")) return nombre(c, "efw_g", "pfe", [], "g", 50, 7000);
+      const t2 = txt(c.d.t2_pfe), d2 = txt(c.d.t2_date).slice(0, 10);
+      if (t2 && /^\d{4}-\d{2}-\d{2}$/.test(d2) && d2 <= c.asOf) {
+        const v = clinicalNumber(t2.replace(",", "."), 50, 7000);
+        if (v == null) { c.ecarts.push({ var: "efw_g", champ: "t2_pfe", raison: `valeur « ${t2} » illisible ou hors bornes` }); return null; }
+        return { value: v, unit: "g", observed_at: d2, source: `échographie du ${d2}` };
+      }
+      return nombre(c, "efw_g", null, ["o_pfe"], "g", 50, 7000);
     } },
   { var: "stillbirth_current", champs: ["o_episode_cloture.issue"], lire: (c) => {
     const i = c.d.o_episode_cloture?.issue;
@@ -316,6 +369,12 @@ export function casDepuisDossier(
     const r = d.ec_signes_urgence?.[s.id];
     if (!r || (r.v !== "oui" && r.v !== "non") || !/^\d{4}-\d{2}-\d{2}/.test(r.le) || jourDe(r.le) > asOf) continue;
     observations.push({ var: s.id, value: r.v === "oui", observed_at: jourDe(r.le), source: "signe d'urgence saisi au dossier" });
+  }
+  // Situations cliniques retenues : réponse datée de sa saisie ; le moteur applique la durée de validité de la variable.
+  for (const [id, r] of Object.entries(d.ec_situations ?? {})) {
+    const s = SITUATION_PAR_ID.get(id);
+    if (!s || !r || !valeurAdmise(s, r.v) || !/^\d{4}-\d{2}-\d{2}/.test(r.le) || jourDe(r.le) > asOf) continue;
+    observations.push({ var: id, value: s.type === "booleen" ? r.v === "oui" : r.v, observed_at: jourDe(r.le), source: "situation clinique saisie au dossier" });
   }
   for (const [fait, saisie] of Object.entries(opts.poste ?? {})) {
     const v = POSTE_VERS_MOTEUR[fait];

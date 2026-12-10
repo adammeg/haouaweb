@@ -116,6 +116,20 @@ Spécification initiale :
 - Tests : cas synthétiques de `moteur/tests/vignettes/batterie_cas_cliniques.json` rejoués depuis des dossiers
   synthétiques ; même `assessment_sha256` à chaque rejeu.
 
+Données du dossier (11/12/2026) : règles entièrement alimentées par le dossier passées de 36 à 73 sur 323 (urgences : 9
+sur 10). (1) Champs déjà saisis, désormais transmis : degré de lésion périnéale, accouchement instrumental, HPP et
+éclampsie cochées dans les complications de l'accouchement (la carte « Signes d'urgence » fait foi si elle est
+renseignée, pour ne jamais créer de conflit qui masquerait l'urgence), infertilité inexpliquée, violences révélées,
+leucorrhées anormales (« abondantes » seules : non transmis), estimation du poids fœtal (examen, échographie datée, puis
+consultation). (2) Nouvelle carte « Situations cliniques retenues » (`src/lib/workflow/situations-cliniques.ts`, champ
+`ec_situations`), à côté des signes d'urgence : 15 situations (RPM avant terme, RCIU retenu, travail prématuré, corticothérapie,
+déclenchement, consultation prénatale HAS, signe d'alerte du post-partum, endométrite, nouveau-né, consultation
+préconceptionnelle, IVG, geste prévu, IGH suspectée, ulcération anogénitale, agression sexuelle), réponse horodatée retenue
+pendant la durée de validité de la variable du moteur. Le registre est contrôlé contre le dictionnaire du moteur (type,
+valeurs, durée, règles alimentées) par `tests/situations-cliniques.test.mjs`. Vérification : rendu de la carte (test) et
+dossier synthétique évalué par le vrai moteur en mode strict (RPM avant terme → OB-DECL-RPM-PRET-001, OB-RPM-ATB-001,
+OB-RPM-INF-001) ; pas d'essai dans le navigateur (MongoDB absent du poste).
+
 ### Phase 3 : mode fantôme — EN PLACE le 10/12/2026 (reste : 1 à 2 semaines d'usage réel)
 
 Réalisé : `/api/rules/evaluate` répond comme avant ; après la réponse (`after()`), si le moteur est configuré,

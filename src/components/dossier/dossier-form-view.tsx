@@ -31,6 +31,7 @@ const OcrCameraModal = dynamic(() => import("@/components/echo/ocr-camera-modal"
 const HawaeUnifiedPanel = dynamic(() => import("@/components/ia/hawae-unified-panel").then((m) => m.HawaeUnifiedPanel), { loading: Chargement });
 const ExamenCliniqueTab = dynamic(() => import("@/components/dossier/examen-clinique-tab").then((m) => m.ExamenCliniqueTab), { loading: Chargement });
 const SignesUrgenceCard = dynamic(() => import("@/components/dossier/signes-urgence-card").then((m) => m.SignesUrgenceCard), { loading: Chargement });
+const SituationsCliniquesCard = dynamic(() => import("@/components/dossier/situations-cliniques-card").then((m) => m.SituationsCliniquesCard), { loading: Chargement });
 const ExamensBilansTab = dynamic(() => import("@/components/dossier/examens-bilans-tab").then((m) => m.ExamensBilansTab), { loading: Chargement });
 const PmaClient = dynamic(() => import("@/components/pma/pma-client").then((m) => m.PmaClient), { loading: Chargement });
 const ProtocolesClient = dynamic(() => import("@/components/protocoles/protocoles-client").then((m) => m.ProtocolesClient), { loading: Chargement });
@@ -255,6 +256,7 @@ export function DossierFormView({
             {tab === "examen" && (
               <>
                 <SignesUrgenceCard draft={draft} patchDraft={patchDraft} />
+                <SituationsCliniquesCard draft={draft} patchDraft={patchDraft} />
                 <ExamenCliniqueTab draft={draft} onField={onField} />
               </>
             )}
