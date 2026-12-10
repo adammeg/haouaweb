@@ -1,18 +1,18 @@
 {
  "version": {
-  "generatedAt": "2026-12-10T17:45:57Z",
-  "ragCommit": "927df91",
+  "generatedAt": "2026-12-10T22:20:51Z",
+  "ragCommit": "cc26a04",
   "inputs": {
-   "recommendations.jsonl": "b858b7ea49ec0d8f23e9bd61ad3e97f05955f36cc9a5ed6f95d767cd72368ac9",
-   "clinical_chunks.jsonl": "ea2f521882f3fce229d3806735e05195da500061b153a902a2e9906219285353",
-   "source_documents.jsonl": "97beb1d8cdff410a62a75eefb92d5a266ccf871c186d3a220a45afa197325850",
+   "recommendations.jsonl": "214e65d6f580480c3b757b0bdf828b4884e795347d7c1785718beee614df6372",
+   "clinical_chunks.jsonl": "01981b84b755844437051ae3f60c2af8ff432a25be31f7a7bbbb74b850d251db",
+   "source_documents.jsonl": "ee46fc7bdb38dd5bf6c8c4937c8225c646ff5eda8f5082feaacce7790b2c5ee7",
    "clinical_review.json": "6908a67a5ceb8c599901af22cacced29b55e320eef167f54e7f29535e20b05fb"
   },
   "lexicon": "b59aa6b10a79f43885d90a1b3c0422a42231409b755321d6feb01db4cade0c32",
   "counts": {
-   "units": 9865,
-   "recommendations": 8782,
-   "information": 1083,
+   "units": 9867,
+   "recommendations": 8783,
+   "information": 1084,
    "documents": 183
   }
  },
@@ -1809,10 +1809,10 @@
     "WHO-GDM-DIAG-2013-R2",
     "CNGOF-SFD-DG-2010-R07",
     "CNGOF-SFD-DG-2010-R06",
+    "CNGOF-SFD-DG-2010-R08",
     "CNGOF-SFD-DG-2010-R03",
     "PCOS-INTL-2023-1.9.10",
-    "PCOS-INTL-2023-1.9.11",
-    "PCOS-INTL-2023-1.9.2"
+    "PCOS-INTL-2023-1.9.11"
    ],
    "expected": [
     "WHO-GDM-DIAG-2013-R3"

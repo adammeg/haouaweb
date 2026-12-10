@@ -34,6 +34,10 @@ node --import ./scripts/register-ts.mjs --test tests/clinical-rag.test.mjs tests
 Depuis l'intégration dans `moteur/`, `ragCommit` est le commit de ce dépôt (suffixe `+donnees-non-commitees` si
 `moteur/data/clinical_kb` a des modifications non commitées au moment de l'export) : commiter la base avant d'exporter.
 
+Contrôle : `tests/clinical-kb-fraicheur.test.mjs` échoue dès qu'un fichier source de `moteur/data/clinical_kb/`
+(recommandations, passages, documents, relecture, lexique) ne correspond plus à l'export, par exemple après une
+synchronisation de `moteur/` depuis hawaemd_rag (`moteur/scripts/sync_moteur.sh`) : relancer alors l'export.
+
 Le script réécrit `data/clinical-kb/clinical-kb.json`, `tests/fixtures/clinical-parity.json` et
 `src/lib/rag/clinical/kb-version.ts`. La version (commit du RAG et empreintes des fichiers) entre dans
 `KNOWLEDGE_VERSION` : les réponses de Hawae en cache sont automatiquement invalidées.
