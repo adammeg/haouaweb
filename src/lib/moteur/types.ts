@@ -12,6 +12,8 @@ export type MoteurObservation = {
   observed_at?: string;
   source?: string;
   dating_reference?: boolean;
+  /** D8 : date de mesure non recueillie (champ de consultation daté par la sauvegarde du dossier). */
+  date_approximate?: boolean;
 };
 
 export type MoteurCase = {

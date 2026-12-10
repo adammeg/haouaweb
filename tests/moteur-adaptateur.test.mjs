@@ -99,3 +99,11 @@ test("every dated hCG level is sent (the engine derives the 48-hour change); wor
   assert.equal(obs(r, "haemodynamically_unstable").value, false);
   assert.equal(r.cas.observations.some((o) => /labour/.test(o.var)), false, "« travail établi » n'a pas d'équivalent exact : non transmis");
 });
+
+test("D8: flat consultation fields are flagged as approximately dated, dated exams are not", () => {
+  const r = casDepuisDossier(obst({ o_ta: "150/95" }), ASOF);
+  const sbp = obs(r, "sbp");
+  assert.equal(sbp.date_approximate, true);
+  assert.match(sbp.source, /^champ /);
+  for (const o of r.cas.observations) if (!String(o.source ?? "").startsWith("champ ")) assert.equal(o.date_approximate, undefined, o.var);
+});

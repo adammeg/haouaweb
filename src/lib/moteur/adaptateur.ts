@@ -7,7 +7,8 @@
  * - les mesures partent avec la valeur et l'unité saisies (le moteur ne convertit pas : `by_unit`) ;
  * - une valeur importée d'un document et non validée n'est pas envoyée (le moteur n'a pas de statut « suspecté ») ;
  * - chaque observation garde sa date : date de l'examen daté ; pour un champ plat de consultation, date de la dernière
- *   sauvegarde du dossier (la date de mesure n'est pas recueillie : convention à valider par le relecteur) ;
+ *   sauvegarde du dossier, marquée `date_approximate` (D8, décidé le 10/12/2026 : le moteur le signale ; à terme, dater la
+ *   consultation) ;
  * - aucune donnée d'identité : `patient_ref` = identifiant interne ; la date de naissance n'est pas transmise, seulement
  *   une date reconstruite donnant l'âge en années révolues à la date de référence.
  *
@@ -97,7 +98,8 @@ function nombre(c: Ctx, varId: string, cleExamen: string | null, champs: (keyof 
 
 const SEROLOGIE: Record<string, boolean> = { pos: true, neg: false };
 const OBSTETRICAL = (c: Ctx) => c.d.specialite === "obst";
-/** Durée du post-partum retenue par l'adaptateur (6 semaines) : convention, pas un seuil sourcé ; à valider par le relecteur. */
+/** Durée du post-partum : 42 jours (D7, décidé le 10/12/2026). Source : OMS 2022, soins postnatals, résumé p. 8 (chunk
+ * WHO-POSTNATAL-2022-DEF01) : « extending up to six weeks (42 days) ». Après un avortement : même durée, par convention. */
 export const POSTPARTUM_JOURS = 42;
 /** Date de naissance de l'enfant, seulement si l'accouchement est validé (sinon la grossesse reste en cours). */
 const naissance = (c: Ctx): string | null => {
@@ -114,7 +116,7 @@ export const CORRESPONDANCES: Correspondance[] = [
       const fin = naissance(c) ?? c.d.o_episode_cloture?.date ?? null;
       return { value: !fin, observed_at: fin ?? c.asOf, source: "dossier obstétrical" };
     } },
-  { var: "postpartum", champs: ["o_accouchement.naissance", "o_episode_cloture"], note: `CONVENTION À VALIDER : post-partum = ${POSTPARTUM_JOURS} jours après une naissance validée`,
+  { var: "postpartum", champs: ["o_accouchement.naissance", "o_episode_cloture"], note: `post-partum = ${POSTPARTUM_JOURS} jours après une naissance validée (OMS 2022, période postnatale ; D7 décidé le 10/12/2026)`,
     lire: (c) => {
       if (!OBSTETRICAL(c)) return null;
       const n = naissance(c);
@@ -127,7 +129,7 @@ export const CORRESPONDANCES: Correspondance[] = [
     return i === "mort_foetale" ? { value: true, observed_at: c.d.o_episode_cloture!.date, source: "issue de grossesse" }
       : i === "naissance_vivante" ? { value: false, observed_at: c.d.o_episode_cloture!.date, source: "issue de grossesse" } : null;
   } },
-  { var: "post_abortion", champs: ["o_episode_cloture.issue"], note: `même convention de ${POSTPARTUM_JOURS} jours`, lire: (c) => {
+  { var: "post_abortion", champs: ["o_episode_cloture.issue"], note: `même durée de ${POSTPARTUM_JOURS} jours, par convention (la définition OMS 2022 vise la naissance ; D7 décidé le 10/12/2026)`, lire: (c) => {
     const e = c.d.o_episode_cloture;
     if (!e || !["fausse_couche", "ivg", "img"].includes(e.issue)) return null;
     const jours = Math.round((Date.parse(`${c.asOf}T00:00:00Z`) - Date.parse(`${e.date.slice(0, 10)}T00:00:00Z`)) / 864e5);
@@ -293,7 +295,11 @@ export function casDepuisDossier(
       continue;
     }
     for (const l of Array.isArray(lus) ? lus : [lus]) {
-      if (l && l.value !== undefined && l.value !== null) observations.push({ var: m.var, ...l });
+      if (l && l.value !== undefined && l.value !== null) {
+        // D8 : un champ plat (source « champ … ») est daté par la sauvegarde du dossier, pas par la mesure.
+        const approx = typeof l.source === "string" && l.source.startsWith("champ ");
+        observations.push({ var: m.var, ...l, ...(approx ? { date_approximate: true } : {}) });
+      }
     }
   }
   // Signes d'urgence du dossier : réponse datée de sa saisie (le moteur applique la durée de validité de 1 jour).
