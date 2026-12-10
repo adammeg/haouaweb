@@ -1354,7 +1354,7 @@ Diagnostic différentiel : un élément établi seulement par une donnée dédui
 
 Points validés tels qu'implémentés le 10/12/2026 : la liste des 4 rappels ; les 7 implications ; les 3 questions liées.
 
-### Portage des règles du moteur TypeScript de l'application (10/12/2026) — EN ATTENTE DE SIGNATURE
+### Portage des règles du moteur TypeScript de l'application (10/12/2026) — SIGNÉES (version 1.1.0)
 
 Quatre règles que l'application évaluait seule (moteur TypeScript de `haouaweb`), écrites ici avant le retrait de ce
 moteur (`docs/moteur-regles/02-plan-branchement-moteur-python.md` du dépôt de l'application). Statut
@@ -1384,7 +1384,7 @@ Questions pour le relecteur avant signature :
 4. **Durée de validité** de `serum_hcg`, `pregnancy_unknown_location` et des variations : 7 jours (paramètre, non sourcé).
 5. Le 3e critère de l'OMS (glycémie au hasard ≥ 11,1 mmol/l avec symptômes) n'est pas évalué (pas de variable).
 
-Arbitrage (version 1.1.0 des 4 règles, 10/12/2026), proposé à la demande du relecteur et soumis à sa signature :
+Arbitrage (version 1.1.0 des 4 règles, 10/12/2026), proposé à la demande du relecteur et signé par lui le 10/12/2026 :
 1. **Plateau** : maintenu dans `OB-PLI-HCG-003` (revue sous 24 h), car le plateau est le profil le plus évocateur de GEU ;
    mention « à valider » remplacée par la justification.
 2. **Valeurs au seuil** : `OB-PLI-HCG-003` passe de « < » à « ≤ » (baisse ≤ 50 %, hausse ≤ 63 %) : aucune variation ne

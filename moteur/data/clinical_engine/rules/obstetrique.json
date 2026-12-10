@@ -568,7 +568,7 @@
       "depends_on": [],
       "supersedes": null,
       "effective_date": "2026-12-10",
-      "status": "pending_validation",
+      "status": "validated",
       "tests": [
         {
           "name": "à jeun 7,2 mmol/L",
@@ -705,7 +705,11 @@
           ],
           "expect": "indeterminate"
         }
-      ]
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "f74139df94a7b2469aeb4d6291bc6f67fb6b0316c3ec64f8df84fb596822d9ed",
+      "review_note": "Version 1.1.0 validée le 10/12/2026 (plateau et valeurs au seuil en revue sous 24 h ; glycémie à jeun en g/l, CNGOF 2010 R08)"
     },
     {
       "rule_id": "OB-MTEV-IMC50-001",

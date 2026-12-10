@@ -19,7 +19,7 @@
       "depends_on": [],
       "supersedes": null,
       "effective_date": "2026-12-10",
-      "status": "pending_validation",
+      "status": "validated",
       "rule_id": "OB-PLI-HCG-001",
       "version": "1.1.0",
       "title": "Grossesse de localisation indéterminée : hCG en hausse de plus de 63 % à 48 heures (NICE NG126 1.8.7)",
@@ -183,7 +183,11 @@
           ],
           "expect": "not_applicable"
         }
-      ]
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "5a842404b97c0d514387579d295048ea7c4b075c17b1cd55b2a6be590cb09e98",
+      "review_note": "Version 1.1.0 validée le 10/12/2026 (plateau et valeurs au seuil en revue sous 24 h ; glycémie à jeun en g/l, CNGOF 2010 R08)"
     },
     {
       "domain": "obstetrique",
@@ -203,7 +207,7 @@
       "depends_on": [],
       "supersedes": null,
       "effective_date": "2026-12-10",
-      "status": "pending_validation",
+      "status": "validated",
       "rule_id": "OB-PLI-HCG-002",
       "version": "1.1.0",
       "title": "Grossesse de localisation indéterminée : hCG en baisse de plus de 50 % à 48 heures (NICE NG126 1.8.8)",
@@ -339,7 +343,11 @@
           ],
           "expect": "indeterminate"
         }
-      ]
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "7a7d1d9eba0b69ae09f5dfd6d50fad1eaeddf0a9d3f67c7f5aa426fa3b1a56a7",
+      "review_note": "Version 1.1.0 validée le 10/12/2026 (plateau et valeurs au seuil en revue sous 24 h ; glycémie à jeun en g/l, CNGOF 2010 R08)"
     },
     {
       "domain": "obstetrique",
@@ -359,7 +367,7 @@
       "depends_on": [],
       "supersedes": null,
       "effective_date": "2026-12-10",
-      "status": "pending_validation",
+      "status": "validated",
       "rule_id": "OB-PLI-HCG-003",
       "version": "1.1.0",
       "title": "Grossesse de localisation indéterminée : hCG en baisse de moins de 50 % ou en hausse de moins de 63 % à 48 heures, revue sous 24 heures (NICE NG126 1.8.9)",
@@ -608,7 +616,11 @@
           ],
           "expect": "met"
         }
-      ]
+      ],
+      "reviewer": "Gynécologue-obstétricien responsable du projet HawaeMD",
+      "reviewed_at": "2026-12-10",
+      "validated_sha256": "7fa16167cad97044b32fac0638ede368cfcd9258fc2adbdeb56271f62af169da",
+      "review_note": "Version 1.1.0 validée le 10/12/2026 (plateau et valeurs au seuil en revue sous 24 h ; glycémie à jeun en g/l, CNGOF 2010 R08)"
     }
   ]
 }
