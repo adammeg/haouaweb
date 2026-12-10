@@ -6,17 +6,17 @@ ses conditions d'applicabilité et de ses critères) peuvent venir du dossier
 (directement ou par une variable que le moteur dérive), « partielle » quand une partie seulement, « aucune » sinon.
 Complète ne veut pas dire déclenchable : le moteur reste indéterminé si la donnée n'est pas saisie pour la patiente.
 
-Variables du moteur : 640 · alimentées par le dossier : 67 directement, 8 de plus par dérivation.
+Variables du moteur : 640 · alimentées par le dossier : 68 directement, 8 de plus par dérivation.
 
 ## Règles
 
 | Périmètre | Règles | Complètes | Partielles | Aucune |
 |---|---|---|---|---|
-| Toutes | 322 | 35 (11 %) | 174 | 113 |
-| Urgences (`emergency`) | 9 | 7 (78 %) | 1 | 1 |
-| Alertes (`alert`) | 40 | 3 (8 %) | 20 | 17 |
-| Domaine gynecologie | 101 | 2 (2 %) | 25 | 74 |
-| Domaine obstetrique | 182 | 33 (18 %) | 135 | 14 |
+| Toutes | 323 | 36 (11 %) | 173 | 114 |
+| Urgences (`emergency`) | 10 | 9 (90 %) | 0 | 1 |
+| Alertes (`alert`) | 39 | 2 (5 %) | 20 | 17 |
+| Domaine gynecologie | 102 | 2 (2 %) | 25 | 75 |
+| Domaine obstetrique | 182 | 34 (19 %) | 134 | 14 |
 | Domaine oncologie | 12 | 0 (0 %) | 3 | 9 |
 | Domaine pma | 16 | 0 (0 %) | 6 | 10 |
 | Domaine senologie | 11 | 0 (0 %) | 5 | 6 |
@@ -29,10 +29,11 @@ Variables du moteur : 640 · alimentées par le dossier : 67 directement, 8 de p
 | OB-ECLAMP-001 Éclampsie (OMS 2011) | emergency | critical | complète | — |
 | OB-GDG-HEMO-001 Début de grossesse : instabilité hémodynamique ou douleur / saignement | emergency | critical | complète | — |
 | OB-HAN-COMP-001 Hémorragie anténatale avec retentissement maternel et/ou fœtal (RCOG G | emergency | critical | complète | — |
+| OB-HPP-001 Hémorragie du post-partum (NICE NG235, OMS 2023) | emergency | critical | complète | — |
 | OB-HTA-001 Hypertension non sévère pendant la grossesse (PA ≥ 140/90 mmHg, < 160/ | alert | high | complète | — |
 | OB-HTA-SEV-001 Hypertension sévère pendant la grossesse (PAS ≥ 160 ou PAD ≥ 110 mmHg) | emergency | critical | complète | — |
-| OB-HTA-SEV-PP-001 Post-partum : PA répondant à la définition NICE NG133 de l'HTA sévère  | alert | high | complète | — |
-| OB-PE-SEV-001 Prééclampsie sévère : sulfate de magnésium pour prévenir l'éclampsie,  | alert | critical | complète | — |
+| OB-HTA-SEV-PP-001 Post-partum : PA répondant à la définition NICE NG133 de l'HTA sévère  | alert | critical | complète | — |
+| OB-PE-SEV-001 Prééclampsie sévère : sulfate de magnésium pour prévenir l'éclampsie,  | emergency | critical | complète | — |
 | OB-PROCID-001 Procidence du cordon (RCOG GTG 50) | emergency | critical | complète | — |
 | OB-SEPSIS-001 Sepsis maternel : infection avec dysfonction d'organe (définition OMS  | emergency | critical | complète | — |
 | EC-PRAEVIA-001 Placenta prævia : prævia majeur ou utérus cicatriciel, échographie ver | alert | high | partielle | `placenta_previa`, `vasa_previa_risk` |
@@ -45,7 +46,6 @@ Variables du moteur : 640 · alimentées par le dossier : 67 directement, 8 de p
 | OB-DPG-CORTICO-001 Diabète antérieur : corticothérapie anténatale mêmes indications, surv | alert | moderate | partielle | `antenatal_corticosteroids_given` |
 | OB-DPG-PRECONC-TERATO-001 Diabète antérieur, projet de grossesse : statine, IEC/ARA II ou antidi | alert | high | partielle | `preconception_context`, `statin_current`, `acei_or_arb_current`, `other_antidiabetic_current` |
 | OB-GEM-STT-001 Syndrome transfuseur-transfusé : laser aux stades II à IV ; stade I :  | alert | high | partielle | `ttts_quintero_stage`, `mc_af_discordance` |
-| OB-HPP-001 Hémorragie du post-partum (NICE NG235, OMS 2023) | emergency | critical | partielle | `postpartum_blood_loss_ml` |
 | OB-MFIU-GEM-001 Mort fœtale d'un jumeau : évaluation du jumeau survivant ; monochorial | alert | high | partielle | `twin_single_fetal_death` |
 | OB-PALU-001 Paludisme pendant la grossesse : grave, artésunate IV ou IM à tous les | alert | critical | partielle | `malaria_pregnancy` |
 | OB-PER-LOSA-REP-001 Lésion du sphincter anal (3e ou 4e degré) : réparation par un opérateu | alert | high | partielle | `perineal_tear_degree` |
@@ -57,7 +57,7 @@ Variables du moteur : 640 · alimentées par le dossier : 67 directement, 8 de p
 | OB-RCIU-URG-001 PAG/RCIU avec symptomatologie vasculaire maternelle ou diastole ombili | alert | high | partielle | `efw_percentile`, `fgr_diagnosed`, `maternal_vascular_symptoms`, `umbilical_artery_doppler`, `ductus_venosus_abnormal`, `efw_g`, `fetal_pathology_associated` |
 | OB-SYPH-ECHO-001 Syphilis pendant la grossesse avec signes échographiques de syphilis f | alert | high | partielle | `fetal_syphilis_us_signs` |
 | GY-AGRSEX-001 Agression sexuelle : soutien, examen complet ; contraception d'urgence | alert | critical | aucune | `sexual_assault` |
-| GY-HYSTERO-FLUID-001 Hystéroscopie opératoire : arrêt immédiat si déficit liquidien ≥ 1 000 | alert | critical | aucune | `hysteroscopy_fluid_deficit_ml`, `hysteroscopy_distension_medium` |
+| GY-HYSTERO-FLUID-001 Hystéroscopie opératoire : arrêt immédiat si déficit liquidien ≥ 1 000 | alert | critical | aucune | `hysteroscopy_fluid_deficit_ml`, `hysteroscopy_distension_medium`, `hysteroscopy_high_risk_patient` |
 | GY-IGH-COMPL-001 IGH suspectée : éléments évoquant une forme compliquée ou un diagnosti | alert | moderate | aucune | `igh_suspected`, `leukocytosis`, `crp_elevated`, `rectal_syndrome`, `pelvic_collection_on_imaging` |
 | GY-IGH-GRAV-001 IGH compliquée avec signes de gravité : prise en charge chirurgicale à | alert | high | aucune | `igh_severity_signs`, `igh_suspected`, `igh_clinically_probable`, `tubo_ovarian_abscess` |
 | GY-IST-DAB-ORIENT-001 Douleur abdominale basse chez une femme sexuellement active : situatio | alert | high | aucune | `sexually_active`, `abdominal_or_pelvic_pain`, `missed_or_overdue_period`, `recent_delivery_abortion_or_miscarriage`, `abdominal_guarding_or_rebound`, `abnormal_bleeding_beyond_spotting`, `abdominal_mass`, `suspected_cervical_lesion` |
@@ -116,20 +116,21 @@ Classement : nombre de règles qu'une variable rendrait complètes à elle seule
 | `prolonged_deceleration_3min` | Bradycardie aiguë ou décélération prolongée unique de 3 minutes ou plus | 1 | 1 | 1 |
 | `perinatal_mh_emergency` | Urgence psychiatrique périnatale : symptômes d'apparition brutale évoquant une psychose du post-partum ; risque d'auto-agression ou suicidaire | 1 | 1 | 1 |
 | `aya_ovarian_mass_suspicious` | Masse ovarienne suspecte (tumeur non épithéliale possible) chez une adolescente ou une jeune adulte | 1 | 1 | 1 |
-| `postpartum_blood_loss_ml` | Perte sanguine mesurée après l'accouchement | 1 | 1 | 1 |
 | `intimate_partner_violence_disclosed` | Violences conjugales ou intrafamiliales révélées | 1 | 1 | 1 |
 | `sexual_assault` | Agression sexuelle | 1 | 1 | 1 |
 | `breast_screening_context` | Consultation de prévention ou de dépistage du cancer du sein | 1 | 0 | 10 |
 | `preterm_labour_status` | Travail prématuré, terminologie NICE (suspecté : évaluation clinique évocatrice ; diagnostiqué : confirmé par la longueur cervicale ou la fibronectine ; établi) — appréciation du médecin | 1 | 0 | 6 |
+| `rhd_sensitised` | Allo-immunisation anti-D (RH1) connue | 1 | 0 | 5 |
 
 ## Correspondances actuelles
 
 | Variable du moteur | Champ(s) du dossier | Note |
 |---|---|---|
 | `pregnant` | `specialite`, `o_accouchement`, `o_episode_cloture` | dossier obstétrical ouvert, sans accouchement validé ni clôture = grossesse (dérivation validée le 04/12/2026) |
-| `postpartum` | `o_accouchement.naissance`, `o_episode_cloture` | CONVENTION À VALIDER : post-partum = 42 jours après une naissance validée |
+| `postpartum` | `o_accouchement.naissance`, `o_episode_cloture` | post-partum = 42 jours après une naissance validée (OMS 2022, période postnatale ; D7 décidé le 10/12/2026) |
+| `postpartum_blood_loss_ml` | `o_accouchement.perteSanguineMl`, `o_accouchement.perteMesuree` | perte de l'accouchement validé, datée du jour de la naissance ; mesurée ou estimée (l'estimation visuelle sous-estime : transmise aussi, décision du 10/12/2026) |
 | `stillbirth_current` | `o_episode_cloture.issue` |  |
-| `post_abortion` | `o_episode_cloture.issue` | même convention de 42 jours |
+| `post_abortion` | `o_episode_cloture.issue` | même durée de 42 jours, par convention (la définition OMS 2022 vise la naissance ; D7 décidé le 10/12/2026) |
 | `ga_days` | `o_terme_obst`, `o_terme` |  |
 | `birth_date` | `ddn` | âge seulement : date reconstruite (âge révolu à la date de référence), jamais la date de naissance |
 | `parity` | `o_par`, `i_par`, `g_par` |  |

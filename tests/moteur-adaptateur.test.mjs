@@ -107,3 +107,13 @@ test("D8: flat consultation fields are flagged as approximately dated, dated exa
   assert.match(sbp.source, /^champ /);
   for (const o of r.cas.observations) if (!String(o.source ?? "").startsWith("champ ")) assert.equal(o.date_approximate, undefined, o.var);
 });
+
+test("delivery blood loss is sent with the birth date, measured or estimated, only once the delivery is validated", () => {
+  const acc = (extra) => ({ o_accouchement: { naissance: "2026-12-10T03:00:00Z", valideLe: "2026-12-10", perteSanguineMl: "1100", ...extra } });
+  const m = obs(casDepuisDossier(obst(acc({ perteMesuree: "mesuree" })), ASOF), "postpartum_blood_loss_ml");
+  assert.deepEqual([m.value, m.unit, m.observed_at], [1100, "mL", "2026-12-10"]);
+  assert.match(m.source, /perte mesurée/);
+  assert.match(obs(casDepuisDossier(obst(acc({ perteMesuree: "estimee" })), ASOF), "postpartum_blood_loss_ml").source, /estimée/);
+  assert.equal(obs(casDepuisDossier(obst({ o_accouchement: { naissance: "2026-12-10", perteSanguineMl: "1100" } }), ASOF), "postpartum_blood_loss_ml"), undefined);
+  assert.equal(obs(casDepuisDossier(obst(acc({ perteSanguineMl: "beaucoup" })), ASOF), "postpartum_blood_loss_ml"), undefined);
+});

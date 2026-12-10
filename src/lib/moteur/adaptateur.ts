@@ -124,6 +124,15 @@ export const CORRESPONDANCES: Correspondance[] = [
       const jours = Math.round((Date.parse(`${c.asOf}T00:00:00Z`) - Date.parse(`${n}T00:00:00Z`)) / 864e5);
       return jours < 0 ? null : { value: jours <= POSTPARTUM_JOURS, observed_at: c.asOf, source: `naissance du ${n}` };
     } },
+  { var: "postpartum_blood_loss_ml", champs: ["o_accouchement.perteSanguineMl", "o_accouchement.perteMesuree"],
+    note: "perte de l'accouchement validé, datée du jour de la naissance ; mesurée ou estimée (l'estimation visuelle sous-estime : transmise aussi, décision du 10/12/2026)",
+    lire: (c) => {
+      const n = naissance(c);
+      const ml = clinicalNumber(txt(c.d.o_accouchement?.perteSanguineMl), 0, 20000);
+      if (!n || ml == null) return null;
+      const mode = c.d.o_accouchement?.perteMesuree === "mesuree" ? "mesurée" : c.d.o_accouchement?.perteMesuree === "estimee" ? "estimée" : "mode non précisé";
+      return { value: ml, unit: "mL", observed_at: n, source: `accouchement du ${n} (perte ${mode})` };
+    } },
   { var: "stillbirth_current", champs: ["o_episode_cloture.issue"], lire: (c) => {
     const i = c.d.o_episode_cloture?.issue;
     return i === "mort_foetale" ? { value: true, observed_at: c.d.o_episode_cloture!.date, source: "issue de grossesse" }
