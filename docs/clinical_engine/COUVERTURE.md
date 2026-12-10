@@ -5,7 +5,7 @@ Généré par `python -m hawaemd_rag.engine coverage` le 2026-12-10. Recommandat
 | Fiche | Intitulé | Partie | Recommandations vérifiées | Chunks | Règles | Scores | Statut moteur |
 |---|---|---|---|---|---|---|---|
 | OB-01 | Consultation préconceptionnelle et prévention primaire | Obstétrique | 21 | 0 | 3 | 0 | règles/scores validés |
-| OB-02 | Suivi de la grossesse normale | Obstétrique | 176 | 66 | 2 | 0 | règles/scores validés |
+| OB-02 | Suivi de la grossesse normale | Obstétrique | 177 | 66 | 2 | 0 | règles/scores validés |
 | OB-03 | Grossesse après 35 ans (âge maternel avancé) | Obstétrique | 10 | 2 | 1 | 0 | règles/scores validés |
 | OB-04 | Nutrition, prise de poids, supplémentation et activité physique | Obstétrique | 55 | 2 | 1 | 0 | règles/scores validés |
 | OB-05 | Vaccination et prévention des infections pendant la grossesse | Obstétrique | 21 | 0 | 1 | 0 | règles/scores validés |
@@ -24,7 +24,7 @@ Généré par `python -m hawaemd_rag.engine coverage` le 2026-12-10. Recommandat
 | OB-18 | Nausées et vomissements de la grossesse, hyperémèse gravidique | Obstétrique | 9 | 1 | 1 | 0 | règles/scores validés |
 | OB-19 | HTA chronique et HTA gestationnelle | Obstétrique | 26 | 9 | 4 | 0 | règles/scores validés |
 | OB-20 | Prééclampsie, éclampsie et HELLP syndrome | Obstétrique | 42 | 10 | 8 | 1 | règles/scores validés |
-| OB-21 | Diabète gestationnel | Obstétrique | 17 | 3 | 2 | 0 | règles/scores en attente de validation |
+| OB-21 | Diabète gestationnel | Obstétrique | 18 | 3 | 2 | 0 | règles/scores en attente de validation |
 | OB-22 | Diabète prégestationnel (type 1 et type 2) | Obstétrique | 25 | 9 | 11 | 0 | règles/scores validés |
 | OB-23 | Dysthyroïdies et grossesse | Obstétrique | 96 | 32 | 9 | 0 | règles/scores validés |
 | OB-24 | Autres endocrinopathies maternelles | Obstétrique | 24 | 6 | 1 | 0 | règles/scores validés |

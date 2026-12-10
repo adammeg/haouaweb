@@ -1384,6 +1384,21 @@ Questions pour le relecteur avant signature :
 4. **Durée de validité** de `serum_hcg`, `pregnancy_unknown_location` et des variations : 7 jours (paramètre, non sourcé).
 5. Le 3e critère de l'OMS (glycémie au hasard ≥ 11,1 mmol/l avec symptômes) n'est pas évalué (pas de variable).
 
+Arbitrage (version 1.1.0 des 4 règles, 10/12/2026), proposé à la demande du relecteur et soumis à sa signature :
+1. **Plateau** : maintenu dans `OB-PLI-HCG-003` (revue sous 24 h), car le plateau est le profil le plus évocateur de GEU ;
+   mention « à valider » remplacée par la justification.
+2. **Valeurs au seuil** : `OB-PLI-HCG-003` passe de « < » à « ≤ » (baisse ≤ 50 %, hausse ≤ 63 %) : aucune variation ne
+   reste sans conduite, et le doute va vers la revue la plus rapide. Ancres inchangées (texte de la source) ; écart consigné
+   dans les limites de la règle. Cas embarqués : +63 % et −50 % → `met`.
+3. **g/l** : pas de conversion par le moteur. Nouvel énoncé extrait et vérifié, `CNGOF-SFD-DG-2010-R08` : « En début de
+   grossesse, il est admis de porter le diagnostic de DT2 sur une glycémie à jeun ≥ 1,26 g/l (7 mmol/l) » (accord
+   professionnel ; `build_bio_grossesse_batch.py`, témoin négatif « 1,25 » rejeté). `OB-DG-AVERE-001` compare la glycémie à
+   jeun (hors HGPO et à jeun de l'HGPO) à 1,26 g/l. Le seuil de 2 heures reste sans valeur en g/l (aucune source de la base) :
+   critère indéterminé en g/l, le diabète gestationnel (1,53 g/l) restant évalué par sa propre règle.
+4. **Validité de 7 jours** maintenue : un couple de dosages plus ancien sans nouveau dosage rend les règles indéterminées
+   et fait demander un nouveau dosage, ce qui est la conduite attendue.
+5. **3e critère OMS** : non ajouté (le dossier n'a ni glycémie au hasard ni symptômes) ; limite conservée.
+
 ### GY-ENDO-SUSP-001 version 1.1.0 : dysurie et cystite suspectée (10/12/2026, signée)
 
 Défaut D6 de la batterie (cas V21), décision du relecteur « Exclure si cystite » : la dysurie ne compte plus parmi les signes
