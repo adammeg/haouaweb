@@ -1,7 +1,7 @@
 # Base clinique vérifiée (RAG HawaeMD) dans Hawae
 
-Hawae s'appuie sur la base clinique du dépôt `hawaemd_rag` : 7 701 recommandations et 1 038 passages d'information
-extraits de 144 documents (sociétés savantes, OMS, NICE, CNGOF, HAS…), cités tels que publiés, vérifiés sur les sources
+Hawae s'appuie sur la base clinique du moteur HawaeMD (ancien dépôt `hawaemd_rag`, intégré dans `moteur/` le
+10/12/2026) : 8 782 recommandations et 1 083 passages d'information extraits de 183 documents (export du 10/12/2026) (sociétés savantes, OMS, NICE, CNGOF, HAS…), cités tels que publiés, vérifiés sur les sources
 et validés par le relecteur clinique du projet (`clinical_review.json`).
 
 ## Fonctionnement
@@ -22,14 +22,17 @@ et validés par le relecteur clinique du projet (`clinical_review.json`).
 
 ## Mettre à jour la base
 
-Après toute modification de la base clinique dans `hawaemd_rag` :
+Après toute modification de la base clinique dans `moteur/data/clinical_kb/` :
 
 ```bash
-cd hawaemd_rag
-python -P -E scripts/export_web_bundle.py ../../haouaweb   # chemin vers ce dépôt
-cd ../../haouaweb
-node --import ./scripts/register-ts.mjs --test tests/clinical-rag.test.mjs
+cd moteur
+python -P -E scripts/export_web_bundle.py ..   # racine de ce dépôt
+cd ..
+node --import ./scripts/register-ts.mjs --test tests/clinical-rag.test.mjs tests/rules-*.test.mjs
 ```
+
+Depuis l'intégration dans `moteur/`, `ragCommit` est le commit de ce dépôt (suffixe `+donnees-non-commitees` si
+`moteur/data/clinical_kb` a des modifications non commitées au moment de l'export) : commiter la base avant d'exporter.
 
 Le script réécrit `data/clinical-kb/clinical-kb.json`, `tests/fixtures/clinical-parity.json` et
 `src/lib/rag/clinical/kb-version.ts`. La version (commit du RAG et empreintes des fichiers) entre dans

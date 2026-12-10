@@ -1,19 +1,19 @@
 {
  "version": {
-  "generatedAt": "2026-12-04T19:46:30Z",
-  "ragCommit": "dc11ed4",
+  "generatedAt": "2026-12-10T17:45:57Z",
+  "ragCommit": "927df91",
   "inputs": {
-   "recommendations.jsonl": "3dd40a3218789952b6f21f82b5db1f9b8deaed8c9f7a74f069c15ae90b24e348",
-   "clinical_chunks.jsonl": "48f1b6de957fec4263cd7b66bcf3df432fb1e68253bd33c910fe0f42fcc5f16b",
-   "source_documents.jsonl": "9603255b8ef6d4dc7a0a9b8834cd89f45d94567f2c104e9fa048b6fa0f09462c",
-   "clinical_review.json": "cf2fbc726149b05310d93b66679e217c329fa44362b171c650df71c6e4abeebd"
+   "recommendations.jsonl": "b858b7ea49ec0d8f23e9bd61ad3e97f05955f36cc9a5ed6f95d767cd72368ac9",
+   "clinical_chunks.jsonl": "ea2f521882f3fce229d3806735e05195da500061b153a902a2e9906219285353",
+   "source_documents.jsonl": "97beb1d8cdff410a62a75eefb92d5a266ccf871c186d3a220a45afa197325850",
+   "clinical_review.json": "6908a67a5ceb8c599901af22cacced29b55e320eef167f54e7f29535e20b05fb"
   },
-  "lexicon": "061bbd3ecc33bb0eb687a3fa523617cdf6a89aaeb1e2c0b20d54d00d98751b8b",
+  "lexicon": "b59aa6b10a79f43885d90a1b3c0422a42231409b755321d6feb01db4cade0c32",
   "counts": {
-   "units": 9828,
-   "recommendations": 8746,
-   "information": 1082,
-   "documents": 178
+   "units": 9865,
+   "recommendations": 8782,
+   "information": 1083,
+   "documents": 183
   }
  },
  "answers": [
@@ -2552,10 +2552,8 @@
    "q": "Doppler de l'artère cérébrale moyenne : où placer la fenêtre Doppler ?",
    "status": "ok",
    "items": [
-    "ISUOG-DOPPLER-2021-R12",
     "ISUOG-DOPPLER-2021-R11",
-    "ISUOG-T3-2024-R18",
-    "FIGO-FGR-2021-T1"
+    "ISUOG-T3-2024-R18"
    ],
    "expected": [
     "ISUOG-DOPPLER-2021-R11",
@@ -3162,7 +3160,8 @@
    "q": "Après une chirurgie bariatrique, combien de temps maintenir la contraception avant une grossesse ?",
    "status": "ok",
    "items": [
-    "HAS-OBESITE-FEMME-2025-R075"
+    "HAS-OBESITE-FEMME-2025-R075",
+    "HAS-OBESITE-FEMME-2025-R001"
    ],
    "expected": [
     "HAS-OBESITE-FEMME-2025-R075"
@@ -3376,14 +3375,14 @@
    "q": "Surveillance fœtale après infection à parvovirus B19 ?",
    "status": "ok",
    "items": [
-    "RCOG-GTG13-2024-R009",
     "RCOG-GTG13-2024-R029",
     "ACOG-PB-151-2015-R01",
     "RCOG-GTG13-2024-R030",
     "ACOG-PB-151-2015-R05",
     "RCOG-GTG13-2024-R031",
     "RCOG-GTG13-2024-R034",
-    "RCOG-GTG13-2024-R033"
+    "RCOG-GTG13-2024-R033",
+    "RCOG-GTG13-2024-R027"
    ],
    "expected": [
     "ACOG-PB-151-2015-R01"
