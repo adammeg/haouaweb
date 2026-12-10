@@ -1,0 +1,42 @@
+{
+  "_comment": "Avis proposés pour la relecture des règles critiques et élevées (10/12/2026), rédigés à la demande du relecteur. Ce sont des propositions : seul le relecteur décide et signe. Intégrés aux fiches par scripts/relecture_regles.py.",
+  "avis": {
+    "OB-HPP-001": {
+      "proposition": "à corriger",
+      "texte": "(1) La branche « dans les autres cas » répète mot pour mot le message général : en cas d'HPP non sévère, le médecin lit deux fois la même phrase. Proposition : supprimer cette branche (affichage seulement, aucun changement de déclenchement). (2) La perte sanguine mesurée n'est pas recueillie dans le dossier : aujourd'hui, seul le diagnostic « HPP » saisi déclenche la règle, et la branche « HPP sévère ≥ 1000 ml » ne peut jamais s'afficher. Proposition : ajouter un champ « perte sanguine mesurée (mL) » à l'accouchement."
+    },
+    "OB-PE-SEV-001": {
+      "proposition": "à corriger",
+      "texte": "(1) Le moteur n'affiche que la première branche vraie. La branche « œdème aigu du poumon » est en tête : en cas d'OAP, la conduite selon le terme (avant 34 SA, 34 à 36+6, à terme) n'est plus affichée, alors que c'est précisément la situation où la décision de naissance compte le plus. Proposition : mettre les branches du terme en premier et faire figurer l'OAP dans le message général (« si œdème aigu du poumon associé : trinitrine IV »), ou faire de l'OAP une règle séparée. (2) Type « alerte » alors que le message commence par « URGENCE » : proposition de passer le type en « urgence » (gravité déjà critique), pour que l'affichage soit cohérent avec OB-HTA-SEV-001."
+    },
+    "GY-HYSTERO-FLUID-001": {
+      "proposition": "à corriger",
+      "texte": "La règle se déclenche avec la gravité « critique » dès que le déficit et le milieu sont saisis, même pour un déficit de 200 mL : le message de surveillance s'affiche comme une alerte critique. Proposition : réserver la gravité critique au seuil atteint, en séparant (a) une information de surveillance (déficit et milieu renseignés) et (b) l'alerte critique « arrêt immédiat » quand le seuil est atteint (1 000 / 2 500 mL, ou 750 / 1 500 mL si patiente âgée ou comorbide). Seuils et ancres inchangés ; la valeur exactement au maximum déclenche l'arrêt, ce qui est la bonne lecture de « maximum fluid deficit »."
+    },
+    "OB-GDG-HEMO-001": {
+      "proposition": "OK, lacune à combler",
+      "texte": "Règle correcte pour son champ (NICE NG126, consultation de début de grossesse). Mais une instabilité hémodynamique à un autre moment de la grossesse, sans hémorragie déclarée (décollement placentaire non extériorisé, rupture utérine, embolie amniotique), ou en post-partum hors HPP saisie, ne déclenche aucune urgence. Proposition : ajouter une règle générale « instabilité hémodynamique pendant la grossesse ou le post-partum » ; il faut d'abord une source VERIFIED (par exemple RCOG GTG 56, collapse maternel, à déposer si elle n'est pas dans la base)."
+    },
+    "OB-HTA-SEV-001": {
+      "proposition": "OK",
+      "texte": "Seuils ≥ 160 / ≥ 110 conformes à l'ESC 2025. Une seule mesure suffit à déclencher : c'est la bonne option pour un outil d'alerte (le médecin confirme par une deuxième mesure, sans retarder le traitement). La date de la mesure peut être approximative quand elle vient d'un champ de consultation (décision D8) : la mention s'affiche alors dans les limites."
+    },
+    "OB-HAN-COMP-001": {"proposition": "OK", "texte": "Conforme à la RCOG GTG 63 : retentissement maternel ou fœtal = naissance immédiate."},
+    "OB-PROCID-001": {"proposition": "OK", "texte": "Conforme (RCOG GTG 50)."},
+    "OB-ECLAMP-001": {"proposition": "OK", "texte": "Conforme (OMS 2011, sulfate de magnésium). Pas de dose dans le message, comme décidé."},
+    "OB-SEPSIS-001": {"proposition": "OK", "texte": "Définition OMS 2017 respectée (infection + dysfonction d'organe), grossesse, post-partum et après avortement couverts. La dysfonction d'organe est une évaluation clinique saisie par le médecin : le moteur ne calcule pas de score (qSOFA, etc.), ce qui évite d'inventer des seuils."},
+    "PM-SHO-CRIT-001": {"proposition": "OK", "texte": "Critères du tableau 3 de la RCOG GTG 5 (« any feature »). À noter : l'hématocrite n'est comparé qu'en L/L (> 0,55), comme imprimé ; un hématocrite saisi en % (55 %) laisserait ce critère indéterminé. Le dossier ne transmet pas encore l'hématocrite : à traiter le jour où on l'ajoute (passage % → L/L à décider)."},
+    "OB-PALU-001": {"proposition": "OK", "texte": "Conforme (OMS 2026). La variable n'a que des valeurs de paludisme avéré : « renseigné » signifie bien paludisme présent, pas de faux déclenchement."},
+    "GY-AGRSEX-001": {"proposition": "OK", "texte": "Conforme (OMS 2013) ; délais de 72 h (prophylaxie VIH) et de 5 jours (contraception d'urgence) bien séparés. La donnée n'est pas recueillie dans le dossier : règle sans effet tant que le champ n'existe pas."},
+    "OB-ACR-001": {"proposition": "OK", "texte": "Conforme (ESC 2025) ; déplacement utérin à partir de 20 SA en branche. Règle d'intérêt surtout pédagogique : un arrêt cardiaque n'est pas saisi dans le dossier pendant la réanimation."},
+    "OB-DE-ACC-001": {"proposition": "OK", "texte": "Conforme (CNGOF 2015), même remarque : situation gérée en salle, pas saisie en temps réel."},
+    "OB-HTA-SEV-PP-001": {
+      "proposition": "à corriger",
+      "texte": "La source (NICE NG133) écrit « over 160 mmHg systolic or over 110 mmHg diastolic », donc la règle exige > 160 / > 110. Conséquence : en post-partum, une PA d'exactement 160/110 ne déclenche pas cette règle, et OB-HTA-001 ne s'applique que pendant la grossesse : aucune alerte. Pendant la grossesse, la même valeur est une urgence critique (≥ 160 / ≥ 110, ESC). Proposition, par prudence et par cohérence : seuils inclusifs (≥ 160 / ≥ 110) avec l'écart consigné, comme pour les seuils d'hCG, et gravité critique comme en grossesse (l'HTA sévère du post-partum expose au même risque d'AVC)."
+    },
+    "GY-TORSION-001": {"proposition": "OK", "texte": "Type « urgence » avec gravité « élevée » : cohérent. La torsion est une urgence chirurgicale pour sauver l'ovaire, rarement une menace vitale immédiate ; la gravité critique est réservée aux menaces vitales."},
+    "GY-TURNER-PREG-001": {"proposition": "à discuter", "texte": "La source écrit « ASI < 2.0 » pour le groupe à moindre risque ; la règle range 2,0 exactement dans ce groupe (≤ 2,0). Proposition, par prudence : ranger 2,0 exactement dans le groupe le plus surveillé (suivi péripartum en centre expert), c'est-à-dire utiliser « < 2,0 » comme la source."},
+    "OB-HTA-001": {"proposition": "OK", "texte": "« over 20+0 weeks » lu comme « à partir de 20+0 SA » : c'est la convention usuelle de l'hypertension gravidique (après 20 SA), l'écart à la virgule près n'a pas de conséquence clinique."},
+    "OB-PLI-HCG-003": {"proposition": "OK", "texte": "Seuils inclus et plateau en revue sous 24 h : décisions signées le 10/12/2026."}
+  }
+}
