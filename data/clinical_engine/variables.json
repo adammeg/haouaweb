@@ -205,6 +205,10 @@
         "mmol/L": [
           0.5,
           55
+        ],
+        "mg/dL": [
+          10,
+          1000
         ]
       },
       "validity_days": null
@@ -239,6 +243,10 @@
         "mmol/L": [
           0.5,
           55
+        ],
+        "mg/dL": [
+          10,
+          1000
         ]
       },
       "validity_days": null
@@ -2325,6 +2333,10 @@
         "mmol/L": [
           0.5,
           55
+        ],
+        "mg/dL": [
+          10,
+          1000
         ]
       },
       "validity_days": 7
@@ -5192,6 +5204,55 @@
       "type": "boolean",
       "label": "Risque de prééclampsie justifiant l'aspirine (au moins un facteur de risque élevé ou deux modérés)",
       "validity_days": 280
+    },
+    {
+      "id": "pregnancy_unknown_location",
+      "type": "boolean",
+      "label": "Grossesse de localisation indéterminée (diagnostic posé par le médecin)",
+      "validity_days": 7
+    },
+    {
+      "id": "serum_hcg",
+      "type": "number",
+      "unit": "IU/L",
+      "label": "hCG sérique (dosage daté)",
+      "technical_bounds": {
+        "IU/L": [
+          0,
+          10000000
+        ]
+      },
+      "validity_days": 7
+    },
+    {
+      "id": "serum_hcg_change_48h_direction",
+      "type": "enum",
+      "values": [
+        "increase",
+        "decrease",
+        "unchanged"
+      ],
+      "label": "Sens de la variation de l'hCG sérique entre les deux derniers dosages espacés de 48 heures",
+      "validity_days": 7,
+      "derived_from": [
+        "serum_hcg"
+      ]
+    },
+    {
+      "id": "serum_hcg_change_48h_magnitude_pct",
+      "type": "number",
+      "unit": "%",
+      "label": "Amplitude (valeur absolue, %) de la variation de l'hCG sérique entre les deux derniers dosages espacés de 48 heures",
+      "technical_bounds": {
+        "%": [
+          0,
+          100000
+        ]
+      },
+      "validity_days": 7,
+      "derived_from": [
+        "serum_hcg"
+      ]
     }
   ]
 }

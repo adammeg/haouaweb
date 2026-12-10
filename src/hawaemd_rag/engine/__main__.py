@@ -204,9 +204,18 @@ def cmd_schemas(a):
 def cmd_serve(a):
     from ..server import serve
     from ..service import RagService
+    token = os.environ.get("HAWAEMD_ENGINE_TOKEN", "").strip() or None
+    if token is not None and len(token) < 32:
+        print("HAWAEMD_ENGINE_TOKEN trop court (32 caractères au moins).", file=sys.stderr)
+        return 2
+    if token is None and (a.strict or a.host not in ("127.0.0.1", "localhost", "::1")):
+        # Production (--strict) ou écoute hors de la machine : jamais sans jeton de service.
+        print("HAWAEMD_ENGINE_TOKEN requis avec --strict ou une écoute hors de 127.0.0.1.", file=sys.stderr)
+        return 2
     svc = RagService.from_dir(os.path.join(ROOT, "data", "kb"), clinical_dir=CLINICAL)
     eng = ClinicalEngine(svc.clinical, include_pending=not a.strict, audit_path=a.audit)
-    serve(svc, a.host, a.port, engine=eng, engine_role=a.role)
+    # Aucun en-tête CORS : seul le serveur Next.js appelle le moteur, jamais un navigateur.
+    serve(svc, a.host, a.port, engine=eng, engine_role=a.role, allow_origin=None, engine_token=token)
     return 0
 
 

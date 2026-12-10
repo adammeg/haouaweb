@@ -2938,6 +2938,41 @@ class TestVersioningAndRegression(unittest.TestCase):
         self.assertEqual([x["rule_id"] for x in e.assess(case(pregnant=True, sbp=170))["alerts"]], ["OB-HTA-SEV-001"])
 
 
+class TestHcgChange(unittest.TestCase):
+    """Variation de l'hCG à 48 h dérivée par le contexte (NICE NG126 1.8.5) : jamais extrapolée."""
+    def ctx(self, *pts):
+        obs = [{"var": "serum_hcg", "value": v, "unit": u, "observed_at": d} for v, d, u in pts]
+        return PatientContext({"reference_date": "2026-12-05", "observations": obs}, engine().vd)
+
+    def test_two_days_apart(self):
+        c = self.ctx((1000, "2026-12-03", "IU/L"), (1700, "2026-12-05", "IU/L"))
+        self.assertEqual(c.get("serum_hcg_change_48h_direction").value, "increase")
+        self.assertEqual(c.get("serum_hcg_change_48h_magnitude_pct").value, 70.0)
+        self.assertEqual(c.get("serum_hcg_change_48h_magnitude_pct").derived_from, ["serum_hcg"])
+        d = self.ctx((1000, "2026-12-03", "IU/L"), (400, "2026-12-05", "IU/L"))
+        self.assertEqual((d.get("serum_hcg_change_48h_direction").value, d.get("serum_hcg_change_48h_magnitude_pct").value), ("decrease", 60.0))
+        e = self.ctx((1000, "2026-12-03", "IU/L"), (1000, "2026-12-05", "IU/L"))
+        self.assertEqual(e.get("serum_hcg_change_48h_direction").value, "unchanged")
+
+    def test_last_two_dates_only(self):
+        c = self.ctx((200, "2026-11-20", "IU/L"), (1000, "2026-12-03", "IU/L"), (1500, "2026-12-05", "IU/L"))
+        self.assertEqual(c.get("serum_hcg_change_48h_magnitude_pct").value, 50.0)
+
+    def test_never_extrapolated(self):
+        for pts in [((1000, "2026-12-02", "IU/L"), (1700, "2026-12-05", "IU/L")),        # 3 jours
+                    ((1000, "2026-12-04", "IU/L"), (1700, "2026-12-05", "IU/L")),        # 1 jour : « no earlier »
+                    ((1000, "2026-12-03", "IU/L"), (1700, "2026-12-05", "IU/L"), (1650, "2026-12-05", "IU/L"))]:
+            c = self.ctx(*pts)
+            for var in ("serum_hcg_change_48h_direction", "serum_hcg_change_48h_magnitude_pct"):
+                self.assertEqual(c.get(var).status, "unknown", pts)
+        self.assertEqual(self.ctx((1000, "2026-12-05", "IU/L")).get("serum_hcg_change_48h_direction").status, "not_documented")
+
+    def test_derived_variable_cannot_be_entered(self):
+        c = PatientContext({"reference_date": "2026-12-05", "observations": [
+            {"var": "serum_hcg_change_48h_magnitude_pct", "value": 80, "unit": "%", "observed_at": "2026-12-05"}]}, engine().vd)
+        self.assertTrue(c.input_errors)
+
+
 class TestHttp(unittest.TestCase):
     def test_engine_routes(self):
         import threading
@@ -2960,6 +2995,47 @@ class TestHttp(unittest.TestCase):
         finally:
             httpd.shutdown()
             httpd.server_close()
+
+    def test_engine_service_token_and_no_cors(self):
+        """Jeton de service exigé sur /engine/* (401 sinon, sans évaluer) ; aucun en-tête CORS ; /health reste ouvert."""
+        import threading
+        import urllib.error
+        import urllib.request
+        from http.server import ThreadingHTTPServer
+        from hawaemd_rag.server import make_handler
+        token = "t" * 40
+        svc = type("Svc", (), {"kb": type("Kb", (), {"doc_label": "test"})()})()
+        httpd = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(svc, allow_origin=None, engine=engine(), engine_token=token))
+        threading.Thread(target=httpd.serve_forever, daemon=True).start()
+        base = "http://127.0.0.1:%d" % httpd.server_port
+        body = json.dumps(case(pregnant=True, sbp=170)).encode("utf-8")
+        try:
+            for headers in ({}, {"Authorization": "Bearer " + "x" * 40}, {"Authorization": token}):
+                for req in (urllib.request.Request(base + "/engine/assess", data=body, headers=headers),
+                            urllib.request.Request(base + "/engine/acknowledge", data=b'{"alert_id": "a"}', headers=headers),
+                            urllib.request.Request(base + "/engine/status", headers=headers)):
+                    with self.assertRaises(urllib.error.HTTPError) as cm:
+                        urllib.request.urlopen(req)
+                    self.assertEqual(cm.exception.code, 401)
+            ok = {"Authorization": "Bearer " + token}
+            resp = urllib.request.urlopen(urllib.request.Request(base + "/engine/assess", data=body, headers=ok))
+            self.assertIsNone(resp.headers.get("Access-Control-Allow-Origin"))
+            self.assertEqual([a["rule_id"] for a in json.loads(resp.read())["alerts"]], ["OB-HTA-SEV-001"])
+            self.assertEqual(urllib.request.urlopen(base + "/health").status, 200)
+        finally:
+            httpd.shutdown()
+            httpd.server_close()
+
+    def test_serve_refuses_production_without_token(self):
+        import os
+        from unittest import mock
+        from hawaemd_rag.engine.__main__ import main
+        with mock.patch.dict(os.environ, {"HAWAEMD_ENGINE_TOKEN": ""}), mock.patch("hawaemd_rag.server.serve") as srv:
+            self.assertEqual(main(["serve", "--strict"]), 2)
+            self.assertEqual(main(["serve", "--host", "0.0.0.0"]), 2)
+        with mock.patch.dict(os.environ, {"HAWAEMD_ENGINE_TOKEN": "court"}), mock.patch("hawaemd_rag.server.serve") as srv:
+            self.assertEqual(main(["serve", "--strict"]), 2)
+        srv.assert_not_called()
 
 
 if __name__ == "__main__":

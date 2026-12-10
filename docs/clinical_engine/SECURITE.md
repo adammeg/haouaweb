@@ -18,7 +18,8 @@
 
 1. Authentification forte (SSO/OIDC) et TLS par un mandataire inverse ; rôle issu du jeton, pas de la configuration.
 2. Chiffrement au repos de l'audit et de tout futur stockage ; sauvegarde et restauration testées.
-3. Restreindre `Access-Control-Allow-Origin` (actuellement `*` dans `server.py`, hérité du moteur RAG).
+3. ~~Restreindre `Access-Control-Allow-Origin`~~ : fait le 10/12/2026 pour `engine serve` (aucun en-tête CORS) ; jeton de
+   service `HAWAEMD_ENGINE_TOKEN` exigé sur `/engine/*` (obligatoire avec `--strict`). La commande `serve` du RAG seul garde `*`.
 4. Hébergement : en France, données de santé ⇒ hébergeur certifié HDS ; RGPD (base légale, AIPD, registre). En Tunisie
    (INPDP), autorisation préalable pour le traitement de données de santé. À confirmer selon la juridiction de
    déploiement.

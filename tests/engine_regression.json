@@ -51,6 +51,7 @@
     "input_errors": 0,
     "recommendations": [],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -154,6 +155,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -255,6 +257,7 @@
     "input_errors": 0,
     "recommendations": [],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -369,6 +372,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -489,6 +493,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -617,6 +622,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -736,6 +742,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -853,6 +860,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -971,6 +979,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -1104,6 +1113,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -1226,6 +1236,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -1348,6 +1359,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -1465,6 +1477,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -1596,6 +1609,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -1718,6 +1732,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -1833,6 +1848,7 @@
     "input_errors": 0,
     "recommendations": [],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -1956,6 +1972,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -2075,6 +2092,7 @@
     "input_errors": 0,
     "recommendations": [],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -2188,6 +2206,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -2319,6 +2338,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -2442,6 +2462,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -2560,6 +2581,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -2685,6 +2707,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -2807,6 +2830,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -2947,6 +2971,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -3101,12 +3126,14 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
      "EC-T1-001": "not_met",
      "OB-AGE-001": "not_met",
      "OB-DECL-TERME-001": "not_met",
+     "OB-DG-AVERE-001": "indeterminate",
      "OB-DPG-GROSS-OBJ-001": "met",
      "OB-DPG-MACRO-001": "not_met",
      "OB-DPG-NAISS-001": "met",
@@ -3227,6 +3254,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -3344,6 +3372,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -3447,6 +3476,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -3575,6 +3605,7 @@
     "input_errors": 0,
     "recommendations": [],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -3678,6 +3709,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -3778,6 +3810,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -3879,6 +3912,7 @@
     "input_errors": 0,
     "recommendations": [],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {},
@@ -3983,6 +4017,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -4099,6 +4134,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -4191,6 +4227,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -4322,6 +4359,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -4429,6 +4467,7 @@
     "input_errors": 0,
     "recommendations": [],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -4544,6 +4583,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -4654,6 +4694,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -4785,6 +4826,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -4926,6 +4968,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -5055,6 +5098,7 @@
     "input_errors": 0,
     "recommendations": [],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {},
@@ -5178,6 +5222,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -5293,11 +5338,13 @@
     "input_errors": 0,
     "recommendations": [],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
      "EC-T1-001": "not_met",
      "OB-AGE-001": "not_met",
+     "OB-DG-AVERE-001": "indeterminate",
      "OB-DG-HGPO-001": "met",
      "OB-DPG-SUIVI-001": "not_applicable"
     },
@@ -5397,6 +5444,7 @@
     "input_errors": 0,
     "recommendations": [],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -5518,6 +5566,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -5644,6 +5693,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -5745,6 +5795,7 @@
     "input_errors": 0,
     "recommendations": [],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -5847,6 +5898,7 @@
     "input_errors": 0,
     "recommendations": [],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -5967,6 +6019,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -6080,6 +6133,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -6189,6 +6243,7 @@
     "input_errors": 0,
     "recommendations": [],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -6368,6 +6423,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -6494,6 +6550,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -6619,6 +6676,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -6770,6 +6828,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -6916,6 +6975,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -7050,6 +7110,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -7182,6 +7243,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -7312,6 +7374,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -7461,6 +7524,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -7598,6 +7662,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -7725,6 +7790,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -7853,6 +7919,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -7992,6 +8059,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -8120,6 +8188,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -8272,6 +8341,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -8390,6 +8460,7 @@
     "input_errors": 0,
     "recommendations": [],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -8536,6 +8607,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -8670,6 +8742,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -8847,6 +8920,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -9001,6 +9075,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -9244,6 +9319,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -9375,6 +9451,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -9491,6 +9568,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -9616,6 +9694,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -9747,6 +9826,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -9865,6 +9945,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -9985,6 +10066,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -10093,6 +10175,7 @@
     "input_errors": 0,
     "recommendations": [],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {},
@@ -10201,6 +10284,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -10336,6 +10420,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -10483,6 +10568,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -10599,6 +10685,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -10746,6 +10833,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -10922,6 +11010,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -11042,6 +11131,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -11183,6 +11273,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -11316,6 +11407,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -11473,6 +11565,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -11603,6 +11696,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -11697,6 +11791,7 @@
     "input_errors": 0,
     "recommendations": [],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -11821,6 +11916,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -11930,6 +12026,7 @@
     "input_errors": 0,
     "recommendations": [],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -12062,6 +12159,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -12201,6 +12299,7 @@
     "input_errors": 0,
     "recommendations": [],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -12327,6 +12426,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -12451,6 +12551,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -12553,6 +12654,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -12692,6 +12794,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -12828,6 +12931,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -12977,6 +13081,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -13123,6 +13228,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -13249,6 +13355,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -13382,6 +13489,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -13512,6 +13620,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -13640,6 +13749,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -13748,6 +13858,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -13871,6 +13982,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -14008,6 +14120,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -14130,6 +14243,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -14216,6 +14330,7 @@
     "input_errors": 0,
     "recommendations": [],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {},
@@ -14340,6 +14455,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {
@@ -14479,6 +14595,7 @@
      ]
     ],
     "rule_status": [
+     "pending_validation",
      "validated"
     ],
     "rules": {

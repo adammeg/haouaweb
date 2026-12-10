@@ -1354,6 +1354,36 @@ Diagnostic différentiel : un élément établi seulement par une donnée dédui
 
 Points validés tels qu'implémentés le 10/12/2026 : la liste des 4 rappels ; les 7 implications ; les 3 questions liées.
 
+### Portage des règles du moteur TypeScript de l'application (10/12/2026) — EN ATTENTE DE SIGNATURE
+
+Quatre règles que l'application évaluait seule (moteur TypeScript de `haouaweb`), écrites ici avant le retrait de ce
+moteur (`docs/moteur-regles/02-plan-branchement-moteur-python.md` du dépôt de l'application). Statut
+`pending_validation` : inactives en mode `--strict` tant que le relecteur ne les a pas signées (`sign-rule <ID>`).
+
+| Règle | Source | Équivalent TypeScript |
+|---|---|---|
+| `OB-PLI-HCG-001` hausse de l'hCG > 63 % à 48 h | NICE NG126 1.8.7 (+ 1.8.5 pour l'intervalle) | EP-PUL-001 |
+| `OB-PLI-HCG-002` baisse de l'hCG > 50 % à 48 h | NICE NG126 1.8.8 | EP-PUL-002 |
+| `OB-PLI-HCG-003` baisse < 50 % ou hausse < 63 % : revue sous 24 h (alerte) | NICE NG126 1.8.9 | EP-PUL-003 |
+| `OB-DG-AVERE-001` diabète pendant la grossesse (à jeun ≥ 7,0 mmol/l, 2 h ≥ 11,1 mmol/l) | OMS 2013 R2 (critères OMS 2006) | OBS-DG-002 |
+
+Nouveautés du noyau : variables `pregnancy_unknown_location` (saisie du médecin), `serum_hcg` (dosages datés) et deux
+variables dérivées, `serum_hcg_change_48h_direction` (hausse / baisse / inchangée) et
+`serum_hcg_change_48h_magnitude_pct` (amplitude absolue), calculées entre les deux derniers dosages seulement s'ils sont
+espacés d'exactement 2 jours (dates sans heure ; 1.8.5 « no earlier ») ; sinon inconnues, avec la raison. Sens et
+amplitude séparés pour que les seuils s'écrivent tels qu'imprimés (« 63% », « 50% »). Unité `mg/dL` ajoutée aux bornes
+des glycémies (la source imprime mmol/l et mg/dl). Tests : 21 cas embarqués, 4 tests du calcul (`TestHcgChange`) ;
+non-régression mise à jour après relecture du diff (seuls ajouts : la nouvelle règle, indéterminée sur deux cas saisis en g/l).
+
+Questions pour le relecteur avant signature :
+1. **Plateau (0 %)** : rangé avec « une hausse de moins de 63 % » (`OB-PLI-HCG-003`, revue sous 24 h). La source ne cite pas le plateau.
+2. **Valeurs exactement à +63 % ou −50 %** : aucune règle ne conclut (inégalités strictes de la source). L'application les signalait comme anomalie à arbitrer.
+3. **Glycémies en g/l (D9)** : la source imprime mmol/l et mg/dl ; le dossier de l'application saisit en g/l, donc
+   `OB-DG-AVERE-001` reste indéterminée pour ses patientes. Option : autoriser le passage exact g/l → mg/dl (× 100,
+   changement d'échelle décimale, comme g/dl → g/l pour l'hémoglobine), ou retenir une source française imprimant le g/l.
+4. **Durée de validité** de `serum_hcg`, `pregnancy_unknown_location` et des variations : 7 jours (paramètre, non sourcé).
+5. Le 3e critère de l'OMS (glycémie au hasard ≥ 11,1 mmol/l avec symptômes) n'est pas évalué (pas de variable).
+
 ### GY-ENDO-SUSP-001 version 1.1.0 : dysurie et cystite suspectée (10/12/2026, signée)
 
 Défaut D6 de la batterie (cas V21), décision du relecteur « Exclure si cystite » : la dysurie ne compte plus parmi les signes
