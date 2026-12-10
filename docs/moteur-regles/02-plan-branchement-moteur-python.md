@@ -108,7 +108,25 @@ Spécification initiale :
 - Tests : cas synthétiques de `moteur/tests/vignettes/batterie_cas_cliniques.json` rejoués depuis des dossiers
   synthétiques ; même `assessment_sha256` à chaque rejeu.
 
-### Phase 3 : mode fantôme (1 à 2 semaines d'usage)
+### Phase 3 : mode fantôme — EN PLACE le 10/12/2026 (reste : 1 à 2 semaines d'usage réel)
+
+Réalisé : `/api/rules/evaluate` répond comme avant ; après la réponse (`after()`), si le moteur est configuré,
+`src/lib/moteur/fantome-serveur.ts` adapte le dossier, interroge le moteur Python et enregistre un relevé dans
+`rules_shadow` (identifiants de règles et résultats normalisés seulement ; aucune identité ni valeur clinique).
+Comparaison (`src/lib/moteur/fantome.ts`) sur 7 sujets communs (`PAIRES`, « même » ou « voisin ») : accord,
+désaccord (les deux concluent en sens contraire), écart de données, écart de population ; « seuil atteint, population à
+confirmer » est le même résultat des deux côtés. Sont aussi comptées les règles TS sans équivalent déclenchées, les
+alertes Python hors sujets communs et les données que l'adaptateur n'a pas pu transmettre. Console d'administration :
+section « Mode fantôme » (30 jours). Coupure : `HAWAEMD_ENGINE_SHADOW=off`. Tests : `tests/moteur-fantome.test.mjs` (5).
+
+Premier essai sur le vrai moteur (12 dossiers synthétiques) : **aucun désaccord** ; écarts de données seulement :
+anémie (trimestre non saisi côté Python, D6), HTA ≥ 140/90 (le TypeScript exige le diagnostic d'HTA gravidique),
+col à 35 mm (la règle Python dépend aussi des antécédents). À traiter en phase 4 : la PA notée en cmHg (« 16/11 ») est
+une alerte du TypeScript (anomalie de données critique) mais n'arrive pas au moteur Python (valeur non transmise) :
+les `anomalies` de l'adaptateur devront être affichées avec l'évaluation Python. Les données saisies au poste
+(instabilité, travail, HTA gravidique, localisation indéterminée) ne sont pas encore transmises au moteur Python.
+
+Spécification initiale :
 - `/api/rules/evaluate` appelle les deux moteurs ; l'affichage reste celui du TypeScript.
 - Journal des désaccords sur les 9 couples du § 3 (identifiants de règles et résultats seulement, aucune valeur
   clinique ni identité), consultable dans la console d'administration.
@@ -144,6 +162,7 @@ Spécification initiale :
 | Unités : le dossier saisit en g/dL, mmHg, g/L… | le moteur ne convertit pas : l'adaptateur transmet l'unité saisie ; les règles sans `by_unit` pour cette unité restent indéterminées et le disent |
 | Données de santé vers un second service | même hôte HDS, réseau privé, secret partagé, journaux sans valeur clinique |
 | Latence | ≈ 4 ms mesurés par évaluation ; un appel local par ouverture du tiroir |
+| Une anomalie de données (PA en cmHg) n'atteint pas le moteur Python | afficher les `anomalies` de l'adaptateur avec l'évaluation Python (phase 4) |
 | `history` et `--rules-rev` utilisent git | non nécessaires en production ; le déploiement embarque l'empreinte `ruleset_sha256` |
 | Validation des règles faite en peu de jours (318 signatures du 05 au 10/12) | relecture règle par règle des règles CRITICAL / HIGH avant la phase 4 |
 

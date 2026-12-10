@@ -1,9 +1,12 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import { withCors, optionsResponse } from "@/lib/api/cors";
 import { jsonError, requireDoctor } from "@/lib/api/require-doctor";
 import { dbError } from "@/lib/api/error-response";
 import { saveEvaluation, toRecord } from "@/lib/db/rules-repository";
 import { loadPatientForRules, parsePosteFacts, runClinicalRules, RulesInputError } from "@/lib/rules/server";
+import type { EvaluationResult } from "@/lib/rules/types";
+import { executerFantome, fantomeActif } from "@/lib/moteur/fantome-serveur";
+import { saveReleveFantome } from "@/lib/db/shadow-repository";
 
 export const dynamic = "force-dynamic";
 
@@ -17,6 +20,8 @@ export function OPTIONS(req: Request) {
  *          poste?: { haemodynamic_instability?: boolean, in_labour?: boolean, gestational_hypertension?: boolean } }
  * Le dossier est relu côté serveur (jamais pris du corps de la requête) ; seules trois données du poste, en liste
  * fermée, peuvent être ajoutées. L'évaluation est journalisée (`rules_evaluations`).
+ * Mode fantôme (si le moteur Python est configuré) : après la réponse, le même dossier est évalué par le moteur Python
+ * et les conclusions comparées (`rules_shadow`) ; rien de plus n'est affiché ni attendu.
  */
 export async function POST(req: Request) {
   const auth = await requireDoctor(req);
@@ -38,7 +43,12 @@ export async function POST(req: Request) {
   try {
     const poste = parsePosteFacts(body.poste);
     const { patient, historique } = await loadPatientForRules(doctorId, body.patientId);
-    payload = runClinicalRules({ doctorId, patient, historique, poste, mode, detail });
+    let complet: EvaluationResult | null = null;
+    payload = runClinicalRules({ doctorId, patient, historique, poste, mode, detail, observer: (full) => { complet = full; } });
+    if (complet && fantomeActif()) {
+      const ts: EvaluationResult = complet;
+      after(() => executerFantome({ patient, ts, enregistrer: saveReleveFantome }).then(() => undefined));
+    }
   } catch (e) {
     if (e instanceof RulesInputError) return withCors(jsonError(e.message, e.status), req);
     return withCors(dbError("rules.evaluate", e), req);

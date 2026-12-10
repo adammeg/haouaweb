@@ -16,7 +16,51 @@ type Report = {
   potentialConflicts: { topic: string; rules: string[] }[];
   performance: { evaluations: number; meanMs: number; maxMs: number; errors: number };
   usage30d: { evaluations: number; byRule: Record<string, Record<string, number>>; meanDurationMs: number } | null;
+  fantome30j: Fantome | null;
 };
+type Verdicts = { accord: number; desaccord: number; ecart_donnees: number; ecart_population: number };
+type Fantome = {
+  actif: boolean; releves: number; erreurs: Record<string, number>; dureeMediane: number | null;
+  paires: { id: string; ts: string[]; py: string[]; score?: string; proximite: "meme" | "voisin"; note: string }[];
+  parPaire: Record<string, Verdicts>;
+  tsSansEquivalent: Record<string, number>; pyAlertesHorsPaires: Record<string, number>; ecartsAdaptateur: Record<string, number>;
+};
+const liste = (o: Record<string, number>) => Object.entries(o).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} (${v})`).join(", ") || "aucune";
+
+/** Mode fantôme : comparaison avec le moteur Python, sans effet sur l'affichage au médecin. */
+function SectionFantome({ f }: { f: Fantome | null }) {
+  if (!f) return <p className="mt-4 text-xs">Mode fantôme : relevés indisponibles.</p>;
+  const erreurs = Object.values(f.erreurs).reduce((a, b) => a + b, 0);
+  return (
+    <div className="mt-5 rounded-xl border p-3 text-xs">
+      <h3 className="font-display text-sm font-bold">Mode fantôme : moteur clinique Python (30 jours)</h3>
+      <p className="mt-1 text-[var(--muted)]">
+        {f.actif ? "Actif" : "Inactif (moteur non configuré ou HAWAEMD_ENGINE_SHADOW=off)"} · {f.releves} relevé(s) · {erreurs} sans réponse du moteur
+        {erreurs ? ` (${liste(f.erreurs)})` : ""}{f.dureeMediane != null ? ` · ${f.dureeMediane} ms en médiane` : ""}. Rien n&apos;est affiché au médecin ;
+        un désaccord se lit sur le dossier via l&apos;évaluation journalisée.
+      </p>
+      <div className="mt-2 overflow-x-auto"><table className="w-full min-w-[640px] text-left">
+        <thead className="border-b text-[var(--muted)]"><tr><th className="p-1">Sujet</th><th>Règles TS → Python</th><th>Accord</th><th>Désaccord</th><th>Écart de données</th><th>Écart de population</th></tr></thead>
+        <tbody>{f.paires.map((p) => {
+          const v = f.parPaire[p.id] ?? { accord: 0, desaccord: 0, ecart_donnees: 0, ecart_population: 0 };
+          return (
+            <tr key={p.id} className="border-b" title={p.note}>
+              <td className="p-1"><b>{p.id}</b>{p.proximite === "voisin" ? <small className="block">sujet voisin : écart attendu</small> : null}</td>
+              <td>{p.ts.join(", ")} → {[...p.py, ...(p.score ? [p.score] : [])].join(", ")}</td>
+              <td>{v.accord}</td>
+              <td className={v.desaccord && p.proximite === "meme" ? "font-bold text-[var(--pink-deep)]" : ""}>{v.desaccord}</td>
+              <td>{v.ecart_donnees}</td>
+              <td>{v.ecart_population}</td>
+            </tr>
+          );
+        })}</tbody>
+      </table></div>
+      <p className="mt-2"><b>Règles TypeScript sans équivalent Python, déclenchées :</b> {liste(f.tsSansEquivalent)}</p>
+      <p><b>Alertes Python hors sujets communs :</b> {liste(f.pyAlertesHorsPaires)}</p>
+      <p><b>Données non transmises par l&apos;adaptateur :</b> {liste(f.ecartsAdaptateur)}</p>
+    </div>
+  );
+}
 
 /** Console de lecture du moteur de règles : aucune modification possible ici (gouvernance versionnée avec le code). */
 export function AdminRulesPanel() {
@@ -57,6 +101,7 @@ export function AdminRulesPanel() {
           <option value="">Toutes les spécialités</option>{domaines.map((d) => <option key={d} value={d}>{d}</option>)}
         </select>
       </div>
+      <SectionFantome f={data.fantome30j} />
       {data.potentialConflicts.length ? <p className="mt-3 text-xs">Sujets couverts par plusieurs organisations : {data.potentialConflicts.map((c) => `${c.topic} (${c.rules.join(", ")})`).join(" ; ")}</p> : null}
       <div className="mt-4 overflow-x-auto"><table className="w-full min-w-[760px] text-left text-xs">
         <thead className="border-b text-[var(--muted)]"><tr><th className="p-2">Règle</th><th>Spécialité</th><th>Sévérité</th><th>Statut</th><th>Tests</th><th>Références</th><th>Usage 30 j</th></tr></thead>

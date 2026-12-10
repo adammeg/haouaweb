@@ -70,6 +70,8 @@ export function runClinicalRules(input: {
   detail?: "standard" | "academic";
   suppressions?: Suppression[];
   at?: Date;
+  /** Reçoit l'évaluation complète (trace entière) avant la minimisation de la réponse : mode fantôme. */
+  observer?: (full: EvaluationResult) => void;
 }): RulesPayload {
   const registry = getRuleRegistry();
   const key = `${input.doctorId}:${input.patient.id}`;
@@ -93,6 +95,13 @@ export function runClinicalRules(input: {
     const shown: Finding[] = [...result.findings, ...result.underReview];
     const explanations = Object.fromEntries(shown.map((f) => [f.ruleId, explain(f, input.detail ?? "standard")]));
     const evidence = bundle ? Object.fromEntries(shown.map((f) => [f.ruleId, evidenceFor(f, bundle)])) : {};
+    if (input.observer) {
+      try {
+        input.observer({ ...result, trace: [...result.trace] });
+      } catch (e) {
+        console.error("[rules] observateur de l'évaluation en échec :", (e as Error).message);
+      }
+    }
     // Minimisation : la trace complète (toutes les règles) n'est renvoyée qu'en mode relecture.
     if (input.mode !== "review") result.trace = result.trace.filter((f) => f.outcome !== "not_triggered" && f.outcome !== "not_applicable");
     return { result, explanations, evidence };
