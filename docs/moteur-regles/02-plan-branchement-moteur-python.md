@@ -1,4 +1,12 @@
-# Plan : brancher le moteur clinique Python sur l'application (10/12/2026)
+# Plan : brancher le moteur clinique Python sur l'application (10/12/2026, état mis à jour le 11/12/2026)
+
+> **État au 11/12/2026.** Phases 1, 2, 4, 5 et 6 faites. Toutes les décisions D1 à D9 sont prises. Les 323 règles du
+> moteur sont signées, dont les 4 règles portées depuis le TypeScript (hCG à 48 h, diabète avéré, version 1.1.0, signées
+> le 10/12/2026). **Reste pour conclure** : (1) déployer le service Python sur l'hôte HDS (D1) et faire tourner le mode
+> fantôme 1 à 2 semaines sur des dossiers réels ; (2) expliquer chaque désaccord sur une règle CRITICAL ou HIGH ;
+> (3) retirer le moteur TypeScript (§ 4, phase 5) ; (4) sécurité de production : TLS, chiffrement du journal d'audit,
+> durée de conservation de `rules_evaluations` et `rules_shadow` ; (5) fusionner la branche. Côté relecteur : fin de la
+> relecture des 100 règles critiques et élevées, cas de validation clinique, sources manquantes (§ 5).
 
 Contexte : audit du 10/12/2026. L'application évalue 12 règles TypeScript (`src/lib/rules/`) ; le moteur Python intégré
 dans `moteur/` (318 règles signées, 79 posologies, scores, différentiel, validateur indépendant) n'est appelé par
@@ -29,11 +37,11 @@ au dossier (`requireDoctor`, lecture dans l'espace du médecin). Le navigateur n
 | D2 | Authentification Next → Python | aujourd'hui aucune (rôle fixé au démarrage, écoute sur 127.0.0.1) | **Fait (phase 1)** : jeton de service `HAWAEMD_ENGINE_TOKEN` exigé sur `/engine/*`, aucun en-tête CORS |
 | D3 | Sort des 12 règles TypeScript | supprimer d'emblée ; garder en filet de sécurité ; garder pour toujours | les garder en **mode fantôme** pendant la phase 3, puis les retirer règle par règle quand l'équivalent Python est signé |
 | D4 | Diabète gestationnel : quelle source | TS : OMS 2013 (mmol/L) ; Python : CNGOF-SFD 2010 R07 (g/L, fenêtre 24-28 SA) | **Décidé le 10/12/2026 : CNGOF-SFD 2010** (mêmes seuils que l'OMS, en g/L) ; limite : fenêtre 24-28 SA |
-| D5 | Règles en attente affichées ? | `--strict` (signées seulement) ou mode développement | `--strict` en production ; les 318 sont signées aujourd'hui |
+| D5 | Règles en attente affichées ? | `--strict` (signées seulement) ou mode développement | `--strict` en production ; les 323 règles sont signées au 11/12/2026 |
 | D6 | Trimestre de grossesse (`pregnancy_trimester`) | le moteur exige qu'il soit **saisi** (la base ne définit pas les trimestres en semaines) ; le moteur TypeScript le déduit du terme (14+0 / 28+0 SA, convention validée le 04/12/2026) | **Décidé le 10/12/2026 : déduit du terme par le moteur** (convention 14+0 / 28+0 SA), un trimestre saisi restant prioritaire ; Hb 8,9 g/dL à 19 SA → anémie modérée |
 | D7 | Durée du post-partum et de l'après-avortement | aucune donnée du dossier ; l'adaptateur retient 42 jours (`POSTPARTUM_JOURS`) | **Décidé le 10/12/2026 : 42 jours, sourcés** (OMS 2022, période postnatale, chunk `WHO-POSTNATAL-2022-DEF01`) ; après avortement : même durée, par convention |
 | D8 | Date d'une mesure saisie dans un champ de consultation (PA, poids, symptômes) | la date de mesure n'est pas recueillie ; l'adaptateur prend la date de dernière sauvegarde du dossier | **Décidé le 10/12/2026 : date de sauvegarde conservée, observation marquée `date_approximate`** (signalée par le moteur) ; à terme, dater la consultation |
-| D9 | Glycémies saisies en g/L, sources en mmol/L et mg/dL (OMS 2013 R2) | sans décision, `OB-DG-AVERE-001` reste indéterminée pour les dossiers de l'application | passage exact g/L → mg/dL (× 100) dans l'adaptateur, ou source française en g/L : au relecteur |
+| D9 | Glycémies saisies en g/L, sources en mmol/L et mg/dL (OMS 2013 R2) | conversion par l'adaptateur, ou source française en g/L | **Décidé le 10/12/2026 : pas de conversion ; source française en g/L.** `OB-DG-AVERE-001` compare la glycémie à jeun (hors HGPO) à 1,26 g/L (CNGOF-SFD 2010 R08, accord professionnel). Le critère à 2 h ≥ 11,1 mmol/L reste indéterminé en g/L, faute de source en g/L dans la base ; le diabète gestationnel à 1,53 g/L reste évalué par sa propre règle |
 
 ## 3. Écarts de couverture entre les deux moteurs (mesurés le 10/12/2026)
 
@@ -46,13 +54,20 @@ au dossier (`requireDoctor`, lecture dans l'espace du médecin). Le navigateur n
 | OBS-COL-001 col ≤ 25 mm | NICE NG25 1.2.2 | OB-MAP-PREV-001 |
 | OBS-ANE-001 / 002 anémie | OMS 2024 T2/T3 | score `who_anaemia_2024` (pas une règle : vérifier qu'il produit une alerte) |
 | OBS-DG-001 diabète gestationnel | OMS 2013 R3 | OB-DG-HGPO-001, **autre source** (CNGOF 2010) : D4 |
-| OBS-DG-002 diabète avéré | OMS 2013 R2 | **OB-DG-AVERE-001**, écrite le 10/12/2026, en attente de signature (D9) |
-| EP-PUL-001 / 002 / 003 hCG à 48 h | NICE NG126 1.8.5-1.8.9 | **OB-PLI-HCG-001 / 002 / 003**, écrites le 10/12/2026, en attente de signature (questions dans `moteur/docs/clinical_engine/VALIDATION_ET_FEUILLE_DE_ROUTE.md`) |
+| OBS-DG-002 diabète avéré | OMS 2013 R2 | **OB-DG-AVERE-001** 1.1.0, signée le 10/12/2026 (OMS 2013 R2 + CNGOF-SFD 2010 R08 en g/L, D9) |
+| EP-PUL-001 / 002 / 003 hCG à 48 h | NICE NG126 1.8.5-1.8.9 | **OB-PLI-HCG-001 / 002 / 003** 1.1.0, signées le 10/12/2026 (arbitrages dans `moteur/docs/clinical_engine/VALIDATION_ET_FEUILLE_DE_ROUTE.md`) |
 
-Écrites le 10/12/2026, à faire signer avant de retirer le TypeScript : diabète avéré, hCG à 48 h (3 règles). Reste à
-décider : une alerte d'anémie si le score ne suffit pas (D6). L'adaptateur transmet les dosages d'hCG datés et, depuis
-le poste, la grossesse de localisation indéterminée et l'instabilité hémodynamique ; le mode fantôme compare ces
-4 règles (absentes du moteur en `--strict` tant qu'elles ne sont pas signées : « écart de population »).
+Les 4 règles portées sont signées depuis le 10/12/2026 : plus d'« écart de population » attendu sur ces sujets en mode
+`--strict`. L'adaptateur transmet les dosages d'hCG datés et, depuis le poste, la grossesse de localisation indéterminée
+et l'instabilité hémodynamique.
+
+Écarts connus que le mode fantôme montrera, à ne pas prendre pour des désaccords inexpliqués :
+- **hCG aux valeurs limites** : `OB-PLI-HCG-003` déclenche la revue sous 24 h à exactement +63 % ou −50 % (« ≤ », arbitrage
+  du 10/12/2026) ; `EP-PUL-003` (TypeScript) ne déclenche rien et signale une anomalie de données. Le plateau (0 %) est
+  rangé dans la revue sous 24 h des deux côtés.
+- **Diabète avéré à 2 h** : indéterminé côté Python pour une HGPO saisie en g/L (D9) ; le TypeScript le compare en mmol/L.
+- **Anémie** : depuis D6, le score `who_anaemia_2024` conclut avec le trimestre déduit du terme ; vérifier en mode
+  fantôme qu'il produit bien une alerte là où `OBS-ANE-001` / `002` en produisaient une.
 
 Doublons Assist / moteur Python (phase 6) : IMC, MTEV (RCOG), miniPIERS, O-RADS, POSEIDON, Bologne existent des deux côtés.
 
@@ -83,11 +98,13 @@ Spécification initiale :
 
 ### Phase 2 : l'adaptateur dossier → cas — PREMIÈRE VERSION FAITE le 10/12/2026
 
-Réalisé : `src/lib/moteur/adaptateur.ts` (`casDepuisDossier`, 57 correspondances déclaratives `CORRESPONDANCES`),
-`tests/moteur-adaptateur.test.mjs` (7), matrice générée `docs/moteur-regles/03-couverture-adaptateur.md`
-(`scripts/moteur-couverture.mjs`). Couverture : 59 variables sur 636 alimentées (53 directement, 6 dérivées par le moteur, dont la
-phase) ; **26 règles sur 318 complètes, 177 partielles, 115 sans aucune donnée du dossier** (une règle partielle peut quand même conclure quand ses critères
-sont en « ou »). Essai sur le vrai moteur (mode strict, 7 dossiers synthétiques) : aucun cas refusé ; HTA sévère →
+Réalisé : `src/lib/moteur/adaptateur.ts` (`casDepuisDossier`, correspondances déclaratives `CORRESPONDANCES`),
+`tests/moteur-adaptateur.test.mjs`, matrice générée `docs/moteur-regles/03-couverture-adaptateur.md`
+(`scripts/moteur-couverture.mjs`). Couverture au 10/12/2026 : 59 variables sur 636, 26 règles complètes sur 318.
+**Couverture au 11/12/2026** (après « champs existants transmis », commit 3bc5ab8) : 97 variables sur 640 alimentées
+(89 directement, 8 par dérivation) ; **117 règles complètes sur 323 (36 %), 141 partielles, 65 sans aucune donnée du
+dossier** ; urgences : 9 sur 10 complètes. Les chiffres à jour sont toujours ceux de la matrice générée (une règle
+partielle peut quand même conclure quand ses critères sont en « ou »). Essai sur le vrai moteur (mode strict, 7 dossiers synthétiques) : aucun cas refusé ; HTA sévère →
 OB-HTA-SEV-001 critique ; 150/95 → OB-HTA-001 ; HGPO 0,95 g/L → OB-DG-HGPO-001 ; post-partum 170/105 →
 OB-HTA-SEV-PP-001 ; anémie → abstention (D6). Choix de l'adaptateur : âge transmis par une date reconstruite (la
 date de naissance ne sort pas du dossier) ; glycémie à jeun isolée ≠ HGPO à jeun (seul l'examen daté « HGPO à jeun »
@@ -99,7 +116,7 @@ obstétrique), 13 signes selon le contexte (grossesse, post-partum, hors grosses
 pour la prééclampsie sévère). Les 9 urgences du moteur et 2 alertes critiques (prééclampsie sévère, HPP) se déclenchent
 maintenant depuis le dossier (essai sur le vrai moteur, mode strict). Côté TypeScript, l'instabilité du jour alimente
 OBS-URG-001 (alerte critique affichée tout de suite). Restent hors dossier : arrêt cardiaque, dystocie des épaules,
-hystéroscopie, paludisme, SHO, agression sexuelle. Décisions D6 à D9 en attente.
+hystéroscopie, paludisme, SHO, agression sexuelle. Décisions D4 et D6 à D9 prises le 10/12/2026 (§ 2).
 
 Spécification initiale :
 - `src/lib/moteur/adaptateur.ts` : `PatientSnapshot` + consultations + examens datés → `{ reference_date, observations[] }`
@@ -244,7 +261,8 @@ Spécification initiale :
 | Latence | ≈ 4 ms mesurés par évaluation ; un appel local par ouverture du tiroir |
 | Une anomalie de données (PA en cmHg) n'atteint pas le moteur Python | afficher les `anomalies` de l'adaptateur avec l'évaluation Python (phase 4) |
 | `history` et `--rules-rev` utilisent git | non nécessaires en production ; le déploiement embarque l'empreinte `ruleset_sha256` |
-| Validation des règles faite en peu de jours (318 signatures du 05 au 10/12) | relecture règle par règle des règles CRITICAL / HIGH avant la phase 4 |
+| Validation des règles faite en peu de jours (323 signatures du 05 au 10/12) | relecture règle par règle des 100 règles CRITICAL / HIGH : 5 corrections signées le 10/12/2026 ; avis « OK » des autres fiches à confirmer par le relecteur (`moteur/docs/clinical_engine/RELECTURE_REGLES_CRITIQUES_ELEVEES.md`) |
+| Urgences sans règle faute de source dans la base | à déposer : définition chiffrée de l'HPP (RCOG GTG 52, RPC CNGOF), HTA du post-partum (NICE NG133), HELLP, rupture utérine, embolie amniotique et arrêt cardiaque, instabilité hémodynamique hors début de grossesse (RCOG GTG 56) |
 
 ## 6. Ordre recommandé
 

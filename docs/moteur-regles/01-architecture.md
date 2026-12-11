@@ -4,6 +4,11 @@
 > clinique Python (`moteur/`, `src/lib/moteur/`) dès qu'il est configuré ; ce moteur-ci ne sert que s'il n'est pas
 > configuré, s'il ne répond pas, ou avec `HAWAEMD_ENGINE_DISPLAY=off`. Voir `02-plan-branchement-moteur-python.md`
 > (phase 5). Le tiroir Hawae décrit plus bas n'existe plus : sa section s'affiche dans l'onglet Hawae du dossier.
+>
+> **Ce document décrit le moteur de secours tel qu'il a été livré le 04/12/2026** (modèle, gouvernance, sécurité,
+> tests). Ses 12 règles ont toutes un équivalent signé dans le moteur Python (tableau du § 3 du plan). Il sera retiré
+> après le mode fantôme sur des dossiers réels : conditions et liste des fichiers dans le plan, phase 5 ; état global et
+> étapes restantes dans l'encadré en tête du plan.
 
 Audit préalable : `00-audit.md`. Code : `src/lib/rules/`. Tests : `tests/rules-*.test.mjs`.
 
@@ -161,11 +166,14 @@ Fonctions : `buildFactSnapshot`, `snapshotFromInputs`, `evaluateRules`, `runRule
 
 ## 8. Interface
 
-- Tiroir Hawae du dossier : section « Règles cliniques » (évaluée en direct sur le dossier en cours, comme Assist) :
+Depuis le 10/12/2026, ces vues ne s'affichent qu'en secours (moteur Python non configuré, injoignable ou
+`HAWAEMD_ENGINE_DISPLAY=off`) ; la panne du moteur Python est toujours annoncée.
+
+- Onglet Hawae du dossier (ancien tiroir) : section « Règles cliniques (moteur de secours) » (évaluée en direct) :
   alertes de sécurité, recommandations validées, règles en revue (repliées, marquées non validées), données à vérifier,
   conflits à arbitrer, mode académique (extraits, force, niveau, seuils, limites).
 - Bande d'alertes du dossier (`ml-alerts.ts`, unifiée le 04/12/2026 à la demande du relecteur) : les alertes de tension,
-  d'hémoglobine, de glycémie et de BCF ne sont plus codées en dur ; elles viennent du moteur (`alertesDesRegles`), avec
+  d'hémoglobine, de glycémie et de BCF ne sont plus codées en dur ; en secours, elles viennent de ce moteur (`alertesDesRegles`), avec
   leur source. Alerte critique ou élevée → « danger », modérée → « avertissement », faible → « information » ; anomalies
   de données comprises (PA en cmHg signalée, plus convertie). Moteur indisponible → alerte « danger » explicite, jamais
   de silence. Les alertes sans règle équivalente (motif, Rh négatif sans RAI, MAF, FCV, PMA, allergies) sont inchangées.
@@ -209,16 +217,19 @@ sans entrée/sortie : le coût par patiente reste négligeable devant la lecture
 **Les tests vérifient le logiciel, pas la justesse clinique** : les scénarios et les sévérités n'ont pas encore été
 relus par un médecin (`revue_medicale: null`).
 
-## 12. Risques restants et feuille de route (mis à jour le 04/12/2026)
+## 12. Suite (mise à jour le 11/12/2026)
 
-| # | Risque ou manque | Proposition |
+La feuille de route de ce moteur est remplacée par celle du moteur Python : encadré en tête de
+`02-plan-branchement-moteur-python.md` et § 5 (risques). Ce qui concerne encore ce moteur-ci :
+
+| # | Point | Suite |
 |---|---|---|
-| 1 | Règles en revue affichées au médecin (marquées « non validée »), y compris leurs alertes | Décider : visibles (choix actuel) ou masquées jusqu'à activation |
-| 2 | Validations des deux lots données globalement, en une phrase chacune | Une relecture règle par règle reste souhaitable (le journal le dit) ; suspension possible à tout moment |
-| 3 | Données non recueillies (instabilité, travail, HTA gravidique, localisation de la grossesse, heure des prélèvements) | Champs structurés au dossier (évolution additive) |
-| 4 | Couverture : obstétrique et début de grossesse | Lots suivants à partir d'unités déjà dans le RAG : conduite de la GEU (NICE NG126 1.14-1.15, données à recueillir), O-RADS, POSEIDON et ESHRE OS 2025, OMS MEC 2025 (`mec-tableau.ts`), cancers (FIGO, ESGO), sein |
-| 5 | Sécurité médicamenteuse | Limitée aux sources présentes (OMS MEC 2025, ANSM valproate) : pas de base d'interactions validée |
-| 6 | Scores du cahier des charges (Bishop, Apgar, POSEIDON, O-RADS…) | Déjà dans `lib/scores` et `lib/assist` avec leur état de source ; à brancher comme faits quand leur source est vérifiée |
-| 7 | Interface (tiroir, accusé de lecture, onglet admin) non vérifiée dans un navigateur | Vérification manuelle avec une base et une session |
-| 8 | Scénarios cliniques non relus (`revue_medicale: null`) | Relecture médicale des 7 scénarios |
-| 9 | Durée de conservation de `rules_evaluations` | À fixer (RGPD/HDS) |
+| 1 | Retrait du moteur de secours | Après 1 à 2 semaines de mode fantôme sur des dossiers réels sans désaccord inexpliqué sur les règles CRITICAL / HIGH ; fichiers à supprimer listés dans le plan, phase 5 |
+| 2 | Écart connu avec le moteur Python sur l'hCG aux valeurs limites (+63 % / −50 %) | Attendu, arbitré côté Python le 10/12/2026 (« ≤ ») : ne pas aligner ce moteur, qui sera retiré |
+| 3 | Durée de conservation de `rules_evaluations` (et `rules_shadow`) | À fixer avant la production (RGPD/HDS) |
+| 4 | Scénarios du moteur de secours non relus (`revue_medicale: null`) | Sans objet après le retrait ; la relecture porte désormais sur les cas de validation du moteur Python |
+
+Points de l'ancienne liste réglés ou transférés : visibilité des règles en revue (sans objet, 12 règles actives) ;
+champs non recueillis, couverture, scores et sécurité médicamenteuse (traités dans le moteur Python et son adaptateur) ;
+affichage du moteur Python vérifié dans le navigateur (phase 6 du plan). La vue de secours, elle, n'a pas été vérifiée
+dans un navigateur.
