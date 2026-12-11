@@ -187,6 +187,20 @@ export const CORRESPONDANCES: Correspondance[] = [
       }
       return nombre(c, "efw_g", null, ["o_pfe"], "g", 50, 7000);
     } },
+  { var: "breech_presentation", champs: ["ec_presentation", "o_pres"], note: "siège = oui ; céphalique ou transverse = non ; « non précisée » = non transmis ; grossesse en cours seulement",
+    lire: (c) => {
+      if (!OBSTETRICAL(c) || naissance(c) || c.d.o_episode_cloture) return null;
+      const ec = txt(c.d.ec_presentation), op = txt(c.d.o_pres);
+      if (ec) return datee(table(c, "ec_presentation", "breech_presentation", ec, { Siège: true, Céphalique: false, Transverse: false }, ["Non précisée"]), c.saisie, "champ ec_presentation");
+      return datee(table(c, "o_pres", "breech_presentation", op, { "Siège complet": true, "Siège décomplété": true, Céphalique: false, Transverse: false }, ["Non précisée"]), c.saisie, "champ o_pres");
+    } },
+  { var: "breastfeeding", champs: ["o_postpartum.allaitement"], note: "dernier contact postnatal daté : maternel exclusif ou mixte = oui ; artificiel = non",
+    lire: (c) => {
+      const k = [...(c.d.o_postpartum ?? [])].filter((x) => txt(x.allaitement) && /^\d{4}-\d{2}-\d{2}/.test(x.date) && x.date.slice(0, 10) <= c.asOf)
+        .sort((a, b) => a.date.localeCompare(b.date)).at(-1);
+      if (!k) return null;
+      return datee(table(c, "o_postpartum.allaitement", "breastfeeding", txt(k.allaitement), { exclusif: true, mixte: true, artificiel: false }), k.date.slice(0, 10), `contact postnatal du ${k.date.slice(0, 10)}`);
+    } },
   { var: "stillbirth_current", champs: ["o_episode_cloture.issue"], lire: (c) => {
     const i = c.d.o_episode_cloture?.issue;
     return i === "mort_foetale" ? { value: true, observed_at: c.d.o_episode_cloture!.date, source: "issue de grossesse" }
@@ -377,6 +391,8 @@ export function casDepuisDossier(
   for (const [id, r] of Object.entries(d.ec_situations ?? {})) {
     const s = SITUATION_PAR_ID.get(id);
     if (!s || !r || !valeurAdmise(s, r.v) || !/^\d{4}-\d{2}-\d{2}/.test(r.le) || jourDe(r.le) > asOf) continue;
+    // Saisie au poste prioritaire pour la même variable (grossesse de localisation indéterminée) : pas de doublon.
+    if (Object.entries(POSTE_VERS_MOTEUR).some(([fait, v]) => v === id && typeof opts.poste?.[fait]?.value === "boolean")) continue;
     observations.push({ var: id, value: s.type === "booleen" ? r.v === "oui" : r.v, observed_at: jourDe(r.le), source: "situation clinique saisie au dossier" });
   }
   for (const [fait, saisie] of Object.entries(opts.poste ?? {})) {

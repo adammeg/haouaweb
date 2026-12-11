@@ -80,6 +80,8 @@ async function consumeIaResponse(
   return acc;
 }
 
+const sourceRegles = (v: string | null | undefined): "python" | "typescript" | undefined => (v === "python" || v === "typescript" ? v : undefined);
+
 function generationMeta(res: Response) {
   return {
     provider: res.headers.get("X-Hawae-AI-Provider") ?? undefined,
@@ -87,6 +89,7 @@ function generationMeta(res: Response) {
     promptVersion: res.headers.get("X-Hawae-Prompt-Version") ?? undefined,
     revision: res.headers.get("X-Hawae-Patient-Revision") ?? undefined,
     cacheVersion: res.headers.get("X-Hawae-Cache-Version") ?? undefined,
+    rulesSource: sourceRegles(res.headers.get("X-Hawae-Rules-Source")),
     learningGenerationId: res.headers.get("X-Hawae-Learning-Generation") || undefined,
   };
 }
@@ -94,20 +97,20 @@ function generationMeta(res: Response) {
 async function consumeDiagnosticResponse(res: Response): Promise<{
   reply: string;
   analysis: ClinicalAiAnalysis;
-  meta: { provider?: string; model?: string; promptVersion?: string; revision?: string; cacheVersion?: string; evidenceIds?: string[]; learningGenerationId?: string; learningCaseIds?: string[]; learningVersion?: string };
+  meta: { provider?: string; model?: string; promptVersion?: string; revision?: string; cacheVersion?: string; rulesSource?: "python" | "typescript"; evidenceIds?: string[]; learningGenerationId?: string; learningCaseIds?: string[]; learningVersion?: string };
 }> {
   const data = (await res.json().catch(() => ({}))) as {
     reply?: string;
     analysis?: ClinicalAiAnalysis;
     error?: string;
     detail?: string;
-    meta?: { provider?: string; model?: string; promptVersion?: string; revision?: string; cacheVersion?: string; evidenceIds?: string[]; learningGenerationId?: string; learningCaseIds?: string[]; learningVersion?: string };
+    meta?: { provider?: string; model?: string; promptVersion?: string; revision?: string; cacheVersion?: string; rulesSource?: string; evidenceIds?: string[]; learningGenerationId?: string; learningCaseIds?: string[]; learningVersion?: string };
   };
   if (!res.ok) {
     throw new Error([data.error, data.detail].filter(Boolean).join(" — ") || res.statusText);
   }
   if (!data.reply || !data.analysis) throw new Error("Analyse clinique structurée absente.");
-  return { reply: data.reply, analysis: data.analysis, meta: data.meta ?? {} };
+  return { reply: data.reply, analysis: data.analysis, meta: { ...(data.meta ?? {}), rulesSource: sourceRegles(data.meta?.rulesSource) } };
 }
 
 function appendIaToDraft(
@@ -377,10 +380,14 @@ export function HawaeUnifiedPanel({
     }
     if (structuredAnalysis) return { analysis: structuredAnalysis, meta: analysisMeta ?? {} };
     if (diagLoading) return null;
-    // Réaffichage sans appel : dernière analyse générée sur cette même version du dossier.
-    const recente = historiqueDiag.find((e) => e.contextKeyAtGeneration === dataKey);
+    // Réaffichage sans appel : dernière analyse générée sur cette même version du dossier ET avec le même moteur de règles
+    // (une analyse faite avec le moteur TypeScript n'est pas réaffichée quand le moteur Python est actif, et inversement ;
+    // tant que l'évaluation du moteur n'est pas connue, rien n'est réaffiché).
+    const sourceActive = moteurClinique.statut === "ok" ? "python"
+      : moteurClinique.statut === "inactif" || moteurClinique.statut === "indisponible" ? "typescript" : null;
+    const recente = sourceActive ? historiqueDiag.find((e) => e.contextKeyAtGeneration === dataKey && e.rulesSource === sourceActive) : undefined;
     return recente ? lireAnalyse(recente) : null;
-  }, [histoId, historiqueDiag, structuredAnalysis, analysisMeta, diagLoading, dataKey]);
+  }, [histoId, historiqueDiag, structuredAnalysis, analysisMeta, diagLoading, dataKey, moteurClinique.statut]);
   const analyseRestauree = !histoId && !structuredAnalysis && !!analyseAffichee;
 
   /* Modèle de présentation unique : les deux modes le lisent ; changer de mode ne le recalcule pas. */

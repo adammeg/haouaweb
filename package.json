@@ -13,7 +13,8 @@
     "start": "next start",
     "lint": "next lint",
     "import:medicaments": "node scripts/import-medicaments.mjs",
-    "moteur": "node scripts/moteur-serve.mjs"
+    "moteur": "node scripts/moteur-serve.mjs",
+    "moteur:verifier": "node scripts/moteur-verifier.mjs"
   },
   "dependencies": {
     "html2pdf.js": "^0.14.0",

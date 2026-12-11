@@ -1,0 +1,28 @@
+# Moteur clinique Python de HawaeMD (décision D1 : même serveur que Next.js, écoute 127.0.0.1 seulement).
+# Installation : voir docs/moteur-regles/04-deploiement.md. Adapter les chemins (/opt/haouaweb) et l'utilisateur.
+[Unit]
+Description=HawaeMD - moteur clinique Python (mode strict)
+After=network.target
+
+[Service]
+Type=simple
+User=hawae
+Group=hawae
+WorkingDirectory=/opt/haouaweb
+# Secrets (HAWAEMD_ENGINE_TOKEN, HAWAEMD_AUDIT_KEY) dans un fichier lisible par l'utilisateur du service seulement (chmod 600).
+EnvironmentFile=/etc/hawaemd/moteur.env
+Environment=PYTHON=/usr/bin/python3
+# Règles signées seulement ; journal d'audit sur un volume sauvegardé.
+ExecStart=/usr/bin/node scripts/moteur-serve.mjs --strict --audit /var/lib/hawaemd/engine_audit.jsonl
+Restart=always
+RestartSec=5
+# Démarrage d'environ 36 s (chargement de la base et contrôles d'ancrage) : l'application affiche « moteur indisponible » entre-temps.
+TimeoutStartSec=120
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/hawaemd
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

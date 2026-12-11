@@ -31,8 +31,14 @@ export function SituationsCliniquesCard({ draft, patchDraft }: { draft: PatientS
         situation est retenue ou écartée par le médecin ; une case vide reste « non évaluée ». Ces réponses alimentent le moteur clinique, qui
         les retient pendant une durée limitée propre à chacune.
       </p>
-      <div className="dossier-form-grid triple">
-        {situations.map((s) => {
+      {(["actuelle", "terrain"] as const).map((groupe) => {
+        const liste = situations.filter((s) => (s.groupe ?? "actuelle") === groupe);
+        if (!liste.length) return null;
+        return (
+          <div key={groupe}>
+            <h4 className="acc-titre">{groupe === "actuelle" ? "Situation actuelle" : "Antécédents et terrain"}</h4>
+            <div className="dossier-form-grid triple">
+        {liste.map((s) => {
           const r = saisies[s.id];
           const valide = r ? situationValide(s, r.le, aujourdhui) : false;
           return (
@@ -46,7 +52,7 @@ export function SituationsCliniquesCard({ draft, patchDraft }: { draft: PatientS
               {r ? (
                 <small className="muted">
                   {valide
-                    ? `Saisi le ${date(r.le)} (retenu ${s.validiteJours} j par le moteur)`
+                    ? `Saisi le ${date(r.le)}${s.validiteJours == null ? "" : ` (retenu ${s.validiteJours} j par le moteur)`}`
                     : `À réévaluer : « ${s.options?.find((o) => o.value === r.v)?.label ?? r.v} » saisi le ${date(r.le)}, il y a ${ageJours(r.le, aujourdhui)} j`}{" "}
                   <button type="button" className="pb-btn" onClick={() => patchDraft(saisirSituation(draft, s.id, null))}>
                     Effacer
@@ -57,7 +63,10 @@ export function SituationsCliniquesCard({ draft, patchDraft }: { draft: PatientS
             </Field>
           );
         })}
-      </div>
+            </div>
+          </div>
+        );
+      })}
     </AnaCard>
   );
 }

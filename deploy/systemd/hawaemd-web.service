@@ -1,0 +1,20 @@
+# Application Next.js de HawaeMD (même serveur que le moteur clinique). Adapter les chemins et l'utilisateur.
+[Unit]
+Description=HawaeMD - application Next.js
+After=network.target hawaemd-moteur.service
+Wants=hawaemd-moteur.service
+
+[Service]
+Type=simple
+User=hawae
+Group=hawae
+WorkingDirectory=/opt/haouaweb
+EnvironmentFile=/etc/hawaemd/web.env
+Environment=NODE_ENV=production PORT=3000
+ExecStart=/usr/bin/npm run start
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

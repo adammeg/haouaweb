@@ -143,3 +143,15 @@ test("fields already in the dossier are sent: perineum, instrumental birth, deli
   assert.equal(obs(r, "abnormal_vaginal_discharge").value, true);
   assert.equal(obs(r, "unexplained_infertility").value, true);
 });
+
+test("breech presentation and breastfeeding come from the existing fields", () => {
+  let r = casDepuisDossier(obst({ ec_presentation: "Siège" }), ASOF);
+  assert.equal(obs(r, "breech_presentation").value, true);
+  r = casDepuisDossier(obst({ o_pres: "Céphalique" }), ASOF);
+  assert.equal(obs(r, "breech_presentation").value, false);
+  r = casDepuisDossier(obst({ ec_presentation: "Non précisée" }), ASOF);
+  assert.equal(obs(r, "breech_presentation"), undefined);
+  const pp = [{ id: "c1", date: "2026-12-01", allaitement: "artificiel" }, { id: "c2", date: "2026-12-08", allaitement: "mixte" }];
+  r = casDepuisDossier(obst({ o_postpartum: pp }), ASOF);
+  assert.deepEqual([obs(r, "breastfeeding").value, obs(r, "breastfeeding").observed_at], [true, "2026-12-08"]);
+});

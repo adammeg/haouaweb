@@ -70,7 +70,7 @@ export async function buildAuthorizedAiContext(input: {
   patientId: string;
   question?: string;
   expectedRevision?: string;
-}): Promise<{ patient: PatientSnapshot; context: string; evidence: RagHit[]; revision: string }> {
+}): Promise<{ patient: PatientSnapshot; context: string; evidence: RagHit[]; revision: string; rulesSource: "python" | "typescript" }> {
   const patient = await loadAuthorizedAiPatient(input.doctorId, input.patientId);
 
   const revision = await clinicalRevision(patient);
@@ -81,8 +81,10 @@ export async function buildAuthorizedAiContext(input: {
   // panne, règles du moteur TypeScript, avec la panne signalée au modèle.
   let blocRegles: string | undefined;
   let scoresAssistCouverts: string[] = [];
+  let rulesSource: "python" | "typescript" = "typescript";
   if (affichageActif()) {
     const r = await evaluerPourAffichage(patient);
+    if (r.ok) rulesSource = "python";
     if (r.ok) scoresAssistCouverts = r.vue.scores.flatMap((s) => (s.doublonAssist ? [s.doublonAssist] : []));
     blocRegles = r.ok ? blocContexteMoteur(r.vue, r.anomalies)
       : `${buildRulesContextBlock(patient)}\nMoteur clinique indisponible (${r.erreur}) : règles ci-dessus issues du moteur de secours.`;
@@ -94,5 +96,6 @@ export async function buildAuthorizedAiContext(input: {
     context: clinicalContext,
     evidence,
     revision,
+    rulesSource,
   };
 }

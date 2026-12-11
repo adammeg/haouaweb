@@ -41,6 +41,7 @@ export async function POST(req: Request) {
   try {
     let context = "";
     let revision: string | undefined;
+    let rulesSource: "python" | "typescript" | undefined;
     let patient: PatientSnapshot | undefined;
     let evidence: RagHit[];
     if (body.patientId) {
@@ -49,6 +50,7 @@ export async function POST(req: Request) {
       revision = authorized.revision;
       evidence = authorized.evidence;
       patient = authorized.patient;
+      rulesSource = authorized.rulesSource;
     } else evidence = retrieveRagEvidence(body.question, body.mode === "chat" ? body.history.filter((turn) => turn.role === "user").map((turn) => turn.content).join(" ").slice(-1500) : "");
 
     let learningPlan: LearningPlan | null = null;
@@ -63,7 +65,7 @@ export async function POST(req: Request) {
       ...(body.conversation && patient && revision ? patientConversationHistory(patient, revision) : body.history),
       { role: "user" as const, content: (diagnostic ? buildDiagnosticUserContent(context, evidenceBlock) : buildQuestionUserContent(context, body.question, evidenceBlock)) + "\n" + reviewedCasesBlock(learningPlan?.examples ?? []) },
     ];
-    const meta = { provider: provider.label, model: provider.model, promptVersion: PROMPT_VERSION, knowledgeVersion: KNOWLEDGE_VERSION, engineVersion: ASSIST_VERSION, cacheVersion: AI_CACHE_VERSION, patientId: body.patientId, revision, evidenceIds: evidence.map((hit) => hit.chunk.id), learningVersion: LEARNING_VERSION, learningGenerationId: undefined as string | undefined, learningCaseIds: learningPlan?.examples.map((example) => example.id) ?? [] };
+    const meta = { provider: provider.label, model: provider.model, promptVersion: PROMPT_VERSION, knowledgeVersion: KNOWLEDGE_VERSION, engineVersion: ASSIST_VERSION, cacheVersion: AI_CACHE_VERSION, rulesSource, patientId: body.patientId, revision, evidenceIds: evidence.map((hit) => hit.chunk.id), learningVersion: LEARNING_VERSION, learningGenerationId: undefined as string | undefined, learningCaseIds: learningPlan?.examples.map((example) => example.id) ?? [] };
     const saveLearning = async (reply: string): Promise<boolean> => {
       if (!learningPlan || !patient || !revision || body.mode === "chat") return false;
       try { return await captureLearningGeneration(learningPlan, { ...meta, patient, revision, mode: body.mode, question: body.question, reply }); }
@@ -87,7 +89,7 @@ export async function POST(req: Request) {
         "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store", "X-Accel-Buffering": "no",
         "X-Hawae-AI-Provider": provider.label, "X-Hawae-AI-Model": provider.model,
         "X-Hawae-Prompt-Version": PROMPT_VERSION, "X-Hawae-Knowledge-Version": KNOWLEDGE_VERSION,
-        "X-Hawae-Patient-Revision": revision ?? "", "X-Hawae-Cache-Version": AI_CACHE_VERSION,
+        "X-Hawae-Patient-Revision": revision ?? "", "X-Hawae-Cache-Version": AI_CACHE_VERSION, "X-Hawae-Rules-Source": rulesSource ?? "",
         "X-Hawae-Engine-Version": ASSIST_VERSION, "X-Hawae-Evidence-Ids": JSON.stringify(meta.evidenceIds),
         "X-Hawae-Learning-Generation": learningPlan?.id ?? "",
       } });

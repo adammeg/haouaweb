@@ -65,6 +65,8 @@ export interface HawaeIaExchange {
   promptVersion?: string;
   revision?: string;
   cacheVersion?: string;
+  /** Moteur de règles du contexte de la génération (« python » ou « typescript ») : une réponse n'est réaffichée que si le même moteur est actif. */
+  rulesSource?: "python" | "typescript";
   knowledgeVersion?: string;
   engineVersion?: string;
   evidenceIds?: string[];

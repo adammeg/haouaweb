@@ -22,8 +22,10 @@ export type SituationClinique = {
   type: "booleen" | "choix";
   options?: OptionSituation[];
   contextes: ContexteUrgence[];
-  /** Durée de validité de la variable dans le moteur (jours), pour l'affichage « à réévaluer ». */
-  validiteJours: number;
+  /** « actuelle » : situation du moment ; « terrain » : antécédent ou terrain durable. Absent : « actuelle ». */
+  groupe?: "actuelle" | "terrain";
+  /** Durée de validité de la variable dans le moteur (jours), pour l'affichage « à réévaluer » ; null : sans limite. */
+  validiteJours: number | null;
   /** Règle(s) du moteur alimentées (information du médecin). */
   regles: string[];
 };
@@ -64,6 +66,75 @@ export const SITUATIONS_CLINIQUES: SituationClinique[] = [
   { id: "igh_suspected", libelle: "Infection génitale haute suspectée", type: "booleen", contextes: ["hors_grossesse"], validiteJours: 30, regles: ["GY-IGH-BILAN-001", "GY-IGH-COMPL-001", "GY-IGH-GRAV-001", "GY-IGH-DIU-001"] },
   { id: "anogenital_ulcer", libelle: "Ulcération anogénitale confirmée à l'examen", type: "booleen", contextes: ["hors_grossesse", "grossesse"], validiteJours: 7, regles: ["GY-IST-ULC-001", "GY-IST-ULC-TTT-001"] },
   { id: "sexual_assault", libelle: "Agression sexuelle", type: "booleen", contextes: ["hors_grossesse", "grossesse", "post_partum"], validiteJours: 30, regles: ["GY-AGRSEX-001"] },
+  // ── Lot 2 (11/12/2026), généré depuis le dictionnaire du moteur ──
+  { id: "pregnancy_unknown_location", libelle: "Grossesse de localisation indéterminée (diagnostic posé par le médecin)", type: "booleen", groupe: "actuelle", contextes: ["grossesse"], validiteJours: 7,
+    regles: ["OB-PLI-HCG-001", "OB-PLI-HCG-002", "OB-PLI-HCG-003"] },
+  { id: "rh_sensitising_event", libelle: "Situation à risque d'allo-immunisation anti-D", type: "choix", groupe: "actuelle", contextes: ["grossesse"], validiteJours: 3, options: [{ value: "metrorragies", label: "Métrorragies (dont hémorragie anténatale)" }, { value: "fausse_couche_ivg_grossesse_arretee", label: "Fausse couche, IVG ou grossesse arrêtée" }, { value: "grossesse_extra_uterine", label: "Grossesse extra-utérine" }],
+    regles: ["OB-RH-12SA-001", "OB-RH-SAIGN-20-001", "OB-RH-SAIGN-T2-001", "OB-RH-T1-001"] },
+  { id: "pyelonephritis_suspected", libelle: "Pyélonéphrite suspectée (appréciation du médecin)", type: "booleen", groupe: "actuelle", contextes: ["grossesse", "hors_grossesse"], validiteJours: 3,
+    regles: ["OB-IU-COLO-001", "OB-IU-CYST-001", "OB-IU-PNA-001"] },
+  { id: "twin_single_fetal_death", libelle: "Grossesse gémellaire : mort fœtale d'un jumeau, l'autre vivant", type: "booleen", groupe: "actuelle", contextes: ["grossesse"], validiteJours: 7,
+    regles: ["OB-MFIU-GEM-001"] },
+  { id: "fetal_syphilis_us_signs", libelle: "Signes échographiques de syphilis fœtale ou placentaire", type: "booleen", groupe: "actuelle", contextes: ["grossesse"], validiteJours: 14,
+    regles: ["OB-SYPH-ECHO-001"] },
+  { id: "labour_analgesia_requested", libelle: "Analgésie demandée pendant le travail", type: "choix", groupe: "actuelle", contextes: ["grossesse"], validiteJours: 1, options: [{ value: "peridurale", label: "Péridurale" }, { value: "remifentanil_pca", label: "Rémifentanil (PCA)" }, { value: "opioide_im_iv", label: "Opioïde IM ou IV" }, { value: "non_medicamenteuse", label: "Non médicamenteuse" }],
+    regles: ["OB-ANALG-001"] },
+  { id: "malaria_pregnancy", libelle: "Paludisme pendant la grossesse", type: "choix", groupe: "actuelle", contextes: ["grossesse"], validiteJours: 14, options: [{ value: "falciparum_non_complique", label: "P. falciparum non compliqué" }, { value: "grave", label: "Grave" }, { value: "vivax_ovale", label: "P. vivax ou ovale" }],
+    regles: ["OB-PALU-001"] },
+  { id: "perinatal_mh_emergency", libelle: "Urgence psychiatrique périnatale", type: "choix", groupe: "actuelle", contextes: ["grossesse", "post_partum"], validiteJours: 2, options: [{ value: "psychose_post_partum", label: "Psychose du post-partum évoquée" }, { value: "risque_suicidaire", label: "Risque suicidaire ou d'auto-agression" }],
+    regles: ["OB-PSY-URGENCE-001"] },
+  { id: "thyroid_status", libelle: "Bilan thyroïdien interprété par le médecin (ATA)", type: "choix", groupe: "actuelle", contextes: ["grossesse", "hors_grossesse"], validiteJours: 28, options: [{ value: "euthyroidie", label: "Euthyroïdie" }, { value: "hypothyroidie_franche", label: "Hypothyroïdie franche" }, { value: "hypothyroidie_infraclinique", label: "Hypothyroïdie infraclinique" }, { value: "hypothyroxinemie_isolee", label: "Hypothyroxinémie isolée" }, { value: "hyperthyroidie_franche", label: "Hyperthyroïdie franche" }, { value: "hyperthyroidie_infraclinique", label: "Hyperthyroïdie infraclinique" }],
+    regles: ["OB-THY-AC-001", "OB-THY-HYPER-001", "OB-THY-HYPO-001"] },
+  { id: "levothyroxine_treatment", libelle: "Traitement par lévothyroxine en cours", type: "booleen", groupe: "actuelle", contextes: ["grossesse", "post_partum", "hors_grossesse"], validiteJours: 30,
+    regles: ["OB-THY-HYPO-001", "OB-THY-LT4-SUIVI-001"] },
+  { id: "endometriosis_suspected", libelle: "Endométriose suspectée (appréciation du médecin)", type: "booleen", groupe: "actuelle", contextes: ["hors_grossesse"], validiteJours: 365,
+    regles: ["GY-ENDO-BILAN-001", "GY-ENDO-HYST-001", "GY-ENDO-LAP-001", "GY-ENDO-TTT-001", "GY-ENDO-TTT-L2-001"] },
+  { id: "endometriosis_surgery_planned", libelle: "Chirurgie de l'endométriose envisagée", type: "booleen", groupe: "actuelle", contextes: ["hors_grossesse"], validiteJours: 90,
+    regles: ["GY-ENDO-ADO-L2-001", "GY-ENDO-CHIR-001"] },
+  { id: "heavy_menstrual_bleeding", libelle: "Règles abondantes (ménorragies) ayant un retentissement pour la femme", type: "booleen", groupe: "actuelle", contextes: ["hors_grossesse"], validiteJours: 90,
+    regles: ["GY-SUA-BILAN-001", "GY-SUA-TTT-001", "GY-SUA-UPA-001", "GY-VWD-HMB-001"] },
+  { id: "igh_clinically_probable", libelle: "Diagnostic clinique d'infection génitale haute probable (appréciation du médecin)", type: "booleen", groupe: "actuelle", contextes: ["hors_grossesse"], validiteJours: 30,
+    regles: ["GY-IGH-ATB-001", "GY-IGH-DIU-001", "GY-IGH-GRAV-001"] },
+  { id: "breast_screening_context", libelle: "Consultation de prévention ou de dépistage du cancer du sein", type: "booleen", groupe: "actuelle", contextes: ["hors_grossesse"], validiteJours: null,
+    regles: ["SE-BRCA-NEG-001", "SE-DENS-001", "SE-DEP-DO-001", "SE-DEP-EXCLIN-001", "SE-FAM-INF3-001", "SE-HR-ATCDK-001", "SE-HR-ATYP-001", "SE-HR-FAM-001", "SE-HR-IRRAD-001", "SE-THM-001"] },
+  { id: "urinary_incontinence", libelle: "Incontinence urinaire", type: "booleen", groupe: "actuelle", contextes: ["hors_grossesse", "post_partum"], validiteJours: 90,
+    regles: ["GY-IU-BILAN-001", "GY-IU-TTT-001"] },
+  { id: "fertility_concern", libelle: "Consultation pour difficulté à concevoir", type: "booleen", groupe: "actuelle", contextes: ["hors_grossesse"], validiteJours: 90,
+    regles: ["PM-INF-FEMME-001", "PM-INF-ORIENT-001"] },
+  { id: "adolescent_reproductive_visit", libelle: "Consultation de santé reproductive d'une adolescente", type: "booleen", groupe: "actuelle", contextes: ["hors_grossesse"], validiteJours: 30,
+    regles: ["GY-ADO-001"] },
+  { id: "aya_ovarian_mass_suspicious", libelle: "Masse ovarienne suspecte chez une adolescente ou une jeune adulte", type: "booleen", groupe: "actuelle", contextes: ["hors_grossesse"], validiteJours: 60,
+    regles: ["ON-AJA-001"] },
+  { id: "cervical_cancer_figo_stage", libelle: "Cancer du col : stade FIGO 2018", type: "choix", groupe: "actuelle", contextes: ["hors_grossesse"], validiteJours: 90, options: [{ value: "IA1", label: "IA1" }, { value: "IA2", label: "IA2" }, { value: "IB1", label: "IB1" }, { value: "IB2", label: "IB2" }, { value: "IB3", label: "IB3" }, { value: "IIA1", label: "IIA1" }, { value: "IIA2", label: "IIA2" }, { value: "IIB", label: "IIB" }, { value: "IIIA", label: "IIIA" }, { value: "IIIB", label: "IIIB" }, { value: "IIIC1", label: "IIIC1" }, { value: "IIIC2", label: "IIIC2" }, { value: "IVA", label: "IVA" }, { value: "IVB", label: "IVB" }],
+    regles: ["ON-COL-001", "ON-COL-FERT-001"] },
+  { id: "reflex_cytology_result", libelle: "Cytologie réflexe après test HPV positif", type: "choix", groupe: "actuelle", contextes: ["hors_grossesse"], validiteJours: 365, options: [{ value: "négative", label: "Négative" }, { value: "ASC-US ou anomalie plus sévère", label: "ASC-US ou anomalie plus sévère" }],
+    regles: ["ON-CCU-COLPO-001", "ON-CCU-TRIAGE-001"] },
+  { id: "surgical_antibioprophylaxis_planned", libelle: "Antibioprophylaxie chirurgicale prévue", type: "booleen", groupe: "actuelle", contextes: ["hors_grossesse", "grossesse", "post_partum"], validiteJours: 1,
+    regles: ["GY-ABP-001"] },
+  { id: "mar_viral_infection", libelle: "Infection virale chez un partenaire avant AMP", type: "choix", groupe: "actuelle", contextes: ["hors_grossesse"], validiteJours: 365, options: [{ value: "vhb", label: "VHB" }, { value: "vhc", label: "VHC" }, { value: "vih", label: "VIH" }, { value: "hpv", label: "HPV" }, { value: "htlv", label: "HTLV" }],
+    regles: ["PM-VIRAL-001"] },
+  { id: "rhd_sensitised", libelle: "Allo-immunisation anti-D (RH1) connue", type: "booleen", groupe: "terrain", contextes: ["grossesse"], validiteJours: null,
+    regles: ["OB-RH-12SA-001", "OB-RH-ALLO-001", "OB-RH-SAIGN-20-001", "OB-RH-SAIGN-T2-001", "OB-RH-SURV-001"] },
+  { id: "mechanical_heart_valve", libelle: "Valve cardiaque mécanique", type: "booleen", groupe: "terrain", contextes: ["grossesse", "hors_grossesse"], validiteJours: null,
+    regles: ["OB-CARDIO-VALVE-001"] },
+  { id: "aortopathy", libelle: "Aortopathie (dilatation, maladie héréditaire de l'aorte, antécédent de dissection)", type: "booleen", groupe: "terrain", contextes: ["grossesse", "hors_grossesse"], validiteJours: null,
+    regles: ["OB-CARDIO-AORTE-001"] },
+  { id: "icp_history", libelle: "Antécédent de cholestase intrahépatique gravidique", type: "booleen", groupe: "terrain", contextes: ["grossesse"], validiteJours: null,
+    regles: ["OB-PIG-ATCD-001", "OB-PIG-PP-001"] },
+  { id: "vzv_immunity", libelle: "Immunité contre la varicelle", type: "choix", groupe: "terrain", contextes: ["grossesse", "hors_grossesse"], validiteJours: null, options: [{ value: "immune", label: "Immune" }, { value: "non_immune", label: "Non immune" }, { value: "incertain", label: "Incertaine" }],
+    regles: ["OB-VZV-EXPO-001", "OB-VZV-IMMUNITE-001"] },
+  { id: "von_willebrand_disease", libelle: "Maladie de Willebrand ou taux bas de facteur Willebrand", type: "booleen", groupe: "terrain", contextes: ["grossesse", "post_partum", "hors_grossesse"], validiteJours: null,
+    regles: ["GY-VWD-HMB-001", "OB-VWD-001"] },
+  { id: "opioid_use_disorder", libelle: "Trouble de l'usage des opioïdes", type: "booleen", groupe: "terrain", contextes: ["grossesse", "post_partum"], validiteJours: null,
+    regles: ["OB-OPIOID-001"] },
+  { id: "pcos_diagnosed", libelle: "SOPK diagnostiqué (diagnostic posé par le médecin)", type: "booleen", groupe: "terrain", contextes: ["hors_grossesse"], validiteJours: null,
+    regles: ["GY-SOPK-BILAN-001", "GY-SOPK-TTT-001"] },
+  { id: "prolactinoma", libelle: "Prolactinome", type: "choix", groupe: "terrain", contextes: ["hors_grossesse", "grossesse"], validiteJours: null, options: [{ value: "micro", label: "Microadénome" }, { value: "macro", label: "Macroadénome" }],
+    regles: ["GY-PRL-ADENOME-001", "GY-PRL-GROSSESSE-001"] },
+  { id: "recurrent_cystitis_history", libelle: "Antécédent de cystite récidivante", type: "booleen", groupe: "terrain", contextes: ["hors_grossesse", "grossesse"], validiteJours: null,
+    regles: ["GY-CYST-REC-001", "GY-SGUM-URO-001", "OB-IU-DEP-001"] },
+  { id: "syphilis_previously_adequately_treated", libelle: "Syphilis antérieure traitée de façon adéquate (documentée, titres en baisse)", type: "booleen", groupe: "terrain", contextes: ["grossesse", "hors_grossesse"], validiteJours: null,
+    regles: ["OB-SYPH-SUIVI-001", "OB-SYPH-TTT-001"] },
 ];
 
 export const SITUATION_PAR_ID = new Map(SITUATIONS_CLINIQUES.map((s) => [s.id, s]));
@@ -98,5 +169,5 @@ export function ageJours(le: string, asOf: string): number {
 /** Réponse encore dans la durée de validité du moteur à la date donnée. */
 export function situationValide(s: SituationClinique, le: string, asOf: string): boolean {
   const a = ageJours(le, asOf);
-  return a >= 0 && a <= s.validiteJours;
+  return a >= 0 && (s.validiteJours == null || a <= s.validiteJours);
 }

@@ -147,6 +147,16 @@ valeurs, durée, règles alimentées) par `tests/situations-cliniques.test.mjs`.
 dossier synthétique évalué par le vrai moteur en mode strict (RPM avant terme → OB-DECL-RPM-PRET-001, OB-RPM-ATB-001,
 OB-RPM-INF-001) ; pas d'essai dans le navigateur (MongoDB absent du poste).
 
+Lot 2 (11/12/2026) : 34 situations de plus dans la carte, générées depuis le dictionnaire du moteur, réparties en
+« Situation actuelle » et « Antécédents et terrain » (sans limite de durée : valve mécanique, aortopathie, allo-immunisation
+anti-D, SOPK, prolactinome, Willebrand…) ; présentation du siège (examen clinique ou consultation) et allaitement (dernier
+contact postnatal) lus dans les champs existants. Couverture : 117 règles sur 323 entièrement alimentées par le dossier, alertes 17 sur 39. La grossesse de
+localisation indéterminée saisie au poste reste prioritaire sur la carte.
+
+Mise en production : guide `docs/moteur-regles/04-deploiement.md`, services `deploy/systemd/`, vérification
+`npm run moteur:verifier` (essayée le 11/12/2026 sur un moteur strict local : 323 règles, aucune refusée, mauvais jeton
+refusé, urgence d'HTA sévère produite ; code de sortie 1 si le moteur est absent).
+
 ### Phase 3 : mode fantôme — EN PLACE le 10/12/2026 (reste : 1 à 2 semaines d'usage réel)
 
 Réalisé : `/api/rules/evaluate` répond comme avant ; après la réponse (`after()`), si le moteur est configuré,
@@ -192,8 +202,10 @@ Deux constats faits pendant cette phase :
   n'appelle. Corrigé : le dossier envoie `{ patientId, fantome: true }` une fois par version enregistrée de chaque
   dossier ouvert (vérifié : un relevé à l'ouverture).
 
-Limite connue : les réponses du chat déjà en cache, calculées avant l'activation de l'affichage, restent servies tant
-que le dossier ne change pas (la clé de cache est partagée avec le navigateur et ne dépend pas de l'interrupteur).
+Limite corrigée le 11/12/2026 : une analyse du chat n'est réaffichée sans nouvel appel que si elle a été produite avec le
+même moteur de règles que celui actif (`rulesSource` « python » ou « typescript », renvoyé par `/api/ia` dans l'en-tête
+`X-Hawae-Rules-Source` et gardé dans l'historique) ; les analyses antérieures, sans cette information, ne sont plus
+réaffichées automatiquement.
 
 Spécification initiale :
 - Tiroir Hawae : section « Moteur clinique » (urgences, alertes, recommandations avec citations et posologies citées,
