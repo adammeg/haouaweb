@@ -1442,3 +1442,15 @@ Dossier : `RELECTURE_REGLES_CRITIQUES_ELEVEES.md` (généré par `scripts/relect
 
 Lacune relevée, non corrigée faute de source : instabilité hémodynamique hors début de grossesse sans hémorragie déclarée
 (source à déposer, par exemple RCOG GTG 56, collapse maternel).
+
+### Relecture des règles critiques et élevées validée ; alerte d'anémie (11/12/2026)
+
+- **Relecture** : les 100 règles critiques et élevées du dossier `RELECTURE_REGLES_CRITIQUES_ELEVEES.md` sont validées par
+  le relecteur (« je valide »), telles que signées ; les corrections issues de la relecture avaient été signées le 10/12/2026.
+- **Alerte d'anémie** (décision du relecteur : « il faut avoir une alerte ») : quand le score `who_anaemia_2024` établit une
+  anémie (toute la fourchette d'hémoglobine ajustée sous le seuil OMS 2024 de la population), le moteur émet une alerte
+  `who_anaemia_2024` : gravité élevée si anémie sévère, modérée si modérée ou de sévérité incertaine (tabac non renseigné),
+  faible si légère ; aucune alerte si la fourchette est à cheval sur le seuil (anémie seulement possible : le tabagisme est
+  demandé). Message sans conduite ni dose (« recherche de la cause et conduite : décision du médecin »), citations des
+  tableaux OMS 2024. Code hors du score signé (`engine.py`, `_anaemia_alert`) : la signature du score reste valable.
+  Tests : `TestAnaemiaAlert`.

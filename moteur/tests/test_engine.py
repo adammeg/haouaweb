@@ -2789,6 +2789,39 @@ class TestTrimesterFromGa(unittest.TestCase):
         self.assertEqual(s["validation_status"], "validated")
 
 
+class TestAnaemiaAlert(unittest.TestCase):
+    """Décision du relecteur (11/12/2026) : une anémie établie par le score OMS 2024 produit une alerte."""
+    def run_(self, hb, unit="g/L", **extra):
+        obs = [{"var": "haemoglobin", "value": hb, "unit": unit, "observed_at": "2026-12-10"}]
+        obs += [{"var": k, "value": v, "observed_at": "2026-12-10"} for k, v in extra.items()]
+        out = engine().assess({"reference_date": "2026-12-10", "observations": obs})
+        score = next(x for x in out["scores"] if x["score_id"] == "who_anaemia_2024")
+        return score, [a for a in out["alerts"] if a["rule_id"] == "who_anaemia_2024"]
+
+    def test_alert_by_severity(self):
+        s, a = self.run_(8.9, "g/dL", pregnant=True, ga_days="19+0", smoker=False)
+        self.assertEqual((s["classification"], a[0]["severity"]), ("anémie modérée", "moderate"))
+        self.assertIn("grossesse, 2e trimestre", a[0]["message"])
+        self.assertEqual([q["ref"] if "ref" in q else q.get("id") for q in a[0]["quotes"]][:1], ["WHO-HB-CUTOFFS-2024-T2"])
+        _, a = self.run_(65, pregnant=True, ga_days="30+0", smoker=False)
+        self.assertEqual(a[0]["severity"], "high")
+        _, a = self.run_(108, pregnant=True, ga_days="30+0", smoker=False)
+        self.assertEqual(a[0]["severity"], "low")
+
+    def test_no_alert_without_established_anaemia(self):
+        _, a = self.run_(125, pregnant=True, ga_days="30+0", smoker=False)
+        self.assertEqual(a, [])
+        s, a = self.run_(112, pregnant=True, ga_days="30+0")      # tabac inconnu : fourchette à cheval sur le seuil
+        self.assertEqual((s["status"], a), ("indeterminate", []))
+
+    def test_established_anaemia_with_uncertain_severity(self):
+        s, a = self.run_(101, pregnant=True, ga_days="30+0")      # tabac inconnu : anémie certaine, légère ou modérée
+        self.assertEqual(s["status"], "indeterminate")
+        self.assertEqual(a[0]["severity"], "moderate")
+        self.assertIn("sévérité à préciser", a[0]["message"])
+        self.assertEqual(s["validation_status"], "validated")   # signature du score intacte
+
+
 class TestApproximateDate(unittest.TestCase):
     """D8 (10/12/2026) : date de mesure non recueillie, signalée dans le contexte et les limites, jamais corrigée."""
     def test_flag_reported(self):

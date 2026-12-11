@@ -56,7 +56,8 @@ for f in sorted(glob.glob(os.path.join(ENG, "rules", "*.json"))):
         r["_file"] = os.path.basename(f)
         RULES.append(r)
 AVIS_PATH = os.path.join(ROOT, "docs", "clinical_engine", "relecture_avis_expert.json")
-AVIS = json.load(open(AVIS_PATH, encoding="utf-8"))["avis"] if os.path.exists(AVIS_PATH) else {}
+_AV = json.load(open(AVIS_PATH, encoding="utf-8")) if os.path.exists(AVIS_PATH) else {}
+AVIS, DECISION = _AV.get("avis", {}), _AV.get("decision")
 ALL_MESSAGES = {}
 for r in RULES:
     ALL_MESSAGES.setdefault(r["action"]["message"], []).append(r["rule_id"])
@@ -351,6 +352,7 @@ H = ["# Relecture des règles " + " et ".join(SEV[s] + "s" for s in sevs) + " du
      "Le moteur évalue en logique à trois valeurs : une donnée utile non renseignée rend la règle « indéterminée » (rien n'est "
      "affiché comme conclusion), jamais « non remplie ». Les seuils numériques portent une ancre recopiée mot pour mot de la "
      "source et contrôlée au chargement.", "",
+     *(["**Décision : " + DECISION + "**", ""] if DECISION else []),
      "Pour chaque règle : cocher **OK**, ou noter la correction voulue. Toute correction annule la signature et repasse la "
      "règle en attente de validation jusqu'à une nouvelle signature.", ""]
 cnt = {}

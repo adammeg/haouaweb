@@ -2,6 +2,8 @@
 
 Document généré par `scripts/relecture_regles.py` (ne pas modifier à la main : relancer le script). Une fiche par règle, classée par gravité puis par type (urgences, alertes, critères diagnostiques, recommandations, informations). Le moteur évalue en logique à trois valeurs : une donnée utile non renseignée rend la règle « indéterminée » (rien n'est affiché comme conclusion), jamais « non remplie ». Les seuils numériques portent une ancre recopiée mot pour mot de la source et contrôlée au chargement.
 
+**Décision : Relecture des 100 règles critiques et élevées validée par le relecteur clinique le 11/12/2026 (« je valide ») : règles conservées telles que signées, corrections déjà signées le 10/12/2026.**
+
 Pour chaque règle : cocher **OK**, ou noter la correction voulue. Toute correction annule la signature et repasse la règle en attente de validation jusqu'à une nouvelle signature.
 
 | Gravité | urgence | alerte | critère diagnostique | recommandation | information | Total |
@@ -1047,7 +1049,7 @@ Alerte · gravité **élevée** · priorité 70 · version 1.0.0 · signée le 2
 
 **Cas de test embarqués :** enceinte → remplie
 
-**Données depuis le dossier de l'application :** aucune (manquent : `intimate_partner_violence_disclosed`)
+**Données depuis le dossier de l'application :** complète
 
 *Point technique (pas de décision clinique demandée) : cas de test embarqués incomplets : aucun cas « non remplie » ni « non applicable ».*
 
@@ -1636,7 +1638,7 @@ Alerte · gravité **élevée** · priorité 70 · version 1.0.0 · signée le 2
 
 **Cas de test embarqués :** 3b → remplie ; 2e degré → non remplie
 
-**Données depuis le dossier de l'application :** aucune (manquent : `perineal_tear_degree`, `phase`)
+**Données depuis le dossier de l'application :** partielle (manquent : `phase`)
 
 **Points à vérifier :** aucun repéré automatiquement.
 
@@ -2019,7 +2021,7 @@ Alerte · gravité **élevée** · priorité 80 · version 1.0.0 · signée le 2
 
 **Cas de test embarqués :** reverse flow → remplie ; Doppler normal, 2 000 g → non remplie
 
-**Données depuis le dossier de l'application :** partielle (manquent : `ductus_venosus_abnormal`, `efw_g`, `efw_percentile`, `fetal_pathology_associated`, `fgr_diagnosed`, `maternal_vascular_symptoms`, `umbilical_artery_doppler`)
+**Données depuis le dossier de l'application :** partielle (manquent : `ductus_venosus_abnormal`, `efw_percentile`, `fetal_pathology_associated`, `fgr_diagnosed`, `maternal_vascular_symptoms`, `umbilical_artery_doppler`)
 
 **Points à vérifier :** aucun repéré automatiquement.
 
@@ -3025,7 +3027,7 @@ Recommandation · gravité **élevée** · priorité 60 · version 1.0.0 · sign
 
 **Cas de test embarqués :** 4600 g → remplie ; 4500 g → non remplie
 
-**Données depuis le dossier de l'application :** partielle (manquent : `efw_g`)
+**Données depuis le dossier de l'application :** complète
 
 **Points à vérifier :** aucun repéré automatiquement.
 
