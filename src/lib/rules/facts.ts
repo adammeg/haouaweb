@@ -10,6 +10,7 @@
 import type { ConsultationEntry, ExamEntry, PatientSnapshot } from "@/types/domain";
 import { clinicalBoolean } from "@/lib/clinical/parse";
 import { termeA } from "@/lib/workflow/terme";
+import { sansResultatsNonValides } from "@/lib/dossier/examens";
 import { signeDuJour } from "@/lib/workflow/signes-urgence";
 import type { DataIssue, Fact, FactSnapshot, FactValue, SeriesPoint } from "./types";
 import { glucoseToMmol, hbToGL, readBloodPressure, type Normalized } from "./units";
@@ -132,6 +133,7 @@ export function buildFactSnapshot(
   d: PatientSnapshot,
   opts: { asOf?: string; now?: Date; historique?: ConsultationEntry[]; extra?: Record<string, Partial<Fact> & { value: FactValue }> } = {},
 ): FactSnapshot {
+  d = sansResultatsNonValides(d); // l'examen importé reste lu (« suspecté ») ; sa copie dans un champ, non
   const asOf = (opts.asOf ?? (opts.now ?? new Date()).toISOString()).slice(0, 10);
   const issues: DataIssue[] = [];
   const facts: Record<string, Fact> = {};

@@ -4,8 +4,10 @@ import { useState } from "react";
 import { useHawaeStore } from "@/stores/hawae-store";
 import {
   ECHO_FIELD_MAP,
+  examensDepuisPont,
   parseOcrBlock,
 } from "@/lib/bridge/field-map";
+import { newExamId, saveExam } from "@/lib/dossier/examens";
 import { EMPTY_PATIENTS_MAP } from "@/lib/empty-stable";
 import { getPatientDisplayName } from "@/lib/patient-utils";
 
@@ -23,29 +25,35 @@ export function BridgeClient() {
   const [dicomJson, setDicomJson] = useState("{}");
   const [msg, setMsg] = useState<string | null>(null);
 
+  /** Mesures de l'échographe → examens importés à valider (dossier ouvert), le reste dans la fiche T2. */
+  function appliquer(champs: Partial<Record<string, string>>, source: string): number {
+    openPatient(patientId);
+    const { examens, restes } = examensDepuisPont(champs, new Date().toISOString().slice(0, 10), newExamId, source);
+    for (const e of examens) {
+      const d = useHawaeStore.getState().draft;
+      if (d) patchDraft(saveExam(d, e));
+    }
+    if (Object.keys(restes).length) patchDraft(restes);
+    return examens.reduce((n, e) => n + Object.keys(e.values).length, 0) + Object.keys(restes).length;
+  }
+
   function applyOcr() {
     if (!patientId) return;
-    openPatient(patientId);
-    const parsed = parseOcrBlock(ocrText);
-    patchDraft(parsed);
-    setMsg(
-      "Champs appliqués : " +
-        Object.keys(parsed).join(", ") || "aucun champ reconnu",
-    );
+    const n = appliquer(parseOcrBlock(ocrText), "OCR échographe");
+    setMsg(n ? `${n} mesure(s) importée(s) : à vérifier et valider dans « Examens et bilans » avant toute prise en compte.` : "Aucune mesure reconnue.");
   }
 
   function applyDicom() {
     if (!patientId) return;
     try {
       const obj = JSON.parse(dicomJson) as Record<string, string | number>;
-      openPatient(patientId);
       const patch: Record<string, string> = {};
       for (const m of ECHO_FIELD_MAP) {
         const v = obj[m.source];
         if (v != null) patch[m.target as string] = String(v);
       }
-      patchDraft(patch);
-      setMsg("DICOM SR : " + Object.keys(patch).length + " champ(s).");
+      const n = appliquer(patch, "DICOM SR");
+      setMsg(`DICOM SR : ${n} mesure(s) importée(s), à vérifier et valider dans « Examens et bilans ».`);
     } catch {
       setMsg("JSON DICOM invalide.");
     }

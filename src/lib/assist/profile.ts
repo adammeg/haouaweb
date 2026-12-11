@@ -1,4 +1,5 @@
 import type { PatientSnapshot } from "@/types/domain";
+import { sansResultatsNonValides } from "@/lib/dossier/examens";
 import { patientAgeYears } from "@/lib/patient-utils";
 import type { AssistProfile } from "./types";
 import { facteursPostnatalsVte } from "@/lib/workflow/accouchement";
@@ -24,6 +25,7 @@ function bppVal(v: string | undefined): boolean | null {
  * Construit le profil Hawae Assist depuis le snapshot dossier (équivalent fromHawaeForm HTML).
  */
 export function profileFromSnapshot(d: PatientSnapshot): AssistProfile {
+  d = sansResultatsNonValides(d); // résultats importés non validés : jamais utilisés par les scores
   const spec = d.specialite || "";
   const isObs = spec === "obst";
   const isPMA = spec === "inf";

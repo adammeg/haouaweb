@@ -6,6 +6,7 @@ import {
 import { buildAssistContextBlock } from "@/lib/assist/context-block";
 import { profileFromSnapshot } from "@/lib/assist/profile";
 import { runAssist } from "@/lib/assist/run";
+import { resultatsEnAttente, sansResultatsNonValides } from "@/lib/dossier/examens";
 import { retirerDoublonsMoteur } from "@/lib/assist/sans-doublons";
 import { buildRulesContextBlock } from "@/lib/rules/context-block";
 import { ageYears as parsedAge } from "@/lib/clinical/parse";
@@ -66,6 +67,9 @@ function ageYears(ddn?: string): string | undefined {
  */
 export function buildDossierContextForIa(d: PatientSnapshot | null, opts: { blocRegles?: string; scoresAssistCouverts?: string[] } = {}): string {
   if (!d) return "";
+  // Résultats importés non validés : signalés au modèle, jamais donnés comme des valeurs du dossier.
+  const enAttente = resultatsEnAttente(d);
+  d = sansResultatsNonValides(d);
 
   const spec = d.specialite
     ? SPECIALTY_LABELS[d.specialite as Specialty] ?? d.specialite
@@ -244,7 +248,10 @@ ${ctx.length > 8000 ? ctx.slice(0, 8000) + " [contexte tronqué]" : ctx}`;
   }
   // Reserve independent budgets: a long narrative cannot remove scores/allergies/medications.
   const safety = `Allergies: ${(d.allergies ?? "inconnues").slice(0, 1000)}\nTraitements: ${(d.traitements ?? "inconnus").slice(0, 1500)}`;
-  let text = [safety, rulesBlock, structure, normalized, assistBlock, ordo.length > 3000 ? ordo.slice(0, 3000) + " [ordonnance tronquée]" : ordo, clinical.length > 7000 ? clinical.slice(0, 7000) + " [export descriptif tronqué]" : clinical, `--- Autres données saisies ---\n${raw.join("\n")}`].filter(Boolean).join("\n\n");
+  const attente = enAttente.length
+    ? `--- Résultats importés EN ATTENTE DE VALIDATION par le médecin (non pris en compte, ne pas les utiliser comme des valeurs du dossier) ---\n${enAttente.slice(0, 40).join("\n")}`
+    : "";
+  let text = [safety, rulesBlock, attente, structure, normalized, assistBlock, ordo.length > 3000 ? ordo.slice(0, 3000) + " [ordonnance tronquée]" : ordo, clinical.length > 7000 ? clinical.slice(0, 7000) + " [export descriptif tronqué]" : clinical, `--- Autres données saisies ---\n${raw.join("\n")}`].filter(Boolean).join("\n\n");
   // Remove known identity strings even if they were pasted into narrative fields.
   for (const identifier of [d.nom, d.prenom, d.cin, d.tel, d.ddn]) {
     if (identifier && identifier.trim().length >= 3) text = text.replace(new RegExp(identifier.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), "[identité retirée]");

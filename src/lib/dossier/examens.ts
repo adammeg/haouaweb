@@ -497,10 +497,15 @@ export function sortExams(list: ExamEntry[]): ExamEntry[] {
  * Valeur la plus récente de chaque analyse, recopiée dans les champs historiques. Une analyse
  * absente de tous les examens ne touche pas son champ (les anciennes saisies restent).
  */
+/**
+ * Valeur la plus récente de chaque analyse, recopiée dans les champs historiques du dossier. Un examen IMPORTÉ et pas
+ * encore validé n'est jamais recopié (11/12/2026) : ses valeurs restent dans l'examen, marquées « à valider », et
+ * n'atteignent ni les scores, ni les alertes, ni le moteur clinique, ni le chat tant que le médecin ne les a pas validées.
+ */
 export function projectLatest(list: ExamEntry[]): Partial<PatientSnapshot> {
   const patch: Record<string, string> = {};
   const done = new Set<string>();
-  for (const e of sortExams(list)) {
+  for (const e of sortExams(list.filter((x) => !resultatAValider(x)))) {
     for (const [id, raw] of Object.entries(e.values)) {
       const v = str(raw);
       const a = MEASURES[id];
@@ -542,11 +547,41 @@ export function newExamId(): string {
 /** Examen importé dont les valeurs n'ont pas encore été validées (un examen saisi à la main compte comme validé). */
 export const resultatAValider = (e: ExamEntry) => e.origin === "import" && !e.valideLe;
 
-/** Valide les valeurs d'un examen importé (rien d'autre n'est modifié). */
+/** Valide les valeurs d'un examen importé : elles sont alors recopiées dans les champs du dossier (projection). */
 export function validerExamen(d: PatientSnapshot, id: string, par: string, at = new Date()): Partial<PatientSnapshot> | null {
   const e = (d.examens ?? []).find((x) => x.id === id);
   if (!e || !resultatAValider(e)) return null;
-  return { examens: (d.examens ?? []).map((x) => (x.id === id ? { ...x, valideLe: at.toISOString(), validePar: par } : x)) };
+  return examsPatch(d, (d.examens ?? []).map((x) => (x.id === id ? { ...x, valideLe: at.toISOString(), validePar: par } : x)), at);
+}
+
+/**
+ * Lecture sûre d'un dossier (dossiers enregistrés avant le 11/12/2026) : un champ historique qui contient encore la
+ * valeur d'un examen importé non validé est ramené à la dernière valeur validée (ou vidé s'il n'y en a pas). Les autres
+ * champs sont inchangés. À utiliser avant tout calcul (moteur clinique, Assist, contexte du chat).
+ */
+export function sansResultatsNonValides(d: PatientSnapshot): PatientSnapshot {
+  const enAttente = (d.examens ?? []).filter(resultatAValider);
+  if (!enAttente.length) return d;
+  const valides = projectLatest(d.examens ?? []) as Record<string, string>;
+  const out: Record<string, unknown> = { ...d };
+  let change = false;
+  for (const e of enAttente) {
+    for (const [aid, raw] of Object.entries(e.values)) {
+      for (const t of MEASURES[aid]?.targets ?? []) {
+        if (str(out[t]) && str(out[t]) === str(raw) && str(valides[t]) !== str(raw)) {
+          out[t] = valides[t] ?? "";
+          change = true;
+        }
+      }
+    }
+  }
+  return change ? (out as unknown as PatientSnapshot) : d;
+}
+
+/** Libellés des résultats importés en attente de validation (pour les signaler, jamais pour les utiliser). */
+export function resultatsEnAttente(d: PatientSnapshot): string[] {
+  return (d.examens ?? []).filter(resultatAValider).flatMap((e) =>
+    Object.entries(e.values).filter(([, v]) => str(v)).map(([aid, v]) => `${MEASURES[aid]?.label ?? aid} ${v} (${e.date})`));
 }
 
 export function saveExam(d: PatientSnapshot, exam: ExamEntry, at = new Date()): Partial<PatientSnapshot> {

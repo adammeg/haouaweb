@@ -58,7 +58,9 @@ Longueur du col : 32 mm`);
   assert.equal(r.panel, "echo_croissance");
   assert.deepEqual([r.values.bip, r.values.pc, r.values.ca, r.values.lf, r.values.pfe, r.values.col], ["79", "288", "270", "59", "1650", "32"]);
   assert.equal(r.date, "2026-11-03");
-  assert.equal(projectLatest([{ id: "x", date: "2026-11-03", kind: "echo", values: r.values, origin: "import" }]).o_col, "32");
+  // Depuis le 11/12/2026 : un examen importé n'est recopié dans le dossier qu'une fois validé par le médecin.
+  assert.equal(projectLatest([{ id: "x", date: "2026-11-03", kind: "echo", values: r.values, origin: "import" }]).o_col, undefined);
+  assert.equal(projectLatest([{ id: "x", date: "2026-11-03", kind: "echo", values: r.values, origin: "import", valideLe: "2026-11-03T10:00:00Z", validePar: "dr" }]).o_col, "32");
 });
 
 test("an AI answer is never trusted blindly", () => {

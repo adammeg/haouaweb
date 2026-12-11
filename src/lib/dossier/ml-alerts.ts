@@ -1,4 +1,5 @@
 import type { PatientSnapshot } from "@/types/domain";
+import { sansResultatsNonValides } from "@/lib/dossier/examens";
 import { patientAgeYears } from "@/lib/patient-utils";
 import { buildFactSnapshot, evaluateRules, getRuleRegistry, type Finding, type Severity } from "@/lib/rules";
 
@@ -14,6 +15,7 @@ export type MlAlert = {
  * (`alertesDesRegles`). Sans elles (affichage désactivé ou moteur indisponible), le moteur TypeScript reste la source.
  */
 export function computeMLAlerts(d: PatientSnapshot, alertesMoteur?: MlAlert[]): MlAlert[] {
+  d = sansResultatsNonValides(d);
   const alerts: MlAlert[] = [...(alertesMoteur ?? alertesDesRegles(d))];
   const spec = d.specialite || "";
 

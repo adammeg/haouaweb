@@ -18,6 +18,7 @@
 import type { ExamEntry, PatientSnapshot } from "@/types/domain";
 import { ageYears, clinicalBoolean, clinicalInteger, clinicalNumber } from "@/lib/clinical/parse";
 import { socleValue } from "@/lib/dossier/socle";
+import { sansResultatsNonValides } from "@/lib/dossier/examens";
 import { termeA } from "@/lib/workflow/terme";
 import { SIGNES_URGENCE, jourDe } from "@/lib/workflow/signes-urgence";
 import { SITUATION_PAR_ID, valeurAdmise } from "@/lib/workflow/situations-cliniques";
@@ -342,6 +343,8 @@ export function casDepuisDossier(
   d: PatientSnapshot,
   opts: { asOf?: string; now?: Date; poste?: Record<string, { value: boolean }> } = {},
 ): { cas: MoteurCase; ecarts: EcartAdaptateur[]; anomalies: string[] } {
+  // Un résultat importé non validé n'est jamais transmis, même s'il a été recopié dans un champ (dossiers anciens).
+  d = sansResultatsNonValides(d);
   const asOf = (opts.asOf ?? (opts.now ?? new Date()).toISOString()).slice(0, 10);
   const saisieBrute = (d.updatedAt ?? d.lastSaved ?? "").slice(0, 10);
   const saisie = /^\d{4}-\d{2}-\d{2}$/.test(saisieBrute) && saisieBrute <= asOf ? saisieBrute : asOf;
