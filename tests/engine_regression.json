@@ -247,7 +247,14 @@
     "reference_date": "2026-12-05"
    },
    "expected": {
-    "alerts": [],
+    "alerts": [
+     [
+      "who_anaemia_2024",
+      "met",
+      "low",
+      null
+     ]
+    ],
     "cited_dosing": [],
     "contradictions": [],
     "diagnostic_criteria": [],

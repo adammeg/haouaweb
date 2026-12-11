@@ -166,6 +166,9 @@ class ClinicalEngine:
                 if s.get("status") in ("abstention", "indeterminate"):
                     abstentions.append({"item": s["score_id"], "reason": s.get("reason")})
                 score_results.append(s)
+                anaemia_alert = self._anaemia_alert(s, ctx)
+                if anaemia_alert:
+                    alerts.append(anaemia_alert)
                 for c in s.get("conclusions", []):
                     if c.get("status") == "threshold_met" and s.get("validator") != "rejected":
                         block = {"rule_id": s["score_id"], "outcome": "met", "action_type": "consider_treatment",
@@ -403,6 +406,40 @@ class ClinicalEngine:
                 d = self.repo.by_id[dep]
                 acc[dep] = evaluate_rule(d, ctx, self._dependency_outcomes(d, ctx, acc))["outcome"]
         return acc
+
+    # Décision du relecteur (11/12/2026) : une anémie établie par le score OMS 2024 produit une alerte. Code hors du score
+    # signé (sa signature reste valable) ; aucune conduite ni dose : le message renvoie aux seuils cités et au médecin.
+    ANAEMIA_SEVERITY = {"anémie sévère": "high", "anémie modérée": "moderate", "anémie légère": "low"}
+    ANAEMIA_POP_FR = {"Children, 12–14 years, nonpregnant girls": "fille de 12 à 14 ans hors grossesse",
+                      "Adults, 15–65 years, nonpregnant women": "femme de 15 à 65 ans hors grossesse",
+                      "Pregnancy – First trimester": "grossesse, 1er trimestre",
+                      "Pregnancy – Second trimester": "grossesse, 2e trimestre",
+                      "Pregnancy – Third trimester": "grossesse, 3e trimestre"}
+
+    def _anaemia_alert(self, s: dict, ctx) -> Optional[dict]:
+        if s.get("score_id") != "who_anaemia_2024" or s.get("validator") == "rejected":
+            return None
+        rng, cutoff = s.get("adjusted_range"), s.get("cutoff_g_l")
+        if s.get("status") not in ("computed", "indeterminate") or not rng or cutoff is None or not rng[1] < cutoff:
+            return None   # pas d'anémie, ou anémie seulement possible (fourchette à cheval sur le seuil) : pas d'alerte
+        cls = s.get("classification") if s.get("status") == "computed" else None
+        severity = self.ANAEMIA_SEVERITY.get(cls, "moderate")
+        what = cls or "anémie (sévérité à préciser : %s)" % (s.get("reason") or "données manquantes")
+        fr = lambda x: ("%g" % x).replace(".", ",")
+        pop = self.ANAEMIA_POP_FR.get(s.get("population"), s.get("population"))
+        msg = ("ALERTE : %s selon les seuils de l'OMS 2024 (%s : seuil %s g/L ; Hb %s g/L%s). Recherche de la cause et "
+               "conduite : décision du médecin." % (what, pop, fr(cutoff), fr(s.get("haemoglobin_g_l")),
+                                                     "" if rng[0] == rng[1] else ", valeur ajustée %s à %s g/L" % (fr(rng[0]), fr(rng[1]))))
+        quotes = [self.sources.citation(q) for q in s.get("source_refs", [])]
+        block = {"rule_id": "who_anaemia_2024", "outcome": "met", "message": msg, "general_message": msg, "branch_message": None,
+                 "action_type": "alert", "validator": s.get("validator"), "validation_status": s.get("validation_status"),
+                 "quotes": quotes, "divergences": None, "limitations": s.get("limitations"),
+                 "interpretation_notes": "Alerte dérivée du score who_anaemia_2024 (décision du relecteur, 11/12/2026) ; gravité : "
+                                         "sévère = élevée, modérée = modérée, légère = faible ; sévérité incertaine = modérée."}
+        block["evidence_policy"] = self.policy.annotate(quotes)
+        used = [s.get("haemoglobin_g_l"), s.get("population"), rng]
+        return dict(block, kind="alert", alert_id="who_anaemia_2024:%s" % _sha([ctx.reference_date, used])[:12],
+                    priority=55, severity=severity, acknowledged=False, possible_only=False, to_confirm=[])
 
     def run_rule_tests(self) -> List[dict]:
         """Exécute les cas de test embarqués dans chaque règle (observations datées du jour de référence)."""
