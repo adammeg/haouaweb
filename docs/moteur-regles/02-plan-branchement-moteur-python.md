@@ -2,11 +2,13 @@
 
 > **État au 11/12/2026.** Phases 1, 2, 4, 5 et 6 faites. Toutes les décisions D1 à D9 sont prises. Les 323 règles du
 > moteur sont signées, dont les 4 règles portées depuis le TypeScript (hCG à 48 h, diabète avéré, version 1.1.0, signées
-> le 10/12/2026). **Reste pour conclure** : (1) déployer le service Python sur l'hôte HDS (D1) et faire tourner le mode
+> le 10/12/2026). **Relecture des 100 règles critiques et élevées validée le 11/12/2026** (hawaemd_rag `dbef140`), avec
+> l'alerte d'anémie issue du score OMS 2024. Guide de mise en production : `04-deploiement.md`.
+> **Reste pour conclure** : (1) déployer le service Python sur l'hôte HDS (D1, guide 04) et faire tourner le mode
 > fantôme 1 à 2 semaines sur des dossiers réels ; (2) expliquer chaque désaccord sur une règle CRITICAL ou HIGH ;
-> (3) retirer le moteur TypeScript (§ 4, phase 5) ; (4) sécurité de production : TLS, chiffrement du journal d'audit,
-> durée de conservation de `rules_evaluations` et `rules_shadow` ; (5) fusionner la branche. Côté relecteur : fin de la
-> relecture des 100 règles critiques et élevées, cas de validation clinique, sources manquantes (§ 5).
+> (3) retirer le moteur TypeScript (§ 4, phase 5) ; (4) sécurité de production : TLS, durée de conservation de
+> `rules_evaluations` et `rules_shadow` ; (5) fusionner la branche. Côté relecteur : cas de validation clinique, sources
+> manquantes (§ 5), démarche de conformité dispositif médical (guide 04, § 7).
 
 Contexte : audit du 10/12/2026. L'application évalue 12 règles TypeScript (`src/lib/rules/`) ; le moteur Python intégré
 dans `moteur/` (318 règles signées, 79 posologies, scores, différentiel, validateur indépendant) n'est appelé par
@@ -273,7 +275,7 @@ Spécification initiale :
 | Latence | ≈ 4 ms mesurés par évaluation ; un appel local par ouverture du tiroir |
 | Une anomalie de données (PA en cmHg) n'atteint pas le moteur Python | afficher les `anomalies` de l'adaptateur avec l'évaluation Python (phase 4) |
 | `history` et `--rules-rev` utilisent git | non nécessaires en production ; le déploiement embarque l'empreinte `ruleset_sha256` |
-| Validation des règles faite en peu de jours (323 signatures du 05 au 10/12) | relecture règle par règle des 100 règles CRITICAL / HIGH : 5 corrections signées le 10/12/2026 ; avis « OK » des autres fiches à confirmer par le relecteur (`moteur/docs/clinical_engine/RELECTURE_REGLES_CRITIQUES_ELEVEES.md`) |
+| Validation des règles faite en peu de jours (323 signatures du 05 au 10/12) | relecture règle par règle des 100 règles CRITICAL / HIGH : 5 corrections signées le 10/12/2026, relecture complète validée le 11/12/2026 (`moteur/docs/clinical_engine/RELECTURE_REGLES_CRITIQUES_ELEVEES.md`) ; le mode fantôme reste le contrôle sur dossiers réels |
 | Urgences sans règle faute de source dans la base | à déposer : définition chiffrée de l'HPP (RCOG GTG 52, RPC CNGOF), HTA du post-partum (NICE NG133), HELLP, rupture utérine, embolie amniotique et arrêt cardiaque, instabilité hémodynamique hors début de grossesse (RCOG GTG 56) |
 
 ## 6. Ordre recommandé
